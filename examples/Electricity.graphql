@@ -1,0 +1,18 @@
+query Electricity {
+  sweden {
+    energy {
+      windPower {
+        description
+        unit
+        observations(fromYear: 2020, toYear: 2025) { year value status }
+        source { publisher method retrieved }
+      }
+      electricitySupply {
+        breakdowns { dimension options }
+        series(filters: [{dimension: "Plant type", value: "Wind"}]) {
+          edges { node { name categories { dimension value } latest { year value unit } } }
+        }
+      }
+    }
+  }
+}

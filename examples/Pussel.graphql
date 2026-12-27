@@ -1,0 +1,26 @@
+# Start at sweden and use autocomplete to explore domains.
+query Pussel {
+  sweden {
+    energy {
+      electricity {
+        production(year: 2024) {
+          wind { value unit }
+          solar { value unit }
+        }
+      }
+    }
+    transport {
+      passengerCars(year: 2024) {
+        inUse { value unit }
+        emissions { value unit source { publisher } }
+      }
+    }
+    labourMarket {
+      unemployment(year: 2024, age: {from: 15, to: 24}, sex: FEMALE) {
+        rate { value unit status }
+        persons { value unit }
+        rateMarginOfError { value unit }
+      }
+    }
+  }
+}

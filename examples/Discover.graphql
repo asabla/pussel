@@ -1,0 +1,23 @@
+query Discover {
+  sweden {
+    topics { name field description measureCount seriesCount }
+  }
+  discover(search: "wind power") {
+    totalCount
+    edges {
+      node {
+        topic name description path
+        breakdowns { dimension options }
+        series(first: 3) {
+          edges {
+            node {
+              name unit path
+              latest { year value status }
+              source { publisher method }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# The selection uses labels from justice.caseload.classifications.
+query CompareFilings {
+  sweden {
+    compare(fromYear: 2020, toYear: 2025, series: [
+      {named: DISTRICT_COURT_FILINGS}
+      {justice: {caseload: {courtType: "District Courts", stage: "Decided"}}}
+      {named: BANKRUPTCY_FILINGS}
+      {named: MEDIAN_ANNUAL_RENT}
+    ]) {
+      commonYears
+      columns {
+        series { name unit source { publisher } }
+        change { difference unit percentChange note }
+      }
+      rows { year readings { value status } }
+    }
+  }
+}

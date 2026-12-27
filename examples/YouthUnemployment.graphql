@@ -1,0 +1,24 @@
+query YouthUnemployment {
+  sweden {
+    findSeries(search: "ungdomsarbetslöshet", selection: {
+      work: {unemployment: {labourStatus: UNEMPLOYED, measure: RATE}}
+    }) {
+      totalCount
+      edges { node { name selector unit } }
+    }
+    compare(
+      series: [
+        {work: {unemployment: {age: AGE_15_24, sex: WOMEN, labourStatus: UNEMPLOYED, measure: RATE}}}
+        {work: {unemployment: {age: AGE_15_24, sex: MEN, labourStatus: UNEMPLOYED, measure: RATE}}}
+      ]
+      fromYear: 2021
+      toYear: 2025
+    ) {
+      columns {
+        series { name description unit source { publisher notes } }
+        change { difference unit status note }
+      }
+      rows { year readings { value status } }
+    }
+  }
+}

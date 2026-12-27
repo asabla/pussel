@@ -1,0 +1,41 @@
+# Published national figures. Change the year to compare periods.
+query PublicServices($year: Int! = 2025) {
+  sweden {
+    education {
+      schoolResults(year: $year) {
+        gradeNineMath { ...ReadingDetails }
+        gradeNineEnglish { ...ReadingDetails }
+      }
+    }
+    culture {
+      libraries(year: $year) {
+        loansPerResident { ...ReadingDetails }
+        activeBorrowerShare { ...ReadingDetails }
+      }
+    }
+    familySupport {
+      leave(year: $year) {
+        parentalDays { ...ReadingDetails }
+        sickChildDays { ...ReadingDetails }
+      }
+    }
+    incomeSupport { sickness(year: $year) { recipients { ...ReadingDetails } } }
+    health { dentalCare(year: $year) { supportRecipients { ...ReadingDetails } } }
+    energy {
+      grid(year: $year) {
+        interruptions { ...ReadingDetails }
+        interruptionMinutes { ...ReadingDetails }
+      }
+    }
+    nature {
+      protection(year: $year) {
+        nationalParks { ...ReadingDetails }
+        protectedLandShare { ...ReadingDetails }
+      }
+    }
+  }
+}
+
+fragment ReadingDetails on AnnualFact {
+  year value unit status source { publisher }
+}

@@ -1,0 +1,17 @@
+query Stockholm {
+  municipalityByCode(code: "0180", validOn: "2025-12-31") {
+    id
+    profile(on: "2025-12-31") {
+      name
+      county { name(on: "2025-12-31") }
+    }
+    previous: population(on: "2024-12-31") { count status }
+    latest: population(on: "2025-12-31") {
+      count
+      status
+      source { title uri }
+      selectionReason
+      isStale
+    }
+  }
+}

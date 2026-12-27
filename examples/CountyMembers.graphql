@@ -1,0 +1,11 @@
+query CountyMembers($id: ID!, $on: LocalDate!, $after: String) {
+  node(id: $id) {
+    ... on County {
+      name(on: $on)
+      municipalities(on: $on, first: 20, after: $after) {
+        edges { cursor node { id profile(on: $on) { code name } } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Consult commonYears before comparing trends across reporting schedules.
+query CompareServices {
+  sweden {
+    compare(fromYear: 2019, toYear: 2025, series: [
+      {education: {subjectPassRates: {grade: "9", subject: "Mathematics", sector: "All", sex: "All"}}}
+      {named: VISITS_PER_RESIDENT}
+      {named: SICK_CHILD_DAYS}
+      {named: OUTAGE_MINUTES}
+      {named: PROTECTED_LAND_SHARE}
+    ]) {
+      commonYears
+      columns { series { name unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+"""Reviewed CSV and workbook layouts for the national statistics release."""
+import csv
+from decimal import Decimal
+import hashlib
+import io
+import json
+import re
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+
+def number(token):
+    value = Decimal(token.strip().replace(',', '.'))
+    if not value.is_finite():
+        raise ValueError('Non-finite observation')
+    return int(value) if value == int(value) else float(value)
+
+
+def table(raw, spec):
+    text = io.TextIOWrapper(io.BytesIO(raw), encoding=spec['encoding'], newline='')
+    reader = csv.reader(text, delimiter=spec.get('delimiter',';'), strict=True)
+    if next(reader) != spec['header']:
+        raise ValueError('Unexpected public table columns')
+    for row in reader:
+        if len(row) != len(spec['header']):
+            raise ValueError('Truncated row')
+        yield row
+
+
+def cell(axes, year, unit, value):
+    coords = tuple((name, label, label) for name,label in axes.items())
+    return coords, unit, int(year), value, None
+
+
+def accommodation(raw, spec):
+    for row in table(raw,spec):
+        if row[spec['national']] != 'Riket':
+            continue
+        year = int(row[spec['year']])
+        kind = spec['kinds'][row[spec['kind']]]
+        axes = dict(Accommodation=kind)
+        if 'residence' in spec:
+            label = spec['residence'][row[8]]
+            if row[9] != label[0]:
+                raise ValueError('Residence label changed')
+            axes['Residence'] = label[1]
+        if 'days' in spec:
+            axes['Days'] = spec['days'][row[13]]
+        for metric,unit,column in spec['metrics']:
+            # Structural zero placeholders outside the reported series.
+            if metric=='Revenue' and kind=='Camping' and year<2019:
+                continue
+            if 'rooms' in metric.lower() and kind=='Hostels' and year<2019:
+                continue
+            if ('rooms' in metric.lower() or 'beds' in metric.lower()) and kind in ('Camping','Private rentals'):
+                continue
+            if row[column]:
+                yield cell(dict(axes,Metric=metric), year, unit, number(row[column]))
+
+
+def vat(raw, spec):
+    for row in table(raw, spec):
+        if row[4] != 'År' or row[0] not in spec['groups']:
+            continue
+        if row[6] != 'Antal momsdeklarationer' or row[3]:
+            raise ValueError('Unexpected VAT reporting period')
+        metric,unit = spec['metrics'][row[5]]
+        group,labels = spec['groups'][row[0]]
+        yield cell(dict(Breakdown=group,Category=labels[row[7]],Metric=metric),row[2],unit,number(row[8]))
+
+
+def build_index(files, cache, key):
+    """Fingerprint each annual report without loading all reports simultaneously."""
+    parts = []
+    for year,item in files.items():
+        if not re.fullmatch(r'20[0-9]{2}',year):
+            raise ValueError('Invalid reporting year')
+        sha = hashlib.sha256((cache/(key+'-'+year)).read_bytes()).hexdigest()
+        parts.append(dict(year=year,sha256=sha,portalUri=item['portalUri'],url=item['url']))
+    return json.dumps(parts,sort_keys=True).encode()
+
+
+def assessments(cache, key, spec):
+    for year,part in spec['files'].items():
+        raw = (cache/(key+'-'+year)).read_bytes()
+        found = set()
+        for row in table(raw,dict(spec,encoding=part['encoding'])):
+            if row[1:3]!=['Hela riket',''] or row[4]!='Fysiska personer (samtliga)' or row[3] not in spec['items']:
+                continue
+            if row[0]!=year:
+                raise ValueError('Tax report year mismatch')
+            found.add(row[3])
+            axes = dict(Item=spec['items'][row[3]],Sex=spec['sex'][row[6]])
+            for i,metric,unit in [(7,'Taxpayers','persons'),(8,'Amount','SEK')]:
+                if row[i]:
+                    yield cell(dict(axes,Metric=metric), year, unit, number(row[i]))
+        if found!=set(spec['items']):
+            raise ValueError('Tax item missing in '+year)
+
+
+def sheet(raw, index):
+    """Read only cached cells from a fixed XLSX part. Never follow workbook links."""
+    with ZipFile(io.BytesIO(raw)) as archive:
+        def xml(path):
+            if archive.getinfo(path).file_size > 16*1024**2:
+                raise ValueError('Oversized worksheet')
+            content = archive.read(path)
+            if b'<!DOCTYPE' in content:
+                raise ValueError('Unexpected document type')
+            return ElementTree.fromstring(content)
+        strings = [''.join(t.text or '' for t in entry.findall('.//{*}t'))
+                   for entry in xml('xl/sharedStrings.xml')]
+        for r in xml(f'xl/worksheets/sheet{index}.xml').findall('.//{*}row'):
+            values = {}
+            for c in r.findall('{*}c'):
+                value = c.findtext('{*}v')
+                if value is None:
+                    continue
+                col = c.attrib['r'].rstrip('0123456789')
+                if c.get('t')=='s':
+                    value = strings[int(value)]
+                values[col] = value.strip()
+            if values:
+                yield int(r.attrib['r']),values
+
+
+def workbook(raw,spec):
+    for block in spec['sheets']:
+        rows = dict(sheet(raw,block['index']))
+        for ref,expected in block['anchors'].items():
+            col,idx = re.fullmatch('([A-Z]+)([0-9]+)',ref).groups()
+            if rows[int(idx)][col]!=expected:
+                raise ValueError('Workbook layout changed at '+ref)
+        if 'columns' in block:
+            for idx,row in rows.items():
+                if idx < block['start'] or not row.get(block['year']):
+                    continue
+                year = row[block['year']]
+                location = row['A']
+                if location in block.get('ambiguous',[]):
+                    location += ' ('+row['B']+')'
+                location = block.get('names',{}).get(location,location)
+                for col,label,unit in block['columns']:
+                    if row.get(col):
+                        yield cell(dict(Location=location, Metric=label),year,unit,number(row[col]))
+        else:
+            for idx,label in block['rows'].items():
+                row = rows[int(idx)]
+                for col,year,metric,unit in block['periods']:
+                    if rows[block['yearRow']][col] != str(year):
+                        raise ValueError('Workbook year changed')
+                    if row.get(col):
+                        yield cell(dict(Component=label, Metric=metric),year,unit,number(row[col]))

@@ -1,0 +1,20 @@
+# Search in Swedish or English. Copy a selector into sweden.compare.
+query ExploreHealth($term: String = "hälsa inkomst") {
+  discover(search: $term, topic: "healthEquity", first: 5) {
+    edges {
+      node {
+        path name description
+        concept { name related { name } }
+        breakdowns { dimension options }
+        series(first: 3) {
+          edges {
+            node {
+              name selector
+              latest { year value unit status source { publisher } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

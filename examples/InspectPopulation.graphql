@@ -1,0 +1,20 @@
+query InspectPopulation($id: ID!, $on: LocalDate!, $after: String) {
+  node(id: $id) {
+    id
+    ... on Municipality {
+      population(on: $on) {
+        count
+        status
+        ruleVersion
+        observations(first: 10, after: $after) {
+          edges {
+            cursor
+            isSelected
+            node { count revision retrievedAt source { id publisherName } }
+          }
+          pageInfo { endCursor hasNextPage }
+        }
+      }
+    }
+  }
+}

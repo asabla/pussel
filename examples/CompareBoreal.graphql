@@ -1,0 +1,15 @@
+# Self-reported health and activity within the same two income fifths, ages 16–84.
+query IncomeAndHealth {
+  sweden {
+    compare(fromYear: 2016, toYear: 2025, series: [
+      {named: LOW_INCOME_HEALTH}
+      {named: HIGH_INCOME_HEALTH}
+      {named: LOW_INCOME_ACTIVITY}
+      {named: HIGH_INCOME_ACTIVITY}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

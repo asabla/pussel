@@ -1,0 +1,17 @@
+query AnnualStatistics {
+  municipalityByCode(code: "0180", validOn: "2025-12-31") {
+    profile(on: "2025-12-31") { name }
+    annualStatistics(fromYear: 2023, toYear: 2025) {
+      year
+      population { count }
+      children: population(group: AGE_0_17) { count method }
+      populationChange {
+        births
+        deaths
+        netMigration
+        growth
+      }
+      taxRates { municipal regional total attribution }
+    }
+  }
+}

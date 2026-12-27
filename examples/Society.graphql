@@ -1,0 +1,40 @@
+# Change the year to explore Swedish population, income support, debt, driving and trade.
+query SwedishSociety($year: Int! = 2025) {
+  sweden {
+    demography {
+      population(year: $year) {
+        residents { ...Value }
+        births { ...Value }
+        deaths { ...Value }
+        immigration { ...Value }
+        emigration { ...Value }
+      }
+    }
+    incomeSupport {
+      insurance(year: $year) {
+        recipients { ...Value }
+        repaymentClaims { ...Value }
+      }
+    }
+    debtEnforcement {
+      collection(year: $year) {
+        people { ...Value }
+        outstanding { ...Value }
+        reliefApplications { ...Value }
+      }
+    }
+    transport { driving(year: $year) { holders { ...Value } revoked { ...Value } } }
+    commerce {
+      goods(year: $year) { exports { ...Value } imports { ...Value } balance { ...Value } }
+      services(year: $year) { exports { ...Value } imports { ...Value } balance { ...Value } }
+    }
+    # Turnout is only reported for election years.
+    elections {
+      participation(year: 2022) { riksdag { ...Value } eligibleForRiksdag { ...Value } }
+    }
+  }
+}
+
+fragment Value on AnnualFact {
+  year value unit status source { publisher }
+}

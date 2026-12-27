@@ -1,0 +1,24 @@
+# Run in Nitro. Change the year to compare published values and coverage.
+query SwedenInNumbers($year: Int! = 2025) {
+  sweden {
+    housing {
+      construction(year: $year) { apartments { ...Reading } smallHomes { ...Reading } }
+      market(year: $year) { medianRent { ...Reading } housePrices { ...Reading } }
+    }
+    labourMarket { salary(year: $year) { median { ...Reading } percentile90 { ...Reading } } }
+    justice {
+      courts(year: $year, level: DISTRICT) {
+        filed { ...Reading } decided { ...Reading } pending { ...Reading }
+      }
+      bankruptcies(year: $year) { filed { ...Reading } }
+    }
+    digital { adoption(year: $year) { ai { ...Reading } aiMarginOfError { ...Reading } } }
+    energy { grid(year: $year) { batteryPower { ...Reading } storageCapacity { ...Reading } } }
+    # The forest inventory reports multi-year estimates with a publication lag.
+    forestry { balance(year: 2022) { growth { ...Reading } losses { ...Reading } } }
+  }
+}
+
+fragment Reading on AnnualFact {
+  year value unit status source { publisher }
+}

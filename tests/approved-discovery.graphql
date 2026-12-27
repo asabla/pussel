@@ -1,0 +1,1050 @@
+"""A four-digit Swedish municipality code. Preserve leading zeroes."""
+scalar MunicipalityCode
+
+"""An ISO 8601 calendar date without a time or offset."""
+scalar LocalDate
+
+"""An instant with a UTC offset."""
+scalar DateTime
+
+"""A public entity that can be fetched again by its global ID."""
+interface Node {
+  """Opaque identifier that remains stable for the lifetime of the entity."""
+  id: ID!
+}
+
+type Query {
+  """Browse Swedish annual statistics by topic, or compare named measures over time."""
+  sweden: Sweden!
+  """Find statistical concepts by everyday terms or a topic name. Search also matches series labels. No provider identifier is required."""
+  discover(search: String, topic: String, first: Int! = 20, after: String): MeasureConnection
+  """Coverage of the packaged release. Counts refer to metadata or numeric values as indicated."""
+  coverage: Coverage!
+  """Sweden's data portal. Search terms are ANDed. A service link is not a guarantee of open access."""
+  portal(search: String, kind: PortalKind, publisher: String, theme: String, format: String, licence: String, access: String, hasService: Boolean, hasDownload: Boolean, hasData: Boolean, first: Int! = 20, after: String): PortalPage
+  """Look up an exact DCAT identifier without contacting the publisher."""
+  portalResource(uri: String!): PortalRecord
+  """Search annual indicators by name, code, topic, publisher or component. Use selections for exact dimension=code pairs, all of which must match."""
+  indicators(search: String, topic: String, publisher: String, sourceId: String, portalUri: String, year: Int, selections: [String!], first: Int! = 20, after: String): IndicatorPage
+  """One to twenty distinct series in input order. Years are inclusive, from 1950 through 2025."""
+  compare(ids: [String!]!, fromYear: Int!, toYear: Int!): AnnualPanel
+
+  """Look up a county by its two-digit code, including leading zeroes."""
+  countyByCode(code: String!): County
+
+  """Search public datasets by title, description, identifier or publisher."""
+  datasets(search: String, first: Int! = 20, after: String): DatasetConnection
+
+  """Fetch an accessible entity. Return null if it is absent or not visible."""
+  node(id: ID!): Node
+
+  """
+  Find the municipality assigned this code on the given date.
+  validOn affects the lookup only. The returned entity has no implicit date.
+  """
+  municipalityByCode(code: MunicipalityCode!, validOn: LocalDate!): Municipality
+
+  """List municipalities that existed on the date, ordered by code then stable ID."""
+  municipalities(on: LocalDate!, first: Int! = 20, after: String): MunicipalityConnection
+}
+
+"""One legal municipality across time. Its code and name can change."""
+type Municipality implements Node {
+  """Calendar-year movements, 2000–2025. Null outside coverage or lifetime."""
+  populationChange(year: Int!): PopulationChange
+  """Published local income tax percentages, 2003–2026. Null outside coverage."""
+  taxRates(year: Int!): TaxRates
+  """One row per year, ascending and inclusive. Choose 1999–2026."""
+  annualStatistics(fromYear: Int!, toYear: Int!): [AnnualStatistics!]
+
+  id: ID!
+
+  """Administrative details on the date. Null if the municipality did not exist."""
+  profile(on: LocalDate!): MunicipalityProfile
+
+  """
+  Registered residents on the exact date, using the boundary effective that day.
+  A field execution failure returns null with an error. Expected data gaps have a status.
+  """
+  population(on: LocalDate!, group: PopulationGroup! = TOTAL): Population
+}
+
+"""Administrative details for one point in time."""
+type MunicipalityProfile {
+  code: MunicipalityCode!
+  name: String!
+  """The county to which the municipality belonged, if known."""
+  county: County
+}
+
+"""A county with a stable identity across changes of name."""
+type County implements Node {
+  """Two-digit county code in the supported registry."""
+  code: String!
+  """County totals and age bands on 31 December. See method for how the group was measured."""
+  population(on: LocalDate!, group: PopulationGroup! = TOTAL): Population
+  """Annual movements across this county's boundaries, 2000–2025."""
+  populationChange(year: Int!): PopulationChange
+
+  id: ID!
+  """Official name on the specified date, when known."""
+  name(on: LocalDate!): String
+  """Municipalities in this county on the date, ordered by code then stable ID."""
+  municipalities(on: LocalDate!, first: Int! = 20, after: String): MunicipalityConnection
+}
+
+"""Age in completed years on the reference date."""
+enum PopulationGroup {
+  TOTAL
+  AGE_0_17
+  AGE_18_64
+  AGE_65_PLUS
+}
+
+"""A decision about one measure, date, boundary and age group."""
+type Population {
+  """How the selected population count was obtained. Null when no count is available."""
+  method: PopulationMethod
+  referenceDate: LocalDate!
+  group: PopulationGroup!
+  status: PopulationStatus!
+  """Persons. Present only for AVAILABLE. Zero is a valid count."""
+  count: Int
+  """Approved dataset for the selected count. Metadata may be unavailable."""
+  source: Dataset
+  """How the selected count was chosen. Present only for AVAILABLE."""
+  selectionReason: PopulationSelectionReason
+  """Version of the source selection policy used for this result."""
+  ruleVersion: String!
+  """Whether the selected observation exceeds its target age. Null without a selection."""
+  isStale: Boolean
+  """Permitted comparable observations for this decision, in stable source and revision order."""
+  observations(first: Int! = 10, after: String): PopulationObservationConnection
+}
+
+enum PopulationStatus {
+  AVAILABLE
+  CONFLICT
+  NO_OBSERVATION
+  SUPPRESSED
+  UNSUPPORTED_GROUP
+  OUTSIDE_MUNICIPALITY_LIFETIME
+}
+
+enum PopulationSelectionReason {
+  AUTHORITATIVE_SOURCE
+  AGREEMENT
+  ONLY_OBSERVATION
+}
+
+"""One permitted observation for the surrounding population result."""
+type PopulationObservation {
+  count: Int!
+  source: Dataset
+  revision: String
+  retrievedAt: DateTime!
+}
+
+"""An approved catalogue resource. Each revision of the data retains the dataset ID."""
+type Dataset implements Node {
+  """Coverage of the reviewed integration, which may be narrower than the publisher's table."""
+  firstYear: Int!
+  lastYear: Int!
+  description: String!
+  attribution: String!
+  id: ID!
+  title: String!
+  publisherName: String
+  """Original publisher identifier for this dataset."""
+  uri: String!
+  licence: String
+}
+
+type MunicipalityConnection {
+  edges: [MunicipalityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type MunicipalityEdge {
+  cursor: String!
+  node: Municipality!
+}
+
+type PopulationObservationConnection {
+  edges: [PopulationObservationEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PopulationObservationEdge {
+  cursor: String!
+  node: PopulationObservation!
+  """Whether this decision selected the observation. False for every unresolved conflict."""
+  isSelected: Boolean!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+enum PopulationMethod {
+  PUBLISHED
+  SUM_OF_SINGLE_AGES
+}
+
+"""A calendar year for one municipality. Each measure has independent coverage."""
+type AnnualStatistics {
+  year: Int!
+  """Registered residents on 31 December."""
+  population(group: PopulationGroup! = TOTAL): Population
+  populationChange: PopulationChange
+  taxRates: TaxRates
+}
+
+"""SCB's published calendar-year figures in persons. Figures from 2025 are independently disclosure-controlled."""
+type PopulationChange {
+  year: Int!
+  """Published population increase or decrease, including adjustments."""
+  growth: Int!
+  births: Int!
+  deaths: Int!
+  """Published excess of births over deaths."""
+  naturalChange: Int!
+  """All arrivals across the area's boundary, including international arrivals."""
+  inMigration: Int!
+  """All departures across the area's boundary, including international departures."""
+  outMigration: Int!
+  """Arrivals from abroad."""
+  immigration: Int!
+  """Departures to another country."""
+  emigration: Int!
+  netMigration: Int!
+  netInternationalMigration: Int!
+  adjustment: Int!
+  source: Dataset
+  revision: String!
+  retrievedAt: DateTime!
+  isStale: Boolean!
+}
+
+"""Published local income tax rates in percentage points. Missing components remain null."""
+type TaxRates {
+  year: Int!
+  total: Float
+  municipal: Float
+  regional: Float
+  """Kolada indicators in total, municipal and regional order."""
+  sources: [Dataset!]!
+  attribution: String!
+  retrievedAt: DateTime!
+  isStale: Boolean!
+}
+
+type DatasetConnection {
+  edges: [DatasetEdge!]!
+  pageInfo: PageInfo!
+}
+
+type DatasetEdge {
+  cursor: String!
+  node: Dataset!
+}
+
+enum PortalKind { DATASET SERIES SERVICE }
+
+type Coverage {
+  retrieved: LocalDate!
+  source: String!
+  sha256: String!
+  records: Int!
+  datasets: Int!
+  datasetSeries: Int!
+  services: Int!
+  distributions: Int!
+  serviceDistributions: Int!
+  """Distinct public HTTP(S) endpointURL strings on DataService records."""
+  serviceEndpoints: Int!
+  """Distinct public HTTP(S) accessURL strings on service distributions."""
+  serviceAccessUrls: Int!
+  datasetsWithService: Int!
+  missingDistributions: Int!
+  linkedRecords: Int!
+  series: Int!
+  observations: Int!
+  topics: [Facet!]!
+  sources: [AnnualSource!]!
+}
+
+type Facet {
+  value: String!
+  count: Int!
+}
+
+"""Facets count matching records, once per value, showing the 25 most frequent."""
+type PortalPage {
+  """Readable subject headings. Use a value in the theme filter."""
+  subjects: [Facet!]!
+  totalCount: Int!
+  publishers: [Facet!]!
+  themes: [Facet!]!
+  formats: [Facet!]!
+  edges: [PortalEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PortalEdge { cursor: String! node: PortalRecord! }
+
+type PortalRecord {
+  """Readable subject headings from the catalogue and exact statistical links."""
+  subjects: [String!]!
+  """True when this record has annual series available in Pussel."""
+  hasData: Boolean!
+  """Linked statistical concepts. An empty list means the entry is for discovery only."""
+  measures: [Measure!]!
+  uri: String!
+  kind: PortalKind!
+  title: String!
+  titles: [String!]!
+  publisher: String
+  modified: String
+  keywords: [String!]!
+  themes: [String!]!
+  rights: [String!]!
+  landingPages: [String!]!
+  documentation: [String!]!
+  """Explicit endpoint URLs, including distributions and linked services."""
+  endpoints: [String!]!
+  """Referenced service URIs. Use portalResource to look up declared records."""
+  services: [String!]!
+  hasService: Boolean!
+  hasDownload: Boolean!
+  formats: [String!]!
+  licences: [String!]!
+  distributions: [PortalDistribution!]!
+  """Exact links to annual sources in this release. Empty means discovery only."""
+  sourceIds: [String!]!
+}
+
+type PortalDistribution {
+  uri: String!
+  title: String!
+  service: Boolean!
+  services: [String!]!
+  formats: [String!]!
+  licences: [String!]!
+  accessUrls: [String!]!
+  downloads: [String!]!
+  endpoints: [String!]!
+}
+
+type AnnualSource {
+  id: String!
+  title: String!
+  topic: String!
+  publisher: String!
+  provider: String!
+  portalUri: String
+  url: String!
+  sha256: String!
+  updated: String
+  licence: String!
+  method: String!
+  notes: [String!]!
+  seriesCount: Int!
+}
+
+type IndicatorPage {
+  totalCount: Int!
+  topics: [Facet!]!
+  publishers: [Facet!]!
+  edges: [IndicatorEdge!]!
+  pageInfo: PageInfo!
+}
+
+type IndicatorEdge { cursor: String! node: Indicator! }
+
+type AxisValue {
+  dimension: String!
+  code: String!
+  label: String!
+}
+
+type Indicator {
+  axes: [AxisValue!]!
+  id: String!
+  label: String!
+  unit: String!
+  firstYear: Int!
+  lastYear: Int!
+  observationCount: Int!
+  source: AnnualSource!
+  points: [AnnualValue!]!
+}
+
+type AnnualValue {
+  year: Int!
+  value: Float
+  flag: String
+  samples: Int
+}
+
+type AnnualPanel {
+  columns: [Indicator!]!
+  rows: [PanelRow!]!
+}
+
+"""Arrays follow column order. Null means no numeric observation. Consult provider flags and notes."""
+type PanelRow {
+  year: Int!
+  values: [Float]!
+  flags: [String]!
+  samples: [Int]!
+}
+
+"""A subject area in Sweden's annual statistics. Use the field names under sweden for direct queries."""
+type Subject {
+  name: String!
+  description: String!
+  field: String!
+  measureCount: Int!
+  seriesCount: Int!
+}
+
+type MeasureConnection {
+  totalCount: Int!
+  edges: [MeasureEdge!]!
+  pageInfo: PageInfo!
+}
+
+type MeasureEdge { cursor: String! node: Measure! }
+
+"""A statistical concept. Series distinguish units, populations and other dimensions. Search narrows the series returned."""
+type Measure {
+  name: String!
+  description: String!
+  topic: String!
+  """GraphQL field path, starting at sweden."""
+  path: String!
+  firstYear: Int!
+  lastYear: Int!
+  units: [String!]!
+  """Number of matching series before further filters."""
+  seriesCount: Int!
+  """Human-readable dimensions and possible values for these series."""
+  breakdowns: [Breakdown!]!
+  """Apply exact label pairs from breakdowns. All conditions must match. Year requires a numeric value."""
+  series(search: String, filters: [BreakdownFilter!], year: Int, first: Int! = 10, after: String): StatisticalSeriesConnection
+}
+
+input BreakdownFilter {
+  dimension: String!
+  value: String!
+}
+
+type Breakdown {
+  dimension: String!
+  options: [String!]!
+}
+
+type Category {
+  dimension: String!
+  value: String!
+}
+
+type StatisticalSeriesConnection {
+  totalCount: Int!
+  """Choices remaining after applying the filters, across all pages."""
+  breakdowns: [Breakdown!]!
+  edges: [StatisticalSeriesEdge!]!
+  pageInfo: PageInfo!
+}
+
+type StatisticalSeriesEdge { cursor: String! node: StatisticalSeries! }
+
+"""One annual time series. Its definition, unit and categories apply to every observation."""
+type StatisticalSeries {
+  name: String!
+  description: String!
+  """GraphQL shortcut when available. Other series can be selected using categories."""
+  path: String
+  unit: String!
+  categories: [Category!]!
+  firstYear: Int!
+  lastYear: Int!
+  observationCount: Int!
+  source: StatisticalSource!
+  """Most recent numeric observation. Always check its year."""
+  latest: Reading!
+  """Exact year. Returns NO_OBSERVATION for a missing or nonnumeric value."""
+  at(year: Int!): Reading
+  """Inclusive interval with an explicit row for every year. Defaults to the first and last numeric observations."""
+  observations(fromYear: Int, toYear: Int): [Reading!]
+}
+
+type StatisticalSource {
+  publisher: String!
+  title: String!
+  method: String!
+  licence: String!
+  retrieved: LocalDate!
+  updated: String
+  notes: [String!]!
+}
+
+enum ReadingStatus { AVAILABLE NO_OBSERVATION }
+
+"""Annual observation with the reported unit. Missing observations are never filled with zero."""
+type Reading {
+  year: Int!
+  value: Float
+  unit: String!
+  status: ReadingStatus!
+  """Explanation of publisher flags, sampling or a data gap, when known."""
+  note: String
+  """Original quality marker when supplied by the publisher."""
+  flag: String
+  """Number of daily or monthly inputs to a derived average."""
+  samples: Int
+  source: StatisticalSource!
+}
+
+type Sweden {
+  """Available subjects with their field names and coverage."""
+  topics: [Subject!]!
+  """Align named measures by calendar year. Both years are inclusive, from 1950 through 2025."""
+  annual(fromYear: Int!, toYear: Int!): [SwedenYear!]
+  """Electricity generation, consumption, heat and renewable energy."""
+  energy: SwedishEnergy!
+  """Greenhouse gas inventories by sector, gas and accounting boundary."""
+  climate: SwedishClimate!
+  """Air pollution, waste and wastewater treatment."""
+  environment: SwedishEnvironment!
+  """Production, purchasing power, prices, trade and household income."""
+  economy: SwedishEconomy!
+  """Interest rates, currencies, financial institutions and public finances."""
+  finance: SwedishFinance!
+  """Health spending, longevity and self-reported health and living conditions."""
+  health: SwedishHealth!
+  """Employment, unemployment and pay by population group."""
+  work: SwedishWork!
+  """Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate."""
+  transport: SwedishTransport!
+  """Educational attainment and research funding."""
+  education: SwedishEducation!
+  """Crop yields, harvests and organic farming."""
+  agriculture: SwedishAgriculture!
+  """Historical overnight stays at Swedish accommodation establishments."""
+  tourism: SwedishTourism!
+  """Local climate observations at named weather stations."""
+  weather: SwedishWeather!
+  """Student grants, loans and payments. Use published totals to avoid double-counting students."""
+  studentFinance: SwedishStudentFinance!
+}
+
+type SwedishEnergy {
+  """Net electricity generated by wind turbines. Unit — GWh."""
+  windPower: StatisticalSeries!
+  """Net electricity generated by solar installations. Unit — GWh."""
+  solarPower: StatisticalSeries!
+  """Net hydroelectric generation, excluding the separate pumped storage category. Unit — GWh."""
+  hydropower: StatisticalSeries!
+  """Net electricity generated by nuclear power plants. Unit — GWh."""
+  nuclearPower: StatisticalSeries!
+  """Total annual electricity consumption in Sweden. Unit — GWh."""
+  electricityConsumption: StatisticalSeries!
+  """Renewable share of gross final energy consumption across all sectors. Unit — %."""
+  renewableShare: StatisticalSeries!
+  """Renewable energy share in the electricity sector. Unit — %."""
+  renewableElectricityShare: StatisticalSeries!
+  """Final energy consumption per resident in tonnes of oil equivalent. Unit — Tonnes of oil equivalent (TOE) per capita."""
+  energyUsePerPerson: StatisticalSeries!
+  """Gross output, net output and own use by generation technology. Supply also includes imports. Choose net output when comparing technologies."""
+  electricitySupply: Measure!
+  """Annual electricity use by activity. Separate exports and losses from final use."""
+  electricityUse: Measure!
+  """Plant count, installed capacity or generation in Sweden and its four electricity bidding zones. Capacity is measured in MW and output in GWh."""
+  powerPlants: Measure!
+  """Energy content of fuels used for electricity production by fuel and plant type, in terajoules."""
+  generationFuels: Measure!
+  """Grid prices on 1 January excluding taxes, by customer category and weighting, in öre per kWh."""
+  electricityGridPrices: Measure!
+  """Public, private and bus filling stations for gas-powered vehicles."""
+  vehicleGasStations: Measure!
+  """Natural gas and biomethane supplied to filling stations, in thousands of normal cubic metres."""
+  vehicleGasDeliveries: Measure!
+  """Heat delivered and customer subscriptions by type of user. Subscription counts are in thousands."""
+  districtHeating: Measure!
+  """Energy used by final consumers, as a total, per person or relative to 2005."""
+  finalEnergyUse: Measure!
+  """Renewables as a percentage of gross final energy consumption, overall and by sector. The sector denominators differ."""
+  renewableEnergy: Measure!
+}
+
+type SwedishClimate {
+  """Excludes international transport, land use, land-use change and forestry. Unit — kt CO₂e."""
+  greenhouseGasEmissions: StatisticalSeries!
+  """Domestic net emissions per person including land use and forestry, excluding memo items. Unit — Tonnes per capita."""
+  netEmissionsPerPerson: StatisticalSeries!
+  """Total greenhouse gases from industry. Unit — kt CO₂e."""
+  industryEmissions: StatisticalSeries!
+  """Greenhouse gases from agriculture. Unit — kt CO₂e."""
+  agriculturalEmissions: StatisticalSeries!
+  """Greenhouse gases from waste management. Unit — kt CO₂e."""
+  wasteSectorEmissions: StatisticalSeries!
+  """Annual net greenhouse gas balance. Negative figures indicate removals. Unit — kt CO₂e."""
+  landUseBalance: StatisticalSeries!
+  """Greenhouse gases from electricity generation and district heating. Unit — kt CO₂e."""
+  powerAndHeatEmissions: StatisticalSeries!
+  """Swedish greenhouse gas totals and sectors. National totals differ in their treatment of land use, forestry and international transport."""
+  emissionsInventory: Measure!
+  """Emissions from travel and freight within Sweden by mode, fuel and gas. Includes modes other than cars."""
+  domesticTransport: Measure!
+  """Greenhouse gases from power and district heating, by fuel and process."""
+  powerAndHeat: Measure!
+  """Industry inventory by gas and production activity. Parent industry totals include the more detailed rows."""
+  industrialEmissions: Measure!
+  """Agricultural emissions by gas and process, including livestock and soils."""
+  farmEmissions: Measure!
+  """International aviation and shipping shown separately from domestic transport."""
+  internationalTransport: Measure!
+  """Greenhouse gases from waste management by process."""
+  wasteEmissions: Measure!
+  """Direct greenhouse gases from heating homes and other premises."""
+  buildingHeat: Measure!
+  """Emissions and removals from land use, land-use change and forestry. Negative values represent net removals."""
+  landUse: Measure!
+  """European reporting series for Sweden, with distinct scopes, per-person measures and a 1990 index."""
+  netEmissions: Measure!
+}
+
+type SwedishEnvironment {
+  """National total excluding international transport. Unit — tonnes."""
+  nitrogenOxideEmissions: StatisticalSeries!
+  """Population connected to at least secondary wastewater treatment. Unit — %."""
+  wastewaterTreatmentShare: StatisticalSeries!
+  """Mass of each pollutant by sector and national boundary. Units vary by pollutant."""
+  airPollution: Measure!
+  """Mass of emissions by industrial process and air pollutant."""
+  industrialPollution: Measure!
+  """Hazardous and non-hazardous waste by economic activity and material. Published every other year."""
+  waste: Measure!
+  """Environmental accounts grouped by economic activity and substance. These have a different boundary from the territorial inventory."""
+  emissionsAccounts: Measure!
+  """Air pollutants and greenhouse gases from burning peat. Check the unit for each substance."""
+  peat: Measure!
+  """Percentage of the population connected to at least secondary wastewater treatment."""
+  wastewater: Measure!
+}
+
+type SwedishEconomy {
+  """Gross domestic product at market prices in current SEK millions. Unit — SEK million."""
+  gdp: StatisticalSeries!
+  """Annual percentage change in the volume of GDP at market prices. Unit — %."""
+  realGdpGrowth: StatisticalSeries!
+  """GDP per capita at constant 2020 prices in Swedish kronor. Unit — SEK."""
+  realGdpPerPerson: StatisticalSeries!
+  """Average CPI level, 2020 equals 100. This is an index, not its percentage change. Unit — index (2020 = 100)."""
+  consumerPriceIndex: StatisticalSeries!
+  """Income of the top fifth divided by income of the bottom fifth. Unit — Ratio."""
+  incomeQuintileRatio: StatisticalSeries!
+  """Detailed household, government, investment and trade components of gross domestic product. Select price basis or annual change."""
+  nationalAccounts: Measure!
+  """Aggregate GDP and expenditure components at current or constant prices, with changes in price and volume."""
+  economicOutput: Measure!
+  """GDP per capita at current prices or constant 2020 prices, in Swedish kronor."""
+  incomePerPerson: Measure!
+  """Average CPI level during the year, with 2020 equal to 100. The index level is distinct from the annual inflation rate."""
+  consumerPrices: Measure!
+  """Exports, imports and net current account flows by partner group in billions of SEK."""
+  currentAccount: Measure!
+  """Building cost index including wage drift by building type and cost item. Check VAT treatment."""
+  buildingCosts: Measure!
+  """Chain-linked euros per person at 2020 prices or annual percentage growth in real GDP per person."""
+  realOutputPerPerson: Measure!
+  """Ratio of income received by the highest-income fifth to that of the lowest-income fifth."""
+  incomeInequality: Measure!
+}
+
+type SwedishFinance {
+  """Annual mean of observed daily Swedish policy rates. Unit — %."""
+  policyRate: StatisticalSeries!
+  """Mean SEK price of one euro across reported days. Unit — SEK/EUR."""
+  kronorPerEuro: StatisticalSeries!
+  """Mean SEK price of one US dollar across reported days. Unit — SEK/USD."""
+  kronorPerDollar: StatisticalSeries!
+  """Mean SEK price of one Norwegian krone across reported days. Unit — SEK/NOK."""
+  kronorPerNorwegianKrone: StatisticalSeries!
+  """Consolidated general government gross debt as a share of GDP. Unit — % of GDP."""
+  debtShareOfGdp: StatisticalSeries!
+  """Total tax revenues as a percentage of GDP. Unit — %."""
+  taxShareOfGdp: StatisticalSeries!
+  """Assets, liabilities and other balance sheet items by institution type, in millions of SEK."""
+  balanceSheets: Measure!
+  """Annual income and expenditure by institution type and accounting item, in millions of SEK."""
+  incomeStatements: Measure!
+  """Tax revenues by type in millions of SEK, and total tax revenue as a percentage of GDP."""
+  taxation: Measure!
+  """Spending, receipts and benefits by social protection function as percentages of GDP. Cash and in-kind benefits are components."""
+  socialProtection: Measure!
+  """Consolidated general government debt as a percentage of gross domestic product."""
+  publicDebt: Measure!
+  """Mean of the published daily Swedish central bank policy rates over the year. Each reported day has equal weight."""
+  interestRates: Measure!
+  """Swedish kronor per unit of foreign currency, averaged over reported days of a year."""
+  exchangeRates: Measure!
+}
+
+type SwedishHealth {
+  """Expected years of life at birth for both sexes combined. Unit — years."""
+  lifeExpectancy: StatisticalSeries!
+  """Medical care and health spending as a percentage of GDP. Unit — %."""
+  healthSpendingShare: StatisticalSeries!
+  """People aged 16–84 reporting good or very good health in survey years. Unit — %."""
+  goodHealthShare: StatisticalSeries!
+  """People aged 16–84 reporting at least 150 minutes of weekly activity in survey years. Unit — %."""
+  physicallyActiveShare: StatisticalSeries!
+  """People aged 16–84 reporting stress in survey years. Unit — %."""
+  stressShare: StatisticalSeries!
+  """Spending on health services by function, in millions of SEK. Broad categories include subcategories."""
+  careSpending: Measure!
+  """Total health expenditures and GDP in millions of SEK, with the health share expressed as a percentage."""
+  healthAccounts: Measure!
+  """Expected years of life at birth under current age-specific mortality rates, all sexes combined."""
+  longevity: Measure!
+  """Age-standardised deaths due to assault by sex, per 100,000 people."""
+  homicide: Measure!
+  """Reported risk drinking and abstinence. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  alcohol: Measure!
+  """Reported general health and satisfaction with sex life. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  generalHealth: Measure!
+  """Reported worry about losing work. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  jobSecurity: Measure!
+  """Weight categories from reported height and weight, including obesity. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  bodyMass: Measure!
+  """Reported financial crises and ability to cover unexpected expenses. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  financialStress: Measure!
+  """Reported frequency of eating fruit, berries or vegetables. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  fruitAndVegetables: Measure!
+  """Reported activity minutes per week and sitting time per day. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  physicalActivity: Measure!
+  """Reported wellbeing, stress, sleep problems, anxiety and related symptoms. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  mentalHealth: Measure!
+  """Reported pain by affected area and severity. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  pain: Measure!
+  """Reported loneliness, safety, trust and availability of support. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  socialConnections: Measure!
+  """Perceived dental health and barriers to receiving dental care. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  dentalHealth: Measure!
+  """Reported effects of traffic noise on sleep and everyday activities. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  trafficNoise: Measure!
+  """Reported frequency of spending time outdoors. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  timeOutdoors: Measure!
+  """Reported frequency of eating fish or shellfish. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  seafood: Measure!
+  """Reported asthma, allergies, high blood pressure and other health problems. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  illness: Measure!
+  """Reported smoking and use of snus and other nicotine products. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  tobacco: Measure!
+  """Reported frequency of consuming sweetened beverages. National survey by age and sex. Estimates and confidence limits are percentages. Response counts are separate."""
+  sweetenedDrinks: Measure!
+}
+
+type SwedishWork {
+  """Share of the labour force aged 15–74 unemployed in the Swedish labour force survey. Unit — %."""
+  unemploymentRate: StatisticalSeries!
+  """Employed share of the population aged 20–64. Unit — %."""
+  employmentRate: StatisticalSeries!
+  """Male minus female employment rate, ages 20–64. Unit — percentage points."""
+  genderEmploymentGap: StatisticalSeries!
+  """Women’s salary as a percentage of men’s salary, all occupations without standard weighting. Unit — %."""
+  womensRelativePay: StatisticalSeries!
+  """Labour force survey estimates for people aged 15–74 and subgroups. Counts in thousands, percentages and margins of error are separate."""
+  unemployment: Measure!
+  """People aged 15–24 outside employment, education and training, by previous work experience. Distinguish levels from changes."""
+  youthOutsideWorkAndStudy: Measure!
+  """Unemployed people aged 15–74 in thousands by duration, education and sex."""
+  unemploymentDuration: Measure!
+  """Women’s salary as a percentage of men’s salary by occupation, with and without standard weighting."""
+  relativePay: Measure!
+  """Swedish unemployment as a percentage of the labour force aged 15–74 in the European labour force statistics."""
+  harmonisedUnemployment: Measure!
+  """Employed people as a share of the population aged 20–64."""
+  employment: Measure!
+  """Difference between male and female employment rates for people aged 20–64, in percentage points."""
+  employmentGap: Measure!
+}
+
+type SwedishTransport {
+  """Count of passenger cars in use in Sweden. Unit — count."""
+  passengerCarsInUse: StatisticalSeries!
+  """Count of buses in use. Unit — count."""
+  busesInUse: StatisticalSeries!
+  """Count of motorcycles in use. Unit — count."""
+  motorcyclesInUse: StatisticalSeries!
+  """All domestic modes combined, including freight. Do not treat this as passenger car emissions. Unit — kt CO₂e."""
+  domesticEmissions: StatisticalSeries!
+  """Domestic greenhouse gas emissions from cars across all fuels. Unit — kt CO₂e."""
+  carEmissions: StatisticalSeries!
+  """Renewables as a percentage of final energy in transport under European reporting rules. Unit — %."""
+  renewableShare: StatisticalSeries!
+  """People killed in road traffic across all road types. Unit — count."""
+  roadDeaths: StatisticalSeries!
+  """Vehicles in use in Sweden by type. Counts describe the stock of vehicles and exclude distance travelled."""
+  vehiclesInUse: Measure!
+  """Passenger cars by owner category. Two published measures use cars per thousand residents."""
+  carOwnership: Measure!
+  """Fatalities by road type, expressed as deaths or deaths per 100,000 people."""
+  roadSafety: Measure!
+}
+
+type SwedishEducation {
+  """People aged 25–34 with tertiary education as a share of all people in that age range. Unit — %."""
+  tertiaryEducationShare: StatisticalSeries!
+  """Domestic research and development expenditure as a percentage of GDP, all sectors. Unit — % of GDP."""
+  researchShareOfGdp: StatisticalSeries!
+  """Total government budget allocations for research and development across ministries. Unit — SEK million."""
+  researchBudget: StatisticalSeries!
+  """Government funding allocations by ministry and research objective in millions of SEK. Budget allocations differ from realised spending."""
+  researchBudgets: Measure!
+  """People aged 25–34 who completed tertiary education, as a percentage of this age group."""
+  attainment: Measure!
+  """Research expenditure as a percentage of GDP by performing sector."""
+  researchSpending: Measure!
+}
+
+type SwedishAgriculture {
+  """Fully converted and converting area as a share of utilised agricultural area excluding kitchen gardens. Unit — %."""
+  organicShare: StatisticalSeries!
+  """Harvest of winter wheat per hectare. Unit — kg per hectare."""
+  winterWheatYield: StatisticalSeries!
+  """National yield per hectare, total harvest and corresponding standard errors by crop. Standard errors are percentages."""
+  harvests: Measure!
+  """Share of utilised agricultural area farmed organically or undergoing conversion, excluding kitchen gardens."""
+  organicFarming: Measure!
+}
+
+type SwedishTourism {
+  """Overnight stays at hotels in Sweden from all countries of residence. Unit — count."""
+  hotelNights: StatisticalSeries!
+  """Nights at campsites from all countries of residence. Unit — count."""
+  campingNights: StatisticalSeries!
+  """Overnight stays by accommodation type and country of residence. Counts are nights, so a guest can contribute multiple nights."""
+  overnightStays: Measure!
+}
+
+type SwedishWeather {
+  """Average of 12 monthly temperatures at Abisko Aut, a single station. Unit — °C."""
+  abiskoTemperature: StatisticalSeries!
+  """Average of 12 monthly temperatures at Göteborg A, a single station. Unit — °C."""
+  gothenburgTemperature: StatisticalSeries!
+  """Average of 12 monthly temperatures at Stockholm-Observatoriekullen, a single station. Unit — °C."""
+  stockholmTemperature: StatisticalSeries!
+  """Mean of twelve monthly mean temperatures at a single station. A missing month excludes the year. These are local observations."""
+  airTemperature: Measure!
+}
+
+type SwedishStudentFinance {
+  """People receiving student grants or loans for study in Sweden. Uses the published total across support types. Unit — persons."""
+  studentAidRecipients: StatisticalSeries!
+  """Total grants and loans paid for study in Sweden, in millions of kronor. Unit — SEK million."""
+  studentAidPayments: StatisticalSeries!
+  """People receiving transition study support across school types and education levels. Unit — persons."""
+  transitionSupportRecipients: StatisticalSeries!
+  """People receiving support for career changes and amounts paid, by school and education level."""
+  transitionSupport: Measure!
+  """School study aid recipients and payments by school type, age and sex."""
+  schoolAid: Measure!
+  """School study aid recipients studying abroad by world region and sex."""
+  schoolAidAbroad: Measure!
+  """Domestic student aid by type of support, school and education level. Select recipients or payments."""
+  studentAid: Measure!
+  """Student aid recipients and payments in Sweden by study pace and grant level."""
+  aidByGrantLevel: Measure!
+  """Student aid recipients and payments in Sweden by education level and study pace."""
+  aidByStudyPace: Measure!
+}
+
+type SwedenYear {
+  year: Int!
+  """Electricity generation, consumption, heat and renewable energy."""
+  energy: SwedishEnergyYear!
+  """Greenhouse gas inventories by sector, gas and accounting boundary."""
+  climate: SwedishClimateYear!
+  """Air pollution, waste and wastewater treatment."""
+  environment: SwedishEnvironmentYear!
+  """Production, purchasing power, prices, trade and household income."""
+  economy: SwedishEconomyYear!
+  """Interest rates, currencies, financial institutions and public finances."""
+  finance: SwedishFinanceYear!
+  """Health spending, longevity and self-reported health and living conditions."""
+  health: SwedishHealthYear!
+  """Employment, unemployment and pay by population group."""
+  work: SwedishWorkYear!
+  """Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate."""
+  transport: SwedishTransportYear!
+  """Educational attainment and research funding."""
+  education: SwedishEducationYear!
+  """Crop yields, harvests and organic farming."""
+  agriculture: SwedishAgricultureYear!
+  """Historical overnight stays at Swedish accommodation establishments."""
+  tourism: SwedishTourismYear!
+  """Local climate observations at named weather stations."""
+  weather: SwedishWeatherYear!
+  """Student grants, loans and payments. Use published totals to avoid double-counting students."""
+  studentFinance: SwedishStudentFinanceYear!
+}
+
+type SwedishEnergyYear {
+  """Net electricity generated by wind turbines. Unit — GWh."""
+  windPower: Reading!
+  """Net electricity generated by solar installations. Unit — GWh."""
+  solarPower: Reading!
+  """Net hydroelectric generation, excluding the separate pumped storage category. Unit — GWh."""
+  hydropower: Reading!
+  """Net electricity generated by nuclear power plants. Unit — GWh."""
+  nuclearPower: Reading!
+  """Total annual electricity consumption in Sweden. Unit — GWh."""
+  electricityConsumption: Reading!
+  """Renewable share of gross final energy consumption across all sectors. Unit — %."""
+  renewableShare: Reading!
+  """Renewable energy share in the electricity sector. Unit — %."""
+  renewableElectricityShare: Reading!
+  """Final energy consumption per resident in tonnes of oil equivalent. Unit — Tonnes of oil equivalent (TOE) per capita."""
+  energyUsePerPerson: Reading!
+}
+
+type SwedishClimateYear {
+  """Excludes international transport, land use, land-use change and forestry. Unit — kt CO₂e."""
+  greenhouseGasEmissions: Reading!
+  """Domestic net emissions per person including land use and forestry, excluding memo items. Unit — Tonnes per capita."""
+  netEmissionsPerPerson: Reading!
+  """Total greenhouse gases from industry. Unit — kt CO₂e."""
+  industryEmissions: Reading!
+  """Greenhouse gases from agriculture. Unit — kt CO₂e."""
+  agriculturalEmissions: Reading!
+  """Greenhouse gases from waste management. Unit — kt CO₂e."""
+  wasteSectorEmissions: Reading!
+  """Annual net greenhouse gas balance. Negative figures indicate removals. Unit — kt CO₂e."""
+  landUseBalance: Reading!
+  """Greenhouse gases from electricity generation and district heating. Unit — kt CO₂e."""
+  powerAndHeatEmissions: Reading!
+}
+
+type SwedishEnvironmentYear {
+  """National total excluding international transport. Unit — tonnes."""
+  nitrogenOxideEmissions: Reading!
+  """Population connected to at least secondary wastewater treatment. Unit — %."""
+  wastewaterTreatmentShare: Reading!
+}
+
+type SwedishEconomyYear {
+  """Gross domestic product at market prices in current SEK millions. Unit — SEK million."""
+  gdp: Reading!
+  """Annual percentage change in the volume of GDP at market prices. Unit — %."""
+  realGdpGrowth: Reading!
+  """GDP per capita at constant 2020 prices in Swedish kronor. Unit — SEK."""
+  realGdpPerPerson: Reading!
+  """Average CPI level, 2020 equals 100. This is an index, not its percentage change. Unit — index (2020 = 100)."""
+  consumerPriceIndex: Reading!
+  """Income of the top fifth divided by income of the bottom fifth. Unit — Ratio."""
+  incomeQuintileRatio: Reading!
+}
+
+type SwedishFinanceYear {
+  """Annual mean of observed daily Swedish policy rates. Unit — %."""
+  policyRate: Reading!
+  """Mean SEK price of one euro across reported days. Unit — SEK/EUR."""
+  kronorPerEuro: Reading!
+  """Mean SEK price of one US dollar across reported days. Unit — SEK/USD."""
+  kronorPerDollar: Reading!
+  """Mean SEK price of one Norwegian krone across reported days. Unit — SEK/NOK."""
+  kronorPerNorwegianKrone: Reading!
+  """Consolidated general government gross debt as a share of GDP. Unit — % of GDP."""
+  debtShareOfGdp: Reading!
+  """Total tax revenues as a percentage of GDP. Unit — %."""
+  taxShareOfGdp: Reading!
+}
+
+type SwedishHealthYear {
+  """Expected years of life at birth for both sexes combined. Unit — years."""
+  lifeExpectancy: Reading!
+  """Medical care and health spending as a percentage of GDP. Unit — %."""
+  healthSpendingShare: Reading!
+  """People aged 16–84 reporting good or very good health in survey years. Unit — %."""
+  goodHealthShare: Reading!
+  """People aged 16–84 reporting at least 150 minutes of weekly activity in survey years. Unit — %."""
+  physicallyActiveShare: Reading!
+  """People aged 16–84 reporting stress in survey years. Unit — %."""
+  stressShare: Reading!
+}
+
+type SwedishWorkYear {
+  """Share of the labour force aged 15–74 unemployed in the Swedish labour force survey. Unit — %."""
+  unemploymentRate: Reading!
+  """Employed share of the population aged 20–64. Unit — %."""
+  employmentRate: Reading!
+  """Male minus female employment rate, ages 20–64. Unit — percentage points."""
+  genderEmploymentGap: Reading!
+  """Women’s salary as a percentage of men’s salary, all occupations without standard weighting. Unit — %."""
+  womensRelativePay: Reading!
+}
+
+type SwedishTransportYear {
+  """Count of passenger cars in use in Sweden. Unit — count."""
+  passengerCarsInUse: Reading!
+  """Count of buses in use. Unit — count."""
+  busesInUse: Reading!
+  """Count of motorcycles in use. Unit — count."""
+  motorcyclesInUse: Reading!
+  """All domestic modes combined, including freight. Do not treat this as passenger car emissions. Unit — kt CO₂e."""
+  domesticEmissions: Reading!
+  """Domestic greenhouse gas emissions from cars across all fuels. Unit — kt CO₂e."""
+  carEmissions: Reading!
+  """Renewables as a percentage of final energy in transport under European reporting rules. Unit — %."""
+  renewableShare: Reading!
+  """People killed in road traffic across all road types. Unit — count."""
+  roadDeaths: Reading!
+}
+
+type SwedishEducationYear {
+  """People aged 25–34 with tertiary education as a share of all people in that age range. Unit — %."""
+  tertiaryEducationShare: Reading!
+  """Domestic research and development expenditure as a percentage of GDP, all sectors. Unit — % of GDP."""
+  researchShareOfGdp: Reading!
+  """Total government budget allocations for research and development across ministries. Unit — SEK million."""
+  researchBudget: Reading!
+}
+
+type SwedishAgricultureYear {
+  """Fully converted and converting area as a share of utilised agricultural area excluding kitchen gardens. Unit — %."""
+  organicShare: Reading!
+  """Harvest of winter wheat per hectare. Unit — kg per hectare."""
+  winterWheatYield: Reading!
+}
+
+type SwedishTourismYear {
+  """Overnight stays at hotels in Sweden from all countries of residence. Unit — count."""
+  hotelNights: Reading!
+  """Nights at campsites from all countries of residence. Unit — count."""
+  campingNights: Reading!
+}
+
+type SwedishWeatherYear {
+  """Average of 12 monthly temperatures at Abisko Aut, a single station. Unit — °C."""
+  abiskoTemperature: Reading!
+  """Average of 12 monthly temperatures at Göteborg A, a single station. Unit — °C."""
+  gothenburgTemperature: Reading!
+  """Average of 12 monthly temperatures at Stockholm-Observatoriekullen, a single station. Unit — °C."""
+  stockholmTemperature: Reading!
+}
+
+type SwedishStudentFinanceYear {
+  """People receiving student grants or loans for study in Sweden. Uses the published total across support types. Unit — persons."""
+  studentAidRecipients: Reading!
+  """Total grants and loans paid for study in Sweden, in millions of kronor. Unit — SEK million."""
+  studentAidPayments: Reading!
+  """People receiving transition study support across school types and education levels. Unit — persons."""
+  transitionSupportRecipients: Reading!
+}

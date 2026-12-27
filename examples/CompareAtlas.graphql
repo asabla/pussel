@@ -1,0 +1,15 @@
+# Discover the available age and sex categories before changing the employment filter.
+query EducationAndWork {
+  sweden {
+    compare(fromYear: 2017, toYear: 2025, series: [
+      {named: DIPLOMAS_IN_THREE_YEARS}
+      {work: {employmentByAge: {age: "20–24", sex: "All"}}}
+      {named: REGISTERED_YOUTH_UNEMPLOYMENT}
+      {named: ASSISTANCE_PEOPLE}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status source { publisher } } }
+    }
+  }
+}

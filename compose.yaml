@@ -1,0 +1,38 @@
+name: pussel
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pussel
+      POSTGRES_PASSWORD: ${PUSSEL_DB_PASSWORD:-pussel-local}
+      POSTGRES_DB: pussel
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pussel -d pussel"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    command: ["serve"]
+    environment: &environment
+      PUSSEL_DB_HOST: db
+      PUSSEL_DB_PASSWORD: ${PUSSEL_DB_PASSWORD:-pussel-local}
+      ASPNETCORE_URLS: http://0.0.0.0:3000
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+  worker:
+    build: .
+    command: ["worker"]
+    environment: *environment
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database:

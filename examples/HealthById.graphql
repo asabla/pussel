@@ -1,0 +1,11 @@
+# Find total survey estimates for people aged 16–84, in the public health survey.
+query Health {
+  indicators(
+    sourceId: "FOHM-hlv1allmaald"
+    selections: ["Ålder=30", "Kön=00", "Andel och konfidensintervall=01"]
+    year: 2024
+  ) {
+    totalCount
+    edges { node { id label unit axes { dimension code label } points { year value flag } } }
+  }
+}

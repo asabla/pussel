@@ -1,0 +1,49 @@
+[settings]
+idiomatic_version_file_enable_tools = ["dotnet"]
+
+[tasks.restore]
+run = "dotnet restore tests/Pussel.Tests.csproj"
+
+[tasks.db]
+run = "docker compose up -d --wait db"
+
+[tasks.build]
+depends = ["restore"]
+run = "dotnet build --no-restore"
+
+[tasks.api]
+depends = ["db", "build"]
+run = "dotnet run --no-build -- serve"
+
+[tasks.worker]
+depends = ["db", "build"]
+run = "dotnet run --no-build -- worker"
+
+[tasks.dev]
+depends = ["api", "worker"]
+
+[tasks.test]
+depends = ["db", "restore"]
+run = "dotnet test tests --no-restore"
+
+[tasks.bulk]
+depends = ["db", "build"]
+run = "dotnet run --no-build -- bulk"
+
+[tasks.status]
+depends = ["build"]
+run = "dotnet run --no-build -- status"
+
+[tasks.architecture]
+run = [
+  "python3 tests/test_projection.py",
+  "python3 tests/test_architecture.py"
+]
+
+[tasks.package]
+depends = ["test", "architecture"]
+run = [
+  "dotnet publish -c Release --no-restore -p:UseAppHost=false -o dist/publish",
+  "cp Dockerfile.runtime dist/Dockerfile",
+  "cp compose.yaml README.md providers.example.json dist/"
+]

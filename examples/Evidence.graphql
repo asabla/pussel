@@ -1,0 +1,22 @@
+query Evidence {
+  sweden {
+    climate {
+      emissions(year: 2025) {
+        domesticTransport {
+          value unit status reason ruleVersion
+          source { publisher }
+          evidence {
+            isSelected
+            observation { value revision source { title } mirrors { title } }
+          }
+        }
+      }
+    }
+    education {
+      learning(year: 2024) {
+        researchBudget { value unit }
+        studentSupport { payments { value unit } recipients { value unit } }
+      }
+    }
+  }
+}

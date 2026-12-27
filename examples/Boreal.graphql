@@ -1,0 +1,31 @@
+# National coverage and survey estimates have different populations.
+query AccessAndHealth {
+  sweden {
+    connectivity {
+      broadband(year: 2025) {
+        national { ...IndicatorValue }
+        sparse { ...IndicatorValue }
+        dense { ...IndicatorValue }
+        fibre { ...IndicatorValue }
+      }
+    }
+    healthEquity {
+      incomeGradient(year: 2024) {
+        lowest { ...IndicatorValue }
+        highest { ...IndicatorValue }
+        lowestResponses { ...IndicatorValue }
+        highestResponses { ...IndicatorValue }
+      }
+    }
+    migration {
+      flows(year: 2025) {
+        arrivals { ...IndicatorValue }
+        departures { ...IndicatorValue }
+        net { ...IndicatorValue }
+      }
+    }
+  }
+}
+fragment IndicatorValue on AnnualFact {
+  year value unit status source { publisher }
+}

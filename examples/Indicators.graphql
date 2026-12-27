@@ -1,0 +1,12 @@
+query Indicators($after: String) {
+  indicators(search: "wind", topic: "Energy", year: 2025, first: 10, after: $after) {
+    totalCount
+    edges {
+      node {
+        id label unit firstYear lastYear observationCount
+        source { title publisher url portalUri method notes }
+      }
+    }
+    pageInfo { endCursor hasNextPage }
+  }
+}

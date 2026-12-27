@@ -1,0 +1,26 @@
+# Type inside the series list for autocomplete.
+# Copy any selector from findSeries into the list to compare it.
+query Compare {
+  sweden {
+    findSeries(search: "wind power", first: 3) {
+      edges { node { name selector unit } }
+    }
+    compare(
+      series: [
+        {named: WIND_POWER}
+        {named: SOLAR_POWER}
+        {named: RENEWABLE_ELECTRICITY_SHARE}
+      ]
+      fromYear: 2020
+      toYear: 2024
+    ) {
+      latestCommonYear
+      columns {
+        series { name unit source { publisher } }
+        change { difference unit status note }
+        missingYears
+      }
+      rows { year readings { value unit status } }
+    }
+  }
+}

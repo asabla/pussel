@@ -1,0 +1,22 @@
+# Columns are in the same order as the IDs in compare.
+query Sweden {
+  coverage {
+    records datasets services serviceAccessUrls series observations
+  }
+  portal(search: "electricity", hasData: true, first: 3) {
+    totalCount
+    edges { node { title publisher sourceIds } }
+  }
+  compare(
+    ids: [
+      "TAB1278:10:TK1001AC"
+      "TAB1733:CO2-ekv.:8.0:0:000006UH"
+      "sdg_07_40:REN_TRA:PC"
+    ]
+    fromYear: 2015
+    toYear: 2025
+  ) {
+    columns { label unit source { publisher title } }
+    rows { year values flags }
+  }
+}

@@ -1,0 +1,16 @@
+# Check commonYears and status before comparing the two grade measures.
+# National averages cannot explain differences between individual pupils.
+query EducationAndLivingConditions {
+  sweden {
+    compare(fromYear: 2016, toYear: 2025, series: [
+      {named: GRADE_NINE_MATH_POINTS}
+      {named: GRADE_NINE_MATH_TEST}
+      {named: CHILDREN_WITH_LOW_INCOME}
+      {named: POVERTY_RISK}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status source { publisher } } }
+    }
+  }
+}

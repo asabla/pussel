@@ -1,0 +1,27 @@
+# Check the year, unit and publisher for each series.
+query LivingConditionsAndServices {
+  sweden {
+    householdEconomy { povertyRisk { ...Recent } medianDisposableIncome { ...Recent } }
+    childhood { childrenWithAssistance { ...Recent } }
+    pensions { closingRights { ...Recent } }
+    hospitalCare { meanStay { ...Recent } }
+    education { gradeNineMathTest { ...Recent } }
+    recreationalFishing { fishers { ...Recent } }
+    agriculture { irrigationWater { ...Recent } }
+    researchFunding { grantApprovalRate { ...Recent } innovationCalls { ...Recent } }
+    publicAdministration { electronicInvoices { ...Recent } }
+    energy {
+      prices(year: 2024) {
+        north { value unit }
+        northCoverage { value unit }
+        south { value unit }
+        southCoverage { value unit }
+      }
+    }
+  }
+}
+
+fragment Recent on StatisticalSeries {
+  name
+  latest { year value unit source { publisher } }
+}

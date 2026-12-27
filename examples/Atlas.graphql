@@ -1,0 +1,21 @@
+# Each field uses its latest available year. Check the year before comparing.
+query AcrossSweden {
+  sweden {
+    publicSafety { ambulanceMinutes { ...Recent } }
+    elderCare { homeHelpSatisfaction { ...Recent } }
+    socialAssistance { assistancePeople { ...Recent } }
+    health { strokeIncidence { ...Recent } }
+    work { youthEmployment { ...Recent } }
+    business { businessTurnover { ...Recent } }
+    civilSociety { organisationCount { ...Recent } }
+    taxation { taxableIncome { ...Recent } }
+    tourism { hotelNights { ...Recent } }
+    environment { buildingEmissions { ...Recent } }
+    water { coastalNitrogen { ...Recent } }
+  }
+}
+
+fragment Recent on StatisticalSeries {
+  name
+  latest { year value unit source { publisher } }
+}

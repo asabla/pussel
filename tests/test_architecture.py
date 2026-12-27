@@ -1,0 +1,107 @@
+"""Offline gate for vocabulary, contract ownership and equivalent-source onboarding."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'tools'))
+import semantics
+
+
+class Architecture(unittest.TestCase):
+    def test_domain_files_do_not_name_inputs(self):
+        names=[root/'tools'/f for f in ('concepts.txt','headlines.txt','named.json')]+[root/'Data/domain-model.json']
+        for f in names:
+            self.assertNotRegex(f.read_text(),r'TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|https?://')
+        with gzip.open(root/'Data/semantics.json.gz') as f:
+            metadata=json.load(f)
+        groups=[g['field'] for t in metadata['topics'] for g in t['groups']]
+        concepts=json.loads(names[-1].read_text())
+        self.assertCountEqual([k for c in concepts for k in c['measures']],groups)
+        self.assertEqual(len(set(groups)),len(groups))
+        self.assertSetEqual({t['field'] for t in metadata['topics']},{c['owner'] for c in concepts})
+
+    def test_classified_inputs_have_one_group_and_a_licensed_portal_dataset(self):
+        with gzip.open(root/'Data/national.json.gz') as f:
+            release=json.load(f)
+        with gzip.open(root/'Data/semantics.json.gz') as f:
+            metadata=json.load(f)
+        records={r['uri']:r for r in release['records']}
+        sources={s['id']:s for s in release['sources']}
+        groups={g['field']:g for t in metadata['topics'] for g in t['groups']}
+        linked=set()
+        for field,spec in semantics.MAPPINGS.items():
+            group=groups[field]
+            self.assertEqual(group['dimensions'],spec['dimensions'])
+            self.assertCountEqual(group['inputs'],spec['sources'])
+            for key in group['inputs']:
+                source=sources[key]
+                record=records[source['portalUri']]
+                self.assertEqual(record['kind'],'DATASET')
+                by = source['provider'] in ('Kolada','FK','Boverket','Svk','PTS')
+                self.assertEqual(source['licence'], 'CC BY 4.0' if by else 'CC0 1.0')
+                licence = 'licenses/by/4.0/' if by else 'publicdomain/zero/'
+                self.assertTrue(any(licence in link for link in record['licences']))
+                if by:
+                    self.assertEqual(source['publisher'], record['publisher'])
+                    self.assertIn('creativecommons.org/licenses/by/4.0/', ' '.join(source['notes']))
+                self.assertNotIn(record['uri'],linked)
+                linked.add(record['uri'])
+        self.assertEqual(len(linked),1276)
+        named=set(metadata['bindings']['named'].values())
+        self.assertTrue(all(h['id'] in named for t in metadata['topics'] for h in t['headlines']))
+
+    def test_equivalent_input_and_new_category_do_not_generate_sdl(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox=Path(tmp)
+            shutil.copytree(root/'tools',sandbox/'tools',ignore=shutil.ignore_patterns('__pycache__'))
+            (sandbox/'Data').mkdir()
+            (sandbox/'schema.graphql').write_bytes((root/'schema.graphql').read_bytes())
+            with gzip.open(root/'Data/national.json.gz') as f:
+                release=json.load(f)
+            primary=next(s for s in release['series'] if s['id']=='TAB1010:Vind:EN0105A4')
+            extra=dict(primary,id='test-independent',sourceId='extra')
+            release['series'].append(extra)
+            release['sources'].append(dict(next(s for s in release['sources'] if s['id']=='TAB1010'),
+                                           id='extra',publisher='Independent test publisher'))
+            rule=dict(target='energy.windPower',unit='GWh',basis='Sweden, annual net wind generation',
+                      origin='national',alternatives=[dict(series=extra['id'],origin='independent',
+                      preferred=False,policy='public-observed')])
+            bindings=sandbox/'tools/bindings/evidence.json'
+            bindings.write_text(json.dumps(json.loads(bindings.read_text())+[rule]))
+            # A new occupation label is data, never an enum member.
+            pay=next(s for s in release['series'] if s['sourceId']=='TAB4271' and s['id'].split(':')[1]!='0000')
+            added=json.loads(json.dumps(pay))
+            added['id']='test-category'
+            axis=next(a for a in added['axes'] if a['code']==pay['id'].split(':')[1])
+            axis.update(code='test',label='Test occupation')
+            release['series'].append(added)
+            with gzip.open(sandbox/'Data/national.json.gz','wt',compresslevel=1) as f:
+                json.dump(release,f)
+            subprocess.run([sys.executable,'tools/semantics.py'],cwd=sandbox,check=True)
+            self.assertEqual((sandbox/'schema.graphql').read_bytes(),(root/'schema.graphql').read_bytes())
+            with gzip.open(sandbox/'Data/semantics.json.gz') as f:
+                metadata=json.load(f)
+            self.assertIn(rule,metadata['evidence'])
+            self.assertNotIn('Test occupation',json.dumps(metadata['bindings']))
+            self.assertIn('Test occupation',json.dumps(metadata['topics']))
+
+    def test_unknown_policy_and_incompatible_unit_are_blocked(self):
+        release=dict(sources=[dict(id='x',publisher='agency'),dict(id='y',publisher='agency')],
+                     series=[dict(id='1',sourceId='x',unit='GWh'),dict(id='2',sourceId='y',unit='MW')])
+        item=dict(series='2',origin='second',preferred=False,policy='public-observed')
+        rules=[dict(target='electricity',unit='GWh',basis='net, Sweden',origin='first',alternatives=[item])]
+        with self.assertRaisesRegex(ValueError,'unit'):
+            semantics.review_evidence(rules,release,{'x'},{'electricity':'1'})
+        item['policy']='unreviewed'
+        with self.assertRaisesRegex(ValueError,'Unapproved'):
+            semantics.review_evidence(rules,release,{'x'},{'electricity':'1'})
+
+
+if __name__=='__main__':
+    unittest.main()

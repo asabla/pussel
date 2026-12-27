@@ -1,0 +1,13 @@
+# Applications and calls have different publishers and denominators.
+query ResearchAndInnovation {
+  sweden {
+    annual(fromYear: 2020, toYear: 2025) {
+      year
+      researchFunding {
+        grantApplicationsDecided { value }
+        grantApprovalRate { value unit }
+        innovationCalls { value }
+      }
+    }
+  }
+}

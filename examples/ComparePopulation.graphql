@@ -1,0 +1,8 @@
+query ComparePopulation($code: MunicipalityCode!, $from: LocalDate!, $to: LocalDate!) {
+  municipalityByCode(code: $code, validOn: $to) {
+    id
+    profile(on: $to) { name county { id name(on: $to) } }
+    previous: population(on: $from) { count status }
+    latest: population(on: $to) { count status source { id title } }
+  }
+}

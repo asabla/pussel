@@ -1,0 +1,24 @@
+query HealthByAge {
+  sweden {
+    health {
+      generalHealth {
+        breakdowns { dimension options }
+        series(filters: [
+          {dimension: "Response", value: "Good or very good health"}
+          {dimension: "Age", value: "16–84"}
+          {dimension: "Sex", value: "Women"}
+          {dimension: "Statistic", value: "Estimate"}
+        ]) {
+          totalCount
+          edges {
+            node {
+              name unit
+              observations(fromYear: 2022, toYear: 2025) { year value status note }
+              source { publisher retrieved }
+            }
+          }
+        }
+      }
+    }
+  }
+}

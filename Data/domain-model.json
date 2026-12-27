@@ -1,0 +1,2610 @@
+[
+  {
+    "owner": "energy",
+    "key": "electricity",
+    "name": "Electricity",
+    "description": "Generation, fuel, capacity, demand and network costs. Supply includes imports.",
+    "measures": [
+      "electricitySupply",
+      "electricityUse",
+      "powerPlants",
+      "generationFuels",
+      "electricityGridPrices",
+      "generationEfficiency"
+    ],
+    "related": [
+      "heat",
+      "energyTransition",
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.energy.electricity.production",
+      "sweden.energy.electricity.consumption"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "heat",
+    "name": "Heating",
+    "description": "District heat deliveries and emissions from heating buildings.",
+    "measures": [
+      "districtHeating",
+      "buildingHeat",
+      "thermalSupply",
+      "thermalFuels"
+    ],
+    "related": [
+      "carbonBudget"
+    ],
+    "paths": [
+      "sweden.climate.emissions.electricityAndHeat",
+      "sweden.energy.districtEnergy"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "energyTransition",
+    "name": "Energy transition",
+    "description": "Renewables by sector and final consumption across fuels.",
+    "measures": [
+      "renewableEnergy",
+      "finalEnergyUse"
+    ],
+    "related": [
+      "mobility",
+      "electricity"
+    ],
+    "paths": [
+      "sweden.energy.transition",
+      "sweden.transport.mobility.renewableShare"
+    ]
+  },
+  {
+    "owner": "climate",
+    "key": "carbonBudget",
+    "name": "Greenhouse gas balance",
+    "description": "Territorial emissions, removals and sector totals with explicit accounting boundaries.",
+    "measures": [
+      "emissionsInventory",
+      "powerAndHeat",
+      "netEmissions",
+      "landUse",
+      "wasteEmissions"
+    ],
+    "related": [
+      "electricity",
+      "farming",
+      "industrialActivity",
+      "transportEmissions",
+      "resources"
+    ],
+    "paths": [
+      "sweden.climate.emissions"
+    ]
+  },
+  {
+    "owner": "climate",
+    "key": "transportEmissions",
+    "name": "Transport emissions",
+    "description": "Domestic and international transport have different inventory boundaries.",
+    "measures": [
+      "domesticTransport",
+      "internationalTransport"
+    ],
+    "related": [
+      "mobility",
+      "energyTransition"
+    ],
+    "paths": [
+      "sweden.transport.passengerCars.emissions",
+      "sweden.climate.emissions.domesticTransport"
+    ]
+  },
+  {
+    "owner": "climate",
+    "key": "industrialActivity",
+    "name": "Industry and emissions",
+    "description": "Emissions by industrial activity. Keep inventory sectors separate from economic accounts.",
+    "measures": [
+      "industrialEmissions",
+      "industrialPollution",
+      "emissionsAccounts"
+    ],
+    "related": [
+      "output",
+      "airQuality",
+      "resources"
+    ],
+    "paths": [
+      "sweden.industry.emissions",
+      "sweden.industry.electricityUse"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "airQuality",
+    "name": "Air pollutants",
+    "description": "Mass emitted by substance and sector. This is different from ambient concentration.",
+    "measures": [
+      "airPollution",
+      "peat"
+    ],
+    "related": [
+      "mobility",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.environment.environmentalQuality.nitrogenOxides"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "resources",
+    "name": "Waste and sanitation",
+    "description": "Waste streams and treatment coverage use different denominators.",
+    "measures": [
+      "waste",
+      "wastewater"
+    ],
+    "related": [
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.environment.environmentalQuality.wastewaterTreatmentShare"
+    ]
+  },
+  {
+    "owner": "economy",
+    "key": "output",
+    "name": "Economic output",
+    "description": "Production, expenditure and purchasing power per resident. Distinguish current and constant prices.",
+    "measures": [
+      "nationalAccounts",
+      "economicOutput",
+      "incomePerPerson",
+      "realOutputPerPerson"
+    ],
+    "related": [
+      "publicFinance",
+      "employment",
+      "research"
+    ],
+    "paths": [
+      "sweden.economy.output"
+    ]
+  },
+  {
+    "owner": "economy",
+    "key": "livingCosts",
+    "name": "Prices and income",
+    "description": "Consumer prices, housing costs and income inequality.",
+    "measures": [
+      "consumerPrices",
+      "buildingCosts",
+      "incomeInequality"
+    ],
+    "related": [
+      "money",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.economy.output.consumerPriceIndex",
+      "sweden.economy.output.incomeQuintileRatio"
+    ]
+  },
+  {
+    "owner": "economy",
+    "key": "trade",
+    "name": "International trade",
+    "description": "Current account flows by partner and item.",
+    "measures": [
+      "currentAccount"
+    ],
+    "related": [
+      "money",
+      "travel"
+    ],
+    "paths": [
+      "sweden.economy.currentAccount"
+    ]
+  },
+  {
+    "owner": "finance",
+    "key": "money",
+    "name": "Money and banking",
+    "description": "Exchange rates, monetary policy and financial institution accounts.",
+    "measures": [
+      "balanceSheets",
+      "incomeStatements",
+      "interestRates",
+      "exchangeRates"
+    ],
+    "related": [
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.finance.monetaryConditions"
+    ]
+  },
+  {
+    "owner": "finance",
+    "key": "publicFinance",
+    "name": "Public finances",
+    "description": "Taxation, social protection and government debt.",
+    "measures": [
+      "taxation",
+      "socialProtection",
+      "publicDebt"
+    ],
+    "related": [
+      "care",
+      "research",
+      "studySupport"
+    ],
+    "paths": [
+      "sweden.finance.monetaryConditions.taxShareOfGdp",
+      "sweden.finance.monetaryConditions.debtShareOfGdp"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "care",
+    "name": "Health system",
+    "description": "Care expenditure, national accounts and longevity.",
+    "measures": [
+      "careSpending",
+      "healthAccounts",
+      "longevity"
+    ],
+    "related": [
+      "wellbeing",
+      "output"
+    ],
+    "paths": [
+      "sweden.health.outcomes.lifeExpectancy",
+      "sweden.health.outcomes.spendingShare"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "wellbeing",
+    "name": "Health and wellbeing",
+    "description": "Physical and mental health, symptoms, self-reports and mortality.",
+    "measures": [
+      "generalHealth",
+      "mentalHealth",
+      "pain",
+      "bodyMass",
+      "dentalHealth",
+      "illness",
+      "homicide"
+    ],
+    "related": [
+      "livingConditions",
+      "behaviour"
+    ],
+    "paths": [
+      "sweden.health.outcomes.goodHealthShare",
+      "sweden.health.outcomes.stressShare"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "livingConditions",
+    "name": "Living conditions",
+    "description": "Social ties, environmental noise and time outdoors.",
+    "measures": [
+      "socialConnections",
+      "trafficNoise",
+      "timeOutdoors"
+    ],
+    "related": [
+      "mobility",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.health.socialConnections",
+      "sweden.health.trafficNoise",
+      "sweden.health.timeOutdoors"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "financialSecurity",
+    "name": "Household security",
+    "description": "Job insecurity and financial stress.",
+    "measures": [
+      "financialStress",
+      "jobSecurity"
+    ],
+    "related": [
+      "employment"
+    ],
+    "paths": [
+      "sweden.health.financialStress",
+      "sweden.health.jobSecurity"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "behaviour",
+    "name": "Health behaviours",
+    "description": "Diet, activity and use of alcohol or nicotine.",
+    "measures": [
+      "alcohol",
+      "fruitAndVegetables",
+      "physicalActivity",
+      "seafood",
+      "tobacco",
+      "sweetenedDrinks"
+    ],
+    "related": [
+      "farming"
+    ],
+    "paths": [
+      "sweden.health.outcomes.physicallyActiveShare"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "employment",
+    "name": "Labour market",
+    "description": "Labour participation, employment gaps and unemployment by population. Survey definitions remain distinct.",
+    "measures": [
+      "unemployment",
+      "harmonisedUnemployment",
+      "employment",
+      "employmentGap",
+      "unemploymentDuration",
+      "youthOutsideWorkAndStudy"
+    ],
+    "related": [
+      "earnings",
+      "skills",
+      "studySupport"
+    ],
+    "paths": [
+      "sweden.labourMarket.unemployment",
+      "sweden.labourMarket.participation"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "earnings",
+    "name": "Pay and occupations",
+    "description": "Pay comparisons by occupation and weighting.",
+    "measures": [
+      "relativePay",
+      "salaryDistribution"
+    ],
+    "related": [
+      "skills",
+      "livingCosts"
+    ],
+    "paths": [
+      "sweden.labourMarket.relativePay",
+      "sweden.labourMarket.salary"
+    ]
+  },
+  {
+    "owner": "transport",
+    "key": "mobility",
+    "name": "Mobility and road safety",
+    "description": "Vehicle fleets, ownership, road deaths and alternative fuel infrastructure.",
+    "measures": [
+      "vehiclesInUse",
+      "carOwnership",
+      "roadSafety",
+      "vehicleGasStations",
+      "vehicleGasDeliveries"
+    ],
+    "related": [
+      "travel"
+    ],
+    "paths": [
+      "sweden.transport.mobility",
+      "sweden.transport.passengerCars"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "skills",
+    "name": "Educational attainment",
+    "description": "Qualifications by population and age.",
+    "measures": [
+      "attainment"
+    ],
+    "related": [
+      "studySupport",
+      "research"
+    ],
+    "paths": [
+      "sweden.education.learning.tertiaryEducationShare"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "research",
+    "name": "Research and innovation",
+    "description": "Public budgets and research activity as a share of the economy.",
+    "measures": [
+      "researchBudgets",
+      "researchSpending"
+    ],
+    "related": [
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.education.learning.researchBudget",
+      "sweden.education.learning.researchShareOfGdp"
+    ]
+  },
+  {
+    "owner": "agriculture",
+    "key": "farming",
+    "name": "Agriculture and land",
+    "description": "Yields, production, organic land and agricultural emissions.",
+    "measures": [
+      "harvests",
+      "organicFarming",
+      "farmEmissions"
+    ],
+    "related": [
+      "localClimate"
+    ],
+    "paths": [
+      "sweden.agriculture.farming"
+    ]
+  },
+  {
+    "owner": "tourism",
+    "key": "travel",
+    "name": "Tourism",
+    "description": "Overnight stays by accommodation and country of residence.",
+    "measures": [
+      "overnightStays"
+    ],
+    "related": [
+      "localClimate"
+    ],
+    "paths": [
+      "sweden.tourism.accommodation"
+    ]
+  },
+  {
+    "owner": "weather",
+    "key": "localClimate",
+    "name": "Local weather",
+    "description": "Annual temperature at a station describes its location only.",
+    "measures": [
+      "airTemperature"
+    ],
+    "related": [
+      "heat"
+    ],
+    "paths": [
+      "sweden.weather.temperatures"
+    ]
+  },
+  {
+    "owner": "studentFinance",
+    "key": "studySupport",
+    "name": "Student support",
+    "description": "School aid, student funding and retraining. Recipients can occur in multiple categories.",
+    "measures": [
+      "transitionSupport",
+      "schoolAid",
+      "schoolAidAbroad",
+      "studentAid",
+      "aidByGrantLevel",
+      "aidByStudyPace"
+    ],
+    "related": [
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.studentFinance.support",
+      "sweden.education.learning.studentSupport"
+    ]
+  },
+  {
+    "owner": "housing",
+    "key": "homes",
+    "name": "Housing stock and construction",
+    "description": "Buildings, tenures and new construction. Changes to stock include revisions and changes of use.",
+    "measures": [
+      "dwellingStock",
+      "holidayHomes",
+      "completions",
+      "newHomes"
+    ],
+    "related": [
+      "housingCosts",
+      "heat"
+    ],
+    "paths": [
+      "sweden.housing.construction",
+      "sweden.housing.dwellingStock",
+      "sweden.housing.holidayHomes"
+    ]
+  },
+  {
+    "owner": "housing",
+    "key": "housingCosts",
+    "name": "Housing costs and availability",
+    "description": "Prices, rents, vacancies and the share of disposable income spent on housing.",
+    "measures": [
+      "propertyPrices",
+      "rentLevels",
+      "vacancies",
+      "affordability"
+    ],
+    "related": [
+      "livingCosts",
+      "earnings",
+      "financialSecurity",
+      "civilJustice"
+    ],
+    "paths": [
+      "sweden.housing.market",
+      "sweden.housing.affordability",
+      "sweden.housing.vacancies"
+    ]
+  },
+  {
+    "owner": "justice",
+    "key": "courts",
+    "name": "Cases and hearings",
+    "description": "Workload, age of open cases, hearings and review across court levels.",
+    "measures": [
+      "caseload",
+      "backlog",
+      "courtCases",
+      "appeals",
+      "hearings"
+    ],
+    "related": [
+      "civilJustice",
+      "migrationJustice"
+    ],
+    "paths": [
+      "sweden.justice.courts",
+      "sweden.justice.criminal",
+      "sweden.justice.appeals"
+    ]
+  },
+  {
+    "owner": "justice",
+    "key": "civilJustice",
+    "name": "Civil and financial proceedings",
+    "description": "Family law, tenancy disputes, restructuring and bankruptcy.",
+    "measures": [
+      "courtMatters",
+      "insolvency",
+      "familyLaw"
+    ],
+    "related": [
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.justice.bankruptcies",
+      "sweden.justice.courtMatters",
+      "sweden.justice.familyLaw"
+    ]
+  },
+  {
+    "owner": "justice",
+    "key": "migrationJustice",
+    "name": "Migration proceedings",
+    "description": "Review of migration cases at first instance and on appeal.",
+    "measures": [
+      "migrationCases"
+    ],
+    "related": [
+      "courts"
+    ],
+    "paths": [
+      "sweden.justice.migrationCases"
+    ]
+  },
+  {
+    "owner": "forestry",
+    "key": "forestResources",
+    "name": "Standing timber and dead wood",
+    "description": "Forest resources by species, protection status and area using published inventory reference years.",
+    "measures": [
+      "standingTimber",
+      "regionalTimber",
+      "deadWood"
+    ],
+    "related": [
+      "forestChange",
+      "carbonBudget"
+    ],
+    "paths": [
+      "sweden.forestry.inventory",
+      "sweden.forestry.regionalTimber",
+      "sweden.forestry.deadWood"
+    ]
+  },
+  {
+    "owner": "forestry",
+    "key": "forestChange",
+    "name": "Forest growth and harvest",
+    "description": "Growth, losses and harvesting by method and ownership. Published estimates use overlapping periods.",
+    "measures": [
+      "forestBalance",
+      "naturalLosses",
+      "felling",
+      "harvestingMethods"
+    ],
+    "related": [
+      "farming",
+      "carbonBudget"
+    ],
+    "paths": [
+      "sweden.forestry.balance",
+      "sweden.forestry.felling",
+      "sweden.forestry.harvestingMethods"
+    ]
+  },
+  {
+    "owner": "digital",
+    "key": "automation",
+    "name": "Artificial intelligence",
+    "description": "Business use of AI, technology choices, barriers and acquisition methods.",
+    "measures": [
+      "artificialIntelligence",
+      "aiDecisions"
+    ],
+    "related": [
+      "enterpriseSystems",
+      "research",
+      "employment"
+    ],
+    "paths": [
+      "sweden.digital.adoption",
+      "sweden.digital.aiDecisions"
+    ]
+  },
+  {
+    "owner": "digital",
+    "key": "enterpriseSystems",
+    "name": "Enterprise technology",
+    "description": "Cloud, business software, analytics and digital security. Survey populations vary by question.",
+    "measures": [
+      "businessSoftware",
+      "businessData",
+      "digitalSecurity"
+    ],
+    "related": [
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.digital.adoption",
+      "sweden.digital.businessData",
+      "sweden.digital.digitalSecurity"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "powerGrid",
+    "name": "Electricity networks and storage",
+    "description": "Grid exit points and use by bidding zone plus national battery power and storage capacity.",
+    "measures": [
+      "gridStorage",
+      "gridUse"
+    ],
+    "related": [
+      "electricity",
+      "energyTransition"
+    ],
+    "paths": [
+      "sweden.energy.grid",
+      "sweden.energy.gridUse"
+    ]
+  },
+  {
+    "owner": "incomeSupport",
+    "key": "unemploymentInsurance",
+    "name": "Unemployment insurance",
+    "description": "People receiving benefits, compensated days, payments and eligibility rules.",
+    "measures": [
+      "benefitRecipients",
+      "fundRecipients",
+      "benefitRules",
+      "benefitPayments"
+    ],
+    "related": [
+      "employment",
+      "earnings",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.incomeSupport.insurance",
+      "sweden.labourMarket.insurance",
+      "sweden.incomeSupport.benefitPayments"
+    ]
+  },
+  {
+    "owner": "incomeSupport",
+    "key": "benefitAdministration",
+    "name": "Waiting times and benefit reviews",
+    "description": "Time to payment, eligibility notifications and repayment claims.",
+    "measures": [
+      "benefitRecovery",
+      "benefitWait",
+      "benefitNotifications"
+    ],
+    "related": [
+      "unemploymentInsurance",
+      "personalLiabilities"
+    ],
+    "paths": [
+      "sweden.incomeSupport.insurance",
+      "sweden.incomeSupport.benefitNotifications"
+    ]
+  },
+  {
+    "owner": "debtEnforcement",
+    "key": "personalLiabilities",
+    "name": "Debt collection and relief",
+    "description": "Debts in collection, long-term indebtedness, garnishments and applications for relief.",
+    "measures": [
+      "personalDebt",
+      "longTermDebt",
+      "debtRelief"
+    ],
+    "related": [
+      "financialSecurity",
+      "civilJustice",
+      "housingCosts"
+    ],
+    "paths": [
+      "sweden.debtEnforcement.collection",
+      "sweden.debtEnforcement.debtRelief"
+    ]
+  },
+  {
+    "owner": "debtEnforcement",
+    "key": "stateReceivables",
+    "name": "Claims by the state",
+    "description": "Value of public claims delivered for collection by type.",
+    "measures": [
+      "stateClaims"
+    ],
+    "related": [
+      "personalLiabilities",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.debtEnforcement.stateClaims"
+    ]
+  },
+  {
+    "owner": "transport",
+    "key": "driverLicensing",
+    "name": "Driving licences",
+    "description": "Driving licence holders and revocation decisions.",
+    "measures": [
+      "drivingLicences",
+      "licenceRevocations"
+    ],
+    "related": [
+      "mobility",
+      "trafficInjuries"
+    ],
+    "paths": [
+      "sweden.transport.driving",
+      "sweden.transport.drivingLicences"
+    ]
+  },
+  {
+    "owner": "transport",
+    "key": "trafficInjuries",
+    "name": "Road casualties",
+    "description": "People killed or injured by accident type and involvement of vulnerable road users.",
+    "measures": [
+      "collisionOutcomes"
+    ],
+    "related": [
+      "mobility",
+      "care"
+    ],
+    "paths": [
+      "sweden.transport.collisionOutcomes"
+    ]
+  },
+  {
+    "owner": "transport",
+    "key": "aviation",
+    "name": "Aviation activity",
+    "description": "Flight hours by type of operation and aircraft.",
+    "measures": [
+      "flightActivity"
+    ],
+    "related": [
+      "transportEmissions",
+      "travel"
+    ],
+    "paths": [
+      "sweden.transport.flightActivity"
+    ]
+  },
+  {
+    "owner": "elections",
+    "key": "voting",
+    "name": "Voting and eligibility",
+    "description": "Participation, eligible voters and ballots cast in Swedish elections.",
+    "measures": [
+      "turnout",
+      "electorate",
+      "electorateProfile",
+      "ballots"
+    ],
+    "related": [
+      "representation",
+      "populationDynamics"
+    ],
+    "paths": [
+      "sweden.elections.participation",
+      "sweden.elections.ballots",
+      "sweden.elections.electorateProfile"
+    ]
+  },
+  {
+    "owner": "elections",
+    "key": "representation",
+    "name": "Political representation",
+    "description": "Seats by party, candidate profiles and representatives elected.",
+    "measures": [
+      "seats",
+      "representatives",
+      "europeanCandidates"
+    ],
+    "related": [
+      "voting",
+      "skills"
+    ],
+    "paths": [
+      "sweden.elections.seats",
+      "sweden.elections.representatives",
+      "sweden.elections.europeanCandidates"
+    ]
+  },
+  {
+    "owner": "commerce",
+    "key": "merchandise",
+    "name": "International trade in goods",
+    "description": "Trade values, volume indices and balances across products and trading partners.",
+    "measures": [
+      "goodsTrade",
+      "goodsPartners",
+      "goodsProducts",
+      "tradeVolumes"
+    ],
+    "related": [
+      "trade",
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.commerce.goods",
+      "sweden.commerce.goodsPartners",
+      "sweden.commerce.goodsProducts",
+      "sweden.commerce.tradeVolumes"
+    ]
+  },
+  {
+    "owner": "commerce",
+    "key": "serviceFlows",
+    "name": "International trade in services",
+    "description": "Sales and purchases of services across borders by service category.",
+    "measures": [
+      "servicesTrade"
+    ],
+    "related": [
+      "trade",
+      "merchandise",
+      "travel"
+    ],
+    "paths": [
+      "sweden.commerce.services",
+      "sweden.commerce.servicesTrade"
+    ]
+  },
+  {
+    "owner": "commerce",
+    "key": "retail",
+    "name": "Food and drink sales",
+    "description": "Retail spending including VAT, split by product and price basis.",
+    "measures": [
+      "foodSales"
+    ],
+    "related": [
+      "livingCosts",
+      "farming"
+    ],
+    "paths": [
+      "sweden.commerce.foodSales"
+    ]
+  },
+  {
+    "owner": "demography",
+    "key": "populationDynamics",
+    "name": "Population change",
+    "description": "Population at year-end and annual births, deaths and other demographic events.",
+    "measures": [
+      "populationFlows",
+      "seasonalVitalEvents",
+      "deathsByAge"
+    ],
+    "related": [
+      "migration",
+      "familyFormation",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.demography.population",
+      "sweden.demography.deathsByAge",
+      "sweden.demography.seasonalVitalEvents"
+    ]
+  },
+  {
+    "owner": "demography",
+    "key": "familyFormation",
+    "name": "Families and births",
+    "description": "Birth outcomes, parent ages, fertility, marriage and divorce.",
+    "measures": [
+      "birthOutcomes",
+      "fertility",
+      "parenthood",
+      "marriageAge",
+      "marriageDuration",
+      "familyEvents"
+    ],
+    "related": [
+      "populationDynamics",
+      "care",
+      "homes"
+    ],
+    "paths": [
+      "sweden.demography.families",
+      "sweden.demography.birthOutcomes",
+      "sweden.demography.familyEvents"
+    ]
+  },
+  {
+    "owner": "demography",
+    "key": "migration",
+    "name": "Migration and internal moves",
+    "description": "Movements into, out of and within Sweden by age, country of birth and citizenship.",
+    "measures": [
+      "migrationOrigins",
+      "migrationAges",
+      "domesticMoves"
+    ],
+    "related": [
+      "populationDynamics",
+      "migrationJustice"
+    ],
+    "paths": [
+      "sweden.demography.population",
+      "sweden.demography.migrationOrigins",
+      "sweden.demography.migrationAges",
+      "sweden.demography.domesticMoves"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "schoolPerformance",
+    "name": "School performance",
+    "description": "Subject attainment across grades and school sectors.",
+    "measures": [
+      "subjectPassRates"
+    ],
+    "related": [
+      "skills",
+      "studySupport"
+    ],
+    "paths": [
+      "sweden.education.schoolResults",
+      "sweden.education.subjectPassRates"
+    ]
+  },
+  {
+    "owner": "culture",
+    "key": "libraries",
+    "name": "Public libraries",
+    "description": "Collections, access, loans, borrowers and visits.",
+    "measures": [
+      "libraryUse",
+      "libraryAccess",
+      "libraryMembership"
+    ],
+    "related": [
+      "skills",
+      "schoolPerformance"
+    ],
+    "paths": [
+      "sweden.culture.libraries",
+      "sweden.culture.libraryUse"
+    ]
+  },
+  {
+    "owner": "culture",
+    "key": "leisure",
+    "name": "Culture and recreation funding",
+    "description": "Funding of cultural services, sport and leisure.",
+    "measures": [
+      "cultureFinances"
+    ],
+    "related": [
+      "publicFinance",
+      "libraries"
+    ],
+    "paths": [
+      "sweden.culture.cultureFinances"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "reliability",
+    "name": "Reliability of electricity supply",
+    "description": "Frequency, duration and reach of power interruptions.",
+    "measures": [
+      "gridReliability"
+    ],
+    "related": [
+      "powerGrid",
+      "electricity"
+    ],
+    "paths": [
+      "sweden.energy.grid",
+      "sweden.energy.gridReliability"
+    ]
+  },
+  {
+    "owner": "familySupport",
+    "key": "parenthood",
+    "name": "Parenthood and leave",
+    "description": "Pregnancy, parental leave and temporary benefits around birth, loss and illness.",
+    "measures": [
+      "parentalBenefit",
+      "parentalLeave",
+      "pregnancyBenefit",
+      "sickChildLeave",
+      "temporaryLeave"
+    ],
+    "related": [
+      "familyFormation",
+      "employment",
+      "earnings"
+    ],
+    "paths": [
+      "sweden.familySupport.leave",
+      "sweden.familySupport.sickChildLeave"
+    ]
+  },
+  {
+    "owner": "familySupport",
+    "key": "familyCare",
+    "name": "Family care and maintenance",
+    "description": "Support for relatives providing care and for children with additional needs or maintenance entitlements.",
+    "measures": [
+      "caregiverLeave",
+      "childCareAllowance",
+      "childMaintenance"
+    ],
+    "related": [
+      "parenthood",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.familySupport.care",
+      "sweden.familySupport.childMaintenance"
+    ]
+  },
+  {
+    "owner": "incomeSupport",
+    "key": "sicknessInsurance",
+    "name": "Sickness and rehabilitation",
+    "description": "Income protection during illness, rehabilitation and infection control and decisions on claims.",
+    "measures": [
+      "sicknessBenefit",
+      "carrierBenefit",
+      "sicknessDecisions"
+    ],
+    "related": [
+      "employment",
+      "care",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.incomeSupport.sickness",
+      "sweden.incomeSupport.sicknessDecisions"
+    ]
+  },
+  {
+    "owner": "incomeSupport",
+    "key": "disabilitySupport",
+    "name": "Disability support",
+    "description": "Extra expenses and personal assistance related to disability.",
+    "measures": [
+      "extraCostAllowance",
+      "endedAssistance"
+    ],
+    "related": [
+      "familyCare",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.incomeSupport.extraCostAllowance",
+      "sweden.incomeSupport.endedAssistance"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "oralHealth",
+    "name": "Dental care",
+    "description": "National and regional dental benefits and the workforce providing care.",
+    "measures": [
+      "dentalBenefits",
+      "dentalPractitioners",
+      "regionalDentalStaff",
+      "regionalDentalSupport"
+    ],
+    "related": [
+      "care",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.health.dentalCare",
+      "sweden.health.regionalDentalSupport"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "careCapacity",
+    "name": "Health care capacity and visits",
+    "description": "Available beds, visits and day treatment by care specialty.",
+    "measures": [
+      "hospitalBeds",
+      "careVisits",
+      "dayCareVisits"
+    ],
+    "related": [
+      "care",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.health.services",
+      "sweden.health.careVisits"
+    ]
+  },
+  {
+    "owner": "nature",
+    "key": "conservation",
+    "name": "Nature conservation",
+    "description": "Protected areas, habitats, designations, access and enforcement.",
+    "measures": [
+      "protectedSites",
+      "protectedArea",
+      "mountainProtection",
+      "wildlifeProtection",
+      "habitatNetwork",
+      "habitatProtection",
+      "newProtection",
+      "natureAccess",
+      "protectionOffences"
+    ],
+    "related": [
+      "forestResources",
+      "resources",
+      "livingConditions"
+    ],
+    "paths": [
+      "sweden.nature.protection",
+      "sweden.nature.protectedArea",
+      "sweden.nature.natureAccess"
+    ]
+  },
+  {
+    "owner": "nature",
+    "key": "aquaticProtection",
+    "name": "Water and wetland protection",
+    "description": "Protected waters, drinking water zones and wetland development.",
+    "measures": [
+      "marineProtection",
+      "waterProtection",
+      "wetlandDevelopment"
+    ],
+    "related": [
+      "conservation",
+      "waterAccess"
+    ],
+    "paths": [
+      "sweden.nature.protection",
+      "sweden.nature.waterProtection",
+      "sweden.nature.wetlandDevelopment"
+    ]
+  },
+  {
+    "owner": "nature",
+    "key": "forestConservation",
+    "name": "Forest conservation",
+    "description": "Forest protection mechanisms, set-asides and productive land in designated areas.",
+    "measures": [
+      "forestProtection",
+      "productiveForestProtection"
+    ],
+    "related": [
+      "forestChange",
+      "forestResources",
+      "conservation"
+    ],
+    "paths": [
+      "sweden.nature.forestProtection",
+      "sweden.nature.productiveForestProtection"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "circularEconomy",
+    "name": "Materials and recovery",
+    "description": "Extraction, trade, consumption, waste treatment and recovery.",
+    "measures": [
+      "materialFlows",
+      "wasteTreatment"
+    ],
+    "related": [
+      "resources",
+      "merchandise",
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.environment.materialFlows",
+      "sweden.environment.wasteTreatment"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "environmentalPolicy",
+    "name": "Environmental taxation",
+    "description": "Taxes on energy, transport, pollution and natural resources.",
+    "measures": [
+      "environmentalTaxes"
+    ],
+    "related": [
+      "publicFinance",
+      "carbonBudget"
+    ],
+    "paths": [
+      "sweden.environment.environmentalTaxes"
+    ]
+  },
+  {
+    "owner": "water",
+    "key": "waterAccess",
+    "name": "Water supply and sanitation",
+    "description": "Population and property access to water and wastewater services.",
+    "measures": [
+      "waterSupply",
+      "sanitation"
+    ],
+    "related": [
+      "homes",
+      "livingConditions",
+      "resources"
+    ],
+    "paths": [
+      "sweden.water.connections",
+      "sweden.water.waterSupply",
+      "sweden.water.sanitation"
+    ]
+  },
+  {
+    "owner": "water",
+    "key": "waterQuality",
+    "name": "Effluent and sludge",
+    "description": "Pollution loads and concentrations in wastewater and sludge, treatment and reuse.",
+    "measures": [
+      "industrialDischarge",
+      "sewageDischarge",
+      "sludgeUse",
+      "sludgeComposition",
+      "effluentConcentrations",
+      "effluentMetals",
+      "metalDischarge"
+    ],
+    "related": [
+      "waterAccess",
+      "aquaticProtection",
+      "circularEconomy"
+    ],
+    "paths": [
+      "sweden.water.industrialDischarge",
+      "sweden.water.sewageDischarge",
+      "sweden.water.sludgeUse"
+    ]
+  },
+  {
+    "owner": "publicSafety",
+    "key": "trustInJustice",
+    "name": "Confidence in justice",
+    "description": "Public confidence in institutions and expectations about fair treatment.",
+    "measures": [
+      "justiceConfidence"
+    ],
+    "related": [
+      "courts",
+      "crimeExperience"
+    ],
+    "paths": [
+      "sweden.publicSafety.safety",
+      "sweden.publicSafety.justiceConfidence"
+    ]
+  },
+  {
+    "owner": "publicSafety",
+    "key": "crimeExperience",
+    "name": "Safety and crime",
+    "description": "Survey experiences, worries and neighbourhood conditions alongside reported offences.",
+    "measures": [
+      "crimeConcern",
+      "neighbourhoodSafety",
+      "personalVictimisation",
+      "propertyVictimisation",
+      "reportedOffences"
+    ],
+    "related": [
+      "trustInJustice",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.publicSafety.safety",
+      "sweden.publicSafety.personalVictimisation",
+      "sweden.publicSafety.reportedOffences"
+    ]
+  },
+  {
+    "owner": "publicSafety",
+    "key": "emergencyServices",
+    "name": "Emergencies and response",
+    "description": "Accident frequency, response times and rescue resources.",
+    "measures": [
+      "emergencyResponse",
+      "rescueResources",
+      "accidentRates"
+    ],
+    "related": [
+      "trafficInjuries",
+      "careCapacity"
+    ],
+    "paths": [
+      "sweden.publicSafety.response",
+      "sweden.publicSafety.accidentRates"
+    ]
+  },
+  {
+    "owner": "transport",
+    "key": "publicTransport",
+    "name": "Public transport",
+    "description": "Proximity to stops, regional journeys and assisted travel.",
+    "measures": [
+      "transitAccess",
+      "transitJourneys"
+    ],
+    "related": [
+      "mobility",
+      "transportEmissions"
+    ],
+    "paths": [
+      "sweden.transport.transit",
+      "sweden.transport.transitJourneys"
+    ]
+  },
+  {
+    "owner": "elderCare",
+    "key": "careAtHome",
+    "name": "Support in later life",
+    "description": "Use of home help and residential care among older residents.",
+    "measures": [
+      "careCoverage",
+      "homeCare"
+    ],
+    "related": [
+      "careCapacity",
+      "ageingExperience"
+    ],
+    "paths": [
+      "sweden.elderCare.support",
+      "sweden.elderCare.homeCare"
+    ]
+  },
+  {
+    "owner": "elderCare",
+    "key": "ageingExperience",
+    "name": "Experiences of elder care",
+    "description": "Reported quality and participation in surveys of older people receiving care.",
+    "measures": [
+      "careExperience",
+      "careSurvey"
+    ],
+    "related": [
+      "careAtHome",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.elderCare.support",
+      "sweden.elderCare.careExperience"
+    ]
+  },
+  {
+    "owner": "socialAssistance",
+    "key": "meansTestedSupport",
+    "name": "Access to social assistance",
+    "description": "Who receives assistance, for how long and under which circumstances.",
+    "measures": [
+      "assistanceRecipients",
+      "assistanceReach",
+      "assistanceAgeProfile",
+      "longTermAssistance",
+      "assistanceCircumstances"
+    ],
+    "related": [
+      "financialSecurity",
+      "assistanceSpending"
+    ],
+    "paths": [
+      "sweden.socialAssistance.support",
+      "sweden.socialAssistance.assistanceCircumstances"
+    ]
+  },
+  {
+    "owner": "socialAssistance",
+    "key": "assistanceSpending",
+    "name": "Costs of social assistance",
+    "description": "Payments to households and service costs.",
+    "measures": [
+      "assistancePayments",
+      "assistanceCosts"
+    ],
+    "related": [
+      "meansTestedSupport",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.socialAssistance.support",
+      "sweden.socialAssistance.assistancePayments"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "mortality",
+    "name": "Causes of death",
+    "description": "Cause-specific and premature mortality across age groups.",
+    "measures": [
+      "causeMortality",
+      "prematureMortality"
+    ],
+    "related": [
+      "care",
+      "acuteIllness"
+    ],
+    "paths": [
+      "sweden.health.risks",
+      "sweden.health.causeMortality"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "acuteIllness",
+    "name": "Acute illness and injury",
+    "description": "Incidence of cardiovascular events and treatment for injuries.",
+    "measures": [
+      "acuteIncidence",
+      "injuryCare"
+    ],
+    "related": [
+      "careAtHome",
+      "mortality"
+    ],
+    "paths": [
+      "sweden.health.risks",
+      "sweden.health.injuryCare"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "labourParticipation",
+    "name": "Employment and joblessness",
+    "description": "Employment by industry and age, registered unemployment and long-term unemployment.",
+    "measures": [
+      "employmentComposition",
+      "employmentByAge",
+      "registeredUnemployment"
+    ],
+    "related": [
+      "employment",
+      "unemploymentInsurance"
+    ],
+    "paths": [
+      "sweden.work.jobs",
+      "sweden.work.employmentComposition"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "schoolCompletion",
+    "name": "Completion of upper secondary education",
+    "description": "Time to a diploma or a study certificate by school sector and programme.",
+    "measures": [
+      "diplomaCompletion",
+      "schoolCertificates"
+    ],
+    "related": [
+      "schoolPerformance",
+      "skills"
+    ],
+    "paths": [
+      "sweden.education.graduation",
+      "sweden.education.diplomaCompletion"
+    ]
+  },
+  {
+    "owner": "business",
+    "key": "enterprisePerformance",
+    "name": "Enterprise size and performance",
+    "description": "Active enterprises, staffing, turnover, results and financial position.",
+    "measures": [
+      "enterpriseStatistics",
+      "enterpriseIncome",
+      "enterpriseBalance"
+    ],
+    "related": [
+      "output",
+      "industryActivity"
+    ],
+    "paths": [
+      "sweden.business.enterprises",
+      "sweden.business.enterpriseIncome",
+      "sweden.business.enterpriseBalance"
+    ]
+  },
+  {
+    "owner": "business",
+    "key": "industryActivity",
+    "name": "Industrial activity units",
+    "description": "Output, investment and input costs by line of production.",
+    "measures": [
+      "industryProduction",
+      "industryCosts"
+    ],
+    "related": [
+      "enterprisePerformance",
+      "industrialActivity"
+    ],
+    "paths": [
+      "sweden.business.industryProduction",
+      "sweden.business.industryCosts"
+    ]
+  },
+  {
+    "owner": "civilSociety",
+    "key": "voluntarySector",
+    "name": "Non-profit organisations",
+    "description": "Activity and employment across purposes and institutional sectors.",
+    "measures": [
+      "organisationProfile"
+    ],
+    "related": [
+      "civilFunding",
+      "employment"
+    ],
+    "paths": [
+      "sweden.civilSociety.organisations",
+      "sweden.civilSociety.organisationProfile"
+    ]
+  },
+  {
+    "owner": "civilSociety",
+    "key": "civilFunding",
+    "name": "Civil society finance",
+    "description": "Income, expenditure, savings and financial results.",
+    "measures": [
+      "civilAccounts",
+      "nonprofitResults",
+      "nonprofitFinance"
+    ],
+    "related": [
+      "voluntarySector",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.civilSociety.civilAccounts",
+      "sweden.civilSociety.nonprofitResults"
+    ]
+  },
+  {
+    "owner": "digital",
+    "key": "electronicCommerce",
+    "name": "Electronic commerce",
+    "description": "Orders, sales and invoice formats in the digital economy.",
+    "measures": [
+      "onlineTurnover",
+      "onlineSales",
+      "invoiceFormats"
+    ],
+    "related": [
+      "enterprisePerformance",
+      "retail"
+    ],
+    "paths": [
+      "sweden.digital.onlineTurnover",
+      "sweden.digital.onlineSales",
+      "sweden.digital.invoiceFormats"
+    ]
+  },
+  {
+    "owner": "digital",
+    "key": "digitalWorkplace",
+    "name": "Digital workplace",
+    "description": "Enterprise websites, virtual meetings and difficulties hiring ICT specialists.",
+    "measures": [
+      "digitalWork",
+      "digitalBarriers"
+    ],
+    "related": [
+      "enterpriseSystems",
+      "automation"
+    ],
+    "paths": [
+      "sweden.digital.workplace",
+      "sweden.digital.digitalBarriers"
+    ]
+  },
+  {
+    "owner": "taxation",
+    "key": "incomeAssessment",
+    "name": "Personal taxation",
+    "description": "Taxable incomes, deductions and assessed capital outcomes.",
+    "measures": [
+      "taxAssessments"
+    ],
+    "related": [
+      "earnings",
+      "taxableBenefits"
+    ],
+    "paths": [
+      "sweden.taxation.income",
+      "sweden.taxation.taxAssessments"
+    ]
+  },
+  {
+    "owner": "taxation",
+    "key": "taxableBenefits",
+    "name": "Allowances and benefits in kind",
+    "description": "Standard amounts used to value meals, housing and business travel.",
+    "measures": [
+      "domesticAllowances",
+      "mealBenefits",
+      "housingBenefits"
+    ],
+    "related": [
+      "incomeAssessment",
+      "housingCosts"
+    ],
+    "paths": [
+      "sweden.taxation.allowances",
+      "sweden.taxation.housingBenefits"
+    ]
+  },
+  {
+    "owner": "taxation",
+    "key": "taxFiling",
+    "name": "VAT declarations",
+    "description": "Businesses and individuals reporting value added tax.",
+    "measures": [
+      "vatReporting"
+    ],
+    "related": [
+      "enterprisePerformance",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.taxation.vat",
+      "sweden.taxation.vatReporting"
+    ]
+  },
+  {
+    "owner": "tourism",
+    "key": "visitorEconomy",
+    "name": "Accommodation demand and supply",
+    "description": "Capacity, revenue and visits by residence and type of day.",
+    "measures": [
+      "lodgingActivity",
+      "lodgingByDay",
+      "lodgingByResidence"
+    ],
+    "related": [
+      "travel",
+      "enterprisePerformance"
+    ],
+    "paths": [
+      "sweden.tourism.accommodation",
+      "sweden.tourism.lodgingByResidence",
+      "sweden.tourism.lodgingByDay"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "builtEnvironment",
+    "name": "Construction and real estate footprint",
+    "description": "Energy use and air emissions from buildings and construction, including imports.",
+    "measures": [
+      "buildingFootprint"
+    ],
+    "related": [
+      "homes",
+      "carbonBudget"
+    ],
+    "paths": [
+      "sweden.environment.buildings",
+      "sweden.environment.buildingFootprint"
+    ]
+  },
+  {
+    "owner": "water",
+    "key": "freshwaterEcosystems",
+    "name": "Inland waters",
+    "description": "Fish populations and nutrient concentrations at monitored rivers and lakes.",
+    "measures": [
+      "riverFish",
+      "riverPhosphorus",
+      "lakeNitrogen"
+    ],
+    "related": [
+      "waterQuality",
+      "marineNutrients"
+    ],
+    "paths": [
+      "sweden.water.riverFish",
+      "sweden.water.riverPhosphorus",
+      "sweden.water.lakeNitrogen"
+    ]
+  },
+  {
+    "owner": "water",
+    "key": "marineNutrients",
+    "name": "Nutrients entering the sea",
+    "description": "Flows and nutrient loads from rivers and point sources by sea basin.",
+    "measures": [
+      "coastalLoads"
+    ],
+    "related": [
+      "freshwaterEcosystems",
+      "aquaticProtection"
+    ],
+    "paths": [
+      "sweden.water.coast",
+      "sweden.water.coastalLoads"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "gradeOutcomes",
+    "name": "Subject grades and tests",
+    "description": "School grades and national tests in the same subjects and year groups.",
+    "measures": [
+      "subjectGrades",
+      "nationalTestScores"
+    ],
+    "related": [
+      "schoolPerformance",
+      "schoolCompletion"
+    ],
+    "paths": [
+      "sweden.education.assessment",
+      "sweden.education.subjectGrades",
+      "sweden.education.nationalTestScores"
+    ]
+  },
+  {
+    "owner": "hospitalCare",
+    "key": "inpatientUse",
+    "name": "Hospital use",
+    "description": "Hospital admissions, inpatient days and duration of stays by age and condition.",
+    "measures": [
+      "hospitalActivity",
+      "hospitalAgeMix",
+      "stayByCondition"
+    ],
+    "related": [
+      "careCapacity",
+      "acuteIllness"
+    ],
+    "paths": [
+      "sweden.hospitalCare.inpatient",
+      "sweden.hospitalCare.hospitalAgeMix",
+      "sweden.hospitalCare.stayByCondition"
+    ]
+  },
+  {
+    "owner": "hospitalCare",
+    "key": "careWorkforce",
+    "name": "Health workforce",
+    "description": "Regional employment in health services by occupation and work volume.",
+    "measures": [
+      "clinicalStaff"
+    ],
+    "related": [
+      "careCapacity",
+      "employment"
+    ],
+    "paths": [
+      "sweden.hospitalCare.staffing",
+      "sweden.hospitalCare.clinicalStaff"
+    ]
+  },
+  {
+    "owner": "hospitalCare",
+    "key": "patientViews",
+    "name": "Patient experience",
+    "description": "Patient perceptions and survey participation by care setting.",
+    "measures": [
+      "patientExperience",
+      "patientSurveyParticipation"
+    ],
+    "related": [
+      "ageingExperience",
+      "inpatientUse"
+    ],
+    "paths": [
+      "sweden.hospitalCare.experience",
+      "sweden.hospitalCare.patientExperience"
+    ]
+  },
+  {
+    "owner": "hospitalCare",
+    "key": "treatmentQuality",
+    "name": "Care pathways",
+    "description": "Selected screening, treatment and follow-up indicators in maternity, cancer and cardiac care.",
+    "measures": [
+      "cancerCare",
+      "maternityCare",
+      "heartAttackCare"
+    ],
+    "related": [
+      "mortality",
+      "acuteIllness"
+    ],
+    "paths": [
+      "sweden.hospitalCare.treatment",
+      "sweden.hospitalCare.cancerCare",
+      "sweden.hospitalCare.maternityCare",
+      "sweden.hospitalCare.heartAttackCare"
+    ]
+  },
+  {
+    "owner": "hospitalCare",
+    "key": "caseMixCosts",
+    "name": "Hospital cost per case mix point",
+    "description": "Resource-adjusted costs of specialist care by diagnosis and hospital type.",
+    "measures": [
+      "hospitalUnitCosts",
+      "costByCondition"
+    ],
+    "related": [
+      "inpatientUse",
+      "careWorkforce"
+    ],
+    "paths": [
+      "sweden.hospitalCare.costs",
+      "sweden.hospitalCare.costByCondition"
+    ]
+  },
+  {
+    "owner": "householdEconomy",
+    "key": "householdIncome",
+    "name": "Disposable household income",
+    "description": "Income available for spending or saving after taxes and transfers.",
+    "measures": [
+      "disposableIncome"
+    ],
+    "related": [
+      "incomeAssessment",
+      "earnings"
+    ],
+    "paths": [
+      "sweden.householdEconomy.income",
+      "sweden.householdEconomy.disposableIncome"
+    ]
+  },
+  {
+    "owner": "householdEconomy",
+    "key": "incomeAdequacy",
+    "name": "Living standards",
+    "description": "Income adjusted for household size, its distribution and the risk of poverty.",
+    "measures": [
+      "incomeDistribution",
+      "incomeRisk",
+      "livingStandards",
+      "incomeByOrigin",
+      "incomeByTenure"
+    ],
+    "related": [
+      "householdIncome",
+      "financialSecurity"
+    ],
+    "paths": [
+      "sweden.householdEconomy.income",
+      "sweden.householdEconomy.incomeRisk",
+      "sweden.householdEconomy.incomeByOrigin",
+      "sweden.householdEconomy.incomeByTenure"
+    ]
+  },
+  {
+    "owner": "householdEconomy",
+    "key": "consumerSpending",
+    "name": "Household consumption",
+    "description": "Expenditure, prices and changes in consumption volumes by purpose.",
+    "measures": [
+      "householdSpending"
+    ],
+    "related": [
+      "livingCosts",
+      "retail"
+    ],
+    "paths": [
+      "sweden.householdEconomy.consumption",
+      "sweden.householdEconomy.householdSpending"
+    ]
+  },
+  {
+    "owner": "childhood",
+    "key": "childResources",
+    "name": "Children’s economic conditions",
+    "description": "Household resources relative to basic needs, by family structure and parental background.",
+    "measures": [
+      "childIncomeByFamily",
+      "childResourcesByFamily",
+      "childIncomeByBackground",
+      "childResourcesByBackground"
+    ],
+    "related": [
+      "incomeAdequacy",
+      "familyFormation"
+    ],
+    "paths": [
+      "sweden.childhood.livingConditions",
+      "sweden.childhood.childIncomeByFamily",
+      "sweden.childhood.childResourcesByBackground"
+    ]
+  },
+  {
+    "owner": "childhood",
+    "key": "childAssistance",
+    "name": "Children in assisted households",
+    "description": "Children living with family members who receive economic assistance.",
+    "measures": [
+      "childAssistanceByFamily",
+      "childAssistanceByBackground"
+    ],
+    "related": [
+      "childResources",
+      "meansTestedSupport"
+    ],
+    "paths": [
+      "sweden.childhood.livingConditions",
+      "sweden.childhood.childAssistanceByFamily"
+    ]
+  },
+  {
+    "owner": "socialAssistance",
+    "key": "durationOfAssistance",
+    "name": "Sustained financial assistance",
+    "description": "Long-term receipt of social assistance across adult population groups.",
+    "measures": [
+      "sustainedAssistance"
+    ],
+    "related": [
+      "meansTestedSupport",
+      "incomeAdequacy"
+    ],
+    "paths": [
+      "sweden.socialAssistance.sustainedAssistance"
+    ]
+  },
+  {
+    "owner": "pensions",
+    "key": "retirementRights",
+    "name": "Pension rights",
+    "description": "Accrued entitlements and changes in their value across pension schemes.",
+    "measures": [
+      "pensionAccounts"
+    ],
+    "related": [
+      "financialSecurity",
+      "householdIncome"
+    ],
+    "paths": [
+      "sweden.pensions.entitlements",
+      "sweden.pensions.pensionAccounts"
+    ]
+  },
+  {
+    "owner": "pensions",
+    "key": "insuranceFinance",
+    "name": "Life and occupational pension insurance",
+    "description": "Financial results by account and contract for insurers and occupational pension providers.",
+    "measures": [
+      "retirementFunds",
+      "insuranceAccounts",
+      "insuranceContracts"
+    ],
+    "related": [
+      "retirementRights",
+      "money"
+    ],
+    "paths": [
+      "sweden.pensions.insurance",
+      "sweden.pensions.insuranceContracts",
+      "sweden.pensions.retirementFunds"
+    ]
+  },
+  {
+    "owner": "recreationalFishing",
+    "key": "anglerParticipation",
+    "name": "Fishing participation",
+    "description": "People fishing for recreation and their activity by location and method.",
+    "measures": [
+      "participationInFishing",
+      "fishingDays",
+      "gearDays"
+    ],
+    "related": [
+      "leisure",
+      "aquaticProtection"
+    ],
+    "paths": [
+      "sweden.recreationalFishing.activity",
+      "sweden.recreationalFishing.gearDays"
+    ]
+  },
+  {
+    "owner": "recreationalFishing",
+    "key": "anglerCatch",
+    "name": "Fish caught and released",
+    "description": "Recreational catches in inland and coastal waters by species and disposition.",
+    "measures": [
+      "recreationalCatch"
+    ],
+    "related": [
+      "anglerParticipation",
+      "freshwaterEcosystems"
+    ],
+    "paths": [
+      "sweden.recreationalFishing.catchTotals",
+      "sweden.recreationalFishing.recreationalCatch"
+    ]
+  },
+  {
+    "owner": "recreationalFishing",
+    "key": "anglerSpending",
+    "name": "Fishing expenditure",
+    "description": "Outlays on fishing equipment, travel, permits and other goods and services.",
+    "measures": [
+      "fishingSpending"
+    ],
+    "related": [
+      "anglerParticipation",
+      "consumerSpending"
+    ],
+    "paths": [
+      "sweden.recreationalFishing.activity",
+      "sweden.recreationalFishing.fishingSpending"
+    ]
+  },
+  {
+    "owner": "agriculture",
+    "key": "agriculturalResources",
+    "name": "Land and water in agriculture",
+    "description": "Farmland area, use of water and water withdrawals for agriculture.",
+    "measures": [
+      "farmWaterUse",
+      "farmWaterWithdrawal",
+      "farmLand"
+    ],
+    "related": [
+      "farming",
+      "waterAccess"
+    ],
+    "paths": [
+      "sweden.agriculture.resources",
+      "sweden.agriculture.farmLand",
+      "sweden.agriculture.farmWaterUse"
+    ]
+  },
+  {
+    "owner": "agriculture",
+    "key": "agriculturalPressures",
+    "name": "Farm nutrients and air pollution",
+    "description": "Nutrient inputs and losses from farmland and air emissions from agricultural activities.",
+    "measures": [
+      "farmNutrients",
+      "farmAirPollution"
+    ],
+    "related": [
+      "farming",
+      "marineNutrients",
+      "airQuality"
+    ],
+    "paths": [
+      "sweden.agriculture.pressures",
+      "sweden.agriculture.farmNutrients",
+      "sweden.agriculture.farmAirPollution"
+    ]
+  },
+  {
+    "owner": "researchFunding",
+    "key": "grantSelection",
+    "name": "Research grant selection",
+    "description": "Applications approved and declined by decision year and funding purpose.",
+    "measures": [
+      "grantDecisions"
+    ],
+    "related": [
+      "research",
+      "grantFinance"
+    ],
+    "paths": [
+      "sweden.researchFunding.decisions",
+      "sweden.researchFunding.grantDecisions"
+    ]
+  },
+  {
+    "owner": "researchFunding",
+    "key": "grantFinance",
+    "name": "Research finance",
+    "description": "Committed project funding and public foundation support for research.",
+    "measures": [
+      "grantCommitments",
+      "foundationFunding"
+    ],
+    "related": [
+      "research",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.researchFunding.allocations",
+      "sweden.researchFunding.grantCommitments",
+      "sweden.researchFunding.foundationFunding"
+    ]
+  },
+  {
+    "owner": "researchFunding",
+    "key": "innovationSupport",
+    "name": "Innovation funding opportunities",
+    "description": "Publication of calls for innovation support.",
+    "measures": [
+      "fundingCalls"
+    ],
+    "related": [
+      "grantSelection",
+      "enterprisePerformance"
+    ],
+    "paths": [
+      "sweden.researchFunding.opportunities",
+      "sweden.researchFunding.fundingCalls"
+    ]
+  },
+  {
+    "owner": "publicAdministration",
+    "key": "purchasing",
+    "name": "Public purchasing",
+    "description": "Volumes of invoices and electronic orders among reporting public agencies.",
+    "measures": [
+      "electronicPurchasing"
+    ],
+    "related": [
+      "electronicCommerce",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.publicAdministration.purchasing",
+      "sweden.publicAdministration.electronicPurchasing"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "powerMarket",
+    "name": "Wholesale electricity market",
+    "description": "Day-ahead electricity prices, negative prices and observation coverage by bidding zone.",
+    "measures": [
+      "electricityPrices"
+    ],
+    "related": [
+      "electricity",
+      "powerGrid",
+      "livingCosts"
+    ],
+    "paths": [
+      "sweden.energy.prices",
+      "sweden.energy.electricityPrices"
+    ]
+  },
+  {
+    "owner": "connectivity",
+    "key": "broadbandAccess",
+    "name": "Broadband access",
+    "description": "Availability of internet connections at different speeds and the reach of network technologies.",
+    "measures": [
+      "broadbandSpeeds",
+      "networkAccess"
+    ],
+    "related": [
+      "electronicCommerce",
+      "digitalParticipation"
+    ],
+    "paths": [
+      "sweden.connectivity.broadband",
+      "sweden.connectivity.broadbandSpeeds",
+      "sweden.connectivity.networkAccess"
+    ]
+  },
+  {
+    "owner": "connectivity",
+    "key": "mobileReach",
+    "name": "Mobile coverage",
+    "description": "Area served by mobile networks under different signal loss assumptions.",
+    "measures": [
+      "mobileCoverage"
+    ],
+    "related": [
+      "broadbandAccess",
+      "digitalParticipation"
+    ],
+    "paths": [
+      "sweden.connectivity.mobile",
+      "sweden.connectivity.mobileCoverage"
+    ]
+  },
+  {
+    "owner": "digitalInclusion",
+    "key": "digitalParticipation",
+    "name": "Digital participation",
+    "description": "Access to devices, assistance using the internet and experiences of online services among surveyed older adults.",
+    "measures": [
+      "onlineParticipation"
+    ],
+    "related": [
+      "ageingExperience",
+      "broadbandAccess"
+    ],
+    "paths": [
+      "sweden.digitalInclusion.participation",
+      "sweden.digitalInclusion.onlineParticipation"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "healthGradient",
+    "name": "Social differences in health",
+    "description": "How self-rated general health differs across income, education, birthplace and employment groups.",
+    "measures": [
+      "perceivedHealth"
+    ],
+    "related": [
+      "wellbeing",
+      "incomeAdequacy"
+    ],
+    "paths": [
+      "sweden.healthEquity.incomeGradient",
+      "sweden.healthEquity.perceivedHealth"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "mentalHealthGradient",
+    "name": "Mental wellbeing and distress",
+    "description": "Self-reported wellbeing, distress, sleep and stress across social groups.",
+    "measures": [
+      "psychologicalHealth"
+    ],
+    "related": [
+      "healthGradient",
+      "socialTies"
+    ],
+    "paths": [
+      "sweden.healthEquity.wellbeing",
+      "sweden.healthEquity.psychologicalHealth"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "symptomBurden",
+    "name": "Illness and pain",
+    "description": "Symptoms, chronic conditions and musculoskeletal pain by social group.",
+    "measures": [
+      "physicalHealth",
+      "musculoskeletalPain"
+    ],
+    "related": [
+      "acuteIllness",
+      "healthGradient"
+    ],
+    "paths": [
+      "sweden.healthEquity.physicalHealth",
+      "sweden.healthEquity.musculoskeletalPain"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "dentalInequality",
+    "name": "Access to dental care",
+    "description": "Self-rated oral health and barriers to meeting dental care needs.",
+    "measures": [
+      "oralHealthAccess"
+    ],
+    "related": [
+      "oralHealth",
+      "incomeAdequacy"
+    ],
+    "paths": [
+      "sweden.healthEquity.oralHealthAccess"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "weightDistribution",
+    "name": "Body mass distribution",
+    "description": "Reported height and weight classified by body mass index.",
+    "measures": [
+      "weightByGroup"
+    ],
+    "related": [
+      "dietaryHabits",
+      "physicalActivity"
+    ],
+    "paths": [
+      "sweden.healthEquity.weightByGroup"
+    ]
+  },
+  {
+    "owner": "healthEquity",
+    "key": "noiseExposure",
+    "name": "Traffic disturbance",
+    "description": "Reported impact of traffic noise on rest and daily life.",
+    "measures": [
+      "noiseDisturbance"
+    ],
+    "related": [
+      "livingConditions",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.healthEquity.noiseDisturbance"
+    ]
+  },
+  {
+    "owner": "livingHabits",
+    "key": "dietaryHabits",
+    "name": "Food and drink",
+    "description": "Frequency of eating fruit, vegetables and seafood and drinking sweetened beverages.",
+    "measures": [
+      "produceIntake",
+      "seafoodIntake",
+      "sweetDrinks"
+    ],
+    "related": [
+      "consumerSpending",
+      "behaviour"
+    ],
+    "paths": [
+      "sweden.livingHabits.diet",
+      "sweden.livingHabits.produceIntake",
+      "sweden.livingHabits.seafoodIntake"
+    ]
+  },
+  {
+    "owner": "livingHabits",
+    "key": "physicalActivity",
+    "name": "Exercise and time outside",
+    "description": "Physical activity, time seated and time outdoors.",
+    "measures": [
+      "exercise",
+      "outdoorTime"
+    ],
+    "related": [
+      "leisure",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.livingHabits.activity",
+      "sweden.livingHabits.exercise",
+      "sweden.livingHabits.outdoorTime"
+    ]
+  },
+  {
+    "owner": "livingHabits",
+    "key": "nicotineUse",
+    "name": "Tobacco and nicotine",
+    "description": "Smoking, snuff and electronic cigarettes, including frequency of use.",
+    "measures": [
+      "tobaccoUse",
+      "vaping"
+    ],
+    "related": [
+      "behaviour",
+      "healthGradient"
+    ],
+    "paths": [
+      "sweden.livingHabits.nicotine",
+      "sweden.livingHabits.tobaccoUse",
+      "sweden.livingHabits.vaping"
+    ]
+  },
+  {
+    "owner": "livingHabits",
+    "key": "substanceUse",
+    "name": "Alcohol, drugs and medicines",
+    "description": "Alcohol consumption, use of controlled substances and recall periods in population surveys.",
+    "measures": [
+      "drinkingPatterns",
+      "narcoticsUse",
+      "cannabisUse",
+      "otherDrugUse",
+      "controlledMedicineUse"
+    ],
+    "related": [
+      "behaviour",
+      "mentalHealthGradient"
+    ],
+    "paths": [
+      "sweden.livingHabits.drinkingPatterns",
+      "sweden.livingHabits.narcoticsUse",
+      "sweden.livingHabits.cannabisUse"
+    ]
+  },
+  {
+    "owner": "livingHabits",
+    "key": "gamblingBehaviour",
+    "name": "Gambling",
+    "description": "Participation and risk indicators for gambling.",
+    "measures": [
+      "gambling"
+    ],
+    "related": [
+      "financialSecurity",
+      "mentalHealthGradient"
+    ],
+    "paths": [
+      "sweden.livingHabits.gambling"
+    ]
+  },
+  {
+    "owner": "socialConditions",
+    "key": "materialSecurity",
+    "name": "Economic and job insecurity",
+    "description": "Self-reported financial difficulty, exposure to unexpected expenses and concern about job loss.",
+    "measures": [
+      "financialStrain",
+      "employmentConcerns"
+    ],
+    "related": [
+      "financialSecurity",
+      "employment",
+      "incomeAdequacy"
+    ],
+    "paths": [
+      "sweden.socialConditions.security",
+      "sweden.socialConditions.employmentConcerns",
+      "sweden.socialConditions.financialStrain"
+    ]
+  },
+  {
+    "owner": "socialConditions",
+    "key": "socialTies",
+    "name": "Social relationships and safety",
+    "description": "Trust, loneliness, support, threats and safety in daily life.",
+    "measures": [
+      "socialSupport"
+    ],
+    "related": [
+      "crimeExperience",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.socialConditions.support",
+      "sweden.socialConditions.socialSupport"
+    ]
+  },
+  {
+    "owner": "migration",
+    "key": "internationalMovement",
+    "name": "Cross-border moves",
+    "description": "Immigration, emigration and net migration by country of movement and sex.",
+    "measures": [
+      "internationalMoves"
+    ],
+    "related": [
+      "migration",
+      "populationDynamics"
+    ],
+    "paths": [
+      "sweden.migration.flows",
+      "sweden.migration.internationalMoves",
+      "sweden.demography.immigration",
+      "sweden.demography.emigration"
+    ]
+  },
+  {
+    "owner": "migration",
+    "key": "residenceBasis",
+    "name": "Reasons for immigration",
+    "description": "Registered moves by people with non-Nordic citizenship by reason for residence.",
+    "measures": [
+      "residenceGrounds",
+      "residenceDetails"
+    ],
+    "related": [
+      "internationalMovement",
+      "migrationJustice"
+    ],
+    "paths": [
+      "sweden.migration.reasons",
+      "sweden.migration.residenceGrounds",
+      "sweden.migration.residenceDetails"
+    ]
+  },
+  {
+    "owner": "migration",
+    "key": "asylumAccommodation",
+    "name": "Asylum reception",
+    "description": "People enrolled in reception at year-end by age and sex.",
+    "measures": [
+      "asylumReception"
+    ],
+    "related": [
+      "residenceBasis",
+      "migrationJustice"
+    ],
+    "paths": [
+      "sweden.migration.asylumReception"
+    ]
+  },
+  {
+    "owner": "migration",
+    "key": "settlementHistory",
+    "name": "Citizenship and residence",
+    "description": "Citizenship groups and time since migration among foreign-born residents.",
+    "measures": [
+      "citizenshipGroups",
+      "residenceLength"
+    ],
+    "related": [
+      "migration",
+      "incomeAdequacy"
+    ],
+    "paths": [
+      "sweden.migration.citizenshipGroups",
+      "sweden.migration.residenceLength"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "wastePollution",
+    "name": "Air pollution from waste",
+    "description": "Emissions from treatment, disposal and burning of waste.",
+    "measures": [
+      "wasteAirPollution"
+    ],
+    "related": [
+      "airQuality",
+      "circularEconomy"
+    ],
+    "paths": [
+      "sweden.environment.wasteAirPollution"
+    ]
+  }
+]

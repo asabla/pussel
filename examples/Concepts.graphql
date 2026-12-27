@@ -1,0 +1,13 @@
+query Concepts {
+  sweden {
+    concepts(topic: "transport") {
+      name description paths
+      owner { name }
+      related { name paths }
+      measures { name path units }
+    }
+  }
+  discover(topic: "transport", search: "domestic emissions") {
+    edges { node { name path concept { key } } }
+  }
+}

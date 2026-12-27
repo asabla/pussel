@@ -1,0 +1,14 @@
+# To express revenue in 2019 kronor, multiply by CPI(2019) / CPI(year).
+query HotelDemand {
+  sweden {
+    compare(fromYear: 2019, toYear: 2025, series: [
+      {named: HOTEL_NIGHTS}
+      {named: HOTEL_REVENUE}
+      {named: CONSUMER_PRICE_INDEX}
+    ]) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status source { publisher portalUri } } }
+    }
+  }
+}

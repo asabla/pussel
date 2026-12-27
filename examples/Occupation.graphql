@@ -1,0 +1,16 @@
+query Occupation {
+  sweden {
+    labourMarket {
+      relativePay {
+        classifications(dimension: "Occupation", search: "nurses") {
+          edges { node { value } }
+        }
+      }
+    }
+    findSeries(selection: {work: {relativePay: {occupationLabel: "Dental nurses"}}}) {
+      edges {
+        node { name selector latest { year value unit } }
+      }
+    }
+  }
+}

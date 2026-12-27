@@ -1,0 +1,261 @@
+"""Small offline regression tests for the release importer."""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+import portal
+import annual
+import annual_csv
+import annual_services
+import annual_public
+import annual_programmes
+import annual_connectivity
+import json
+
+
+class ProjectionTests(unittest.TestCase):
+    def test_broadband_requires_national_rows_and_explicit_units(self):
+        from unittest.mock import patch
+        header = {'A':'Bas','B':'Aggregerat på','C':'Område','D':'Årtal','E':'Sverige','I':'Har 10 Mbit/s'}
+        spec = dict(sheets=[dict(index=2,base='hushåll',population='Households',headers=header)],
+                    year='D',country='E',metrics={'I':'10 Mbit/s'})
+        row = dict(A='hushåll',B='riksnivå',C='total',D='2025',E='Sverige')
+        with patch.object(annual_connectivity,'sheet') as sheet:
+            def read(token):
+                sheet.return_value = [(1,header),(2,dict(row,I=token))]
+                return list(annual_connectivity.networks(b'',spec))
+            self.assertEqual(read('0.875')[0][3],87.5)
+            self.assertEqual(read('0')[0][3],0)
+            self.assertEqual(read('n.a.'),[])
+            with self.assertRaises(ValueError):
+                read('1.01')
+            row['B']='kommun'
+            with self.assertRaises(ValueError):
+                read('1')
+
+    def test_workbook_distribution_requires_published_link(self):
+        url = 'https://statistik.pts.se/report.xlsx'
+        link = 'https://view.officeapps.live.com/op/view.aspx?src=https%253A%252F%252Fstatistik.pts.se%252Freport.xlsx'
+        self.assertTrue(annual_connectivity.workbook_link(url,[link]))
+        self.assertFalse(annual_connectivity.workbook_link(url+'2',[link]))
+        self.assertFalse(annual_connectivity.workbook_link(url,[link.replace('live.com','example.org')]))
+
+    def test_online_survey_excludes_blanks_per_question(self):
+        spec=dict(encoding='utf8',header=[str(i) for i in range(39)],year=2022,
+                  ages={'':None,'85-94 år':'85+','95 år eller äldre':'85+'},
+                  questions={'0':['Online',{'Ja':'Yes','Nej':'No'}]})
+        rows=[spec['header']]+[[v]+['']*37+[age] for v,age in
+                               [('Ja','85-94 år'),('Ja','95 år eller äldre'),('',''),('Nej','')]]
+        result=annual_connectivity.participation('\n'.join(';'.join(r) for r in rows).encode(),spec)
+        counts={tuple(c[1] for c in axes):v for axes,_,_,v,_ in result}
+        self.assertEqual(counts['Online','All','Answered'],3)
+        self.assertEqual(counts['Online','85+','Answered'],2)
+        self.assertNotIn(('Online','85+','No'),counts)
+
+    def test_migration_overlap_is_rejected(self):
+        def row(source,age):
+            axes=[dict(dimension=k,code=v,label=v) for k,v in
+                  dict(Alder=age,UtInFlyttnLand='TOT',Fodelselandgrupp='SAMT2',Kon='1',ContentsCode='Immigrations').items()]
+            return dict(sourceId=source,axes=axes,points=[dict(year=2025,value=3)],unit='moves')
+        with self.assertRaisesRegex(ValueError,'migration continuation'):
+            annual.link_migration([row('TAB6039','SAMA'),row('TAB6656','TotSA')],[])
+
+    def test_hourly_prices_preserve_repeated_hour_and_skip_quarters(self):
+        spec = dict(header=list('abcdef'), encoding='utf8', zones={'SE1':'North'})
+        header = 'a;b;c;d;e;f\n'
+        first = ';2024-10-27 02:00:00;00:00;SE1;-3;EUR-MWh\n'
+        second = ';2024-10-27 02:00:00;01:00;SE1;5;EUR-MWh\n'
+        quarter = ';2024-10-27 02:15:00;01:15;SE1;15;EUR-MWh\n'
+        rows = annual_programmes.power_prices((header+first+second+quarter).encode(),spec)
+        prices = {coords[1][1]:value for coords,_,_,value,_ in rows}
+        self.assertEqual(prices['Average price'],1)
+        self.assertEqual(prices['Negative prices'],50)
+        self.assertEqual(prices['Coverage'],round(200/8784,6))
+        with self.assertRaisesRegex(ValueError,'duplicate'):
+            list(annual_programmes.power_prices((header+first+first).encode(),spec))
+
+    def test_purchasing_requires_matched_responses_and_correct_year(self):
+        spec = dict(header=list('abcdefgh'),files={'2023':{'encoding':'utf8'}},
+                    units={'Respondents':'agencies','Electronic invoices':'invoices'})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'survey-2023'
+            header = 'a;b;c;d;e;f;g;h\n'
+            path.write_text(header+'2023;A;;;10;8;;0\n2023;B;;;20;16;;ej svarat\n')
+            rows = annual_programmes.procurement(Path(tmp),'survey',spec)
+            self.assertEqual([r[3] for r in rows],[1,8])
+            path.write_text(header+'2024;A;;;10;8;;0\n')
+            with self.assertRaisesRegex(ValueError,'year'):
+                list(annual_programmes.procurement(Path(tmp),'survey',spec))
+
+    def test_funding_calls_are_unique(self):
+        call = {'Diarienummer':'A','Publik':1,'Publiceringsdatum':'2024-07-01'}
+        with self.assertRaisesRegex(ValueError,'funding call'):
+            list(annual_programmes.calls(json.dumps([call,call]),{}))
+
+    def test_links(self):
+        for link in ['file:///tmp/not-data', 'https://user:pass@example.org',
+                     'https://example.org/a?api_key=x', 'https://example.org/#/view?token=opaque',
+                     'https://example.org/a?query=a&%73ig=x']:
+            self.assertFalse(portal.public_link(link))
+        self.assertTrue(portal.public_link('https://example.org/wms?service=wms&request=getcapabilities'))
+
+    def test_reject_dtd(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)/'bad.rdf'
+            f.write_bytes(b'<!DOCTYPE rdf [<!ENTITY x "x">]><rdf/>')
+            with self.assertRaisesRegex(ValueError,'DTD'):
+                portal.project(f)
+
+    def test_nonfinal_year_and_suppression(self):
+        import json
+        axes = {'Kalenderår':['2024','2025'],'Kön':['women','men'],'Antal personer':['Antal personer']}
+        dims = {k:{'category':{'index':dict(zip(v,range(len(v)))), 'label':dict(zip(v,v))}} for k,v in axes.items()}
+        d = {'class':'dataset','label':'Test','source':'CSN','id':list(axes),'size':[2,2,1],
+             'dimension':dims,'value':[11,22,None,0],'status':{'2':'..'}}
+        plan = dict(provider='CSN',publisher='CSN',dimensions=list(axes))
+        rows=list(annual.jsonstat('CSN-test',plan,json.dumps(d),{}))
+        self.assertEqual([[p['value'] for p in r['points']] for r in rows], [[11,None],[22,0]])
+        self.assertEqual(rows[0]['points'][1]['flag'],'..')
+        d['value'].pop()
+        with self.assertRaisesRegex(ValueError,'truncated'):
+            list(annual.jsonstat('CSN-test',plan,json.dumps(d),{}))
+
+
+    def test_inventory_uses_year_labels_and_preserves_original_offsets(self):
+        import json
+        years = 'År (Femårsmedelvärde)'
+        dims = {
+            years: {'category': {'index': {'2':1,'1':0,'3':2}, 'label': {'1':'1949','2':'1950','3':'1951'}}},
+            'Tabellinnehåll': {'category': {'index': {'X':0,'Y':1}, 'label': {'X':'Avverkad areal','Y':'Avverkad volym'}}}
+        }
+        plan = dict(provider='SLU',publisher='SLU',dimensions=list(dims),unit='million m³sk',
+                    slice={'Tabellinnehåll':['Y']})
+        raw = dict(label='Test',source='SLU',id=list(dims),size=[3,2],dimension=dims,value=[1,2,3,4,5,6])
+        raw['class']='dataset'
+        row, = annual.jsonstat('inventory',plan,json.dumps(raw),{})
+        self.assertEqual([(p['year'],p['value']) for p in row['points']],[(1950,4),(1951,6)])
+        self.assertEqual(row['unit'],'million m³sk')
+        plan['slice']['Tabellinnehåll']=['Z']
+        with self.assertRaisesRegex(ValueError,'unknown category'):
+            list(annual.jsonstat('inventory',plan,json.dumps(raw),{}))
+
+
+    def test_csv_partitions_and_suppression(self):
+        layout = dict(encoding='utf-8',delimiter=',',year=0,header=['year','area','value'],
+                      method='sum',notes=[],partitions=[1],
+                      metrics=[dict(column=2,unit='SEK',labels={'Measure':'Amount'})])
+
+        def project(body):
+            raw = ('year,area,value\n'+body).encode()
+            return list(annual_csv.project('csv',dict(csv=layout),raw,{}))
+
+        result, = project('2023,a,0\n2024,a,1.1\n2024,b,2.2\n2025,a,*\n2025,b,3\n2026,a,4')
+        self.assertEqual([(p['year'],p['value']) for p in result['points']],[(2023,0),(2024,3.3),(2025,None)])
+        with self.assertRaisesRegex(ValueError,'duplicate partition'):
+            project('2024,a,1\n2024,a,2')
+        with self.assertRaisesRegex(ValueError,'truncated'):
+            project('2024,a')
+        layout['month']=1
+        with self.assertRaisesRegex(ValueError,'partial year'):
+            project('2024,1,1\n2024,2,2')
+
+    def test_csv_rejects_reordered_columns(self):
+        with self.assertRaisesRegex(ValueError,'unexpected columns'):
+            list(annual_csv.project('csv',dict(csv=dict(encoding='utf-8',delimiter=',',
+                header=['year','value'])),b'value,year\n1,2024',{}))
+
+
+    def test_published_national_indicator_only(self):
+        spec = dict(indicator='example', unit='percent')
+        def read(row, next_url=None):
+            data = dict(values=[row], count=1, next_url=next_url, previous_url=None)
+            return list(annual_services.kolada(json.dumps(data),spec))
+        row = dict(kpi='example', municipality='0000', period=2024, values=[
+            dict(gender='K', status='Privacy', isdeleted=False, value=42),
+            dict(gender='M', status='', isdeleted=True, value=4),
+            dict(gender='T', status='', isdeleted=False, value=0)])
+        self.assertEqual([(v,f) for *_,v,f in read(row)],[(None,'Privacy'),(None,'Deleted'),(0,None)])
+        self.assertEqual(read(dict(row,kpi='other')),[])
+        with self.assertRaisesRegex(ValueError,'Sweden'):
+            read(dict(row,municipality='0180'))
+        with self.assertRaisesRegex(ValueError,'Incomplete'):
+            read(row,'another page')
+
+    def test_insurance_excludes_regional_cells_and_suppresses_values(self):
+        layout = dict(fixed={'lan_kod':'ALL'},axes={'sex':{'ALL':'All'}},
+                      measures={'n':['Recipients','persons']})
+        plan = dict(provider='FK',layout=layout)
+        def row(year,region,hidden,value):
+            return dict(dimensions=dict(row_nr='1',ar=str(year),lan_kod=region,sex='ALL'),
+                        observations=dict(n=dict(value=value,rojd=hidden)))
+        cells = [row(2024,'ALL',True,77),row(2023,'01',False,12),row(2023,'ALL',False,0)]
+        result, = annual_services.project('example',plan,json.dumps(cells),{})
+        self.assertEqual(result['points'],[dict(year=2023,value=0,flag=None),
+                                          dict(year=2024,value=None,flag='Suppressed')])
+        with self.assertRaisesRegex(ValueError,'duplicate year'):
+            list(annual_services.project('example',plan,json.dumps(cells+[cells[-1]]),{}))
+
+    def test_grid_year_country_and_fraction(self):
+        layout = dict(urls={'2024':'sample'},measures={'share':['Customer share','1+','percent']})
+        def read(row):
+            return list(annual_services.grid(json.dumps(['Year;Country;share\n'+row]),layout))
+        self.assertEqual(read('2024;Sweden;,452')[0][-2],45.2)
+        for row in ['2023;Sweden;,452','2024;Other;,452','2024;Sweden;45,2']:
+            with self.assertRaises(ValueError):
+                read(row)
+
+
+    def test_lodging_totals_ignore_local_rows_and_unreported_capacity(self):
+        spec = dict(header=['place','year','type','beds','visits'],encoding='utf-8',
+                    national=0,year=1,kind=2,kinds={'Camping':'Camping','Hotell':'Hotels'},
+                    metrics=[['Occupied beds','bed nights',3],['Domestic arrivals','arrivals',4]])
+        raw = b'place;year;type;beds;visits\nLocal;2025;Hotell;25;12\nRiket;2025;Camping;0;0\n'
+        rows = list(annual_public.accommodation(raw,spec))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0][1:4],('arrivals',2025,0))
+        with self.assertRaisesRegex(ValueError,'columns'):
+            list(annual_public.accommodation(raw.replace(b'beds',b'rooms'),spec))
+
+    def test_tax_assessments_verify_each_report_and_respect_its_year(self):
+        files = {'2023':dict(url='https://example.org/file',portalUri='urn:report',encoding='utf-8')}
+        header = 'year;area;local;item;population;corporations;sex;people;amount'
+        spec = dict(files=files,header=header.split(';'),items={'Lön':'Wages'},sex={'Alla':'All'})
+        row = '2023;Hela riket;;Lön;Fysiska personer (samtliga);;Alla;10;1,23E+5'
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            part = cache/'report-2023'
+            part.write_text(header+'\n'+row+'\n'+row.replace('Hela riket','Regional'))
+            raw = annual_public.build_index(files,cache,'report')
+            plan = dict(provider='Skatteverket',layout=spec)
+            rows = list(annual_services.project('report',plan,raw,{},cache))
+            self.assertEqual([r['points'][0]['value'] for r in rows],[10,123000])
+            part.write_text(header+'\n'+row.replace('2023','2022'))
+            with self.assertRaisesRegex(ValueError,'Unverified'):
+                list(annual_services.project('report',plan,raw,{},cache))
+            with self.assertRaisesRegex(ValueError,'year mismatch'):
+                list(annual_public.assessments(cache,'report',spec))
+
+    def test_cached_workbook_cells_require_reviewed_headers(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        content = BytesIO()
+        with ZipFile(content,'w') as archive:
+            archive.writestr('xl/sharedStrings.xml','<sst><si><t>River</t></si></sst>')
+            archive.writestr('xl/worksheets/sheet1.xml','''<worksheet>
+                <row r="1"><c r="A1" t="s"><v>0</v></c></row>
+                <row r="2"><c r="A2" t="s"><v>0</v></c><c r="B2"><v>2024</v></c>
+                <c r="C2"><v>0.42</v></c><c r="D2"/></row></worksheet>''')
+        block = dict(index=1,anchors={'A1':'River'},start=2,year='B',
+                     columns=[['C','Index','index'],['D','Sites','count']])
+        def read():
+            return list(annual_public.workbook(content.getvalue(),dict(sheets=[block])))
+        self.assertEqual([cell[1:4] for cell in read()],[('index',2024,0.42)])
+        block['anchors']['A1']='Lake'
+        with self.assertRaisesRegex(ValueError,'layout changed'):
+            read()
+
+
+if __name__=='__main__':
+    unittest.main()

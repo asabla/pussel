@@ -1,0 +1,23 @@
+# Try "barnfattigdom", "electricity prices", "matematik", "slutenvård" or "e-faktura".
+# Paste any returned selector inside sweden.compare(series: [...]).
+query FindData($question: String = "forskningsbidrag", $topic: String) {
+  discover(search: $question, topic: $topic, first: 5) {
+    totalCount
+    edges {
+      node {
+        topic name description path
+        concept { name related { name } }
+        firstYear lastYear seriesCount
+        breakdowns { dimension options }
+        series(first: 3) {
+          edges {
+            node {
+              name selector
+              latest { year value unit status source { publisher notes } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

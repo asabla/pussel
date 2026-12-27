@@ -1,0 +1,22 @@
+query ExplorePortal {
+  portal(theme: "Energy", hasData: true, first: 5) {
+    totalCount
+    subjects { value count }
+    edges {
+      node {
+        title
+        hasData
+        measures {
+          name
+          description
+          path
+          series(first: 2) {
+            edges {
+              node { name unit latest { year value } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

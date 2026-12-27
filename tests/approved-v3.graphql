@@ -1,0 +1,148 @@
+"""A four-digit Swedish municipality code. Preserve leading zeroes."""
+scalar MunicipalityCode
+
+"""An ISO 8601 calendar date without a time or offset."""
+scalar LocalDate
+
+"""An instant with a UTC offset."""
+scalar DateTime
+
+"""A public entity that can be fetched again by its global ID."""
+interface Node {
+  """Opaque identifier that remains stable for the lifetime of the entity."""
+  id: ID!
+}
+
+type Query {
+  """Fetch an accessible entity. Return null if it is absent or not visible."""
+  node(id: ID!): Node
+
+  """
+  Find the municipality assigned this code on the given date.
+  validOn affects the lookup only. The returned entity has no implicit date.
+  """
+  municipalityByCode(code: MunicipalityCode!, validOn: LocalDate!): Municipality
+
+  """List municipalities that existed on the date, ordered by code then stable ID."""
+  municipalities(on: LocalDate!, first: Int! = 20, after: String): MunicipalityConnection
+}
+
+"""One legal municipality across time. Its code and name can change."""
+type Municipality implements Node {
+  id: ID!
+
+  """Administrative details on the date. Null if the municipality did not exist."""
+  profile(on: LocalDate!): MunicipalityProfile
+
+  """
+  Registered residents on the exact date, using the boundary effective that day.
+  A field execution failure returns null with an error. Expected data gaps have a status.
+  """
+  population(on: LocalDate!, group: PopulationGroup! = TOTAL): Population
+}
+
+"""Administrative details for one point in time."""
+type MunicipalityProfile {
+  code: MunicipalityCode!
+  name: String!
+  """The county to which the municipality belonged, if known."""
+  county: County
+}
+
+"""A county with a stable identity across changes of name."""
+type County implements Node {
+  id: ID!
+  """Official name on the specified date, when known."""
+  name(on: LocalDate!): String
+  """Municipalities in this county on the date, ordered by code then stable ID."""
+  municipalities(on: LocalDate!, first: Int! = 20, after: String): MunicipalityConnection
+}
+
+"""Age in completed years on the reference date."""
+enum PopulationGroup {
+  TOTAL
+  AGE_0_17
+  AGE_18_64
+  AGE_65_PLUS
+}
+
+"""A decision about one measure, date, boundary and age group."""
+type Population {
+  referenceDate: LocalDate!
+  group: PopulationGroup!
+  status: PopulationStatus!
+  """Persons. Present only for AVAILABLE. Zero is a valid count."""
+  count: Int
+  """Approved dataset for the selected count. Metadata may be unavailable."""
+  source: Dataset
+  """How the selected count was chosen. Present only for AVAILABLE."""
+  selectionReason: PopulationSelectionReason
+  """Version of the source selection policy used for this result."""
+  ruleVersion: String!
+  """Whether the selected observation exceeds its target age. Null without a selection."""
+  isStale: Boolean
+  """Permitted comparable observations for this decision, in stable source and revision order."""
+  observations(first: Int! = 10, after: String): PopulationObservationConnection
+}
+
+enum PopulationStatus {
+  AVAILABLE
+  CONFLICT
+  NO_OBSERVATION
+  SUPPRESSED
+  UNSUPPORTED_GROUP
+  OUTSIDE_MUNICIPALITY_LIFETIME
+}
+
+enum PopulationSelectionReason {
+  AUTHORITATIVE_SOURCE
+  AGREEMENT
+  ONLY_OBSERVATION
+}
+
+"""One permitted observation for the surrounding population result."""
+type PopulationObservation {
+  count: Int!
+  source: Dataset
+  revision: String
+  retrievedAt: DateTime!
+}
+
+"""An approved catalogue resource. Each revision of the data retains the dataset ID."""
+type Dataset implements Node {
+  id: ID!
+  title: String!
+  publisherName: String
+  """Original publisher identifier for this dataset."""
+  uri: String!
+  licence: String
+}
+
+type MunicipalityConnection {
+  edges: [MunicipalityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type MunicipalityEdge {
+  cursor: String!
+  node: Municipality!
+}
+
+type PopulationObservationConnection {
+  edges: [PopulationObservationEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PopulationObservationEdge {
+  cursor: String!
+  node: PopulationObservation!
+  """Whether this decision selected the observation. False for every unresolved conflict."""
+  isSelected: Boolean!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}

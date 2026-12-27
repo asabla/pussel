@@ -1,0 +1,15 @@
+query Portal($after: String) {
+  portal(hasService: true, kind: DATASET, first: 10, after: $after) {
+    totalCount
+    publishers { value count }
+    themes { value count }
+    formats { value count }
+    edges {
+      node {
+        title uri publisher rights licences services endpoints
+        distributions { formats service downloads accessUrls }
+      }
+    }
+    pageInfo { endCursor hasNextPage }
+  }
+}

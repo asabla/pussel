@@ -1,0 +1,14 @@
+query Finance {
+  sweden {
+    annual(fromYear: 2015, toYear: 2025) {
+      year
+      studentFinance {
+        studentAidRecipients { value unit }
+        studentAidPayments { value unit }
+      }
+      finance { policyRate { value unit samples } }
+      economy { consumerPriceIndex { value unit } }
+      work { unemploymentRate { value unit } }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Choose a subject under annual, then use autocomplete to add measures.
+query Sweden {
+  sweden {
+    annual(fromYear: 2023, toYear: 2025) {
+      year
+      energy {
+        windPower { value unit }
+      }
+      transport {
+        passengerCarsInUse { value }
+        domesticEmissions { value unit }
+        renewableShare { value unit }
+      }
+      work {
+        unemploymentRate { value unit }
+      }
+    }
+  }
+}

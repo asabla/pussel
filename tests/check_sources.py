@@ -1,0 +1,309 @@
+"""Reconcile packaged annual observations with the approved raw inputs.
+
+Run with an import directory created by tools/release.py. Independent traversal
+uses flat cell order instead of the release builder's category strides.
+"""
+import csv
+from collections import defaultdict
+from decimal import Decimal
+import io
+import gzip
+import hashlib
+from itertools import product
+import json
+from pathlib import Path
+import sys
+
+def service_cells(plan, raw):
+    def numeric(v):
+        return float(Decimal(v.replace(',','.')))
+
+    layout = plan['layout']
+    if plan['provider'] == 'Kolada':
+        for row in json.loads(raw)['values']:
+            assert row['municipality'] == '0000'
+            if row['kpi'] != layout['indicator']:
+                continue
+            for v in row['values']:
+                if not v['status'] and not v['isdeleted']:
+                    yield (v['gender'],), row['period'], v['value']
+    elif plan['provider']=='PTS':
+        if 'mobile' in layout:
+            national, = [row for _,row in annual_public.sheet(raw,2) if row.get('A')=='Hela landet']
+            assert national['B']=='riket'
+            for col,(service,loss) in layout['mobile'].items():
+                yield (service,loss),2025,round(float(Decimal(national[col])*100),6)
+        else:
+            for index in (2,5):
+                rows=iter(annual_public.sheet(raw,index))
+                _,header=next(rows)
+                columns={title:col for col,title in header.items()}
+                for _,row in rows:
+                    assert row[columns['Sverige']]=='Sverige' and row[columns['Aggregerat på']]=='riksnivå'
+                    year=int(row[columns['Årtal']])
+                    population={'hushåll':'Households','företag':'Workplaces'}[row[columns['Bas']]]
+                    area={'glesbyggt':'Sparsely built','tätbyggt':'Densely built','total':'All'}[row[columns['Område']]]
+                    for col,label in layout['metrics'].items():
+                        if row.get(col) not in ('n.a.',None,''):
+                            yield (population,area,label),year,round(float(Decimal(row[col])*100),6)
+    elif plan['provider']=='PRO':
+        from collections import Counter
+        rows=csv.reader(io.StringIO(raw.decode('utf-8-sig')),delimiter=';')
+        assert next(rows)==layout['header']
+        responses=list(rows)
+        for group,ages in [('All',None),('65–74',['65-74 år']),('75–84',['75-84 år']),('85+',['85-94 år','95 år eller äldre'])]:
+            for col,(item,labels) in layout['questions'].items():
+                counts=Counter(r[int(col)] for r in responses if ages is None or r[38] in ages)
+                counts.pop('',None)
+                yield (item,group,'Answered'),2022,sum(counts.values())
+                for answer,count in counts.items():
+                    yield (item,group,labels[answer]),2022,count
+    elif plan['provider'] == 'FK':
+        for row in json.loads(raw):
+            dims = row['dimensions']
+            if not layout['fixed'].items() <= dims.items():
+                continue
+            for metric in layout['measures']:
+                obs = row['observations'][metric]
+                if obs['rojd'] is False:
+                    yield tuple(dims[k] for k in layout['axes'])+(metric,), int(dims['ar']), obs['value']
+    elif plan['provider'] in ('HaV','Boverket'):
+        # Check the selected coordinates directly against cached worksheet values.
+        for spec in layout['sheets']:
+            for index,row in annual_public.sheet(raw,spec['index']):
+                if 'rows' in spec:
+                    if str(index) not in spec['rows']:
+                        continue
+                    for col,year,metric,unit in spec['periods']:
+                        if row.get(col):
+                            yield (spec['rows'][str(index)],metric),year,numeric(row[col])
+                elif index>=spec['start'] and row.get(spec['year']):
+                    name=spec.get('names',{}).get(row['A'],row['A'])
+                    if name in spec.get('ambiguous',[]):
+                        name+=' ('+row['B']+')'
+                    for col,metric,unit in spec['columns']:
+                        if row.get(col):
+                            yield (name,metric),int(row[spec['year']]),numeric(row[col])
+    elif plan['provider']=='Formas':
+        rows = csv.reader(io.StringIO(raw.decode('utf-16')), delimiter=';')
+        next(rows)
+        groups = defaultdict(list)
+        for row in rows:
+            if 'purposes' in layout:
+                if row[7]:
+                    groups[int(row[7][:4]),layout['purposes'][row[23]]].append(row[9])
+                    groups[int(row[7][:4]),'All'].append(row[9])
+            else:
+                allocation = row[1], Decimal(row[10])
+                groups[int(row[9]),layout['sectors'][row[5]]].append(allocation)
+                groups[int(row[9]),'All'].append(allocation)
+        for (year,label),entries in groups.items():
+            if 'purposes' in layout:
+                approved = entries.count('Beviljad')
+                declined = entries.count('Avslagen')
+                assert approved + declined == len(entries)
+                yield (label,'Decisions'),year,len(entries)
+                yield (label,'Approved'),year,approved
+                yield (label,'Declined'),year,declined
+                yield (label,'Approval rate'),year,round(approved*100/len(entries),6)
+            else:
+                yield (label,'Projects'),year,len({project for project,_ in entries})
+                yield (label,'Allocated amount'),year,float(sum(amount for _,amount in entries))
+    elif plan['provider']=='Vinnova':
+        calls = defaultdict(set)
+        for row in json.loads(raw):
+            year = int(row['Publiceringsdatum'][:4])
+            for label in ('All', ('Other','Public')[row['Publik']]):
+                calls[year,label].add(row['Diarienummer'])
+        for (year,label),ids in calls.items():
+            yield (label,),year,len(ids)
+    elif plan['provider']=='Digg':
+        assert source['parts']==json.loads(raw)
+        for part in source['parts']:
+            year=part['year']
+            report=(cache/(key+'-'+year)).read_bytes()
+            assert hashlib.sha256(report).hexdigest()==part['sha256']
+            rows=csv.reader(io.StringIO(report.decode(layout['files'][year]['encoding'])),delimiter=';')
+            next(rows)
+            responses=[]
+            for row in rows:
+                if any(row):
+                    assert row[0]==year
+                    values=[row[i].replace(' ','') for i in [4,5,7]]
+                    if all(v.isdigit() for v in values):
+                        responses.append(list(map(int,values)))
+            yield ('Respondents',),int(year),len(responses)
+            for name,col in zip(['Supplier invoices','Electronic invoices','Electronic orders'],zip(*responses),strict=True):
+                yield (name,),int(year),sum(col)
+    elif plan['provider']=='Svk':
+        import calendar
+        prices = defaultdict(list)
+        for row in csv.reader(io.TextIOWrapper(io.BytesIO(raw),encoding='utf-8-sig')):
+            if row[3] in layout['zones'] and row[1].endswith(':00:00'):
+                prices[int(row[1][:4]),layout['zones'][row[3]]].append(Decimal(row[4]))
+        for (year,area),values in prices.items():
+            n=len(values)
+            yield (area,'Observed hours'),year,n
+            yield (area,'Coverage'),year,round(100*n/(8784 if calendar.isleap(year) else 8760),6)
+            yield (area,'Average price'),year,round(float(sum(values)/n),6)
+            yield (area,'Negative prices'),year,round(100*len([v for v in values if v<0])/n,6)
+            yield (area,'Highest price'),year,float(max(values))
+            yield (area,'Lowest price'),year,float(min(values))
+    elif 'files' in layout:
+        assert source['parts']==json.loads(raw)
+        for part in source['parts']:
+            year=part['year']
+            report=(cache/(key+'-'+year)).read_bytes()
+            assert hashlib.sha256(report).hexdigest()==part['sha256']
+            for row in csv.reader(io.StringIO(report.decode(layout['files'][year]['encoding'])),delimiter=';'):
+                if row[1]=='Hela riket' and row[4]=='Fysiska personer (samtliga)' and row[3] in layout['items']:
+                    assert row[0]==year and not row[2]
+                    for col,name in [(7,'Taxpayers'),(8,'Amount')]:
+                        if row[col]:
+                            yield (layout['items'][row[3]],layout['sex'][row[6]],name),int(year),numeric(row[col])
+    elif plan['provider']=='Skatteverket':
+        for row in csv.reader(io.StringIO(raw.decode(layout['encoding']))):
+            if row[4]=='År' and row[0] in layout['groups']:
+                group,categories=layout['groups'][row[0]]
+                yield (group,categories[row[7]],layout['metrics'][row[5]][0]),int(row[2]),numeric(row[8])
+    elif plan['provider']=='Tillvaxtverket':
+        for row in csv.reader(io.StringIO(raw.decode(layout['encoding'])),delimiter=';'):
+            if row[layout['national']]!='Riket':
+                continue
+            year=int(row[layout['year']])
+            kind=layout['kinds'][row[layout['kind']]]
+            if 'continuation' in layout and layout['since']<=year<=2025:
+                series_id=layout['continuation'][row[layout['kind']]]
+                assert overrides.pop((series_id,year))==(key,int(row[layout['column']]))
+            labels=(kind,)
+            if 'residence' in layout:
+                labels+=(layout['residence'][row[8]][1],)
+            if 'days' in layout:
+                labels+=(layout['days'][row[13]],)
+            for name,_,col in layout['metrics']:
+                if not row[col]:
+                    continue
+                if kind in ('Camping','Private rentals') and name.split()[-1] in ('beds','rooms'):
+                    continue
+                if year<2019 and ((kind=='Hostels' and name.endswith('rooms')) or (kind=='Camping' and name=='Revenue')):
+                    continue
+                yield labels+(name,),year,numeric(row[col])
+    else:
+        assert plan['provider'] == 'EI'
+        for file in json.loads(raw):
+            header, row = csv.reader(file.splitlines(),delimiter=';')
+            assert row[1] == 'Sweden'
+            for field,(metric,scope,unit) in layout['measures'].items():
+                token = row[header.index(field)]
+                if token:
+                    factor = 100 if field.startswith('CEMI_') else 1
+                    yield (metric,scope), int(row[0]), float(Decimal(token.replace(',','.')) * factor)
+
+
+def csv_cells(plan, raw):
+    layout = plan['csv']
+    rows = csv.reader(io.StringIO(raw.decode(layout['encoding'])),delimiter=layout['delimiter'])
+    assert next(rows) == layout['header']
+    groups = defaultdict(list)
+    for row in rows:
+        year = int(row[layout['year']])
+        if year > layout.get('through',2025):
+            continue
+        for metric in layout['metrics']:
+            coords = []
+            for axis,column in metric['labels'].items():
+                name = row[column].strip() if type(column)==int else column
+                coords.append(layout.get('aliases',{}).get(axis,{}).get(name,name))
+            groups[tuple(coords),year].append(''.join(row[metric['column']].split()))
+    for (coords,year), values in groups.items():
+        if '' not in values and '*' not in values:
+            yield coords, year, float(sum(map(Decimal,values)))
+
+
+cache = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[1]
+with gzip.open(root/'Data'/'national.json.gz') as f:
+    data = json.load(f)
+assert hashlib.sha256((cache/'all.rdf').read_bytes()).hexdigest() == data['sha256']
+plans = json.loads((root/'tools'/'sources.json').read_text())
+sys.path.insert(0,str(root/'tools'))
+import annual_public
+overrides={(s['id'],p['year']):(p['publication'],p['value']) for s in data['series'] for p in s['points'] if 'publication' in p}
+by_source = defaultdict(list)
+for row in data['series']:
+    by_source[row['sourceId']].append(row)
+# Reconcile continued all-age cells against the successor table even though
+# the public series retains the original identifier and measure codes.
+migration = {}
+for row in by_source['TAB6039']:
+    axes = {a['dimension']: a for a in row['axes']}
+    sex = {'1+2':'TotSa','1':'1','2':'2'}[axes['Kon']['code']]
+    metric = {'Immigrations':'0000087C','Emigrations':'0000087B','Net Migration':'0000087D'}[axes['ContentsCode']['label']]
+    if pair := overrides.pop((row['id'],2025),None):
+        assert pair[0]=='TAB6656'
+        key=(axes['UtInFlyttnLand']['code'],'SAMT2','TotSA',sex,metric,'2025')
+        assert key not in migration
+        migration[key]=(pair[1],next(p['flag'] for p in row['points'] if p['year']==2025))
+assert len(migration)==1836
+checked = len(overrides)
+for source in data['sources']:
+    key = source['id']
+    raw = (cache/key).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == source['sha256']
+    series = by_source[key]
+    plan = plans[key]
+    if 'layout' in plan or 'csv' in plan:
+        actual = {(tuple(a['code'] for a in s['axes']), p['year']):p['value']
+                  for s in series for p in s['points'] if p['value'] is not None}
+        cells = service_cells if 'layout' in plan else csv_cells
+        for coords,year,value in cells(plan, raw):
+            if 1950 <= year <= 2025 and value is not None:
+                assert actual.pop((coords,year)) == value, (key,coords,year)
+                checked += 1
+        assert not actual, key
+        continue
+    if source['provider'] in ('SMHI', 'Riksbank'):
+        samples = {}
+        if source['provider'] == 'SMHI':
+            for row in csv.reader(raw.decode('utf-8-sig').splitlines(), delimiter=';'):
+                if len(row) >= 5 and len(row[2]) == 7 and row[2][4]=='-':
+                    samples[row[2]] = float(row[3])
+        else:
+            samples = {r['date']:r['value'] for r in json.loads(raw)}
+        assert len(series)==1
+        for p in series[0]['points']:
+            values = [value for dt,value in samples.items() if dt.startswith(str(p['year']))]
+            assert len(values)==p['samples'] and abs(p['value'] - sum(values)/len(values)) <= 0.00000051
+            checked += 1
+        continue
+    table = json.loads(raw)
+    dims = table['id']
+    time = next(k for k in dims if k in ('Tid','time','Kalenderår') or k.startswith('År'))
+    time_labels = table['dimension'][time]['category']['label']
+    years = {int(v if source['provider'] in ('Courts','SLU') else k):k for k,v in time_labels.items()}
+    indexes = [table['dimension'][dim]['category']['index'] for dim in dims]
+    actual = migration.copy() if key=='TAB6656' else {}
+    for item in series:
+        coords = {a['dimension']: a['code'] for a in item['axes']}
+        for p in item['points']:
+            if 'publication' in p:
+                continue
+            coords[time] = years[p['year']]
+            location = tuple(coords[d] for d in dims)
+            assert location not in actual
+            actual[location] = p['value'],p['flag']
+    values = table['value']
+    for i,coords in enumerate(product(*(sorted(index,key=index.get) for index in indexes))):
+        code = coords[dims.index(time)]
+        year = int(time_labels[code] if source['provider'] in ('Courts','SLU') else code)
+        if not 1950 <= year <= 2025 or any(coords[dims.index(a)] not in accepted
+                                           for a,accepted in plan.get('slice',{}).items()):
+            continue
+        value = values[i] if isinstance(values,list) else values.get(str(i))
+        if value is not None or coords in actual:
+            assert actual.pop(coords) == (value,table.get('status',{}).get(str(i))), (key, coords)
+            checked += value is not None
+    assert not actual
+assert not overrides
+assert checked==sum(p['value'] is not None for s in data['series'] for p in s['points'])
+print('Reconciled',checked,'numeric observations from',len(data['sources']),'inputs')

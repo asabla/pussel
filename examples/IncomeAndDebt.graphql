@@ -1,0 +1,19 @@
+# Counts can overlap. They describe separate populations, without individual links.
+query IncomeAndDebt {
+  sweden {
+    compare(fromYear: 2020, toYear: 2025, series: [
+      {named: BENEFIT_RECIPIENTS}
+      {named: PEOPLE_IN_DEBT_COLLECTION}
+      {named: DEBT_RELIEF_APPLICATIONS}
+      {named: MEDIAN_BENEFIT_WAIT}
+    ]) {
+      commonYears
+      columns {
+        series { name unit description source { publisher method } }
+        change { difference unit percentChange status }
+        missingYears
+      }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+query Datasets($search: String, $after: String) {
+  datasets(search: $search, first: 10, after: $after) {
+    edges {
+      node { id title description firstYear lastYear publisherName attribution uri licence }
+    }
+    pageInfo { endCursor hasNextPage }
+  }
+}
