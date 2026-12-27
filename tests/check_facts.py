@@ -1,171 +1,207 @@
 """Audit typed annual facts, aliases, evidence and representative cross-domain paths against the running graph."""
+
 import json
 import sys
 import urllib.request
 
-url=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3000/graphql'
-opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000/graphql"
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def run(query):
-    body=json.dumps(dict(query=query)).encode()
-    with opener.open(urllib.request.Request(url,body,{'Content-Type':'application/json'}),timeout=30) as r:
-        result=json.load(r)
-    assert 'errors' not in result,str(result.get('errors'))[:350]
-    return result['data']['sweden']
+    body = json.dumps(dict(query=query)).encode()
+    with opener.open(
+        urllib.request.Request(url, body, {"Content-Type": "application/json"}),
+        timeout=30,
+    ) as r:
+        result = json.load(r)
+    assert "errors" not in result, str(result.get("errors"))[:350]
+    return result["data"]["sweden"]
 
 
-cases={
- 'marineWildlife.examinations':'seals cetaceans porpoises',
- 'forestEcology.berries':'bilberries lingonberries',
- 'forestEcology.defoliation':'pine spruce',
- 'forestry.ownership':'all individual',
- 'climate.domesticFootprint':'food transport',
- 'water.resources':'used households industry withdrawn',
- 'environmentalEconomy.sector':'employed valueAdded',
- 'energy.industry':'energy electricity perEmployee',
- 'nature.protectedShares':'land sea',
- 'connectivity.broadband':'national sparse dense fibre',
- 'connectivity.mobile':'voice fiveG data',
- 'digitalInclusion.participation':'asksForHelp helpAnswers included inclusionAnswers',
- 'healthEquity.incomeGradient':'lowest highest lowestLower lowestUpper highestLower highestUpper lowestResponses highestResponses',
- 'healthEquity.wellbeing':'employed unemployed',
- 'livingHabits.diet':'fruitAndVegetables seafood',
- 'livingHabits.activity':'lowest highest',
- 'livingHabits.nicotine':'vaping smoking',
- 'socialConditions.security':'jobLossConcern crisis',
- 'socialConditions.support':'loneliness lacksSupport',
- 'migration.flows':'arrivals departures net',
- 'migration.reasons':'all work studies',
- 'environment.wasteEmissions':'nitrogenOxides fineParticles',
- 'education.assessment':'mathPoints mathTest gradeSixMath',
- 'hospitalCare.inpatient':'admissionRate meanStay days',
- 'hospitalCare.staffing':'nurses nurseEquivalents',
- 'hospitalCare.experience':'overallImpression participation',
- 'hospitalCare.treatment':'postnatalVisitShare breastScreeningDetection bloodPressureTarget',
- 'hospitalCare.costs':'costPerPoint',
- 'householdEconomy.income':'medianDisposableIncome povertyRisk highIncomeShare',
- 'householdEconomy.consumption':'total foodAndNonAlcoholicDrinks',
- 'childhood.livingConditions':'withAssistance withLowIncome',
- 'pensions.entitlements':'opening closing',
- 'pensions.insurance':'netPremiums fundIncome fundCosts',
- 'recreationalFishing.activity':'fishers days spending',
- 'recreationalFishing.catchTotals':'inland inlandMargin marine marineMargin',
- 'agriculture.resources':'irrigation',
- 'agriculture.pressures':'nitrogen phosphorus',
- 'researchFunding.decisions':'applications approved declined approvalRate',
- 'researchFunding.allocations':'amount projects',
- 'researchFunding.opportunities':'calls publicCalls',
- 'publicAdministration.purchasing':'respondents supplierInvoices electronicInvoices electronicOrders',
- 'energy.prices':'north northCentral central south northCoverage northCentralCoverage centralCoverage southCoverage',
- 'publicSafety.safety':'policeConfidence assaultShare damageReports',
- 'publicSafety.response':'ambulanceMinutes rescueMinutes rescueDispatchMinutes',
- 'transport.transit':'accessShare journeysPerResident',
- 'elderCare.support':'coverage homeHelpSatisfaction residentialSatisfaction',
- 'socialAssistance.support':'recipients totalPaid perHousehold',
- 'health.risks':'stroke heartAttack fallsInOlderPeople prematureMortality',
- 'work.jobs':'youthEmployment registeredYouthUnemployment employment20To65',
- 'education.graduation':'threeYears fourYears',
- 'business.enterprises':'count turnover valueAdded',
- 'civilSociety.organisations':'count employees',
- 'digital.workplace':'websites remoteMeetings websiteMargin',
- 'taxation.income':'taxableEarnedIncome capitalGains commutingDeduction',
- 'taxation.allowances':'fullDay halfDay lunchOrDinner',
- 'taxation.vat':'returns taxpayers',
- 'environment.buildings':'greenhouseGases energy renewableEnergy',
- 'water.coast':'nitrogen phosphorus meanFlow',
- 'education.schoolResults':'gradeNineMath gradeNineSwedish gradeNineEnglish gradeSixMath',
- 'culture.libraries':'libraries visitsPerResident loansPerResident activeBorrowerShare ebookLoansPerResident',
- 'familySupport.leave':'parentalDays parentalRecipients sickChildDays sickChildRecipients pregnancyDays',
- 'familySupport.care':'childCareRecipients maintenanceChildren carers',
- 'incomeSupport.sickness':'recipients netDays payments initialDecisions',
- 'health.dentalCare':'supportRecipients practitioners payments regionalDentists',
- 'health.services':'availableBeds primaryDoctorVisits psychiatricBeds dayVisits',
- 'nature.protection':'nationalParks protectedLandShare protectedSeaShare natureReserves',
- 'water.connections':'publicWater publicSewer',
- 'incomeSupport.insurance':'recipients medianWait benefitCases repaymentRecipients repaymentClaims',
- 'labourMarket.insurance':'recipients medianWait benefitCases repaymentRecipients repaymentClaims',
- 'debtEnforcement.collection':'people outstanding wageGarnishments longTermDebtors reliefApplications',
- 'transport.driving':'holders revoked revokedWithWaitingPeriod revokedWithoutWaitingPeriod',
- 'elections.participation':'riksdag regionalCouncils municipalCouncils europeanParliament eligibleForRiksdag',
- 'commerce.goods':'exports imports balance',
- 'commerce.services':'exports imports balance',
- 'demography.population':'residents births deaths immigration emigration citizenshipChanges',
- 'demography.families':'totalFertility motherAgeAtFirstBirth fatherAgeAtFirstBirth marriages divorces infantMortality',
- 'housing.market':'housePrices seasonalHomePrices farmPrices medianRent meanRent housingCostShare vacancyShare',
- 'housing.construction':'apartments smallHomes',
- 'justice.courts':'filed decided pending pendingOverSixMonths pendingOverOneYear pendingOverTwoYears',
- 'justice.bankruptcies':'filed concluded pending',
- 'justice.criminal':'filed decided pending mainHearings detentionHearings appealRate',
- 'forestry.inventory':'livingTimber scotsPine norwaySpruce lodgepolePine broadleaves',
- 'forestry.balance':'growth losses felledLivingTrees naturalLosses',
- 'energy.grid':'batteryPower storageCapacity exitPoints interruptionMinutes interruptions unplannedMinutes customers',
- 'energy.districtEnergy':'coolingCapacity coolingProduction coolingDeliveries heatPumpOutput heatingLosses',
- 'labourMarket.salary':'mean median percentile10 percentile25 percentile75 percentile90',
- 'work.salary':'mean median percentile10 percentile25 percentile75 percentile90',
- 'digital.adoption':'ai aiMarginOfError machineLearning cloudServices cloudMarginOfError enterprisePlanning',
- 'energy.electricity.production':'wind solar nuclear hydro netSupply imports renewableShare',
- 'energy.electricity.consumption':'total industrial finalExcludingLosses',
- 'energy.transition':'renewableShare electricityShare transportShare energyUsePerPerson',
- 'transport.passengerCars':'inUse emissions',
- 'transport.mobility':'busesInUse motorcyclesInUse roadDeaths domesticEmissions renewableShare',
- 'climate.emissions':'national domesticTransport industry agriculture waste landUseBalance electricityAndHeat',
- 'environment.environmentalQuality':'nitrogenOxides wastewaterTreatmentShare',
- 'industry':'electricityUse emissions',
- 'economy.output':'gdp realGrowth realPerPerson consumerPriceIndex incomeQuintileRatio',
- 'finance.monetaryConditions':'policyRate kronorPerEuro kronorPerDollar kronorPerNorwegianKrone debtShareOfGdp taxShareOfGdp',
- 'health.outcomes':'lifeExpectancy spendingShare goodHealthShare physicallyActiveShare stressShare',
- 'labourMarket.participation':'employmentRate unemploymentRate genderEmploymentGap womensRelativePay',
- 'education.learning':'tertiaryEducationShare researchShareOfGdp researchBudget',
- 'studentFinance.support':'recipients payments transitionRecipients',
- 'agriculture.farming':'organicShare winterWheatYield emissions',
- 'tourism.accommodation':'hotelNights campingNights hotelRevenue foreignHotelArrivals domesticHotelArrivals',
- 'weather.temperatures':'abisko gothenburg stockholm',
+cases = {
+    "marineWildlife.examinations": "seals cetaceans porpoises",
+    "forestEcology.berries": "bilberries lingonberries",
+    "forestEcology.defoliation": "pine spruce",
+    "forestry.ownership": "all individual",
+    "climate.domesticFootprint": "food transport",
+    "water.resources": "used households industry withdrawn",
+    "environmentalEconomy.sector": "employed valueAdded",
+    "energy.industry": "energy electricity perEmployee",
+    "nature.protectedShares": "land sea",
+    "connectivity.broadband": "national sparse dense fibre",
+    "connectivity.mobile": "voice fiveG data",
+    "digitalInclusion.participation": "asksForHelp helpAnswers included inclusionAnswers",
+    "healthEquity.incomeGradient": "lowest highest lowestLower lowestUpper highestLower highestUpper lowestResponses highestResponses",
+    "healthEquity.wellbeing": "employed unemployed",
+    "livingHabits.diet": "fruitAndVegetables seafood",
+    "livingHabits.activity": "lowest highest",
+    "livingHabits.nicotine": "vaping smoking",
+    "socialConditions.security": "jobLossConcern crisis",
+    "socialConditions.support": "loneliness lacksSupport",
+    "migration.flows": "arrivals departures net",
+    "migration.reasons": "all work studies",
+    "environment.wasteEmissions": "nitrogenOxides fineParticles",
+    "education.assessment": "mathPoints mathTest gradeSixMath",
+    "hospitalCare.inpatient": "admissionRate meanStay days",
+    "hospitalCare.staffing": "nurses nurseEquivalents",
+    "hospitalCare.experience": "overallImpression participation",
+    "hospitalCare.treatment": "postnatalVisitShare breastScreeningDetection bloodPressureTarget",
+    "hospitalCare.costs": "costPerPoint",
+    "householdEconomy.income": "medianDisposableIncome povertyRisk highIncomeShare",
+    "householdEconomy.consumption": "total foodAndNonAlcoholicDrinks",
+    "childhood.livingConditions": "withAssistance withLowIncome",
+    "pensions.entitlements": "opening closing",
+    "pensions.insurance": "netPremiums fundIncome fundCosts",
+    "recreationalFishing.activity": "fishers days spending",
+    "recreationalFishing.catchTotals": "inland inlandMargin marine marineMargin",
+    "agriculture.resources": "irrigation",
+    "agriculture.pressures": "nitrogen phosphorus",
+    "researchFunding.decisions": "applications approved declined approvalRate",
+    "researchFunding.allocations": "amount projects",
+    "researchFunding.opportunities": "calls publicCalls",
+    "publicAdministration.purchasing": "respondents supplierInvoices electronicInvoices electronicOrders",
+    "energy.prices": "north northCentral central south northCoverage northCentralCoverage centralCoverage southCoverage",
+    "publicSafety.safety": "policeConfidence assaultShare damageReports",
+    "publicSafety.response": "ambulanceMinutes rescueMinutes rescueDispatchMinutes",
+    "transport.transit": "accessShare journeysPerResident",
+    "elderCare.support": "coverage homeHelpSatisfaction residentialSatisfaction",
+    "socialAssistance.support": "recipients totalPaid perHousehold",
+    "health.risks": "stroke heartAttack fallsInOlderPeople prematureMortality",
+    "work.jobs": "youthEmployment registeredYouthUnemployment employment20To65",
+    "education.graduation": "threeYears fourYears",
+    "business.enterprises": "count turnover valueAdded",
+    "civilSociety.organisations": "count employees",
+    "digital.workplace": "websites remoteMeetings websiteMargin",
+    "taxation.income": "taxableEarnedIncome capitalGains commutingDeduction",
+    "taxation.allowances": "fullDay halfDay lunchOrDinner",
+    "taxation.vat": "returns taxpayers",
+    "environment.buildings": "greenhouseGases energy renewableEnergy",
+    "water.coast": "nitrogen phosphorus meanFlow",
+    "education.schoolResults": "gradeNineMath gradeNineSwedish gradeNineEnglish gradeSixMath",
+    "culture.libraries": "libraries visitsPerResident loansPerResident activeBorrowerShare ebookLoansPerResident",
+    "familySupport.leave": "parentalDays parentalRecipients sickChildDays sickChildRecipients pregnancyDays",
+    "familySupport.care": "childCareRecipients maintenanceChildren carers",
+    "incomeSupport.sickness": "recipients netDays payments initialDecisions",
+    "health.dentalCare": "supportRecipients practitioners payments regionalDentists",
+    "health.services": "availableBeds primaryDoctorVisits psychiatricBeds dayVisits",
+    "nature.protection": "nationalParks protectedLandShare protectedSeaShare natureReserves",
+    "water.connections": "publicWater publicSewer",
+    "incomeSupport.insurance": "recipients medianWait benefitCases repaymentRecipients repaymentClaims",
+    "labourMarket.insurance": "recipients medianWait benefitCases repaymentRecipients repaymentClaims",
+    "debtEnforcement.collection": "people outstanding wageGarnishments longTermDebtors reliefApplications",
+    "transport.driving": "holders revoked revokedWithWaitingPeriod revokedWithoutWaitingPeriod",
+    "elections.participation": "riksdag regionalCouncils municipalCouncils europeanParliament eligibleForRiksdag",
+    "commerce.goods": "exports imports balance",
+    "commerce.services": "exports imports balance",
+    "demography.population": "residents births deaths immigration emigration citizenshipChanges",
+    "demography.families": "totalFertility motherAgeAtFirstBirth fatherAgeAtFirstBirth marriages divorces infantMortality",
+    "housing.market": "housePrices seasonalHomePrices farmPrices medianRent meanRent housingCostShare vacancyShare",
+    "housing.construction": "apartments smallHomes",
+    "justice.courts": "filed decided pending pendingOverSixMonths pendingOverOneYear pendingOverTwoYears",
+    "justice.bankruptcies": "filed concluded pending",
+    "justice.criminal": "filed decided pending mainHearings detentionHearings appealRate",
+    "forestry.inventory": "livingTimber scotsPine norwaySpruce lodgepolePine broadleaves",
+    "forestry.balance": "growth losses felledLivingTrees naturalLosses",
+    "energy.grid": "batteryPower storageCapacity exitPoints interruptionMinutes interruptions unplannedMinutes customers",
+    "energy.districtEnergy": "coolingCapacity coolingProduction coolingDeliveries heatPumpOutput heatingLosses",
+    "labourMarket.salary": "mean median percentile10 percentile25 percentile75 percentile90",
+    "work.salary": "mean median percentile10 percentile25 percentile75 percentile90",
+    "digital.adoption": "ai aiMarginOfError machineLearning cloudServices cloudMarginOfError enterprisePlanning",
+    "energy.electricity.production": "wind solar nuclear hydro netSupply imports renewableShare",
+    "energy.electricity.consumption": "total industrial finalExcludingLosses",
+    "energy.transition": "renewableShare electricityShare transportShare energyUsePerPerson",
+    "transport.passengerCars": "inUse emissions",
+    "transport.mobility": "busesInUse motorcyclesInUse roadDeaths domesticEmissions renewableShare",
+    "climate.emissions": "national domesticTransport industry agriculture waste landUseBalance electricityAndHeat",
+    "environment.environmentalQuality": "nitrogenOxides wastewaterTreatmentShare",
+    "industry": "electricityUse emissions",
+    "economy.output": "gdp realGrowth realPerPerson consumerPriceIndex incomeQuintileRatio",
+    "finance.monetaryConditions": "policyRate kronorPerEuro kronorPerDollar kronorPerNorwegianKrone debtShareOfGdp taxShareOfGdp",
+    "health.outcomes": "lifeExpectancy spendingShare goodHealthShare physicallyActiveShare stressShare",
+    "labourMarket.participation": "employmentRate unemploymentRate genderEmploymentGap womensRelativePay",
+    "education.learning": "tertiaryEducationShare researchShareOfGdp researchBudget",
+    "studentFinance.support": "recipients payments transitionRecipients",
+    "agriculture.farming": "organicShare winterWheatYield emissions",
+    "tourism.accommodation": "hotelNights campingNights hotelRevenue foreignHotelArrivals domesticHotelArrivals",
+    "weather.temperatures": "abisko gothenburg stockholm",
 }
-sample='''{year value unit status reason ruleVersion source{publisher}
+sample = """{year value unit status reason ruleVersion source{publisher}
   evidence{isSelected observation{value source{publisher}}}
-  series{unit at(year:YEAR){value}}}'''
+  series{unit at(year:YEAR){value}}}"""
 
 
-def verify(fact,year):
-    assert fact['year']==year and fact['ruleVersion']
-    selected=[e['observation'] for e in fact['evidence'] if e['isSelected']]
-    if fact['status']=='AVAILABLE':
-        assert len(selected)==1 and selected[0]['source']==fact['source'] and fact['reason']
-        observed=fact['series']['at']['value']
+def verify(fact, year):
+    assert fact["year"] == year and fact["ruleVersion"]
+    selected = [e["observation"] for e in fact["evidence"] if e["isSelected"]]
+    if fact["status"] == "AVAILABLE":
+        assert (
+            len(selected) == 1
+            and selected[0]["source"] == fact["source"]
+            and fact["reason"]
+        )
+        observed = fact["series"]["at"]["value"]
         assert observed is not None
-        if fact['unit']=='persons' and fact['series']['unit']=='thousands':
-            observed*=1000
+        if fact["unit"] == "persons" and fact["series"]["unit"] == "thousands":
+            observed *= 1000
         else:
-            assert fact['unit']==fact['series']['unit']
-        assert abs(observed-fact['value'])<1e-6 and selected[0]['value']==fact['value']
+            assert fact["unit"] == fact["series"]["unit"]
+        assert (
+            abs(observed - fact["value"]) < 1e-6
+            and selected[0]["value"] == fact["value"]
+        )
     else:
-        assert not selected and fact['value']==fact['source']==fact['reason']==None
-        if fact['status']=='CONFLICT':
-            assert len(fact['evidence'])>=2
+        assert not selected and all(
+            fact[key] is None for key in ("value", "source", "reason")
+        )
+        if fact["status"] == "CONFLICT":
+            assert len(fact["evidence"]) >= 2
         else:
-            assert fact['status']=='NO_OBSERVATION' and not fact['evidence']
+            assert fact["status"] == "NO_OBSERVATION" and not fact["evidence"]
 
 
-count=0
-for path,fields in cases.items():
-    parts=path.split('.')
-    for year in (1950,2022,2023,2024,2025):
-        body=' '.join(k+sample.replace('YEAR',str(year)) for k in fields.split())
-        query='{sweden{'+'{'.join(parts)+'(year:'+str(year)+'){'+body+'}'*(len(parts)+2)
-        result=run(query)
+count = 0
+for path, fields in cases.items():
+    parts = path.split(".")
+    for year in (1950, 2022, 2023, 2024, 2025):
+        body = " ".join(k + sample.replace("YEAR", str(year)) for k in fields.split())
+        query = (
+            "{sweden{"
+            + "{".join(parts)
+            + "(year:"
+            + str(year)
+            + "){"
+            + body
+            + "}" * (len(parts) + 2)
+        )
+        result = run(query)
         for part in parts:
-            result=result[part]
+            result = result[part]
         for field in fields.split():
-            verify(result[field],year)
-            count+=1
-ages=run('{sweden{labourMarket{ageGroups{from to}}}}')['labourMarket']['ageGroups']
+            verify(result[field], year)
+            count += 1
+ages = run("{sweden{labourMarket{ageGroups{from to}}}}")["labourMarket"]["ageGroups"]
 for age in ages:
-    for sex in ('FEMALE','MALE','ALL'):
-        body=' '.join(k+sample.replace('YEAR','2024') for k in ('rate','persons','rateMarginOfError','personsMarginOfError'))
-        age_arg='age:{from:%s,to:%s}'%(age['from'],age['to'])
-        result=run('{sweden{labourMarket{unemployment(year:2024,sex:'+sex+','+age_arg+'){'+body+'}}}}')
-        for fact in result['labourMarket']['unemployment'].values():
-            verify(fact,2024)
-            count+=1
-print('Verified',count,'annual facts including all published labour force age and sex combinations')
+    for sex in ("FEMALE", "MALE", "ALL"):
+        body = " ".join(
+            k + sample.replace("YEAR", "2024")
+            for k in ("rate", "persons", "rateMarginOfError", "personsMarginOfError")
+        )
+        age_arg = "age:{from:%s,to:%s}" % (age["from"], age["to"])
+        result = run(
+            "{sweden{labourMarket{unemployment(year:2024,sex:"
+            + sex
+            + ","
+            + age_arg
+            + "){"
+            + body
+            + "}}}}"
+        )
+        for fact in result["labourMarket"]["unemployment"].values():
+            verify(fact, 2024)
+            count += 1
+print(
+    "Verified",
+    count,
+    "annual facts including all published labour force age and sex combinations",
+)

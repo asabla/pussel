@@ -2,37 +2,68 @@ namespace Pussel.Domains;
 
 public record FactObservation(double Value, string? Flag, string? Note, int? Samples, string Revision,
     StatisticalSource Source, StatisticalSource[] Mirrors);
+
 public record FactEvidence(bool IsSelected, FactObservation Observation);
+
 public record FactCandidate(string Origin, FactObservation Observation, bool Preferred = false,
     bool Permitted = true, bool Forecast = false, bool Derived = false);
 
 public record FactDecision(string Status, string? Reason, FactEvidence[] Evidence)
 {
     public FactObservation? Selected => Evidence.SingleOrDefault(e => e.IsSelected)?.Observation;
+
     // Candidates must be mapped to the same definition, unit, reference year and population.
     // Origin identifies the original publication, not the table used to retrieve it.
     public static FactDecision Select(IEnumerable<FactCandidate> input)
     {
-        var eligible = input.Where(c => c.Permitted && !c.Forecast && !c.Derived)
-            .GroupBy(c => c.Origin, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal)
-            .SelectMany(g =>
-            {
-                var revision = g.Select(c => c.Observation.Revision).OrderDescending(StringComparer.Ordinal).First();
-                return g.Where(c => c.Observation.Revision == revision).GroupBy(c => c.Observation.Value).Select(same =>
-                {
-                    var first = same.First();
-                    var mirrors = same.Skip(1).Select(c => c.Observation.Source).Distinct().ToArray();
-                    return first with { Preferred = same.Any(c => c.Preferred), Observation = first.Observation with { Mirrors = mirrors } };
-                });
-            }).ToArray();
-        if (eligible.Length == 0) return new("NO_OBSERVATION", null, []);
+        var publications = input.Where(candidate => candidate.Permitted && !candidate.Forecast && !candidate.Derived)
+            .GroupBy(candidate => candidate.Origin, StringComparer.Ordinal)
+            .OrderBy(group => group.Key, StringComparer.Ordinal);
+        var eligible = publications.SelectMany(LatestObservations).ToArray();
+        if (eligible.Length == 0)
+        {
+            return new("NO_OBSERVATION", null, []);
+        }
+
         var best = eligible.Where(c => c.Preferred).ToArray();
-        if (best.Length == 0) best = eligible;
+        if (best.Length == 0)
+        {
+            best = eligible;
+        }
+
         bool conflict = best.Any(c => c.Observation.Value != best[0].Observation.Value);
         var evidence = eligible.Select(c => new FactEvidence(!conflict && ReferenceEquals(c, best[0]), c.Observation)).ToArray();
-        if (conflict) return new("CONFLICT", null, evidence);
+        if (conflict)
+        {
+            return new("CONFLICT", null, evidence);
+        }
+
         return new("AVAILABLE", eligible.Length == 1 ? "SINGLE_SOURCE" :
             best.Length < eligible.Length ? "PREFERRED_SOURCE" : "AGREEMENT", evidence);
+    }
+
+    private static IEnumerable<FactCandidate> LatestObservations(IGrouping<string, FactCandidate> publication)
+    {
+        var revision = publication.Select(candidate => candidate.Observation.Revision)
+            .OrderDescending(StringComparer.Ordinal).First();
+
+        return publication.Where(candidate => candidate.Observation.Revision == revision)
+            .GroupBy(candidate => candidate.Observation.Value)
+            .Select(MergeMirrors);
+    }
+
+    private static FactCandidate MergeMirrors(IGrouping<double, FactCandidate> copies)
+    {
+        var first = copies.First();
+        var mirrors = copies.Skip(1).Select(copy => copy.Observation.Source).Distinct().ToArray();
+        return first with
+        {
+            Preferred = copies.Any(copy => copy.Preferred),
+            Observation = first.Observation with
+            {
+                Mirrors = mirrors
+            }
+        };
     }
 }
 
@@ -49,7 +80,9 @@ public record AnnualFact(int Year, StatisticalSeries Series, string Unit, FactDe
 }
 
 public record AgeInterval(int From, int To);
+
 public record LabourSlice(int Year, AgeInterval Age, string Sex);
+
 public record FactPeriod(int Year, string? Segment = null)
 {
     public static FactPeriod At(int year)
@@ -63,14 +96,19 @@ public sealed partial class Discovery
 {
     // One mapping per approved schema coordinate. No provider identifiers are needed here.
     private readonly Dictionary<string, Func<FactPeriod, StatisticalSeries>> fields = [];
+
     public IEnumerable<string> FactFields => fields.Keys;
+
     private record Publication(StatisticalSeries Series, string Origin, bool Preferred = false);
+
     private readonly Dictionary<string, Publication[]> comparable = [];
     private readonly Dictionary<(AgeInterval, string, string), StatisticalSeries> labour = [];
+
     public AgeInterval[] AgeGroups { get; } = [new(15, 24), new(15, 74), new(16, 64), new(16, 65), new(16, 66), new(20, 64), new(20, 65), new(20, 66)];
     public Measure Pay => measures["relativePay"];
 
     private record Equivalent(string Series, string Origin, bool Preferred, string Policy);
+
     private record EvidenceRule(string Target, string Origin, string Unit, string Basis, Equivalent[] Alternatives);
 
     private void BindEvidence(EvidenceRule[] rules, Dictionary<string, StatisticalSeries> typed,
@@ -79,42 +117,121 @@ public sealed partial class Discovery
         foreach (var rule in rules)
         {
             var primary = shortcuts[rule.Target];
-            if (primary.Unit != rule.Unit || string.IsNullOrWhiteSpace(rule.Basis)) throw new InvalidDataException("Review evidence definition.");
+            if (primary.Unit != rule.Unit || string.IsNullOrWhiteSpace(rule.Basis))
+            {
+                throw new InvalidDataException("Review evidence definition.");
+            }
+
             var rows = new List<Publication> { new(primary, rule.Origin) };
             foreach (var alternative in rule.Alternatives)
             {
-                if (alternative.Policy != "public-observed") throw new InvalidDataException("Unapproved evidence policy.");
+                if (alternative.Policy != "public-observed")
+                {
+                    throw new InvalidDataException("Unapproved evidence policy.");
+                }
+
                 if (!typed.TryGetValue(alternative.Series, out var series))
                 {
                     // Independent evidence adds no duplicate measure, selector or schema coordinate.
                     var raw = all[alternative.Series];
-                    series = primary with { Data = raw, Source = sources[raw.SourceId] };
+                    series = primary with
+                    {
+                        Data = raw,
+                        Source = sources[raw.SourceId]
+                    };
                     typed.Add(raw.Id, series);
                     var group = bySource[primary.Data.SourceId];
                     if (!bySource.TryAdd(raw.SourceId, group) && bySource[raw.SourceId].Path != group.Path)
+                    {
                         throw new InvalidDataException("Ambiguous materialized source group.");
+                    }
                 }
-                if (series.Unit != primary.Unit) throw new InvalidDataException("Incompatible evidence units.");
+
+                if (series.Unit != primary.Unit)
+                {
+                    throw new InvalidDataException("Incompatible evidence units.");
+                }
+
                 rows.Add(new(series, alternative.Origin, alternative.Preferred));
             }
+
             var candidates = rows.ToArray();
-            foreach (var row in rows) comparable.Add(row.Series.Data.Id, candidates);
+            foreach (var row in rows)
+            {
+                comparable.Add(row.Series.Data.Id, candidates);
+            }
         }
     }
 
     private void BindFacts()
     {
-        static StatisticalSeries Checked(StatisticalSeries series, string unit) =>
-            series.Unit == unit ? series : throw new InvalidDataException($"Expected {unit} for {series.Name}, got {series.Unit}.");
-        void Bind(string coordinate, StatisticalSeries series, string unit)
-        {
-            Checked(series, unit);
-            fields.Add(coordinate, _ => series);
-        }
-        void Map(string coordinate, string path, string unit) => Bind(coordinate, shortcuts[path], unit);
-        StatisticalSeries Exact(string group, params string[] labels) => measures[group].Items
-            .Single(s => s.Categories.Select(c => c.Value).SequenceEqual(labels));
+        BindEcosystems();
+        BindEnvironmentalAccounts();
+        BindConnectivity();
 
+        BindHealthInequalities();
+        BindSocialConditions();
+        BindMigration();
+        BindWaste();
+        BindAssessment();
+        BindHealthcare();
+        BindHouseholdFinances();
+
+        BindFishingAndFarming();
+        BindPublicSpending();
+        BindElectricityPrices();
+        BindPublicServices();
+
+        BindEnterprise();
+        BindTaxation();
+        BindAccommodation();
+        BindEnvironmentalImpact();
+        BindEducationAndLibraries();
+        BindGrid();
+
+        BindSocialInsurance();
+        BindCare();
+
+        BindConservationAndWater();
+        BindElectricity();
+        BindEmissionsAndTransport();
+
+        BindEconomy();
+        BindHealthAndParticipation();
+        BindLearning();
+        BindFarmingAndTourism();
+        BindTemperatures();
+
+        BindInsuranceAndDebt();
+        BindLicensingAndElections();
+        BindTrade();
+
+        BindPopulationAndHousing();
+        BindJustice();
+        BindForestry();
+        BindDigitalAdoption();
+        BindEnergySupply();
+
+        BindSalaries();
+        BindUnemployment();
+    }
+
+    private static StatisticalSeries Checked(StatisticalSeries series, string unit) =>
+        series.Unit == unit ? series : throw new InvalidDataException($"Expected {unit} for {series.Name}, got {series.Unit}.");
+
+    private void Bind(string coordinate, StatisticalSeries series, string unit)
+    {
+        Checked(series, unit);
+        fields.Add(coordinate, _ => series);
+    }
+
+    private void Map(string coordinate, string path, string unit) => Bind(coordinate, shortcuts[path], unit);
+
+    private StatisticalSeries Exact(string group, params string[] labels) => measures[group].Items
+        .Single(s => s.Categories.Select(c => c.Value).SequenceEqual(labels));
+
+    private void BindEcosystems()
+    {
         Map("MarineExaminations.seals", "marineWildlife.sealRecords", "records");
         Map("MarineExaminations.cetaceans", "marineWildlife.cetaceanRecords", "records");
         Map("MarineExaminations.porpoises", "marineWildlife.porpoiseRecords", "records");
@@ -127,7 +244,10 @@ public sealed partial class Discovery
 
         Map("ForestOwnershipArea.all", "forestry.forestLand", "thousand hectares");
         Map("ForestOwnershipArea.individual", "forestry.individualForestLand", "thousand hectares");
+    }
 
+    private void BindEnvironmentalAccounts()
+    {
         Map("DomesticConsumptionFootprint.food", "climate.domesticFoodFootprint", "tonnes CO₂e");
         Map("DomesticConsumptionFootprint.transport", "climate.domesticTransportFootprint", "tonnes CO₂e");
 
@@ -145,18 +265,27 @@ public sealed partial class Discovery
 
         Map("ProtectedAreaShares.land", "nature.parkReserveHabitatLandShare", "%");
         Map("ProtectedAreaShares.sea", "nature.parkReserveHabitatSeaShare", "%");
+    }
 
+    private void BindConnectivity()
+    {
         Map("BroadbandAvailability.national", "connectivity.fastBroadband", "%");
         Map("BroadbandAvailability.sparse", "connectivity.ruralBroadband", "%");
         Map("BroadbandAvailability.dense", "connectivity.denseBroadband", "%");
         Map("BroadbandAvailability.fibre", "connectivity.householdFibre", "%");
+
         Map("MobileAvailability.voice", "connectivity.mobileVoiceArea", "%");
         Bind("MobileAvailability.fiveG", Exact("mobileCoverage", "5G", "0 dB"), "%");
         Bind("MobileAvailability.data", Exact("mobileCoverage", "100 Mbit/s", "0 dB"), "%");
+
         Map("DigitalParticipation.asksForHelp", "digitalInclusion.onlineHelp", "responses");
         Map("DigitalParticipation.helpAnswers", "digitalInclusion.onlineHelpAnswers", "responses");
         Map("DigitalParticipation.included", "digitalInclusion.feelsIncluded", "responses");
         Bind("DigitalParticipation.inclusionAnswers", Exact("onlineParticipation", "Feels digitally included", "All", "Answered"), "responses");
+    }
+
+    private void BindHealthInequalities()
+    {
         Map("IncomeHealthGradient.lowest", "healthEquity.lowIncomeHealth", "%");
         Map("IncomeHealthGradient.highest", "healthEquity.highIncomeHealth", "%");
         Bind("IncomeHealthGradient.lowestLower", Exact("perceivedHealth", "Good or very good health", "Economic circumstances", "Income quintile 1", "16\u201384", "All", "Lower confidence limit"), "%");
@@ -165,74 +294,130 @@ public sealed partial class Discovery
         Bind("IncomeHealthGradient.highestUpper", Exact("perceivedHealth", "Good or very good health", "Economic circumstances", "Income quintile 5", "16\u201384", "All", "Upper confidence limit"), "%");
         Bind("IncomeHealthGradient.lowestResponses", Exact("perceivedHealth", "Good or very good health", "Economic circumstances", "Income quintile 1", "16\u201384", "All", "Responses"), "responses");
         Bind("IncomeHealthGradient.highestResponses", Exact("perceivedHealth", "Good or very good health", "Economic circumstances", "Income quintile 5", "16\u201384", "All", "Responses"), "responses");
+
         Map("WellbeingByEmployment.employed", "healthEquity.employedWellbeing", "%");
         Map("WellbeingByEmployment.unemployed", "healthEquity.unemployedWellbeing", "%");
+
         Map("DietIndicators.fruitAndVegetables", "livingHabits.frequentProduce", "%");
         Map("DietIndicators.seafood", "livingHabits.frequentSeafood", "%");
+
         Map("ActivityByIncome.lowest", "livingHabits.lowIncomeActivity", "%");
         Map("ActivityByIncome.highest", "livingHabits.highIncomeActivity", "%");
+
         Map("NicotineIndicators.vaping", "livingHabits.dailyVaping", "%");
         Bind("NicotineIndicators.smoking", Exact("tobaccoUse", "Daily smoking", "Economic circumstances", "All", "16\u201384", "All", "Estimate"), "%");
+    }
+
+    private void BindSocialConditions()
+    {
         Map("SocialSecurityIndicators.jobLossConcern", "socialConditions.fearOfJobLoss", "%");
         Map("SocialSecurityIndicators.crisis", "socialConditions.financialCrisis", "%");
+
         Map("SocialSupportIndicators.loneliness", "socialConditions.frequentLoneliness", "%");
         Bind("SocialSupportIndicators.lacksSupport", Exact("socialSupport", "Lack of emotional support", "Economic circumstances", "All", "16\u201384", "All", "Estimate"), "%");
+    }
+
+    private void BindMigration()
+    {
         Bind("InternationalFlows.arrivals", Exact("internationalMoves", "All countries", "All", "All", "Immigration"), "moves");
         Bind("InternationalFlows.departures", Exact("internationalMoves", "All countries", "All", "All", "Emigration"), "moves");
         Map("InternationalFlows.net", "migration.netMoves", "moves");
+
         Bind("ResidenceReasons.all", Exact("residenceGrounds", "All grounds for residency", "All", "All"), "moves");
         Map("ResidenceReasons.work", "migration.workMoves", "moves");
         Bind("ResidenceReasons.studies", Exact("residenceGrounds", "Studies", "All", "All"), "moves");
+    }
+
+    private void BindWaste()
+    {
         Map("WasteEmissions.nitrogenOxides", "environment.wasteNitrogenOxides", "Device varies with the subject");
         Bind("WasteEmissions.fineParticles", Exact("wasteAirPollution", "PM2.5 (t)", "WASTE, TOTAL"), "Device varies with the subject");
+    }
+
+    private void BindAssessment()
+    {
         Map("SchoolAssessment.mathPoints", "education.gradeNineMathPoints", "grade points");
         Map("SchoolAssessment.mathTest", "education.gradeNineMathTest", "grade points");
         Bind("SchoolAssessment.gradeSixMath", Exact("subjectGrades", "6", "Mathematics", "All", "All"), "grade points");
+    }
+
+    private void BindHealthcare()
+    {
         Map("InpatientActivity.admissionRate", "hospitalCare.admissionRate", "admissions per 100,000 residents");
         Map("InpatientActivity.meanStay", "hospitalCare.meanStay", "days");
         Bind("InpatientActivity.days", Exact("hospitalActivity", "All", "Inpatient days", "All"), "days per 100,000 residents");
+
         Map("ClinicalStaffing.nurses", "hospitalCare.employedNurses", "persons");
         Bind("ClinicalStaffing.nurseEquivalents", Exact("clinicalStaff", "Nurses", "Full-time equivalents"), "full-time equivalents");
+
         Map("HospitalExperience.overallImpression", "hospitalCare.inpatientImpression", "index points");
         Bind("HospitalExperience.participation", Exact("patientSurveyParticipation", "Inpatient hospital"), "%");
+
         Map("TreatmentIndicators.postnatalVisitShare", "hospitalCare.postnatalVisitShare", "%");
         Bind("TreatmentIndicators.breastScreeningDetection", Exact("cancerCare", "Breast", "Detected at screening"), "%");
         Bind("TreatmentIndicators.bloodPressureTarget", Exact("heartAttackCare", "Blood pressure target attained"), "%");
+
         Map("HospitalCosts.costPerPoint", "hospitalCare.hospitalCostPerPoint", "SEK per DRG point");
+    }
+
+    private void BindHouseholdFinances()
+    {
         Map("HouseholdIncome.medianDisposableIncome", "householdEconomy.medianDisposableIncome", "SEK thousands");
         Map("HouseholdIncome.povertyRisk", "householdEconomy.povertyRisk", "%");
         Map("HouseholdIncome.highIncomeShare", "householdEconomy.highIncomeShare", "%");
+
         Map("HouseholdConsumption.total", "householdEconomy.consumptionTotal", "SEK million");
         Map("HouseholdConsumption.foodAndNonAlcoholicDrinks", "householdEconomy.foodSpending", "SEK million");
+
         Map("ChildLivingConditions.withAssistance", "childhood.childrenWithAssistance", "persons");
         Map("ChildLivingConditions.withLowIncome", "childhood.childrenWithLowIncome", "persons");
+
         Map("PensionEntitlements.opening", "pensions.openingRights", "SEK million");
         Map("PensionEntitlements.closing", "pensions.closingRights", "SEK million");
+
         Bind("PensionInsurance.netPremiums", Exact("insuranceContracts", "1.1.1 Occupational pensions insurance", "1 Net premiums written"), "SEK million");
         Bind("PensionInsurance.fundIncome", Exact("retirementFunds", "income"), "SEK million");
         Bind("PensionInsurance.fundCosts", Exact("retirementFunds", "costs"), "SEK million");
+    }
+
+    private void BindFishingAndFarming()
+    {
         Map("AnglingActivity.fishers", "recreationalFishing.fishers", "thousand persons");
         Map("AnglingActivity.days", "recreationalFishing.daysFished", "thousand days");
         Map("AnglingActivity.spending", "recreationalFishing.anglerExpenditure", "SEK million");
+
         Bind("AnglingCatch.inland", Exact("recreationalCatch", "All", "Inland", "Total"), "tonnes");
         Bind("AnglingCatch.inlandMargin", Exact("recreationalCatch", "All", "Inland", "Total margin of error"), "tonnes");
         Bind("AnglingCatch.marine", Exact("recreationalCatch", "All", "Marine and coastal", "Total"), "tonnes");
         Bind("AnglingCatch.marineMargin", Exact("recreationalCatch", "All", "Marine and coastal", "Total margin of error"), "tonnes");
+
         Map("FarmResources.irrigation", "agriculture.irrigationWater", "thousand m³");
+
         Map("FarmPressures.nitrogen", "agriculture.nitrogenBalance", "kg per hectare");
         Map("FarmPressures.phosphorus", "agriculture.phosphorusBalance", "kg per hectare");
+    }
+
+    private void BindPublicSpending()
+    {
         Map("ResearchDecisions.applications", "researchFunding.grantApplicationsDecided", "applications");
         Bind("ResearchDecisions.approved", Exact("grantDecisions", "All", "Approved"), "applications");
         Bind("ResearchDecisions.declined", Exact("grantDecisions", "All", "Declined"), "applications");
         Map("ResearchDecisions.approvalRate", "researchFunding.grantApprovalRate", "%");
+
         Map("ResearchAllocations.amount", "researchFunding.allocatedFunding", "SEK");
         Bind("ResearchAllocations.projects", Exact("grantCommitments", "All", "Projects"), "projects");
+
         Map("FundingOpportunities.calls", "researchFunding.innovationCalls", "calls");
         Bind("FundingOpportunities.publicCalls", Exact("fundingCalls", "Public"), "calls");
+
         Map("AgencyPurchasing.respondents", "publicAdministration.respondingAgencies", "agencies");
         Bind("AgencyPurchasing.supplierInvoices", Exact("electronicPurchasing", "Supplier invoices"), "invoices");
         Map("AgencyPurchasing.electronicInvoices", "publicAdministration.electronicInvoices", "invoices");
         Map("AgencyPurchasing.electronicOrders", "publicAdministration.electronicOrders", "orders");
+    }
+
+    private void BindElectricityPrices()
+    {
         Map("ElectricityMarketPrices.north", "energy.northernPrice", "EUR/MWh");
         Map("ElectricityMarketPrices.northCentral", "energy.northCentralPrice", "EUR/MWh");
         Map("ElectricityMarketPrices.central", "energy.centralPrice", "EUR/MWh");
@@ -241,94 +426,154 @@ public sealed partial class Discovery
         Bind("ElectricityMarketPrices.northCentralCoverage", Exact("electricityPrices", "Sundsvall (SE2)", "Coverage"), "%");
         Bind("ElectricityMarketPrices.centralCoverage", Exact("electricityPrices", "Stockholm (SE3)", "Coverage"), "%");
         Bind("ElectricityMarketPrices.southCoverage", Exact("electricityPrices", "Malm\u00f6 (SE4)", "Coverage"), "%");
+    }
+
+    private void BindPublicServices()
+    {
         Map("SafetyIndicators.policeConfidence", "publicSafety.policeConfidence", "%");
         Bind("SafetyIndicators.assaultShare", Exact("personalVictimisation", "Assault", "All"), "%");
         Bind("SafetyIndicators.damageReports", Exact("reportedOffences", "Criminal damage"), "reports per 100,000 residents");
+
         Map("EmergencyResponse.ambulanceMinutes", "publicSafety.ambulanceMinutes", "minutes");
         Map("EmergencyResponse.rescueMinutes", "publicSafety.rescueMinutes", "minutes");
         Bind("EmergencyResponse.rescueDispatchMinutes", Exact("emergencyResponse", "Rescue", "Dispatch processing"), "minutes");
+
         Map("PublicTransport.accessShare", "transport.nearTransit", "%");
         Map("PublicTransport.journeysPerResident", "transport.transitTrips", "journeys per resident");
+
         Map("ElderSupport.coverage", "elderCare.careShare", "%");
         Map("ElderSupport.homeHelpSatisfaction", "elderCare.homeHelpSatisfaction", "%");
         Map("ElderSupport.residentialSatisfaction", "elderCare.residentialSatisfaction", "%");
+
         Map("HouseholdAssistance.recipients", "socialAssistance.assistancePeople", "persons");
         Map("HouseholdAssistance.totalPaid", "socialAssistance.assistanceAmount", "SEK thousand");
         Bind("HouseholdAssistance.perHousehold", Exact("assistancePayments", "All", "Per household"), "SEK per household");
+
         Map("HealthRisks.stroke", "health.strokeIncidence", "cases per 100,000 residents");
         Map("HealthRisks.heartAttack", "health.heartAttackIncidence", "cases per 100,000 residents");
         Map("HealthRisks.fallsInOlderPeople", "health.fallsInOlderPeople", "patients per 100,000 residents");
         Bind("HealthRisks.prematureMortality", Exact("prematureMortality", "All causes", "25\u201364", "All"), "deaths per 100,000 residents");
+
         Map("JobIndicators.youthEmployment", "work.youthEmployment", "%");
         Map("JobIndicators.registeredYouthUnemployment", "work.registeredYouthUnemployment", "%");
         Bind("JobIndicators.employment20To65", Exact("employmentByAge", "20\u201365", "All"), "%");
+
         Map("SchoolCompletion.threeYears", "education.diplomasInThreeYears", "%");
         Map("SchoolCompletion.fourYears", "education.diplomasInFourYears", "%");
+    }
+
+    private void BindEnterprise()
+    {
         Map("EnterpriseActivity.count", "business.enterpriseCount", "enterprises");
         Map("EnterpriseActivity.turnover", "business.businessTurnover", "SEK million");
         Bind("EnterpriseActivity.valueAdded", Exact("enterpriseStatistics", "All covered industries", "All", "Value added, SEK million"), "SEK million");
+
         Map("CivilOrganisations.count", "civilSociety.organisationCount", "organisations");
         Map("CivilOrganisations.employees", "civilSociety.nonprofitEmployees", "persons");
+
         Map("EnterpriseWorkplace.websites", "digital.websiteShare", "%");
         Map("EnterpriseWorkplace.remoteMeetings", "digital.remoteMeetingShare", "%");
         Bind("EnterpriseWorkplace.websiteMargin", Exact("digitalWork", "Website", "10 or more employees", "Margin of error"), "percentage points");
+    }
+
+    private void BindTaxation()
+    {
         Map("PersonalTaxation.taxableEarnedIncome", "taxation.taxableIncome", "SEK");
         Bind("PersonalTaxation.capitalGains", Exact("taxAssessments", "Capital gains", "All", "Amount"), "SEK");
         Bind("PersonalTaxation.commutingDeduction", Exact("taxAssessments", "Commuting deduction", "All", "Amount"), "SEK");
+
         Map("TravelAllowances.fullDay", "taxation.dailyAllowance", "SEK");
         Bind("TravelAllowances.halfDay", Exact("domesticAllowances", "Half day"), "SEK");
         Bind("TravelAllowances.lunchOrDinner", Exact("mealBenefits", "Lunch or dinner"), "SEK");
+
         Map("VatReporting.returns", "taxation.vatReturns", "returns");
         Bind("VatReporting.taxpayers", Exact("vatReporting", "Total", "All", "Taxpayers"), "taxpayers");
+    }
+
+    private void BindAccommodation()
+    {
         Map("Accommodation.hotelRevenue", "tourism.hotelRevenue", "SEK");
         Map("Accommodation.foreignHotelArrivals", "tourism.foreignHotelArrivals", "arrivals");
         Bind("Accommodation.domesticHotelArrivals", Exact("lodgingActivity", "Hotels", "Domestic arrivals"), "arrivals");
+    }
+
+    private void BindEnvironmentalImpact()
+    {
         Map("BuildingImpact.greenhouseGases", "environment.buildingEmissions", "million tonnes CO₂e");
         Map("BuildingImpact.energy", "environment.buildingEnergy", "TWh");
         Bind("BuildingImpact.renewableEnergy", Exact("buildingFootprint", "Total", "Renewable energy"), "TWh");
+
         Map("CoastalNutrients.nitrogen", "water.coastalNitrogen", "tonnes");
         Map("CoastalNutrients.phosphorus", "water.coastalPhosphorus", "tonnes");
         Bind("CoastalNutrients.meanFlow", Exact("coastalLoads", "All basins", "Mean flow"), "m³/s");
+    }
+
+    private void BindEducationAndLibraries()
+    {
         Map("SchoolResults.gradeNineMath", "education.mathPassRate", "%");
         Map("SchoolResults.gradeNineSwedish", "education.swedishPassRate", "%");
         Map("SchoolResults.gradeNineEnglish", "education.englishPassRate", "%");
         Bind("SchoolResults.gradeSixMath", Exact("subjectPassRates", "6", "Mathematics", "All", "All"), "%");
+
         Map("PublicLibraries.libraries", "culture.publicLibraries", "libraries");
         Map("PublicLibraries.visitsPerResident", "culture.visitsPerResident", "visits per resident");
         Map("PublicLibraries.loansPerResident", "culture.loansPerResident", "loans per resident");
         Map("PublicLibraries.activeBorrowerShare", "culture.borrowerShare", "%");
         Bind("PublicLibraries.ebookLoansPerResident", Exact("libraryUse", "E-book loans"), "loans per resident");
+    }
+
+    private void BindGrid()
+    {
         Map("ElectricityGrid.interruptionMinutes", "energy.outageMinutes", "minutes per customer");
         Map("ElectricityGrid.interruptions", "energy.outageFrequency", "interruptions per customer");
         Bind("ElectricityGrid.unplannedMinutes", Exact("gridReliability", "Duration", "Unplanned"), "minutes per customer");
         Bind("ElectricityGrid.customers", Exact("gridReliability", "Customers", "All"), "customers");
+    }
+
+    private void BindSocialInsurance()
+    {
         Map("FamilyLeave.parentalDays", "familySupport.parentalDays", "days");
         Map("FamilyLeave.parentalRecipients", "familySupport.parentalRecipients", "persons");
         Map("FamilyLeave.sickChildDays", "familySupport.sickChildDays", "days");
         Map("FamilyLeave.sickChildRecipients", "familySupport.sickChildRecipients", "persons");
         Bind("FamilyLeave.pregnancyDays", Exact("pregnancyBenefit", "All", "All", "Net days"), "days");
+
         Map("FamilyCare.childCareRecipients", "familySupport.childCareRecipients", "persons");
         Map("FamilyCare.maintenanceChildren", "familySupport.maintenanceChildren", "children");
         Bind("FamilyCare.carers", Exact("caregiverLeave", "All", "Carers"), "persons");
+
         Map("SicknessInsurance.recipients", "incomeSupport.sicknessRecipients", "persons");
         Map("SicknessInsurance.netDays", "incomeSupport.sicknessDays", "days");
         Bind("SicknessInsurance.payments", Exact("sicknessBenefit", "All", "All", "All", "Payments"), "SEK thousand");
         Bind("SicknessInsurance.initialDecisions", Exact("sicknessDecisions", "All", "All", "All", "Decisions"), "decisions");
+    }
+
+    private void BindCare()
+    {
         Map("DentalCare.supportRecipients", "health.dentalRecipients", "persons");
         Map("DentalCare.practitioners", "health.dentalProviders", "persons");
         Bind("DentalCare.payments", Exact("dentalBenefits", "All", "All", "All", "All", "Payments"), "SEK thousand");
         Bind("DentalCare.regionalDentists", Exact("regionalDentalStaff", "Dentists", "Employees"), "persons");
+
         Map("CareServices.availableBeds", "health.bedsPerThousand", "beds per 1,000 residents");
         Map("CareServices.primaryDoctorVisits", "health.primaryVisitsPerThousand", "visits per 1,000 residents");
         Bind("CareServices.psychiatricBeds", Exact("hospitalBeds", "Specialist psychiatry"), "beds per 1,000 residents");
         Bind("CareServices.dayVisits", Exact("dayCareVisits", "All", "All", "All"), "visits per 1,000 residents");
+    }
+
+    private void BindConservationAndWater()
+    {
         Map("NatureProtection.nationalParks", "nature.nationalParks", "count");
         Map("NatureProtection.protectedLandShare", "nature.protectedLandShare", "%");
         Map("NatureProtection.protectedSeaShare", "nature.protectedSeaShare", "%");
         Bind("NatureProtection.natureReserves", Exact("protectedSites", "nature reserve"), "count");
+
         Map("WaterConnections.publicWater", "water.publicWaterResidents", "persons");
         Map("WaterConnections.publicSewer", "water.publicSewerResidents", "persons");
+    }
 
+    private void BindElectricity()
+    {
         Map("ElectricityProduction.wind", "energy.windPower", "GWh");
         Map("ElectricityProduction.solar", "energy.solarPower", "GWh");
         Map("ElectricityProduction.hydro", "energy.hydropower", "GWh");
@@ -336,16 +581,23 @@ public sealed partial class Discovery
         Map("ElectricityProduction.renewableShare", "energy.renewableElectricityShare", "%");
         Bind("ElectricityProduction.netSupply", Exact("electricitySupply", "Total supply", "Net"), "GWh");
         Bind("ElectricityProduction.imports", Exact("electricitySupply", "import", "Net"), "GWh");
+
         Map("ElectricityConsumption.total", "energy.electricityConsumption", "GWh");
         Bind("ElectricityConsumption.industrial", Exact("electricityUse", "Manufacturing, mining and quarrying"), "GWh");
         Bind("ElectricityConsumption.finalExcludingLosses", Exact("electricityUse", "Total final consumption excl. losses"), "GWh");
+
         Map("EnergyTransition.renewableShare", "energy.renewableShare", "%");
         Map("EnergyTransition.electricityShare", "energy.renewableElectricityShare", "%");
         Map("EnergyTransition.transportShare", "transport.renewableShare", "%");
         Map("EnergyTransition.energyUsePerPerson", "energy.energyUsePerPerson", "Tonnes of oil equivalent (TOE) per capita");
 
         fields.Add("Industry.electricityUse", fields["ElectricityConsumption.industrial"]);
+
         Map("Industry.emissions", "climate.industryEmissions", "kt CO₂e");
+    }
+
+    private void BindEmissionsAndTransport()
+    {
         Map("Emissions.national", "climate.greenhouseGasEmissions", "kt CO₂e");
         Map("Emissions.domesticTransport", "transport.domesticEmissions", "kt CO₂e");
         Map("Emissions.industry", "climate.industryEmissions", "kt CO₂e");
@@ -353,50 +605,80 @@ public sealed partial class Discovery
         Map("Emissions.waste", "climate.wasteSectorEmissions", "kt CO₂e");
         Map("Emissions.electricityAndHeat", "climate.powerAndHeatEmissions", "kt CO₂e");
         Map("Emissions.landUseBalance", "climate.landUseBalance", "kt CO₂e");
+
         Map("PassengerCars.inUse", "transport.passengerCarsInUse", "count");
         Map("PassengerCars.emissions", "transport.carEmissions", "kt CO₂e");
+
         Map("Mobility.busesInUse", "transport.busesInUse", "count");
         Map("Mobility.motorcyclesInUse", "transport.motorcyclesInUse", "count");
         Map("Mobility.domesticEmissions", "transport.domesticEmissions", "kt CO₂e");
         Map("Mobility.renewableShare", "transport.renewableShare", "%");
         Map("Mobility.roadDeaths", "transport.roadDeaths", "count");
+
         Map("EnvironmentalQuality.nitrogenOxides", "environment.nitrogenOxideEmissions", "tonnes");
         Map("EnvironmentalQuality.wastewaterTreatmentShare", "environment.wastewaterTreatmentShare", "%");
+    }
+
+    private void BindEconomy()
+    {
         Map("EconomicOutput.gdp", "economy.gdp", "SEK million");
         Map("EconomicOutput.realGrowth", "economy.realGdpGrowth", "%");
         Map("EconomicOutput.realPerPerson", "economy.realGdpPerPerson", "SEK");
         Map("EconomicOutput.consumerPriceIndex", "economy.consumerPriceIndex", "index (2020 = 100)");
         Map("EconomicOutput.incomeQuintileRatio", "economy.incomeQuintileRatio", "Ratio");
+
         Map("MonetaryConditions.policyRate", "finance.policyRate", "%");
         Map("MonetaryConditions.kronorPerEuro", "finance.kronorPerEuro", "SEK/EUR");
         Map("MonetaryConditions.kronorPerDollar", "finance.kronorPerDollar", "SEK/USD");
         Map("MonetaryConditions.kronorPerNorwegianKrone", "finance.kronorPerNorwegianKrone", "SEK/NOK");
         Map("MonetaryConditions.debtShareOfGdp", "finance.debtShareOfGdp", "% of GDP");
         Map("MonetaryConditions.taxShareOfGdp", "finance.taxShareOfGdp", "%");
+    }
+
+    private void BindHealthAndParticipation()
+    {
         Map("HealthOutcomes.lifeExpectancy", "health.lifeExpectancy", "years");
         Map("HealthOutcomes.spendingShare", "health.healthSpendingShare", "%");
         Map("HealthOutcomes.goodHealthShare", "health.goodHealthShare", "%");
         Map("HealthOutcomes.physicallyActiveShare", "health.physicallyActiveShare", "%");
         Map("HealthOutcomes.stressShare", "health.stressShare", "%");
+
         Map("Participation.employmentRate", "work.employmentRate", "%");
         Map("Participation.unemploymentRate", "work.unemploymentRate", "%");
         Map("Participation.genderEmploymentGap", "work.genderEmploymentGap", "percentage points");
         Map("Participation.womensRelativePay", "work.womensRelativePay", "%");
+    }
+
+    private void BindLearning()
+    {
         Map("Learning.tertiaryEducationShare", "education.tertiaryEducationShare", "%");
         Map("Learning.researchShareOfGdp", "education.researchShareOfGdp", "% of GDP");
         Map("Learning.researchBudget", "education.researchBudget", "SEK million");
+
         Map("StudySupport.recipients", "studentFinance.studentAidRecipients", "persons");
         Map("StudySupport.payments", "studentFinance.studentAidPayments", "SEK million");
         Map("StudySupport.transitionRecipients", "studentFinance.transitionSupportRecipients", "persons");
+    }
+
+    private void BindFarmingAndTourism()
+    {
         Map("Farming.organicShare", "agriculture.organicShare", "%");
         Map("Farming.winterWheatYield", "agriculture.winterWheatYield", "kg per hectare");
         Map("Farming.emissions", "climate.agriculturalEmissions", "kt CO₂e");
+
         Map("Accommodation.hotelNights", "tourism.hotelNights", "count");
         Map("Accommodation.campingNights", "tourism.campingNights", "count");
+    }
+
+    private void BindTemperatures()
+    {
         Map("Temperatures.abisko", "weather.abiskoTemperature", "°C");
         Map("Temperatures.gothenburg", "weather.gothenburgTemperature", "°C");
         Map("Temperatures.stockholm", "weather.stockholmTemperature", "°C");
+    }
 
+    private void BindInsuranceAndDebt()
+    {
         Map("UnemploymentInsurance.recipients", "incomeSupport.benefitRecipientsTotal", "persons");
         Map("UnemploymentInsurance.medianWait", "incomeSupport.medianWaitingWeeks", "weeks");
         Map("UnemploymentInsurance.repaymentClaims", "incomeSupport.repaymentClaims", "SEK");
@@ -408,7 +690,10 @@ public sealed partial class Discovery
         Map("DebtCollection.reliefApplications", "debtEnforcement.reliefApplications", "applications");
         Bind("DebtCollection.wageGarnishments", Exact("personalDebt", "All", "All", "Wage garnishment"), "persons");
         Bind("DebtCollection.longTermDebtors", Exact("longTermDebt", "All"), "persons");
+    }
 
+    private void BindLicensingAndElections()
+    {
         Map("DriverLicensing.holders", "transport.licenceHolders", "persons");
         Map("DriverLicensing.revoked", "transport.revokedLicences", "licences");
         Bind("DriverLicensing.revokedWithWaitingPeriod", Exact("licenceRevocations", "With waiting period"), "licences");
@@ -419,7 +704,10 @@ public sealed partial class Discovery
         Bind("VoterParticipation.regionalCouncils", Exact("turnout", "Regional councils"), "%");
         Bind("VoterParticipation.municipalCouncils", Exact("turnout", "Municipal councils"), "%");
         Bind("VoterParticipation.eligibleForRiksdag", Exact("electorate", "Riksdag", "All"), "count");
+    }
 
+    private void BindTrade()
+    {
         foreach (var (field, flow) in new[] { ("exports", "Exports"), ("imports", "Imports"), ("balance", "Balance") })
         {
             var goods = Checked(Exact("goodsTrade", flow), "SEK million");
@@ -431,13 +719,17 @@ public sealed partial class Discovery
                 _ => throw new InvalidDataException("Unknown trade category.")
             });
         }
+    }
 
+    private void BindPopulationAndHousing()
+    {
         Map("NationalPopulation.residents", "demography.residents", "count");
         Map("NationalPopulation.births", "demography.liveBirths", "count");
         Map("NationalPopulation.deaths", "demography.deaths", "count");
         Map("NationalPopulation.immigration", "demography.immigration", "count");
         Map("NationalPopulation.emigration", "demography.emigration", "count");
         Bind("NationalPopulation.citizenshipChanges", Exact("populationFlows", "All", "Citizenship Changes"), "count");
+
         Map("FamilyFormation.totalFertility", "demography.totalFertility", "children per person");
         Bind("FamilyFormation.motherAgeAtFirstBirth", Exact("parenthood", "mothers", "First child"), "years");
         Bind("FamilyFormation.fatherAgeAtFirstBirth", Exact("parenthood", "fathers", "First child"), "years");
@@ -448,6 +740,7 @@ public sealed partial class Discovery
 
         Bind("HousingConstruction.apartments", Exact("completions", "multi-dwelling buildings", "Completed dwellings"), "count");
         Bind("HousingConstruction.smallHomes", Exact("completions", "one- or two-dwelling buildings", "Completed dwellings"), "count");
+
         Map("HousingMarket.housePrices", "housing.housePriceIndex", "index (1981 = 100)");
         Bind("HousingMarket.seasonalHomePrices", Exact("propertyPrices", "Seasonal homes"), "index (1981 = 100)");
         Bind("HousingMarket.farmPrices", Exact("propertyPrices", "Agricultural property"), "index (1992 = 100)");
@@ -455,11 +748,20 @@ public sealed partial class Discovery
         Bind("HousingMarket.meanRent", Exact("rentLevels", "National summary", "All", "All", "All", "Annual rent per square metre", "Mean"), "SEK/m²/year");
         Bind("HousingMarket.housingCostShare", Exact("affordability", "All tenures", "Household", "all households", "Housing expenditures percentage, median value, Percent"), "%");
         Bind("HousingMarket.vacancyShare", Exact("vacancies", "All", "All", "Share of vacant dwellings in multi-dwelling buildings"), "%");
+    }
 
+    private void BindJustice()
+    {
         foreach (var (field, stage) in new[] { ("filed", "Filed"), ("concluded", "Concluded"), ("pending", "Pending at year-end") })
+        {
             Bind("BankruptcyProceedings." + field, Exact("insolvency", "All district courts", stage), "matters");
+        }
+
         foreach (var (field, stage) in new[] { ("filed", "Filed"), ("decided", "Decided"), ("pending", "Pending at year-end") })
+        {
             Bind("CriminalProceedings." + field, Exact("courtCases", "All district courts", "Criminal cases", stage), "cases");
+        }
+
         Bind("CriminalProceedings.mainHearings", Exact("hearings", "All district courts", "Held", "Number of main hearings"), "hearings");
         Bind("CriminalProceedings.detentionHearings", Exact("hearings", "All district courts", "Held", "Number of detention hearings"), "hearings");
         Bind("CriminalProceedings.appealRate", Exact("appeals", "District court to court of appeal", "Frequency of appeal in criminal cases, percent"), "%");
@@ -483,57 +785,106 @@ public sealed partial class Discovery
             var series = levels.ToDictionary(k => k.Key, k => Checked(Exact(group, k.Value, stage), "cases"));
             fields.Add("CourtWorkload." + field, period => series[period.Segment!]);
         }
+    }
 
+    private void BindForestry()
+    {
         foreach (var (field, species) in new[] { ("livingTimber", "All species"), ("scotsPine", "Scots pine"),
             ("norwaySpruce", "Norway spruce"), ("lodgepolePine", "Lodgepole pine"), ("broadleaves", "Broadleaves") })
+        {
             Bind("ForestInventory." + field, Exact("standingTimber", "Outside formally protected areas", species), "million m³sk");
+        }
+
         foreach (var (field, flow) in new[] { ("growth", "Total growth"), ("losses", "Total losses"),
             ("felledLivingTrees", "Felling of living trees"), ("naturalLosses", "Natural losses") })
+        {
             Bind("ForestBalance." + field, Exact("forestBalance", flow), "million m³sk");
+        }
+    }
 
+    private void BindDigitalAdoption()
+    {
         Map("EnterpriseAdoption.ai", "digital.aiUse", "%");
         Map("EnterpriseAdoption.cloudServices", "digital.cloudUse", "%");
         Bind("EnterpriseAdoption.aiMarginOfError", Exact("artificialIntelligence", "Any AI technology", "10 or more employees", "Margin of error"), "percentage points");
         Bind("EnterpriseAdoption.machineLearning", Exact("artificialIntelligence", "Machine learning", "10 or more employees", "Estimate"), "%");
         Bind("EnterpriseAdoption.cloudMarginOfError", Exact("businessSoftware", "Cloud services", "purchase cloud computing services", "10 or more employees", "Margin of error"), "percentage points");
         Bind("EnterpriseAdoption.enterprisePlanning", Exact("businessSoftware", "Software", "ERP (Enterprise Resource Planning)", "10 or more employees", "Estimate"), "%");
+    }
 
+    private void BindEnergySupply()
+    {
         Bind("ElectricityGrid.batteryPower", Exact("gridStorage", "All", "Rated power"), "MW");
         Map("ElectricityGrid.storageCapacity", "energy.batteryStorage", "MWh");
         Bind("ElectricityGrid.exitPoints", Exact("gridUse", "Exit points", "Sweden", "Total"), "count");
+
         Bind("DistrictEnergy.coolingCapacity", Exact("thermalSupply", "Cooling", "All", "Installed capacity, MW"), "MW");
         Bind("DistrictEnergy.coolingProduction", Exact("thermalSupply", "Cooling", "All", "Production of district cooling, GWh"), "GWh");
         Bind("DistrictEnergy.coolingDeliveries", Exact("thermalSupply", "Cooling", "All", "Delivery of district cooling, GWh"), "GWh");
         Bind("DistrictEnergy.heatPumpOutput", Exact("thermalSupply", "Heating", "All", "Heat pumps, GWh"), "GWh");
         Bind("DistrictEnergy.heatingLosses", Exact("thermalSupply", "Heating", "All", "Transmission losses, GWh"), "GWh");
+    }
 
+    private static readonly (string Sex, string Label)[] SexCategories =
+        [("ALL", "All"), ("FEMALE", "Women"), ("MALE", "Men")];
+
+    private void BindSalaries()
+    {
         // Join the two published time windows only at the all-sector, all-occupation level.
         foreach (var (field, statistic) in new[] { ("mean", "Mean"), ("median", "Median"),
             ("percentile10", "10th percentile"), ("percentile25", "25th percentile"),
             ("percentile75", "75th percentile"), ("percentile90", "90th percentile") })
         {
             var series = new Dictionary<(string Sex, bool From2023), StatisticalSeries>();
-            foreach (var (sex, label) in new[] { ("ALL", "All"), ("FEMALE", "Women"), ("MALE", "Men") })
+            foreach (var (sex, label) in SexCategories)
+            {
                 foreach (var band in new[] { "2014–2022", "2023–2025" })
-                    series.Add((sex, band == "2023–2025"), Checked(Exact("salaryDistribution", band, "All", label, statistic), "SEK/month"));
+                {
+                    var salary = Exact("salaryDistribution", band, "All", label, statistic);
+                    series.Add((sex, band == "2023–2025"), Checked(salary, "SEK/month"));
+                }
+            }
+
             fields.Add("MonthlySalary." + field, period => series[(period.Segment!, period.Year >= 2023)]);
         }
+    }
+
+    private void BindUnemployment()
+    {
+        (string Key, string Measure, string Unit)[] statistics =
+        [
+            ("rate", "Rate", "%"),
+            ("persons", "Count", "thousands"),
+            ("rateMarginOfError", "Rate margin of error", "percentage points"),
+            ("personsMarginOfError", "Count margin of error", "thousands")
+        ];
 
         foreach (var age in AgeGroups)
-            foreach (var (sex, label) in new[] { ("ALL", "All"), ("FEMALE", "Women"), ("MALE", "Men") })
-                foreach (var (key, measure, unit) in new[]{("rate","Rate","%"),("persons","Count","thousands"),
-            ("rateMarginOfError","Rate margin of error","percentage points"),("personsMarginOfError","Count margin of error","thousands")})
+        {
+            foreach (var (sex, label) in SexCategories)
+            {
+                foreach (var (key, measure, unit) in statistics)
                 {
                     var series = Exact("unemployment", "unemployed", label, $"{age.From}–{age.To}", measure);
-                    if (series.Unit != unit) throw new InvalidDataException("Review labour force units.");
+                    if (series.Unit != unit)
+                    {
+                        throw new InvalidDataException("Review labour force units.");
+                    }
+
                     labour.Add((age, sex, key), series);
                 }
+            }
+        }
     }
 
     public LabourSlice Unemployment(int year, AgeInterval? age, string sex)
     {
         age ??= new(15, 74);
-        if (!AgeGroups.Contains(age)) throw Errors.Field("INVALID_AGE_RANGE", "Choose an exact published interval from labourMarket.ageGroups.");
+        if (!AgeGroups.Contains(age))
+        {
+            throw Errors.Field("INVALID_AGE_RANGE", "Choose an exact published interval from labourMarket.ageGroups.");
+        }
+
         return new(FactPeriod.At(year).Year, age, sex);
     }
 
@@ -542,21 +893,36 @@ public sealed partial class Discovery
         var series = labour[(slice.Age, slice.Sex, field)];
         return Fact(series, slice.Year, series.Unit == "thousands");
     }
+
     public AnnualFact Resolve(string coordinate, FactPeriod period) => Fact(fields[coordinate](period), period.Year);
+
     public AnnualFact Fact(StatisticalSeries series, int year, bool persons = false)
     {
-        if (persons && series.Unit != "thousands") throw new InvalidDataException("Incompatible conversion.");
-        if (!comparable.TryGetValue(series.Data.Id, out var inputs)) inputs = [new(series, "original")];
+        if (persons && series.Unit != "thousands")
+        {
+            throw new InvalidDataException("Incompatible conversion.");
+        }
+
+        if (!comparable.TryGetValue(series.Data.Id, out var inputs))
+        {
+            inputs = [new(series, "original")];
+        }
+
         var candidates = new List<FactCandidate>();
         foreach (var input in inputs)
         {
             var reading = input.Series.At(year);
-            if (reading.Value is not double value) continue;
+            if (reading.Value is not double value)
+            {
+                continue;
+            }
+
             var revision = reading.Source.Updated ?? reading.Source.Retrieved.ToString("yyyy-MM-dd");
             var observation = new FactObservation(persons ? (double)((decimal)value * 1000) : value, reading.Flag, reading.Note,
                 reading.Samples, revision, reading.Source, []);
             candidates.Add(new(input.Origin, observation, input.Preferred));
         }
+
         return new(year, series, persons ? "persons" : series.Unit, FactDecision.Select(candidates));
     }
 }

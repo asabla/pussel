@@ -1,6 +1,6 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY Pussel.csproj Directory.Packages.props ./
+COPY Pussel.csproj Directory.Packages.props Directory.Build.props CodeMetricsConfig.txt .editorconfig .globalconfig ./
 RUN dotnet restore
 COPY . .
 RUN dotnet publish --no-restore -c Release -o /build

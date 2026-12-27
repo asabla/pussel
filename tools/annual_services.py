@@ -1,65 +1,80 @@
 """Reviewed public statistics from service responses and published files."""
-from collections import defaultdict
+
 import csv
-import annual_public
+import json
+from collections import defaultdict
+from decimal import Decimal
+from urllib.parse import quote
+
+import annual_connectivity
 import annual_land
 import annual_programmes
-import annual_connectivity
-from decimal import Decimal
-import json
-from urllib.parse import quote
+import annual_public
 
 
 def kolada(raw, spec):
     data = json.loads(raw)
-    if data['next_url'] or data['previous_url'] or len(data['values']) != data['count']:
-        raise ValueError('Incomplete Kolada page')
-    for row in data['values']:
-        if row['municipality'] != '0000':
-            raise ValueError('Expected the published Sweden aggregate')
-        if row['kpi'] != spec['indicator']:
+    if data["next_url"] or data["previous_url"] or len(data["values"]) != data["count"]:
+        raise ValueError("Incomplete Kolada page")
+    for row in data["values"]:
+        if row["municipality"] != "0000":
+            raise ValueError("Expected the published Sweden aggregate")
+        if row["kpi"] != spec["indicator"]:
             continue
-        for obs in row['values']:
-            sex = obs['gender']
-            label = {'K':'Women', 'M':'Men', 'T':'All'}[sex]
-            flag = 'Deleted' if obs['isdeleted'] else obs['status'] or None
-            yield (('Sex', sex, label),), spec['unit'], row['period'], None if flag else obs['value'], flag
+        for obs in row["values"]:
+            sex = obs["gender"]
+            label = {"K": "Women", "M": "Men", "T": "All"}[sex]
+            flag = "Deleted" if obs["isdeleted"] else obs["status"] or None
+            yield (
+                (("Sex", sex, label),),
+                spec["unit"],
+                row["period"],
+                None if flag else obs["value"],
+                flag,
+            )
 
 
 def insurance(raw, spec):
     for row in json.loads(raw):
-        dims = row['dimensions']
-        if set(dims) != {'ar', 'row_nr', *spec['fixed'], *spec['axes']}:
-            raise ValueError('Unexpected insurance dimensions')
-        if any(dims[k] != v for k,v in spec['fixed'].items()):
+        dims = row["dimensions"]
+        if set(dims) != {"ar", "row_nr", *spec["fixed"], *spec["axes"]}:
+            raise ValueError("Unexpected insurance dimensions")
+        if any(dims[k] != v for k, v in spec["fixed"].items()):
             continue
-        axes = tuple((k, dims[k], labels[dims[k]]) for k,labels in spec['axes'].items())
-        for field,(name,unit) in spec['measures'].items():
-            obs = row['observations'][field]
+        axes = tuple(
+            (k, dims[k], labels[dims[k]]) for k, labels in spec["axes"].items()
+        )
+        for field, (name, unit) in spec["measures"].items():
+            obs = row["observations"][field]
             # Only explicitly cleared cells can carry a value. Never infer a hidden total.
-            hidden = obs['rojd'] is not False
-            yield (*axes, ('Measure', field, name)), unit, int(dims['ar']), (
-                None if hidden else obs['value']), 'Suppressed' if hidden else None
+            hidden = obs["rojd"] is not False
+            yield (
+                (*axes, ("Measure", field, name)),
+                unit,
+                int(dims["ar"]),
+                (None if hidden else obs["value"]),
+                "Suppressed" if hidden else None,
+            )
 
 
 def grid(raw, spec):
     files = json.loads(raw)
-    if len(files) != len(spec['urls']):
-        raise ValueError('Missing grid files')
-    for year,content in zip(spec['urls'], files, strict=True):
-        reader = csv.DictReader(content.splitlines(), delimiter=';')
-        row, = reader
-        if row['Country'] != 'Sweden' or row['Year'] != year or None in row:
-            raise ValueError('Unexpected grid coverage')
-        for field,(metric,scope,unit) in spec['measures'].items():
+    if len(files) != len(spec["urls"]):
+        raise ValueError("Missing grid files")
+    for year, content in zip(spec["urls"], files, strict=True):
+        reader = csv.DictReader(content.splitlines(), delimiter=";")
+        (row,) = reader
+        if row["Country"] != "Sweden" or row["Year"] != year or None in row:
+            raise ValueError("Unexpected grid coverage")
+        for field, (metric, scope, unit) in spec["measures"].items():
             if not row[field]:
                 continue
-            value = Decimal(row[field].replace(',', '.'))
-            if unit == 'percent':
+            value = Decimal(row[field].replace(",", "."))
+            if unit == "percent":
                 if not 0 <= value <= 1:
-                    raise ValueError('Expected customer fraction')
+                    raise ValueError("Expected customer fraction")
                 value *= 100
-            axes = (('Measure',metric,metric), ('Scope',scope,scope))
+            axes = (("Measure", metric, metric), ("Scope", scope, scope))
             yield axes, unit, int(year), float(value), None
 
 
@@ -82,32 +97,45 @@ READERS = {
 
 
 def project(key, plan, raw, source, cache=None):
-    provider = plan['provider']
-    spec = plan['layout']
+    provider = plan["provider"]
+    spec = plan["layout"]
     source["licence"] = "CC BY 4.0" if provider in ATTRIBUTION_REQUIRED else "CC0 1.0"
 
     series = defaultdict(dict)
-    if 'files' in spec:
-        if annual_public.build_index(spec['files'],cache,key)!=raw:
-            raise ValueError('Unverified annual reports')
-        source['parts'] = json.loads(raw)
-        reader = {'Skatteverket':annual_public.assessments,'Digg':annual_programmes.procurement}[provider]
-        cells = reader(cache,key,spec)
-    elif provider=='Formas':
-        reader = {'decisions':annual_programmes.decisions,'commitments':annual_programmes.commitments}[spec['report']]
-        cells = reader(raw,spec)
+    if "files" in spec:
+        if annual_public.build_index(spec["files"], cache, key) != raw:
+            raise ValueError("Unverified annual reports")
+        source["parts"] = json.loads(raw)
+        reader = {
+            "Skatteverket": annual_public.assessments,
+            "Digg": annual_programmes.procurement,
+        }[provider]
+        cells = reader(cache, key, spec)
+    elif provider == "Formas":
+        reader = {
+            "decisions": annual_programmes.decisions,
+            "commitments": annual_programmes.commitments,
+        }[spec["report"]]
+        cells = reader(raw, spec)
     else:
-        cells = READERS[provider](raw,spec)
-    for axes,unit,year,value,flag in cells:
+        cells = READERS[provider](raw, spec)
+    for axes, unit, year, value, flag in cells:
         if not 1950 <= year <= 2025:
             continue
-        points = series[axes,unit]
+        points = series[axes, unit]
         if year in points:
-            raise ValueError(key+' duplicate year')
+            raise ValueError(key + " duplicate year")
         points[year] = dict(year=year, value=value, flag=flag)
-    for (axes,unit), points in series.items():
-        if any(p['value'] is not None for p in points.values()):
-            yield dict(id=':'.join([key]+[quote(c,safe='') for _,c,_ in axes]),
-                       axes=[dict(dimension=k,code=c,label=v) for k,c,v in axes],
-                       label=' · '.join(v for _,_,v in axes), unit=unit,
-                       points=[p for _,p in sorted(points.items()) if p['value'] is not None or p['flag']])
+    for (axes, unit), points in series.items():
+        if any(p["value"] is not None for p in points.values()):
+            yield dict(
+                id=":".join([key] + [quote(c, safe="") for _, c, _ in axes]),
+                axes=[dict(dimension=k, code=c, label=v) for k, c, v in axes],
+                label=" · ".join(v for _, _, v in axes),
+                unit=unit,
+                points=[
+                    p
+                    for _, p in sorted(points.items())
+                    if p["value"] is not None or p["flag"]
+                ],
+            )

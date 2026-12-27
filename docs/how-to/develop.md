@@ -24,7 +24,22 @@ This starts PostgreSQL on loopback port 55432, builds the project and starts bot
 
 ## Check changes
 
-Run `mise run restore`, then `mise run readability`, `mise run architecture` and `mise run test`. Packaging runs all three checks. The readability task checks the new projection and test modules with Ruff and the .NET formatter. The test build enforces the SDK complexity check on the new GraphQL tests. See [Code with intent](https://code-intent-evidence.emilsoderling.chatgpt.site/) for the review criteria. Check that each function has one responsibility and keep validation next to the operation it protects.
+Run `mise run package` from the repository root before submitting changes. GitHub Actions uses the same command for pull requests and pushes to `main`. To investigate a failure, run the relevant task on its own.
+
+| Task | Checks |
+| --- | --- |
+| `mise run readability` | Restores dependencies, checks Ruff formatting and lint rules across the repository, verifies both .NET projects with `dotnet format`, and builds them with warnings treated as errors. |
+| `mise run architecture` | Runs the Python tests for source projections, the domain vocabulary and the schema boundary. |
+| `mise run test` | Runs readability checks and the .NET tests with PostgreSQL. |
+
+Fix layout locally with `mise x ruff@0.14.10 -- ruff format .`, `dotnet format Pussel.csproj` and `dotnet format tests/Pussel.Tests.csproj`. Review the diff before committing.
+
+Both languages use a cyclomatic complexity limit of 15 to flag functions with many decision paths for review. Python also limits functions to 40 statements to catch long procedures with few branches. These are project thresholds. Extract an operation when it has a clear responsibility of its own.
+
+- C# uses the SDK for braces and complexity (IDE0011 and CA1502). StyleCop checks multiline blocks and spacing after closing braces and between members (SA1502, SA1513 and SA1516). Other StyleCop categories are editor suggestions. SA0001 concerns XML documentation output, which neither project generates.
+- Python uses Ruff for imports, multiple statements on a line, complexity and statement counts (I, E701, E702, C901 and PLR0915) alongside its default checks.
+
+During [code review](https://code-intent-evidence.emilsoderling.chatgpt.site/), keep each operation beside its error check and separate independent groups with one blank line. Verify that refactoring preserves evaluation order, deferred queries, cancellation, disposal and exception handling. Cover risky changes with a behavioural test.
 
 The repository uses SHA-256 Git object IDs. For 64-character revisions the build disables Source Link generation because the .NET 10 GitHub task expects 40 characters. The application still verifies its data and schema checksums.
 

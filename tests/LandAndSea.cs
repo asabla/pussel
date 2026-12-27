@@ -14,6 +14,7 @@ public sealed partial class Pilot
 
         var result = await Send(client, Example("LandAndSea"));
         Assert.Null(result["errors"]);
+
         var sweden = result["data"]!["sweden"]!;
 
         var berries = sweden["forestEcology"]!["berries"]!;
@@ -42,6 +43,7 @@ public sealed partial class Pilot
 
         var result = await Send(client, Example("DiscoverWildlife"));
         Assert.Null(result["errors"]);
+
         var measure = result["data"]!["discover"]!["edges"]!.AsArray().Single()!["node"]!;
         Assert.Equal("sweden.marineWildlife.mammalExaminations", (string)measure["path"]!);
         Assert.Equal("marineMonitoring", (string)measure["concept"]!["key"]!);
@@ -63,6 +65,7 @@ public sealed partial class Pilot
 
         var result = await Send(client, Example("CompareFootprints"));
         Assert.Null(result["errors"]);
+
         var comparison = result["data"]!["sweden"]!["compare"]!;
         Assert.Equal(6, comparison["commonYears"]!.AsArray().Count);
 
@@ -93,6 +96,7 @@ public sealed partial class Pilot
             }
             """);
         Assert.Null(result["errors"]);
+
         var sweden = result["data"]!["sweden"]!;
 
         var water = sweden["water"]!;

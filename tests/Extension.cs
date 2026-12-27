@@ -12,15 +12,19 @@ public sealed partial class Pilot
     {
         imports.Seed(files);
         Assert.All(Imports.All, j => Assert.Equal("ready", store.Status(j.Id, Scb.MaxAge).State));
+
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
         var client = app.GetTestClient();
+
         var data = await Send(client, Example("AnnualStatistics"));
         Assert.True(data["errors"] == null, data.ToString());
+
         var years = data["data"]!["municipalityByCode"]!["annualStatistics"]!.AsArray();
         Assert.Equal([2023, 2024, 2025], years.Select(y => (int)y!["year"]!));
         Assert.Equal(188314, (int)years[1]!["children"]!["count"]!);
         Assert.Equal("PUBLISHED", (string)years[2]!["children"]!["method"]!);
+
         var movement = years[2]!["populationChange"]!;
         Assert.Equal(11348, (int)movement["births"]!);
         Assert.Equal(5995, (int)movement["deaths"]!);
@@ -28,8 +32,10 @@ public sealed partial class Pilot
         Assert.Equal(3665, (int)movement["growth"]!);
         Assert.Equal(30.6, (double)years[2]!["taxRates"]!["total"]!);
         Assert.Equal("Källa: Kolada", (string)years[2]!["taxRates"]!["attribution"]!);
+
         var county = await Send(client, Example("CountyStatistics"));
         Assert.True(county["errors"] == null, county.ToString());
+
         var row = county["data"]!["countyByCode"]!;
         Assert.Equal(2486251, (int)row["population"]!["count"]!);
         Assert.Equal(3008, (int)row["populationChange"]!["netMigration"]!);
@@ -42,6 +48,7 @@ public sealed partial class Pilot
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
         var client = app.GetTestClient();
+
         var all = await Send(client, Example("Datasets"));
         Assert.True(all["errors"] == null, all.ToString());
         Assert.Equal(9, all["data"]!["datasets"]!["edges"]!.AsArray().Count);
@@ -52,17 +59,32 @@ public sealed partial class Pilot
                 }
             }
             """;
-        var first = await Send(client, query, new { term = "kolada" });
+        var first = await Send(client, query, new
+        {
+            term = "kolada"
+        });
         var info = first["data"]!["datasets"]!["pageInfo"]!;
         Assert.True((bool)info["hasNextPage"]!);
+
         var cursor = (string)info["endCursor"]!;
-        var last = await Send(client, query, new { term = "Kolada", cursor });
+        var last = await Send(client, query, new
+        {
+            term = "Kolada",
+            cursor
+        });
         var edge = Assert.Single(last["data"]!["datasets"]!["edges"]!.AsArray());
         var id = (string)edge!["node"]!["id"]!;
-        var dataset = await Send(client, "query($id:ID!){node(id:$id){... on Dataset{uri firstYear lastYear}}}", new { id });
+        var dataset = await Send(client, "query($id:ID!){node(id:$id){... on Dataset{uri firstYear lastYear}}}", new
+        {
+            id
+        });
         Assert.Equal(2026, (int)dataset["data"]!["node"]!["lastYear"]!);
         Assert.Contains("api.kolada.se", dataset.ToString());
-        Assert.Contains("INVALID_CURSOR", (await Send(client, query, new { term = "migration", cursor })).ToString());
+        Assert.Contains("INVALID_CURSOR", (await Send(client, query, new
+        {
+            term = "migration",
+            cursor
+        })).ToString());
         Assert.Equal(0, fake.Calls);
     }
 
@@ -81,11 +103,13 @@ public sealed partial class Pilot
         Assert.Equal("NO_OBSERVATION", session.Population(Lookup("0380"), new(2002, 12, 31), "TOTAL").Status);
         Assert.Equal("NO_OBSERVATION", session.Population(geo.ByCountyCode("03")!, new(2006, 12, 31), "TOTAL").Status);
         Assert.Equal(12821, session.Population(Lookup("0330"), new(2003, 12, 31), "TOTAL").Count);
+
         var rates = session.Tax(Lookup("2101"), 2006)!;
         Assert.Null(rates.Total);
         Assert.Null(rates.Regional);
         Assert.NotNull(rates.Municipal);
         Assert.Equal(30.55, session.Tax(Lookup("0180"), 2026)!.Total);
+
         foreach (var year in Enumerable.Range(1999, 26))
         {
             var date = new DateOnly(year, 12, 31);
@@ -96,6 +120,7 @@ public sealed partial class Pilot
                 Assert.Equal(Read("TOTAL"), Read("AGE_0_17") + Read("AGE_18_64") + Read("AGE_65_PLUS"));
             }
         }
+
         Assert.Equal(0, fake.Calls);
     }
 
@@ -107,6 +132,7 @@ public sealed partial class Pilot
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
         var client = app.GetTestClient();
+
         const string query = """
             {municipalityByCode(code:"0180",validOn:"2025-12-31"){
                 annualStatistics(fromYear:2025,toYear:2025){
@@ -119,12 +145,15 @@ public sealed partial class Pilot
         Assert.Equal("taxRates", (string)pending["errors"]![0]!["path"]![3]!);
         Assert.Contains("999239", pending.ToString());
         Assert.Contains("11348", pending.ToString());
+
         var tax = Kolada.Sources[^1];
         tax.Seed(imports, files);
         Assert.False(await imports.Refresh(tax, true, default));
+
         var retained = await Send(client, query);
         Assert.Null(retained["errors"]);
         Assert.Contains("30.6", retained.ToString());
+
         var invalid = await Send(client, """
             {municipalityByCode(code:"0180",validOn:"2025-12-31"){
               annualStatistics(fromYear:2025,toYear:2000){year}

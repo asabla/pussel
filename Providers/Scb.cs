@@ -5,7 +5,9 @@ using System.Xml.Linq;
 namespace Pussel.Providers;
 
 public record Codes(Dictionary<string, string> Names);
+
 public record Totals(int FirstYear, Dictionary<string, int[]> Values);
+
 public static partial class Scb
 {
     public static readonly TimeSpan RefreshAfter = TimeSpan.FromDays(7);
@@ -16,9 +18,13 @@ public static partial class Scb
     public static readonly Import<Codes> Geography = new("scb-regions-2026",
         "https://www.scb.se/contentassets/7a89e48960f741e08918e489ea36354a/kommunlankod-2026.xlsx",
         "counties-2026.xlsx", ReadWorkbook);
+
     private static void Check(bool valid)
     {
-        if (!valid) throw new InvalidDataException("Unexpected SCB data.");
+        if (!valid)
+        {
+            throw new InvalidDataException("Unexpected SCB data.");
+        }
     }
 
     private static void CheckCodes(IEnumerable<string> codes)
@@ -43,9 +49,14 @@ public static partial class Scb
             Check(entry.Length <= 500_000);
             using var stream = entry.Open();
             using var reader = System.Xml.XmlReader.Create(stream,
-                new() { MaxCharactersInDocument = 500_000, DtdProcessing = System.Xml.DtdProcessing.Prohibit });
+                new()
+                {
+                    MaxCharactersInDocument = 500_000,
+                    DtdProcessing = System.Xml.DtdProcessing.Prohibit
+                });
             return XDocument.Load(reader);
         }
+
         var strings = Load("sharedStrings").Descendants(x + "si").Select(s => s.Value).ToArray();
         var rows = Load("worksheets/sheet1").Descendants(x + "row").ToArray();
         string Text(XElement cell)
@@ -53,6 +64,7 @@ public static partial class Scb
             Check((string?)cell.Attribute("t") == "s" && !cell.Elements(x + "f").Any());
             return strings[(int)cell.Element(x + "v")!].Trim();
         }
+
         Check(Text(rows[2].Elements(x + "c").First()) == "Län och kommuner 2026");
         var names = new Dictionary<string, string>();
         foreach (var row in rows.Skip(6))
@@ -63,6 +75,7 @@ public static partial class Scb
             Check(name.Length is > 0 and <= 100);
             names.Add(Text(cells[0]), name);
         }
+
         CheckCodes(names.Keys);
         Check(names["0180"] == "Stockholm" && names["01"] == "Stockholms län");
         return new(new(names), "2026", at);

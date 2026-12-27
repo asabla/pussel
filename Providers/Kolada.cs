@@ -29,8 +29,12 @@ public static class Kolada
         var seen = new HashSet<(string, int)>();
         void Require(bool ok)
         {
-            if (!ok) throw new InvalidDataException("Unexpected Kolada tax response.");
+            if (!ok)
+            {
+                throw new InvalidDataException("Unexpected Kolada tax response.");
+            }
         }
+
         Require(root.GetProperty("next_url").ValueKind == JsonValueKind.Null &&
             root.GetProperty("count").GetInt32() == rates.Count * 12);
         foreach (var row in root.GetProperty("values").EnumerateArray())
@@ -54,10 +58,12 @@ public static class Kolada
                 Require(cell.GetProperty("status").GetString() == "Missing" && cell.GetProperty("count").GetInt32() == 0);
                 continue;
             }
+
             double number = value.GetDouble();
             Require(number is >= 0 and <= 100 && cell.GetProperty("status").GetString() == "" && cell.GetProperty("count").GetInt32() == 1);
             rates[code][index] = number;
         }
+
         Require(seen.Count == rates.Count * 12 && rates.Values.All(values => values.Any(v => v != null)));
         // Kolada does not supply a revision timestamp. Use retrieval order privately.
         return new(new(first, rates), at.UtcDateTime.ToString("O"), at);

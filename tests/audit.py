@@ -3,6 +3,7 @@
 Run with Python 3.10+ while the local server is listening on port 3000.
 A newer release from a live refresh can legitimately differ from the bundle.
 """
+
 import json
 import sys
 import urllib.request
@@ -45,7 +46,9 @@ def reference_data():
             if "Forandringar" in table["id"]:
                 row[MOVEMENTS[fields[1]]] = count
             elif year == 2025:
-                row[POPULATION[["TotSA", "0-17", "18-64", "65+"].index(fields[1])]] = count
+                row[POPULATION[["TotSA", "0-17", "18-64", "65+"].index(fields[1])]] = (
+                    count
+                )
             elif code == "0380" and year == 2002:
                 # The published count uses Uppsala's post-split boundary.
                 continue
@@ -53,7 +56,9 @@ def reference_data():
                 row["population"] = count
             else:
                 age = int(fields[1].strip("+"))
-                group = "children" if age <= 17 else "seniors" if age >= 65 else "adults"
+                group = (
+                    "children" if age <= 17 else "seniors" if age >= 65 else "adults"
+                )
                 row[group] = row.get(group, 0) + count
 
     for path in DATA.glob("Kolada-*.json"):
@@ -120,7 +125,9 @@ def audit(port):
                 for key in [*POPULATION, *MOVEMENTS.values(), *TAXES.values()]:
                     value = expected[code, year].get(key)
                     if actual.get(key) != value:
-                        raise ValueError(f"{code} {year} {key} expected {value}, got {actual.get(key)}")
+                        raise ValueError(
+                            f"{code} {year} {key} expected {value}, got {actual.get(key)}"
+                        )
                     compared += 1
         if not page["pageInfo"]["hasNextPage"]:
             break
@@ -129,7 +136,9 @@ def audit(port):
     registry = json.loads((DATA / "identities.json").read_bytes())
     if seen != {code for code in registry if len(code) == 4}:
         raise ValueError("Unexpected municipality coverage")
-    print(f"Verified {len(seen)} municipalities and {compared:,} cells, including known gaps.")
+    print(
+        f"Verified {len(seen)} municipalities and {compared:,} cells, including known gaps."
+    )
 
 
 if __name__ == "__main__":

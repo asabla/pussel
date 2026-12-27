@@ -8,6 +8,7 @@ using System.Xml.Linq;
 namespace Pussel.Providers;
 
 public sealed record Departure(DateTimeOffset Scheduled, bool Canceled);
+
 public sealed record TrafficSettings(bool Enabled = false, string? CredentialRef = null);
 
 // A single registered worker operation. No caller-supplied host, XML or station.
@@ -22,15 +23,30 @@ public sealed class Trafikverket(Store db, HttpClient http, string directory)
     private string? Credential()
     {
         var config = Path.Combine(directory, "providers.local.json");
-        if (!File.Exists(config)) return null;
+        if (!File.Exists(config))
+        {
+            return null;
+        }
+
         using var doc = JsonDocument.Parse(File.ReadAllBytes(config));
         var settings = doc.RootElement.GetProperty("providers").GetProperty("trafikverketTraffic")
             .Deserialize<TrafficSettings>(JsonSerializerOptions.Web);
-        if (settings is not { Enabled: true }) return null;
+        if (settings is not { Enabled: true })
+        {
+            return null;
+        }
+
         if (settings.CredentialRef is not { } path || !Regex.IsMatch(path, @"\Asecrets/traffic/[a-zA-Z0-9_-]{1,64}\z"))
+        {
             throw new InvalidDataException();
+        }
+
         var key = File.ReadAllText(Path.Combine(directory, path)).Trim();
-        if (key.Length is < 1 or > 512) throw new InvalidDataException();
+        if (key.Length is < 1 or > 512)
+        {
+            throw new InvalidDataException();
+        }
+
         return key;
     }
 
@@ -46,16 +62,36 @@ public sealed class Trafikverket(Store db, HttpClient http, string directory)
                     new XElement("EQ", new XAttribute("name", "ActivityType"), new XAttribute("value", "Avgang")),
                     new XElement("EQ", new XAttribute("name", "LocationSignature"), new XAttribute("value", "Cst")),
                     new XElement("GTE", new XAttribute("name", "AdvertisedTimeAtLocation"), new XAttribute("value", when)))));
+
         using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint)
-        { Content = new StringContent(body.ToString(), Encoding.UTF8, "text/xml") };
+        {
+            Content = new StringContent(body.ToString(), Encoding.UTF8, "text/xml")
+        };
         var bytes = await Imports.Fetch(http, request, token);
+        return ParseDepartures(bytes, count);
+    }
+
+    private static Departure[] ParseDepartures(byte[] bytes, int count)
+    {
         using var reader = XmlReader.Create(new MemoryStream(bytes),
-            new() { DtdProcessing = DtdProcessing.Prohibit, MaxCharactersInDocument = 512_000 });
+            new()
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                MaxCharactersInDocument = 512_000
+            });
         var result = XDocument.Load(reader).Element("RESPONSE")?.Element("RESULT") ?? throw new InvalidDataException();
-        if (result.Element("ERROR") != null) throw new InvalidDataException();
+        if (result.Element("ERROR") != null)
+        {
+            throw new InvalidDataException();
+        }
+
         var rows = result.Elements("TrainAnnouncement").Select(x => new Departure(
             (DateTimeOffset)x.Element("AdvertisedTimeAtLocation")!, (bool)x.Element("Canceled")!)).ToArray();
-        if (rows.Length > count) throw new InvalidDataException();
+        if (rows.Length > count)
+        {
+            throw new InvalidDataException();
+        }
+
         return rows;
     }
 
@@ -64,22 +100,37 @@ public sealed class Trafikverket(Store db, HttpClient http, string directory)
         string? key;
         void Disable(string state)
         {
-            active = false; validatedKey = null;
+            active = false;
+            validatedKey = null;
             db.Fail(Id, state, discard: true);
         }
-        try { key = Credential(); }
+
+        try
+        {
+            key = Credential();
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or
             InvalidDataException or System.Collections.Generic.KeyNotFoundException or InvalidOperationException)
         {
             Disable("configuration-error");
             return;
         }
+
         if (key == null)
         {
-            if (active || db.Status(Id, MaxAge).State != "disabled") Disable("disabled");
+            if (active || db.Status(Id, MaxAge).State != "disabled")
+            {
+                Disable("disabled");
+            }
+
             return;
         }
-        if (!db.Claim(Id, TimeSpan.FromSeconds(50), force: !active || key != validatedKey)) return;
+
+        if (!db.Claim(Id, TimeSpan.FromSeconds(50), force: !active || key != validatedKey))
+        {
+            return;
+        }
+
         try
         {
             // Validate one approved read before polling. Recheck on credential rotation.
@@ -98,7 +149,10 @@ public sealed class Trafikverket(Store db, HttpClient http, string directory)
         }
         finally
         {
-            if (!active) validatedKey = null;
+            if (!active)
+            {
+                validatedKey = null;
+            }
         }
     }
 

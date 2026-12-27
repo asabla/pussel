@@ -11,13 +11,16 @@ public sealed partial class Pilot
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
         var client = app.GetTestClient();
+
         var atlas = await Send(client, Example("Atlas"));
         Assert.Null(atlas["errors"]);
+
         var country = atlas["data"]!["sweden"]!;
         Assert.Equal(246676, (int)country["socialAssistance"]!["assistancePeople"]!["latest"]!["value"]!);
         Assert.Equal(266382, (int)country["civilSociety"]!["organisationCount"]!["latest"]!["value"]!);
         Assert.Equal(266.3, (double)country["health"]!["strokeIncidence"]!["latest"]!["value"]!);
         Assert.Equal(80920, (int)country["water"]!["coastalNitrogen"]!["latest"]!["value"]!);
+
         var comparison = await Send(client, Example("CompareAtlas"));
         Assert.Null(comparison["errors"]);
         Assert.Equal(new[] { 2023, 2024, 2025 },
@@ -35,10 +38,12 @@ public sealed partial class Pilot
             }
             """);
         Assert.Null(response["errors"]);
+
         var result = response["data"]!;
         var match = result["discover"]!["edges"]!.AsArray().Single()!["node"]!;
         Assert.Equal("sweden.publicSafety.emergencyResponse", (string)match["path"]!);
         Assert.Equal("emergencyServices", (string)match["concept"]!["key"]!);
+
         var tourism = result["sweden"]!["tourism"]!;
         var nights = tourism["hotelNights"]!["observations"]!.AsArray();
         Assert.Equal(5, nights.Count);

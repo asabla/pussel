@@ -8,6 +8,7 @@ namespace Pussel.Domains;
 
 public record StatisticalSource(string Publisher, string Title, string Method, string Licence,
     DateOnly Retrieved, string? Updated, string[] Notes, string? PortalUri = null, string? Url = null);
+
 public record Reading(int Year, double? Value, string Unit, string? Note, string? Flag,
     int? Samples, StatisticalSource Source)
 {
@@ -15,15 +16,22 @@ public record Reading(int Year, double? Value, string Unit, string? Note, string
 }
 
 public record BreakdownFilter(string Dimension, string Value);
+
 public record Category(string Dimension, string Value);
+
 public record Breakdown(string Dimension, string[] Options);
+
 public record Subject(string Field, string Name, string Description, int MeasureCount, int SeriesCount);
+
 public record SwedenYear(int Year)
 {
     public static IEnumerable<int> Range(int from, int to)
     {
         if (from < 1950 || to > 2025 || from > to)
+        {
             throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2025.");
+        }
+
         return Enumerable.Range(from, to - from + 1);
     }
 }
@@ -40,7 +48,10 @@ public record StatisticalSeries(string Topic, string Measure, string Name, strin
     public Reading At(int year)
     {
         if (year is < 1950 or > 2025)
+        {
             throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
+        }
+
         var point = Data.Points.FirstOrDefault(p => p.Year == year);
         var note = point?.Value == null ? point?.Flag != null
             ? "The publisher provided a marker without a numeric value. Check the source notes."
@@ -62,15 +73,21 @@ public record StatisticalSeries(string Topic, string Measure, string Name, strin
     public Reading[] Observations(int? from, int? to)
     {
         if (from is < 1950 or > 2025 || to is < 1950 or > 2025 || (from.HasValue && to.HasValue && from > to))
+        {
             throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2025.");
+        }
+
         int start = from ?? FirstYear, end = to ?? LastYear;
         return start > end ? [] : SwedenYear.Range(start, end).Select(At).ToArray();
     }
 }
 
 public record MeasureEdge(string Cursor, Measure Node);
+
 public record MeasureConnection(int TotalCount, MeasureEdge[] Edges, PageInfo PageInfo);
+
 public record StatisticalSeriesEdge(string Cursor, StatisticalSeries Node);
+
 public record StatisticalSeriesConnection(int TotalCount, StatisticalSeriesEdge[] Edges, PageInfo PageInfo,
     Breakdown[] Breakdowns);
 
@@ -91,22 +108,46 @@ public record Measure(string Name, string Description, string Topic, string Path
         var words = Discovery.Words(search);
         filters ??= [];
         if (year is < 1950 or > 2025)
-            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
-        if (filters.Length > 10 || filters.Any(f => f.Dimension.Length > 100 || f.Value.Length > 1024) || filters.Select(f => f.Dimension).Distinct(StringComparer.OrdinalIgnoreCase).Count() != filters.Length)
-            throw Errors.Field("INVALID_FILTER", "Choose at most one value per breakdown and up to ten breakdowns.");
-        foreach (var filter in filters)
         {
-            if (!Items[0].Categories.Any(c => c.Dimension.Equals(filter.Dimension, StringComparison.OrdinalIgnoreCase)))
-                throw Errors.Field("INVALID_FILTER", "Unknown breakdown. Select a dimension from breakdowns.");
-            if (!Items.Any(s => Matches(s, filter)))
-                throw Errors.Field("INVALID_FILTER", "Unknown category. Select a value from the breakdown options.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
         }
+
+        ValidateFilters(filters);
         var rows = Items.Where(s => words.All(w => Discovery.MatchesWord(s.Search, w))
             && filters.All(f => Matches(s, f))
             && (year == null || s.Data.Points.Any(p => p.Year == year && p.Value.HasValue))).ToArray();
-        var page = Paging.Page(rows, first, after, Scope + JsonSerializer.Serialize(new { search, filters, year }),
+
+        var scope = Scope + JsonSerializer.Serialize(new
+        {
+            search,
+            filters,
+            year
+        });
+        var page = Paging.Page(rows, first, after, scope,
             (s, c) => new StatisticalSeriesEdge(c, s), indexed: true);
         return new(rows.Length, page.Edges, page.PageInfo, Options(rows));
+    }
+
+    private void ValidateFilters(BreakdownFilter[] filters)
+    {
+        if (filters.Length > 10 || filters.Any(f => f.Dimension.Length > 100 || f.Value.Length > 1024) ||
+            filters.Select(f => f.Dimension).Distinct(StringComparer.OrdinalIgnoreCase).Count() != filters.Length)
+        {
+            throw Errors.Field("INVALID_FILTER", "Choose at most one value per breakdown and up to ten breakdowns.");
+        }
+
+        foreach (var filter in filters)
+        {
+            if (!Items[0].Categories.Any(c => c.Dimension.Equals(filter.Dimension, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw Errors.Field("INVALID_FILTER", "Unknown breakdown. Select a dimension from breakdowns.");
+            }
+
+            if (!Items.Any(s => Matches(s, filter)))
+            {
+                throw Errors.Field("INVALID_FILTER", "Unknown category. Select a value from the breakdown options.");
+            }
+        }
     }
 
     private static bool Matches(StatisticalSeries s, BreakdownFilter f) => s.Categories.Any(c =>
@@ -120,36 +161,89 @@ public record StatisticsTopic(Subject Subject, string Type, Dictionary<string, M
 public sealed partial class Discovery
 {
     private record Metadata(string Revision, TopicSpec[] Topics, Dictionary<string, string> Themes, Bindings Bindings, EvidenceRule[] Evidence);
+
     private record TopicSpec(string Field, string Name, string Type, string Description, Group[] Groups, Headline[] Headlines);
+
     private record Group(string Field, string Name, string Description, string Aliases, string[] Inputs, string[] Dimensions, Item[] Items);
+
     private record Item(string Id, string[] Values, string Unit, string Aliases);
+
     private record Headline(string Id, string Field, string Name, string Description, string Aliases);
 
-    public StatisticsTopic[] Areas { get; }
-    public Subject[] Topics { get; }
+    public StatisticsTopic[] Areas
+    {
+        get;
+    }
+
+    public Subject[] Topics
+    {
+        get;
+    }
+
     private readonly Dictionary<string, Measure> bySource = [];
     private readonly Dictionary<string, HashSet<string>> continuations = [];
     private readonly Dictionary<string, string> themes;
     private readonly string version;
+
     internal string Version => version;
 
     internal Discovery(string revision, Dictionary<string, Indicator> all, Coverage coverage)
     {
+        var map = ReadMetadata(revision, out version);
+        themes = map.Themes;
+
+        var sources = AttributeObservations(coverage, all.Values);
+        var typed = new Dictionary<string, StatisticalSeries>();
+        Areas = BuildTopics(map, all, sources, typed);
+
+        filters = map.Bindings.Filters;
+        BindSelections(map.Bindings, typed);
+        Topics = Areas.Select(a => a.Subject).ToArray();
+        foreach (var (area, spec) in Areas.Zip(map.Topics))
+        {
+            foreach (var h in spec.Headlines)
+            {
+                area.Headlines.Add(h.Field, typed[h.Id]);
+            }
+        }
+
+        BuildModel();
+        BindEvidence(map.Evidence, typed, all, sources);
+        if (typed.Count != all.Count || bySource.Count != sources.Count)
+        {
+            throw new InvalidDataException("Unmapped series or input.");
+        }
+    }
+
+    private static Metadata ReadMetadata(string revision, out string version)
+    {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "semantics.json.gz"));
         version = Convert.ToHexStringLower(SHA256.HashData(file));
         if (version != "c5b876b24005457329a43681fc84976019b051d44994196eb52d05d0015ea7e9")
+        {
             throw new InvalidDataException("Unreviewed semantic map.");
+        }
+
         file.Position = 0;
         using var gzip = new GZipStream(file, CompressionMode.Decompress);
         var map = JsonSerializer.Deserialize<Metadata>(gzip, JsonSerializerOptions.Web)!;
-        if (map.Revision != revision) throw new InvalidDataException("Rebuild the mappings for this release.");
-        themes = map.Themes;
+        if (map.Revision != revision)
+        {
+            throw new InvalidDataException("Rebuild the mappings for this release.");
+        }
+
+        return map;
+    }
+
+    private Dictionary<string, StatisticalSource> AttributeObservations(Coverage coverage, IEnumerable<Indicator> indicators)
+    {
         var sources = coverage.Sources.ToDictionary(s => s.Id, s => new StatisticalSource(s.Publisher, s.Title, s.Method,
             s.Licence, coverage.Retrieved, s.Updated, s.Notes, s.PortalUri, s.Url));
         var reports = coverage.Sources.SelectMany(s => s.Parts.Select(p => (s.Id, Part: p)))
             .ToDictionary(x => (x.Id, int.Parse(x.Part.Year, CultureInfo.InvariantCulture)),
                 x => sources[x.Id] with { PortalUri = x.Part.PortalUri, Url = x.Part.Url });
-        foreach (var series in all.Values)
+
+        foreach (var series in indicators)
         {
             foreach (var point in series.Points)
             {
@@ -157,55 +251,86 @@ public sealed partial class Discovery
                 {
                     point.Attribution = sources[publication];
                     if (!continuations.TryGetValue(publication, out var previous))
-                        continuations.Add(publication, previous = []);
+                    {
+                        previous = [];
+                        continuations.Add(publication, previous);
+                    }
+
                     previous.Add(series.SourceId);
                 }
                 else if (reports.TryGetValue((series.SourceId, point.Year), out var part))
+                {
                     point.Attribution = part;
+                }
             }
         }
-        var direct = map.Topics.SelectMany(t => t.Headlines.Select(h => (h, Path: $"sweden.{t.Field}.{h.Field}")))
-            .ToDictionary(x => x.h.Id);
-        var typed = new Dictionary<string, StatisticalSeries>();
+
+        return sources;
+    }
+
+    private StatisticsTopic[] BuildTopics(Metadata map, Dictionary<string, Indicator> all,
+        Dictionary<string, StatisticalSource> sources, Dictionary<string, StatisticalSeries> typed)
+    {
+        var headlines = map.Topics.SelectMany(topic => topic.Headlines.Select(headline =>
+            (Headline: headline, Path: $"sweden.{topic.Field}.{headline.Field}")));
+        var direct = headlines.ToDictionary(entry => entry.Headline.Id);
+
         var subjects = new List<StatisticsTopic>();
-        foreach (var t in map.Topics)
+        foreach (var topic in map.Topics)
         {
             var groups = new Dictionary<string, Measure>();
-            foreach (var g in t.Groups)
+            foreach (var group in topic.Groups)
             {
-                var path = $"sweden.{t.Field}.{g.Field}";
                 var rows = new List<StatisticalSeries>();
-                foreach (var item in g.Items)
+                foreach (var item in group.Items)
                 {
                     var raw = all[item.Id];
-                    if (!g.Inputs.Contains(raw.SourceId) || item.Values.Length != g.Dimensions.Length)
-                        throw new InvalidDataException("Inconsistent semantic category.");
-                    var categories = g.Dimensions.Zip(item.Values, (k, v) => new Category(k, v)).ToArray();
-                    var (h, shortcut) = direct.GetValueOrDefault(item.Id);
-                    var name = h?.Name ?? (categories.Length == 0 ? g.Name : g.Name + " · " + string.Join(" · ", item.Values));
-                    var searchable = Normalize(string.Join(' ', name, h?.Aliases, shortcut, item.Aliases, item.Unit,
-                        raw.Label, string.Join(' ', item.Values), string.Join(' ', g.Dimensions)));
-                    var series = new StatisticalSeries(t.Name, g.Name, name, h?.Description ?? g.Description, item.Unit, categories, shortcut,
-                        sources[raw.SourceId], raw, searchable);
+                    var (headline, shortcut) = direct.GetValueOrDefault(item.Id);
+                    var series = CreateSeries(topic, group, item, raw, headline, shortcut, sources);
                     rows.Add(series);
                     typed.Add(raw.Id, series);
                 }
-                var group = new Measure(g.Name, g.Description, t.Name, path, Normalize(string.Join(' ', t.Name, t.Field, g.Name, g.Aliases, g.Description, path)),
-                    rows.OrderByDescending(s => s.Path != null).ToArray(), version + "|" + path + "|");
-                groups.Add(g.Field, group);
-                foreach (var id in g.Inputs) bySource.Add(id, group);
+
+                var measure = CreateMeasure(topic, group, rows);
+                groups.Add(group.Field, measure);
+                foreach (var id in group.Inputs)
+                {
+                    bySource.Add(id, measure);
+                }
             }
-            subjects.Add(new(new(t.Field, t.Name, t.Description, groups.Count, groups.Values.Sum(g => g.SeriesCount)), t.Type, groups, []));
+
+            var seriesCount = groups.Values.Sum(measure => measure.SeriesCount);
+            var subject = new Subject(topic.Field, topic.Name, topic.Description, groups.Count, seriesCount);
+            subjects.Add(new StatisticsTopic(subject, topic.Type, groups, []));
         }
-        Areas = subjects.ToArray();
-        filters = map.Bindings.Filters;
-        BindSelections(map.Bindings, typed);
-        Topics = Areas.Select(a => a.Subject).ToArray();
-        foreach (var (area, spec) in Areas.Zip(map.Topics))
-            foreach (var h in spec.Headlines) area.Headlines.Add(h.Field, typed[h.Id]);
-        BuildModel();
-        BindEvidence(map.Evidence, typed, all, sources);
-        if (typed.Count != all.Count || bySource.Count != sources.Count) throw new InvalidDataException("Unmapped series or input.");
+
+        return subjects.ToArray();
+    }
+
+    private Measure CreateMeasure(TopicSpec topic, Group group, List<StatisticalSeries> rows)
+    {
+        var path = $"sweden.{topic.Field}.{group.Field}";
+        var search = Normalize(string.Join(' ', topic.Name, topic.Field, group.Name, group.Aliases, group.Description, path));
+        var ordered = rows.OrderByDescending(series => series.Path != null).ToArray();
+
+        return new Measure(group.Name, group.Description, topic.Name, path, search, ordered, version + "|" + path + "|");
+    }
+
+    private static StatisticalSeries CreateSeries(TopicSpec topic, Group group, Item item, Indicator raw,
+        Headline? headline, string? shortcut, Dictionary<string, StatisticalSource> sources)
+    {
+        if (!group.Inputs.Contains(raw.SourceId) || item.Values.Length != group.Dimensions.Length)
+        {
+            throw new InvalidDataException("Inconsistent semantic category.");
+        }
+
+        var categories = group.Dimensions.Zip(item.Values, (k, v) => new Category(k, v)).ToArray();
+        var name = headline?.Name ?? (categories.Length == 0 ? group.Name : group.Name + " · " + string.Join(" · ", item.Values));
+        var searchable = Normalize(string.Join(' ', name, headline?.Aliases, shortcut, item.Aliases, item.Unit,
+            raw.Label, string.Join(' ', item.Values), string.Join(' ', group.Dimensions)));
+
+        return new StatisticalSeries(topic.Name, group.Name, name, headline?.Description ?? group.Description, item.Unit, categories, shortcut,
+            sources[raw.SourceId], raw, searchable);
     }
 
     // Match word prefixes so "employment" does not match "unemployment".
@@ -214,9 +339,14 @@ public sealed partial class Discovery
         var result = new StringBuilder(" ");
         foreach (var c in value.Normalize(NormalizationForm.FormD))
         {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark) continue;
+            if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark)
+            {
+                continue;
+            }
+
             result.Append(char.IsLetterOrDigit(c) || c == '%' ? char.ToLowerInvariant(c) : ' ');
         }
+
         return result.Append(' ').ToString();
     }
 
@@ -227,16 +357,32 @@ public sealed partial class Discovery
 
     internal static string[] Words(string? search)
     {
-        if (search?.Length > 200) throw Errors.Field("INVALID_FILTER", "Use at most 200 characters.");
+        if (search?.Length > 200)
+        {
+            throw Errors.Field("INVALID_FILTER", "Use at most 200 characters.");
+        }
+
         var words = Normalize(search ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        if (words.Length == 0 && !string.IsNullOrWhiteSpace(search)) throw Errors.Field("INVALID_FILTER", "Enter a word or number.");
-        if (words.Length > 8) throw Errors.Field("INVALID_FILTER", "Use up to eight search terms.");
+        if (words.Length == 0 && !string.IsNullOrWhiteSpace(search))
+        {
+            throw Errors.Field("INVALID_FILTER", "Enter a word or number.");
+        }
+
+        if (words.Length > 8)
+        {
+            throw Errors.Field("INVALID_FILTER", "Use up to eight search terms.");
+        }
+
         return words;
     }
 
     private static StatisticalSeries[] MatchItems(Measure g, string[] words)
     {
-        if (words.Length == 0) return g.Items;
+        if (words.Length == 0)
+        {
+            return g.Items;
+        }
+
         var hasAge = g.Items[0].Categories.Any(c => c.Dimension == "Age");
         var remaining = words.Where(w => (hasAge && char.IsDigit(w[0])) || !MatchesWord(g.Search, w)).ToArray();
         return remaining.Length == 0 ? g.Items : g.Items.Where(s => remaining.All(w => Discovery.MatchesWord(s.Search, w))).ToArray();
@@ -246,12 +392,22 @@ public sealed partial class Discovery
     {
         foreach (var area in Areas)
         {
-            if (topic != null && !IsTopic(area.Subject, topic)) continue;
+            if (topic != null && !IsTopic(area.Subject, topic))
+            {
+                continue;
+            }
+
             var groups = topic == null ? area.Groups : subjectViews[area.Subject.Field];
             foreach (var g in groups.Values)
             {
                 var items = MatchItems(g, words);
-                if (items.Length > 0) yield return g with { Items = items };
+                if (items.Length > 0)
+                {
+                    yield return g with
+                    {
+                        Items = items
+                    };
+                }
             }
         }
     }
@@ -259,7 +415,11 @@ public sealed partial class Discovery
     public MeasureConnection Find(string? search, string? topic, int first, string? after)
     {
         var words = Words(search);
-        var scope = version + JsonSerializer.Serialize(new { search, topic });
+        var scope = version + JsonSerializer.Serialize(new
+        {
+            search,
+            topic
+        });
         var groups = Matching(words, topic).Select(g => g with { Scope = g.Scope + scope });
         var rows = groups.OrderByDescending(g => words.Length > 0 && g.Items.Any(s => s.Path != null && words.All(w => Discovery.MatchesWord(s.Search, w))))
             .ThenByDescending(g => words.Count(w => MatchesWord(Normalize(g.Name), w)))
@@ -272,6 +432,7 @@ public sealed partial class Discovery
     public Measure[] Linked(PortalRecord record) => record.SourceIds
         .SelectMany(id => continuations.TryGetValue(id, out var earlier) ? earlier.Append(id) : [id])
         .Select(id => bySource[id]).Distinct().ToArray();
+
     public string[] Subjects(PortalRecord record) => record.Themes.Where(themes.ContainsKey).Select(k => themes[k])
         .Concat(Linked(record).Select(g => g.Topic)).Distinct().ToArray();
 }

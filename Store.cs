@@ -4,6 +4,7 @@ using System.Text.Json;
 namespace Pussel;
 
 public record Snapshot<T>(T Data, string Release, DateTimeOffset Retrieved);
+
 public record Readiness(string Id, string State, DateTimeOffset? Retrieved, string? LastFailure);
 
 // PostgreSQL storage shared by the graph and its local worker. A dataset fits in
@@ -11,6 +12,7 @@ public record Readiness(string Id, string State, DateTimeOffset? Retrieved, stri
 public sealed class Store(string connectionString, TimeProvider clock)
 {
     public DateTimeOffset Now => clock.GetUtcNow();
+
     private NpgsqlConnection Open()
     {
         var connection = new NpgsqlConnection(connectionString);
@@ -23,7 +25,10 @@ public sealed class Store(string connectionString, TimeProvider clock)
         var command = db.CreateCommand();
         command.CommandText = sql;
         for (int i = 0; i < values.Length; i++)
+        {
             command.Parameters.AddWithValue($"@p{i}", values[i] ?? DBNull.Value);
+        }
+
         return command;
     }
 
@@ -41,6 +46,7 @@ public sealed class Store(string connectionString, TimeProvider clock)
             CREATE TABLE IF NOT EXISTS pussel.calls (at BIGINT NOT NULL);
             """);
         migration.ExecuteNonQuery();
+
         tx.Commit();
     }
 
@@ -61,12 +67,30 @@ public sealed class Store(string connectionString, TimeProvider clock)
         using var db = Open();
         using var command = Command(db, "SELECT retrieved, failure FROM pussel.datasets WHERE id=@p0", id);
         using var row = command.ExecuteReader();
-        if (!row.Read()) return new(id, "pending", null, null);
+        if (!row.Read())
+        {
+            return new(id, "pending", null, null);
+        }
+
         DateTimeOffset? retrieved = row.IsDBNull(0) ? null : DateTimeOffset.FromUnixTimeSeconds(row.GetInt64(0));
         var failure = row.IsDBNull(1) ? null : row.GetString(1);
-        var state = retrieved is null ? failure ?? "pending" :
-            retrieved < Now - maxAge || retrieved > Now ? "expired" : failure is null ? "ready" : "degraded";
+        var state = ReadinessState(retrieved, failure, maxAge);
         return new(id, state, retrieved, failure);
+    }
+
+    private string ReadinessState(DateTimeOffset? retrieved, string? failure, TimeSpan maxAge)
+    {
+        if (retrieved is null)
+        {
+            return failure ?? "pending";
+        }
+
+        if (retrieved < Now - maxAge || retrieved > Now)
+        {
+            return "expired";
+        }
+
+        return failure is null ? "ready" : "degraded";
     }
 
     // One writer per import, with crash recovery. HTTP attempts time out well
@@ -96,7 +120,10 @@ public sealed class Store(string connectionString, TimeProvider clock)
               WHERE (NOT @p4 OR (current_data.payload IS NULL AND current_data.lease IS NULL))
                 AND (current_data.release IS NULL OR current_data.release<=excluded.release)
             """, id, JsonSerializer.Serialize(staged.Data), staged.Release, staged.Retrieved.ToUnixTimeSeconds(), seed);
-        if (sql.ExecuteNonQuery() == 0 && !seed) throw new InvalidDataException("Older release rejected.");
+        if (sql.ExecuteNonQuery() == 0 && !seed)
+        {
+            throw new InvalidDataException("Older release rejected.");
+        }
     }
 
     public void Fail(string id, string reason, bool discard = false)
@@ -119,14 +146,18 @@ public sealed class Store(string connectionString, TimeProvider clock)
         using var db = Open();
         using var tx = db.BeginTransaction();
         var now = Now.ToUnixTimeMilliseconds();
+
         using var gate = Command(db, "SELECT pg_advisory_xact_lock(7527032)");
         gate.ExecuteNonQuery();
+
         using var clear = Command(db, "DELETE FROM pussel.calls WHERE at<=@p0", now - 10_000);
         clear.Transaction = tx;
         clear.ExecuteNonQuery();
+
         using var insert = Command(db, "INSERT INTO pussel.calls SELECT @p0 WHERE (SELECT COUNT(*) FROM pussel.calls)<20", now);
         insert.Transaction = tx;
         var reserved = insert.ExecuteNonQuery() == 1;
+
         tx.Commit();
         return reserved;
     }

@@ -1,19 +1,21 @@
 """Approved Swedish annual series. Keep native units, category codes and flags."""
+
+import csv
+import hashlib
+import json
+import re
 from collections import defaultdict
 from datetime import date
 from itertools import product
 from math import isfinite, prod
 from statistics import mean
 from urllib.parse import quote
-import csv
-import annual_csv
-import annual_services
+
 import annual_connectivity
+import annual_csv
 import annual_land
 import annual_public
-import hashlib
-import json
-import re
+import annual_services
 
 TIME_AXES = {
     "SCB": "Tid",
@@ -22,9 +24,13 @@ TIME_AXES = {
     "Eurostat": "time",
     "Courts": "År",
 }
-SMHI_RECORD = 'https://opendata-catalog.smhi.se/md/9c6a50fb-d491-48d2-b94e-d9b43f29470d'
-BANK = {'SECBREPOEFF': ('Policy rate', 'percent'), 'SEKEURPMI': ('Euro', 'SEK/EUR'),
-        'SEKUSDPMI': ('US dollar', 'SEK/USD'), 'SEKNOKPMI': ('Norwegian krone', 'SEK/NOK')}
+SMHI_RECORD = "https://opendata-catalog.smhi.se/md/9c6a50fb-d491-48d2-b94e-d9b43f29470d"
+BANK = {
+    "SECBREPOEFF": ("Policy rate", "percent"),
+    "SEKEURPMI": ("Euro", "SEK/EUR"),
+    "SEKUSDPMI": ("US dollar", "SEK/USD"),
+    "SEKNOKPMI": ("Norwegian krone", "SEK/NOK"),
+}
 
 
 def require(ok, message):
@@ -33,160 +39,280 @@ def require(ok, message):
 
 
 def ordered(category, size):
-    index = category['index']
-    require(sorted(index.values()) == list(range(size)), 'Invalid JSON-stat index')
+    index = category["index"]
+    require(sorted(index.values()) == list(range(size)), "Invalid JSON-stat index")
     return sorted(index, key=index.get)
 
 
+def forest_unit(key, dimensions, cats, plan):
+    code = dimensions["Tabellinnehåll"]
+    measure = cats["Tabellinnehåll"]["label"][code]
+    if plan.get("inventory"):
+        return annual_land.INVENTORY_UNITS[measure]
+    if measure == "Avverkad areal":
+        return "thousand hectares"
+    require(
+        measure
+        in ("milj. m³sk", "Volym (milj. m³sk)", "Volym (milj. m³)", "Avverkad volym"),
+        key + " forest unit",
+    )
+    return plan["unit"]
+
+
+def published_unit(dimensions, cats):
+    if "unit" in dimensions:
+        return cats["unit"]["label"][dimensions["unit"]]
+    for k in ("Vaxthusgaser", "Luftfororening"):
+        if k in dimensions:
+            label = cats[k]["label"][dimensions[k]].strip()
+            return re.search(r"\(([^()]+)\)$", label)[1]
+    for k in ("AmneMiljo", "Utslapp", "Tidigarearbetslivser"):
+        if k in dimensions:
+            return cats[k]["label"][dimensions[k]].split(",")[-1].strip()
+    return cats["ContentsCode"]["unit"][dimensions["ContentsCode"]]["base"]
+
+
 def unit_for(key, dimensions, cats, plan):
-    if 'measureUnits' in plan:
-        return plan['measureUnits'][dimensions['ContentsCode']]
-    if plan['provider']=='Courts':
-        return plan['unit']
-    if plan['provider']=='SLU':
-        code = dimensions["Tabellinnehåll"]
-        measure = cats["Tabellinnehåll"]["label"][code]
-        if plan.get("inventory"):
-            return annual_land.INVENTORY_UNITS[measure]
-        if measure=='Avverkad areal':
-            return 'thousand hectares'
-        require(measure in ('milj. m³sk','Volym (milj. m³sk)','Volym (milj. m³)','Avverkad volym'),key+' forest unit')
-        return plan['unit']
-    if key in ('TAB4590','TAB4612','TAB4619'):
-        basis=cats['Hyresuppg']['label'][dimensions['Hyresuppg']]
-        require(basis.startswith(('Annual rent','New rent')),key+' rent period')
-        return ('SEK/m²' if 'square metre' in basis else 'SEK/dwelling')+('/year' if basis.startswith('Annual') else '/month')
-    if key in ('TAB4377','TAB4557','TAB1179','TAB5602'):
-        title=cats['ContentsCode']['label'][dimensions['ContentsCode']].lower()
-        if 'share' in title or 'percent' in title:
-            return 'percentage points' if 'margin' in title else 'percent'
-    if key in ('TAB1143','TAB1149','TAB1145'):
-        return 'index (1992 = 100)' if key=='TAB1145' else 'index (1981 = 100)'
-    if key in ('TAB4272','TAB5709'):
-        return 'SEK/month' 
-    if key.startswith('CSN-'):
-        axis = next(k for k in dimensions if k.startswith('Antal personer'))
-        metric = cats[axis]['label'][dimensions[axis]]
-        return {'Antal personer':'persons', 'Utbetalt belopp (MSEK)':'SEK million'}[metric]
-    if key.startswith('FOHM-'):
-        axis = 'Andel och konfidensintervall'
-        return 'responses' if cats[axis]['label'][dimensions[axis]] == 'Antal svar' else 'percent'
-    if 'unit' in dimensions:
-        return cats['unit']['label'][dimensions['unit']]
-    for k in ('Vaxthusgaser', 'Luftfororening'):
-        if k in dimensions:
-            label = cats[k]['label'][dimensions[k]].strip()
-            return re.search(r'\(([^()]+)\)$', label)[1]
-    for k in ('AmneMiljo', 'Utslapp', 'Tidigarearbetslivser'):
-        if k in dimensions:
-            return cats[k]['label'][dimensions[k]].split(',')[-1].strip()
-    return cats['ContentsCode']['unit'][dimensions['ContentsCode']]['base']
+    if "measureUnits" in plan:
+        return plan["measureUnits"][dimensions["ContentsCode"]]
+    if plan["provider"] == "Courts":
+        return plan["unit"]
+    if plan["provider"] == "SLU":
+        return forest_unit(key, dimensions, cats, plan)
+
+    if key in ("TAB4590", "TAB4612", "TAB4619"):
+        basis = cats["Hyresuppg"]["label"][dimensions["Hyresuppg"]]
+        require(basis.startswith(("Annual rent", "New rent")), key + " rent period")
+        return ("SEK/m²" if "square metre" in basis else "SEK/dwelling") + (
+            "/year" if basis.startswith("Annual") else "/month"
+        )
+    if key in ("TAB4377", "TAB4557", "TAB1179", "TAB5602"):
+        title = cats["ContentsCode"]["label"][dimensions["ContentsCode"]].lower()
+        if "share" in title or "percent" in title:
+            return "percentage points" if "margin" in title else "percent"
+    if key in ("TAB1143", "TAB1149", "TAB1145"):
+        return "index (1992 = 100)" if key == "TAB1145" else "index (1981 = 100)"
+    if key in ("TAB4272", "TAB5709"):
+        return "SEK/month"
+
+    if key.startswith("CSN-"):
+        axis = next(k for k in dimensions if k.startswith("Antal personer"))
+        metric = cats[axis]["label"][dimensions[axis]]
+        return {"Antal personer": "persons", "Utbetalt belopp (MSEK)": "SEK million"}[
+            metric
+        ]
+    if key.startswith("FOHM-"):
+        axis = "Andel och konfidensintervall"
+        return (
+            "responses"
+            if cats[axis]["label"][dimensions[axis]] == "Antal svar"
+            else "percent"
+        )
+
+    return published_unit(dimensions, cats)
+
+
+def validate_scope(key, plan, codes, cats):
+    if "Region" in codes:
+        national = plan.get("nationalCode", "00")
+        require(
+            codes["Region"] == [national] and national in ("00", "00L", "VR00"),
+            key + " requires national coverage",
+        )
+        if national != "00":
+            require(
+                cats["Region"]["label"][national] in ("Sweden", "All regions"),
+                key + " regional aggregate",
+            )
+    if key in ("TAB7084", "TAB7085"):
+        require(codes["AmneMiljo"] == ["GHG"], key + " expected greenhouse gases only")
+    if plan["provider"] == "Eurostat":
+        require(
+            codes["geo"] == ["SE"] and codes["freq"] == ["A"],
+            key + " requires Swedish annual data",
+        )
+
+
+def describe_publication(key, plan, source, d, cats, time_axis):
+    provider = plan["provider"]
+    source.update(
+        title=d["label"],
+        updated=d.get("updated"),
+        method="Published annual observations",
+        notes=d.get("note", []),
+        licence="Eurostat reuse policy" if provider == "Eurostat" else "CC0 1.0",
+    )
+
+    if provider == "CSN":
+        source["notes"].append(
+            "Use reported totals. A student can appear in several categories."
+        )
+    if provider == "FOHM" and "measureUnits" not in plan:
+        source["notes"].append(
+            "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
+        )
+    if provider == "SCB":
+        source["portalUri"] = "https://statistikdatabasen.scb.se/dataset/" + key
+
+    if plan.get("inventory"):
+        annual_land.inventory_notes(source, cats, plan.get("slice", {}), time_axis)
+    elif provider == "SLU":
+        source["method"] = (
+            "National Forest Inventory. Five-year estimates indexed by the published reference year."
+        )
+        source["notes"] = [re.sub("<[^>]+>", "", s) for s in source["notes"]]
+        source["notes"].append(
+            "Overlapping five-year windows. Check the treatment of protected and mountain areas before comparing periods."
+        )
+    if provider == "Courts":
+        source["notes"].append(
+            "Year-end balances are stocks. Incoming and decided cases are flows. A case can be counted at more than one court level."
+        )
 
 
 def jsonstat(key, plan, raw, source):
     d = json.loads(raw)
-    ids, sizes = d['id'], d['size']
-    provider = plan['provider']
+    ids, sizes = d["id"], d["size"]
+    provider = plan["provider"]
     if provider == "SLU":
         time_axis = annual_land.inventory_period(ids)
     else:
         time_axis = TIME_AXES[provider]
 
-    require(d['class'] == 'dataset' and ids == plan['dimensions'] and len(sizes) == len(ids)
-            and time_axis in ids and 0 < prod(sizes) <= 150000, key)
-    require(d['source'] == ('ESTAT' if provider == 'Eurostat' else plan['publisher']), key+' publisher')
-    cats = {k: d['dimension'][k]['category'] for k in ids}
+    require(
+        d["class"] == "dataset"
+        and ids == plan["dimensions"]
+        and len(sizes) == len(ids)
+        and time_axis in ids
+        and 0 < prod(sizes) <= 150000,
+        key,
+    )
+    require(
+        d["source"] == ("ESTAT" if provider == "Eurostat" else plan["publisher"]),
+        key + " publisher",
+    )
+
+    cats = {k: d["dimension"][k]["category"] for k in ids}
     codes = {k: ordered(cats[k], n) for k, n in zip(ids, sizes)}
-    if 'Region' in codes:
-        national = plan.get('nationalCode', '00')
-        require(codes['Region'] == [national] and national in ('00','00L','VR00'), key+' requires national coverage')
-        if national != '00':
-            require(cats['Region']['label'][national] in ('Sweden','All regions'), key+' regional aggregate')
-    if key in ("TAB7084", "TAB7085"):
-        require(codes["AmneMiljo"] == ["GHG"], key + " expected greenhouse gases only")
-    if provider == 'Eurostat':
-        require(codes['geo'] == ['SE'] and codes['freq'] == ['A'], key+' requires Swedish annual data')
+    validate_scope(key, plan, codes, cats)
+
     # JSON-stat uses row-major order. CSN places year before sex and measure.
-    strides = {k: prod(sizes[i+1:]) for i,k in enumerate(ids)}
-    time_codes=codes.pop(time_axis)
+    strides = {k: prod(sizes[i + 1 :]) for i, k in enumerate(ids)}
+    time_codes = codes.pop(time_axis)
     # PxWeb uses ordinal codes for the court and forest tables, including non-final time axes.
-    years=[int(cats[time_axis]['label'][y] if provider in ('SLU','Courts') else y) for y in time_codes]
-    for axis,selection in plan.get('slice',{}).items():
-        require(set(selection)<=set(codes[axis]),key+' unknown category')
-        codes[axis]=selection
-    require(len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key)
-    vals, flags = d['value'], d.get('status', {})
+    years = [
+        int(cats[time_axis]["label"][y] if provider in ("SLU", "Courts") else y)
+        for y in time_codes
+    ]
+    for axis, selection in plan.get("slice", {}).items():
+        require(set(selection) <= set(codes[axis]), key + " unknown category")
+        codes[axis] = selection
+    require(
+        len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
+    )
+
+    vals, flags = d["value"], d.get("status", {})
     if isinstance(vals, list):
-        require(len(vals) == prod(sizes), key+' truncated data')
+        require(len(vals) == prod(sizes), key + " truncated data")
     else:
-        require(all(0 <= int(k) < prod(sizes) for k in vals), key+' sparse data')
-    source.update(title=d['label'], updated=d.get('updated'), method='Published annual observations',
-                  notes=d.get('note', []), licence='Eurostat reuse policy' if provider == 'Eurostat' else 'CC0 1.0')
-    if provider == 'CSN':
-        source['notes'].append('Use reported totals. A student can appear in several categories.')
-    if provider == 'FOHM' and 'measureUnits' not in plan:
-        source['notes'].append('The national health survey is not annual in every period. Confidence limits and response counts have separate series.')
-    if provider == 'SCB':
-        source['portalUri'] = 'https://statistikdatabasen.scb.se/dataset/'+key
-    if plan.get("inventory"):
-        annual_land.inventory_notes(source, cats, plan.get("slice", {}), time_axis)
-    elif provider=='SLU':
-        source['method']='National Forest Inventory. Five-year estimates indexed by the published reference year.'
-        source['notes']=[re.sub('<[^>]+>','',s) for s in source['notes']]
-        source['notes'].append('Overlapping five-year windows. Check the treatment of protected and mountain areas before comparing periods.')
-    if provider=='Courts':
-        source['notes'].append('Year-end balances are stocks. Incoming and decided cases are flows. A case can be counted at more than one court level.')
+        require(all(0 <= int(k) < prod(sizes) for k in vals), key + " sparse data")
+
+    describe_publication(key, plan, source, d, cats, time_axis)
+
     for combo in product(*codes.values()):
         dims = dict(zip(codes, combo))
-        axes = [dict(dimension=k, code=v, label=cats[k]['label'][v].strip()) for k,v in dims.items()]
-        labels = [a['label'] for a in axes if a['dimension'] not in ('freq','geo','Region') and a['code']!='EliminatedValue']
-        start = sum(strides[k]*cats[k]['index'][v] for k,v in dims.items())
-        series_id = ':'.join([key]+[quote(v, safe='') for k, v in dims.items() if k not in ('freq','geo','Region') and v!='EliminatedValue'])
+        axes = [
+            dict(dimension=k, code=v, label=cats[k]["label"][v].strip())
+            for k, v in dims.items()
+        ]
+        labels = [
+            a["label"]
+            for a in axes
+            if a["dimension"] not in ("freq", "geo", "Region")
+            and a["code"] != "EliminatedValue"
+        ]
+        start = sum(strides[k] * cats[k]["index"][v] for k, v in dims.items())
+        series_id = ":".join(
+            [key]
+            + [
+                quote(v, safe="")
+                for k, v in dims.items()
+                if k not in ("freq", "geo", "Region") and v != "EliminatedValue"
+            ]
+        )
+
         points = []
         for j, year in enumerate(years):
             if year < 1950 or year > 2025:
                 continue
-            index = start + strides[time_axis]*j
+            index = start + strides[time_axis] * j
             value = vals[index] if isinstance(vals, list) else vals.get(str(index))
             flag = flags.get(str(index))
             if value is not None or flag:
                 points.append(dict(year=year, value=value, flag=flag))
-        if any(p['value'] is not None for p in points):
-            yield dict(id=series_id, axes=axes, label=' · '.join(labels), unit=unit_for(key, dims, cats, plan),
-                       points=sorted(points, key=lambda x:x['year']))
+
+        if any(p["value"] is not None for p in points):
+            yield dict(
+                id=series_id,
+                axes=axes,
+                label=" · ".join(labels),
+                unit=unit_for(key, dims, cats, plan),
+                points=sorted(points, key=lambda x: x["year"]),
+            )
 
 
 def aggregate(key, raw, source):
     groups = defaultdict(dict)
     if key in BANK:
         title, unit = BANK[key]
-        source.update(title=title, method='Unweighted mean of published daily observations, all 12 months required',
-                      notes=['Not calendar-day weighted. Exchange rates are SEK per unit of foreign currency.'],
-                      licence='Sveriges Riksbank, source attribution')
+        source.update(
+            title=title,
+            method="Unweighted mean of published daily observations, all 12 months required",
+            notes=[
+                "Not calendar-day weighted. Exchange rates are SEK per unit of foreign currency."
+            ],
+            licence="Sveriges Riksbank, source attribution",
+        )
         for r in json.loads(raw):
-            day = date.fromisoformat(r['date'])
-            require(day not in groups[day.year], 'Duplicate day')
-            groups[day.year][day] = (r['value'], None)
+            day = date.fromisoformat(r["date"])
+            require(day not in groups[day.year], "Duplicate day")
+            groups[day.year][day] = (r["value"], None)
     else:
-        rows = list(csv.reader(raw.decode('utf-8-sig').splitlines(), delimiter=';'))
-        require(rows[1][1] == key[4:] and rows[4][:3] == ['Lufttemperatur','medel, 1 gång per månad','celsius'], key)
-        title, unit = rows[1][0]+' · air temperature', '°C'
-        source.update(title=title, portalUri=SMHI_RECORD, licence='CC BY 4.0',
-                      method='Station mean of 12 monthly mean temperatures, equal month weights',
-                      notes=['Station observation, not a national average. Flags are the distinct SMHI quality codes in the year. Station locations may change.'])
+        rows = list(csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";"))
+        require(
+            rows[1][1] == key[4:]
+            and rows[4][:3] == ["Lufttemperatur", "medel, 1 gång per månad", "celsius"],
+            key,
+        )
+        title, unit = rows[1][0] + " · air temperature", "°C"
+        source.update(
+            title=title,
+            portalUri=SMHI_RECORD,
+            licence="CC BY 4.0",
+            method="Station mean of 12 monthly mean temperatures, equal month weights",
+            notes=[
+                "Station observation, not a national average. Flags are the distinct SMHI quality codes in the year. Station locations may change."
+            ],
+        )
         for r in rows:
-            if len(r) < 5 or not re.fullmatch(r'\d{4}-\d{2}', r[2]):
+            if len(r) < 5 or not re.fullmatch(r"\d{4}-\d{2}", r[2]):
                 continue
-            day = date.fromisoformat(r[2]+'-01')
-            require(day not in groups[day.year], key+' duplicate month')
+            day = date.fromisoformat(r[2] + "-01")
+            require(day not in groups[day.year], key + " duplicate month")
             groups[day.year][day] = (float(r[3]), r[4])
     points = []
     for year, obs in sorted(groups.items()):
         if year > 2025 or year < 1950 or len({d.month for d in obs}) != 12:
             continue
-        flags = ','.join(sorted({f for v,f in obs.values() if f}))
-        points.append(dict(year=year,value=round(mean(v for v,f in obs.values()), 6),
-                           flag=flags or None,samples=len(obs)))
+        flags = ",".join(sorted({f for v, f in obs.values() if f}))
+        points.append(
+            dict(
+                year=year,
+                value=round(mean(v for v, f in obs.values()), 6),
+                flag=flags or None,
+                samples=len(obs),
+            )
+        )
     yield dict(id=key, axes=[], label=title, unit=unit, points=points)
 
 
@@ -195,135 +321,242 @@ def link_migration(series, sources):
     previous = {}
     keep = []
     for row in series:
-        if row['sourceId'] != 'TAB6039':
+        if row["sourceId"] != "TAB6039":
             continue
-        axes = {a['dimension']: a for a in row['axes']}
-        require(axes['Alder']['code']=='SAMA' and axes['Fodelselandgrupp']['code']=='SAMT2',
-                'Unexpected migration population')
-        key = (axes['UtInFlyttnLand']['code'], axes['Kon']['code'], axes['ContentsCode']['label'])
-        require(key not in previous, 'Duplicate historical migration series')
+        axes = {a["dimension"]: a for a in row["axes"]}
+        require(
+            axes["Alder"]["code"] == "SAMA"
+            and axes["Fodelselandgrupp"]["code"] == "SAMT2",
+            "Unexpected migration population",
+        )
+        key = (
+            axes["UtInFlyttnLand"]["code"],
+            axes["Kon"]["code"],
+            axes["ContentsCode"]["label"],
+        )
+        require(key not in previous, "Duplicate historical migration series")
         previous[key] = row
     if not previous:
         return series
     for row in series:
-        if row['sourceId'] != 'TAB6656':
+        if row["sourceId"] != "TAB6656":
             keep.append(row)
             continue
-        axes = {a['dimension']: a for a in row['axes']}
-        if axes['Alder']['code'] != 'TotSA':
+        axes = {a["dimension"]: a for a in row["axes"]}
+        if axes["Alder"]["code"] != "TotSA":
             keep.append(row)
             continue
-        sex = axes['Kon']['code']
-        key = (axes['UtInFlyttnLand']['code'], '1+2' if sex=='TotSa' else sex, axes['ContentsCode']['label'])
+        sex = axes["Kon"]["code"]
+        key = (
+            axes["UtInFlyttnLand"]["code"],
+            "1+2" if sex == "TotSa" else sex,
+            axes["ContentsCode"]["label"],
+        )
         old = previous.pop(key, None)
         if old is None:
             keep.append(row)
             continue
-        require(axes['Fodelselandgrupp']['code']=='SAMT2' and old['unit']==row['unit']=='moves'
-                and all(p['year'] < 2025 for p in old['points'])
-                and [p['year'] for p in row['points']]==[2025], 'Incompatible migration continuation')
-        old['points'].append(dict(row['points'][0], publication='TAB6656'))
+        require(
+            axes["Fodelselandgrupp"]["code"] == "SAMT2"
+            and old["unit"] == row["unit"] == "moves"
+            and all(p["year"] < 2025 for p in old["points"])
+            and [p["year"] for p in row["points"]] == [2025],
+            "Incompatible migration continuation",
+        )
+        old["points"].append(dict(row["points"][0], publication="TAB6656"))
     if len(keep) < len(series):
-        source = next(s for s in sources if s['id']=='TAB6039')
-        source['notes'].append('All-age series continue in 2025 with statistical disclosure adjustments. Check observation attribution.')
+        source = next(s for s in sources if s["id"] == "TAB6039")
+        source["notes"].append(
+            "All-age series continue in 2025 with statistical disclosure adjustments. Check observation attribution."
+        )
     return keep
+
+
+def verify_layout(key, plan, source, records):
+    record = records[source["portalUri"]]
+    if plan["provider"] in annual_services.ATTRIBUTION_REQUIRED:
+        licence = "licenses/by/4.0/"
+    else:
+        licence = "publicdomain/zero/1.0/"
+
+    require(
+        any(
+            s.rstrip("/") == prefix + licence[:-1]
+            for prefix in (
+                "https://creativecommons.org/",
+                "http://creativecommons.org/",
+            )
+            for s in record["licences"]
+        ),
+        key + " licence",
+    )
+    require(record["publisher"] == plan["publisher"], key + " publisher")
+
+    if plan["provider"] == "Kolada":
+        kpi = plan["layout"]["indicator"]
+        require(
+            source["portalUri"].endswith("/kpi/" + kpi)
+            and kpi in source["url"].split("/")[-3].split(",")
+            and source["url"].endswith("/municipality/0000"),
+            key + " national indicator",
+        )
+    else:
+        urls = plan["layout"].get("urls", {"single": source["url"]})
+        linked = {
+            u for d in record["distributions"] for u in d["accessUrls"] + d["downloads"]
+        }
+        if plan["provider"] == "PTS":
+            require(
+                annual_connectivity.workbook_link(source["url"], linked),
+                key + " unlinked workbook",
+            )
+        else:
+            require(set(urls.values()) <= linked, key + " unlinked distribution")
+
+    for part in plan["layout"].get("files", {}).values():
+        entry = records[part["portalUri"]]
+        require(
+            entry["kind"] == "DATASET"
+            and entry["publisher"] == plan["publisher"]
+            and any(
+                "publicdomain/zero/1.0/" in licence for licence in entry["licences"]
+            )
+            and any(
+                part["url"] in d["accessUrls"] + d["downloads"]
+                for d in entry["distributions"]
+            ),
+            key + " unverified report",
+        )
+
+
+def read_series(key, plan, raw, source, cache, records):
+    if "layout" in plan:
+        verify_layout(key, plan, source, records)
+        reader = annual_services.project(key, plan, raw, source, cache)
+    elif "csv" in plan:
+        reader = annual_csv.project(key, plan, raw, source)
+    elif "dimensions" in plan:
+        reader = jsonstat(key, plan, raw, source)
+    else:
+        reader = aggregate(key, raw, source)
+
+    rows = list(reader)
+    require(rows, key + " empty")
+
+    if "csv" in plan:
+        record = records[source["portalUri"]]
+        require(
+            any(
+                source["url"] in d["accessUrls"] + d["downloads"]
+                for d in record["distributions"]
+            ),
+            key + " CSV not linked by publisher",
+        )
+    if uri := source.get("portalUri"):
+        require(
+            uri in records and records[uri]["kind"] == "DATASET",
+            key + " missing portal record",
+        )
+        if plan["provider"] in ("SCB", "FOHM", "CSN", "SLU", "Courts") or "csv" in plan:
+            require(
+                any("publicdomain/zero/" in s for s in records[uri]["licences"]),
+                key + " licence",
+            )
+    return rows
+
+
+def assign_source(key, rows, seen):
+    for s in rows:
+        require(
+            s["id"] not in seen and s["unit"] and s["points"], key + " invalid series"
+        )
+        seen.add(s["id"])
+        for point in s["points"]:
+            v = point["value"]
+            require(
+                v is None or (type(v) in (float, int) and isfinite(v)),
+                key + " nonnumeric",
+            )
+        s["sourceId"] = key
+
+
+def append_continuations(cache, plans, series, sources):
+    # Append only reviewed, non-overlapping years to existing identities.
+    indexed = {s["id"]: s for s in series}
+    provenance = {s["id"]: s for s in sources}
+    for key, plan in plans.items():
+        spec = plan.get("layout", {})
+        if "continuation" not in spec:
+            continue
+
+        targets = spec["continuation"]
+        # Require a matching boundary year for each category, then one cell per extension year.
+        boundary = spec["since"] - 1
+        pending = {(kind, y) for kind in targets for y in range(boundary, 2026)}
+        for row in annual_public.table((cache / key).read_bytes(), spec):
+            if row[spec["national"]] != "Riket":
+                continue
+            year = int(row[spec["year"]])
+            if not boundary <= year <= 2025:
+                continue
+            kind = row[spec["kind"]]
+            require(
+                (kind, year) in pending, key + " duplicate or unknown accommodation"
+            )
+            pending.remove((kind, year))
+
+            target = indexed[targets[kind]]
+            value = int(row[spec["column"]])
+            prior = [p["value"] for p in target["points"] if p["year"] == year]
+            if year == boundary:
+                require(prior == [value], key + " incompatible boundary year")
+                continue
+            require(
+                target["unit"] == "number" and not prior and value >= 0,
+                key + " overlapping or incompatible series",
+            )
+            target["points"].append(
+                dict(year=year, value=value, flag=None, publication=key)
+            )
+        require(not pending, key + " missing continuation")
+
+        for target in targets.values():
+            item = indexed[target]
+            item["points"].sort(key=lambda p: p["year"])
+            notes = provenance[item["sourceId"]]["notes"]
+            if spec["credit"] not in notes:
+                notes.append(spec["credit"])
 
 
 def build(cache, plans, records):
     sources, series, seen = [], [], set()
     for key, plan in plans.items():
-        raw = (cache/key).read_bytes()
-        source = dict(id=key, sha256=hashlib.sha256(raw).hexdigest(),
-                      **{k:v for k,v in plan.items() if k not in ('dimensions','body','slice','unit','nationalCode','inventory','measureUnits','csv','layout')})
-        if 'layout' in plan:
-            record = records[source['portalUri']]
-            if plan["provider"] in annual_services.ATTRIBUTION_REQUIRED:
-                licence = "licenses/by/4.0/"
-            else:
-                licence = "publicdomain/zero/1.0/"
+        raw = (cache / key).read_bytes()
+        source = dict(
+            id=key,
+            sha256=hashlib.sha256(raw).hexdigest(),
+            **{
+                k: v
+                for k, v in plan.items()
+                if k
+                not in (
+                    "dimensions",
+                    "body",
+                    "slice",
+                    "unit",
+                    "nationalCode",
+                    "inventory",
+                    "measureUnits",
+                    "csv",
+                    "layout",
+                )
+            },
+        )
+        rows = read_series(key, plan, raw, source, cache, records)
+        assign_source(key, rows, seen)
 
-            require(any(s.rstrip('/') == prefix+licence[:-1] for prefix in
-                        ('https://creativecommons.org/', 'http://creativecommons.org/')
-                        for s in record['licences']), key+' licence')
-            require(record['publisher']==plan['publisher'], key+' publisher')
-            if plan['provider']=='Kolada':
-                kpi = plan['layout']['indicator']
-                require(source['portalUri'].endswith('/kpi/'+kpi)
-                        and kpi in source['url'].split('/')[-3].split(',')
-                        and source['url'].endswith('/municipality/0000'), key+' national indicator')
-            else:
-                urls = plan['layout'].get('urls', {'single':source['url']})
-                linked = {u for d in record['distributions'] for u in d['accessUrls']+d['downloads']}
-                if plan['provider']=='PTS':
-                    require(annual_connectivity.workbook_link(source['url'],linked),key+' unlinked workbook')
-                else:
-                    require(set(urls.values()) <= linked, key+' unlinked distribution')
-            for part in plan['layout'].get('files',{}).values():
-                entry = records[part['portalUri']]
-                require(entry['kind']=='DATASET' and entry['publisher']==plan['publisher']
-                        and any('publicdomain/zero/1.0/' in l for l in entry['licences'])
-                        and any(part['url'] in d['accessUrls']+d['downloads'] for d in entry['distributions']),
-                        key+' unverified report')
-            reader = annual_services.project(key,plan,raw,source,cache)
-        elif 'csv' in plan:
-            reader = annual_csv.project(key, plan, raw, source)
-        elif 'dimensions' in plan:
-            reader = jsonstat(key, plan, raw, source)
-        else:
-            reader = aggregate(key, raw, source)
-        rows = list(reader)
-        require(rows, key+' empty')
-        if 'csv' in plan:
-            record = records[source['portalUri']]
-            require(any(source['url'] in d['accessUrls'] + d['downloads'] for d in record['distributions']),
-                    key+' CSV not linked by publisher')
-        if uri := source.get('portalUri'):
-            require(uri in records and records[uri]['kind']=='DATASET', key+' missing portal record')
-            if plan['provider'] in ('SCB','FOHM','CSN','SLU','Courts') or 'csv' in plan:
-                require(any('publicdomain/zero/' in s for s in records[uri]['licences']), key+' licence')
-        for s in rows:
-            require(s['id'] not in seen and s['unit'] and s['points'], key+' invalid series')
-            seen.add(s['id'])
-            for point in s['points']:
-                v = point['value']
-                require(v is None or (type(v) in (float,int) and isfinite(v)), key+' nonnumeric')
-            s['sourceId'] = key
         sources.append(source)
         series.extend(rows)
-    # Append only reviewed, non-overlapping years to existing identities.
-    indexed = {s['id']:s for s in series}
-    provenance = {s['id']:s for s in sources}
-    for key, plan in plans.items():
-        spec = plan.get('layout',{})
-        if 'continuation' not in spec:
-            continue
-        targets = spec['continuation']
-        # Require a matching boundary year for each category, then one cell per extension year.
-        boundary = spec['since'] - 1
-        pending = {(kind,y) for kind in targets for y in range(boundary,2026)}
-        for row in annual_public.table((cache/key).read_bytes(),spec):
-            if row[spec['national']] != 'Riket':
-                continue
-            year = int(row[spec['year']])
-            if not boundary <= year <= 2025:
-                continue
-            kind = row[spec['kind']]
-            require((kind,year) in pending,key+' duplicate or unknown accommodation')
-            pending.remove((kind,year))
-            target = indexed[targets[kind]]
-            value = int(row[spec['column']])
-            prior = [p['value'] for p in target['points'] if p['year']==year]
-            if year == boundary:
-                require(prior == [value],key+' incompatible boundary year')
-                continue
-            require(target['unit']=='number' and not prior and value>=0,
-                    key+' overlapping or incompatible series')
-            target['points'].append(dict(year=year,value=value,flag=None,publication=key))
-        require(not pending, key+' missing continuation')
-        for target in targets.values():
-            item = indexed[target]
-            item['points'].sort(key=lambda p:p['year'])
-            notes = provenance[item['sourceId']]['notes']
-            if spec['credit'] not in notes:
-                notes.append(spec['credit'])
+
+    append_continuations(cache, plans, series, sources)
     return dict(sources=sources, series=link_migration(series, sources))

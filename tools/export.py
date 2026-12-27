@@ -1,55 +1,59 @@
 """Export the reviewed snapshot to CSV for R, pandas, SQL or a spreadsheet."""
+
 import csv
 import gzip
 import io
 import json
-from pathlib import Path
 import re
 import sys
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = {
-    'passenger_cars_in_use':'TAB1278:10:TK1001AC',
-    'domestic_transport_kt_co2e':'TAB1733:CO2-ekv.:8.0:0:000006UH',
-    'renewables_transport_pct':'sdg_07_40:REN_TRA:PC',
-    'road_deaths':'sdg_11_40:TOTAL:NR',
-    'net_wind_gwh':'TAB1010:Vind:EN0105A4',
-    'net_solar_gwh':'TAB1010:sol:EN0105A4',
-    'renewables_final_energy_pct':'sdg_07_40:REN:PC',
-    'national_kt_co2e_excl_lulucf_intl_transport':'TAB4698:CO2-ekv.:0.1:0000018Q',
-    'gdp_volume_change_pct':'TAB5621:BNPM:000004M9',
-    'gdp_per_capita_2020_eur':'sdg_08_10:CLV20_EUR_HAB:B1GQ',
-    'general_govt_debt_pct_gdp':'gov_10dd_edpt1:PC_GDP:S13:GD',
-    'cpi_2020_100':'TAB7052:000001Z8',
-    'policy_rate_daily_mean_pct':'SECBREPOEFF',
-    'sek_per_eur_daily_mean':'SEKEURPMI',
-    'sek_per_usd_daily_mean':'SEKUSDPMI',
-    'unemployment_age_15_74_pct':'une_rt_a:Y15-74:PC_ACT:T',
-    'women_salary_pct_men_unweighted':'TAB4271:0000:000000D3',
-    'tertiary_education_age_25_34_pct':'sdg_04_20:T:Y25-34:PC:ED5-8',
-    'csn_studiemedel_domestic_recipients':'CSN-SUSMSVE11:0:0:0:2:0',
-    'csn_studiemedel_domestic_sek_million':'CSN-SUSMSVE11:0:0:0:2:1',
-    'health_spending_pct_gdp':'TAB5057:000002OZ',
-    'life_expectancy_birth_years':'demo_mlexpec:YR:T:Y_LT1',
-    'self_reported_good_health_age_16_84_pct':'FOHM-hlv1allmaald:01:01:30:00',
-    'organic_share_agricultural_area_pct':'sdg_02_40:PC_UAA:UAAXK0000:TOTAL',
-    'goteborg_a_mean_monthly_deg_c':'SMHI71420',
-    'abisko_aut_mean_monthly_deg_c':'SMHI188790',
+    "passenger_cars_in_use": "TAB1278:10:TK1001AC",
+    "domestic_transport_kt_co2e": "TAB1733:CO2-ekv.:8.0:0:000006UH",
+    "renewables_transport_pct": "sdg_07_40:REN_TRA:PC",
+    "road_deaths": "sdg_11_40:TOTAL:NR",
+    "net_wind_gwh": "TAB1010:Vind:EN0105A4",
+    "net_solar_gwh": "TAB1010:sol:EN0105A4",
+    "renewables_final_energy_pct": "sdg_07_40:REN:PC",
+    "national_kt_co2e_excl_lulucf_intl_transport": "TAB4698:CO2-ekv.:0.1:0000018Q",
+    "gdp_volume_change_pct": "TAB5621:BNPM:000004M9",
+    "gdp_per_capita_2020_eur": "sdg_08_10:CLV20_EUR_HAB:B1GQ",
+    "general_govt_debt_pct_gdp": "gov_10dd_edpt1:PC_GDP:S13:GD",
+    "cpi_2020_100": "TAB7052:000001Z8",
+    "policy_rate_daily_mean_pct": "SECBREPOEFF",
+    "sek_per_eur_daily_mean": "SEKEURPMI",
+    "sek_per_usd_daily_mean": "SEKUSDPMI",
+    "unemployment_age_15_74_pct": "une_rt_a:Y15-74:PC_ACT:T",
+    "women_salary_pct_men_unweighted": "TAB4271:0000:000000D3",
+    "tertiary_education_age_25_34_pct": "sdg_04_20:T:Y25-34:PC:ED5-8",
+    "csn_studiemedel_domestic_recipients": "CSN-SUSMSVE11:0:0:0:2:0",
+    "csn_studiemedel_domestic_sek_million": "CSN-SUSMSVE11:0:0:0:2:1",
+    "health_spending_pct_gdp": "TAB5057:000002OZ",
+    "life_expectancy_birth_years": "demo_mlexpec:YR:T:Y_LT1",
+    "self_reported_good_health_age_16_84_pct": "FOHM-hlv1allmaald:01:01:30:00",
+    "organic_share_agricultural_area_pct": "sdg_02_40:PC_UAA:UAAXK0000:TOTAL",
+    "goteborg_a_mean_monthly_deg_c": "SMHI71420",
+    "abisko_aut_mean_monthly_deg_c": "SMHI188790",
 }
 
 
 def safe(v):
-    if isinstance(v,list):
-        return json.dumps(v,ensure_ascii=False)
-    if isinstance(v,str) and re.match(r'^\s*[=+@-].+',v):
-        return "'"+v
+    if isinstance(v, list):
+        return json.dumps(v, ensure_ascii=False)
+    if isinstance(v, str) and re.match(r"^\s*[=+@-].+", v):
+        return "'" + v
     return v
 
 
-def table(archive,name,fields,rows):
-    with archive.open(name+'.csv','w') as stream, io.TextIOWrapper(stream,encoding='utf-8-sig',newline='') as f:
-        writer=csv.writer(f)
+def table(archive, name, fields, rows):
+    with (
+        archive.open(name + ".csv", "w") as stream,
+        io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as f,
+    ):
+        writer = csv.writer(f)
         writer.writerow(fields)
         for row in rows:
             writer.writerow(safe(row.get(k)) for k in fields)
@@ -57,108 +61,316 @@ def table(archive,name,fields,rows):
 
 def hotel_demand(lookup):
     """Align the published totals before deriving revenue per guest night at 2019 prices."""
-    cpi = lookup['cpi_2020_100']
-    for year in range(2019,2026):
-        nights = lookup['tourism_hotelNights'].get(year)
-        revenue = lookup['tourism_hotelRevenue'].get(year)
+    cpi = lookup["cpi_2020_100"]
+    for year in range(2019, 2026):
+        nights = lookup["tourism_hotelNights"].get(year)
+        revenue = lookup["tourism_hotelRevenue"].get(year)
         value = None
         if nights and revenue is not None and cpi.get(year) and cpi.get(2019):
             value = round(revenue / nights * cpi[2019] / cpi[year], 2)
-        yield dict(year=year, guest_nights=nights, revenue_sek=revenue,
-                   cpi_2020_100=cpi.get(year), revenue_per_guest_night_2019_sek=value)
+        yield dict(
+            year=year,
+            guest_nights=nights,
+            revenue_sek=revenue,
+            cpi_2020_100=cpi.get(year),
+            revenue_per_guest_night_2019_sek=value,
+        )
 
 
 def health_survey(topics, series):
     """Align the published statistics by question, exact population and year."""
-    statistics = {'Estimate':'estimate_pct', 'Lower confidence limit':'lower_pct',
-                  'Upper confidence limit':'upper_pct', 'Responses':'responses'}
+    statistics = {
+        "Estimate": "estimate_pct",
+        "Lower confidence limit": "lower_pct",
+        "Upper confidence limit": "upper_pct",
+        "Responses": "responses",
+    }
     for topic in topics:
-        if topic['field'] not in ('healthEquity','livingHabits','socialConditions'):
+        if topic["field"] not in ("healthEquity", "livingHabits", "socialConditions"):
             continue
-        for group in topic['groups']:
-            assert group['dimensions'] == ['Indicator','Breakdown','Group','Population','Sex','Statistic']
+        for group in topic["groups"]:
+            assert group["dimensions"] == [
+                "Indicator",
+                "Breakdown",
+                "Group",
+                "Population",
+                "Sex",
+                "Statistic",
+            ]
             rows = {}
-            for item in group['items']:
-                indicator, breakdown, category, population, sex, statistic = item['values']
-                source = series[item['id']]
+            for item in group["items"]:
+                indicator, breakdown, category, population, sex, statistic = item[
+                    "values"
+                ]
+                source = series[item["id"]]
                 column = statistics[statistic]
-                assert item['unit'] == ('responses' if column=='responses' else '%')
-                for point in source['points']:
-                    if point['value'] is None:
+                assert item["unit"] == ("responses" if column == "responses" else "%")
+                for point in source["points"]:
+                    if point["value"] is None:
                         continue
-                    key = (indicator, breakdown, category, population, sex, point['year'])
+                    key = (
+                        indicator,
+                        breakdown,
+                        category,
+                        population,
+                        sex,
+                        point["year"],
+                    )
                     if key not in rows:
-                        rows[key] = dict(path='sweden.'+topic['field']+'.'+group['field'],
-                                         indicator=indicator, breakdown=breakdown, category=category,
-                                         population=population, sex=sex, year=point['year'],
-                                         sourceId=source['sourceId'])
+                        rows[key] = dict(
+                            path="sweden." + topic["field"] + "." + group["field"],
+                            indicator=indicator,
+                            breakdown=breakdown,
+                            category=category,
+                            population=population,
+                            sex=sex,
+                            year=point["year"],
+                            sourceId=source["sourceId"],
+                        )
                     row = rows[key]
-                    if column in row or source['sourceId'] != row['sourceId']:
-                        raise ValueError('Ambiguous survey statistic')
-                    row[column] = point['value']
+                    if column in row or source["sourceId"] != row["sourceId"]:
+                        raise ValueError("Ambiguous survey statistic")
+                    row[column] = point["value"]
             yield from (rows[k] for k in sorted(rows))
 
 
-def main():
-    with gzip.open(ROOT/'Data'/'national.json.gz') as f:
-        data=json.load(f)
-    with gzip.open(ROOT/'Data'/'semantics.json.gz') as f:
-        topics=json.load(f)['topics']
-    concepts=json.loads((ROOT/'Data'/'domain-model.json').read_text())
-    owner={field:c['name'] for c in concepts for field in c['measures']}
-    projections={item['id']:dict(subject=t['name'],concept=owner[g['field']],measure=g['name'],
-                 path='sweden.'+t['field']+'.'+g['field'],canonicalUnit=item['unit'],
-                 categories=json.dumps(dict(zip(g['dimensions'],item['values'])),ensure_ascii=False))
-                 for t in topics for g in t['groups'] for item in g['items']}
-    series={s['id']:s for s in data['series']}
-    headlines={h['id']:t['field']+'_'+h['field'] for t in topics for h in t['headlines']}
-    columns=dict(COLUMNS)
-    for key,name in headlines.items():
+def wide_columns(topics):
+    headlines = {
+        h["id"]: t["field"] + "_" + h["field"] for t in topics for h in t["headlines"]
+    }
+    columns = dict(COLUMNS)
+    for key, name in headlines.items():
         if key not in columns.values():
-            columns[name]=key
+            columns[name] = key
+
     # Include denominators beside sampled prices, even for wide-table users.
-    prices=next(g for t in topics for g in t['groups'] if g['field']=='electricityPrices')
-    for item in prices['items']:
-        zone,metric=item['values']
-        if metric in ('Observed hours','Coverage'):
-            area=zone.split('(')[1].rstrip(')')
-            suffix='hours' if metric=='Observed hours' else 'coverage_pct'
-            columns[f'energy_{area}_{suffix}']=item['id']
-    lookup={name:{p['year']:p['value'] for p in series[key]['points']} for name,key in columns.items()}
-    with zipfile.ZipFile(sys.argv[1],'w',compression=zipfile.ZIP_DEFLATED) as z:
-        table(z,'sweden',['year',*columns],(dict(year=y,**{k:v.get(y) for k,v in lookup.items()}) for y in range(1950,2026)))
-        table(z,'health-survey',['path','indicator','breakdown','category','population','sex','year',
-              'estimate_pct','lower_pct','upper_pct','responses','sourceId'],health_survey(topics,series))
-        table(z,'hotel-demand',['year','guest_nights','revenue_sek','cpi_2020_100','revenue_per_guest_night_2019_sek'],
-              hotel_demand(lookup))
-        table(z,'columns',['column','id','unit','sourceId'],(dict(column=k,**series[v]) for k,v in columns.items()))
-        table(z,'series',['id','sourceId','label','unit','subject','concept','measure','path','canonicalUnit','categories'],
-              (dict(s,**projections[k]) for k,s in series.items()))
-        table(z,'dimensions',['id','dimension','code','label'],(dict(id=k,**a) for k,s in series.items() for a in s['axes']))
-        table(z,'observations',['id','year','value','flag','samples','publication'],(dict(id=k,**p) for k,s in series.items() for p in s['points']))
-        table(z,'sources',['id','provider','publisher','topic','title','url','portalUri','method','licence','notes','updated','sha256','parts'],data['sources'])
-        table(z,'portal',['uri','kind','title','titles','publisher','modified','keywords','themes','formats','rights','licences','services','endpoints','documentation','landingPages'],data['records'])
-        table(z,'distributions',['parentUri','uri','title','service','services','formats','licences','accessUrls','downloads','endpoints'],
-              (dict(parentUri=r['uri'],**d) for r in data['records'] for d in r['distributions']))
-        z.write(ROOT/'tools'/'sources.json','requests.json')
-        z.write(ROOT/'examples'/'Sweden.graphql','Sweden.graphql')
-        table(z,'reports',['sourceId','year','portalUri','url','sha256'],
-              (dict(sourceId=s['id'],**part) for s in data['sources'] for part in s.get('parts',[])))
-        for example in (
-            "LandAndSea", "DiscoverWildlife", "CompareFootprints",
-            "Boreal", "CompareBoreal", "ExploreHealth", "Participation",
-            "FindData", "ResearchFunding", "Fjord", "CompareFjord",
-            "Atlas", "CompareAtlas", "HotelDemand",
-        ):
-            filename = f"{example}.graphql"
-            z.write(ROOT / "examples" / filename, filename)
-        z.write(ROOT/'examples'/'Services.graphql','Services.graphql')
-        z.write(ROOT/'examples'/'CompareServices.graphql','CompareServices.graphql')
-        z.write(ROOT/'examples'/'Society.graphql','Society.graphql')
-        z.write(ROOT/'examples'/'IncomeAndDebt.graphql','IncomeAndDebt.graphql')
-        z.write(ROOT/'examples'/'Expansion.graphql','Expansion.graphql')
-        z.write(ROOT/'examples'/'CompareFilings.graphql','CompareFilings.graphql')
-        z.writestr('README.md',f"""# Pussel • Sweden, retrieved {data['retrieved']} UTC
+    prices = next(
+        g for t in topics for g in t["groups"] if g["field"] == "electricityPrices"
+    )
+    for item in prices["items"]:
+        zone, metric = item["values"]
+        if metric in ("Observed hours", "Coverage"):
+            area = zone.split("(")[1].rstrip(")")
+            suffix = "hours" if metric == "Observed hours" else "coverage_pct"
+            columns[f"energy_{area}_{suffix}"] = item["id"]
+    return columns
+
+
+def write_examples(z):
+    for example in (
+        "LandAndSea",
+        "DiscoverWildlife",
+        "CompareFootprints",
+        "Boreal",
+        "CompareBoreal",
+        "ExploreHealth",
+        "Participation",
+        "FindData",
+        "ResearchFunding",
+        "Fjord",
+        "CompareFjord",
+        "Atlas",
+        "CompareAtlas",
+        "HotelDemand",
+    ):
+        filename = f"{example}.graphql"
+        z.write(ROOT / "examples" / filename, filename)
+    z.write(ROOT / "examples" / "Services.graphql", "Services.graphql")
+    z.write(ROOT / "examples" / "CompareServices.graphql", "CompareServices.graphql")
+    z.write(ROOT / "examples" / "Society.graphql", "Society.graphql")
+    z.write(ROOT / "examples" / "IncomeAndDebt.graphql", "IncomeAndDebt.graphql")
+    z.write(ROOT / "examples" / "Expansion.graphql", "Expansion.graphql")
+    z.write(ROOT / "examples" / "CompareFilings.graphql", "CompareFilings.graphql")
+
+
+def main():
+    with gzip.open(ROOT / "Data" / "national.json.gz") as f:
+        data = json.load(f)
+    with gzip.open(ROOT / "Data" / "semantics.json.gz") as f:
+        topics = json.load(f)["topics"]
+    concepts = json.loads((ROOT / "Data" / "domain-model.json").read_text())
+    owner = {field: c["name"] for c in concepts for field in c["measures"]}
+    projections = {
+        item["id"]: dict(
+            subject=t["name"],
+            concept=owner[g["field"]],
+            measure=g["name"],
+            path="sweden." + t["field"] + "." + g["field"],
+            canonicalUnit=item["unit"],
+            categories=json.dumps(
+                dict(zip(g["dimensions"], item["values"])), ensure_ascii=False
+            ),
+        )
+        for t in topics
+        for g in t["groups"]
+        for item in g["items"]
+    }
+    series = {s["id"]: s for s in data["series"]}
+
+    columns = wide_columns(topics)
+    lookup = {
+        name: {p["year"]: p["value"] for p in series[key]["points"]}
+        for name, key in columns.items()
+    }
+
+    with zipfile.ZipFile(sys.argv[1], "w", compression=zipfile.ZIP_DEFLATED) as z:
+        table(
+            z,
+            "sweden",
+            ["year", *columns],
+            (
+                dict(year=y, **{k: v.get(y) for k, v in lookup.items()})
+                for y in range(1950, 2026)
+            ),
+        )
+        table(
+            z,
+            "health-survey",
+            [
+                "path",
+                "indicator",
+                "breakdown",
+                "category",
+                "population",
+                "sex",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "responses",
+                "sourceId",
+            ],
+            health_survey(topics, series),
+        )
+        table(
+            z,
+            "hotel-demand",
+            [
+                "year",
+                "guest_nights",
+                "revenue_sek",
+                "cpi_2020_100",
+                "revenue_per_guest_night_2019_sek",
+            ],
+            hotel_demand(lookup),
+        )
+        table(
+            z,
+            "columns",
+            ["column", "id", "unit", "sourceId"],
+            (dict(column=k, **series[v]) for k, v in columns.items()),
+        )
+
+        table(
+            z,
+            "series",
+            [
+                "id",
+                "sourceId",
+                "label",
+                "unit",
+                "subject",
+                "concept",
+                "measure",
+                "path",
+                "canonicalUnit",
+                "categories",
+            ],
+            (dict(s, **projections[k]) for k, s in series.items()),
+        )
+        table(
+            z,
+            "dimensions",
+            ["id", "dimension", "code", "label"],
+            (dict(id=k, **a) for k, s in series.items() for a in s["axes"]),
+        )
+        table(
+            z,
+            "observations",
+            ["id", "year", "value", "flag", "samples", "publication"],
+            (dict(id=k, **p) for k, s in series.items() for p in s["points"]),
+        )
+        table(
+            z,
+            "sources",
+            [
+                "id",
+                "provider",
+                "publisher",
+                "topic",
+                "title",
+                "url",
+                "portalUri",
+                "method",
+                "licence",
+                "notes",
+                "updated",
+                "sha256",
+                "parts",
+            ],
+            data["sources"],
+        )
+        table(
+            z,
+            "portal",
+            [
+                "uri",
+                "kind",
+                "title",
+                "titles",
+                "publisher",
+                "modified",
+                "keywords",
+                "themes",
+                "formats",
+                "rights",
+                "licences",
+                "services",
+                "endpoints",
+                "documentation",
+                "landingPages",
+            ],
+            data["records"],
+        )
+        table(
+            z,
+            "distributions",
+            [
+                "parentUri",
+                "uri",
+                "title",
+                "service",
+                "services",
+                "formats",
+                "licences",
+                "accessUrls",
+                "downloads",
+                "endpoints",
+            ],
+            (
+                dict(parentUri=r["uri"], **d)
+                for r in data["records"]
+                for d in r["distributions"]
+            ),
+        )
+
+        z.write(ROOT / "tools" / "sources.json", "requests.json")
+        z.write(ROOT / "examples" / "Sweden.graphql", "Sweden.graphql")
+        table(
+            z,
+            "reports",
+            ["sourceId", "year", "portalUri", "url", "sha256"],
+            (
+                dict(sourceId=s["id"], **part)
+                for s in data["sources"]
+                for part in s.get("parts", [])
+            ),
+        )
+        write_examples(z)
+
+        z.writestr(
+            "README.md",
+            f"""# Pussel • Sweden, retrieved {data["retrieved"]} UTC
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Use health-survey.csv for aligned survey percentages, published confidence limits and response counts.
@@ -215,11 +427,13 @@ Component coverage varies. Transport emissions cover all domestic transport, inc
 UTF-8 CSV with a BOM. Import identifiers and dimension codes as text. Array fields contain JSON.
 Text starting with a spreadsheet formula character is prefixed with an apostrophe. Flags retain single dashes.
 Treat links as untrusted metadata. The portal includes restricted resources. Check terms before reuse.
-Portal metadata comes from {data['source']} with SHA-256 {data['sha256']}.
+Portal metadata comes from {data["source"]} with SHA-256 {data["sha256"]}.
 Data attribution and methods are in sources.csv. Calculations and selections by Pussel.
 Post- och telestyrelsen, Svenska kraftnät, Boverket, Försäkringskassan, Kolada (RKA) and SMHI data are selected and adapted under https://creativecommons.org/licenses/by/4.0/ .
 Eurostat data is reused under https://ec.europa.eu/eurostat/about-us/policies/copyright .
-""")
+""",
+        )
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     main()
