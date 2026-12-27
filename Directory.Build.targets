@@ -1,0 +1,9 @@
+<Project>
+  <!-- The .NET 10 GitHub Source Link task accepts only 40-character revision IDs. -->
+  <Target Name="SkipUnsupportedSourceLinkRevision" AfterTargets="InitializeSourceControlInformation"
+          Condition="$(SourceRevisionId.Length) == 64">
+    <PropertyGroup>
+      <EnableSourceLink>false</EnableSourceLink>
+    </PropertyGroup>
+  </Target>
+</Project>

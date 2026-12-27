@@ -1,0 +1,49 @@
+# Integrate a dataset or rebuild the snapshot
+
+Use a source checkout, Python 3.11 or later and the [development setup](develop.md). Keep the raw cache outside the repository. The public projection omits contacts, free-text descriptions and links with detected credentials.
+
+## Decide whether the question needs a new field
+
+1. Search for the question in `discover`. Check the [domain model](../explanation/domain-model.md), definition, geography, population, unit, period and original publisher.
+2. For equivalent evidence, keep the public field and add the reviewed target, publication origin and policy to `tools/bindings/evidence.json`. Check revisions and access rights. Pussel currently accepts only public observed data.
+3. For a new measure, choose the canonical owner first. Maintain concept relationships, paths and membership in `Data/domain-model.json`. Each measure belongs to one concept. Different definitions, such as harmonised and national unemployment, need distinct measures.
+4. Edit `schema.graphql` for public changes. Preserve existing operations and the previous contract in `tests/approved-*.graphql`. Keep labels and search terms in `tools/concepts.txt` and `tools/headlines.txt`. Add named selections by public path in `tools/named.json`.
+
+## Bind a publication
+
+Check the portal record, distribution, attribution and licence. Pin the publisher, request and dimensions in `tools/sources.json`. For a new host, update the allowlist in `tools/release.py`. Validate scope, dates, suppressed values and units before publishing a reading.
+
+Keep provider identifiers in the import plans and private bindings. Map inputs to measures in `tools/bindings/concepts.json` and classifications in `tools/bindings/classifications.json`. Use `tools/bindings/labels.json` for names keyed by input, axis and code. Map direct fields in `tools/bindings/headlines.json`. Check that every combination has a unique selector. For typed annual facts, bind the expected unit in `Domains/Facts.cs` and register the field in `Graph.cs`.
+
+Add a raw observation check in `tests/check_sources.py`, an example under `examples/` and an HTTP regression test under `tests/`. Check discovery in both English and Swedish.
+
+## Build and verify the snapshot
+
+Use a **new** directory for an online import. This downloads the complete DIGG export and every reviewed request. The importer rejects redirects, oversized payloads, unexpected dimensions, missing linked records and major losses of coverage.
+
+```sh
+python3 tools/release.py ../new-inputs --output ../candidate.json.gz
+```
+
+For an existing cache, add `--offline YYYY-MM-DD` with the original retrieval date. Review scope, labels, terms, units, quality flags and counts before replacing `Data/national.json.gz`. Update the SHA-256 pin in `Domains/National.cs` and the coverage assertions in the tests.
+
+```sh
+python3 tests/check_sources.py ../new-inputs
+python3 tools/semantics.py
+```
+
+Review the generated vocabulary and update the mapping pin in `Domains/Discovery.cs`. Update the contract checksum in `tests/Pilot.cs` only for an intentional schema change. Run `mise run package` to test and publish. The architecture tests verify that adding a new category or equivalent publication leaves the schema intact.
+
+Restart the API with the new release. Run the following checks against that process.
+
+```sh
+python3 tests/check_facts.py http://127.0.0.1:3000/graphql
+python3 tests/check_national_api.py http://127.0.0.1:3000/graphql
+python3 tests/check_discovery.py http://127.0.0.1:3000/graphql
+```
+
+## Export for analysis
+
+Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
+
+Start with `sweden.csv` for 239 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

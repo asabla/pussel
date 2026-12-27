@@ -538,6 +538,12 @@ type Reading {
 }
 
 type Sweden {
+  """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
+  environmentalEconomy: SwedishEnvironmentalEconomy!
+  """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
+  forestEcology: SwedishForestEcology!
+  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  marineWildlife: SwedishMarineWildlife!
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigration!
   """Reported financial difficulties, job insecurity, safety and social support."""
@@ -649,6 +655,24 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Energy demand, electricity and intensity in mining and manufacturing. Check each unit."""
+  industry(year: Int!): IndustrialEnergyDemand
+  """Megawatt-hours per employee in mining and manufacturing."""
+  industrialIntensity: StatisticalSeries!
+  """Electricity used in mining and manufacturing in gigawatt-hours."""
+  factoryElectricity: StatisticalSeries!
+  """Mining and manufacturing energy use including transport in terawatt-hours."""
+  miningAndManufacturing: StatisticalSeries!
+  """Peat extracted for fuel or horticulture in thousand cubic metres."""
+  peatHarvest: Measure!
+  """Energy use per employee in megawatt-hours by industry."""
+  energyPerEmployee: Measure!
+  """Cost of energy purchases by industry in thousands of kronor."""
+  industrialEnergyCosts: Measure!
+  """Energy use in gigawatt-hours by carrier and industry. The combined industry includes the individual branches."""
+  industrialFuels: Measure!
+  """Total energy consumption including transport in terawatt-hours."""
+  industrialDemand: Measure!
   """Day-ahead prices sampled at the start of observed hours, in EUR per MWh. Check coverage before comparing years."""
   prices(year: Int!): ElectricityMarketPrices
   """Mean of available top-of-hour wholesale prices in the southernmost bidding zone, EUR per MWh."""
@@ -725,6 +749,20 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Household demand by spending division. Only emissions arising within Sweden are included."""
+  domesticFootprint(year: Int!): DomesticConsumptionFootprint
+  """Total greenhouse gases from off-road vehicles and other machinery in kilotonnes of CO₂ equivalent."""
+  machineryTotal: StatisticalSeries!
+  """Emissions in Sweden attributed to the transport spending division, tonnes of CO₂ equivalent. Direct household emissions are separate."""
+  domesticTransportFootprint: StatisticalSeries!
+  """Emissions in Sweden from household demand for food and non-alcoholic drinks, tonnes of CO₂ equivalent."""
+  domesticFoodFootprint: StatisticalSeries!
+  """Emissions by gas and use of machinery. Greenhouse gas totals use CO₂ equivalents. Sector totals include the listed subgroups."""
+  machineryEmissions: Measure!
+  """Greenhouse gases from Swedish household consumption, in tonnes of CO₂ equivalent by country of emission. Summary, division and detail are overlapping classifications. Direct household emissions are separate."""
+  householdFootprint: Measure!
+  """Greenhouse gases emitted along supply chains to meet Swedish final demand, in tonnes of CO₂ equivalent. Origin is where emissions occur. Total excludes exports and includes uses beyond private and government consumption."""
+  productFootprint: Measure!
   """Swedish greenhouse gas inventory by sector, in kt CO₂e."""
   emissions(year: Int!): Emissions
   """Excludes international transport, land use, land-use change and forestry. Unit — kt CO₂e."""
@@ -764,6 +802,10 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Nitrogen oxides from heating houses and premises in tonnes."""
+  heatingNitrogenOxides: StatisticalSeries!
+  """Air pollutants from heating homes and other premises by fuel and building use. Units vary by pollutant. Building totals include fuel breakdowns."""
+  buildingAirPollution: Measure!
   """Emissions of selected air pollutants from waste, tonnes."""
   wasteEmissions(year: Int!): WasteEmissions
   """Emissions of nitrogen oxides from the waste sector in tonnes."""
@@ -1199,6 +1241,12 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
+  environmentalEconomy: SwedishEnvironmentalEconomyYear!
+  """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
+  forestEcology: SwedishForestEcologyYear!
+  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  marineWildlife: SwedishMarineWildlifeYear!
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigrationYear!
   """Reported financial difficulties, job insecurity, safety and social support."""
@@ -1293,6 +1341,12 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Megawatt-hours per employee in mining and manufacturing."""
+  industrialIntensity: Reading!
+  """Electricity used in mining and manufacturing in gigawatt-hours."""
+  factoryElectricity: Reading!
+  """Mining and manufacturing energy use including transport in terawatt-hours."""
+  miningAndManufacturing: Reading!
   """Mean of available top-of-hour wholesale prices in the southernmost bidding zone, EUR per MWh."""
   southernPrice: Reading!
   """Mean of available top-of-hour wholesale prices in the Stockholm bidding zone, EUR per MWh."""
@@ -1326,6 +1380,12 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Total greenhouse gases from off-road vehicles and other machinery in kilotonnes of CO₂ equivalent."""
+  machineryTotal: Reading!
+  """Emissions in Sweden attributed to the transport spending division, tonnes of CO₂ equivalent. Direct household emissions are separate."""
+  domesticTransportFootprint: Reading!
+  """Emissions in Sweden from household demand for food and non-alcoholic drinks, tonnes of CO₂ equivalent."""
+  domesticFoodFootprint: Reading!
   """Excludes international transport, land use, land-use change and forestry. Unit — kt CO₂e."""
   greenhouseGasEmissions: Reading!
   """Domestic net emissions per person including land use and forestry, excluding memo items. Unit — Tonnes per capita."""
@@ -1343,6 +1403,8 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Nitrogen oxides from heating houses and premises in tonnes."""
+  heatingNitrogenOxides: Reading!
   """Emissions of nitrogen oxides from the waste sector in tonnes."""
   wasteNitrogenOxides: Reading!
   """Construction and real estate energy use including imports, terawatt-hours."""
@@ -1556,6 +1618,12 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
+  environmentalEconomy: SwedishEnvironmentalEconomySelection
+  """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
+  forestEcology: SwedishForestEcologySelection
+  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  marineWildlife: SwedishMarineWildlifeSelection
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigrationSelection
   """Reported financial difficulties, job insecurity, safety and social support."""
@@ -1651,6 +1719,58 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Seal examination records by year found in Swedish waters, all recovery circumstances."""
+  SEAL_RECORDS
+  """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
+  CETACEAN_RECORDS
+  """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
+  PORPOISE_RECORDS
+  """Estimated annual production of wild bilberries on forest land in thousand tonnes."""
+  BILBERRY_MASS
+  """Estimated annual production of wild lingonberries on forest land in thousand tonnes."""
+  LINGONBERRY_MASS
+  """Scots pine with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  PINE_CROWN_LOSS
+  """Norway spruce with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  SPRUCE_CROWN_LOSS
+  """Dead wood on productive forest land in cubic metres per hectare, five-year estimate."""
+  DEAD_WOOD_DENSITY
+  """Forest land across all ownership categories in thousand hectares, five-year estimate."""
+  FOREST_LAND
+  """Forest land held by individual owners in thousand hectares, five-year estimate."""
+  INDIVIDUAL_FOREST_LAND
+  """Emissions in Sweden from household demand for food and non-alcoholic drinks, tonnes of CO₂ equivalent."""
+  DOMESTIC_FOOD_FOOTPRINT
+  """Emissions in Sweden attributed to the transport spending division, tonnes of CO₂ equivalent. Direct household emissions are separate."""
+  DOMESTIC_TRANSPORT_FOOTPRINT
+  """Total greenhouse gases from off-road vehicles and other machinery in kilotonnes of CO₂ equivalent."""
+  MACHINERY_TOTAL
+  """Nitrogen oxides from heating houses and premises in tonnes."""
+  HEATING_NITROGEN_OXIDES
+  """Water used in Sweden across all user groups in thousand cubic metres."""
+  TOTAL_WATER_USE
+  """Water used by households in thousand cubic metres."""
+  HOUSEHOLD_DEMAND
+  """Water used by industry in thousand cubic metres."""
+  INDUSTRY_DEMAND
+  """Total water withdrawals in Sweden in thousand cubic metres."""
+  WATER_WITHDRAWN
+  """People employed in the environmental goods and services sector."""
+  GREEN_JOBS
+  """Environmental sector value added in millions of kronor."""
+  GREEN_VALUE_ADDED
+  """Industry spending on environmental protection across all areas in millions of kronor."""
+  PROTECTION_OUTLAY
+  """Mining and manufacturing energy use including transport in terawatt-hours."""
+  MINING_AND_MANUFACTURING
+  """Electricity used in mining and manufacturing in gigawatt-hours."""
+  FACTORY_ELECTRICITY
+  """Megawatt-hours per employee in mining and manufacturing."""
+  INDUSTRIAL_INTENSITY
+  """Share of land in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  PARK_RESERVE_HABITAT_LAND_SHARE
+  """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  PARK_RESERVE_HABITAT_SEA_SHARE
   """Households with access to 100 Mbit/s broadband, percent."""
   FAST_BROADBAND
   """Households in sparsely built areas with access to 100 Mbit/s broadband, percent."""
@@ -2453,6 +2573,16 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Peat extracted for fuel or horticulture in thousand cubic metres."""
+  peatHarvest: PeatHarvestChoices
+  """Energy use per employee in megawatt-hours by industry."""
+  energyPerEmployee: EnergyPerEmployeeChoices
+  """Cost of energy purchases by industry in thousands of kronor."""
+  industrialEnergyCosts: IndustrialEnergyCostsChoices
+  """Energy use in gigawatt-hours by carrier and industry. The combined industry includes the individual branches."""
+  industrialFuels: IndustrialFuelsChoices
+  """Total energy consumption including transport in terawatt-hours."""
+  industrialDemand: IndustrialDemandChoices
   """Wholesale prices by Swedish bidding zone in EUR per MWh. Annual summaries sample available prices on the hour, including only the first quarter after the market change. Check coverage. Negative prices are a share of sampled hours."""
   electricityPrices: ElectricityPricesChoices
   """Average annual outage count and minutes per customer, customer shares by interruption threshold and network customers. All and unplanned duration and frequency cover interruptions over three minutes."""
@@ -3180,6 +3310,12 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Emissions by gas and use of machinery. Greenhouse gas totals use CO₂ equivalents. Sector totals include the listed subgroups."""
+  machineryEmissions: MachineryEmissionsChoices
+  """Greenhouse gases from Swedish household consumption, in tonnes of CO₂ equivalent by country of emission. Summary, division and detail are overlapping classifications. Direct household emissions are separate."""
+  householdFootprint: HouseholdFootprintChoices
+  """Greenhouse gases emitted along supply chains to meet Swedish final demand, in tonnes of CO₂ equivalent. Origin is where emissions occur. Total excludes exports and includes uses beyond private and government consumption."""
+  productFootprint: ProductFootprintChoices
   "Swedish greenhouse gas totals and sectors. National totals differ in their treatment of land use, forestry and international transport."
   emissionsInventory: EmissionsInventoryFilter
   "Emissions from travel and freight within Sweden by mode, fuel and gas. Includes modes other than cars."
@@ -3763,6 +3899,8 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Air pollutants from heating homes and other premises by fuel and building use. Units vary by pollutant. Building totals include fuel breakdowns."""
+  buildingAirPollution: BuildingAirPollutionChoices
   """Emissions by pollutant and treatment activity. Units vary by pollutant. Components and totals overlap."""
   wasteAirPollution: WasteAirPollutionChoices
   """Emissions and energy use in construction and real estate, including imports. Compare origins or activities separately."""
@@ -7394,6 +7532,24 @@ input SwedishJusticeSelection {
 }
 
 type SwedishForestry {
+  """Forest land by owner in thousand hectares. Five-year estimates."""
+  ownership(year: Int!): ForestOwnershipArea
+  """Forest land held by individual owners in thousand hectares, five-year estimate."""
+  individualForestLand: StatisticalSeries!
+  """Forest land across all ownership categories in thousand hectares, five-year estimate."""
+  forestLand: StatisticalSeries!
+  """Mean annual area and share of harvested area with residue removal on productive forest outside protected areas. Five-year estimates."""
+  harvestResidues: Measure!
+  """Area of forest land in thousand hectares by owner group. Five-year estimates."""
+  forestOwnership: Measure!
+  """Area in thousand hectares or share of productive forest by stand type. Five-year estimates."""
+  standTypes: Measure!
+  """Area in thousand hectares or share of productive forest by stand age in years. Five-year estimates."""
+  productiveAge: Measure!
+  """Forest area in thousand hectares by stand age in years and alpine coverage. Five-year estimates."""
+  forestAge: Measure!
+  """Percentage of productive forest dominated by broadleaves. Five-year estimates."""
+  broadleafShare: Measure!
   """Five-year mean annual flows. Use the published reference year."""
   balance(year: Int!): ForestBalance
   """Five-year timber estimates. Use the published reference year."""
@@ -7419,6 +7575,10 @@ type SwedishForestry {
 }
 
 type SwedishForestryYear {
+  """Forest land held by individual owners in thousand hectares, five-year estimate."""
+  individualForestLand: Reading!
+  """Forest land across all ownership categories in thousand hectares, five-year estimate."""
+  forestLand: Reading!
   """Five-year mean annual growth outside formally protected areas. Includes growth of felled trees."""
   timberGrowth: Reading!
   """Five-year estimate of living stem volume outside formally protected areas, at the published reference year."""
@@ -7426,6 +7586,18 @@ type SwedishForestryYear {
 }
 
 input SwedishForestrySelection {
+  """Mean annual area and share of harvested area with residue removal on productive forest outside protected areas. Five-year estimates."""
+  harvestResidues: HarvestResiduesChoices
+  """Area of forest land in thousand hectares by owner group. Five-year estimates."""
+  forestOwnership: ForestOwnershipChoices
+  """Area in thousand hectares or share of productive forest by stand type. Five-year estimates."""
+  standTypes: StandTypesChoices
+  """Area in thousand hectares or share of productive forest by stand age in years. Five-year estimates."""
+  productiveAge: ProductiveAgeChoices
+  """Forest area in thousand hectares by stand age in years and alpine coverage. Five-year estimates."""
+  forestAge: ForestAgeChoices
+  """Percentage of productive forest dominated by broadleaves. Five-year estimates."""
+  broadleafShare: BroadleafShareChoices
   """Mean annual volume or area felled on productive forest land. Coverage differs by method."""
   harvestingMethods: HarvestingMethodsChoices
   """Mean annual volumes by area, ownership or harvest component. Ownership covers productive forest outside formally protected areas. Other breakdowns cover all land except built-up areas."""
@@ -8599,6 +8771,24 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Shares covered by parks, reserves, nature management and habitat protection areas without double counting."""
+  protectedShares(year: Int!): ProtectedAreaShares
+  """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  parkReserveHabitatSeaShare: StatisticalSeries!
+  """Share of land in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  parkReserveHabitatLandShare: StatisticalSeries!
+  """Percentage by owner within each land area class of nature reserves."""
+  reserveOwners: Measure!
+  """National parks, nature reserves and nature management areas in marine settings. Site count and sea area are separate."""
+  marineSites: Measure!
+  """Number of national parks and nature reserves by area interval for all nature types or protected productive forests."""
+  siteSizes: Measure!
+  """Area in hectares by habitat and treatment of overlapping protection."""
+  networkHabitats: Measure!
+  """Hectares in parks and reserves by habitat. Designations can overlap. Use the combined figure where available."""
+  protectedCover: Measure!
+  """Area in hectares and share in percent for parks, reserves, nature management and habitat protection areas since 1998. This narrower scope excludes additional designations in protectedArea. Use the total excluding overlaps for combined coverage."""
+  designatedArea: Measure!
   """Protected sites and coverage of land and sea."""
   protection(year: Int!): NatureProtection
   """Share of sea area under protection, percent."""
@@ -8638,6 +8828,10 @@ type SwedishNature {
 }
 
 type SwedishNatureYear {
+  """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  parkReserveHabitatSeaShare: Reading!
+  """Share of land in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  parkReserveHabitatLandShare: Reading!
   """Share of sea area under protection, percent."""
   protectedSeaShare: Reading!
   """Formally protected land as a percentage of land area, excluding overlap."""
@@ -8647,6 +8841,18 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Percentage by owner within each land area class of nature reserves."""
+  reserveOwners: ReserveOwnersChoices
+  """National parks, nature reserves and nature management areas in marine settings. Site count and sea area are separate."""
+  marineSites: MarineSitesChoices
+  """Number of national parks and nature reserves by area interval for all nature types or protected productive forests."""
+  siteSizes: SiteSizesChoices
+  """Area in hectares by habitat and treatment of overlapping protection."""
+  networkHabitats: NetworkHabitatsChoices
+  """Hectares in parks and reserves by habitat. Designations can overlap. Use the combined figure where available."""
+  protectedCover: ProtectedCoverChoices
+  """Area in hectares and share in percent for parks, reserves, nature management and habitat protection areas since 1998. This narrower scope excludes additional designations in protectedArea. Use the total excluding overlaps for combined coverage."""
+  designatedArea: DesignatedAreaChoices
   """Recorded suspicions of offences related to protected areas by legal outcome."""
   protectionOffences: ProtectionOffencesChoices
   """Affected area in hectares and length in kilometres by development type and direct or combined impact. Peatlands overlap wetlands."""
@@ -8678,6 +8884,38 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Water use and withdrawals in thousand cubic metres. The two totals have different accounting boundaries."""
+  resources(year: Int!): NationalWaterResources
+  """Total water withdrawals in Sweden in thousand cubic metres."""
+  waterWithdrawn: StatisticalSeries!
+  """Water used by industry in thousand cubic metres."""
+  industryDemand: StatisticalSeries!
+  """Water used by households in thousand cubic metres."""
+  householdDemand: StatisticalSeries!
+  """Water used in Sweden across all user groups in thousand cubic metres."""
+  totalWaterUse: StatisticalSeries!
+  """Tonnes of phosphorus, nitrogen or chemical oxygen demand from major industrial facilities by receiving waters. The total includes coastal and inland waters."""
+  industrialLoads: Measure!
+  """Volume of water discharged from industry in thousand cubic metres by recipient."""
+  industrialOutflow: Measure!
+  """Water abstracted or purchased for industrial use, in thousand cubic metres. National, sector and industry breakdowns overlap."""
+  industrialWithdrawals: Measure!
+  """Industrial water consumption in thousand cubic metres by supply and water type."""
+  industrialWaterSupply: Measure!
+  """Water used for cooling, processing and other purposes in thousand cubic metres. Compare the same seawater coverage."""
+  industrialWaterPurpose: Measure!
+  """Population by public water and wastewater network connection. A person may have both connections."""
+  networkPopulation: Measure!
+  """Public supply withdrawals by water source in thousand cubic metres. Categories can overlap."""
+  publicWithdrawals: Measure!
+  """Water supplied by public systems in thousand cubic metres by user group. Self-supply is outside this scope."""
+  publicWaterUse: Measure!
+  """Water used in permanent homes and holiday homes by supply type, in thousand cubic metres."""
+  householdWater: Measure!
+  """Water abstracted in Sweden by water type in thousand cubic metres. Use the published total because freshwater includes several sources."""
+  waterAbstraction: Measure!
+  """Water used in Sweden by user group in thousand cubic metres. The survey runs every five years."""
+  waterDemand: Measure!
   """Nutrients entering all reported sea basins."""
   coast(year: Int!): CoastalNutrients
   """Phosphorus entering all reported basins, tonnes."""
@@ -8719,6 +8957,14 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Total water withdrawals in Sweden in thousand cubic metres."""
+  waterWithdrawn: Reading!
+  """Water used by industry in thousand cubic metres."""
+  industryDemand: Reading!
+  """Water used by households in thousand cubic metres."""
+  householdDemand: Reading!
+  """Water used in Sweden across all user groups in thousand cubic metres."""
+  totalWaterUse: Reading!
   """Phosphorus entering all reported basins, tonnes."""
   coastalPhosphorus: Reading!
   """Nitrogen entering all reported basins, tonnes."""
@@ -8730,6 +8976,28 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Tonnes of phosphorus, nitrogen or chemical oxygen demand from major industrial facilities by receiving waters. The total includes coastal and inland waters."""
+  industrialLoads: IndustrialLoadsChoices
+  """Volume of water discharged from industry in thousand cubic metres by recipient."""
+  industrialOutflow: IndustrialOutflowChoices
+  """Water abstracted or purchased for industrial use, in thousand cubic metres. National, sector and industry breakdowns overlap."""
+  industrialWithdrawals: IndustrialWithdrawalsChoices
+  """Industrial water consumption in thousand cubic metres by supply and water type."""
+  industrialWaterSupply: IndustrialWaterSupplyChoices
+  """Water used for cooling, processing and other purposes in thousand cubic metres. Compare the same seawater coverage."""
+  industrialWaterPurpose: IndustrialWaterPurposeChoices
+  """Population by public water and wastewater network connection. A person may have both connections."""
+  networkPopulation: NetworkPopulationChoices
+  """Public supply withdrawals by water source in thousand cubic metres. Categories can overlap."""
+  publicWithdrawals: PublicWithdrawalsChoices
+  """Water supplied by public systems in thousand cubic metres by user group. Self-supply is outside this scope."""
+  publicWaterUse: PublicWaterUseChoices
+  """Water used in permanent homes and holiday homes by supply type, in thousand cubic metres."""
+  householdWater: HouseholdWaterChoices
+  """Water abstracted in Sweden by water type in thousand cubic metres. Use the published total because freshwater includes several sources."""
+  waterAbstraction: WaterAbstractionChoices
+  """Water used in Sweden by user group in thousand cubic metres. The survey runs every five years."""
+  waterDemand: WaterDemandChoices
   """Annual flow and nutrient inputs by sea basin. Includes Finnish contributions where reported. Source groups overlap with totals."""
   coastalLoads: CoastalLoadsChoices
   """Annual mean total nitrogen by lake. Compare values within the same analytical method."""
@@ -11416,4 +11684,515 @@ input ResidenceDetailsChoices {
 input WasteAirPollutionChoices {
   pollutant: String
   activity: String
+}
+
+type MarineExaminations {
+  """Seal examination records by year found in Swedish waters, all recovery circumstances."""
+  seals: AnnualFact!
+  """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
+  cetaceans: AnnualFact!
+  """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
+  porpoises: AnnualFact!
+}
+
+type WildBerryProduction {
+  """Estimated annual production of wild bilberries on forest land in thousand tonnes."""
+  bilberries: AnnualFact!
+  """Estimated annual production of wild lingonberries on forest land in thousand tonnes."""
+  lingonberries: AnnualFact!
+}
+
+type ConiferDefoliation {
+  """Scots pine with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  pine: AnnualFact!
+  """Norway spruce with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  spruce: AnnualFact!
+}
+
+type ForestOwnershipArea {
+  """Forest land across all ownership categories in thousand hectares, five-year estimate."""
+  all: AnnualFact!
+  """Forest land held by individual owners in thousand hectares, five-year estimate."""
+  individual: AnnualFact!
+}
+
+type DomesticConsumptionFootprint {
+  """Emissions in Sweden from household demand for food and non-alcoholic drinks, tonnes of CO₂ equivalent."""
+  food: AnnualFact!
+  """Emissions in Sweden attributed to the transport spending division, tonnes of CO₂ equivalent. Direct household emissions are separate."""
+  transport: AnnualFact!
+}
+
+type NationalWaterResources {
+  """Water used in Sweden across all user groups in thousand cubic metres."""
+  used: AnnualFact!
+  """Water used by households in thousand cubic metres."""
+  households: AnnualFact!
+  """Water used by industry in thousand cubic metres."""
+  industry: AnnualFact!
+  """Total water withdrawals in Sweden in thousand cubic metres."""
+  withdrawn: AnnualFact!
+}
+
+type EnvironmentalSector {
+  """People employed in the environmental goods and services sector."""
+  employed: AnnualFact!
+  """Environmental sector value added in millions of kronor."""
+  valueAdded: AnnualFact!
+}
+
+type IndustrialEnergyDemand {
+  """Mining and manufacturing energy use including transport in terawatt-hours."""
+  energy: AnnualFact!
+  """Electricity used in mining and manufacturing in gigawatt-hours."""
+  electricity: AnnualFact!
+  """Megawatt-hours per employee in mining and manufacturing."""
+  perEmployee: AnnualFact!
+}
+
+type ProtectedAreaShares {
+  """Share of land in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  land: AnnualFact!
+  """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
+  sea: AnnualFact!
+}
+
+type SwedishMarineWildlife {
+  """Records by year found in Swedish waters. Porpoises are included in cetaceans. Counts depend on sampling."""
+  examinations(year: Int!): MarineExaminations
+  """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
+  porpoiseRecords: StatisticalSeries!
+  """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
+  cetaceanRecords: StatisticalSeries!
+  """Seal examination records by year found in Swedish waters, all recovery circumstances."""
+  sealRecords: StatisticalSeries!
+  """Records by year found in 2020–2025. All includes every recorded origin within that animal group. Blank combinations have no records in the sample. Sampling varies, so counts cannot estimate abundance or mortality."""
+  mammalExaminations: Measure!
+}
+
+type SwedishMarineWildlifeYear {
+  """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
+  porpoiseRecords: Reading!
+  """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
+  cetaceanRecords: Reading!
+  """Seal examination records by year found in Swedish waters, all recovery circumstances."""
+  sealRecords: Reading!
+}
+
+input SwedishMarineWildlifeSelection {
+  """Records by year found in 2020–2025. All includes every recorded origin within that animal group. Blank combinations have no records in the sample. Sampling varies, so counts cannot estimate abundance or mortality."""
+  mammalExaminations: MammalExaminationsChoices
+}
+
+type SwedishForestEcology {
+  """Share with more than 20 percent crown loss in thinning and final felling stands outside protected areas. Three-year estimates."""
+  defoliation(year: Int!): ConiferDefoliation
+  """Estimated annual production on forest land in thousand tonnes."""
+  berries(year: Int!): WildBerryProduction
+  """Dead wood on productive forest land in cubic metres per hectare, five-year estimate."""
+  deadWoodDensity: StatisticalSeries!
+  """Norway spruce with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  spruceCrownLoss: StatisticalSeries!
+  """Scots pine with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  pineCrownLoss: StatisticalSeries!
+  """Estimated annual production of wild lingonberries on forest land in thousand tonnes."""
+  lingonberryMass: StatisticalSeries!
+  """Estimated annual production of wild bilberries on forest land in thousand tonnes."""
+  bilberryMass: StatisticalSeries!
+  """Percentage of pine stems with recent moose browsing damage outside protected areas. Three-year estimates."""
+  recentBrowsing: Measure!
+  """Stems per hectare or percentage of stems on productive forest land outside protected areas. Three-year estimates."""
+  mooseDamage: Measure!
+  """Share of trees with each damage type in maturity classes B3–D2 on productive forest land outside protected areas. Five-year estimates. Damage types can overlap."""
+  treeInjury: Measure!
+  """Percentage of trees with more than 20 percent defoliation in thinning and final felling stands outside protected areas. Three-year estimates."""
+  crownLoss: Measure!
+  """Five-year estimates in millions of tonnes of dry matter by tree component. Use the published total for whole trees."""
+  livingBiomass: Measure!
+  """Five-year estimates of dead wood volume and volume per hectare. Forest scopes overlap."""
+  deadWoodSpecies: Measure!
+  """Five-year estimates of national volume and volume per hectare. Select the same forest scope to compare years."""
+  deadWoodDecay: Measure!
+  """Share of forest area where each species occurs. Ten-year estimates include ground, field and shrub layers. Occurrence differs from cover."""
+  plantOccurrence: Measure!
+  """Ground and field layer cover in percent. Ten-year estimates by reference year. Species and layers can overlap."""
+  plantCover: Measure!
+  """Annual estimated berry mass in thousand tonnes and density in berries per square metre on forest land."""
+  wildBerries: Measure!
+}
+
+type SwedishForestEcologyYear {
+  """Dead wood on productive forest land in cubic metres per hectare, five-year estimate."""
+  deadWoodDensity: Reading!
+  """Norway spruce with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  spruceCrownLoss: Reading!
+  """Scots pine with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
+  pineCrownLoss: Reading!
+  """Estimated annual production of wild lingonberries on forest land in thousand tonnes."""
+  lingonberryMass: Reading!
+  """Estimated annual production of wild bilberries on forest land in thousand tonnes."""
+  bilberryMass: Reading!
+}
+
+input SwedishForestEcologySelection {
+  """Percentage of pine stems with recent moose browsing damage outside protected areas. Three-year estimates."""
+  recentBrowsing: RecentBrowsingChoices
+  """Stems per hectare or percentage of stems on productive forest land outside protected areas. Three-year estimates."""
+  mooseDamage: MooseDamageChoices
+  """Share of trees with each damage type in maturity classes B3–D2 on productive forest land outside protected areas. Five-year estimates. Damage types can overlap."""
+  treeInjury: TreeInjuryChoices
+  """Percentage of trees with more than 20 percent defoliation in thinning and final felling stands outside protected areas. Three-year estimates."""
+  crownLoss: CrownLossChoices
+  """Five-year estimates in millions of tonnes of dry matter by tree component. Use the published total for whole trees."""
+  livingBiomass: LivingBiomassChoices
+  """Five-year estimates of dead wood volume and volume per hectare. Forest scopes overlap."""
+  deadWoodSpecies: DeadWoodSpeciesChoices
+  """Five-year estimates of national volume and volume per hectare. Select the same forest scope to compare years."""
+  deadWoodDecay: DeadWoodDecayChoices
+  """Share of forest area where each species occurs. Ten-year estimates include ground, field and shrub layers. Occurrence differs from cover."""
+  plantOccurrence: PlantOccurrenceChoices
+  """Ground and field layer cover in percent. Ten-year estimates by reference year. Species and layers can overlap."""
+  plantCover: PlantCoverChoices
+  """Annual estimated berry mass in thousand tonnes and density in berries per square metre on forest land."""
+  wildBerries: WildBerriesChoices
+}
+
+type SwedishEnvironmentalEconomy {
+  """Environmental goods and services sector employment and value added."""
+  sector(year: Int!): EnvironmentalSector
+  """Industry spending on environmental protection across all areas in millions of kronor."""
+  protectionOutlay: StatisticalSeries!
+  """Environmental sector value added in millions of kronor."""
+  greenValueAdded: StatisticalSeries!
+  """People employed in the environmental goods and services sector."""
+  greenJobs: StatisticalSeries!
+  """Environmentally motivated transfers by industry and either sector or environmental area, in thousands of kronor. These views overlap."""
+  greenTransfers: Measure!
+  """Environmental protection costs by industry and expenditure type. Amounts in millions of kronor and coefficients of variation in percent."""
+  protectionCosts: Measure!
+  """Investment or current expenditure by industry and environmental area. Amounts in millions of kronor and coefficients of variation in percent are separate."""
+  protectionByIndustry: Measure!
+  """Investment, current expenditure and their total in millions of kronor by environmental area. Subcategories overlap."""
+  protectionSpending: Measure!
+  """Net turnover from environmental activities by industry in millions of kronor."""
+  environmentalTurnover: Measure!
+  """Value added and production in millions of kronor and employment in persons by environmental area."""
+  environmentalActivities: Measure!
+}
+
+type SwedishEnvironmentalEconomyYear {
+  """Industry spending on environmental protection across all areas in millions of kronor."""
+  protectionOutlay: Reading!
+  """Environmental sector value added in millions of kronor."""
+  greenValueAdded: Reading!
+  """People employed in the environmental goods and services sector."""
+  greenJobs: Reading!
+}
+
+input SwedishEnvironmentalEconomySelection {
+  """Environmentally motivated transfers by industry and either sector or environmental area, in thousands of kronor. These views overlap."""
+  greenTransfers: GreenTransfersChoices
+  """Environmental protection costs by industry and expenditure type. Amounts in millions of kronor and coefficients of variation in percent."""
+  protectionCosts: ProtectionCostsChoices
+  """Investment or current expenditure by industry and environmental area. Amounts in millions of kronor and coefficients of variation in percent are separate."""
+  protectionByIndustry: ProtectionByIndustryChoices
+  """Investment, current expenditure and their total in millions of kronor by environmental area. Subcategories overlap."""
+  protectionSpending: ProtectionSpendingChoices
+  """Net turnover from environmental activities by industry in millions of kronor."""
+  environmentalTurnover: EnvironmentalTurnoverChoices
+  """Value added and production in millions of kronor and employment in persons by environmental area."""
+  environmentalActivities: EnvironmentalActivitiesChoices
+}
+
+"""Choose exact labels from mammalExaminations.classifications. Omit a choice to browse."""
+input MammalExaminationsChoices {
+  group: String
+  species: String
+  origin: String
+}
+
+"""Choose exact labels from wildBerries.classifications. Omit a choice to browse."""
+input WildBerriesChoices {
+  species: String
+  statistic: String
+}
+
+"""Choose exact labels from plantCover.classifications. Omit a choice to browse."""
+input PlantCoverChoices {
+  land: String
+  vegetation: String
+}
+
+"""Choose exact labels from plantOccurrence.classifications. Omit a choice to browse."""
+input PlantOccurrenceChoices {
+  land: String
+  species: String
+}
+
+"""Choose exact labels from deadWoodDecay.classifications. Omit a choice to browse."""
+input DeadWoodDecayChoices {
+  land: String
+  decay: String
+  statistic: String
+}
+
+"""Choose exact labels from deadWoodSpecies.classifications. Omit a choice to browse."""
+input DeadWoodSpeciesChoices {
+  land: String
+  species: String
+  statistic: String
+}
+
+"""Choose exact labels from livingBiomass.classifications. Omit a choice to browse."""
+input LivingBiomassChoices {
+  land: String
+  protection: String
+  component: String
+}
+
+"""Choose exact labels from crownLoss.classifications. Omit a choice to browse."""
+input CrownLossChoices {
+  species: String
+}
+
+"""Choose exact labels from treeInjury.classifications. Omit a choice to browse."""
+input TreeInjuryChoices {
+  species: String
+  damage: String
+}
+
+"""Choose exact labels from mooseDamage.classifications. Omit a choice to browse."""
+input MooseDamageChoices {
+  species: String
+  damage: String
+  statistic: String
+}
+
+"""Choose exact labels from recentBrowsing.classifications. Omit a choice to browse."""
+input RecentBrowsingChoices {
+  species: String
+}
+
+"""Choose exact labels from broadleafShare.classifications. Omit a choice to browse."""
+input BroadleafShareChoices {
+  protection: String
+}
+
+"""Choose exact labels from forestAge.classifications. Omit a choice to browse."""
+input ForestAgeChoices {
+  coverage: String
+  age: String
+}
+
+"""Choose exact labels from productiveAge.classifications. Omit a choice to browse."""
+input ProductiveAgeChoices {
+  land: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from standTypes.classifications. Omit a choice to browse."""
+input StandTypesChoices {
+  land: String
+  stand: String
+  statistic: String
+}
+
+"""Choose exact labels from forestOwnership.classifications. Omit a choice to browse."""
+input ForestOwnershipChoices {
+  owner: String
+}
+
+"""Choose exact labels from harvestResidues.classifications. Omit a choice to browse."""
+input HarvestResiduesChoices {
+  harvest: String
+  statistic: String
+}
+
+"""Choose exact labels from productFootprint.classifications. Omit a choice to browse."""
+input ProductFootprintChoices {
+  origin: String
+  use: String
+  product: String
+}
+
+"""Choose exact labels from householdFootprint.classifications. Omit a choice to browse."""
+input HouseholdFootprintChoices {
+  origin: String
+  purpose: String
+}
+
+"""Choose exact labels from machineryEmissions.classifications. Omit a choice to browse."""
+input MachineryEmissionsChoices {
+  gas: String
+  activity: String
+}
+
+"""Choose exact labels from buildingAirPollution.classifications. Omit a choice to browse."""
+input BuildingAirPollutionChoices {
+  pollutant: String
+  activity: String
+}
+
+"""Choose exact labels from waterDemand.classifications. Omit a choice to browse."""
+input WaterDemandChoices {
+  user: String
+}
+
+"""Choose exact labels from waterAbstraction.classifications. Omit a choice to browse."""
+input WaterAbstractionChoices {
+  waterType: String
+}
+
+"""Choose exact labels from householdWater.classifications. Omit a choice to browse."""
+input HouseholdWaterChoices {
+  supply: String
+}
+
+"""Choose exact labels from publicWaterUse.classifications. Omit a choice to browse."""
+input PublicWaterUseChoices {
+  user: String
+}
+
+"""Choose exact labels from publicWithdrawals.classifications. Omit a choice to browse."""
+input PublicWithdrawalsChoices {
+  waterType: String
+}
+
+"""Choose exact labels from networkPopulation.classifications. Omit a choice to browse."""
+input NetworkPopulationChoices {
+  network: String
+  connection: String
+}
+
+"""Choose exact labels from industrialWaterPurpose.classifications. Omit a choice to browse."""
+input IndustrialWaterPurposeChoices {
+  industry: String
+  purpose: String
+  coverage: String
+}
+
+"""Choose exact labels from industrialWaterSupply.classifications. Omit a choice to browse."""
+input IndustrialWaterSupplyChoices {
+  waterType: String
+}
+
+"""Choose exact labels from industrialWithdrawals.classifications. Omit a choice to browse."""
+input IndustrialWithdrawalsChoices {
+  breakdown: String
+  industry: String
+  waterType: String
+}
+
+"""Choose exact labels from industrialOutflow.classifications. Omit a choice to browse."""
+input IndustrialOutflowChoices {
+  destination: String
+}
+
+"""Choose exact labels from industrialLoads.classifications. Omit a choice to browse."""
+input IndustrialLoadsChoices {
+  industry: String
+  substance: String
+  destination: String
+}
+
+"""Choose exact labels from environmentalActivities.classifications. Omit a choice to browse."""
+input EnvironmentalActivitiesChoices {
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from environmentalTurnover.classifications. Omit a choice to browse."""
+input EnvironmentalTurnoverChoices {
+  industry: String
+}
+
+"""Choose exact labels from protectionSpending.classifications. Omit a choice to browse."""
+input ProtectionSpendingChoices {
+  expenditure: String
+  area: String
+}
+
+"""Choose exact labels from protectionByIndustry.classifications. Omit a choice to browse."""
+input ProtectionByIndustryChoices {
+  expenditure: String
+  industry: String
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from protectionCosts.classifications. Omit a choice to browse."""
+input ProtectionCostsChoices {
+  industry: String
+  expenditure: String
+  statistic: String
+}
+
+"""Choose exact labels from greenTransfers.classifications. Omit a choice to browse."""
+input GreenTransfersChoices {
+  industry: String
+  breakdown: String
+  category: String
+}
+
+"""Choose exact labels from industrialDemand.classifications. Omit a choice to browse."""
+input IndustrialDemandChoices {
+  scope: String
+}
+
+"""Choose exact labels from industrialFuels.classifications. Omit a choice to browse."""
+input IndustrialFuelsChoices {
+  industry: String
+  carrier: String
+}
+
+"""Choose exact labels from industrialEnergyCosts.classifications. Omit a choice to browse."""
+input IndustrialEnergyCostsChoices {
+  industry: String
+}
+
+"""Choose exact labels from energyPerEmployee.classifications. Omit a choice to browse."""
+input EnergyPerEmployeeChoices {
+  industry: String
+}
+
+"""Choose exact labels from peatHarvest.classifications. Omit a choice to browse."""
+input PeatHarvestChoices {
+  use: String
+}
+
+"""Choose exact labels from designatedArea.classifications. Omit a choice to browse."""
+input DesignatedAreaChoices {
+  designation: String
+  environment: String
+  statistic: String
+}
+
+"""Choose exact labels from protectedCover.classifications. Omit a choice to browse."""
+input ProtectedCoverChoices {
+  habitat: String
+  scope: String
+}
+
+"""Choose exact labels from networkHabitats.classifications. Omit a choice to browse."""
+input NetworkHabitatsChoices {
+  habitat: String
+  scope: String
+}
+
+"""Choose exact labels from siteSizes.classifications. Omit a choice to browse."""
+input SiteSizesChoices {
+  size: String
+  scope: String
+}
+
+"""Choose exact labels from marineSites.classifications. Omit a choice to browse."""
+input MarineSitesChoices {
+  statistic: String
+}
+
+"""Choose exact labels from reserveOwners.classifications. Omit a choice to browse."""
+input ReserveOwnersChoices {
+  size: String
+  owner: String
 }

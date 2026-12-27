@@ -1,0 +1,545 @@
+# Answer questions across subjects
+
+Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them to `POST /graphql`. To start with a search term, see [Find and compare series](query.md).
+
+| Question | Examples |
+| --- | --- |
+| What pressures affect the environment? | [Household footprints](#compare-emissions-from-household-spending) · [Marine wildlife](#check-animal-monitoring-records) · [Industrial water](#compare-industrial-water-use-and-employment) |
+| How do conditions vary between groups? | [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
+| What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
+| How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare emissions from household spending
+
+Run [CompareFootprints](../../examples/CompareFootprints.graphql). Both columns use the transport division of Swedish household spending. Only the emission origin changes. In 2024 the estimates were 2,237,976 tonnes of CO₂ equivalent in Sweden and 239,156 in Germany. The two countries are only part of the footprint. Direct household emissions are a separate category.
+
+Use `householdFootprint.classifications(dimension: "Purpose")` to choose another purpose. Keep both columns at the same classification level. For product groups and government demand, use `productFootprint`.
+
+## Check animal monitoring records
+
+Run [DiscoverWildlife](../../examples/DiscoverWildlife.graphql) and look for the harbour porpoise selector. Run [LandAndSea](../../examples/LandAndSea.graphql) for group totals. In 2025, 19 of 20 cetacean records were harbour porpoises. Leave the species count out of the sum when counting all cetaceans.
+
+## Compare industrial water use and employment
+
+Use the [water example](../../README.md#run-locally) to identify a survey year, then query that year in both domains. The jobs measure covers the environmental sector. Its population differs from the industry water survey, so these two values cannot give water use per employee.
+
+```graphql
+query WaterAndJobs {
+  sweden {
+    water { resources(year: 2020) { industry { value unit } } }
+    environmentalEconomy {
+      sector(year: 2020) {
+        employed { value unit }
+        valueAdded { value unit }
+      }
+    }
+  }
+}
+```
+
+## Comparing health and income
+
+Create a document in Nitro and run [AccessAndHealth](../../examples/Boreal.graphql). It shows broadband coverage, self-rated health and migration. Each number includes a year, unit, status and publisher. The health example uses 2024, the latest survey year available through the end of 2025.
+
+Search for `hälsa inkomst`, `mental health unemployed` or `bredband glesbygd`. Use the measure’s breakdowns to see valid choices, then copy a returned selector into a comparison. The following search limits results to the health inequalities domain. Remove the topic to search all subjects.
+
+```graphql
+# Search in Swedish or English. Copy a selector into sweden.compare.
+query ExploreHealth($term: String = "hälsa inkomst") {
+  discover(search: $term, topic: "healthEquity", first: 5) {
+    edges {
+      node {
+        path name description
+        concept { name related { name } }
+        breakdowns { dimension options }
+        series(first: 3) {
+          edges {
+            node {
+              name selector
+              latest { year value unit status source { publisher } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+This comparison uses the lowest and highest income fifths, both sexes together and the same age range of 16–84 years.
+
+```graphql
+# Self-reported health and activity within the same two income fifths, ages 16–84.
+query IncomeAndHealth {
+  sweden {
+    compare(fromYear: 2016, toYear: 2025, series: [
+      {named: LOW_INCOME_HEALTH}
+      {named: HIGH_INCOME_HEALTH}
+      {named: LOW_INCOME_ACTIVITY}
+      {named: HIGH_INCOME_ACTIVITY}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}
+```
+
+| Survey year | Good health, lowest fifth | Good health, highest fifth | Active, lowest fifth | Active, highest fifth |
+| --- | ---: | ---: | ---: | ---: |
+| 2018 | 59.7% | 80.4% | 49.7% | 73.3% |
+| 2020 | 62.1% | 82.6% | 50.4% | 77.8% |
+| 2021 | 62.3% | 82.3% | 51.8% | 77.2% |
+| 2022 | 60.0% | 80.4% | 53.2% | 77.7% |
+| 2024 | 57.1% | 77.8% | 50.4% | 75.5% |
+
+Good health includes people reporting good or very good general health. Active means at least 150 minutes a week. In 2024 the differences were 20.7 percentage points for self-rated health and 25.1 points for physical activity. The survey estimates are self-reported and unadjusted for age. Group differences alone cannot establish what caused them.
+
+For the 2024 health estimate the published confidence limits are 54.9–59.2% in the lowest fifth and 76.6–78.9% in the highest. The corresponding response counts were 2,051 and 4,826. Query the limits and counts in `healthEquity.incomeGradient(year: 2024)`. Use the supplied survey estimates directly. The number of responses is not a population weight.
+
+## Broadband coverage and online participation
+
+```graphql
+query BroadbandBySettlement {
+  sweden {
+    connectivity {
+      broadband(year: 2025) {
+        national { value unit }
+        sparse { value unit }
+        dense { value unit }
+        fibre { value unit }
+      }
+    }
+  }
+}
+```
+
+In 2025, 99.61% of households had access to 100 Mbit/s broadband. The figure was 96.12% in sparsely built areas and 99.95% in densely built areas. The 3.83 percentage point gap was smaller than the 24.01 point gap in 2023. Access describes available infrastructure. Subscription and use require separate evidence.
+
+| Question | Route under `sweden` | What to check |
+| --- | --- | --- |
+| Where is broadband available? | `connectivity.broadbandSpeeds` and `connectivity.networkAccess` | Pick households or workplaces. Proximity, available service and fibre in the building are separate measures. |
+| Where is mobile service available? | `connectivity.mobileCoverage` | National area shares for November 2025. Keep the assumed signal loss constant. The area excludes Vänern, Vättern, Mälaren and the Baltic Sea. |
+| Who asks for help online? | `digitalInclusion.participation(year: 2022)` | 2,578 yes responses among 12,410 answers, including unsure responses. Online participants cannot represent everyone over 65. |
+| How does employment relate to wellbeing? | `healthEquity.wellbeing(year: 2024)` | Compare employed and unemployed respondents. The employment breakdown refers to ages 16–64. |
+| What other survey breakdowns exist? | `livingHabits.exercise` and `socialConditions.financialStrain` | Income and birthplace cover ages 16–84. Education covers ages 25–84. The job loss question covers employed people aged 16–64. |
+| How many people moved? | `migration.flows(year: 2025)` | Registered moves into and out of Sweden were 89,434 and 77,483. Published net migration was 11,951. The country of movement may differ from citizenship or birthplace. |
+| Why did people move? | `migration.residenceGrounds` | The table covers people with non-Nordic citizenship. The reception system counts people enrolled at year-end. |
+| How much pollution comes from waste? | `environment.wasteEmissions(year: 2025)` | Nitrogen oxides and fine particles are measured in tonnes. Other pollutant series use different units. |
+
+The national survey is intermittent. Missing years return `NO_OBSERVATION`. The online participation survey is indexed to its October 2022 start. Its downloadable file contains 12,580 rows, fewer than the wider survey described in the catalogue. Blank answers are excluded for each question. All ages includes respondents under 65 and those with missing ages. No individual answers or free-text fields are published.
+
+All-age migration flows cover 2000–2025. Follow the source on the observation for the correct publication. The 2025 data uses new age bands and disclosure protection. Published totals can differ from sums of components.
+
+## Comparing school results and household conditions
+
+The example in `examples/Fjord.graphql` shows the latest available year for each selected series and checks price coverage for 2024. The year can differ between measures. To see the years they have in common, use `compare`.
+
+```graphql
+# Check commonYears and status before comparing the two grade measures.
+# National averages cannot explain differences between individual pupils.
+query EducationAndLivingConditions {
+  sweden {
+    compare(fromYear: 2016, toYear: 2025, series: [
+      {named: GRADE_NINE_MATH_POINTS}
+      {named: GRADE_NINE_MATH_TEST}
+      {named: CHILDREN_WITH_LOW_INCOME}
+      {named: POVERTY_RISK}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status source { publisher } } }
+    }
+  }
+}
+```
+
+| Year | Final maths grade points | National maths test points | Children aged 0–17 with low income standard | Population at risk of poverty |
+| --- | ---: | ---: | ---: | ---: |
+| 2022 | 12.2 | 11.2 | 161,260 | 14% |
+| 2023 | 12.2 | 11.9 | 145,385 | 13% |
+| 2024 | 12.1 | 11.6 | 130,089 | 13% |
+| 2025 | 12.0 | 11.4 | — | — |
+
+The three common years are 2022–2024. Between 2022 and 2024 the number of children living at home in households below the basic cost threshold fell by 31,171. The poverty risk column uses a different, relative income threshold and covers people in full-year households. The two school series describe grade 9 nationally. These aggregates cannot link a pupil’s results to family income.
+
+## Research and innovation
+
+Search `discover(search: "forskningsbidrag")` for the grant decision and funding measures. The concept links lead to related statistics. Select the purpose or recipient group in the measure breakdown to narrow the results.
+
+```graphql
+# Applications and calls have different publishers and denominators.
+query ResearchAndInnovation {
+  sweden {
+    annual(fromYear: 2020, toYear: 2025) {
+      year
+      researchFunding {
+        grantApplicationsDecided { value }
+        grantApprovalRate { value unit }
+        innovationCalls { value }
+      }
+    }
+  }
+}
+```
+
+Formas recorded 418 approvals out of 2,789 decisions in 2025 (14.99%). The year refers to the decision date. Use `researchFunding.allocations(year: 2025)` for amounts committed for that year. Projects can span sectors and years. Vinnova recorded 89 calls with 2025 publication dates. Older calls may have been entered retrospectively. Each series covers its reporting agency. Dividing approvals by calls would mix unrelated populations.
+
+## More questions to try
+
+| Question | Route under `sweden` | Interpretation |
+| --- | --- | --- |
+| Where were wholesale prices higher? | `energy.prices(year: 2024)` | The mean was €25.32/MWh in the north and €50.20/MWh in the south. Coverage was 98.72% and 99.07%. Each mean uses its own observed hours. |
+| How much did agencies use electronic purchasing? | `publicAdministration.purchasing(year: 2025)` | 154 respondents reported 5,364,191 electronic invoices and 1,175,605 electronic orders. One agency reported more electronic than total invoices. |
+| How long do patients stay? | `hospitalCare.inpatient(year: 2025)` | A stay averaged 5.05 days. Use `hospitalActivity` for the age breakdown. One person can have multiple stays. |
+| What did households spend? | `householdEconomy.consumption(year: 2024)` | Spending is in millions of current kronor. Use `householdSpending` for price and volume changes. |
+| What pension rights accrued? | `pensions.entitlements(year: 2024)` | Opening and closing rights are stocks. Their difference includes revaluations. |
+| How much fish was caught? | `recreationalFishing.catchTotals(year: 2024)` | Survey totals include fish released. Read each estimate alongside its margin of error. |
+| What was the nutrient balance? | `agriculture.pressures(year: 2022)` | Compare nitrogen and phosphorus per hectare. Agricultural water measures cover different years. |
+| Who received sustained income support? | `socialAssistance.sustainedAssistance` | Inspect sex, age and background. Some categories overlap. |
+
+Svenska kraftnät provides day-ahead prices. Pussel samples minute zero of each available hour, including only the first quarter after the switch to quarter-hour prices. Use `energy.electricityPrices` for observed hours, coverage and the share of negative samples by zone. These are sample means. A time-weighted calculation would require all settlement intervals.
+
+Digg purchasing totals cover agencies reporting all three counts in each year. The sample changes across 2022, 2024 and 2025. The distribution listed for 2023 contained 2024 data, so 2023 stays blank. Search `e-faktura` for the agency survey and the separate business survey.
+
+## Discover related measures
+
+Use [FindData](../../examples/FindData.graphql) with an English or Swedish search term. It returns definitions, related concepts, breakdowns, source notes and selectors for comparisons. For example, search for ambulance response, follow the link to related concepts and use an exact selector from a result.
+
+```graphql
+query FindResponseTimes {
+  discover(search: "ambulans") {
+    edges {
+      node {
+        path description
+        concept { name related { name } }
+        series(first: 5) {
+          edges { node { name selector latest { year value unit } } }
+        }
+      }
+    }
+  }
+}
+```
+
+Emergency response times are medians for the year ending in June. The ambulance series covers priority 1 calls. In 2025 the national median was 14.97 minutes. Public safety also covers confidence in the justice system, experiences reported in surveys and police reports. A report count and a survey percentage have different denominators.
+
+For a comparison across domains, combine named measures with a breakdown such as an age band. The employment rate covers ages 20–24, while the registered youth unemployment rate uses the labour force aged 18–24. The diploma rate follows an entry cohort. These figures describe separate populations.
+
+```graphql
+query EducationAndWork {
+  sweden {
+    compare(fromYear: 2017, toYear: 2025, series: [
+      {named: DIPLOMAS_IN_THREE_YEARS}
+      {work: {employmentByAge: {age: "20–24", sex: "All"}}}
+      {named: REGISTERED_YOUTH_UNEMPLOYMENT}
+      {named: ASSISTANCE_PEOPLE}
+    ]) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status source { publisher } } }
+    }
+  }
+}
+```
+
+The four series overlap in 2023–2025. Sweden had 246,676 social assistance recipients in 2025. The spending measure uses thousands of kronor, while payments per household use kronor.
+
+## Hotel demand and inflation
+
+How much of the change in Swedish hotel revenue since 2019 reflects higher prices? Combine guest nights and lodging revenue with the consumer price index. The three series overlap for all seven years.
+
+```graphql
+# To express revenue in 2019 kronor, multiply by CPI(2019) / CPI(year).
+query HotelDemand {
+  sweden {
+    compare(fromYear: 2019, toYear: 2025, series: [
+      {named: HOTEL_NIGHTS}
+      {named: HOTEL_REVENUE}
+      {named: CONSUMER_PRICE_INDEX}
+    ]) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status source { publisher portalUri } } }
+    }
+  }
+}
+```
+
+| Sweden | 2019 | 2025 | Change |
+| --- | ---: | ---: | ---: |
+| Hotel guest nights | 39,515,192 | 43,138,234 | +9.2% |
+| Lodging revenue, SEK billion | 26.45 | 34.25 | +29.5% |
+| Revenue per guest night, 2019 SEK | 669 | 635 | −5.1% |
+
+To reproduce the last row, divide revenue by guest nights and multiply by the CPI ratio for 2019 versus the comparison year. The 2025 ratio is 99.51 / 124.43. This adjusts for consumer prices across the economy. The result also reflects changes in guest mix and room occupancy. It cannot establish how the price of an individual room changed.
+
+## Publications and coverage
+
+```graphql
+query SourcesByYear {
+  sweden {
+    tourism {
+      hotelNights {
+        observations(fromYear: 2020, toYear: 2025) {
+          year value source { publisher title portalUri }
+        }
+      }
+    }
+    taxation {
+      income(year: 2024) {
+        taxableEarnedIncome { value unit source { publisher url portalUri } }
+      }
+    }
+  }
+}
+```
+
+- Five national accommodation totals continue through 2025. The original source covers 1978–2021 for hotels. The direct annual publication supplies 2022–2025. All five totals agree in 2021. The two publications allocate 2,346 nights differently between hotels and hostels in 2009. Pussel keeps the historical figures for that year. Other accommodation breakdowns can end earlier. Guest nights, arrivals, rooms and beds answer different questions.
+- Tax assessments combine nine annual files for 2017–2025. Use the reading’s source to find the matching report. Published precision varies. Tax items and deductions overlap.
+- Enterprise counts and turnover cover the business economy shown in the classification. Detailed industries overlap their parent groups. Activity units and legal enterprises are different statistical units. Digital recruitment difficulties concern ICT specialists. Survey margins of error use percentage points.
+- The building footprint includes imports. Origin and activity are two ways to break down the same total. Water monitoring values apply to the named locations. Lake nitrogen methods are separate. Coastal totals can include Finnish contributions.
+- Health registry rates use the population in each age and sex group. Compare like age adjustments. Elder care satisfaction measures the responses of people who answered the survey.
+
+## Comparing services across Sweden
+
+Run [PublicServices](../../examples/Services.graphql) for national school results, libraries, benefits, dental support, electricity interruptions and protected areas. All results are published for Sweden. No averaging of local percentages is involved.
+
+A parent or analyst can start with the question “What share of pupils passed mathematics?” Search for `matematik` or `maths`, check the available classifications and follow the concept to related measures.
+
+```graphql
+query DiscoverMaths {
+  discover(search: "matematik") {
+    edges {
+      node {
+        path name seriesCount
+        concept { name related { name } }
+        series(first: 3) {
+          edges { node { name selector latest { year value unit } } }
+        }
+      }
+    }
+  }
+}
+```
+
+Choose the pass-rate group for shares, the grade group for marks, or the national test group for test scores. The general school results field covers 19 subjects in grades 6 and 9 across all schools, municipal schools and independent schools. Grade E is the pass threshold. For example, compare the published totals with a more specific selection. Use the exact labels shown by the classifications or copy a returned selector.
+
+```graphql
+query CompareMaths {
+  sweden {
+    compare(fromYear: 2019, toYear: 2025, series: [
+      {named: MATH_PASS_RATE}
+      {education: {subjectPassRates: {
+        grade: "9", subject: "Mathematics", sector: "Independent", sex: "Women"
+      }}}
+    ]) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}
+```
+
+For a cross-domain example, run [CompareServices](../../examples/CompareServices.graphql). All five series have observations in 2019–2025. Units differ, so use each series’ own baseline for trend analysis. Shared years alone do not establish a causal relationship.
+
+| Year | Grade 9 maths pass rate | Library visits per resident | Sick child leave, net days | Outage minutes per customer | Protected land share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2019 | 88.2% | 6.01 | 6,694,133 | 156.0 | 13.7% |
+| 2020 | 89.7% | 3.99 | 8,309,870 | 93.4 | 13.8% |
+| 2021 | 90.4% | 2.91 | 8,381,430 | 80.1 | 13.8% |
+| 2022 | 88.7% | 4.33 | 8,563,171 | 95.2 | 13.9% |
+| 2023 | 89.1% | 4.54 | 7,977,317 | 86.8 | 13.9% |
+| 2024 | 87.2% | 4.63 | 7,294,545 | 85.0 | 14.2% |
+| 2025 | 87.3% | 4.60 | 6,541,206 | 117.9 | 14.3% |
+
+Figures are rounded for display. In 2025, customers experienced about 33 more minutes of interruptions on average than in 2024. The interruption frequency fell from 1.26 to 1.19 per customer over the same period. Compare the two separately through `energy.grid`.
+
+```graphql
+query CareAndWater {
+  sweden {
+    familySupport {
+      leave(year: 2025) {
+        parentalDays { value unit }
+        sickChildDays { value unit source { publisher licence } }
+      }
+    }
+    health { services(year: 2025) { availableBeds { value status } } }
+    water { connections(year: 2024) { publicWater { value unit } publicSewer { value unit } } }
+  }
+}
+```
+
+Net days are full-day equivalents. People can claim multiple benefits or payment levels during the same year. Use the published totals. The bed series has no 2025 observation in this release. Missing, suppressed and out-of-coverage values are never counted as zero.
+
+## Population, income support and debt
+
+Open the **Society** example in Nitro. For a smaller comparison, ask for a few annual measures by name.
+
+```graphql
+query PopulationAndDebt {
+  sweden {
+    annual(fromYear: 2023, toYear: 2025) {
+      year
+      demography { residents { value } }
+      incomeSupport { benefitRecipientsTotal { value } }
+      debtEnforcement { peopleInDebt { value } debtBalance { value unit } }
+    }
+  }
+}
+```
+
+| Year | Residents | People receiving unemployment benefits | People with debts in collection | Debt in collection, SEK billion |
+| --- | ---: | ---: | ---: | ---: |
+| 2023 | 10,551,707 | 235,185 | 417,248 | 119.1 |
+| 2024 | 10,587,710 | 289,784 | 436,995 | 138.0 |
+| 2025 | 10,605,529 | 311,463 | 449,703 | 154.1 |
+
+The columns describe different populations. Pussel has no person-level links between them. The 2025 benefit figures span a change in insurance rules. Debt balances include people with unknown residence, so dividing them by the resident population requires care. The table rounds debt to billions for readability. GraphQL returns SEK.
+
+Use `examples/IncomeAndDebt.graphql` to see which years have observations for every measure. The median benefit wait ends in 2024. The comparison retains the missing value in 2025.
+
+| Area | Start under `sweden` | What to check |
+| --- | --- | --- |
+| Demography | `demography.population(year: 2025)` and `demography.families(year: 2025)` | Population is measured at year-end. Births, deaths and moves occur during the year. From 2025, disclosure control can produce small discrepancies across age groupings. |
+| Income support | `incomeSupport.insurance(year: 2025)` or `labourMarket.insurance(year: 2025)` | Use the published recipient total. One person can receive multiple types of benefit. Survey unemployment is a different measure. |
+| Debt enforcement | `debtEnforcement.collection(year: 2025)` | Outstanding debt is a balance. Relief applications count filings. Amounts in `stateClaims` represent new claims submitted during the year. |
+| Elections | `elections.participation(year: 2022)` | Turnout is only observed for elections held in the specified year. Vote share denominators can vary by assembly. |
+| Commerce | `commerce.goods(year: 2025)` and `commerce.services(year: 2025)` | Headline values are in millions of SEK. Detailed goods trade uses thousands of SEK. Product groups can include subgroups. |
+| Transport | `transport.driving(year: 2025)` | Licence holder totals are rounded. The accident type breakdown includes fatalities through 2025 and injuries through 2024. The injury file reports only zeros after May 2025, so Pussel omits that year. |
+
+## Discover election data
+
+```graphql
+query ElectionChoices {
+  discover(search: "valdeltagande") {
+    edges { node { name path concept { name } } }
+  }
+  sweden {
+    elections {
+      seats {
+        classifications(dimension: "Party") { edges { node { value } } }
+      }
+      participation(year: 2022) { riksdag { year value unit status } }
+    }
+    findSeries(selection: {elections: {seats: {assembly: "Riksdag"}}}) {
+      edges { node { name selector latest { year value unit } } }
+    }
+  }
+}
+```
+
+The graph accepts the displayed labels. Copy a returned selector into a comparison, or use a named selection such as `RIKSDAG_TURNOUT`. The current release ends in 2025 even if a publisher also provides later years.
+
+## Housing, courts and enterprise technology
+
+Start with `examples/Expansion.graphql` in Nitro. For a time series, request several measures together. This query follows three published measures from 2023 to 2025.
+
+```graphql
+query NationalTrends {
+  sweden {
+    annual(fromYear: 2023, toYear: 2025) {
+      year
+      housing { annualRent { value unit } }
+      justice { districtCourtFilings { value unit } }
+      digital { aiUse { value unit } }
+    }
+  }
+}
+```
+
+| Year | Median annual rent (SEK/m²) | Cases filed in district courts | Enterprises using AI |
+| --- | ---: | ---: | ---: |
+| 2023 | 1,246 | 220,192 | 10% |
+| 2024 | 1,336 | 238,396 | 25% |
+| 2025 | 1,419 | 250,312 | 35% |
+
+The enterprise survey covers selected industries and firms with ten or more employees for this series. The 2025 margin of error is 2 percentage points. These measures describe different populations. Use them as separate trends.
+
+| Question | Start under `sweden` | Interpretation |
+| --- | --- | --- |
+| How many homes were built? | `housing.construction(year: 2025)` | Apartments and small homes count completed dwellings. Other breakdowns can include the same homes. |
+| How expensive is housing? | `housing.market(year: 2025)` | Compare rent per square metre and price indices separately. Housing cost shares and vacancies depend on the survey year. |
+| How busy are the courts? | `justice.courts(year: 2025, level: DISTRICT)` | Filed and decided cases cover the year. Pending cases are open at year-end. Age thresholds overlap. Bankruptcy filings count matters and do not establish outcomes. |
+| How much timber is growing? | `forestry.balance(year: 2022)` | Growth and losses are five-year annual means outside formally protected areas. Inventory volumes are stocks. Check changing land coverage in source notes. |
+| Which technologies are businesses adopting? | `digital.adoption(year: 2025)` | AI use and cloud purchases may overlap. Margins of error use percentage points. |
+| What is the distribution of salaries? | `labourMarket.salary(year: 2025, sex: FEMALE)` | Monthly SEK across all sectors. The headline selects the appropriate period. Detailed occupational breakdowns retain the published windows. |
+| How much storage is on the grid? | `energy.grid(year: 2025)` | Power in MW and capacity in MWh describe different properties. `districtEnergy` covers heating and cooling. |
+
+For a detailed series, ask for available choices first. Copy a returned `selector` into `sweden.compare`. See `examples/CompareFilings.graphql` for a comparison across subjects. New classifications accept the displayed labels directly.
+
+```graphql
+query CourtChoices {
+  sweden {
+    justice {
+      caseload {
+        classifications(dimension: "Court type") { edges { node { value } } }
+      }
+    }
+    findSeries(selection: {justice: {caseload: {stage: "Filed"}}}) {
+      totalCount
+      edges { node { name selector latest { year value unit } } }
+    }
+  }
+}
+```
+
+## Check population and local tax rates
+
+
+```graphql
+query AnnualStatistics {
+  municipalityByCode(code: "0180", validOn: "2025-12-31") {
+    profile(on: "2025-12-31") { name }
+    annualStatistics(fromYear: 2023, toYear: 2025) {
+      year
+      population { count }
+      children: population(group: AGE_0_17) { count method }
+      populationChange {
+        births
+        deaths
+        netMigration
+        growth
+      }
+      taxRates { municipal regional total attribution }
+    }
+  }
+}
+```
+
+The packaged data gives these results for Stockholm municipality.
+
+| Year | Residents | Age 0–17 | Births | Deaths | Net migration | Growth | Local income tax |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 988,943 | 189,727 | 11,553 | 6,161 | −1,560 | 4,195 | 29.82% |
+| 2024 | 995,574 | 188,314 | 11,430 | 5,850 | 1,157 | 6,631 | 30.36% |
+| 2025 | 999,239 | 185,940 | 11,348 | 5,995 | −1,753 | 3,665 | 30.60% |
+
+Population and movements come from Statistics Sweden (SCB). Tax rates come from RKA's Kolada API. **Källa: Kolada**. Use the published growth field when comparing years. The adjustment term and statistical disclosure controls can make growth differ from births minus deaths plus net migration.
+
+## Find a source or compare a county
+
+```graphql
+query Explore {
+  datasets(search: "migration") {
+    edges { node { title firstYear lastYear publisherName uri licence } }
+  }
+  countyByCode(code: "01") {
+    name(on: "2025-12-31")
+    population(on: "2025-12-31") { count method }
+    populationChange(year: 2025) { inMigration outMigration netMigration }
+  }
+}
+```
+
+The original datasets query has nine reviewed resources. Use portal for the full national index. Search is case-insensitive across titles, descriptions, publishers and identifiers in resource URLs. Omit the search argument to browse all entries. Each dataset can be refetched using its globally unique ID. County flows count crossings of a county border, so summing the flows of all its municipalities would overcount moves within the county.
+
+Send GraphQL operations as POST requests to `http://127.0.0.1:3000/graphql`. In the source tree, see `examples/` for the supplied client operations. In the runtime release, see `publish/examples/`. Use the following variables for ComparePopulation.
+
+```json
+{"code":"0180","from":"2024-12-31","to":"2025-12-31"}
+```
+
+Use the returned municipality ID for InspectPopulation and the county ID for CountyMembers. Pass the previous page's endCursor as after. Stop with Ctrl+C. `docker compose down` leaves the named database volume in place.

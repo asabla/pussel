@@ -1,0 +1,19 @@
+query DiscoverWildlife {
+  discover(search: "tumlare") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(search: "porpoise", first: 5) {
+          edges {
+            node {
+              selector
+              latest { year value unit source { publisher licence portalUri } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

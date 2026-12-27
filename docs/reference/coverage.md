@@ -1,0 +1,77 @@
+# Annual data coverage and licences
+
+The snapshot covers 1950–2025. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+
+| API | Inputs | Series | Numeric values |
+| --- | ---: | ---: | ---: |
+| SCB PxWeb v2 | 265 | 116,404 | 1,228,704 |
+| Kolada, national indicators | 878 | 1,856 | 16,400 |
+| Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
+| Tillväxtverket, accommodation | 3 | 953 | 12,294 |
+| Boverket, construction and real estate | 1 | 45 | 675 |
+| Havs- och vattenmyndigheten, aquatic monitoring | 4 | 491 | 8,424 |
+| Försäkringskassan, social insurance | 17 | 3,328 | 54,785 |
+| Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
+| IAF, unemployment insurance | 26 | 1,708 | 40,064 |
+| Kronofogden, debt enforcement | 4 | 86 | 1,055 |
+| Transportstyrelsen, transport | 5 | 31 | 803 |
+| Domstolsverket, Swedish courts | 19 | 3,951 | 77,291 |
+| SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 125 | 47,872 | 431,829 |
+| CSN, student finance | 6 | 3,503 | 31,832 |
+| Eurostat, Sweden | 16 | 45 | 1,152 |
+| SMHI, temperature stations | 14 | 14 | 804 |
+| Sveriges Riksbank, SWEA | 4 | 4 | 123 |
+| Formas, research applications and funding | 2 | 40 | 368 |
+| Vinnova, funding calls | 1 | 3 | 56 |
+| Digg, purchasing survey | 1 | 4 | 12 |
+| Svenska kraftnät, electricity prices | 1 | 24 | 144 |
+| Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
+| Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
+| Statens veterinärmedicinska anstalt, marine mammals | 2 | 36 | 130 |
+| **Total** | **1,445** | **182,267** | **1,946,137** |
+
+The 48 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,445 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,422 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Forest, marine and environmental data
+
+[Statens veterinärmedicinska anstalt](https://data.sva.se/) publishes [seal](https://data.sva.se/dcat/sva_hav/SVA_marina_daggdjur_phocids.rdf) and [cetacean](https://data.sva.se/dcat/sva_hav/SVA_marina_daggdjur_cetaceans.rdf) examinations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel translates species names and counts unique records by year found, species and recovery circumstances. It excludes undated finds and those outside 2020–2025. Only aggregate counts enter the graph. The 130 numeric observations include overlapping totals and breakdowns.
+
+The Swedish National Forest Inventory publishes national estimates via SLU. Berry production is annual. Defoliation and moose browsing use three-year windows, forest structure and dead wood use five years, and plant cover and occurrence use ten. The reference year indexes each window. Check source notes for changes to protected areas and provisional estimates.
+
+The SCB environmental accounts cover 46 emission origins, including a rest-of-world group. The household and product footprint measures select greenhouse gases in tonnes of CO₂ equivalent for 2008–2024. The Swedish Energy Agency’s industrial energy tables cover 2022–2025. The carrier breakdown uses GWh. Employment in the environmental sector is a count of persons, while output and value added are in millions of kronor.
+
+## Other publishers and methodology
+
+[Post- och telestyrelsen](https://statistik.pts.se/) publishes the broadband and mobile network mapping data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects the published national rows, translates categories and converts fractions to percentages. The [PRO survey](https://free.entryscape.com/store/688/resource/7) is marked CC0. Pussel publishes only aggregated answer counts.
+
+[Svenska kraftnät](https://data.svk.se/) publishes the selected market observations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel calculates summaries from hourly samples for each zone. Formas, Vinnova and Digg publications are marked CC0. The release includes aggregated funding and purchasing statistics. It excludes individual application and agency rows.
+
+[Boverket](https://www.boverket.se/) supplies building sector indicators under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects annual rows, translates headings and preserves the published units. The reviewed tourism, tax and aquatic monitoring distributions are marked CC0 in the catalogue. Source links, reporting periods and terms are available through the graph and in the analysis export.
+
+[Kolada](https://www.kolada.se/) from Rådet för främjande av kommunala analyser and [Försäkringskassan](https://www.forsakringskassan.se/) publish the selected data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects annual national cells and supplies English classifications. Source notes retain the indicator definitions and credits. The Kolada adapter requests only the published Riket aggregate. For example, 114 datasets map to one school pass-rate measure. A batch checksum identifies the complete response, and the linked dataset identifies the individual indicator.
+
+[Energimarknadsinspektionen](https://ei.se/) publishes national electricity interruption files under CC0. Pussel converts customer fractions to percentages. Duration is minutes per customer and frequency is interruptions per customer. The input hash covers the ordered JSON array of 16 UTF-8 CSV texts without byte order marks. The notes list each year and file. For material flows, repeated levels with identical observations are excluded. Protected areas can overlap, so use the published total without overlaps.
+
+The 35 inputs from IAF, Kronofogden and Transportstyrelsen are CSV files linked directly to CC0 datasets in the portal. The release builder validates their headers, licences, download links, categories and partition keys. Published totals remain distinct from breakdowns. National sums use documented partitions and exclude incomplete years. Source notes explain each calculation.
+
+SCB serves multiple producers, including the Energy Agency, Environmental Protection Agency, National Mediation Office, Transport Analysis, Board of Agriculture and Financial Supervisory Authority. SCB, FOHM, CSN, Domstolsverket and SLU tables were selected from CC0-labelled records. The survey is intermittent. CSN totals can count each person once across multiple groups. Compare aggregate estimates only after checking definitions. [Eurostat](https://ec.europa.eu/eurostat/about-us/policies/copyright) supplies annual Swedish indicators. Pussel averages reported daily policy and exchange rates from [Sveriges Riksbank](https://www.riksbank.se/en-gb/statistics/). All twelve months must be represented. Partial opening years are excluded. [SMHI](https://www.smhi.se/data) monthly observations are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station value is the unweighted average of twelve monthly means, with SMHI quality flags retained. Station temperatures do not represent national means.
+
+## Population and local tax coverage
+
+The population, geography and tax snapshots were retrieved on **27 December 2026 UTC**. [SCB open data](https://www.scb.se/vara-tjanster/oppna-data/) is distributed under CC0. For these worker imports, the source bundle includes raw inputs and a dated checksum manifest in `Data/`. Fixed request URLs are defined under `Providers/`. No account is needed.
+
+| Input | Mapping |
+| --- | --- |
+| [2026 county and municipality list](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) | 21 counties and 290 municipalities, with string codes and Swedish names. |
+| [SCB municipal change register](https://www.scb.se/contentassets/6a74a52b28994e2bbe23dcdd6754987c/knkodnyckel.xls) | The four code periods from 1999 onward inform the reviewed assignments in Geography.cs. The 2026 registry anchors the opaque IDs. Knivsta starts in 2003. Heby changes county and code in 2007. Malung changes name in 2008. |
+| [TAB638](https://statistikdatabasen.scb.se/api/v2/tables/TAB638/metadata?lang=en) | Published 21 February 2025. Year-end totals and single-year ages for 1999–2024. SCB uses the following 1 January administrative division. |
+| [TAB6776](https://statistikdatabasen.scb.se/api/v2/tables/TAB6776/metadata?lang=en) | Published 24 February 2026. Totals and all three requested age groups on 31 December 2025. SCB reports the administrative division of 1 January 2025. |
+| [TAB5169](https://statistikdatabasen.scb.se/api/v2/tables/TAB5169/metadata?lang=en) and [TAB6481](https://statistikdatabasen.scb.se/api/v2/tables/TAB6481/metadata?lang=en) | Published annual population movements for 2000–2024 and 2025 respectively. SCB uses the administrative division at the start of the year. |
+| [Kolada API v3](https://kolada.se/om-oss/api/) | Published local income tax percentages for 2003–2026. N00900 is the total, N00901 the municipal part and N00902 the regional part. |
+
+- Code and profile dates span 1999–2026. The annual query accepts this same inclusive range. Individual measures can cover fewer years. Data from a year in progress is never substituted for a completed annual count.
+- For 1999–2024, Pussel aggregates single-year ages into 0–17, 18–64 and 65+, including the 100+ group. Every age sum is checked against the published total before import. For 2025, SCB applies disclosure control independently to each cell. The three published Stockholm age groups add up to 999,234 while the published total is 999,239. Pussel returns each published figure unchanged. The population method distinguishes SUM_OF_SINGLE_AGES from PUBLISHED.
+- Year-end readings outside coverage return NO_OBSERVATION. Pussel preserves legal identity for Heby across the 2007 transfer, even though SCB uses its current code for older releases. Knivsta before 2003 returns OUTSIDE_MUNICIPALITY_LIFETIME. Uppsala in 2002 and counties 03 and 19 in 2006 return NO_OBSERVATION for population because the published division reflects the following year's split or transfer. Pussel does not reconstruct parcel-level boundary changes.
+- Outside their coverage, populationChange and taxRates return null. Missing components remain null, including two Kolada values for municipality 2101 in 2006. Tax rates are percentages, so 30.6 means 30.6%. **Källa: Kolada**. When redistributing the unmodified rates, keep the attribution. Follow [Kolada's terms](https://kolada.se/om-oss/api/) for your own calculations. This project is independent of RKA.
+- A missing import yields DATA_PENDING on the affected field. A hard expiry or failed initial fetch yields SOURCE_UNAVAILABLE. Other fields remain usable. A request may reserve up to 1,000 municipality slots and 3,000 annual rows. Page sizes are limited to 100.

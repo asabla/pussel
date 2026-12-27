@@ -193,6 +193,10 @@ public static class Graph
             "SwedishLivingHabits.activity","SwedishLivingHabits.nicotine","SwedishSocialConditions.security",
             "SwedishSocialConditions.support","SwedishMigration.flows","SwedishMigration.reasons",
             "SwedishEnvironment.wasteEmissions",
+            "SwedishMarineWildlife.examinations",
+            "SwedishForestEcology.berries", "SwedishForestEcology.defoliation",
+            "SwedishForestry.ownership", "SwedishClimate.domesticFootprint", "SwedishWater.resources",
+            "SwedishEnvironmentalEconomy.sector", "SwedishEnergy.industry", "SwedishNature.protectedShares",
             "SwedishEducation.assessment","SwedishHospitalCare.inpatient","SwedishHospitalCare.staffing",
             "SwedishHospitalCare.experience","SwedishHospitalCare.treatment","SwedishHospitalCare.costs",
             "SwedishHouseholdEconomy.income","SwedishHouseholdEconomy.consumption","SwedishChildhood.livingConditions",
@@ -307,7 +311,7 @@ public static class Graph
         app.MapGraphQL("/graphql").WithOptions((NitroAppOptions o) =>
         {
             o.Title = "Pussel";
-            o.Document = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "examples", "Boreal.graphql"));
+            o.Document = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "examples", "LandAndSea.graphql"));
             o.ServeMode = ServeMode.Embedded;
             o.DisableTelemetry = true;
         });

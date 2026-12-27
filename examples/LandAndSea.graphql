@@ -1,0 +1,30 @@
+query LandAndSea {
+  sweden {
+    forestEcology {
+      berries(year: 2025) {
+        bilberries { ...AnnualValueWithSource }
+        lingonberries { ...AnnualValueWithSource }
+      }
+    }
+    marineWildlife {
+      examinations(year: 2025) {
+        seals { ...AnnualValueWithSource }
+        cetaceans { ...AnnualValueWithSource }
+      }
+    }
+    energy {
+      industry(year: 2025) {
+        energy { ...AnnualValueWithSource }
+        electricity { ...AnnualValueWithSource }
+      }
+    }
+  }
+}
+
+fragment AnnualValueWithSource on AnnualFact {
+  year
+  value
+  unit
+  status
+  source { publisher licence }
+}

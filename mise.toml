@@ -37,13 +37,24 @@ run = "dotnet run --no-build -- status"
 [tasks.architecture]
 run = [
   "python3 tests/test_projection.py",
+  "PYTHONPATH=tools python3 tests/test_land.py",
   "python3 tests/test_architecture.py"
 ]
 
 [tasks.package]
-depends = ["test", "architecture"]
+depends = ["test", "architecture", "readability"]
 run = [
   "dotnet publish -c Release --no-restore -p:UseAppHost=false -o dist/publish",
   "cp Dockerfile.runtime dist/Dockerfile",
-  "cp compose.yaml README.md providers.example.json dist/"
+  "cp compose.yaml README.md schema.graphql providers.example.json dist/",
+  "cp -R docs examples dist/"
+]
+
+[tasks.readability]
+depends = ["restore"]
+tools = { "ruff" = "0.14.10" }
+run = [
+  "ruff format --check tools/annual_land.py tests/test_land.py",
+  "ruff check tools/annual_land.py tests/test_land.py",
+  "dotnet format tests/Pussel.Tests.csproj --verify-no-changes --no-restore --include tests/LandAndSea.cs"
 ]

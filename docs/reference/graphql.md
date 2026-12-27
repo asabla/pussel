@@ -1,0 +1,61 @@
+# GraphQL reference
+
+Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema and `GET /graphql/` for Nitro. The [public schema](../../schema.graphql) lists types, arguments, descriptions and defaults.
+
+| Field | Result |
+| --- | --- |
+| `discover` | Measure groups matching a subject or text search |
+| `sweden.concepts` | Domain owners, related concepts and query paths |
+| `sweden.findSeries` | Individual series, exact categories and reusable selectors |
+| `sweden.compare` | Columns in selection order and rows in calendar order |
+| `coverage` | Counts for the catalogue and annual snapshot |
+| `portal` | Metadata and links to concepts and measures when available |
+
+## Facts and readings
+
+Annual facts cover calendar years within 1950–2025. Actual coverage varies. Inspect `status`, `reason`, `ruleVersion` and `evidence` to understand how a value was chosen. Only AVAILABLE has a selected observation. NO_OBSERVATION has no numeric evidence. CONFLICT retains comparable observations and leaves the value, source and reason null. The Evidence example shows two publications of the same Swedish emissions inventory. They count once.
+
+Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integrated series. The existing `at`, `observations` and `sweden.compare` fields retain individual published series and flags. These can be useful for inspecting the original number.
+
+## Comparisons
+
+- `sweden.compare` accepts 1–20 distinct selections in any combination of subjects. Each selection must resolve to one series before the year filter applies. A partial selection that matches several series gives an error with a suggestion to use `findSeries`.
+- Readings follow the input order. Missing years remain visible. `latestCommonYear` is null if no year in the requested interval contains numbers for all columns. Common years can still include flagged values.
+- `change` is also available on a single series. It compares the selected endpoints exactly. It withholds changes for missing endpoints or a break marked by the publisher after the start through the end year. Check source notes for methodology changes without machine-readable flags.
+- Differences for percentage levels use percentage points. Relative growth is omitted for percentages, percentage points, Celsius and nonpositive baselines. Other differences keep the original unit. A gap inside the interval is disclosed in the note.
+- See `examples/YouthUnemployment.graphql` for a complete comparison by age and sex. For GraphQL variables, pass the same structure as JSON objects with enum values as strings, using the variable type `[SeriesSelection!]!`.
+
+## Catalogue coverage and compatibility
+
+```graphql
+query EnergyCatalogue {
+  portal(theme: "Energy", hasData: true, first: 5) {
+    totalCount
+    subjects { value count }
+    edges { node { title hasData measures { name path units firstYear lastYear } } }
+  }
+}
+```
+
+The catalogue is broader than the analytical release. `subjects` displays recognised publisher themes and linked topics. An empty list means no mapped subject is known. A portal result with `hasData: false` has no link to this annual release. Use `discover` for all available groups, including those without a corresponding portal record. The original source-oriented operations remain available for clients that already use them.
+
+- **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
+- **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
+- Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
+- **hasData** selects the 1,422 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+
+## Migrating existing clients
+
+Existing operations remain callable. Deprecated fields appear in introspection when `includeDeprecated` is enabled. Their continued availability is for compatibility. Avoid new dependencies on provider IDs.
+
+| Existing operation | Preferred operation |
+| --- | --- |
+| Root indicators and dimension codes | sweden.findSeries with search and a domain selection |
+| Root compare with IDs | sweden.compare with the selectors returned by findSeries |
+| PortalRecord.sourceIds | PortalRecord.concepts and measures |
+| Coverage.sources and AnnualSource.provider | sweden.concepts and StatisticalSeries.source.publisher |
+| Large enum inputs such as occupation | Measure.classifications and the matching occupationLabel input |
+
+Thirty large classification inputs are deprecated. Their enum definitions remain available for existing operations. New classification values are returned as data. Small reviewed enums still provide autocomplete. The public catalogue lists published metadata and its links to the graph. The private import plans, credentials and execution policy stay outside the active public graph. Deprecation does not restrict access to legacy public identifiers.
+
+See [coverage and licences](coverage.md) for publication-specific notes.

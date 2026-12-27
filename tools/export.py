@@ -144,9 +144,14 @@ def main():
         z.write(ROOT/'examples'/'Sweden.graphql','Sweden.graphql')
         table(z,'reports',['sourceId','year','portalUri','url','sha256'],
               (dict(sourceId=s['id'],**part) for s in data['sources'] for part in s.get('parts',[])))
-        for example in ('Boreal.graphql','CompareBoreal.graphql','ExploreHealth.graphql','Participation.graphql',
-                        'FindData.graphql','ResearchFunding.graphql','Fjord.graphql','CompareFjord.graphql','Atlas.graphql','CompareAtlas.graphql','HotelDemand.graphql'):
-            z.write(ROOT/'examples'/example,example)
+        for example in (
+            "LandAndSea", "DiscoverWildlife", "CompareFootprints",
+            "Boreal", "CompareBoreal", "ExploreHealth", "Participation",
+            "FindData", "ResearchFunding", "Fjord", "CompareFjord",
+            "Atlas", "CompareAtlas", "HotelDemand",
+        ):
+            filename = f"{example}.graphql"
+            z.write(ROOT / "examples" / filename, filename)
         z.write(ROOT/'examples'/'Services.graphql','Services.graphql')
         z.write(ROOT/'examples'/'CompareServices.graphql','CompareServices.graphql')
         z.write(ROOT/'examples'/'Society.graphql','Society.graphql')
@@ -188,7 +193,11 @@ Benefit recipients can appear in multiple categories. Net days are full-day equi
 Water and nature statistics have different reference periods. Check the coverage of each series.
 Use subject, concept and measure in series.csv to browse in plain language. The path column
 identifies a group in GraphQL. Categories holds the exact dimension labels for that series.
-Forest inventory years refer to overlapping estimates. Cases filed and decided are flows.
+Forest estimates use overlapping periods of three, five or ten years. Berry production is annual.
+Marine mammal counts describe examined records by year found. They cannot establish population trends.
+Household footprints use Sweden as the demand boundary. Origin identifies where emissions occur.
+Select one level of the spending classification to avoid counting the same emissions twice.
+Cases filed and decided are flows.
 Election turnout is observed only in election years. Unemployment insurance benefits and survey
 unemployment have different definitions. Individuals can appear in more than one benefit group.
 Debt enforcement totals include people with unknown residence. The 2025 road injury series is

@@ -14,12 +14,35 @@ import json
 from pathlib import Path
 import sys
 
+
+def examination_counts(layout, raw):
+    counts = defaultdict(int)
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    for record in rows:
+        found = record["Date_found"]
+        if not found or not 2020 <= int(found[:4]) <= 2025:
+            continue
+
+        year = int(found[:4])
+        species = layout["species"][record["Species"]]
+        origin = layout["origins"][record["Source"]]
+        counts[("All", "All"), year] += 1
+        counts[(species, "All"), year] += 1
+        counts[("All", origin), year] += 1
+        counts[(species, origin), year] += 1
+
+    for (coordinates, year), total in counts.items():
+        yield coordinates, year, total
+
+
 def service_cells(plan, raw):
     def numeric(v):
         return float(Decimal(v.replace(',','.')))
 
     layout = plan['layout']
-    if plan['provider'] == 'Kolada':
+    if plan["provider"] == "SVA":
+        yield from examination_counts(layout, raw)
+    elif plan['provider'] == 'Kolada':
         for row in json.loads(raw)['values']:
             assert row['municipality'] == '0000'
             if row['kpi'] != layout['indicator']:

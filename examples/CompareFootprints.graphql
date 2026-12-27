@@ -1,0 +1,17 @@
+# The origin is where emissions occur. Both series describe Swedish household demand.
+query CompareFootprints {
+  sweden {
+    compare(
+      fromYear: 2019
+      toYear: 2024
+      series: [
+        { climate: { householdFootprint: { origin: "Sweden", purpose: "Division · transport" } } }
+        { climate: { householdFootprint: { origin: "Germany", purpose: "Division · transport" } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -115,6 +115,37 @@ public sealed partial class Discovery
         StatisticalSeries Exact(string group, params string[] labels) => measures[group].Items
             .Single(s => s.Categories.Select(c => c.Value).SequenceEqual(labels));
 
+        Map("MarineExaminations.seals", "marineWildlife.sealRecords", "records");
+        Map("MarineExaminations.cetaceans", "marineWildlife.cetaceanRecords", "records");
+        Map("MarineExaminations.porpoises", "marineWildlife.porpoiseRecords", "records");
+
+        Map("WildBerryProduction.bilberries", "forestEcology.bilberryMass", "thousand tonnes");
+        Map("WildBerryProduction.lingonberries", "forestEcology.lingonberryMass", "thousand tonnes");
+
+        Map("ConiferDefoliation.pine", "forestEcology.pineCrownLoss", "%");
+        Map("ConiferDefoliation.spruce", "forestEcology.spruceCrownLoss", "%");
+
+        Map("ForestOwnershipArea.all", "forestry.forestLand", "thousand hectares");
+        Map("ForestOwnershipArea.individual", "forestry.individualForestLand", "thousand hectares");
+
+        Map("DomesticConsumptionFootprint.food", "climate.domesticFoodFootprint", "tonnes CO₂e");
+        Map("DomesticConsumptionFootprint.transport", "climate.domesticTransportFootprint", "tonnes CO₂e");
+
+        Map("NationalWaterResources.used", "water.totalWaterUse", "thousand m³");
+        Map("NationalWaterResources.households", "water.householdDemand", "thousand m³");
+        Map("NationalWaterResources.industry", "water.industryDemand", "thousand m³");
+        Map("NationalWaterResources.withdrawn", "water.waterWithdrawn", "thousand m³");
+
+        Map("EnvironmentalSector.employed", "environmentalEconomy.greenJobs", "persons");
+        Map("EnvironmentalSector.valueAdded", "environmentalEconomy.greenValueAdded", "SEK million");
+
+        Map("IndustrialEnergyDemand.energy", "energy.miningAndManufacturing", "TWh");
+        Map("IndustrialEnergyDemand.electricity", "energy.factoryElectricity", "GWh");
+        Map("IndustrialEnergyDemand.perEmployee", "energy.industrialIntensity", "MWh per employee");
+
+        Map("ProtectedAreaShares.land", "nature.parkReserveHabitatLandShare", "%");
+        Map("ProtectedAreaShares.sea", "nature.parkReserveHabitatSeaShare", "%");
+
         Map("BroadbandAvailability.national", "connectivity.fastBroadband", "%");
         Map("BroadbandAvailability.sparse", "connectivity.ruralBroadband", "%");
         Map("BroadbandAvailability.dense", "connectivity.denseBroadband", "%");

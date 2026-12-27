@@ -5,6 +5,10 @@ from pathlib import Path
 
 TRANSLATIONS = json.loads(Path(__file__).with_name('translations.json').read_text())
 
+CATEGORY_LABELS = json.loads(
+    (Path(__file__).parent / "bindings" / "labels.json").read_text()
+)
+
 LABELS={
     'Hela landet':'Sweden','Exkl. formellt skyddade områden':'Outside formally protected areas',
     'Utanför formellt skyddade områden':'Outside formally protected areas',
@@ -196,6 +200,10 @@ FISHING_STATS={
 }
 
 def readable_label(source, field, axis, text):
+    overrides = CATEGORY_LABELS.get(source, {}).get(field, {})
+    if axis["code"] in overrides:
+        return overrides[axis["code"]]
+
     if source in FISHING_STATS and field=='ContentsCode':
         return FISHING_STATS[source][text]
     if source in (*FISHING_STATS,'TAB3035','TAB3565'):

@@ -16,6 +16,15 @@ def run(query):
 
 
 cases={
+ 'marineWildlife.examinations':'seals cetaceans porpoises',
+ 'forestEcology.berries':'bilberries lingonberries',
+ 'forestEcology.defoliation':'pine spruce',
+ 'forestry.ownership':'all individual',
+ 'climate.domesticFootprint':'food transport',
+ 'water.resources':'used households industry withdrawn',
+ 'environmentalEconomy.sector':'employed valueAdded',
+ 'energy.industry':'energy electricity perEmployee',
+ 'nature.protectedShares':'land sea',
  'connectivity.broadband':'national sparse dense fibre',
  'connectivity.mobile':'voice fiveG data',
  'digitalInclusion.participation':'asksForHelp helpAnswers included inclusionAnswers',

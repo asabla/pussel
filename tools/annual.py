@@ -9,11 +9,19 @@ import csv
 import annual_csv
 import annual_services
 import annual_connectivity
+import annual_land
 import annual_public
 import hashlib
 import json
 import re
 
+TIME_AXES = {
+    "SCB": "Tid",
+    "CSN": "Kalenderår",
+    "FOHM": "År",
+    "Eurostat": "time",
+    "Courts": "År",
+}
 SMHI_RECORD = 'https://opendata-catalog.smhi.se/md/9c6a50fb-d491-48d2-b94e-d9b43f29470d'
 BANK = {'SECBREPOEFF': ('Policy rate', 'percent'), 'SEKEURPMI': ('Euro', 'SEK/EUR'),
         'SEKUSDPMI': ('US dollar', 'SEK/USD'), 'SEKNOKPMI': ('Norwegian krone', 'SEK/NOK')}
@@ -36,7 +44,10 @@ def unit_for(key, dimensions, cats, plan):
     if plan['provider']=='Courts':
         return plan['unit']
     if plan['provider']=='SLU':
-        measure=cats['Tabellinnehåll']['label'][dimensions['Tabellinnehåll']]
+        code = dimensions["Tabellinnehåll"]
+        measure = cats["Tabellinnehåll"]["label"][code]
+        if plan.get("inventory"):
+            return annual_land.INVENTORY_UNITS[measure]
         if measure=='Avverkad areal':
             return 'thousand hectares'
         require(measure in ('milj. m³sk','Volym (milj. m³sk)','Volym (milj. m³)','Avverkad volym'),key+' forest unit')
@@ -76,8 +87,11 @@ def jsonstat(key, plan, raw, source):
     d = json.loads(raw)
     ids, sizes = d['id'], d['size']
     provider = plan['provider']
-    time_axis = dict(SCB='Tid', CSN='Kalenderår', FOHM='År', Eurostat='time', Courts='År',
-                     SLU='År (Femårsmedelvärde)' if 'År (Femårsmedelvärde)' in ids else 'År')[provider]
+    if provider == "SLU":
+        time_axis = annual_land.inventory_period(ids)
+    else:
+        time_axis = TIME_AXES[provider]
+
     require(d['class'] == 'dataset' and ids == plan['dimensions'] and len(sizes) == len(ids)
             and time_axis in ids and 0 < prod(sizes) <= 150000, key)
     require(d['source'] == ('ESTAT' if provider == 'Eurostat' else plan['publisher']), key+' publisher')
@@ -88,6 +102,8 @@ def jsonstat(key, plan, raw, source):
         require(codes['Region'] == [national] and national in ('00','00L','VR00'), key+' requires national coverage')
         if national != '00':
             require(cats['Region']['label'][national] in ('Sweden','All regions'), key+' regional aggregate')
+    if key in ("TAB7084", "TAB7085"):
+        require(codes["AmneMiljo"] == ["GHG"], key + " expected greenhouse gases only")
     if provider == 'Eurostat':
         require(codes['geo'] == ['SE'] and codes['freq'] == ['A'], key+' requires Swedish annual data')
     # JSON-stat uses row-major order. CSN places year before sex and measure.
@@ -112,7 +128,9 @@ def jsonstat(key, plan, raw, source):
         source['notes'].append('The national health survey is not annual in every period. Confidence limits and response counts have separate series.')
     if provider == 'SCB':
         source['portalUri'] = 'https://statistikdatabasen.scb.se/dataset/'+key
-    if provider=='SLU':
+    if plan.get("inventory"):
+        annual_land.inventory_notes(source, cats, plan.get("slice", {}), time_axis)
+    elif provider=='SLU':
         source['method']='National Forest Inventory. Five-year estimates indexed by the published reference year.'
         source['notes']=[re.sub('<[^>]+>','',s) for s in source['notes']]
         source['notes'].append('Overlapping five-year windows. Check the treatment of protected and mountain areas before comparing periods.')
@@ -216,10 +234,14 @@ def build(cache, plans, records):
     for key, plan in plans.items():
         raw = (cache/key).read_bytes()
         source = dict(id=key, sha256=hashlib.sha256(raw).hexdigest(),
-                      **{k:v for k,v in plan.items() if k not in ('dimensions','body','slice','unit','nationalCode','measureUnits','csv','layout')})
+                      **{k:v for k,v in plan.items() if k not in ('dimensions','body','slice','unit','nationalCode','inventory','measureUnits','csv','layout')})
         if 'layout' in plan:
             record = records[source['portalUri']]
-            licence = 'publicdomain/zero/1.0/' if plan['provider'] not in ('FK','Kolada','Boverket','Svk','PTS') else 'licenses/by/4.0/'
+            if plan["provider"] in annual_services.ATTRIBUTION_REQUIRED:
+                licence = "licenses/by/4.0/"
+            else:
+                licence = "publicdomain/zero/1.0/"
+
             require(any(s.rstrip('/') == prefix+licence[:-1] for prefix in
                         ('https://creativecommons.org/', 'http://creativecommons.org/')
                         for s in record['licences']), key+' licence')

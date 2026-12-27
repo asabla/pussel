@@ -17,7 +17,7 @@ class Architecture(unittest.TestCase):
     def test_domain_files_do_not_name_inputs(self):
         names=[root/'tools'/f for f in ('concepts.txt','headlines.txt','named.json')]+[root/'Data/domain-model.json']
         for f in names:
-            self.assertNotRegex(f.read_text(),r'TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|https?://')
+            self.assertNotRegex(f.read_text(),r'TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|https?://')
         with gzip.open(root/'Data/semantics.json.gz') as f:
             metadata=json.load(f)
         groups=[g['field'] for t in metadata['topics'] for g in t['groups']]
@@ -43,7 +43,7 @@ class Architecture(unittest.TestCase):
                 source=sources[key]
                 record=records[source['portalUri']]
                 self.assertEqual(record['kind'],'DATASET')
-                by = source['provider'] in ('Kolada','FK','Boverket','Svk','PTS')
+                by = source['provider'] in ("Kolada", "FK", "Boverket", "Svk", "PTS", "SVA")
                 self.assertEqual(source['licence'], 'CC BY 4.0' if by else 'CC0 1.0')
                 licence = 'licenses/by/4.0/' if by else 'publicdomain/zero/'
                 self.assertTrue(any(licence in link for link in record['licences']))
@@ -52,7 +52,7 @@ class Architecture(unittest.TestCase):
                     self.assertIn('creativecommons.org/licenses/by/4.0/', ' '.join(source['notes']))
                 self.assertNotIn(record['uri'],linked)
                 linked.add(record['uri'])
-        self.assertEqual(len(linked),1276)
+        self.assertEqual(len(linked), 1345)
         named=set(metadata['bindings']['named'].values())
         self.assertTrue(all(h['id'] in named for t in metadata['topics'] for h in t['headlines']))
 

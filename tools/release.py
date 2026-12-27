@@ -14,7 +14,7 @@ import annual_public
 import portal
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = dict(PTS='statistik.pts.se', PRO='free.entryscape.com',
+HOSTS = dict(SVA='data.sva.se', PTS='statistik.pts.se', PRO='free.entryscape.com',
              Formas='stformdatalagret.gdp.formas.se', Vinnova='data.vinnova.se',
              Digg='catalog.digg.se', Svk='data.svk.se', Tillvaxtverket='oppnadata.tillvaxtverket.se', Skatteverket='skatteverket.entryscape.net',
              Boverket='www.boverket.se', HaV='www.havochvatten.se',

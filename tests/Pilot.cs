@@ -215,9 +215,13 @@ public sealed partial class Pilot : IDisposable
         var fjord = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "approved-fjord.graphql")).ReplaceLineEndings("\n");
         Assert.Equal("0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c",
             Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(fjord))));
+        var boreal = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "approved-boreal.graphql")).ReplaceLineEndings("\n");
         Assert.Equal("c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1",
+            Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(boreal))));
+        Assert.Equal("9bd43fd105ee57c95f205b125a234113c018f2389d92c21164badc88d64d2c93",
             Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(approved))));
         var expected = Contract(approved);
+        Assert.Empty(Contract(boreal).Except(expected));
         Assert.Empty(Contract(fjord).Except(expected));
         Assert.Empty(Contract(atlas).Except(expected));
         Assert.Empty(Contract(wide).Except(expected));

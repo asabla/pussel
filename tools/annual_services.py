@@ -2,6 +2,7 @@
 from collections import defaultdict
 import csv
 import annual_public
+import annual_land
 import annual_programmes
 import annual_connectivity
 from decimal import Decimal
@@ -62,16 +63,29 @@ def grid(raw, spec):
             yield axes, unit, int(year), float(value), None
 
 
-READERS = {'PTS':annual_connectivity.networks, 'PRO':annual_connectivity.participation,
-           'Vinnova':annual_programmes.calls, 'Svk':annual_programmes.power_prices,
-           'Kolada':kolada, 'FK':insurance, 'EI':grid, 'Tillvaxtverket':annual_public.accommodation,
-           'HaV':annual_public.workbook, 'Boverket':annual_public.workbook, 'Skatteverket':annual_public.vat}
+ATTRIBUTION_REQUIRED = {"FK", "Kolada", "Boverket", "Svk", "PTS", "SVA"}
+
+READERS = {
+    "SVA": annual_land.marine_examinations,
+    "PTS": annual_connectivity.networks,
+    "PRO": annual_connectivity.participation,
+    "Vinnova": annual_programmes.calls,
+    "Svk": annual_programmes.power_prices,
+    "Kolada": kolada,
+    "FK": insurance,
+    "EI": grid,
+    "Tillvaxtverket": annual_public.accommodation,
+    "HaV": annual_public.workbook,
+    "Boverket": annual_public.workbook,
+    "Skatteverket": annual_public.vat,
+}
 
 
 def project(key, plan, raw, source, cache=None):
     provider = plan['provider']
     spec = plan['layout']
-    source['licence'] = 'CC BY 4.0' if provider in ('FK','Kolada','Boverket','Svk','PTS') else 'CC0 1.0'
+    source["licence"] = "CC BY 4.0" if provider in ATTRIBUTION_REQUIRED else "CC0 1.0"
+
     series = defaultdict(dict)
     if 'files' in spec:
         if annual_public.build_index(spec['files'],cache,key)!=raw:
