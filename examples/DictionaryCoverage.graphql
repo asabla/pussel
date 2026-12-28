@@ -1,0 +1,22 @@
+query DictionaryCoverage {
+  discover(search: "biografier") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    culture {
+      biographies(year: 2023) {
+        people { value unit source { publisher licence method } }
+        women { value }
+        men { value }
+        unspecified { value }
+        families { value }
+      }
+      later: biographies(year: 2024) {
+        people { status value }
+      }
+    }
+    findSeries(selection: { culture: { biographicalArticles: { volume: "Unassigned" } } }) {
+      edges { node { categories { dimension value } latest { value } } }
+    }
+  }
+}

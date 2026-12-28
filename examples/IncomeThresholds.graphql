@@ -1,0 +1,25 @@
+query IncomeThresholds {
+  discover(topic: "householdEconomy", search: "varaktigt") {
+    edges { node { path description } }
+  }
+  sweden {
+    householdEconomy {
+      povertyIndicators(year: 2024) {
+        relative { value unit }
+        persistentRelative { value }
+        basicNeeds { value }
+        persistentBasicNeeds { value }
+      }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2024
+      series: [
+        { householdEconomy: { persistentRelativePovertyByBackground: { breakdown: "Education", group: "Upper secondary", adjustment: "Age-standardised", sex: "All" } } }
+        { householdEconomy: { persistentRelativePovertyByBackground: { breakdown: "Education", group: "Post-secondary", adjustment: "Age-standardised", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

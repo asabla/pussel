@@ -171,8 +171,9 @@ def survey_statistics(path, group, series):
     }
     rows = {}
     for item in group["items"]:
-        *choices, statistic = item["values"]
-        categories = dict(zip(group["dimensions"][:-1], choices, strict=True))
+        categories = dict(zip(group["dimensions"], item["values"], strict=True))
+        statistic = categories.pop("Statistic")
+        choices = tuple(categories.values())
         column = columns[statistic]
         expected = "responses" if column == "responses" else "%"
         if item["unit"] != expected:
@@ -199,6 +200,33 @@ def survey_statistics(path, group, series):
     yield from (rows[key] for key in sorted(rows))
 
 
+def survey_intervals(topics, series):
+    """Keep confidence limits and response counts beside their own estimate."""
+    measures = {
+        "workplaceNoise",
+        "physicalWorkload",
+        "jobStrain",
+        "occupationalCareAccess",
+        "trafficSleepByOrigin",
+        "trafficSleepByBackground",
+        "trafficSleepByAge",
+        "otherDrugsByAge",
+        "cannabisByAge",
+        "drugUseByAge",
+        "medicineMisuseByAge",
+        "vapingByAge",
+        "gamblingByAge",
+    }
+    for topic in topics:
+        for group in topic["groups"]:
+            if group["field"] not in measures:
+                continue
+            path = f"sweden.{topic['field']}.{group['field']}"
+            for row in survey_statistics(path, group, series):
+                row["categories"] = json.dumps(row["categories"], ensure_ascii=False)
+                yield row
+
+
 def health_survey(topics, series):
     """Align the published statistics by question, exact population and year."""
     statistics = {
@@ -214,7 +242,8 @@ def health_survey(topics, series):
             # Select the response-count survey by its breakdown. Other surveys
             # in these subjects publish margins of error instead of limits.
             if (
-                "Breakdown" not in group["dimensions"]
+                "Indicator" not in group["dimensions"]
+                or "Breakdown" not in group["dimensions"]
                 or "Statistic" not in group["dimensions"]
             ):
                 continue
@@ -279,6 +308,9 @@ def participation_estimates(topics, series):
             workplace = (
                 topic["field"] == "disabilityAndWork" and "Adjustment" in dimensions
             )
+            # Education cohorts use disability as a breakdown for progression rates.
+            if "Destination" in dimensions:
+                continue
             if "Disability" not in dimensions and not workplace:
                 continue
             assert dimensions[-1] == "Statistic"
@@ -354,6 +386,11 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "StudentPathways",
+        "PowerAndCrops",
+        "IncomeThresholds",
+        "DictionaryCoverage",
+        "SurveyPeriods",
         "OccupationPay",
         "CompareOccupations",
         "ChildEnvironment",
@@ -503,6 +540,21 @@ def main():
                 "payId",
             ],
             occupation_profiles(topics, series),
+        )
+        table(
+            z,
+            "survey-intervals",
+            [
+                "path",
+                "categories",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "responses",
+                "sourceId",
+            ],
+            survey_intervals(topics, series),
         )
         table(
             z,
@@ -705,6 +757,9 @@ def main():
             "README.md",
             f"""# Pussel • Sweden, retrieved {data["retrieved"]} UTC
 
+Use survey-intervals.csv to compare working conditions, traffic noise and living habits.
+Filter by path and categories before comparing percentages. Blanks represent unavailable statistics.
+See StudentPathways.graphql for a comparison across three providers.
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
 Use occupation-profiles.csv for occupation links and published average monthly pay across all sectors and sexes.

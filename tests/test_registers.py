@@ -34,12 +34,42 @@ def listings(*rows):
 
 
 class RegisterTests(unittest.TestCase):
+    def test_dictionary_articles_preserve_missing_volumes_and_family_entries(self):
+        raw = (
+            b"Article id;Type of article;SBL volume number;Gender\n"
+            b"10;Family article;2;m\n11;Person article;;M\n12;Person article;2;-\n"
+        )
+        counts = {
+            tuple(a["code"] for a in row["axes"]): row["points"]
+            for row in registers.biographies("articles", raw)
+        }
+        self.assertEqual(counts["All", "All persons"], [dict(year=2023, value=2)])
+        self.assertEqual(counts["Unassigned", "Men"], [dict(year=2023, value=1)])
+        self.assertEqual(counts["2", "Families"], [dict(year=2023, value=1)])
+        self.assertNotIn(("2", "Men"), counts)
+
+    def test_dictionary_article_cannot_be_counted_twice(self):
+        header = b"Article id;Type of article;SBL volume number;Gender\n"
+        raw = header + b"10;Person article;2;f\n" * 2
+        with self.assertRaises(ValueError):
+            list(registers.biographies("articles", raw))
+
     def test_academic_years_follow_labels_with_gaps_in_the_calendar(self):
         categories = {"Läsår": {"label": {"0": "2007/2008", "1": "2010/2011"}}}
         years = annual.observation_years("CSN", "Läsår", ["0", "1"], categories)
         self.assertEqual(years, [2008, 2011])
         with self.assertRaises(ValueError):
             annual.academic_year("2023/2025")
+
+    def test_historical_crop_tables_require_the_national_label(self):
+        plan = dict(provider="SCB", nationalCode="90")
+        codes = dict(Region=["90"])
+        labels = dict(Region=dict(label={"90": "Riket"}))
+        annual.validate_scope("crop", plan, codes, labels)
+        with self.assertRaises(ValueError):
+            annual.validate_scope(
+                "crop", plan, codes, dict(Region=dict(label={"90": "Stockholm"}))
+            )
 
     def test_pay_requires_the_national_aggregate(self):
         plan = dict(provider="SCB", nationalCode="SE")

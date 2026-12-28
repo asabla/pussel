@@ -18,6 +18,27 @@ def publication(value):
 
 
 class EnvironmentalSurvey(unittest.TestCase):
+    def test_intervals_follow_the_statistic_label_when_sex_is_last(self):
+        group = dict(
+            field="workplaceNoise",
+            dimensions=["Breakdown", "Group", "Statistic", "Sex"],
+            items=[
+                dict(id="women", values=["Age", "All", "Share", "Women"], unit="%"),
+                dict(
+                    id="men",
+                    values=["Age", "All", "Responses", "Men"],
+                    unit="responses",
+                ),
+            ],
+        )
+        topics = [dict(field="work", groups=[group])]
+        series = {"women": publication(20), "men": publication(320)}
+        men, women = export.survey_intervals(topics, series)
+        self.assertEqual(men["responses"], 320)
+        self.assertNotIn("estimate_pct", men)
+        self.assertEqual(women["estimate_pct"], 20)
+        self.assertNotIn("responses", women)
+
     def test_partial_estimates_never_borrow_counts_from_another_population(self):
         group = dict(
             dimensions=["Response", "Age", "Sex", "Statistic"],

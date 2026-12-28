@@ -10,7 +10,8 @@
       "powerPlants",
       "generationFuels",
       "electricityGridPrices",
-      "generationEfficiency"
+      "generationEfficiency",
+      "generationByTechnology"
     ],
     "related": [
       "heat",
@@ -19,7 +20,9 @@
     ],
     "paths": [
       "sweden.energy.electricity.production",
-      "sweden.energy.electricity.consumption"
+      "sweden.energy.electricity.consumption",
+      "sweden.energy.generationMix",
+      "sweden.energy.generationByTechnology"
     ]
   },
   {
@@ -486,13 +489,21 @@
     "measures": [
       "harvests",
       "organicFarming",
-      "farmEmissions"
+      "farmEmissions",
+      "cropArea",
+      "cropYield",
+      "cropHarvest"
     ],
     "related": [
-      "localClimate"
+      "localClimate",
+      "farmStructure"
     ],
     "paths": [
-      "sweden.agriculture.farming"
+      "sweden.agriculture.farming",
+      "sweden.agriculture.historicalWinterWheat",
+      "sweden.agriculture.cropArea",
+      "sweden.agriculture.cropYield",
+      "sweden.agriculture.cropHarvest"
     ]
   },
   {
@@ -937,7 +948,9 @@
       "turnout",
       "electorate",
       "electorateProfile",
-      "ballots"
+      "ballots",
+      "votingByBackground",
+      "votingByAge"
     ],
     "related": [
       "representation",
@@ -946,7 +959,10 @@
     "paths": [
       "sweden.elections.participation",
       "sweden.elections.ballots",
-      "sweden.elections.electorateProfile"
+      "sweden.elections.electorateProfile",
+      "sweden.elections.votingAcrossElections",
+      "sweden.elections.votingByBackground",
+      "sweden.elections.votingByAge"
     ]
   },
   {
@@ -1698,7 +1714,10 @@
       "employmentByAge",
       "registeredUnemployment",
       "activityByIncomeSource",
-      "activityByIncomeLevel"
+      "activityByIncomeLevel",
+      "youthActivityByGroup",
+      "employmentByBackground",
+      "employmentByEducation"
     ],
     "related": [
       "employment",
@@ -1708,7 +1727,11 @@
       "sweden.work.jobs",
       "sweden.work.employmentComposition",
       "sweden.work.activityByIncomeSource",
-      "sweden.work.activityByIncomeLevel"
+      "sweden.work.activityByIncomeLevel",
+      "sweden.work.youthParticipation",
+      "sweden.work.youthActivityByGroup",
+      "sweden.work.employmentByBackground",
+      "sweden.work.employmentByEducation"
     ]
   },
   {
@@ -2134,7 +2157,16 @@
       "incomeRisk",
       "livingStandards",
       "incomeByOrigin",
-      "incomeByTenure"
+      "incomeByTenure",
+      "medianLivingStandard",
+      "relativePovertyByBackground",
+      "relativePovertyByAge",
+      "basicNeedsShortfallByBackground",
+      "basicNeedsShortfallByAge",
+      "persistentRelativePovertyByBackground",
+      "persistentRelativePovertyByAge",
+      "persistentNeedsShortfallByBackground",
+      "persistentNeedsShortfallByAge"
     ],
     "related": [
       "householdIncome",
@@ -2144,7 +2176,17 @@
       "sweden.householdEconomy.income",
       "sweden.householdEconomy.incomeRisk",
       "sweden.householdEconomy.incomeByOrigin",
-      "sweden.householdEconomy.incomeByTenure"
+      "sweden.householdEconomy.incomeByTenure",
+      "sweden.householdEconomy.povertyIndicators",
+      "sweden.householdEconomy.medianLivingStandard",
+      "sweden.householdEconomy.relativePovertyByBackground",
+      "sweden.householdEconomy.relativePovertyByAge",
+      "sweden.householdEconomy.basicNeedsShortfallByBackground",
+      "sweden.householdEconomy.basicNeedsShortfallByAge",
+      "sweden.householdEconomy.persistentRelativePovertyByBackground",
+      "sweden.householdEconomy.persistentRelativePovertyByAge",
+      "sweden.householdEconomy.persistentNeedsShortfallByBackground",
+      "sweden.householdEconomy.persistentNeedsShortfallByAge"
     ]
   },
   {
@@ -2620,14 +2662,21 @@
     "name": "Traffic disturbance",
     "description": "Reported impact of traffic noise on rest and daily life.",
     "measures": [
-      "noiseDisturbance"
+      "noiseDisturbance",
+      "trafficSleepByOrigin",
+      "trafficSleepByBackground",
+      "trafficSleepByAge"
     ],
     "related": [
       "livingConditions",
       "wellbeing"
     ],
     "paths": [
-      "sweden.healthEquity.noiseDisturbance"
+      "sweden.healthEquity.noiseDisturbance",
+      "sweden.healthEquity.trafficSleep",
+      "sweden.healthEquity.trafficSleepByOrigin",
+      "sweden.healthEquity.trafficSleepByBackground",
+      "sweden.healthEquity.trafficSleepByAge"
     ]
   },
   {
@@ -2687,7 +2736,8 @@
       "tobaccoUse",
       "vaping",
       "dailyTobacco",
-      "dailySmokingByGroup"
+      "dailySmokingByGroup",
+      "vapingByAge"
     ],
     "related": [
       "behaviour",
@@ -2698,7 +2748,8 @@
       "sweden.livingHabits.tobaccoUse",
       "sweden.livingHabits.vaping",
       "sweden.livingHabits.dailyTobacco",
-      "sweden.livingHabits.dailySmokingByGroup"
+      "sweden.livingHabits.dailySmokingByGroup",
+      "sweden.livingHabits.vapingByAge"
     ]
   },
   {
@@ -2713,7 +2764,11 @@
       "otherDrugUse",
       "controlledMedicineUse",
       "riskyDrinking",
-      "recentDrugUse"
+      "recentDrugUse",
+      "otherDrugsByAge",
+      "cannabisByAge",
+      "drugUseByAge",
+      "medicineMisuseByAge"
     ],
     "related": [
       "behaviour",
@@ -2724,7 +2779,11 @@
       "sweden.livingHabits.narcoticsUse",
       "sweden.livingHabits.cannabisUse",
       "sweden.livingHabits.riskyDrinking",
-      "sweden.livingHabits.recentDrugUse"
+      "sweden.livingHabits.recentDrugUse",
+      "sweden.livingHabits.otherDrugsByAge",
+      "sweden.livingHabits.cannabisByAge",
+      "sweden.livingHabits.drugUseByAge",
+      "sweden.livingHabits.medicineMisuseByAge"
     ]
   },
   {
@@ -2734,7 +2793,8 @@
     "description": "Participation and risk indicators for gambling.",
     "measures": [
       "gambling",
-      "gamblingRisk"
+      "gamblingRisk",
+      "gamblingByAge"
     ],
     "related": [
       "financialSecurity",
@@ -2742,7 +2802,8 @@
     ],
     "paths": [
       "sweden.livingHabits.gambling",
-      "sweden.livingHabits.gamblingRisk"
+      "sweden.livingHabits.gamblingRisk",
+      "sweden.livingHabits.gamblingByAge"
     ]
   },
   {
@@ -3234,14 +3295,16 @@
     "name": "Peat production",
     "description": "Extraction of peat for energy and horticulture.",
     "measures": [
-      "peatHarvest"
+      "peatHarvest",
+      "energyPeat"
     ],
     "related": [
       "resources",
       "energyTransition"
     ],
     "paths": [
-      "sweden.energy.peatHarvest"
+      "sweden.energy.peatHarvest",
+      "sweden.energy.energyPeat"
     ]
   },
   {
@@ -3354,7 +3417,8 @@
       "overcrowding",
       "spacePerResident",
       "crowdingByAge",
-      "crowdingByArea"
+      "crowdingByArea",
+      "adultCrowdingByAge"
     ],
     "related": [
       "homes",
@@ -3367,7 +3431,8 @@
       "sweden.housing.spacePerResident",
       "sweden.housing.youthHousing",
       "sweden.housing.crowdingByAge",
-      "sweden.housing.crowdingByArea"
+      "sweden.housing.crowdingByArea",
+      "sweden.housing.adultCrowdingByAge"
     ]
   },
   {
@@ -3464,7 +3529,11 @@
     "measures": [
       "perinealTears",
       "antenatalScreening",
-      "violenceScreening"
+      "violenceScreening",
+      "parentalPreparation",
+      "antenatalAlcoholRisk",
+      "earlyAntenatalCare",
+      "pregnancySmoking"
     ],
     "related": [
       "familyFormation",
@@ -3474,7 +3543,12 @@
       "sweden.maternalHealth.childbirth",
       "sweden.maternalHealth.perinealTears",
       "sweden.maternalHealth.antenatalScreening",
-      "sweden.maternalHealth.violenceScreening"
+      "sweden.maternalHealth.violenceScreening",
+      "sweden.maternalHealth.antenatalParticipation",
+      "sweden.maternalHealth.parentalPreparation",
+      "sweden.maternalHealth.antenatalAlcoholRisk",
+      "sweden.maternalHealth.earlyAntenatalCare",
+      "sweden.maternalHealth.pregnancySmoking"
     ]
   },
   {
@@ -3505,7 +3579,13 @@
       "debtBands",
       "loanBalances",
       "loanBands",
-      "loanCombinations"
+      "loanCombinations",
+      "annuityBalances",
+      "annuityDebtBands",
+      "schemeBalances",
+      "schemeDebtBands",
+      "legacyDebtBands",
+      "earlyLoanBalances"
     ],
     "related": [
       "studySupport",
@@ -3517,7 +3597,14 @@
       "sweden.studentDebt.debtBands",
       "sweden.studentDebt.loanBalances",
       "sweden.studentDebt.loanBands",
-      "sweden.studentDebt.loanCombinations"
+      "sweden.studentDebt.loanCombinations",
+      "sweden.studentDebt.annuityDebt",
+      "sweden.studentDebt.annuityBalances",
+      "sweden.studentDebt.annuityDebtBands",
+      "sweden.studentDebt.schemeBalances",
+      "sweden.studentDebt.schemeDebtBands",
+      "sweden.studentDebt.legacyDebtBands",
+      "sweden.studentDebt.earlyLoanBalances"
     ]
   },
   {
@@ -3526,7 +3613,8 @@
     "name": "Student loan assessments",
     "description": "Amounts assessed for repayment and the borrowers affected.",
     "measures": [
-      "repaymentBands"
+      "repaymentBands",
+      "schemeRepayments"
     ],
     "related": [
       "loanBalances",
@@ -3534,7 +3622,9 @@
     ],
     "paths": [
       "sweden.studentDebt.assessments",
-      "sweden.studentDebt.repaymentBands"
+      "sweden.studentDebt.repaymentBands",
+      "sweden.studentDebt.schemeAssessments",
+      "sweden.studentDebt.schemeRepayments"
     ]
   },
   {
@@ -3910,7 +4000,17 @@
       "vocationalStarts",
       "vocationalBackground",
       "specialistTraining",
-      "vocationalApplicants"
+      "vocationalApplicants",
+      "programmeApplicants",
+      "programmeOutcomes",
+      "applicantAgeByFormat",
+      "studentAgeByFormat",
+      "applicantAgeByField",
+      "studentAgeByField",
+      "programmeCompletion",
+      "specialisationOutcomes",
+      "programmeDemand",
+      "courseDemand"
     ],
     "related": [
       "skills",
@@ -3924,7 +4024,19 @@
       "sweden.adultEducation.vocationalStarts",
       "sweden.adultEducation.vocationalBackground",
       "sweden.adultEducation.specialistTraining",
-      "sweden.adultEducation.vocationalApplicants"
+      "sweden.adultEducation.vocationalApplicants",
+      "sweden.adultEducation.programmeAdmissions",
+      "sweden.adultEducation.programmeResults",
+      "sweden.adultEducation.programmeApplicants",
+      "sweden.adultEducation.programmeOutcomes",
+      "sweden.adultEducation.applicantAgeByFormat",
+      "sweden.adultEducation.studentAgeByFormat",
+      "sweden.adultEducation.applicantAgeByField",
+      "sweden.adultEducation.studentAgeByField",
+      "sweden.adultEducation.programmeCompletion",
+      "sweden.adultEducation.specialisationOutcomes",
+      "sweden.adultEducation.programmeDemand",
+      "sweden.adultEducation.courseDemand"
     ]
   },
   {
@@ -3934,7 +4046,10 @@
     "description": "Non-formal adult learning participation and expenditure.",
     "measures": [
       "folkCourses",
-      "adultEducationCosts"
+      "adultEducationCosts",
+      "folkSchoolProgression",
+      "studyCircleEducation",
+      "associationParticipants"
     ],
     "related": [
       "adultLearning",
@@ -3942,7 +4057,12 @@
     ],
     "paths": [
       "sweden.adultEducation.folkCourses",
-      "sweden.adultEducation.adultEducationCosts"
+      "sweden.adultEducation.adultEducationCosts",
+      "sweden.adultEducation.furtherStudy",
+      "sweden.adultEducation.studyAssociations",
+      "sweden.adultEducation.folkSchoolProgression",
+      "sweden.adultEducation.studyCircleEducation",
+      "sweden.adultEducation.associationParticipants"
     ]
   },
   {
@@ -4025,7 +4145,8 @@
       "temporaryContracts",
       "scheduleAndContract",
       "hoursAndPosition",
-      "parentContracts"
+      "parentContracts",
+      "temporaryByBackground"
     ],
     "related": [
       "employment",
@@ -4037,7 +4158,8 @@
       "sweden.work.temporaryContracts",
       "sweden.work.scheduleAndContract",
       "sweden.work.hoursAndPosition",
-      "sweden.work.parentContracts"
+      "sweden.work.parentContracts",
+      "sweden.work.temporaryByBackground"
     ]
   },
   {
@@ -4079,7 +4201,11 @@
     "measures": [
       "joblessDuration",
       "underemploymentDuration",
-      "underemploymentByAge"
+      "underemploymentByAge",
+      "unemploymentByBackground",
+      "longUnemploymentByBackground",
+      "partTimeUnderemployment",
+      "longUnemploymentByAge"
     ],
     "related": [
       "workingHours",
@@ -4089,7 +4215,12 @@
     "paths": [
       "sweden.work.joblessDuration",
       "sweden.work.underemploymentDuration",
-      "sweden.work.underemploymentByAge"
+      "sweden.work.underemploymentByAge",
+      "sweden.work.joblessness",
+      "sweden.work.unemploymentByBackground",
+      "sweden.work.longUnemploymentByBackground",
+      "sweden.work.partTimeUnderemployment",
+      "sweden.work.longUnemploymentByAge"
     ]
   },
   {
@@ -4864,7 +4995,11 @@
     "description": "Working conditions, control over work and perceived pressures.",
     "measures": [
       "workDemands",
-      "workAutonomy"
+      "workAutonomy",
+      "workplaceNoise",
+      "physicalWorkload",
+      "jobStrain",
+      "occupationalCareAccess"
     ],
     "related": [
       "employmentTerms",
@@ -4873,7 +5008,12 @@
     ],
     "paths": [
       "sweden.work.workDemands",
-      "sweden.work.workAutonomy"
+      "sweden.work.workAutonomy",
+      "sweden.work.workingConditions",
+      "sweden.work.workplaceNoise",
+      "sweden.work.physicalWorkload",
+      "sweden.work.jobStrain",
+      "sweden.work.occupationalCareAccess"
     ]
   },
   {
@@ -4999,14 +5139,17 @@
     "name": "Reported infectious diseases",
     "description": "Notifications by disease and population. Reporting and testing practices affect comparisons.",
     "measures": [
-      "intestinalInfections"
+      "intestinalInfections",
+      "infectionNotificationsByAge"
     ],
     "related": [
       "care"
     ],
     "paths": [
       "sweden.health.notifications",
-      "sweden.health.intestinalInfections"
+      "sweden.health.intestinalInfections",
+      "sweden.health.infectionNotifications",
+      "sweden.health.infectionNotificationsByAge"
     ]
   },
   {
@@ -5550,7 +5693,8 @@
       "loanPayments",
       "loanRecovery",
       "loanEnforcement",
-      "aidEnforcement"
+      "aidEnforcement",
+      "outstandingRecovery"
     ],
     "related": [
       "loanBalances",
@@ -5562,7 +5706,9 @@
       "sweden.studentDebt.loanPayments",
       "sweden.studentDebt.loanRecovery",
       "sweden.studentDebt.loanEnforcement",
-      "sweden.studentDebt.aidEnforcement"
+      "sweden.studentDebt.aidEnforcement",
+      "sweden.studentDebt.recoveryDebt",
+      "sweden.studentDebt.outstandingRecovery"
     ]
   },
   {
@@ -5638,7 +5784,11 @@
       "teacherRelations",
       "schoolLimitations",
       "classExperience",
-      "schoolSafety"
+      "schoolSafety",
+      "upperSecondaryPlans",
+      "relativeSchoolPerformance",
+      "schoolStressLevels",
+      "schoolEnjoyment"
     ],
     "related": [
       "schoolPerformance",
@@ -5652,7 +5802,11 @@
       "sweden.schoolLife.teacherRelations",
       "sweden.schoolLife.schoolLimitations",
       "sweden.schoolLife.classExperience",
-      "sweden.schoolLife.schoolSafety"
+      "sweden.schoolLife.schoolSafety",
+      "sweden.schoolLife.upperSecondaryPlans",
+      "sweden.schoolLife.relativeSchoolPerformance",
+      "sweden.schoolLife.schoolStressLevels",
+      "sweden.schoolLife.schoolEnjoyment"
     ]
   },
   {
@@ -5664,7 +5818,17 @@
       "pupilSatisfaction",
       "pupilSymptoms",
       "pupilHealth",
-      "childHealthExperience"
+      "childHealthExperience",
+      "perceivedFamilyFinances",
+      "pupilComplaints",
+      "pupilLoneliness",
+      "weightIntentions",
+      "healthRatings",
+      "bodyImage",
+      "treatedInjuries",
+      "lifeSatisfactionScale",
+      "pupilSelfEfficacy",
+      "pupilSelfEsteem"
     ],
     "related": [
       "learningEnvironment",
@@ -5675,7 +5839,18 @@
       "sweden.schoolLife.pupilSatisfaction",
       "sweden.schoolLife.pupilSymptoms",
       "sweden.schoolLife.pupilHealth",
-      "sweden.schoolLife.childHealthExperience"
+      "sweden.schoolLife.childHealthExperience",
+      "sweden.schoolLife.pupilConfidence",
+      "sweden.schoolLife.perceivedFamilyFinances",
+      "sweden.schoolLife.pupilComplaints",
+      "sweden.schoolLife.pupilLoneliness",
+      "sweden.schoolLife.weightIntentions",
+      "sweden.schoolLife.healthRatings",
+      "sweden.schoolLife.bodyImage",
+      "sweden.schoolLife.treatedInjuries",
+      "sweden.schoolLife.lifeSatisfactionScale",
+      "sweden.schoolLife.pupilSelfEfficacy",
+      "sweden.schoolLife.pupilSelfEsteem"
     ]
   },
   {
@@ -5687,7 +5862,20 @@
       "dailyActivity",
       "pupilVegetables",
       "dailySoftDrinks",
-      "pupilWeight"
+      "pupilWeight",
+      "pupilCannabis",
+      "pupilDrunkenness",
+      "pupilSexualExperience",
+      "pupilSmoking",
+      "pupilSnus",
+      "firstDrinkAge",
+      "activeSchoolDays",
+      "vigorousExercise",
+      "toothBrushing",
+      "weekendBreakfast",
+      "weekdayBreakfast",
+      "pupilDiet",
+      "contraceptiveMethods"
     ],
     "related": [
       "pupilWellbeing",
@@ -5699,7 +5887,21 @@
       "sweden.schoolLife.dailyActivity",
       "sweden.schoolLife.pupilVegetables",
       "sweden.schoolLife.dailySoftDrinks",
-      "sweden.schoolLife.pupilWeight"
+      "sweden.schoolLife.pupilWeight",
+      "sweden.schoolLife.pupilCannabis",
+      "sweden.schoolLife.pupilDrunkenness",
+      "sweden.schoolLife.pupilSexualExperience",
+      "sweden.schoolLife.pupilSmoking",
+      "sweden.schoolLife.pupilSnus",
+      "sweden.schoolLife.firstDrinkAge",
+      "sweden.schoolLife.activeSchoolDays",
+      "sweden.schoolLife.vigorousExercise",
+      "sweden.schoolLife.toothBrushing",
+      "sweden.schoolLife.weekendBreakfast",
+      "sweden.schoolLife.breakfast",
+      "sweden.schoolLife.weekdayBreakfast",
+      "sweden.schoolLife.pupilDiet",
+      "sweden.schoolLife.contraceptiveMethods"
     ]
   },
   {
@@ -6105,6 +6307,41 @@
       "sweden.studentFinance.academicFinanceLevelPace",
       "sweden.studentFinance.academicFinanceLevelAge",
       "sweden.studentFinance.academicStudyAbroad"
+    ]
+  },
+  {
+    "owner": "culture",
+    "key": "biographicalCoverage",
+    "name": "Biographical reference works",
+    "description": "Coverage of people and families in published reference works. Article counts reflect editorial selection.",
+    "measures": [
+      "biographicalArticles"
+    ],
+    "related": [
+      "libraries"
+    ],
+    "paths": [
+      "sweden.culture.biographies",
+      "sweden.culture.biographicalArticles"
+    ]
+  },
+  {
+    "owner": "agriculture",
+    "key": "farmStructure",
+    "name": "Farm structure",
+    "description": "Agricultural holdings by tenure and area.",
+    "measures": [
+      "farmTenureCounts",
+      "farmSizeCounts"
+    ],
+    "related": [
+      "farming",
+      "agriculturalResources"
+    ],
+    "paths": [
+      "sweden.agriculture.farmTenure",
+      "sweden.agriculture.farmTenureCounts",
+      "sweden.agriculture.farmSizeCounts"
     ]
   }
 ]

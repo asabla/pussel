@@ -207,10 +207,11 @@ def validate_scope(key, plan, codes, cats):
     if "Region" in codes:
         national = plan.get("nationalCode", "00")
         require(
-            codes["Region"] == [national] and national in ("00", "00L", "VR00", "SE"),
+            codes["Region"] == [national]
+            and national in ("00", "00L", "VR00", "SE", "90"),
             key + " requires national coverage",
         )
-        if national == "SE":
+        if national in ("SE", "90"):
             require(
                 cats["Region"]["label"][national] == "Riket", key + " national total"
             )

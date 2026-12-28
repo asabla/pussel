@@ -703,7 +703,39 @@ def check_register_counts(raw, series, key, year):
     return len(series)
 
 
+def check_biographies(raw, series):
+    articles = csv.reader(io.StringIO(raw.decode("latin-1")), delimiter=";")
+    next(articles)
+    groups = defaultdict(list)
+    for row in articles:
+        for volume in ("All", row[3] or "Unassigned"):
+            groups[volume].append((row[2], row[7].lower()))
+
+    expected = {}
+    for volume, entries in groups.items():
+        people = [gender for kind, gender in entries if kind == "Person article"]
+        totals = {
+            "All persons": len(people),
+            "Families": len(entries) - len(people),
+            "Women": people.count("f"),
+            "Men": people.count("m"),
+            "Gender unspecified": people.count("-"),
+        }
+        for category, count in totals.items():
+            if count:
+                expected[volume, category] = count
+
+    for item in series:
+        selection = tuple(axis["code"] for axis in item["axes"])
+        assert item["points"] == [dict(year=2023, value=expected.pop(selection))]
+    assert not expected
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
+    if provider == "Riksarkivet":
+        return check_biographies(raw, series)
+
     key = series[0]["sourceId"]
     if provider == "JobTech" or key == "CivicTech-aircraft":
         return check_register_counts(raw, series, key, int(captured[:4]))

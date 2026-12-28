@@ -46,6 +46,18 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `adultEducation.programmeAdmissions`, `programmeResults` | `programmeApplicants`, `programmeOutcomes` | Applicants and admissions by start year, students and graduation rates |
+| `adultEducation.furtherStudy`, `studyAssociations` | `folkSchoolProgression`, `associationParticipants` | Progression by eligibility year and unique participants in non-formal education |
+| `studentDebt.annuityDebt`, `schemeAssessments`, `recoveryDebt` | `annuityBalances`, `schemeRepayments`, `outstandingRecovery` | Opening balances and amounts assessed on 1 January |
+| `work.workingConditions`, `joblessness`, `youthParticipation` | `jobStrain`, `longUnemploymentByAge`, `youthActivityByGroup` | Workplace exposures, labour force shares and young people outside work and education |
+| `householdEconomy.povertyIndicators` | `relativePovertyByAge`, `persistentNeedsShortfallByAge` | Relative and basic needs thresholds, ages 25 and over |
+| `culture.biographies` | `biographicalArticles` | Person and family articles by volume in 2023 |
+| `energy.generationMix` | `generationByTechnology` | Electricity production in MWh |
+| `agriculture.historicalWinterWheat`, `farmTenure` | `cropArea`, `cropYield`, `cropHarvest`, `farmTenureCounts` | Historical series through 2007 |
+| `schoolLife.breakfast`, `pupilConfidence` | `weekdayBreakfast`, `pupilSelfEsteem` | Pupils aged 15 by school year end |
+| `elections.votingAcrossElections` | `votingByAge` | Participation in at least one election |
+| `health.infectionNotifications`, `healthEquity.trafficSleep` | `infectionNotificationsByAge`, `trafficSleepByAge` | Reported infections and survey estimates of sleep disturbance |
+| `maternalHealth.antenatalParticipation` | `earlyAntenatalCare`, `parentalPreparation`, `pregnancySmoking` | Register percentages with different coverage periods |
 | `work.developerProfile`, `work.occupationPay` | `occupationLinks`, `payByOccupation` | Classification links and national average salary for software and system developers |
 | `work.matching`, `work.familyHours` | `educationMatch`, `hoursByYoungestChild` | Education match among employees and actual weekly hours at the main job |
 | `transport.registrations` | `aircraftRegister` | Aircraft records with and without a removal date |
@@ -151,7 +163,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 2,339 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 2,489 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

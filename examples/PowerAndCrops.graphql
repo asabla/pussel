@@ -1,0 +1,27 @@
+query PowerAndCrops {
+  sweden {
+    energy {
+      generationMix(year: 2024) {
+        hydro { value unit }
+        wind { value unit }
+        solar { value unit source { publisher } }
+        total { value unit }
+      }
+      beforeSolar: generationMix(year: 2020) {
+        solar { value status }
+      }
+    }
+    agriculture {
+      historicalWinterWheat(year: 2007) {
+        area { value unit }
+        yield { value unit source { publisher } }
+        harvest { value unit }
+      }
+      farmTenure(year: 2007) {
+        owned { value }
+        leased { value }
+        mixed { value }
+      }
+    }
+  }
+}

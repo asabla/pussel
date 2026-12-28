@@ -4,6 +4,7 @@ import csv
 import json
 from collections import Counter, defaultdict
 from datetime import date
+from io import StringIO
 from math import isfinite
 from statistics import median
 from urllib.parse import quote
@@ -182,10 +183,49 @@ def aircraft(key, raw, captured):
         yield reading(key, categories, captured, "records", total)
 
 
+def article_category(row):
+    # A family article can carry a personal gender code. Classify it by type first.
+    if row["Type of article"] == "Family article":
+        return "Families"
+    if row["Type of article"] != "Person article":
+        raise ValueError("Unknown dictionary article type")
+
+    categories = {"f": "Women", "m": "Men", "-": "Gender unspecified"}
+    return categories[row["Gender"].lower()]
+
+
+def biographies(key, raw):
+    articles = csv.DictReader(StringIO(raw.decode("latin-1")), delimiter=";")
+    counts = Counter()
+    seen = set()
+    for row in articles:
+        identity = row["Article id"]
+        if not identity.isdecimal() or identity in seen or None in row:
+            raise ValueError("Invalid or repeated dictionary article")
+        seen.add(identity)
+
+        volume = row["SBL volume number"]
+        if volume and not volume.isdecimal():
+            raise ValueError("Invalid dictionary volume")
+
+        category = article_category(row)
+        for group in (volume or "Unassigned", "All"):
+            counts[group, category] += 1
+            if category != "Families":
+                counts[group, "All persons"] += 1
+
+    # The file describes a fixed edition, regardless of when it was downloaded.
+    for (volume, category), total in sorted(counts.items()):
+        choices = dict(Volume=volume, Subject=category)
+        yield reading(key, choices, date(2023, 1, 1), "articles", total)
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
     source["licence"] = "CC BY 4.0" if source["provider"] == "Snusjakten" else "CC0 1.0"
+    if key == "Riksarkivet-biographies":
+        return biographies(key, raw)
     if source["provider"] == "JobTech":
         return occupation_links(key, raw, captured)
     if key == "CivicTech-aircraft":

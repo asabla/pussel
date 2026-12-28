@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 151 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 150 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 610 | 418,968 | 2,905,311 |
+| SCB PxWeb v2 | 631 | 440,446 | 3,151,669 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 527 | 119,298 | 735,344 |
-| CSN, student finance | 80 | 57,652 | 753,929 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 637 | 131,447 | 841,887 |
+| CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -39,9 +39,25 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Snusjakten, nicotine pouch contents | 1 | 18 | 18 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
-| **Total** | **2,401** | **627,990** | **4,936,516** |
+| Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
+| **Total** | **2,551** | **664,309** | **5,325,725** |
 
-The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,401 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,339 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,551 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,489 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Education, debt and living conditions
+
+The new inputs are distributed under CC0 1.0. Use the reading’s publisher for credit. Some series served by SCB and Folkhälsomyndigheten originate from another agency or register.
+
+- [Vocational programme applicants](https://statistikdatabasen.scb.se/dataset/TAB4904) refer to programme start years. [Student outcomes](https://statistikdatabasen.scb.se/dataset/TAB5774) include students from different entry cohorts. Small counts can be rounded to zero or three. Swedish specialisation names follow the published classification. Two categories labelled `Utbildningar till massör` have distinct codes, shown beside their names.
+- CSN reports opening balances by loan scheme through 2025. Borrowers with loans under different rules can appear in more than one scheme. Assessed annual amounts and payments received measure different events.
+- The labour force survey reports people in thousands. Some counts by education are unavailable from 2024. The 2024 work environment survey uses a revised sample and questionnaire. Compare confidence limits within the same survey and population.
+- Household income statistics cover people aged 25 and over. The median uses equivalised income in thousands of SEK at 2024 prices. Election participation covers adults voting in at least one of the national, regional or municipal elections. The figures through 2014 use survey estimates.
+- School survey waves use the ending year. `pupilComplaints` covers the earlier publication through 2018. `pupilSymptoms` includes the 2022 wave. The publications overlap and should be analysed separately. Infection notifications are reported cases, with rates per 100,000 residents.
+- [Electricity output](https://statistikdatabasen.scb.se/dataset/TAB3451) is in MWh. Solar starts in 2021. Historical [crop yields](https://statistikdatabasen.scb.se/dataset/TAB1942) end in 2007. For [revised yields](https://statistikdatabasen.scb.se/dataset/TAB3123), use `agriculture.harvests`. Revisions include moisture adjustments for cereals and oilseeds.
+
+## Biographical dictionary coverage
+
+[Riksarkivet](https://filer.riksarkivet.se/registerdata/SBL/csv/SBL_2023.csv) publishes the 2023 Swedish Biographical Dictionary extract under CC0 1.0. The release counts 7,652 person articles and 1,754 family articles. Of the person articles, 52 have no recorded gender. A missing volume appears as `Unassigned`. Each article also contributes to the overall total. Article counts describe editorial coverage and cannot estimate Sweden’s historical population.
 
 ## Occupations, employment and pay
 

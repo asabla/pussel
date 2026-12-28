@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **74 subjects**, **627,990 annual series** and **4,936,516 numeric observations** from 35 providers. The searchable catalogue contains 27,085 records. Of those, 2,339 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **74 subjects**, **664,309 annual series** and **5,325,725 numeric observations** from 36 providers. The searchable catalogue contains 27,085 records. Of those, 2,489 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare education, loans and employment | [Follow three national trends](docs/how-to/analysis.md#compare-study-loans-and-work) |
+| Measure persistent poverty | [Choose an income threshold](docs/how-to/analysis.md#compare-poverty-measures) |
 | Explore pay and skills | [Compare two occupations across publishers](docs/how-to/analysis.md#compare-pay-and-occupation-profiles) |
 | Track student finance | [Compare academic years and study locations](docs/how-to/analysis.md#count-student-finance-recipients) |
 | Compare health across income groups | [Find the gap in self-rated health](docs/how-to/analysis.md#compare-health-by-income) |

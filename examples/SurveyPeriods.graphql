@@ -1,0 +1,37 @@
+query SurveyPeriods {
+  sweden {
+    schoolLife {
+      breakfast(year: 2022) {
+        girls { value unit source { method } }
+        boys { value }
+      }
+      betweenWaves: breakfast(year: 2021) {
+        girls { value status }
+      }
+    }
+    work {
+      workingConditions(year: 2024) {
+        care { value }
+        strain { value }
+      }
+    }
+    elections {
+      votingAcrossElections(year: 2022) {
+        adults { value }
+        young { value }
+      }
+    }
+    maternalHealth {
+      antenatalParticipation(year: 2024) {
+        early { value }
+        smoking { value }
+      }
+    }
+    health {
+      infectionNotifications(year: 2025) {
+        tickBorneEncephalitis { value unit }
+        tuberculosis { value }
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How do applications, student debt and youth employment compare? | [Follow three national trends](#compare-study-loans-and-work) |
+| How common is persistent poverty? | [Compare two thresholds](#compare-poverty-measures) |
 | Which occupations have both pay and skill data? | [Compare two occupations](#compare-pay-and-occupation-profiles) |
 | How many students receive study finance? | [Check for overlapping locations](#count-student-finance-recipients) |
 | How do children travel to school? | [Compare survey waves and bounds](#compare-child-environment-surveys) |
@@ -27,6 +29,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare study, loans and work
+
+Run [StudentPathways](../../examples/StudentPathways.graphql). Read the columns in selection order. The three series share the calendar years 2023–2025. Each describes a different population.
+
+1. Compare programme applicants with eligible applicants. In 2025, 77,925 of 104,552 applicants were eligible, about **74.5%**. The admission count is measured at programme start. The separate student survey reports entrants and graduates from different cohorts.
+2. Check the loan scheme and date. CSN reports 639,477 borrowers on 1 January 2025 under the annuity rules introduced in 2022. This includes borrowers outside vocational education.
+3. Read the third column as a percentage. Among 15–24-year-olds, the share neither working nor studying fell from 5.6% in 2024 to 5.0% in 2025. These national tables cannot track the same people from school to work.
+
+## Compare poverty measures
+
+Run [IncomeThresholds](../../examples/IncomeThresholds.graphql). In 2024, **11.3%** of people aged 25 or older had equivalised household income below 60% of the national median. **7.1%** were below that threshold in 2024 and in at least two of the three preceding years.
+
+The basic needs measure compares income with essential expenditure. It gives 3.2% for 2024 and 1.3% for persistent shortfalls. When comparing education groups, keep age adjustment and sex fixed as shown in the query.
+
+## Check the time period before comparing
+
+- Run [PowerAndCrops](../../examples/PowerAndCrops.graphql). Solar output is missing in 2020. In 2024 it reached 4,146,592 MWh. Compare output with output and keep fuel inputs separate.
+- Run [SurveyPeriods](../../examples/SurveyPeriods.graphql). The 2021/22 school wave reports that 51% of 15-year-old girls and 60% of boys ate breakfast every weekday. The response for 2021 has no observation.
+- Run [DictionaryCoverage](../../examples/DictionaryCoverage.graphql). Add the three gender categories to recover the person article total. Count family articles separately. The edition year is 2023.
 
 ## Compare pay and occupation profiles
 

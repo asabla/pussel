@@ -16,6 +16,7 @@ import portal
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Riksarkivet="filer.riksarkivet.se",
     JobTech="data.jobtechdev.se",
     Skjutsgruppen="resor.skjutsgruppen.se",
     Snusjakten="snusjakten.se",
@@ -111,6 +112,7 @@ def download(cache, plans):
                 key,
                 url,
                 {
+                    "Riksarkivet": 48,
                     "PRO": 24,
                     "Svk": 140,
                     "Formas": 112,

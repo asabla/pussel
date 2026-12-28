@@ -1,0 +1,33 @@
+# The three populations overlap only in part. These are national trends.
+query StudentPathways {
+  discover(search: "yrkeshögskola", topic: "adultEducation") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      programmeAdmissions(year: 2025) {
+        applicants { value unit source { publisher } }
+        eligible { value }
+        admitted { value }
+      }
+      programmeResults(year: 2025) {
+        entrants { value }
+        graduates { value }
+        rate { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { adultEducation: { programmeApplicants: { sex: "All", field: "All", age: "All", statistic: "Applicants" } } }
+        { studentDebt: { annuityBalances: { scheme: "From 2022", repayment: "All", age: "All", sex: "All", statistic: "People" } } }
+        { work: { youthActivityByGroup: { breakdown: "Age", group: "15–24 years", sex: "All", statistic: "Share" } } }
+      ]
+    ) {
+      commonYears
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

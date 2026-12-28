@@ -410,6 +410,18 @@ public static class Graph
             RegisterAnnualFields("SwedishDemography", "marriageCalendar", "adoptions", "mortality");
             RegisterAnnualFields("SwedishEnvironmentalHealth", "childHealth", "childOutdoors", "childHousing", "schoolTravel");
             RegisterAnnualFields("SwedishStudentFinance", "schoolYearAid", "academicRetraining", "academicSchool", "academicFunding", "academicEntry");
+            RegisterAnnualFields("SwedishCulture", "biographies");
+            RegisterAnnualFields("SwedishStudentDebt", "annuityDebt", "schemeAssessments", "recoveryDebt");
+            RegisterAnnualFields("SwedishAdultEducation", "programmeAdmissions", "programmeResults", "furtherStudy", "studyAssociations");
+            RegisterAnnualFields("SwedishEnergy", "generationMix");
+            RegisterAnnualFields("SwedishAgriculture", "historicalWinterWheat", "farmTenure");
+            RegisterAnnualFields("SwedishElections", "votingAcrossElections");
+            RegisterAnnualFields("SwedishHouseholdEconomy", "povertyIndicators");
+            RegisterAnnualFields("SwedishWork", "workingConditions", "joblessness", "youthParticipation");
+            RegisterAnnualFields("SwedishMaternalHealth", "antenatalParticipation");
+            RegisterAnnualFields("SwedishHealth", "infectionNotifications");
+            RegisterAnnualFields("SwedishHealthEquity", "trafficSleep");
+            RegisterAnnualFields("SwedishSchoolLife", "breakfast", "pupilConfidence");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");

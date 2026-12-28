@@ -709,6 +709,20 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Electricity output in MWh. Solar generation is available from 2021."""
+  generationMix(year: Int!): GenerationMixFacts
+  """Published electricity output across all technologies in MWh."""
+  totalPowerOutput: StatisticalSeries!
+  """Electricity from solar power in MWh."""
+  solarOutput: StatisticalSeries!
+  """Electricity from wind power in MWh."""
+  windOutput: StatisticalSeries!
+  """Electricity from hydropower in MWh."""
+  hydroOutput: StatisticalSeries!
+  """Peat extracted for energy in thousand cubic metres through 2021."""
+  energyPeat: Measure!
+  """Electricity produced or fuel used in MWh by technology. Select electricity output to compare generation. Solar data start in 2021."""
+  generationByTechnology: Measure!
   """Mining and manufacturing including transport in GWh. Selected carriers form part of the total."""
   energyWithTransport(year: Int!): IndustrialEnergyWithTransport
   """Biofuels used in mining and manufacturing including transport in GWh."""
@@ -1127,6 +1141,14 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Reported cases for all ages and sexes. Case counts depend on testing and notification."""
+  infectionNotifications(year: Int!): NotificationFacts
+  """Reported tuberculosis cases."""
+  tuberculosisNotifications: StatisticalSeries!
+  """Reported cases of tick-borne encephalitis."""
+  tbeNotifications: StatisticalSeries!
+  """Reported cases and rates per 100,000 residents by disease, age and sex. Counts reflect notification and testing."""
+  infectionNotificationsByAge: Measure!
   """All ages and places of infection. Notifications depend on testing and reporting."""
   notifications(year: Int!): IntestinalNotifications
   """Reported cases of campylobacter across all ages."""
@@ -1244,6 +1266,52 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Young people aged 15–24 outside both employment and education."""
+  youthParticipation(year: Int!): YouthParticipationFacts
+  """Labour force percentages for ages 15–74. Long-term unemployment means at least a year."""
+  joblessness(year: Int!): JoblessnessFacts
+  """Work environment survey percentages for ages 16–74 in 2024."""
+  workingConditions(year: Int!): WorkEnvironmentFacts
+  """Percentage neither working nor studying."""
+  youthOutsideShare: StatisticalSeries!
+  """Young people neither working nor studying in thousands."""
+  youthOutsideCount: StatisticalSeries!
+  """Labour force share unemployed for at least one year."""
+  longUnemployedLabourShare: StatisticalSeries!
+  """Unemployed share of the labour force."""
+  unemployedLabourShare: StatisticalSeries!
+  """Workers with access to occupational health services."""
+  occupationalCareShare: StatisticalSeries!
+  """Workers reporting high demands and little control."""
+  jobStrainShare: StatisticalSeries!
+  """Workers reporting physical strain."""
+  physicalStrainShare: StatisticalSeries!
+  """Workers reporting a noisy work environment."""
+  noisyWorkplaceShare: StatisticalSeries!
+  """Employment in thousands, employment rates and confidence limits. Select one age band."""
+  employmentByEducation: Measure!
+  """Employment counts in thousands and rates by birthplace, education, age and sex. Some education counts are withheld from 2024."""
+  employmentByBackground: Measure!
+  """Young people aged 15–24 neither employed nor studying. People in thousands, shares and confidence limits."""
+  youthActivityByGroup: Measure!
+  """Unemployed for at least a year. Rates use the labour force as denominator."""
+  longUnemploymentByAge: Measure!
+  """Part-time employees who want and can work more. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  partTimeUnderemployment: Measure!
+  """Employees with a fixed-term contract. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  temporaryByBackground: Measure!
+  """Unemployed for at least one year as a share of the labour force. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  longUnemploymentByBackground: Measure!
+  """Unemployed people and their share of the labour force. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  unemploymentByBackground: Measure!
+  """Workers with access to occupational health care. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  occupationalCareAccess: Measure!
+  """High demands combined with little control at work. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  jobStrain: Measure!
+  """Exposure to physical demands at work. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  physicalWorkload: Measure!
+  """Exposure to a noisy work environment. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  workplaceNoise: Measure!
   """Employees aged 20–69 with enough information to classify education and occupation match."""
   matching(year: Int!): EducationMatchFacts
   """Weekly hours at the main job for people aged 15–74 with children at home aged 0–18."""
@@ -1595,6 +1663,32 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Agricultural holdings by form of tenure through 2007."""
+  farmTenure(year: Int!): FarmTenureFacts
+  """Historical Swedish winter wheat series through 2007. Statistics are published independently."""
+  historicalWinterWheat(year: Int!): WinterWheatFacts
+  """Partly leased agricultural holdings."""
+  partlyLeasedHoldings: StatisticalSeries!
+  """Fully leased agricultural holdings."""
+  leasedHoldings: StatisticalSeries!
+  """Fully owned agricultural holdings."""
+  ownedHoldings: StatisticalSeries!
+  """National winter wheat harvest in tonnes."""
+  winterWheatHarvest: StatisticalSeries!
+  """Kilograms harvested per hectare of winter wheat."""
+  historicalWheatYield: StatisticalSeries!
+  """Winter wheat area in hectares."""
+  winterWheatArea: StatisticalSeries!
+  """National holdings by size in hectares through 2007. Published totals overlap size classes."""
+  farmSizeCounts: Measure!
+  """National counts of owned, leased and mixed holdings through 2007."""
+  farmTenureCounts: Measure!
+  """Total harvest in tonnes. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropHarvest: Measure!
+  """Harvest in kilograms per hectare. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropYield: Measure!
+  """Area under each crop in hectares. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropArea: Measure!
   """Survey estimates of nitrogen applied to arable crops in tonnes by ending year. Plant availability differs from total nitrogen content."""
   nitrogen(year: Int!): CropNitrogenInputs
   """Nutrients in mineral fertilisers sold for agriculture and horticulture in thousand tonnes by ending year."""
@@ -2049,6 +2143,14 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Published electricity output across all technologies in MWh."""
+  totalPowerOutput: Reading!
+  """Electricity from solar power in MWh."""
+  solarOutput: Reading!
+  """Electricity from wind power in MWh."""
+  windOutput: Reading!
+  """Electricity from hydropower in MWh."""
+  hydroOutput: Reading!
   """Biofuels used in mining and manufacturing including transport in GWh."""
   industryBiofuelsWithTransport: Reading!
   """Electricity used in mining and manufacturing including transport in GWh."""
@@ -2228,6 +2330,10 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Reported tuberculosis cases."""
+  tuberculosisNotifications: Reading!
+  """Reported cases of tick-borne encephalitis."""
+  tbeNotifications: Reading!
   """Reported cases of campylobacter across all ages."""
   campylobacterCases: Reading!
   """Reported cases of salmonella per 100,000 residents."""
@@ -2265,6 +2371,22 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Percentage neither working nor studying."""
+  youthOutsideShare: Reading!
+  """Young people neither working nor studying in thousands."""
+  youthOutsideCount: Reading!
+  """Labour force share unemployed for at least one year."""
+  longUnemployedLabourShare: Reading!
+  """Unemployed share of the labour force."""
+  unemployedLabourShare: Reading!
+  """Workers with access to occupational health services."""
+  occupationalCareShare: Reading!
+  """Workers reporting high demands and little control."""
+  jobStrainShare: Reading!
+  """Workers reporting physical strain."""
+  physicalStrainShare: Reading!
+  """Workers reporting a noisy work environment."""
+  noisyWorkplaceShare: Reading!
   """Share whose education partly matches their occupation."""
   partlyMatchedShare: Reading!
   """Share whose education fully matches their occupation."""
@@ -2396,6 +2518,18 @@ type SwedishEducationYear {
 }
 
 type SwedishAgricultureYear {
+  """Partly leased agricultural holdings."""
+  partlyLeasedHoldings: Reading!
+  """Fully leased agricultural holdings."""
+  leasedHoldings: Reading!
+  """Fully owned agricultural holdings."""
+  ownedHoldings: Reading!
+  """National winter wheat harvest in tonnes."""
+  winterWheatHarvest: Reading!
+  """Kilograms harvested per hectare of winter wheat."""
+  historicalWheatYield: Reading!
+  """Winter wheat area in hectares."""
+  winterWheatArea: Reading!
   """Tonnes of total nitrogen applied in manure."""
   manureCropNitrogen: Reading!
   """Tonnes of nitrogen applied in mineral fertiliser."""
@@ -2703,6 +2837,126 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Articles about individual people, including those with no gender recorded."""
+  PERSON_ARTICLES
+  """Person articles recorded as women."""
+  WOMEN_ARTICLES
+  """Person articles recorded as men."""
+  MEN_ARTICLES
+  """Person articles with no gender recorded."""
+  UNSPECIFIED_ARTICLES
+  """Articles about families, counted separately from individual people."""
+  FAMILY_ARTICLES
+  """Borrowers with annuity loans issued from 2022."""
+  RECENT_ANNUITY_BORROWERS
+  """Debt in million SEK on annuity loans issued from 2022."""
+  RECENT_ANNUITY_BALANCE
+  """Borrowers with annuity loans issued through 2021."""
+  EARLIER_ANNUITY_BORROWERS
+  """Debt in million SEK on annuity loans issued through 2021."""
+  EARLIER_ANNUITY_BALANCE
+  """Assessed repayments on annuity loans issued from 2022."""
+  RECENT_ANNUITY_ASSESSMENT
+  """Assessed repayments on annuity loans issued through 2021."""
+  EARLIER_ANNUITY_ASSESSMENT
+  """People with recovery debt."""
+  RECOVERY_DEBTORS
+  """Outstanding balance in million SEK."""
+  RECOVERY_BALANCE
+  """Applicants for higher vocational programmes."""
+  PROGRAMME_APPLICANT_COUNT
+  """Eligible applicants for higher vocational programmes."""
+  ELIGIBLE_PROGRAMME_APPLICANTS
+  """People admitted at programme start."""
+  PROGRAMME_ADMITTED
+  """Admitted students who started their programme."""
+  PROGRAMME_ENTRANTS
+  """Students in higher vocational programmes."""
+  PROGRAMME_STUDENTS
+  """Higher vocational programme graduates."""
+  PROGRAMME_GRADUATES
+  """Published graduation rate in percent."""
+  PROGRAMME_GRADUATION_RATE
+  """Participants gaining eligibility for further study."""
+  FOLK_SCHOOL_ELIGIBLE
+  """Percentage entering post-secondary study within one year."""
+  POST_SECONDARY_WITHIN_ONE_YEAR
+  """Percentage entering university within one year."""
+  UNIVERSITY_WITHIN_ONE_YEAR
+  """Unique participants across activities."""
+  ASSOCIATION_LEARNERS
+  """Unique participants in study circles."""
+  CIRCLE_LEARNERS
+  """Electricity from hydropower in MWh."""
+  HYDRO_OUTPUT
+  """Electricity from wind power in MWh."""
+  WIND_OUTPUT
+  """Electricity from solar power in MWh."""
+  SOLAR_OUTPUT
+  """Published electricity output across all technologies in MWh."""
+  TOTAL_POWER_OUTPUT
+  """Winter wheat area in hectares."""
+  WINTER_WHEAT_AREA
+  """Kilograms harvested per hectare of winter wheat."""
+  HISTORICAL_WHEAT_YIELD
+  """National winter wheat harvest in tonnes."""
+  WINTER_WHEAT_HARVEST
+  """Fully owned agricultural holdings."""
+  OWNED_HOLDINGS
+  """Fully leased agricultural holdings."""
+  LEASED_HOLDINGS
+  """Partly leased agricultural holdings."""
+  PARTLY_LEASED_HOLDINGS
+  """Share of adults voting in at least one election."""
+  PARTICIPATING_ADULTS
+  """Share aged 18–29 voting in at least one election."""
+  YOUNG_PARTICIPANTS
+  """Share below 60% of the national median equivalised income."""
+  RELATIVE_INCOME_POVERTY
+  """Share persistently below the relative income threshold."""
+  PERSISTENT_INCOME_POVERTY
+  """Share in households unable to cover basic expenses with income."""
+  BASIC_NEEDS_POVERTY
+  """Share persistently below the basic needs threshold."""
+  PERSISTENT_BASIC_NEEDS_POVERTY
+  """Workers reporting a noisy work environment."""
+  NOISY_WORKPLACE_SHARE
+  """Workers reporting physical strain."""
+  PHYSICAL_STRAIN_SHARE
+  """Workers reporting high demands and little control."""
+  JOB_STRAIN_SHARE
+  """Workers with access to occupational health services."""
+  OCCUPATIONAL_CARE_SHARE
+  """Unemployed share of the labour force."""
+  UNEMPLOYED_LABOUR_SHARE
+  """Labour force share unemployed for at least one year."""
+  LONG_UNEMPLOYED_LABOUR_SHARE
+  """Young people neither working nor studying in thousands."""
+  YOUTH_OUTSIDE_COUNT
+  """Percentage neither working nor studying."""
+  YOUTH_OUTSIDE_SHARE
+  """Early registration for antenatal care."""
+  EARLY_REGISTRATION_SHARE
+  """Women and partners participating in parental support."""
+  PARENT_SUPPORT_SHARE
+  """Smoking recorded in early pregnancy."""
+  PREGNANCY_SMOKING_SHARE
+  """Reported cases of tick-borne encephalitis."""
+  TBE_NOTIFICATIONS
+  """Reported tuberculosis cases."""
+  TUBERCULOSIS_NOTIFICATIONS
+  """Women reporting difficulty falling asleep or being woken."""
+  TRAFFIC_SLEEP_WOMEN
+  """Men reporting difficulty falling asleep or being woken."""
+  TRAFFIC_SLEEP_MEN
+  """Girls eating breakfast every weekday."""
+  WEEKDAY_BREAKFAST_GIRLS
+  """Boys eating breakfast every weekday."""
+  WEEKDAY_BREAKFAST_BOYS
+  """Girls strongly agreeing they like themselves."""
+  SELF_ESTEEM_GIRLS
+  """Boys strongly agreeing they like themselves."""
+  SELF_ESTEEM_BOYS
   """Distinct skills linked to software and system developers in the classification."""
   DEVELOPER_SKILLS
   """Distinct job titles linked to software and system developers."""
@@ -4397,6 +4651,10 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Peat extracted for energy in thousand cubic metres through 2021."""
+  energyPeat: EnergyPeatChoices
+  """Electricity produced or fuel used in MWh by technology. Select electricity output to compare generation. Solar data start in 2021."""
+  generationByTechnology: GenerationByTechnologyChoices
   """Energy use in mining and manufacturing including transport by energy carrier in GWh or TJ."""
   energyByCarrierWithTransport: EnergyByCarrierWithTransportChoices
   """Energy use in mining and manufacturing including transport. GWh and TJ are alternative units. Industry totals overlap."""
@@ -7504,6 +7762,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Reported cases and rates per 100,000 residents by disease, age and sex. Counts reflect notification and testing."""
+  infectionNotificationsByAge: InfectionNotificationsByAgeChoices
   """Reported cases and rates per 100,000 residents by likely place of infection, age and sex. Official statistics from 2023. Unknown origin is a separate category."""
   intestinalInfections: IntestinalInfectionsChoices
   """Recipients of high-cost dental support and their share of the population by sex and age. Eligibility varies by year."""
@@ -8038,6 +8298,30 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Employment in thousands, employment rates and confidence limits. Select one age band."""
+  employmentByEducation: EmploymentByEducationChoices
+  """Employment counts in thousands and rates by birthplace, education, age and sex. Some education counts are withheld from 2024."""
+  employmentByBackground: EmploymentByBackgroundChoices
+  """Young people aged 15–24 neither employed nor studying. People in thousands, shares and confidence limits."""
+  youthActivityByGroup: YouthActivityByGroupChoices
+  """Unemployed for at least a year. Rates use the labour force as denominator."""
+  longUnemploymentByAge: LongUnemploymentByAgeChoices
+  """Part-time employees who want and can work more. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  partTimeUnderemployment: PartTimeUnderemploymentChoices
+  """Employees with a fixed-term contract. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  temporaryByBackground: TemporaryByBackgroundChoices
+  """Unemployed for at least one year as a share of the labour force. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  longUnemploymentByBackground: LongUnemploymentByBackgroundChoices
+  """Unemployed people and their share of the labour force. Select birthplace or education. People in thousands, percentages and confidence limits."""
+  unemploymentByBackground: UnemploymentByBackgroundChoices
+  """Workers with access to occupational health care. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  occupationalCareAccess: OccupationalCareAccessChoices
+  """High demands combined with little control at work. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  jobStrain: JobStrainChoices
+  """Exposure to physical demands at work. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  physicalWorkload: PhysicalWorkloadChoices
+  """Exposure to a noisy work environment. Work environment survey, 2024 design. Percentages, confidence limits and response counts."""
+  workplaceNoise: WorkplaceNoiseChoices
   """Employees aged 20–69 by occupation, using workplace geography. Shares exclude records with insufficient information. Choose one population at a time."""
   educationMatch: EducationMatchChoices
   """Annual register counts by earnings band relative to the income base amount. Age groups overlap."""
@@ -8485,6 +8769,16 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """National holdings by size in hectares through 2007. Published totals overlap size classes."""
+  farmSizeCounts: FarmSizeCountsChoices
+  """National counts of owned, leased and mixed holdings through 2007."""
+  farmTenureCounts: FarmTenureCountsChoices
+  """Total harvest in tonnes. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropHarvest: CropHarvestChoices
+  """Harvest in kilograms per hectare. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropYield: CropYieldChoices
+  """Area under each crop in hectares. Historical series through 2007. Use harvests for revised production and yield estimates, including later years."""
+  cropArea: CropAreaChoices
   """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
   nitrogenByCrop: NitrogenByCropChoices
   """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
@@ -9534,6 +9828,8 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Percentage living in overcrowded housing by age and sex from the dwelling register. Standardised totals are separate."""
+  adultCrowdingByAge: Measure!
   """Housing conditions for ages 0–24."""
   youthHousing(year: Int!): YouthHousingConditions
   """Unadjusted percentage aged 0–24 in crowded housing."""
@@ -9706,6 +10002,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Percentage living in overcrowded housing by age and sex from the dwelling register. Standardised totals are separate."""
+  adultCrowdingByAge: AdultCrowdingByAgeChoices
   """Share aged 0–24 living in crowded housing by socioeconomic area type and age adjustment."""
   crowdingByArea: CrowdingByAreaChoices
   """Share aged 0–24 living in crowded housing. Age-standardised and unadjusted totals are distinct."""
@@ -10751,6 +11049,16 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Share voting in at least one national, regional or municipal election. Unadjusted percentages."""
+  votingAcrossElections(year: Int!): ElectionParticipationFacts
+  """Share aged 18–29 voting in at least one election."""
+  youngParticipants: StatisticalSeries!
+  """Share of adults voting in at least one election."""
+  participatingAdults: StatisticalSeries!
+  """Adults voting in at least one national, regional or municipal election. The adult total and its age-standardised counterpart are separate."""
+  votingByAge: Measure!
+  """Adults voting in at least one national, regional or municipal election. Survey estimates through 2014. Choose crude or age-standardised percentages."""
+  votingByBackground: Measure!
   """Turnout and eligibility for the specified election year."""
   participation(year: Int!): VoterParticipation
   """Voters as a percentage of eligible voters in Sweden at European Parliament elections."""
@@ -10774,6 +11082,10 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Share aged 18–29 voting in at least one election."""
+  youngParticipants: Reading!
+  """Share of adults voting in at least one election."""
+  participatingAdults: Reading!
   """Voters as a percentage of eligible voters in Sweden at European Parliament elections."""
   europeanTurnout: Reading!
   """Voters as a percentage of eligible voters in elections to the Riksdag. Other years have no observation."""
@@ -10781,6 +11093,10 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Adults voting in at least one national, regional or municipal election. The adult total and its age-standardised counterpart are separate."""
+  votingByAge: VotingByAgeChoices
+  """Adults voting in at least one national, regional or municipal election. Survey estimates through 2014. Choose crude or age-standardised percentages."""
+  votingByBackground: VotingByBackgroundChoices
   """Nominated, elected and unelected candidates by sex and background in Swedish elections to the European Parliament. Breakdowns overlap."""
   europeanCandidates: EuropeanCandidatesChoices
   """Candidates elected by sex and party at Swedish national, regional and municipal elections."""
@@ -11413,6 +11729,20 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Swedish Biographical Dictionary articles in the 2023 edition."""
+  biographies(year: Int!): BiographicalCoverageFacts
+  """Articles about families, counted separately from individual people."""
+  familyArticles: StatisticalSeries!
+  """Person articles with no gender recorded."""
+  unspecifiedArticles: StatisticalSeries!
+  """Person articles recorded as men."""
+  menArticles: StatisticalSeries!
+  """Person articles recorded as women."""
+  womenArticles: StatisticalSeries!
+  """Articles about individual people, including those with no gender recorded."""
+  personArticles: StatisticalSeries!
+  """Swedish Biographical Dictionary, 2023 edition. Person articles are grouped by recorded gender. Families are counted separately."""
+  biographicalArticles: Measure!
   """Visits in the last six months among children aged 12–18 in 2023."""
   youthParticipation(year: Int!): YouthLeisureSurvey
   """Percentage aged 12–18 visiting a museum."""
@@ -11460,6 +11790,16 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """Articles about families, counted separately from individual people."""
+  familyArticles: Reading!
+  """Person articles with no gender recorded."""
+  unspecifiedArticles: Reading!
+  """Person articles recorded as men."""
+  menArticles: Reading!
+  """Person articles recorded as women."""
+  womenArticles: Reading!
+  """Articles about individual people, including those with no gender recorded."""
+  personArticles: Reading!
   """Percentage aged 12–18 visiting a museum."""
   youthMuseum: Reading!
   """Percentage aged 12–18 visiting a cinema."""
@@ -11487,6 +11827,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Swedish Biographical Dictionary, 2023 edition. Person articles are grouped by recorded gender. Families are counted separately."""
+  biographicalArticles: BiographicalArticlesChoices
   """Visits to cultural venues and other leisure activities. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
   childLeisure: ChildLeisureChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -13424,6 +13766,34 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Unadjusted percentages of people aged 25 and over. Persistent means this year and at least two of the three preceding years."""
+  povertyIndicators(year: Int!): IncomePovertyFacts
+  """Share persistently below the basic needs threshold."""
+  persistentBasicNeedsPoverty: StatisticalSeries!
+  """Share in households unable to cover basic expenses with income."""
+  basicNeedsPoverty: StatisticalSeries!
+  """Share persistently below the relative income threshold."""
+  persistentIncomePoverty: StatisticalSeries!
+  """Share below 60% of the national median equivalised income."""
+  relativeIncomePoverty: StatisticalSeries!
+  """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over. Select one age group or total."""
+  persistentNeedsShortfallByAge: Measure!
+  """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over by education or birthplace."""
+  persistentNeedsShortfallByBackground: Measure!
+  """Below 60% of national median equivalised income this year and in at least two of the previous three years. Percentages for people aged 25 and over. Select one age group or total."""
+  persistentRelativePovertyByAge: Measure!
+  """Below 60% of national median equivalised income this year and in at least two of the previous three years. Percentages for people aged 25 and over by education or birthplace."""
+  persistentRelativePovertyByBackground: Measure!
+  """Household income insufficient for basic expenditure. Percentages for people aged 25 and over. Select one age group or total."""
+  basicNeedsShortfallByAge: Measure!
+  """Household income insufficient for basic expenditure. Percentages for people aged 25 and over by education or birthplace."""
+  basicNeedsShortfallByBackground: Measure!
+  """Equivalised disposable income below 60% of the national median. Percentages for people aged 25 and over. Select one age group or total."""
+  relativePovertyByAge: Measure!
+  """Equivalised disposable income below 60% of the national median. Percentages for people aged 25 and over by education or birthplace."""
+  relativePovertyByBackground: Measure!
+  """Median disposable income per consumption unit for people aged 25 and over, including capital income. Thousands of SEK at 2024 prices."""
+  medianLivingStandard: Measure!
   """Net income in thousand SEK at latest reporting year prices."""
   personalIncomes(year: Int!): PersonalIncomeLevels
   """Mean net income in thousand SEK."""
@@ -13491,6 +13861,14 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Share persistently below the basic needs threshold."""
+  persistentBasicNeedsPoverty: Reading!
+  """Share in households unable to cover basic expenses with income."""
+  basicNeedsPoverty: Reading!
+  """Share persistently below the relative income threshold."""
+  persistentIncomePoverty: Reading!
+  """Share below 60% of the national median equivalised income."""
+  relativeIncomePoverty: Reading!
   """Mean net income in thousand SEK."""
   meanNetIncome: Reading!
   """Median net income in thousand SEK."""
@@ -13518,6 +13896,24 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over. Select one age group or total."""
+  persistentNeedsShortfallByAge: PersistentNeedsShortfallByAgeChoices
+  """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over by education or birthplace."""
+  persistentNeedsShortfallByBackground: PersistentNeedsShortfallByBackgroundChoices
+  """Below 60% of national median equivalised income this year and in at least two of the previous three years. Percentages for people aged 25 and over. Select one age group or total."""
+  persistentRelativePovertyByAge: PersistentRelativePovertyByAgeChoices
+  """Below 60% of national median equivalised income this year and in at least two of the previous three years. Percentages for people aged 25 and over by education or birthplace."""
+  persistentRelativePovertyByBackground: PersistentRelativePovertyByBackgroundChoices
+  """Household income insufficient for basic expenditure. Percentages for people aged 25 and over. Select one age group or total."""
+  basicNeedsShortfallByAge: BasicNeedsShortfallByAgeChoices
+  """Household income insufficient for basic expenditure. Percentages for people aged 25 and over by education or birthplace."""
+  basicNeedsShortfallByBackground: BasicNeedsShortfallByBackgroundChoices
+  """Equivalised disposable income below 60% of the national median. Percentages for people aged 25 and over. Select one age group or total."""
+  relativePovertyByAge: RelativePovertyByAgeChoices
+  """Equivalised disposable income below 60% of the national median. Percentages for people aged 25 and over by education or birthplace."""
+  relativePovertyByBackground: RelativePovertyByBackgroundChoices
+  """Median disposable income per consumption unit for people aged 25 and over, including capital income. Thousands of SEK at 2024 prices."""
+  medianLivingStandard: MedianLivingStandardChoices
   """Population shares by income quartile, counts and income in thousands of SEK at latest reporting year prices."""
   incomeQuartiles: IncomeQuartilesChoices
   """Mean amounts across the population in thousands of constant-price SEK, share with each component and total population by sex."""
@@ -14477,6 +14873,18 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Sleep disturbance from traffic noise near home among people aged 16–84. Unadjusted percentages."""
+  trafficSleep(year: Int!): TrafficSleepFacts
+  """Men reporting difficulty falling asleep or being woken."""
+  trafficSleepMen: StatisticalSeries!
+  """Women reporting difficulty falling asleep or being woken."""
+  trafficSleepWomen: StatisticalSeries!
+  """Difficulty falling asleep or being woken by traffic noise. Check the age range and standardisation of totals."""
+  trafficSleepByAge: Measure!
+  """Sleep disturbance due to traffic noise. Choose a breakdown and age adjustment."""
+  trafficSleepByBackground: Measure!
+  """Difficulty falling asleep or being woken by traffic noise near home. Choose one age band and birthplace."""
+  trafficSleepByOrigin: Measure!
   """Four-year averages of registered type 2 diabetes per 100,000 people aged 25 and over by ending year. Unadjusted."""
   diabetes(year: Int!): RegisteredDiabetes
   """Living conditions survey for ages 16 and over. Unadjusted estimates and bounds in percent."""
@@ -14598,6 +15006,10 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Men reporting difficulty falling asleep or being woken."""
+  trafficSleepMen: Reading!
+  """Women reporting difficulty falling asleep or being woken."""
+  trafficSleepWomen: Reading!
   """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
   registeredDiabetesPrevalence: Reading!
   """Four-year average of new type 2 diabetes registrations per 100,000 residents aged 25 and over."""
@@ -14647,6 +15059,12 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Difficulty falling asleep or being woken by traffic noise. Check the age range and standardisation of totals."""
+  trafficSleepByAge: TrafficSleepByAgeChoices
+  """Sleep disturbance due to traffic noise. Choose a breakdown and age adjustment."""
+  trafficSleepByBackground: TrafficSleepByBackgroundChoices
+  """Difficulty falling asleep or being woken by traffic noise near home. Choose one age band and birthplace."""
+  trafficSleepByOrigin: TrafficSleepByOriginChoices
   """Prevalence of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
   diabetesPrevalence: DiabetesPrevalenceChoices
   """New registrations of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
@@ -14704,6 +15122,18 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Self-reported gambling for money. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  gamblingByAge: Measure!
+  """Self-reported e-cigarette use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  vapingByAge: Measure!
+  """Self-reported non-prescribed use of controlled medicines. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  medicineMisuseByAge: Measure!
+  """Self-reported drug use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  drugUseByAge: Measure!
+  """Self-reported cannabis use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  cannabisByAge: Measure!
+  """Self-reported other drug use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  otherDrugsByAge: Measure!
   """Unadjusted activity estimates for ages 16–84."""
   activityLevels(year: Int!): AdultActivityLevels
   """Percentage aged 16–84 sitting for at least ten hours a day."""
@@ -14790,6 +15220,18 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Self-reported gambling for money. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  gamblingByAge: GamblingByAgeChoices
+  """Self-reported e-cigarette use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  vapingByAge: VapingByAgeChoices
+  """Self-reported non-prescribed use of controlled medicines. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  medicineMisuseByAge: MedicineMisuseByAgeChoices
+  """Self-reported drug use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  drugUseByAge: DrugUseByAgeChoices
+  """Self-reported cannabis use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  cannabisByAge: CannabisByAgeChoices
+  """Self-reported other drug use. Choose the response, age range and sex. Survey frequency and population vary by year."""
+  otherDrugsByAge: OtherDrugsByAgeChoices
   """Respondents reporting daily tobacco smoking. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
   dailySmokingByGroup: DailySmokingByGroupChoices
   """Time spent sitting or sedentary leisure. Definitions differ by indicator. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
@@ -15888,6 +16330,44 @@ input SwedishImmunisationSelection {
 }
 
 type SwedishStudentDebt {
+  """Outstanding claims for student aid paid without entitlement on 1 January."""
+  recoveryDebt(year: Int!): RecoveryDebtFacts
+  """Annual amounts assessed on 1 January in million SEK. Cash receipts can differ."""
+  schemeAssessments(year: Int!): SchemeAssessmentFacts
+  """Opening balances for annuity loan schemes on 1 January. A borrower may appear in both."""
+  annuityDebt(year: Int!): AnnuityDebtFacts
+  """Outstanding balance in million SEK."""
+  recoveryBalance: StatisticalSeries!
+  """People with recovery debt."""
+  recoveryDebtors: StatisticalSeries!
+  """Assessed repayments on annuity loans issued through 2021."""
+  earlierAnnuityAssessment: StatisticalSeries!
+  """Assessed repayments on annuity loans issued from 2022."""
+  recentAnnuityAssessment: StatisticalSeries!
+  """Debt in million SEK on annuity loans issued through 2021."""
+  earlierAnnuityBalance: StatisticalSeries!
+  """Borrowers with annuity loans issued through 2021."""
+  earlierAnnuityBorrowers: StatisticalSeries!
+  """Debt in million SEK on annuity loans issued from 2022."""
+  recentAnnuityBalance: StatisticalSeries!
+  """Borrowers with annuity loans issued from 2022."""
+  recentAnnuityBorrowers: StatisticalSeries!
+  """People and opening balances for aid paid without entitlement. Excludes fully restructured debts."""
+  outstandingRecovery: Measure!
+  """Borrowers and annual amounts assessed on 1 January. Bands are in SEK and assessed amounts in million SEK. Payments received are measured separately."""
+  schemeRepayments: Measure!
+  """Borrowers and opening debt in million SEK on 1 January for loans issued before 1989."""
+  earlyLoanBalances: Measure!
+  """Borrowers at 1 January for loans issued before July 2001. Bands are in SEK."""
+  legacyDebtBands: Measure!
+  """Borrowers at 1 January by debt band in SEK. A person can have several loan types."""
+  schemeDebtBands: Measure!
+  """Opening debt in million SEK and borrowers by ordinary or terminated loan status. Use each scheme separately."""
+  schemeBalances: Measure!
+  """Borrowers on 1 January by loan scheme, repayment obligation and debt in SEK."""
+  annuityDebtBands: Measure!
+  """Opening debt in million SEK and borrowers by repayment obligation on 1 January. A borrower may have loans in both schemes."""
+  annuityBalances: Measure!
   """Receipts include fees. Annual charges and the share collected refer to the current payment year."""
   collection(year: Int!): StudentLoanCollection
   """Student debt written off in million SEK."""
@@ -15937,6 +16417,22 @@ type SwedishStudentDebt {
 }
 
 type SwedishStudentDebtYear {
+  """Outstanding balance in million SEK."""
+  recoveryBalance: Reading!
+  """People with recovery debt."""
+  recoveryDebtors: Reading!
+  """Assessed repayments on annuity loans issued through 2021."""
+  earlierAnnuityAssessment: Reading!
+  """Assessed repayments on annuity loans issued from 2022."""
+  recentAnnuityAssessment: Reading!
+  """Debt in million SEK on annuity loans issued through 2021."""
+  earlierAnnuityBalance: Reading!
+  """Borrowers with annuity loans issued through 2021."""
+  earlierAnnuityBorrowers: Reading!
+  """Debt in million SEK on annuity loans issued from 2022."""
+  recentAnnuityBalance: Reading!
+  """Borrowers with annuity loans issued from 2022."""
+  recentAnnuityBorrowers: Reading!
   """Student debt written off in million SEK."""
   amountWrittenOff: Reading!
   """Percentage of the annual charge paid."""
@@ -15958,6 +16454,22 @@ type SwedishStudentDebtYear {
 }
 
 input SwedishStudentDebtSelection {
+  """People and opening balances for aid paid without entitlement. Excludes fully restructured debts."""
+  outstandingRecovery: OutstandingRecoveryChoices
+  """Borrowers and annual amounts assessed on 1 January. Bands are in SEK and assessed amounts in million SEK. Payments received are measured separately."""
+  schemeRepayments: SchemeRepaymentsChoices
+  """Borrowers and opening debt in million SEK on 1 January for loans issued before 1989."""
+  earlyLoanBalances: EarlyLoanBalancesChoices
+  """Borrowers at 1 January for loans issued before July 2001. Bands are in SEK."""
+  legacyDebtBands: LegacyDebtBandsChoices
+  """Borrowers at 1 January by debt band in SEK. A person can have several loan types."""
+  schemeDebtBands: SchemeDebtBandsChoices
+  """Opening debt in million SEK and borrowers by ordinary or terminated loan status. Use each scheme separately."""
+  schemeBalances: SchemeBalancesChoices
+  """Borrowers on 1 January by loan scheme, repayment obligation and debt in SEK."""
+  annuityDebtBands: AnnuityDebtBandsChoices
+  """Opening debt in million SEK and borrowers by repayment obligation on 1 January. A borrower may have loans in both schemes."""
+  annuityBalances: AnnuityBalancesChoices
   """People and amounts referred for collection of aid overpayments."""
   aidEnforcement: AidEnforcementChoices
   """People and amounts referred for collection on ordinary student loans."""
@@ -16014,6 +16526,22 @@ input SwedishInjuryPreventionSelection {
 }
 
 type SwedishMaternalHealth {
+  """Published maternity register percentages. Coverage years differ between registers."""
+  antenatalParticipation(year: Int!): AntenatalParticipationFacts
+  """Smoking recorded in early pregnancy."""
+  pregnancySmokingShare: StatisticalSeries!
+  """Women and partners participating in parental support."""
+  parentSupportShare: StatisticalSeries!
+  """Early registration for antenatal care."""
+  earlyRegistrationShare: StatisticalSeries!
+  """Smoking in early pregnancy as recorded by the medical birth register. Percentages by age, income, birthplace or education."""
+  pregnancySmoking: Measure!
+  """Early registration for maternity care. Percentages by age, income, birthplace or education."""
+  earlyAntenatalCare: Measure!
+  """Risky alcohol consumption recorded at registration for antenatal care. Percentages by age, income, birthplace or education."""
+  antenatalAlcoholRisk: Measure!
+  """Women and partners participating in parental support. Percentages by age, income, birthplace or education."""
+  parentalPreparation: Measure!
   """Percentage of women asked about exposure to violence during antenatal care across Sweden. This measures screening practice."""
   violenceScreening: Measure!
   """Cumulative deaths per 1,000 births. The first week is included in the first year."""
@@ -16037,6 +16565,12 @@ type SwedishMaternalHealth {
 }
 
 type SwedishMaternalHealthYear {
+  """Smoking recorded in early pregnancy."""
+  pregnancySmokingShare: Reading!
+  """Women and partners participating in parental support."""
+  parentSupportShare: Reading!
+  """Early registration for antenatal care."""
+  earlyRegistrationShare: Reading!
   """Deaths in the first year of life per 1,000 births."""
   firstYearDeaths: Reading!
   """Deaths in the first week of life per 1,000 births."""
@@ -16048,6 +16582,14 @@ type SwedishMaternalHealthYear {
 }
 
 input SwedishMaternalHealthSelection {
+  """Smoking in early pregnancy as recorded by the medical birth register. Percentages by age, income, birthplace or education."""
+  pregnancySmoking: PregnancySmokingChoices
+  """Early registration for maternity care. Percentages by age, income, birthplace or education."""
+  earlyAntenatalCare: EarlyAntenatalCareChoices
+  """Risky alcohol consumption recorded at registration for antenatal care. Percentages by age, income, birthplace or education."""
+  antenatalAlcoholRisk: AntenatalAlcoholRiskChoices
+  """Women and partners participating in parental support. Percentages by age, income, birthplace or education."""
+  parentalPreparation: ParentalPreparationChoices
   """Percentage of women asked about exposure to violence during antenatal care across Sweden. This measures screening practice."""
   violenceScreening: ViolenceScreeningChoices
   """Deaths per 1,000 births by household income or parental education. The week, month and year are cumulative windows."""
@@ -16775,6 +17317,64 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Unique participants in study association activities."""
+  studyAssociations(year: Int!): StudyAssociationFacts
+  """Folk high school cohorts by eligibility year. University students are included in post-secondary study."""
+  furtherStudy(year: Int!): FurtherStudyFacts
+  """Annual higher vocational programme statistics. Entrants and graduates belong to different cohorts."""
+  programmeResults(year: Int!): ProgrammeResultFacts
+  """Higher vocational programmes by start year. An admission need not lead to enrolment."""
+  programmeAdmissions(year: Int!): ProgrammeAdmissionFacts
+  """Unique participants in study circles."""
+  circleLearners: StatisticalSeries!
+  """Unique participants across activities."""
+  associationLearners: StatisticalSeries!
+  """Percentage entering university within one year."""
+  universityWithinOneYear: StatisticalSeries!
+  """Percentage entering post-secondary study within one year."""
+  postSecondaryWithinOneYear: StatisticalSeries!
+  """Participants gaining eligibility for further study."""
+  folkSchoolEligible: StatisticalSeries!
+  """Published graduation rate in percent."""
+  programmeGraduationRate: StatisticalSeries!
+  """Higher vocational programme graduates."""
+  programmeGraduates: StatisticalSeries!
+  """Students in higher vocational programmes."""
+  programmeStudents: StatisticalSeries!
+  """Admitted students who started their programme."""
+  programmeEntrants: StatisticalSeries!
+  """People admitted at programme start."""
+  programmeAdmitted: StatisticalSeries!
+  """Eligible applicants for higher vocational programmes."""
+  eligibleProgrammeApplicants: StatisticalSeries!
+  """Applicants for higher vocational programmes."""
+  programmeApplicantCount: StatisticalSeries!
+  """Distinct participants by activity, association and sex. Counts may overlap between associations."""
+  associationParticipants: Measure!
+  """Participants by previous education, sex and national association. Use published totals across activities."""
+  studyCircleEducation: Measure!
+  """Participants qualifying for further studies and percentages continuing within one, two or three years. Year refers to eligibility. University study is part of post-secondary study."""
+  folkSchoolProgression: Measure!
+  """Applications, applicants, eligible applicants and admissions to courses by start year and Swedish specialisation."""
+  courseDemand: Measure!
+  """Applications, applicants, places, admissions and applicants per place by start year and Swedish specialisation. One person may submit several applications."""
+  programmeDemand: Measure!
+  """Starts, students, graduates and graduation rates by Swedish specialisation. Published small counts are rounded."""
+  specialisationOutcomes: Measure!
+  """Graduates, other completers and dropouts by specialisation, as people or percentages. Select a published Swedish specialisation."""
+  programmeCompletion: Measure!
+  """Median age in years for entrants, students and graduates by field and background."""
+  studentAgeByField: Measure!
+  """Median age in years by field and background at application, eligibility or admission. Birthplace and parental background are separate classifications."""
+  applicantAgeByField: Measure!
+  """Median age in years for entrants, students and graduates by pace, mode and qualification."""
+  studentAgeByFormat: Measure!
+  """Median age in years at application, eligibility or admission by pace, mode and duration."""
+  applicantAgeByFormat: Measure!
+  """Starts, students, graduates and graduation rates by age. Small counts are rounded. Use published totals."""
+  programmeOutcomes: Measure!
+  """Applicants, eligible applicants and admissions by start year. Field and orientation are alternative classifications."""
+  programmeApplicants: Measure!
   """Higher vocational courses across all fields. A person may start more than one course."""
   vocationalCourses(year: Int!): VocationalCourseParticipation
   """Admitted students beginning higher vocational courses."""
@@ -16824,6 +17424,30 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Unique participants in study circles."""
+  circleLearners: Reading!
+  """Unique participants across activities."""
+  associationLearners: Reading!
+  """Percentage entering university within one year."""
+  universityWithinOneYear: Reading!
+  """Percentage entering post-secondary study within one year."""
+  postSecondaryWithinOneYear: Reading!
+  """Participants gaining eligibility for further study."""
+  folkSchoolEligible: Reading!
+  """Published graduation rate in percent."""
+  programmeGraduationRate: Reading!
+  """Higher vocational programme graduates."""
+  programmeGraduates: Reading!
+  """Students in higher vocational programmes."""
+  programmeStudents: Reading!
+  """Admitted students who started their programme."""
+  programmeEntrants: Reading!
+  """People admitted at programme start."""
+  programmeAdmitted: Reading!
+  """Eligible applicants for higher vocational programmes."""
+  eligibleProgrammeApplicants: Reading!
+  """Applicants for higher vocational programmes."""
+  programmeApplicantCount: Reading!
   """Admitted students beginning higher vocational courses."""
   courseStarts: Reading!
   """Eligible applicants for higher vocational courses."""
@@ -16841,6 +17465,32 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Distinct participants by activity, association and sex. Counts may overlap between associations."""
+  associationParticipants: AssociationParticipantsChoices
+  """Participants by previous education, sex and national association. Use published totals across activities."""
+  studyCircleEducation: StudyCircleEducationChoices
+  """Participants qualifying for further studies and percentages continuing within one, two or three years. Year refers to eligibility. University study is part of post-secondary study."""
+  folkSchoolProgression: FolkSchoolProgressionChoices
+  """Applications, applicants, eligible applicants and admissions to courses by start year and Swedish specialisation."""
+  courseDemand: CourseDemandChoices
+  """Applications, applicants, places, admissions and applicants per place by start year and Swedish specialisation. One person may submit several applications."""
+  programmeDemand: ProgrammeDemandChoices
+  """Starts, students, graduates and graduation rates by Swedish specialisation. Published small counts are rounded."""
+  specialisationOutcomes: SpecialisationOutcomesChoices
+  """Graduates, other completers and dropouts by specialisation, as people or percentages. Select a published Swedish specialisation."""
+  programmeCompletion: ProgrammeCompletionChoices
+  """Median age in years for entrants, students and graduates by field and background."""
+  studentAgeByField: StudentAgeByFieldChoices
+  """Median age in years by field and background at application, eligibility or admission. Birthplace and parental background are separate classifications."""
+  applicantAgeByField: ApplicantAgeByFieldChoices
+  """Median age in years for entrants, students and graduates by pace, mode and qualification."""
+  studentAgeByFormat: StudentAgeByFormatChoices
+  """Median age in years at application, eligibility or admission by pace, mode and duration."""
+  applicantAgeByFormat: ApplicantAgeByFormatChoices
+  """Starts, students, graduates and graduation rates by age. Small counts are rounded. Use published totals."""
+  programmeOutcomes: ProgrammeOutcomesChoices
+  """Applicants, eligible applicants and admissions by start year. Field and orientation are alternative classifications."""
+  programmeApplicants: ProgrammeApplicantsChoices
   """Applicants, eligible applicants and admissions at course start. Counts can overlap across fields."""
   vocationalApplicants: VocationalApplicantsChoices
   """Starts, students, graduates and graduation rates in narrow vocational fields."""
@@ -21250,6 +21900,72 @@ type OccupationalHealthSurvey {
 }
 
 type SwedishSchoolLife {
+  """Percentage of 15-year-olds strongly agreeing that they like themselves by school year end."""
+  pupilConfidence(year: Int!): PupilConfidenceFacts
+  """Percentage of 15-year-olds eating breakfast on all five weekdays by school year end."""
+  breakfast(year: Int!): BreakfastFacts
+  """Boys strongly agreeing they like themselves."""
+  selfEsteemBoys: StatisticalSeries!
+  """Girls strongly agreeing they like themselves."""
+  selfEsteemGirls: StatisticalSeries!
+  """Boys eating breakfast every weekday."""
+  weekdayBreakfastBoys: StatisticalSeries!
+  """Girls eating breakfast every weekday."""
+  weekdayBreakfastGirls: StatisticalSeries!
+  """Agreement with statements about self-worth among 13- and 15-year-olds. Percentage by school survey wave."""
+  pupilSelfEsteem: Measure!
+  """Reported ability to solve problems and achieve goals. Percentage by school survey wave."""
+  pupilSelfEfficacy: Measure!
+  """Methods used at last intercourse among sexually experienced 15-year-olds. Multiple methods can be reported."""
+  contraceptiveMethods: Measure!
+  """Usual frequency of eating fruit, vegetables or sweets or drinking soft drinks. Percentages by school survey wave."""
+  pupilDiet: Measure!
+  """How much pupils like school. Percentage by school survey wave."""
+  schoolEnjoyment: Measure!
+  """Reported life satisfaction from zero to ten. Percentage by school survey wave."""
+  lifeSatisfactionScale: Measure!
+  """Full distribution of stress attributed to schoolwork. Percentage by school survey wave."""
+  schoolStressLevels: Measure!
+  """Injuries treated by a nurse or doctor in the last twelve months. Percentage by school survey wave."""
+  treatedInjuries: Measure!
+  """How pupils describe their own body size. Percentage by school survey wave."""
+  bodyImage: Measure!
+  """Full distribution of self-rated health. Percentage by school survey wave."""
+  healthRatings: Measure!
+  """Usual number of weekdays with breakfast. Percentage by school survey wave."""
+  weekdayBreakfast: Measure!
+  """Usual number of weekend days with breakfast. Percentage by school survey wave."""
+  weekendBreakfast: Measure!
+  """Usual frequency of brushing teeth. Percentage by school survey wave."""
+  toothBrushing: Measure!
+  """Exercise to the point of sweating or breathlessness outside school. Percentage by school survey wave."""
+  vigorousExercise: Measure!
+  """Days in the past week with at least one hour of physical activity. Percentage by school survey wave."""
+  activeSchoolDays: Measure!
+  """Age at first drink beyond a taste, reported by 15-year-olds. Percentage by school survey wave."""
+  firstDrinkAge: Measure!
+  """Reported performance compared with classmates. Percentage by school survey wave."""
+  relativeSchoolPerformance: Measure!
+  """Whether pupils have ever used snus. Percentage by school survey wave."""
+  pupilSnus: Measure!
+  """Whether pupils have ever smoked. Percentage by school survey wave."""
+  pupilSmoking: Measure!
+  """Whether 15-year-olds report ever having had intercourse. Percentage by school survey wave."""
+  pupilSexualExperience: Measure!
+  """Number of times pupils report having been drunk. Percentage by school survey wave."""
+  pupilDrunkenness: Measure!
+  """Reported lifetime use and use by number of days among 15-year-olds. Response categories overlap. Percentage by school survey wave."""
+  pupilCannabis: Measure!
+  """Study plans among 15-year-olds. Percentage by school survey wave."""
+  upperSecondaryPlans: Measure!
+  """Current weight loss efforts and perceived need for weight change. Percentage by school survey wave."""
+  weightIntentions: Measure!
+  """Frequency of feeling lonely. Percentage by school survey wave."""
+  pupilLoneliness: Measure!
+  """Earlier survey series through 2018. At least two symptoms more than once a week in six months. Use pupilSymptoms for later waves."""
+  pupilComplaints: Measure!
+  """Pupils aged 11, 13 and 15 rating their family’s economic situation. Percentages and confidence limits by survey wave."""
+  perceivedFamilyFinances: Measure!
   """Daily habits at ages 11, 13 and 15 by school year end."""
   habits(year: Int!): PupilHabitsSurvey
   """Self-reports at ages 11, 13 and 15 by school year end."""
@@ -21311,6 +22027,14 @@ type SwedishSchoolLife {
 }
 
 type SwedishSchoolLifeYear {
+  """Boys strongly agreeing they like themselves."""
+  selfEsteemBoys: Reading!
+  """Girls strongly agreeing they like themselves."""
+  selfEsteemGirls: Reading!
+  """Boys eating breakfast every weekday."""
+  weekdayBreakfastBoys: Reading!
+  """Girls eating breakfast every weekday."""
+  weekdayBreakfastGirls: Reading!
   """Percentage drinking soft drinks at least once daily."""
   softDrinksPupils: Reading!
   """Percentage eating vegetables at least twice daily."""
@@ -21338,6 +22062,60 @@ type SwedishSchoolLifeYear {
 }
 
 input SwedishSchoolLifeSelection {
+  """Agreement with statements about self-worth among 13- and 15-year-olds. Percentage by school survey wave."""
+  pupilSelfEsteem: PupilSelfEsteemChoices
+  """Reported ability to solve problems and achieve goals. Percentage by school survey wave."""
+  pupilSelfEfficacy: PupilSelfEfficacyChoices
+  """Methods used at last intercourse among sexually experienced 15-year-olds. Multiple methods can be reported."""
+  contraceptiveMethods: ContraceptiveMethodsChoices
+  """Usual frequency of eating fruit, vegetables or sweets or drinking soft drinks. Percentages by school survey wave."""
+  pupilDiet: PupilDietChoices
+  """How much pupils like school. Percentage by school survey wave."""
+  schoolEnjoyment: SchoolEnjoymentChoices
+  """Reported life satisfaction from zero to ten. Percentage by school survey wave."""
+  lifeSatisfactionScale: LifeSatisfactionScaleChoices
+  """Full distribution of stress attributed to schoolwork. Percentage by school survey wave."""
+  schoolStressLevels: SchoolStressLevelsChoices
+  """Injuries treated by a nurse or doctor in the last twelve months. Percentage by school survey wave."""
+  treatedInjuries: TreatedInjuriesChoices
+  """How pupils describe their own body size. Percentage by school survey wave."""
+  bodyImage: BodyImageChoices
+  """Full distribution of self-rated health. Percentage by school survey wave."""
+  healthRatings: HealthRatingsChoices
+  """Usual number of weekdays with breakfast. Percentage by school survey wave."""
+  weekdayBreakfast: WeekdayBreakfastChoices
+  """Usual number of weekend days with breakfast. Percentage by school survey wave."""
+  weekendBreakfast: WeekendBreakfastChoices
+  """Usual frequency of brushing teeth. Percentage by school survey wave."""
+  toothBrushing: ToothBrushingChoices
+  """Exercise to the point of sweating or breathlessness outside school. Percentage by school survey wave."""
+  vigorousExercise: VigorousExerciseChoices
+  """Days in the past week with at least one hour of physical activity. Percentage by school survey wave."""
+  activeSchoolDays: ActiveSchoolDaysChoices
+  """Age at first drink beyond a taste, reported by 15-year-olds. Percentage by school survey wave."""
+  firstDrinkAge: FirstDrinkAgeChoices
+  """Reported performance compared with classmates. Percentage by school survey wave."""
+  relativeSchoolPerformance: RelativeSchoolPerformanceChoices
+  """Whether pupils have ever used snus. Percentage by school survey wave."""
+  pupilSnus: PupilSnusChoices
+  """Whether pupils have ever smoked. Percentage by school survey wave."""
+  pupilSmoking: PupilSmokingChoices
+  """Whether 15-year-olds report ever having had intercourse. Percentage by school survey wave."""
+  pupilSexualExperience: PupilSexualExperienceChoices
+  """Number of times pupils report having been drunk. Percentage by school survey wave."""
+  pupilDrunkenness: PupilDrunkennessChoices
+  """Reported lifetime use and use by number of days among 15-year-olds. Response categories overlap. Percentage by school survey wave."""
+  pupilCannabis: PupilCannabisChoices
+  """Study plans among 15-year-olds. Percentage by school survey wave."""
+  upperSecondaryPlans: UpperSecondaryPlansChoices
+  """Current weight loss efforts and perceived need for weight change. Percentage by school survey wave."""
+  weightIntentions: WeightIntentionsChoices
+  """Frequency of feeling lonely. Percentage by school survey wave."""
+  pupilLoneliness: PupilLonelinessChoices
+  """Earlier survey series through 2018. At least two symptoms more than once a week in six months. Use pupilSymptoms for later waves."""
+  pupilComplaints: PupilComplaintsChoices
+  """Pupils aged 11, 13 and 15 rating their family’s economic situation. Percentages and confidence limits by survey wave."""
+  perceivedFamilyFinances: PerceivedFamilyFinancesChoices
   """Overweight and obesity by age and sex adjusted body mass index thresholds. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
   pupilWeight: PupilWeightChoices
   """Pupils drinking soft drinks daily. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
@@ -23429,4 +24207,876 @@ type AcademicEntryFacts {
   recipients: AnnualFact!
   """Education entry support in million SEK."""
   paid: AnnualFact!
+}
+
+"""Choose exact labels from biographicalArticles.classifications. Omit a choice to browse."""
+input BiographicalArticlesChoices {
+  volume: String
+  subject: String
+}
+
+"""Choose exact labels from annuityBalances.classifications. Omit a choice to browse."""
+input AnnuityBalancesChoices {
+  scheme: String
+  repayment: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annuityDebtBands.classifications. Omit a choice to browse."""
+input AnnuityDebtBandsChoices {
+  scheme: String
+  repayment: String
+  debt: String
+  sex: String
+}
+
+"""Choose exact labels from schemeBalances.classifications. Omit a choice to browse."""
+input SchemeBalancesChoices {
+  scheme: String
+  status: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schemeDebtBands.classifications. Omit a choice to browse."""
+input SchemeDebtBandsChoices {
+  scheme: String
+  status: String
+  debt: String
+  sex: String
+}
+
+"""Choose exact labels from legacyDebtBands.classifications. Omit a choice to browse."""
+input LegacyDebtBandsChoices {
+  scheme: String
+  debt: String
+  sex: String
+}
+
+"""Choose exact labels from earlyLoanBalances.classifications. Omit a choice to browse."""
+input EarlyLoanBalancesChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schemeRepayments.classifications. Omit a choice to browse."""
+input SchemeRepaymentsChoices {
+  scheme: String
+  amount: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from outstandingRecovery.classifications. Omit a choice to browse."""
+input OutstandingRecoveryChoices {
+  age: String
+  debt: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from programmeApplicants.classifications. Omit a choice to browse."""
+input ProgrammeApplicantsChoices {
+  sex: String
+  field: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from programmeOutcomes.classifications. Omit a choice to browse."""
+input ProgrammeOutcomesChoices {
+  sex: String
+  field: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from applicantAgeByFormat.classifications. Omit a choice to browse."""
+input ApplicantAgeByFormatChoices {
+  sex: String
+  pace: String
+  mode: String
+  duration: String
+  stage: String
+}
+
+"""Choose exact labels from studentAgeByFormat.classifications. Omit a choice to browse."""
+input StudentAgeByFormatChoices {
+  sex: String
+  pace: String
+  mode: String
+  qualification: String
+  stage: String
+}
+
+"""Choose exact labels from applicantAgeByField.classifications. Omit a choice to browse."""
+input ApplicantAgeByFieldChoices {
+  sex: String
+  field: String
+  background: String
+  stage: String
+}
+
+"""Choose exact labels from studentAgeByField.classifications. Omit a choice to browse."""
+input StudentAgeByFieldChoices {
+  sex: String
+  field: String
+  background: String
+  stage: String
+}
+
+"""Choose exact labels from programmeCompletion.classifications. Omit a choice to browse."""
+input ProgrammeCompletionChoices {
+  specialisation: String
+  statistic: String
+}
+
+"""Choose exact labels from specialisationOutcomes.classifications. Omit a choice to browse."""
+input SpecialisationOutcomesChoices {
+  sex: String
+  specialisation: String
+  statistic: String
+}
+
+"""Choose exact labels from programmeDemand.classifications. Omit a choice to browse."""
+input ProgrammeDemandChoices {
+  sex: String
+  specialisation: String
+  statistic: String
+}
+
+"""Choose exact labels from courseDemand.classifications. Omit a choice to browse."""
+input CourseDemandChoices {
+  sex: String
+  specialisation: String
+  statistic: String
+}
+
+"""Choose exact labels from folkSchoolProgression.classifications. Omit a choice to browse."""
+input FolkSchoolProgressionChoices {
+  destination: String
+  sex: String
+  age: String
+  birthplace: String
+  disability: String
+  statistic: String
+}
+
+"""Choose exact labels from studyCircleEducation.classifications. Omit a choice to browse."""
+input StudyCircleEducationChoices {
+  activity: String
+  association: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from associationParticipants.classifications. Omit a choice to browse."""
+input AssociationParticipantsChoices {
+  activity: String
+  association: String
+  sex: String
+}
+
+"""Choose exact labels from generationByTechnology.classifications. Omit a choice to browse."""
+input GenerationByTechnologyChoices {
+  technology: String
+  flow: String
+}
+
+"""Choose exact labels from energyPeat.classifications. Omit a choice to browse."""
+input EnergyPeatChoices {
+  form: String
+}
+
+"""Choose exact labels from cropArea.classifications. Omit a choice to browse."""
+input CropAreaChoices {
+  crop: String
+}
+
+"""Choose exact labels from cropYield.classifications. Omit a choice to browse."""
+input CropYieldChoices {
+  crop: String
+}
+
+"""Choose exact labels from cropHarvest.classifications. Omit a choice to browse."""
+input CropHarvestChoices {
+  crop: String
+}
+
+"""Choose exact labels from farmTenureCounts.classifications. Omit a choice to browse."""
+input FarmTenureCountsChoices {
+  tenure: String
+}
+
+"""Choose exact labels from farmSizeCounts.classifications. Omit a choice to browse."""
+input FarmSizeCountsChoices {
+  size: String
+}
+
+"""Choose exact labels from votingByBackground.classifications. Omit a choice to browse."""
+input VotingByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from votingByAge.classifications. Omit a choice to browse."""
+input VotingByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from medianLivingStandard.classifications. Omit a choice to browse."""
+input MedianLivingStandardChoices {
+  breakdown: String
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from relativePovertyByBackground.classifications. Omit a choice to browse."""
+input RelativePovertyByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from relativePovertyByAge.classifications. Omit a choice to browse."""
+input RelativePovertyByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from basicNeedsShortfallByBackground.classifications. Omit a choice to browse."""
+input BasicNeedsShortfallByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from basicNeedsShortfallByAge.classifications. Omit a choice to browse."""
+input BasicNeedsShortfallByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from persistentRelativePovertyByBackground.classifications. Omit a choice to browse."""
+input PersistentRelativePovertyByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from persistentRelativePovertyByAge.classifications. Omit a choice to browse."""
+input PersistentRelativePovertyByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from persistentNeedsShortfallByBackground.classifications. Omit a choice to browse."""
+input PersistentNeedsShortfallByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from persistentNeedsShortfallByAge.classifications. Omit a choice to browse."""
+input PersistentNeedsShortfallByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from adultCrowdingByAge.classifications. Omit a choice to browse."""
+input AdultCrowdingByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from workplaceNoise.classifications. Omit a choice to browse."""
+input WorkplaceNoiseChoices {
+  breakdown: String
+  group: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from physicalWorkload.classifications. Omit a choice to browse."""
+input PhysicalWorkloadChoices {
+  breakdown: String
+  group: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from jobStrain.classifications. Omit a choice to browse."""
+input JobStrainChoices {
+  breakdown: String
+  group: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from occupationalCareAccess.classifications. Omit a choice to browse."""
+input OccupationalCareAccessChoices {
+  breakdown: String
+  group: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from unemploymentByBackground.classifications. Omit a choice to browse."""
+input UnemploymentByBackgroundChoices {
+  breakdown: String
+  group: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from longUnemploymentByBackground.classifications. Omit a choice to browse."""
+input LongUnemploymentByBackgroundChoices {
+  breakdown: String
+  group: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from temporaryByBackground.classifications. Omit a choice to browse."""
+input TemporaryByBackgroundChoices {
+  breakdown: String
+  group: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from partTimeUnderemployment.classifications. Omit a choice to browse."""
+input PartTimeUnderemploymentChoices {
+  breakdown: String
+  group: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from longUnemploymentByAge.classifications. Omit a choice to browse."""
+input LongUnemploymentByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from youthActivityByGroup.classifications. Omit a choice to browse."""
+input YouthActivityByGroupChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentByBackground.classifications. Omit a choice to browse."""
+input EmploymentByBackgroundChoices {
+  birthplace: String
+  education: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentByEducation.classifications. Omit a choice to browse."""
+input EmploymentByEducationChoices {
+  education: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from parentalPreparation.classifications. Omit a choice to browse."""
+input ParentalPreparationChoices {
+  breakdown: String
+  group: String
+}
+
+"""Choose exact labels from antenatalAlcoholRisk.classifications. Omit a choice to browse."""
+input AntenatalAlcoholRiskChoices {
+  breakdown: String
+  group: String
+}
+
+"""Choose exact labels from earlyAntenatalCare.classifications. Omit a choice to browse."""
+input EarlyAntenatalCareChoices {
+  breakdown: String
+  group: String
+}
+
+"""Choose exact labels from pregnancySmoking.classifications. Omit a choice to browse."""
+input PregnancySmokingChoices {
+  breakdown: String
+  group: String
+}
+
+"""Choose exact labels from infectionNotificationsByAge.classifications. Omit a choice to browse."""
+input InfectionNotificationsByAgeChoices {
+  disease: String
+  age: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from trafficSleepByOrigin.classifications. Omit a choice to browse."""
+input TrafficSleepByOriginChoices {
+  statistic: String
+  age: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from trafficSleepByBackground.classifications. Omit a choice to browse."""
+input TrafficSleepByBackgroundChoices {
+  breakdown: String
+  group: String
+  adjustment: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from trafficSleepByAge.classifications. Omit a choice to browse."""
+input TrafficSleepByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from otherDrugsByAge.classifications. Omit a choice to browse."""
+input OtherDrugsByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from cannabisByAge.classifications. Omit a choice to browse."""
+input CannabisByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from drugUseByAge.classifications. Omit a choice to browse."""
+input DrugUseByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from medicineMisuseByAge.classifications. Omit a choice to browse."""
+input MedicineMisuseByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from vapingByAge.classifications. Omit a choice to browse."""
+input VapingByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from gamblingByAge.classifications. Omit a choice to browse."""
+input GamblingByAgeChoices {
+  response: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from perceivedFamilyFinances.classifications. Omit a choice to browse."""
+input PerceivedFamilyFinancesChoices {
+  assessment: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilComplaints.classifications. Omit a choice to browse."""
+input PupilComplaintsChoices {
+  breakdown: String
+  group: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilLoneliness.classifications. Omit a choice to browse."""
+input PupilLonelinessChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weightIntentions.classifications. Omit a choice to browse."""
+input WeightIntentionsChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from upperSecondaryPlans.classifications. Omit a choice to browse."""
+input UpperSecondaryPlansChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilCannabis.classifications. Omit a choice to browse."""
+input PupilCannabisChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDrunkenness.classifications. Omit a choice to browse."""
+input PupilDrunkennessChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSexualExperience.classifications. Omit a choice to browse."""
+input PupilSexualExperienceChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSmoking.classifications. Omit a choice to browse."""
+input PupilSmokingChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSnus.classifications. Omit a choice to browse."""
+input PupilSnusChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from relativeSchoolPerformance.classifications. Omit a choice to browse."""
+input RelativeSchoolPerformanceChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from firstDrinkAge.classifications. Omit a choice to browse."""
+input FirstDrinkAgeChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from activeSchoolDays.classifications. Omit a choice to browse."""
+input ActiveSchoolDaysChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from vigorousExercise.classifications. Omit a choice to browse."""
+input VigorousExerciseChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from toothBrushing.classifications. Omit a choice to browse."""
+input ToothBrushingChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weekendBreakfast.classifications. Omit a choice to browse."""
+input WeekendBreakfastChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weekdayBreakfast.classifications. Omit a choice to browse."""
+input WeekdayBreakfastChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from healthRatings.classifications. Omit a choice to browse."""
+input HealthRatingsChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from bodyImage.classifications. Omit a choice to browse."""
+input BodyImageChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from treatedInjuries.classifications. Omit a choice to browse."""
+input TreatedInjuriesChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from schoolStressLevels.classifications. Omit a choice to browse."""
+input SchoolStressLevelsChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from lifeSatisfactionScale.classifications. Omit a choice to browse."""
+input LifeSatisfactionScaleChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from schoolEnjoyment.classifications. Omit a choice to browse."""
+input SchoolEnjoymentChoices {
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDiet.classifications. Omit a choice to browse."""
+input PupilDietChoices {
+  category: String
+  food: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from contraceptiveMethods.classifications. Omit a choice to browse."""
+input ContraceptiveMethodsChoices {
+  method: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSelfEfficacy.classifications. Omit a choice to browse."""
+input PupilSelfEfficacyChoices {
+  question: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSelfEsteem.classifications. Omit a choice to browse."""
+input PupilSelfEsteemChoices {
+  statement: String
+  response: String
+  age: String
+  sex: String
+}
+
+type BiographicalCoverageFacts {
+  """Articles about individual people, including those with no gender recorded."""
+  people: AnnualFact!
+  """Person articles recorded as women."""
+  women: AnnualFact!
+  """Person articles recorded as men."""
+  men: AnnualFact!
+  """Person articles with no gender recorded."""
+  unspecified: AnnualFact!
+  """Articles about families, counted separately from individual people."""
+  families: AnnualFact!
+}
+
+type AnnuityDebtFacts {
+  """Borrowers with annuity loans issued from 2022."""
+  recentBorrowers: AnnualFact!
+  """Debt in million SEK on annuity loans issued from 2022."""
+  recentBalance: AnnualFact!
+  """Borrowers with annuity loans issued through 2021."""
+  earlierBorrowers: AnnualFact!
+  """Debt in million SEK on annuity loans issued through 2021."""
+  earlierBalance: AnnualFact!
+}
+
+type SchemeAssessmentFacts {
+  """Assessed repayments on annuity loans issued from 2022."""
+  recent: AnnualFact!
+  """Assessed repayments on annuity loans issued through 2021."""
+  earlier: AnnualFact!
+}
+
+type RecoveryDebtFacts {
+  """People with recovery debt."""
+  people: AnnualFact!
+  """Outstanding balance in million SEK."""
+  balance: AnnualFact!
+}
+
+type ProgrammeAdmissionFacts {
+  """Applicants for higher vocational programmes."""
+  applicants: AnnualFact!
+  """Eligible applicants for higher vocational programmes."""
+  eligible: AnnualFact!
+  """People admitted at programme start."""
+  admitted: AnnualFact!
+}
+
+type ProgrammeResultFacts {
+  """Admitted students who started their programme."""
+  entrants: AnnualFact!
+  """Students in higher vocational programmes."""
+  students: AnnualFact!
+  """Higher vocational programme graduates."""
+  graduates: AnnualFact!
+  """Published graduation rate in percent."""
+  rate: AnnualFact!
+}
+
+type FurtherStudyFacts {
+  """Participants gaining eligibility for further study."""
+  eligible: AnnualFact!
+  """Percentage entering post-secondary study within one year."""
+  continued: AnnualFact!
+  """Percentage entering university within one year."""
+  university: AnnualFact!
+}
+
+type StudyAssociationFacts {
+  """Unique participants across activities."""
+  people: AnnualFact!
+  """Unique participants in study circles."""
+  circles: AnnualFact!
+}
+
+type GenerationMixFacts {
+  """Electricity from hydropower in MWh."""
+  hydro: AnnualFact!
+  """Electricity from wind power in MWh."""
+  wind: AnnualFact!
+  """Electricity from solar power in MWh."""
+  solar: AnnualFact!
+  """Published electricity output across all technologies in MWh."""
+  total: AnnualFact!
+}
+
+type WinterWheatFacts {
+  """Winter wheat area in hectares."""
+  area: AnnualFact!
+  """Kilograms harvested per hectare of winter wheat."""
+  yield: AnnualFact!
+  """National winter wheat harvest in tonnes."""
+  harvest: AnnualFact!
+}
+
+type FarmTenureFacts {
+  """Fully owned agricultural holdings."""
+  owned: AnnualFact!
+  """Fully leased agricultural holdings."""
+  leased: AnnualFact!
+  """Partly leased agricultural holdings."""
+  mixed: AnnualFact!
+}
+
+type ElectionParticipationFacts {
+  """Share of adults voting in at least one election."""
+  adults: AnnualFact!
+  """Share aged 18–29 voting in at least one election."""
+  young: AnnualFact!
+}
+
+type IncomePovertyFacts {
+  """Share below 60% of the national median equivalised income."""
+  relative: AnnualFact!
+  """Share persistently below the relative income threshold."""
+  persistentRelative: AnnualFact!
+  """Share in households unable to cover basic expenses with income."""
+  basicNeeds: AnnualFact!
+  """Share persistently below the basic needs threshold."""
+  persistentBasicNeeds: AnnualFact!
+}
+
+type WorkEnvironmentFacts {
+  """Workers reporting a noisy work environment."""
+  noise: AnnualFact!
+  """Workers reporting physical strain."""
+  physical: AnnualFact!
+  """Workers reporting high demands and little control."""
+  strain: AnnualFact!
+  """Workers with access to occupational health services."""
+  care: AnnualFact!
+}
+
+type JoblessnessFacts {
+  """Unemployed share of the labour force."""
+  unemployed: AnnualFact!
+  """Labour force share unemployed for at least one year."""
+  longTerm: AnnualFact!
+}
+
+type YouthParticipationFacts {
+  """Young people neither working nor studying in thousands."""
+  people: AnnualFact!
+  """Percentage neither working nor studying."""
+  share: AnnualFact!
+}
+
+type AntenatalParticipationFacts {
+  """Early registration for antenatal care."""
+  early: AnnualFact!
+  """Women and partners participating in parental support."""
+  support: AnnualFact!
+  """Smoking recorded in early pregnancy."""
+  smoking: AnnualFact!
+}
+
+type NotificationFacts {
+  """Reported cases of tick-borne encephalitis."""
+  tickBorneEncephalitis: AnnualFact!
+  """Reported tuberculosis cases."""
+  tuberculosis: AnnualFact!
+}
+
+type TrafficSleepFacts {
+  """Women reporting difficulty falling asleep or being woken."""
+  women: AnnualFact!
+  """Men reporting difficulty falling asleep or being woken."""
+  men: AnnualFact!
+}
+
+type BreakfastFacts {
+  """Girls eating breakfast every weekday."""
+  girls: AnnualFact!
+  """Boys eating breakfast every weekday."""
+  boys: AnnualFact!
+}
+
+type PupilConfidenceFacts {
+  """Girls strongly agreeing they like themselves."""
+  girls: AnnualFact!
+  """Boys strongly agreeing they like themselves."""
+  boys: AnnualFact!
 }

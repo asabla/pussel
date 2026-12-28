@@ -284,6 +284,27 @@ public sealed partial class Discovery
         BindAcademicSchoolFacts();
         BindAcademicFinanceFacts();
         BindAcademicEntryFacts();
+        BindBiographicalCoverageFacts();
+        BindAnnuityDebtFacts();
+        BindSchemeAssessmentFacts();
+        BindRecoveryDebtFacts();
+        BindProgrammeAdmissionFacts();
+        BindProgrammeResultFacts();
+        BindFurtherStudyFacts();
+        BindStudyAssociationFacts();
+        BindGenerationMixFacts();
+        BindWinterWheatFacts();
+        BindFarmTenureFacts();
+        BindElectionParticipationFacts();
+        BindIncomePovertyFacts();
+        BindWorkEnvironmentFacts();
+        BindJoblessnessFacts();
+        BindYouthParticipationFacts();
+        BindAntenatalParticipationFacts();
+        BindNotificationFacts();
+        BindTrafficSleepFacts();
+        BindBreakfastFacts();
+        BindPupilConfidenceFacts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1288,6 +1309,150 @@ public sealed partial class Discovery
     {
         Map("AcademicEntryFacts.recipients", "studentFinance.academicEntryStudents", "persons");
         Map("AcademicEntryFacts.paid", "studentFinance.academicEntryPayments", "SEK million");
+    }
+
+    private void BindBiographicalCoverageFacts()
+    {
+        Map("BiographicalCoverageFacts.people", "culture.personArticles", "articles");
+        Map("BiographicalCoverageFacts.women", "culture.womenArticles", "articles");
+        Map("BiographicalCoverageFacts.men", "culture.menArticles", "articles");
+        Map("BiographicalCoverageFacts.unspecified", "culture.unspecifiedArticles", "articles");
+        Map("BiographicalCoverageFacts.families", "culture.familyArticles", "articles");
+    }
+
+    private void BindAnnuityDebtFacts()
+    {
+        Map("AnnuityDebtFacts.recentBorrowers", "studentDebt.recentAnnuityBorrowers", "persons");
+        Map("AnnuityDebtFacts.recentBalance", "studentDebt.recentAnnuityBalance", "SEK million");
+        Map("AnnuityDebtFacts.earlierBorrowers", "studentDebt.earlierAnnuityBorrowers", "persons");
+        Map("AnnuityDebtFacts.earlierBalance", "studentDebt.earlierAnnuityBalance", "SEK million");
+    }
+
+    private void BindSchemeAssessmentFacts()
+    {
+        Map("SchemeAssessmentFacts.recent", "studentDebt.recentAnnuityAssessment", "SEK million");
+        Map("SchemeAssessmentFacts.earlier", "studentDebt.earlierAnnuityAssessment", "SEK million");
+    }
+
+    private void BindRecoveryDebtFacts()
+    {
+        Map("RecoveryDebtFacts.people", "studentDebt.recoveryDebtors", "persons");
+        Map("RecoveryDebtFacts.balance", "studentDebt.recoveryBalance", "SEK million");
+    }
+
+    private void BindProgrammeAdmissionFacts()
+    {
+        Map("ProgrammeAdmissionFacts.applicants", "adultEducation.programmeApplicantCount", "persons");
+        Map("ProgrammeAdmissionFacts.eligible", "adultEducation.eligibleProgrammeApplicants", "persons");
+        Map("ProgrammeAdmissionFacts.admitted", "adultEducation.programmeAdmitted", "persons");
+    }
+
+    private void BindProgrammeResultFacts()
+    {
+        Map("ProgrammeResultFacts.entrants", "adultEducation.programmeEntrants", "persons");
+        Map("ProgrammeResultFacts.students", "adultEducation.programmeStudents", "persons");
+        Map("ProgrammeResultFacts.graduates", "adultEducation.programmeGraduates", "persons");
+        Map("ProgrammeResultFacts.rate", "adultEducation.programmeGraduationRate", "%");
+    }
+
+    private void BindFurtherStudyFacts()
+    {
+        Map("FurtherStudyFacts.eligible", "adultEducation.folkSchoolEligible", "persons");
+        Map("FurtherStudyFacts.continued", "adultEducation.postSecondaryWithinOneYear", "%");
+        Map("FurtherStudyFacts.university", "adultEducation.universityWithinOneYear", "%");
+    }
+
+    private void BindStudyAssociationFacts()
+    {
+        Map("StudyAssociationFacts.people", "adultEducation.associationLearners", "persons");
+        Map("StudyAssociationFacts.circles", "adultEducation.circleLearners", "persons");
+    }
+
+    private void BindGenerationMixFacts()
+    {
+        Map("GenerationMixFacts.hydro", "energy.hydroOutput", "MWh");
+        Map("GenerationMixFacts.wind", "energy.windOutput", "MWh");
+        Map("GenerationMixFacts.solar", "energy.solarOutput", "MWh");
+        Map("GenerationMixFacts.total", "energy.totalPowerOutput", "MWh");
+    }
+
+    private void BindWinterWheatFacts()
+    {
+        Map("WinterWheatFacts.area", "agriculture.winterWheatArea", "hectares");
+        Map("WinterWheatFacts.yield", "agriculture.historicalWheatYield", "kg/ha");
+        Map("WinterWheatFacts.harvest", "agriculture.winterWheatHarvest", "tonnes");
+    }
+
+    private void BindFarmTenureFacts()
+    {
+        Map("FarmTenureFacts.owned", "agriculture.ownedHoldings", "holdings");
+        Map("FarmTenureFacts.leased", "agriculture.leasedHoldings", "holdings");
+        Map("FarmTenureFacts.mixed", "agriculture.partlyLeasedHoldings", "holdings");
+    }
+
+    private void BindElectionParticipationFacts()
+    {
+        Map("ElectionParticipationFacts.adults", "elections.participatingAdults", "%");
+        Map("ElectionParticipationFacts.young", "elections.youngParticipants", "%");
+    }
+
+    private void BindIncomePovertyFacts()
+    {
+        Map("IncomePovertyFacts.relative", "householdEconomy.relativeIncomePoverty", "%");
+        Map("IncomePovertyFacts.persistentRelative", "householdEconomy.persistentIncomePoverty", "%");
+        Map("IncomePovertyFacts.basicNeeds", "householdEconomy.basicNeedsPoverty", "%");
+        Map("IncomePovertyFacts.persistentBasicNeeds", "householdEconomy.persistentBasicNeedsPoverty", "%");
+    }
+
+    private void BindWorkEnvironmentFacts()
+    {
+        Map("WorkEnvironmentFacts.noise", "work.noisyWorkplaceShare", "%");
+        Map("WorkEnvironmentFacts.physical", "work.physicalStrainShare", "%");
+        Map("WorkEnvironmentFacts.strain", "work.jobStrainShare", "%");
+        Map("WorkEnvironmentFacts.care", "work.occupationalCareShare", "%");
+    }
+
+    private void BindJoblessnessFacts()
+    {
+        Map("JoblessnessFacts.unemployed", "work.unemployedLabourShare", "%");
+        Map("JoblessnessFacts.longTerm", "work.longUnemployedLabourShare", "%");
+    }
+
+    private void BindYouthParticipationFacts()
+    {
+        Map("YouthParticipationFacts.people", "work.youthOutsideCount", "thousand persons");
+        Map("YouthParticipationFacts.share", "work.youthOutsideShare", "%");
+    }
+
+    private void BindAntenatalParticipationFacts()
+    {
+        Map("AntenatalParticipationFacts.early", "maternalHealth.earlyRegistrationShare", "%");
+        Map("AntenatalParticipationFacts.support", "maternalHealth.parentSupportShare", "%");
+        Map("AntenatalParticipationFacts.smoking", "maternalHealth.pregnancySmokingShare", "%");
+    }
+
+    private void BindNotificationFacts()
+    {
+        Map("NotificationFacts.tickBorneEncephalitis", "health.tbeNotifications", "cases");
+        Map("NotificationFacts.tuberculosis", "health.tuberculosisNotifications", "cases");
+    }
+
+    private void BindTrafficSleepFacts()
+    {
+        Map("TrafficSleepFacts.women", "healthEquity.trafficSleepWomen", "%");
+        Map("TrafficSleepFacts.men", "healthEquity.trafficSleepMen", "%");
+    }
+
+    private void BindBreakfastFacts()
+    {
+        Map("BreakfastFacts.girls", "schoolLife.weekdayBreakfastGirls", "%");
+        Map("BreakfastFacts.boys", "schoolLife.weekdayBreakfastBoys", "%");
+    }
+
+    private void BindPupilConfidenceFacts()
+    {
+        Map("PupilConfidenceFacts.girls", "schoolLife.selfEsteemGirls", "%");
+        Map("PupilConfidenceFacts.boys", "schoolLife.selfEsteemBoys", "%");
     }
 
     private void BindEcosystems()

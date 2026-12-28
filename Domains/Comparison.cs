@@ -239,10 +239,13 @@ public sealed partial class Discovery
         }
 
         var words = Words(search);
+        var title = string.Join(' ', words);
         var rows = SelectSeries(selection, words)
             .Where(s => year == null || s.Data.Points.Any(p => p.Year == year && p.Value.HasValue))
             .OrderByDescending(s => words.Count(w => MatchesWord(s.Search, w)))
             .ThenByDescending(s => s.Path != null)
+            // A new series can match every word through its aliases or source labels.
+            .ThenByDescending(s => s.Path != null && title.Length > 0 && Normalize(s.Name).Trim() == title)
             .ThenBy(s => s.Categories.Any(c => c.Value.Contains("margin of error") || c.Value.Contains("confidence limit")))
             .ToArray();
         var scope = version + "|findSeries|" + JsonSerializer.Serialize(new
