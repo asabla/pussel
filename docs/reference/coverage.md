@@ -1,14 +1,14 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 150 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 314 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 631 | 440,446 | 3,151,669 |
+| SCB PxWeb v2 | 646 | 442,200 | 3,167,735 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
-| Boverket, construction and real estate | 1 | 45 | 675 |
+| Boverket, construction and building design | 2 | 9,345 | 9,975 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 8 | 947 | 19,090 |
 | Försäkringskassan, social insurance | 38 | 6,143 | 96,871 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
@@ -16,8 +16,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
-| SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 637 | 131,447 | 841,887 |
+| SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 913 | 302,531 | 1,170,099 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -40,9 +40,18 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
-| **Total** | **2,551** | **664,309** | **5,325,725** |
+| **Total** | **2,865** | **848,453** | **5,723,919** |
 
-The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,551 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,489 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,865 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,803 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Housing, climate and forest conditions
+
+- [Boverket’s winter design table](https://www.boverket.se/contentassets/78ea1170505245b8b105e163b56dff27/dvut_1991_2020.csv) was prepared by SMHI for Boverket in 2022 and distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel maps each place and duration to a separate series in °C and preserves the published coordinates and place ID. The filename indicates 1991–2020 and the CSV heading indicates 1991–2021. The year 2022 identifies the design edition. The map snapshot date records when the register was retrieved. Use `weather` for measured temperatures.
+- [SCB’s national rent series](https://statistikdatabasen.scb.se/dataset/TAB6259) starts in 1969. The snapshot includes annual tables through 2025. Rents include heating and water and exclude household electricity. The change survey excludes major renovations. Assessment ratios use comparable tax units and divide by the previous year's assessed value. The locality definition changed in 2015.
+- Folkhälsomyndigheten’s adult environmental health survey covers ages 18–84. Breakdowns include birthplace, education, self-reported disability, neighbourhood socioeconomic conditions, building type and construction period. Questions and eligible populations vary by wave. Each breakdown is a separate table. You cannot infer joint distributions. A respondent can report several symptoms or settings.
+- SLU’s National Forest Inventory reports overlapping five-year estimates of timber, tree density and forest structure. Ground and field layer cover uses ten-year windows. Diameter classes are in centimetres at breast height. The mountain and protection categories identify changes in coverage. Compare the same type of land and protection scope.
+
+The additional SCB, Folkhälsomyndigheten and SLU tables are distributed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Education, debt and living conditions
 

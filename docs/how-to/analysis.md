@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How do rent and indoor heat compare across survey waves? | [Match the survey years](#compare-rent-and-indoor-heat) |
+| What winter temperature should I use for a building? | [Look up a design value](#find-a-winter-design-temperature) |
+| How does forest habitat vary by protection? | [Compare forest estimates](#compare-forest-estimates) |
 | How do applications, student debt and youth employment compare? | [Follow three national trends](#compare-study-loans-and-work) |
 | How common is persistent poverty? | [Compare two thresholds](#compare-poverty-measures) |
 | Which occupations have both pay and skill data? | [Compare two occupations](#compare-pay-and-occupation-profiles) |
@@ -29,6 +32,22 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare rent and indoor heat
+
+Run [HousingAndHeat](../../examples/HousingAndHeat.graphql). Read `commonYears` before comparing columns. Only 2023 has values for all three series in the selected range. SCB has no national rent value for 2015. The heat survey reports 2015 and 2023, leaving the intervening years empty.
+
+In 2023, 20.2% of adults in multi-dwelling buildings reported excessive summer heat every day. The published confidence limits were 19.4% and 20.9%. In one- or two-dwelling houses, the estimate was 9.2%. The 11 percentage point gap compares building types. Rent and survey figures come from separate samples and cannot establish how rent affects exposure.
+
+For a different population, run [ClimateAndAccess](../../examples/ClimateAndAccess.graphql). Follow the Swedish search result to `climateResponsesByGroup`. Choose `Education` as the breakdown and one published group. Keep the question and frequency fixed. Use `greenSpaceAccessByGroup` for access by disability.
+
+## Find a winter design temperature
+
+Run [WinterDesign](../../examples/WinterDesign.graphql). Replace `Abisko` and `30` with a place and a duration from 1 to 30 days. The result includes the design value, location and reusable selector. For Kiruna, the one-day reference is −29.4 °C and the seven-day reference is −25.1 °C. Both belong to the [2022 edition](../reference/coverage.md#housing-climate-and-forest-conditions).
+
+## Compare forest estimates
+
+Run [ForestConditions](../../examples/ForestConditions.graphql). In the five-year estimate indexed by 2023, productive forest had 28.3 m³ of dead wood per hectare inside protected areas and 9.9 m³ outside. Protection status alone cannot explain this difference. Use `vegetationLayers` separately because the averaging period is ten years.
 
 ## Compare study, loans and work
 

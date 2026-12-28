@@ -14,6 +14,22 @@ INVENTORY_PERIODS = {
 }
 
 INVENTORY_UNITS = {
+    "milj. m³sk": "million m³sk",
+    "Virkesförråd (milj. m³sk)": "million m³sk",
+    "Antal per ha": "trees/ha",
+    "Antal träd per ha": "trees/ha",
+    "antal/ha": "trees/ha",
+    "Antal per 1000 ha": "trees per 1,000 ha",
+    "Antal levande träd per 1000 ha": "trees per 1,000 ha",
+    "m³sk/ha": "m³sk/ha",
+    "m³/ha": "m³/ha",
+    "1000 ha": "thousand hectares",
+    "Areal (1000 ha)": "thousand hectares",
+    "Ålder (år)": "years",
+    "Andel av arealen (%)": "percent",
+    "Andel av skogsmarksareal (%)": "percent",
+    "Trädslagsandel (%)": "percent",
+    "Medelbonitet (m³sk/ha, år)": "m³sk/ha/year",
     "Proportion (%)": "percent",
     "Percent (%)": "percent",
     "Proportion of area (%)": "percent",

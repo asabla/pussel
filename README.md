@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **74 subjects**, **664,309 annual series** and **5,325,725 numeric observations** from 36 providers. The searchable catalogue contains 27,085 records. Of those, 2,489 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **74 subjects**, **848,453 annual series** and **5,723,919 numeric observations** from 36 providers. The searchable catalogue contains 27,085 records. Of those, 2,803 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare rent and indoor heat | [Match the survey years](docs/how-to/analysis.md#compare-rent-and-indoor-heat) |
+| Look up a winter design temperature | [Choose a place and duration](docs/how-to/analysis.md#find-a-winter-design-temperature) |
 | Compare education, loans and employment | [Follow three national trends](docs/how-to/analysis.md#compare-study-loans-and-work) |
 | Measure persistent poverty | [Choose an income threshold](docs/how-to/analysis.md#compare-poverty-measures) |
 | Explore pay and skills | [Compare two occupations across publishers](docs/how-to/analysis.md#compare-pay-and-occupation-profiles) |

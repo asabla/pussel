@@ -857,6 +857,16 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Adults who often worry about climate change by educational attainment."""
+  concernByEducation(year: Int!): ClimateConcernFacts
+  """Adults with higher education who often worry about climate change, in percent."""
+  higherClimateConcern: StatisticalSeries!
+  """Adults with upper secondary education who often worry about climate change, in percent."""
+  secondaryClimateConcern: StatisticalSeries!
+  """Adults with compulsory schooling who often worry about climate change, in percent."""
+  compulsoryClimateConcern: StatisticalSeries!
+  """Frequency of attitudes and personal action among adults aged 18–84. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  climateResponsesByGroup: Measure!
   """Greenhouse gas emissions from solvents and other product use."""
   productUse(year: Int!): ProductUseFootprint
   """Greenhouse gas emissions associated with Swedish consumption."""
@@ -2208,6 +2218,12 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Adults with higher education who often worry about climate change, in percent."""
+  higherClimateConcern: Reading!
+  """Adults with upper secondary education who often worry about climate change, in percent."""
+  secondaryClimateConcern: Reading!
+  """Adults with compulsory schooling who often worry about climate change, in percent."""
+  compulsoryClimateConcern: Reading!
   """Greenhouse gas emissions from solvents and other product use in thousand tonnes of carbon dioxide equivalent."""
   productUseCarbon: Reading!
   """Consumption emissions in million tonnes of carbon dioxide equivalent."""
@@ -2837,6 +2853,88 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """One-day winter design temperature in Kiruna in °C."""
+  KIRUNA_DAY_DESIGN
+  """Seven-day winter design temperature in Kiruna in °C."""
+  KIRUNA_WEEK_DESIGN
+  """One-day winter design temperature in Stockholm in °C."""
+  STOCKHOLM_DAY_DESIGN
+  """Seven-day winter design temperature in Stockholm in °C."""
+  STOCKHOLM_WEEK_DESIGN
+  """One-day winter design temperature in Malmö in °C."""
+  MALMO_DAY_DESIGN
+  """Seven-day winter design temperature in Malmö in °C."""
+  MALMO_WEEK_DESIGN
+  """One room and kitchen in a multi-dwelling building."""
+  ONE_ROOM_KITCHEN
+  """Two rooms and kitchen in a multi-dwelling building."""
+  TWO_ROOM_KITCHEN
+  """Three rooms and kitchen in a multi-dwelling building."""
+  THREE_ROOM_KITCHEN
+  """Mean annual rent in current SEK per square metre."""
+  ANNUAL_SQUARE_METRE_RENT
+  """Margin for the national mean annual rent in SEK per square metre."""
+  ANNUAL_RENT_MARGIN
+  """Mean annual rent per square metre for private and other landlords."""
+  PRIVATE_SQUARE_METRE_RENT
+  """Mean annual rent per square metre for municipal housing companies."""
+  MUNICIPAL_SQUARE_METRE_RENT
+  """Mean annual rent change in percent for comparable dwellings."""
+  MEAN_RENT_CHANGE
+  """Margin of error for mean rent change in percentage points."""
+  RENT_CHANGE_MARGIN
+  """Industrial assessment units comparable with the previous year."""
+  INDUSTRIAL_UNITS_REVIEWED
+  """Weighted industrial assessed value relative to the preceding year."""
+  INDUSTRIAL_REASSESSMENT
+  """Farm assessment units comparable with the previous year."""
+  FARM_UNITS_REVIEWED
+  """Weighted farm assessed value relative to the preceding year."""
+  FARM_REASSESSMENT
+  """Living trees at least 45 cm in diameter per hectare of productive forest outside protected areas."""
+  LARGE_TREES_OUTSIDE
+  """Living trees at least 45 cm in diameter per hectare of productive forest including protected areas."""
+  LARGE_TREES_INCLUDING_PROTECTED
+  """Mean site productivity inside formally protected areas."""
+  PROTECTED_SITE_POTENTIAL
+  """Mean site productivity outside formally protected areas."""
+  UNPROTECTED_SITE_POTENTIAL
+  """Mean site productivity on all productive forest land."""
+  OVERALL_SITE_POTENTIAL
+  """Cultivated stands in class B1 in thousand hectares."""
+  CULTIVATED_SEEDLINGS
+  """Stands in class B1 without cultivation in thousand hectares."""
+  OTHER_SEEDLINGS
+  """Cubic metres per hectare inside protected areas."""
+  PROTECTED_DEAD_WOOD
+  """Cubic metres per hectare outside protected areas."""
+  UNPROTECTED_DEAD_WOOD
+  """Cover of the bottom vegetation layer in percent."""
+  BOTTOM_LAYER_COVER
+  """Cover of the field vegetation layer in percent."""
+  FIELD_LAYER_COVER
+  """Adults aged 18–84 with headaches at least weekly, in percent."""
+  WEEKLY_HEADACHE
+  """Adults aged 18–84 with fatigue at least weekly, in percent."""
+  WEEKLY_FATIGUE
+  """Adults in one- or two-dwelling houses reporting daily excess summer heat."""
+  HOUSE_HEAT_DAILY
+  """Adults in multi-dwelling buildings reporting daily excess summer heat."""
+  FLAT_HEAT_DAILY
+  """Lower confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  FLAT_HEAT_LOWER
+  """Upper confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  FLAT_HEAT_UPPER
+  """Adults reporting a disability with green space within walking distance, in percent."""
+  GREEN_WITH_DISABILITY
+  """Adults reporting no disability with green space within walking distance, in percent."""
+  GREEN_WITHOUT_DISABILITY
+  """Adults with compulsory schooling who often worry about climate change, in percent."""
+  COMPULSORY_CLIMATE_CONCERN
+  """Adults with upper secondary education who often worry about climate change, in percent."""
+  SECONDARY_CLIMATE_CONCERN
+  """Adults with higher education who often worry about climate change, in percent."""
+  HIGHER_CLIMATE_CONCERN
   """Articles about individual people, including those with no gender recorded."""
   PERSON_ARTICLES
   """Person articles recorded as women."""
@@ -5406,6 +5504,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Frequency of attitudes and personal action among adults aged 18–84. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  climateResponsesByGroup: ClimateResponsesByGroupChoices
   """Emissions from solvents and other product use. Gas mass and carbon dioxide equivalents use different units."""
   productUseEmissions: ProductUseEmissionsChoices
   """National consumption emissions in million tonnes of carbon dioxide equivalent."""
@@ -9828,6 +9928,58 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Annual rent per square metre and mean change in the surveyed stock."""
+  rentSurvey(year: Int!): RentalSurveyFacts
+  """Dwellings with a separate kitchen in multi-dwelling buildings."""
+  apartmentMix(year: Int!): ApartmentLayoutFacts
+  """One-day and seven-day outdoor design temperatures in the 2022 edition."""
+  winterReference(year: Int!): WinterDesignFacts
+  """Margin of error for mean rent change in percentage points."""
+  rentChangeMargin: StatisticalSeries!
+  """Mean annual rent change in percent for comparable dwellings."""
+  meanRentChange: StatisticalSeries!
+  """Mean annual rent per square metre for municipal housing companies."""
+  municipalSquareMetreRent: StatisticalSeries!
+  """Mean annual rent per square metre for private and other landlords."""
+  privateSquareMetreRent: StatisticalSeries!
+  """Margin for the national mean annual rent in SEK per square metre."""
+  annualRentMargin: StatisticalSeries!
+  """Mean annual rent in current SEK per square metre."""
+  annualSquareMetreRent: StatisticalSeries!
+  """Three rooms and kitchen in a multi-dwelling building."""
+  threeRoomKitchen: StatisticalSeries!
+  """Two rooms and kitchen in a multi-dwelling building."""
+  twoRoomKitchen: StatisticalSeries!
+  """One room and kitchen in a multi-dwelling building."""
+  oneRoomKitchen: StatisticalSeries!
+  """Seven-day winter design temperature in Malmö in °C."""
+  malmoWeekDesign: StatisticalSeries!
+  """One-day winter design temperature in Malmö in °C."""
+  malmoDayDesign: StatisticalSeries!
+  """Seven-day winter design temperature in Stockholm in °C."""
+  stockholmWeekDesign: StatisticalSeries!
+  """One-day winter design temperature in Stockholm in °C."""
+  stockholmDayDesign: StatisticalSeries!
+  """Seven-day winter design temperature in Kiruna in °C."""
+  kirunaWeekDesign: StatisticalSeries!
+  """One-day winter design temperature in Kiruna in °C."""
+  kirunaDayDesign: StatisticalSeries!
+  """Changes in percent and margins in percentage points. Keep the same survey breakdown. Major renovations are excluded."""
+  rentChanges: Measure!
+  """Rent by room count or construction period and ownership. Select the rent basis before comparing estimates or margins."""
+  rentByLandlord: Measure!
+  """National mean rent per square metre in current SEK and the published margin of error."""
+  annualRentPerArea: Measure!
+  """Buildings, land and overlap with localities in concentrations of holiday homes. Building categories can overlap."""
+  holidayHomeAreas: Measure!
+  """Residents, land area and the share covered by holiday home areas. Settlement boundaries changed in 2015."""
+  settlementFootprint: Measure!
+  """Number of localities, smaller settlements and holiday home areas. Boundaries and definitions change over time."""
+  settlementCounts: Measure!
+  """Dwellings by building type, rooms and kitchen facilities. Excludes one- and two-dwelling houses."""
+  apartmentLayouts: Measure!
+  """Outdoor reference temperatures for building design in °C, 2022 edition. Choose a place and duration in days. These values describe design conditions, not annual weather."""
+  winterDesignTemperatures: Measure!
   """Percentage living in overcrowded housing by age and sex from the dwelling register. Standardised totals are separate."""
   adultCrowdingByAge: Measure!
   """Housing conditions for ages 0–24."""
@@ -9961,6 +10113,36 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Margin of error for mean rent change in percentage points."""
+  rentChangeMargin: Reading!
+  """Mean annual rent change in percent for comparable dwellings."""
+  meanRentChange: Reading!
+  """Mean annual rent per square metre for municipal housing companies."""
+  municipalSquareMetreRent: Reading!
+  """Mean annual rent per square metre for private and other landlords."""
+  privateSquareMetreRent: Reading!
+  """Margin for the national mean annual rent in SEK per square metre."""
+  annualRentMargin: Reading!
+  """Mean annual rent in current SEK per square metre."""
+  annualSquareMetreRent: Reading!
+  """Three rooms and kitchen in a multi-dwelling building."""
+  threeRoomKitchen: Reading!
+  """Two rooms and kitchen in a multi-dwelling building."""
+  twoRoomKitchen: Reading!
+  """One room and kitchen in a multi-dwelling building."""
+  oneRoomKitchen: Reading!
+  """Seven-day winter design temperature in Malmö in °C."""
+  malmoWeekDesign: Reading!
+  """One-day winter design temperature in Malmö in °C."""
+  malmoDayDesign: Reading!
+  """Seven-day winter design temperature in Stockholm in °C."""
+  stockholmWeekDesign: Reading!
+  """One-day winter design temperature in Stockholm in °C."""
+  stockholmDayDesign: Reading!
+  """Seven-day winter design temperature in Kiruna in °C."""
+  kirunaWeekDesign: Reading!
+  """One-day winter design temperature in Kiruna in °C."""
+  kirunaDayDesign: Reading!
   """Unadjusted percentage aged 0–24 in crowded housing."""
   youthCrowding: Reading!
   """Tender prices for apartment buildings, 1968 equals 100."""
@@ -10002,6 +10184,22 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Changes in percent and margins in percentage points. Keep the same survey breakdown. Major renovations are excluded."""
+  rentChanges: RentChangesChoices
+  """Rent by room count or construction period and ownership. Select the rent basis before comparing estimates or margins."""
+  rentByLandlord: RentByLandlordChoices
+  """National mean rent per square metre in current SEK and the published margin of error."""
+  annualRentPerArea: AnnualRentPerAreaChoices
+  """Buildings, land and overlap with localities in concentrations of holiday homes. Building categories can overlap."""
+  holidayHomeAreas: HolidayHomeAreasChoices
+  """Residents, land area and the share covered by holiday home areas. Settlement boundaries changed in 2015."""
+  settlementFootprint: SettlementFootprintChoices
+  """Number of localities, smaller settlements and holiday home areas. Boundaries and definitions change over time."""
+  settlementCounts: SettlementCountsChoices
+  """Dwellings by building type, rooms and kitchen facilities. Excludes one- and two-dwelling houses."""
+  apartmentLayouts: ApartmentLayoutsChoices
+  """Outdoor reference temperatures for building design in °C, 2022 edition. Choose a place and duration in days. These values describe design conditions, not annual weather."""
+  winterDesignTemperatures: WinterDesignTemperaturesChoices
   """Percentage living in overcrowded housing by age and sex from the dwelling register. Standardised totals are separate."""
   adultCrowdingByAge: AdultCrowdingByAgeChoices
   """Share aged 0–24 living in crowded housing by socioeconomic area type and age adjustment."""
@@ -10222,6 +10420,50 @@ input SwedishJusticeSelection {
 }
 
 type SwedishForestry {
+  """Seedling stands on productive forest land outside protected areas."""
+  regeneration(year: Int!): SeedlingStandFacts
+  """Mean productivity of productive forest sites by protection in forest cubic metres per hectare and year."""
+  siteProductivity(year: Int!): SiteProductivityFacts
+  """Large living trees on productive forest land by protection scope."""
+  treeDensity(year: Int!): TreeDensityFacts
+  """Stands in class B1 without cultivation in thousand hectares."""
+  otherSeedlings: StatisticalSeries!
+  """Cultivated stands in class B1 in thousand hectares."""
+  cultivatedSeedlings: StatisticalSeries!
+  """Mean site productivity on all productive forest land."""
+  overallSitePotential: StatisticalSeries!
+  """Mean site productivity outside formally protected areas."""
+  unprotectedSitePotential: StatisticalSeries!
+  """Mean site productivity inside formally protected areas."""
+  protectedSitePotential: StatisticalSeries!
+  """Living trees at least 45 cm in diameter per hectare of productive forest including protected areas."""
+  largeTreesIncludingProtected: StatisticalSeries!
+  """Living trees at least 45 cm in diameter per hectare of productive forest outside protected areas."""
+  largeTreesOutside: StatisticalSeries!
+  """Age in years on productive forest outside protected areas. Select treatment of stands without a defined minimum age."""
+  finalFellingAge: Measure!
+  """Area and share of young stands in class B1 by establishment method on productive forest outside protected areas."""
+  seedlingEstablishment: Measure!
+  """Productive forest outside protected areas by silvicultural development class. Areas in thousand hectares and shares in percent."""
+  standDevelopment: Measure!
+  """Productive forest outside protected areas by site productivity class in forest cubic metres per hectare per year."""
+  productivityClasses: Measure!
+  """Mean site productivity in forest cubic metres per hectare per year on productive forest land."""
+  sitePotential: Measure!
+  """Living trees taller than 1.3 metres per hectare of productive forest by species, stand age in years and diameter in cm."""
+  stemsByStandAge: Measure!
+  """Trees per thousand hectares by diameter in cm at breast height. Land categories overlap."""
+  treeCountsByDiameter: Measure!
+  """Living volume and species shares by diameter in cm on productive forest land."""
+  productiveTimber: Measure!
+  """Living timber volume in million forest cubic metres by species, diameter in cm and mountain coverage. Land categories overlap."""
+  timberByDiameter: Measure!
+  """Living stock per hectare in productive forest at or above the recommended final felling age outside protected areas."""
+  matureTimberDensity: Measure!
+  """Living trees at least 45 cm in diameter at breast height. Choose one forest definition."""
+  largeTreeDensity: Measure!
+  """Living broadleaf volume outside built-up land by minimum diameter. Thresholds overlap. Mountains enter in 2018."""
+  largeBroadleafStock: Measure!
   """Forest land in the agricultural property assessment across owners and size classes."""
   assessments(year: Int!): ForestLandAssessments
   """Average assessed forestry value in SEK per hectare."""
@@ -10281,6 +10523,20 @@ type SwedishForestry {
 }
 
 type SwedishForestryYear {
+  """Stands in class B1 without cultivation in thousand hectares."""
+  otherSeedlings: Reading!
+  """Cultivated stands in class B1 in thousand hectares."""
+  cultivatedSeedlings: Reading!
+  """Mean site productivity on all productive forest land."""
+  overallSitePotential: Reading!
+  """Mean site productivity outside formally protected areas."""
+  unprotectedSitePotential: Reading!
+  """Mean site productivity inside formally protected areas."""
+  protectedSitePotential: Reading!
+  """Living trees at least 45 cm in diameter per hectare of productive forest including protected areas."""
+  largeTreesIncludingProtected: Reading!
+  """Living trees at least 45 cm in diameter per hectare of productive forest outside protected areas."""
+  largeTreesOutside: Reading!
   """Average assessed forestry value in SEK per hectare."""
   forestValuePerHectare: Reading!
   """Hectares of forest land in the assessment."""
@@ -10298,6 +10554,30 @@ type SwedishForestryYear {
 }
 
 input SwedishForestrySelection {
+  """Age in years on productive forest outside protected areas. Select treatment of stands without a defined minimum age."""
+  finalFellingAge: FinalFellingAgeChoices
+  """Area and share of young stands in class B1 by establishment method on productive forest outside protected areas."""
+  seedlingEstablishment: SeedlingEstablishmentChoices
+  """Productive forest outside protected areas by silvicultural development class. Areas in thousand hectares and shares in percent."""
+  standDevelopment: StandDevelopmentChoices
+  """Productive forest outside protected areas by site productivity class in forest cubic metres per hectare per year."""
+  productivityClasses: ProductivityClassesChoices
+  """Mean site productivity in forest cubic metres per hectare per year on productive forest land."""
+  sitePotential: SitePotentialChoices
+  """Living trees taller than 1.3 metres per hectare of productive forest by species, stand age in years and diameter in cm."""
+  stemsByStandAge: StemsByStandAgeChoices
+  """Trees per thousand hectares by diameter in cm at breast height. Land categories overlap."""
+  treeCountsByDiameter: TreeCountsByDiameterChoices
+  """Living volume and species shares by diameter in cm on productive forest land."""
+  productiveTimber: ProductiveTimberChoices
+  """Living timber volume in million forest cubic metres by species, diameter in cm and mountain coverage. Land categories overlap."""
+  timberByDiameter: TimberByDiameterChoices
+  """Living stock per hectare in productive forest at or above the recommended final felling age outside protected areas."""
+  matureTimberDensity: MatureTimberDensityChoices
+  """Living trees at least 45 cm in diameter at breast height. Choose one forest definition."""
+  largeTreeDensity: LargeTreeDensityChoices
+  """Living broadleaf volume outside built-up land by minimum diameter. Thresholds overlap. Mountains enter in 2018."""
+  largeBroadleafStock: LargeBroadleafStockChoices
   """Tax units, hectares and average assessed forestry value per hectare by owner category and forest area."""
   forestOwnershipValues: ForestOwnershipValuesChoices
   """Assessed value per hectare and per forest cubic metre and area by growing stock and productivity class."""
@@ -15823,6 +16103,24 @@ input SwedishMarineWildlifeSelection {
 }
 
 type SwedishForestEcology {
+  """Ten-year mean vegetation cover on productive forest outside protected areas."""
+  vegetationLayers(year: Int!): VegetationLayerFacts
+  """Dead wood volume per hectare of productive forest."""
+  woodHabitat(year: Int!): WoodHabitatFacts
+  """Cover of the field vegetation layer in percent."""
+  fieldLayerCover: StatisticalSeries!
+  """Cover of the bottom vegetation layer in percent."""
+  bottomLayerCover: StatisticalSeries!
+  """Cubic metres per hectare outside protected areas."""
+  unprotectedDeadWood: StatisticalSeries!
+  """Cubic metres per hectare inside protected areas."""
+  protectedDeadWood: StatisticalSeries!
+  """Percentage cover on productive forest outside protected areas. Ten-year windows overlap. Individual plants can grow together."""
+  vegetationByLayer: Measure!
+  """Thousand hectares of productive forest. Age thresholds for old forest are over 140 years in the boreal region and over 120 elsewhere. For older forest with at least 30% broadleaves they are over 80 and 60 years respectively."""
+  olderForest: Measure!
+  """Dead wood volume per hectare by protection on productive forest land."""
+  deadWoodByProtection: Measure!
   """Share with more than 20 percent crown loss in thinning and final felling stands outside protected areas. Three-year estimates."""
   defoliation(year: Int!): ConiferDefoliation
   """Estimated annual production on forest land in thousand tonnes."""
@@ -15860,6 +16158,14 @@ type SwedishForestEcology {
 }
 
 type SwedishForestEcologyYear {
+  """Cover of the field vegetation layer in percent."""
+  fieldLayerCover: Reading!
+  """Cover of the bottom vegetation layer in percent."""
+  bottomLayerCover: Reading!
+  """Cubic metres per hectare outside protected areas."""
+  unprotectedDeadWood: Reading!
+  """Cubic metres per hectare inside protected areas."""
+  protectedDeadWood: Reading!
   """Dead wood on productive forest land in cubic metres per hectare, five-year estimate."""
   deadWoodDensity: Reading!
   """Norway spruce with more than 20 percent defoliation in surveyed stands, three-year estimate in percent."""
@@ -15873,6 +16179,12 @@ type SwedishForestEcologyYear {
 }
 
 input SwedishForestEcologySelection {
+  """Percentage cover on productive forest outside protected areas. Ten-year windows overlap. Individual plants can grow together."""
+  vegetationByLayer: VegetationByLayerChoices
+  """Thousand hectares of productive forest. Age thresholds for old forest are over 140 years in the boreal region and over 120 elsewhere. For older forest with at least 30% broadleaves they are over 80 and 60 years respectively."""
+  olderForest: OlderForestChoices
+  """Dead wood volume per hectare by protection on productive forest land."""
+  deadWoodByProtection: DeadWoodByProtectionChoices
   """Percentage of pine stems with recent moose browsing damage outside protected areas. Three-year estimates."""
   recentBrowsing: RecentBrowsingChoices
   """Stems per hectare or percentage of stems on productive forest land outside protected areas. Three-year estimates."""
@@ -18074,6 +18386,22 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Weighted changes in assessed values and comparable tax unit counts."""
+  reassessment(year: Int!): ReassessmentFacts
+  """Weighted farm assessed value relative to the preceding year."""
+  farmReassessment: StatisticalSeries!
+  """Farm assessment units comparable with the previous year."""
+  farmUnitsReviewed: StatisticalSeries!
+  """Weighted industrial assessed value relative to the preceding year."""
+  industrialReassessment: StatisticalSeries!
+  """Industrial assessment units comparable with the previous year."""
+  industrialUnitsReviewed: StatisticalSeries!
+  """Comparable industrial and farm units. A ratio of 1 means no change from the year before assessment."""
+  assessmentChanges: Measure!
+  """Tax units by plot category and assessed value band in thousands of SEK."""
+  plotValueBands: Measure!
+  """Assessment units, assessed value in millions of SEK and area in square kilometres by property class and ownership."""
+  housingAssessments: Measure!
   """Farm sales across all development categories. The maximum qualifying price rose in 2020."""
   farmland(year: Int!): FarmTransactions
   """Sales of tenant-owned apartments and permanent houses in Sweden."""
@@ -18111,6 +18439,14 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Weighted farm assessed value relative to the preceding year."""
+  farmReassessment: Reading!
+  """Farm assessment units comparable with the previous year."""
+  farmUnitsReviewed: Reading!
+  """Weighted industrial assessed value relative to the preceding year."""
+  industrialReassessment: Reading!
+  """Industrial assessment units comparable with the previous year."""
+  industrialUnitsReviewed: Reading!
   """Mean sale price of agricultural properties in thousands of SEK."""
   meanFarmPrice: Reading!
   """Sales of agricultural properties with or without buildings."""
@@ -18128,6 +18464,12 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Comparable industrial and farm units. A ratio of 1 means no change from the year before assessment."""
+  assessmentChanges: AssessmentChangesChoices
+  """Tax units by plot category and assessed value band in thousands of SEK."""
+  plotValueBands: PlotValueBandsChoices
+  """Assessment units, assessed value in millions of SEK and area in square kilometres by property class and ownership."""
+  housingAssessments: HousingAssessmentsChoices
   """Sales by forestry value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
   farmForestShare: FarmForestShareChoices
   """Sales by agricultural value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
@@ -20653,6 +20995,130 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Green space within walking distance by self-reported disability."""
+  greenAccess(year: Int!): GreenAccessFacts
+  """Adults reporting daily excess summer heat by housing type. Estimates and confidence limits are percentages."""
+  indoorHeat(year: Int!): IndoorHeatFacts
+  """Adults reporting symptoms at least weekly over the past three months regardless of cause."""
+  weeklySymptoms(year: Int!): WeeklySymptomFacts
+  """Adults reporting no disability with green space within walking distance, in percent."""
+  greenWithoutDisability: StatisticalSeries!
+  """Adults reporting a disability with green space within walking distance, in percent."""
+  greenWithDisability: StatisticalSeries!
+  """Upper confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatHeatUpper: StatisticalSeries!
+  """Lower confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatHeatLower: StatisticalSeries!
+  """Adults in multi-dwelling buildings reporting daily excess summer heat."""
+  flatHeatDaily: StatisticalSeries!
+  """Adults in one- or two-dwelling houses reporting daily excess summer heat."""
+  houseHeatDaily: StatisticalSeries!
+  """Adults aged 18–84 with fatigue at least weekly, in percent."""
+  weeklyFatigue: StatisticalSeries!
+  """Adults aged 18–84 with headaches at least weekly, in percent."""
+  weeklyHeadache: StatisticalSeries!
+  """Housing register information for survey respondents under Swedish crowding standard 2. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  surveyCrowdingByGroup: Measure!
+  """Deliberate choice of foods grown without chemical pesticides. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  pesticideChoicesByGroup: Measure!
+  """Frequency of visiting green spaces during summer and winter. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  greenSpaceVisitsByGroup: Measure!
+  """Frequency of tobacco smoke exposure by setting. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  passiveSmokingByGroup: Measure!
+  """Degree of difficulty among respondents with a disability. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  impairmentEffectsByGroup: Measure!
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  recentSymptomsByGroup: Measure!
+  """Ratings inside and outside the home, including combined responses. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  perceivedAirByGroup: Measure!
+  """Reported drinking water supply at home, including private wells. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  tapWaterSourcesByGroup: Measure!
+  """Type of equipment among those burning solid fuel regularly. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  solidFuelEquipmentByGroup: Measure!
+  """Transport to work, school and other activities, including combined responses. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  usualTransportByGroup: Measure!
+  """Frequency of ringing in the ears and disturbance among those affected. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  earRingingByGroup: Measure!
+  """Temporary blocked ears or ringing after loud sounds in the last year. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  loudSoundEffectsByGroup: Measure!
+  """Travel time to and from daily activities. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  travelDurationByGroup: Measure!
+  """Tattoo area in handprints and symptoms among people with tattoos. Choose one breakdown among birthplace, education. Ages 18–84."""
+  tattooSizesByGroup: Measure!
+  """Tattoo colours and skin symptoms among people with tattoos. Choose one breakdown among birthplace, education. Ages 18–84."""
+  tattooColoursByGroup: Measure!
+  """Frequency of disruptions to sleep, conversation and other activities. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  trafficNoiseEffectsByGroup: Measure!
+  """Frequency of sleeping with the window open. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  openWindowSleepByGroup: Measure!
+  """Reasons for sleeping without an open window. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  closedWindowReasonsByGroup: Measure!
+  """Tanning bed sessions and burns in the last year. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  tanningBedsByGroup: Measure!
+  """Frequency of shade, sunscreen and other protective measures by setting. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  sunProtectionByGroup: Measure!
+  """Daily smoking, occasional smoking and smoking history. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  smokingHabitsByGroup: Measure!
+  """Difficulty opening windows due to smell or soot from wood burning. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  woodSmokeVentilationByGroup: Measure!
+  """Furred animals kept at home by species. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  furryPetsByGroup: Measure!
+  """Frequency of eating selected foods. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  foodFrequencyByGroup: Measure!
+  """High volume listening in the last month. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  headphoneVolumeByGroup: Measure!
+  """Temporary and permanent tattoos and reports of skin problems. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  tattooReactionsByGroup: Measure!
+  """Reported hearing loss and, among those affected, use of hearing aids. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  hearingDifficultyByGroup: Measure!
+  """Access to a park, green space or nature on foot from home. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  greenSpaceAccessByGroup: Measure!
+  """Current or previous conditions including asthma and chronic bronchitis. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  respiratoryHistoryByGroup: Measure!
+  """Childhood eczema and hand eczema in the last year. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  eczemaHistoryByGroup: Measure!
+  """Neighbours who regularly burn wood or other solid fuels by reported distance. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  nearbyBurningByGroup: Measure!
+  """Features facing windows, including major roads, railways and greenery. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  windowOutlookByGroup: Measure!
+  """Use of hair dye and reported skin reactions. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  hairDyeByGroup: Measure!
+  """Respondents reporting a disability. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  reportedImpairmentByGroup: Measure!
+  """Visible damp damage and reports of mould growth or smell. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  dampAndMouldByGroup: Measure!
+  """Regular burning of wood or other solid fuel at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  solidFuelUseByGroup: Measure!
+  """Testing within three years among adults drinking water from their own well. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  privateWellTestingByGroup: Measure!
+  """Measures taken to reduce noise at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  noiseControlByGroup: Measure!
+  """Number of times sunburnt in the last year. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  sunburnFrequencyByGroup: Measure!
+  """Frequency of time spent on a plot or patio at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  gardenVisitsByGroup: Measure!
+  """Extent of disturbance by noise source in the past year, including combined responses. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  noiseAnnoyanceByGroup: Measure!
+  """Difficulty controlling temperature, excess summer heat and winter cold. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  thermalComfortByGroup: Measure!
+  """Frequency of discomfort from exhaust, smoke, odours and other environmental factors in the last three months. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  homeIrritantsByGroup: Measure!
+  """Frequency of earplug or hearing protector use. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  hearingProtectionByGroup: Measure!
+  """Daily cigarette consumption among smokers. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  cigaretteUseByGroup: Measure!
+  """Reported symptoms in the past year by provoking condition. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  airwayTriggersByGroup: Measure!
+  """Reported laboratory results among private well users with tested water. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  wellTestResultsByGroup: Measure!
+  """Overall health ratings including combined responses. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  surveyHealthByGroup: Measure!
+  """Severity of reactions to pollen, animals, foods and other allergens. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  allergenReactionsByGroup: Measure!
+  """Reported allergy or sensitivity to nickel. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  nickelSensitivityByGroup: Measure!
+  """Weekly symptoms in the last three months and the environment adults aged 18–84 associate with them. Settings overlap. Associations are self-reported."""
+  weeklyDiscomfort: Measure!
   """Travel to school and other activities among 12-year-olds."""
   schoolTravel(year: Int!): SchoolTravelFacts
   """Reported housing conditions for 12-year-olds."""
@@ -20896,6 +21362,22 @@ type SwedishEnvironmentalHealth {
 }
 
 type SwedishEnvironmentalHealthYear {
+  """Adults reporting no disability with green space within walking distance, in percent."""
+  greenWithoutDisability: Reading!
+  """Adults reporting a disability with green space within walking distance, in percent."""
+  greenWithDisability: Reading!
+  """Upper confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatHeatUpper: Reading!
+  """Lower confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatHeatLower: Reading!
+  """Adults in multi-dwelling buildings reporting daily excess summer heat."""
+  flatHeatDaily: Reading!
+  """Adults in one- or two-dwelling houses reporting daily excess summer heat."""
+  houseHeatDaily: Reading!
+  """Adults aged 18–84 with fatigue at least weekly, in percent."""
+  weeklyFatigue: Reading!
+  """Adults aged 18–84 with headaches at least weekly, in percent."""
+  weeklyHeadache: Reading!
   """Percentage using other or multiple modes of travel."""
   otherSchoolTravel: Reading!
   """Percentage travelling by car to school or activities."""
@@ -20949,6 +21431,108 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Housing register information for survey respondents under Swedish crowding standard 2. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  surveyCrowdingByGroup: SurveyCrowdingByGroupChoices
+  """Deliberate choice of foods grown without chemical pesticides. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  pesticideChoicesByGroup: PesticideChoicesByGroupChoices
+  """Frequency of visiting green spaces during summer and winter. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  greenSpaceVisitsByGroup: GreenSpaceVisitsByGroupChoices
+  """Frequency of tobacco smoke exposure by setting. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  passiveSmokingByGroup: PassiveSmokingByGroupChoices
+  """Degree of difficulty among respondents with a disability. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  impairmentEffectsByGroup: ImpairmentEffectsByGroupChoices
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  recentSymptomsByGroup: RecentSymptomsByGroupChoices
+  """Ratings inside and outside the home, including combined responses. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  perceivedAirByGroup: PerceivedAirByGroupChoices
+  """Reported drinking water supply at home, including private wells. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  tapWaterSourcesByGroup: TapWaterSourcesByGroupChoices
+  """Type of equipment among those burning solid fuel regularly. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  solidFuelEquipmentByGroup: SolidFuelEquipmentByGroupChoices
+  """Transport to work, school and other activities, including combined responses. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  usualTransportByGroup: UsualTransportByGroupChoices
+  """Frequency of ringing in the ears and disturbance among those affected. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  earRingingByGroup: EarRingingByGroupChoices
+  """Temporary blocked ears or ringing after loud sounds in the last year. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  loudSoundEffectsByGroup: LoudSoundEffectsByGroupChoices
+  """Travel time to and from daily activities. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  travelDurationByGroup: TravelDurationByGroupChoices
+  """Tattoo area in handprints and symptoms among people with tattoos. Choose one breakdown among birthplace, education. Ages 18–84."""
+  tattooSizesByGroup: TattooSizesByGroupChoices
+  """Tattoo colours and skin symptoms among people with tattoos. Choose one breakdown among birthplace, education. Ages 18–84."""
+  tattooColoursByGroup: TattooColoursByGroupChoices
+  """Frequency of disruptions to sleep, conversation and other activities. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  trafficNoiseEffectsByGroup: TrafficNoiseEffectsByGroupChoices
+  """Frequency of sleeping with the window open. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  openWindowSleepByGroup: OpenWindowSleepByGroupChoices
+  """Reasons for sleeping without an open window. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  closedWindowReasonsByGroup: ClosedWindowReasonsByGroupChoices
+  """Tanning bed sessions and burns in the last year. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  tanningBedsByGroup: TanningBedsByGroupChoices
+  """Frequency of shade, sunscreen and other protective measures by setting. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  sunProtectionByGroup: SunProtectionByGroupChoices
+  """Daily smoking, occasional smoking and smoking history. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  smokingHabitsByGroup: SmokingHabitsByGroupChoices
+  """Difficulty opening windows due to smell or soot from wood burning. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  woodSmokeVentilationByGroup: WoodSmokeVentilationByGroupChoices
+  """Furred animals kept at home by species. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  furryPetsByGroup: FurryPetsByGroupChoices
+  """Frequency of eating selected foods. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  foodFrequencyByGroup: FoodFrequencyByGroupChoices
+  """High volume listening in the last month. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  headphoneVolumeByGroup: HeadphoneVolumeByGroupChoices
+  """Temporary and permanent tattoos and reports of skin problems. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  tattooReactionsByGroup: TattooReactionsByGroupChoices
+  """Reported hearing loss and, among those affected, use of hearing aids. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  hearingDifficultyByGroup: HearingDifficultyByGroupChoices
+  """Access to a park, green space or nature on foot from home. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  greenSpaceAccessByGroup: GreenSpaceAccessByGroupChoices
+  """Current or previous conditions including asthma and chronic bronchitis. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  respiratoryHistoryByGroup: RespiratoryHistoryByGroupChoices
+  """Childhood eczema and hand eczema in the last year. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  eczemaHistoryByGroup: EczemaHistoryByGroupChoices
+  """Neighbours who regularly burn wood or other solid fuels by reported distance. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  nearbyBurningByGroup: NearbyBurningByGroupChoices
+  """Features facing windows, including major roads, railways and greenery. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  windowOutlookByGroup: WindowOutlookByGroupChoices
+  """Use of hair dye and reported skin reactions. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  hairDyeByGroup: HairDyeByGroupChoices
+  """Respondents reporting a disability. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  reportedImpairmentByGroup: ReportedImpairmentByGroupChoices
+  """Visible damp damage and reports of mould growth or smell. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  dampAndMouldByGroup: DampAndMouldByGroupChoices
+  """Regular burning of wood or other solid fuel at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  solidFuelUseByGroup: SolidFuelUseByGroupChoices
+  """Testing within three years among adults drinking water from their own well. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  privateWellTestingByGroup: PrivateWellTestingByGroupChoices
+  """Measures taken to reduce noise at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  noiseControlByGroup: NoiseControlByGroupChoices
+  """Number of times sunburnt in the last year. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  sunburnFrequencyByGroup: SunburnFrequencyByGroupChoices
+  """Frequency of time spent on a plot or patio at home. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  gardenVisitsByGroup: GardenVisitsByGroupChoices
+  """Extent of disturbance by noise source in the past year, including combined responses. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  noiseAnnoyanceByGroup: NoiseAnnoyanceByGroupChoices
+  """Difficulty controlling temperature, excess summer heat and winter cold. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  thermalComfortByGroup: ThermalComfortByGroupChoices
+  """Frequency of discomfort from exhaust, smoke, odours and other environmental factors in the last three months. Choose one breakdown among area conditions, birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  homeIrritantsByGroup: HomeIrritantsByGroupChoices
+  """Frequency of earplug or hearing protector use. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  hearingProtectionByGroup: HearingProtectionByGroupChoices
+  """Daily cigarette consumption among smokers. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
+  cigaretteUseByGroup: CigaretteUseByGroupChoices
+  """Reported symptoms in the past year by provoking condition. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  airwayTriggersByGroup: AirwayTriggersByGroupChoices
+  """Reported laboratory results among private well users with tested water. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
+  wellTestResultsByGroup: WellTestResultsByGroupChoices
+  """Overall health ratings including combined responses. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
+  surveyHealthByGroup: SurveyHealthByGroupChoices
+  """Severity of reactions to pollen, animals, foods and other allergens. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  allergenReactionsByGroup: AllergenReactionsByGroupChoices
+  """Reported allergy or sensitivity to nickel. Choose one breakdown among area conditions, birthplace, education. Ages 18–84."""
+  nickelSensitivityByGroup: NickelSensitivityByGroupChoices
+  """Weekly symptoms in the last three months and the environment adults aged 18–84 associate with them. Settings overlap. Associations are self-reported."""
+  weeklyDiscomfort: WeeklyDiscomfortChoices
   """At least weekly visits to green space. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
   childGreenVisits: ChildGreenVisitsChoices
   """Drinking water from a private well. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
@@ -25079,4 +25663,792 @@ type PupilConfidenceFacts {
   girls: AnnualFact!
   """Boys strongly agreeing they like themselves."""
   boys: AnnualFact!
+}
+
+"""Choose exact labels from winterDesignTemperatures.classifications. Omit a choice to browse."""
+input WinterDesignTemperaturesChoices {
+  place: String
+  days: String
+}
+
+"""Choose exact labels from apartmentLayouts.classifications. Omit a choice to browse."""
+input ApartmentLayoutsChoices {
+  building: String
+  layout: String
+}
+
+"""Choose exact labels from settlementCounts.classifications. Omit a choice to browse."""
+input SettlementCountsChoices {
+  settlement: String
+}
+
+"""Choose exact labels from settlementFootprint.classifications. Omit a choice to browse."""
+input SettlementFootprintChoices {
+  settlement: String
+  statistic: String
+}
+
+"""Choose exact labels from holidayHomeAreas.classifications. Omit a choice to browse."""
+input HolidayHomeAreasChoices {
+  statistic: String
+}
+
+"""Choose exact labels from annualRentPerArea.classifications. Omit a choice to browse."""
+input AnnualRentPerAreaChoices {
+  statistic: String
+}
+
+"""Choose exact labels from rentByLandlord.classifications. Omit a choice to browse."""
+input RentByLandlordChoices {
+  breakdown: String
+  group: String
+  ownership: String
+  basis: String
+  statistic: String
+}
+
+"""Choose exact labels from rentChanges.classifications. Omit a choice to browse."""
+input RentChangesChoices {
+  breakdown: String
+  rooms: String
+  constructionPeriod: String
+  ownership: String
+  statistic: String
+}
+
+"""Choose exact labels from housingAssessments.classifications. Omit a choice to browse."""
+input HousingAssessmentsChoices {
+  property: String
+  owner: String
+  statistic: String
+}
+
+"""Choose exact labels from plotValueBands.classifications. Omit a choice to browse."""
+input PlotValueBandsChoices {
+  property: String
+  valueBand: String
+}
+
+"""Choose exact labels from assessmentChanges.classifications. Omit a choice to browse."""
+input AssessmentChangesChoices {
+  property: String
+  buildings: String
+  statistic: String
+}
+
+"""Choose exact labels from largeBroadleafStock.classifications. Omit a choice to browse."""
+input LargeBroadleafStockChoices {
+  diameter: String
+  protection: String
+}
+
+"""Choose exact labels from largeTreeDensity.classifications. Omit a choice to browse."""
+input LargeTreeDensityChoices {
+  land: String
+  coverage: String
+}
+
+"""Choose exact labels from matureTimberDensity.classifications. Omit a choice to browse."""
+input MatureTimberDensityChoices {
+  land: String
+}
+
+"""Choose exact labels from timberByDiameter.classifications. Omit a choice to browse."""
+input TimberByDiameterChoices {
+  land: String
+  coverage: String
+  species: String
+  diameter: String
+}
+
+"""Choose exact labels from productiveTimber.classifications. Omit a choice to browse."""
+input ProductiveTimberChoices {
+  protection: String
+  species: String
+  diameter: String
+  statistic: String
+}
+
+"""Choose exact labels from treeCountsByDiameter.classifications. Omit a choice to browse."""
+input TreeCountsByDiameterChoices {
+  land: String
+  coverage: String
+  diameter: String
+}
+
+"""Choose exact labels from stemsByStandAge.classifications. Omit a choice to browse."""
+input StemsByStandAgeChoices {
+  protection: String
+  species: String
+  age: String
+  diameter: String
+}
+
+"""Choose exact labels from sitePotential.classifications. Omit a choice to browse."""
+input SitePotentialChoices {
+  protection: String
+}
+
+"""Choose exact labels from productivityClasses.classifications. Omit a choice to browse."""
+input ProductivityClassesChoices {
+  owner: String
+  productivity: String
+  statistic: String
+}
+
+"""Choose exact labels from standDevelopment.classifications. Omit a choice to browse."""
+input StandDevelopmentChoices {
+  owner: String
+  stage: String
+  statistic: String
+}
+
+"""Choose exact labels from seedlingEstablishment.classifications. Omit a choice to browse."""
+input SeedlingEstablishmentChoices {
+  owner: String
+  origin: String
+  statistic: String
+}
+
+"""Choose exact labels from finalFellingAge.classifications. Omit a choice to browse."""
+input FinalFellingAgeChoices {
+  scope: String
+}
+
+"""Choose exact labels from deadWoodByProtection.classifications. Omit a choice to browse."""
+input DeadWoodByProtectionChoices {
+  protection: String
+}
+
+"""Choose exact labels from olderForest.classifications. Omit a choice to browse."""
+input OlderForestChoices {
+  habitat: String
+  zone: String
+  protection: String
+}
+
+"""Choose exact labels from vegetationByLayer.classifications. Omit a choice to browse."""
+input VegetationByLayerChoices {
+  layer: String
+  vegetation: String
+}
+
+"""Choose exact labels from weeklyDiscomfort.classifications. Omit a choice to browse."""
+input WeeklyDiscomfortChoices {
+  symptom: String
+  setting: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nickelSensitivityByGroup.classifications. Omit a choice to browse."""
+input NickelSensitivityByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from allergenReactionsByGroup.classifications. Omit a choice to browse."""
+input AllergenReactionsByGroupChoices {
+  allergen: String
+  severity: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyHealthByGroup.classifications. Omit a choice to browse."""
+input SurveyHealthByGroupChoices {
+  rating: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from wellTestResultsByGroup.classifications. Omit a choice to browse."""
+input WellTestResultsByGroupChoices {
+  result: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from airwayTriggersByGroup.classifications. Omit a choice to browse."""
+input AirwayTriggersByGroupChoices {
+  symptom: String
+  trigger: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from cigaretteUseByGroup.classifications. Omit a choice to browse."""
+input CigaretteUseByGroupChoices {
+  quantity: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingProtectionByGroup.classifications. Omit a choice to browse."""
+input HearingProtectionByGroupChoices {
+  activity: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from homeIrritantsByGroup.classifications. Omit a choice to browse."""
+input HomeIrritantsByGroupChoices {
+  setting: String
+  source: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from thermalComfortByGroup.classifications. Omit a choice to browse."""
+input ThermalComfortByGroupChoices {
+  problem: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from noiseAnnoyanceByGroup.classifications. Omit a choice to browse."""
+input NoiseAnnoyanceByGroupChoices {
+  source: String
+  severity: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gardenVisitsByGroup.classifications. Omit a choice to browse."""
+input GardenVisitsByGroupChoices {
+  setting: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunburnFrequencyByGroup.classifications. Omit a choice to browse."""
+input SunburnFrequencyByGroupChoices {
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from noiseControlByGroup.classifications. Omit a choice to browse."""
+input NoiseControlByGroupChoices {
+  action: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateWellTestingByGroup.classifications. Omit a choice to browse."""
+input PrivateWellTestingByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelUseByGroup.classifications. Omit a choice to browse."""
+input SolidFuelUseByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dampAndMouldByGroup.classifications. Omit a choice to browse."""
+input DampAndMouldByGroupChoices {
+  indicator: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedImpairmentByGroup.classifications. Omit a choice to browse."""
+input ReportedImpairmentByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hairDyeByGroup.classifications. Omit a choice to browse."""
+input HairDyeByGroupChoices {
+  indicator: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from windowOutlookByGroup.classifications. Omit a choice to browse."""
+input WindowOutlookByGroupChoices {
+  setting: String
+  outlook: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nearbyBurningByGroup.classifications. Omit a choice to browse."""
+input NearbyBurningByGroupChoices {
+  distance: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from eczemaHistoryByGroup.classifications. Omit a choice to browse."""
+input EczemaHistoryByGroupChoices {
+  indicator: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from respiratoryHistoryByGroup.classifications. Omit a choice to browse."""
+input RespiratoryHistoryByGroupChoices {
+  condition: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceAccessByGroup.classifications. Omit a choice to browse."""
+input GreenSpaceAccessByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingDifficultyByGroup.classifications. Omit a choice to browse."""
+input HearingDifficultyByGroupChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooReactionsByGroup.classifications. Omit a choice to browse."""
+input TattooReactionsByGroupChoices {
+  tattoo: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from headphoneVolumeByGroup.classifications. Omit a choice to browse."""
+input HeadphoneVolumeByGroupChoices {
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from foodFrequencyByGroup.classifications. Omit a choice to browse."""
+input FoodFrequencyByGroupChoices {
+  food: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from furryPetsByGroup.classifications. Omit a choice to browse."""
+input FurryPetsByGroupChoices {
+  animal: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from woodSmokeVentilationByGroup.classifications. Omit a choice to browse."""
+input WoodSmokeVentilationByGroupChoices {
+  frequency: String
+  problem: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from smokingHabitsByGroup.classifications. Omit a choice to browse."""
+input SmokingHabitsByGroupChoices {
+  status: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunProtectionByGroup.classifications. Omit a choice to browse."""
+input SunProtectionByGroupChoices {
+  setting: String
+  action: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tanningBedsByGroup.classifications. Omit a choice to browse."""
+input TanningBedsByGroupChoices {
+  indicator: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from closedWindowReasonsByGroup.classifications. Omit a choice to browse."""
+input ClosedWindowReasonsByGroupChoices {
+  reason: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from openWindowSleepByGroup.classifications. Omit a choice to browse."""
+input OpenWindowSleepByGroupChoices {
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from trafficNoiseEffectsByGroup.classifications. Omit a choice to browse."""
+input TrafficNoiseEffectsByGroupChoices {
+  effect: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooColoursByGroup.classifications. Omit a choice to browse."""
+input TattooColoursByGroupChoices {
+  colour: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooSizesByGroup.classifications. Omit a choice to browse."""
+input TattooSizesByGroupChoices {
+  size: String
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from travelDurationByGroup.classifications. Omit a choice to browse."""
+input TravelDurationByGroupChoices {
+  duration: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loudSoundEffectsByGroup.classifications. Omit a choice to browse."""
+input LoudSoundEffectsByGroupChoices {
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from earRingingByGroup.classifications. Omit a choice to browse."""
+input EarRingingByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from usualTransportByGroup.classifications. Omit a choice to browse."""
+input UsualTransportByGroupChoices {
+  purpose: String
+  mode: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelEquipmentByGroup.classifications. Omit a choice to browse."""
+input SolidFuelEquipmentByGroupChoices {
+  equipment: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tapWaterSourcesByGroup.classifications. Omit a choice to browse."""
+input TapWaterSourcesByGroupChoices {
+  source: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from perceivedAirByGroup.classifications. Omit a choice to browse."""
+input PerceivedAirByGroupChoices {
+  setting: String
+  rating: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recentSymptomsByGroup.classifications. Omit a choice to browse."""
+input RecentSymptomsByGroupChoices {
+  symptom: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from impairmentEffectsByGroup.classifications. Omit a choice to browse."""
+input ImpairmentEffectsByGroupChoices {
+  difficulty: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from passiveSmokingByGroup.classifications. Omit a choice to browse."""
+input PassiveSmokingByGroupChoices {
+  setting: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceVisitsByGroup.classifications. Omit a choice to browse."""
+input GreenSpaceVisitsByGroupChoices {
+  season: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pesticideChoicesByGroup.classifications. Omit a choice to browse."""
+input PesticideChoicesByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyCrowdingByGroup.classifications. Omit a choice to browse."""
+input SurveyCrowdingByGroupChoices {
+  response: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from climateResponsesByGroup.classifications. Omit a choice to browse."""
+input ClimateResponsesByGroupChoices {
+  indicator: String
+  frequency: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+type WinterDesignFacts {
+  """One-day winter design temperature in Kiruna in °C."""
+  kirunaOneDay: AnnualFact!
+  """Seven-day winter design temperature in Kiruna in °C."""
+  kirunaSevenDays: AnnualFact!
+  """One-day winter design temperature in Stockholm in °C."""
+  stockholmOneDay: AnnualFact!
+  """Seven-day winter design temperature in Stockholm in °C."""
+  stockholmSevenDays: AnnualFact!
+  """One-day winter design temperature in Malmö in °C."""
+  malmoOneDay: AnnualFact!
+  """Seven-day winter design temperature in Malmö in °C."""
+  malmoSevenDays: AnnualFact!
+}
+
+type ApartmentLayoutFacts {
+  """One room and kitchen in a multi-dwelling building."""
+  oneRoom: AnnualFact!
+  """Two rooms and kitchen in a multi-dwelling building."""
+  twoRooms: AnnualFact!
+  """Three rooms and kitchen in a multi-dwelling building."""
+  threeRooms: AnnualFact!
+}
+
+type RentalSurveyFacts {
+  """Mean annual rent in current SEK per square metre."""
+  annual: AnnualFact!
+  """Margin for the national mean annual rent in SEK per square metre."""
+  margin: AnnualFact!
+  """Mean annual rent per square metre for private and other landlords."""
+  private: AnnualFact!
+  """Mean annual rent per square metre for municipal housing companies."""
+  municipal: AnnualFact!
+  """Mean annual rent change in percent for comparable dwellings."""
+  change: AnnualFact!
+  """Margin of error for mean rent change in percentage points."""
+  changeMargin: AnnualFact!
+}
+
+type ReassessmentFacts {
+  """Industrial assessment units comparable with the previous year."""
+  industrialUnits: AnnualFact!
+  """Weighted industrial assessed value relative to the preceding year."""
+  industrialRatio: AnnualFact!
+  """Farm assessment units comparable with the previous year."""
+  farmUnits: AnnualFact!
+  """Weighted farm assessed value relative to the preceding year."""
+  farmRatio: AnnualFact!
+}
+
+type TreeDensityFacts {
+  """Living trees at least 45 cm in diameter per hectare of productive forest outside protected areas."""
+  outside: AnnualFact!
+  """Living trees at least 45 cm in diameter per hectare of productive forest including protected areas."""
+  all: AnnualFact!
+}
+
+type SiteProductivityFacts {
+  """Mean site productivity inside formally protected areas."""
+  inside: AnnualFact!
+  """Mean site productivity outside formally protected areas."""
+  outside: AnnualFact!
+  """Mean site productivity on all productive forest land."""
+  all: AnnualFact!
+}
+
+type SeedlingStandFacts {
+  """Cultivated stands in class B1 in thousand hectares."""
+  cultivated: AnnualFact!
+  """Stands in class B1 without cultivation in thousand hectares."""
+  other: AnnualFact!
+}
+
+type WoodHabitatFacts {
+  """Cubic metres per hectare inside protected areas."""
+  inside: AnnualFact!
+  """Cubic metres per hectare outside protected areas."""
+  outside: AnnualFact!
+}
+
+type VegetationLayerFacts {
+  """Cover of the bottom vegetation layer in percent."""
+  bottom: AnnualFact!
+  """Cover of the field vegetation layer in percent."""
+  field: AnnualFact!
+}
+
+type WeeklySymptomFacts {
+  """Adults aged 18–84 with headaches at least weekly, in percent."""
+  headache: AnnualFact!
+  """Adults aged 18–84 with fatigue at least weekly, in percent."""
+  fatigue: AnnualFact!
+}
+
+type IndoorHeatFacts {
+  """Adults in one- or two-dwelling houses reporting daily excess summer heat."""
+  houses: AnnualFact!
+  """Adults in multi-dwelling buildings reporting daily excess summer heat."""
+  flats: AnnualFact!
+  """Lower confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatLower: AnnualFact!
+  """Upper confidence limit for daily excess summer heat in multi-dwelling buildings."""
+  flatUpper: AnnualFact!
+}
+
+type GreenAccessFacts {
+  """Adults reporting a disability with green space within walking distance, in percent."""
+  withDisability: AnnualFact!
+  """Adults reporting no disability with green space within walking distance, in percent."""
+  withoutDisability: AnnualFact!
+}
+
+type ClimateConcernFacts {
+  """Adults with compulsory schooling who often worry about climate change, in percent."""
+  compulsory: AnnualFact!
+  """Adults with upper secondary education who often worry about climate change, in percent."""
+  secondary: AnnualFact!
+  """Adults with higher education who often worry about climate change, in percent."""
+  higher: AnnualFact!
 }

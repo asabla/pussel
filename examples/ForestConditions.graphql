@@ -1,0 +1,14 @@
+# Compare like periods and land definitions. The vegetation estimate spans ten years.
+query ForestConditions {
+  sweden {
+    forestry {
+      treeDensity(year: 2023) { outside { value unit } all { value } }
+      siteProductivity(year: 2023) { inside { value unit } outside { value } }
+      regeneration(year: 2023) { cultivated { value unit } other { value } }
+    }
+    forestEcology {
+      woodHabitat(year: 2023) { inside { value unit } outside { value } }
+      vegetationLayers(year: 2020) { bottom { value unit } field { value } }
+    }
+  }
+}

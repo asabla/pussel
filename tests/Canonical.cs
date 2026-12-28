@@ -77,8 +77,8 @@ public sealed partial class Pilot
         Assert.Contains("sweden.transport.renewableShare", cross["data"]!["discover"]!.ToString());
 
         var concepts = cross["data"]!["sweden"]!["concepts"]!.AsArray();
-        Assert.Equal(286, concepts.Count);
-        Assert.Equal(1063, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
+        Assert.Equal(288, concepts.Count);
+        Assert.Equal(1141, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
         Assert.All(cross["data"]!["portal"]!["edges"]!.AsArray(), e => Assert.NotEmpty(e!["node"]!["concepts"]!.AsArray()));
 
         var sdl = Utf8GraphQLParser.Parse(await client.GetStringAsync("/graphql?sdl"));
@@ -106,12 +106,30 @@ public sealed partial class Pilot
 
         foreach (var area in discovery.Areas)
         {
-            var groups = discovery.Find(null, area.Subject.Field, 100, null).Edges;
+            var groups = SubjectMeasures(discovery, area.Subject.Field);
             foreach (var h in area.Headlines.Values)
             {
                 Assert.Contains(groups, e => e.Node.Items.Contains(h));
             }
         }
+    }
+
+    private static List<MeasureEdge> SubjectMeasures(Discovery discovery, string subject)
+    {
+        var edges = new List<MeasureEdge>();
+        var page = discovery.Find(null, subject, 100, null);
+        edges.AddRange(page.Edges);
+        while (page.PageInfo.HasNextPage)
+        {
+            var cursor = page.PageInfo.EndCursor;
+            Assert.NotNull(cursor);
+            page = discovery.Find(null, subject, 100, cursor);
+            Assert.NotEqual(cursor, page.PageInfo.EndCursor);
+            edges.AddRange(page.Edges);
+        }
+
+        Assert.Equal(page.TotalCount, edges.Count);
+        return edges;
     }
 
     [Fact]
@@ -120,7 +138,7 @@ public sealed partial class Pilot
         var discovery = National.Current.Value.Discovery;
         foreach (var subject in discovery.Topics)
         {
-            var visible = discovery.Find(null, subject.Field, 100, null).Edges.ToDictionary(edge => edge.Node.Path);
+            var visible = SubjectMeasures(discovery, subject.Field).ToDictionary(edge => edge.Node.Path);
             var owned = discovery.Concepts(null, null).Where(concept => concept.Owner == subject);
             foreach (var measure in owned.SelectMany(concept => concept.Measures))
             {

@@ -1,0 +1,30 @@
+# The year identifies the design edition. Choose one place and duration.
+query WinterDesign {
+  discover(search: "dimensionerande vinterutetemperatur") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    housing {
+      winterReference(year: 2022) {
+        kirunaOneDay { value unit source { publisher licence } }
+        kirunaSevenDays { value }
+        stockholmOneDay { value }
+        malmoOneDay { value }
+      }
+      winterDesignTemperatures {
+        series(filters: [
+          { dimension: "Place", value: "Abisko" }
+          { dimension: "Days", value: "30" }
+        ]) {
+          edges {
+            node {
+              selector
+              latest { year value unit }
+              locations { snapshot edges { node { name latitude longitude } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

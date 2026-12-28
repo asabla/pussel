@@ -422,6 +422,12 @@ public static class Graph
             RegisterAnnualFields("SwedishHealth", "infectionNotifications");
             RegisterAnnualFields("SwedishHealthEquity", "trafficSleep");
             RegisterAnnualFields("SwedishSchoolLife", "breakfast", "pupilConfidence");
+            RegisterAnnualFields("SwedishHousing", "winterReference", "apartmentMix", "rentSurvey");
+            RegisterAnnualFields("SwedishPropertyMarket", "reassessment");
+            RegisterAnnualFields("SwedishForestry", "treeDensity", "siteProductivity", "regeneration");
+            RegisterAnnualFields("SwedishForestEcology", "woodHabitat", "vegetationLayers");
+            RegisterAnnualFields("SwedishEnvironmentalHealth", "weeklySymptoms", "indoorHeat", "greenAccess");
+            RegisterAnnualFields("SwedishClimate", "concernByEducation");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");

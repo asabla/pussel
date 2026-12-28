@@ -18,6 +18,32 @@ def publication(value):
 
 
 class EnvironmentalSurvey(unittest.TestCase):
+    def test_adult_breakdowns_keep_the_question_and_population_separate(self):
+        group = dict(
+            field="thermalComfortByGroup",
+            dimensions=["Problem", "Breakdown", "Group", "Sex", "Statistic"],
+            items=[
+                dict(
+                    id="hot",
+                    values=["Heat", "Housing type", "Flats", "All", "Share"],
+                    unit="%",
+                ),
+                dict(
+                    id="count",
+                    values=["Heat", "Housing type", "Houses", "All", "Responses"],
+                    unit="responses",
+                ),
+            ],
+        )
+        topics = [dict(field="environmentalHealth", groups=[group])]
+        series = {"hot": publication(20), "count": publication(300)}
+        flats, houses = export.adult_breakdowns(topics, series)
+        self.assertEqual(flats["categories"], '{"Problem": "Heat"}')
+        self.assertEqual(flats["group"], "Flats")
+        self.assertNotIn("responses", flats)
+        self.assertEqual(houses["responses"], 300)
+        self.assertNotIn("estimate_pct", houses)
+
     def test_intervals_follow_the_statistic_label_when_sex_is_last(self):
         group = dict(
             field="workplaceNoise",

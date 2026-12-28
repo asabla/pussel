@@ -703,6 +703,31 @@ def check_register_counts(raw, series, key, year):
     return len(series)
 
 
+def check_design_temperatures(raw, series, captured):
+    lines = raw.decode("utf-8-sig").splitlines()
+    places = list(csv.DictReader(lines[1:], delimiter=";"))
+    expected = {
+        (place["Ort"], str(days)): (place, float(place[f"{days}-dygn"]))
+        for place in places
+        for days in range(1, 31)
+    }
+    assert len(places) == 310
+    for row in series:
+        place, value = expected.pop(tuple(axis["label"] for axis in row["axes"]))
+        assert row["points"] == [dict(year=2022, value=value)]
+        assert row["unit"] == "°C" and row["snapshot"] == captured
+        assert row["locations"] == [
+            dict(
+                id=place["Ortnr"],
+                name=place["Ort"],
+                longitude=float(place["Longitud"]),
+                latitude=float(place["Latitud"]),
+            )
+        ]
+    assert not expected
+    return len(series)
+
+
 def check_biographies(raw, series):
     articles = csv.reader(io.StringIO(raw.decode("latin-1")), delimiter=";")
     next(articles)
@@ -989,6 +1014,8 @@ def main():
 
         if source["provider"] == "NV":
             checked += check_sites(raw, series, plan["layout"]["host"])
+        elif key == "Boverket-winter":
+            checked += check_design_temperatures(raw, series, data["retrieved"])
         elif plan.get("layout", {}).get("snapshot"):
             checked += check_register(
                 raw, series, source["provider"], data["retrieved"]

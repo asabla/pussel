@@ -305,6 +305,19 @@ public sealed partial class Discovery
         BindTrafficSleepFacts();
         BindBreakfastFacts();
         BindPupilConfidenceFacts();
+        BindWinterDesignFacts();
+        BindApartmentLayoutFacts();
+        BindRentalSurveyFacts();
+        BindReassessmentFacts();
+        BindTreeDensityFacts();
+        BindSiteProductivityFacts();
+        BindSeedlingStandFacts();
+        BindWoodHabitatFacts();
+        BindVegetationLayerFacts();
+        BindWeeklySymptomFacts();
+        BindIndoorHeatFacts();
+        BindGreenAccessFacts();
+        BindClimateConcernFacts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1453,6 +1466,99 @@ public sealed partial class Discovery
     {
         Map("PupilConfidenceFacts.girls", "schoolLife.selfEsteemGirls", "%");
         Map("PupilConfidenceFacts.boys", "schoolLife.selfEsteemBoys", "%");
+    }
+
+    private void BindWinterDesignFacts()
+    {
+        Map("WinterDesignFacts.kirunaOneDay", "housing.kirunaDayDesign", "°C");
+        Map("WinterDesignFacts.kirunaSevenDays", "housing.kirunaWeekDesign", "°C");
+        Map("WinterDesignFacts.stockholmOneDay", "housing.stockholmDayDesign", "°C");
+        Map("WinterDesignFacts.stockholmSevenDays", "housing.stockholmWeekDesign", "°C");
+        Map("WinterDesignFacts.malmoOneDay", "housing.malmoDayDesign", "°C");
+        Map("WinterDesignFacts.malmoSevenDays", "housing.malmoWeekDesign", "°C");
+    }
+
+    private void BindApartmentLayoutFacts()
+    {
+        Map("ApartmentLayoutFacts.oneRoom", "housing.oneRoomKitchen", "dwellings");
+        Map("ApartmentLayoutFacts.twoRooms", "housing.twoRoomKitchen", "dwellings");
+        Map("ApartmentLayoutFacts.threeRooms", "housing.threeRoomKitchen", "dwellings");
+    }
+
+    private void BindRentalSurveyFacts()
+    {
+        Map("RentalSurveyFacts.annual", "housing.annualSquareMetreRent", "SEK/m²");
+        Map("RentalSurveyFacts.margin", "housing.annualRentMargin", "SEK/m²");
+        Map("RentalSurveyFacts.private", "housing.privateSquareMetreRent", "SEK/m²");
+        Map("RentalSurveyFacts.municipal", "housing.municipalSquareMetreRent", "SEK/m²");
+        Map("RentalSurveyFacts.change", "housing.meanRentChange", "%");
+        Map("RentalSurveyFacts.changeMargin", "housing.rentChangeMargin", "percentage points");
+    }
+
+    private void BindReassessmentFacts()
+    {
+        Map("ReassessmentFacts.industrialUnits", "propertyMarket.industrialUnitsReviewed", "tax units");
+        Map("ReassessmentFacts.industrialRatio", "propertyMarket.industrialReassessment", "ratio");
+        Map("ReassessmentFacts.farmUnits", "propertyMarket.farmUnitsReviewed", "tax units");
+        Map("ReassessmentFacts.farmRatio", "propertyMarket.farmReassessment", "ratio");
+    }
+
+    private void BindTreeDensityFacts()
+    {
+        Map("TreeDensityFacts.outside", "forestry.largeTreesOutside", "trees/ha");
+        Map("TreeDensityFacts.all", "forestry.largeTreesIncludingProtected", "trees/ha");
+    }
+
+    private void BindSiteProductivityFacts()
+    {
+        Map("SiteProductivityFacts.inside", "forestry.protectedSitePotential", "m³sk/ha/year");
+        Map("SiteProductivityFacts.outside", "forestry.unprotectedSitePotential", "m³sk/ha/year");
+        Map("SiteProductivityFacts.all", "forestry.overallSitePotential", "m³sk/ha/year");
+    }
+
+    private void BindSeedlingStandFacts()
+    {
+        Map("SeedlingStandFacts.cultivated", "forestry.cultivatedSeedlings", "thousand hectares");
+        Map("SeedlingStandFacts.other", "forestry.otherSeedlings", "thousand hectares");
+    }
+
+    private void BindWoodHabitatFacts()
+    {
+        Map("WoodHabitatFacts.inside", "forestEcology.protectedDeadWood", "m³/ha");
+        Map("WoodHabitatFacts.outside", "forestEcology.unprotectedDeadWood", "m³/ha");
+    }
+
+    private void BindVegetationLayerFacts()
+    {
+        Map("VegetationLayerFacts.bottom", "forestEcology.bottomLayerCover", "%");
+        Map("VegetationLayerFacts.field", "forestEcology.fieldLayerCover", "%");
+    }
+
+    private void BindWeeklySymptomFacts()
+    {
+        Map("WeeklySymptomFacts.headache", "environmentalHealth.weeklyHeadache", "%");
+        Map("WeeklySymptomFacts.fatigue", "environmentalHealth.weeklyFatigue", "%");
+    }
+
+    private void BindIndoorHeatFacts()
+    {
+        Map("IndoorHeatFacts.houses", "environmentalHealth.houseHeatDaily", "%");
+        Map("IndoorHeatFacts.flats", "environmentalHealth.flatHeatDaily", "%");
+        Map("IndoorHeatFacts.flatLower", "environmentalHealth.flatHeatLower", "%");
+        Map("IndoorHeatFacts.flatUpper", "environmentalHealth.flatHeatUpper", "%");
+    }
+
+    private void BindGreenAccessFacts()
+    {
+        Map("GreenAccessFacts.withDisability", "environmentalHealth.greenWithDisability", "%");
+        Map("GreenAccessFacts.withoutDisability", "environmentalHealth.greenWithoutDisability", "%");
+    }
+
+    private void BindClimateConcernFacts()
+    {
+        Map("ClimateConcernFacts.compulsory", "climate.compulsoryClimateConcern", "%");
+        Map("ClimateConcernFacts.secondary", "climate.secondaryClimateConcern", "%");
+        Map("ClimateConcernFacts.higher", "climate.higherClimateConcern", "%");
     }
 
     private void BindEcosystems()

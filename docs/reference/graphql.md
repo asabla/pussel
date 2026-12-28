@@ -63,6 +63,13 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 | `transport.registrations` | `aircraftRegister` | Aircraft records with and without a removal date |
 | `demography.marriageCalendar`, `demography.adoptions` | `marriagesByMonth`, `newAdoptions` | Summer marriage counts and newly adopted people by age |
 | `demography.mortality` | `infantMortalityBySex`, `mortalityByAge` | Deaths per 1,000 live births for infants and per 1,000 mean population overall |
+| `housing.winterReference` | `winterDesignTemperatures` | Design edition by place and duration, with map points |
+| `housing.apartmentMix`, `housing.rentSurvey` | `apartmentLayouts`, `annualRentPerArea`, `rentByLandlord`, `rentChanges` | Room layouts, rent levels and changes |
+| `propertyMarket.reassessment` | `assessmentChanges`, `housingAssessments`, `plotValueBands` | Tax units, assessed values and ratios |
+| `environmentalHealth.indoorHeat`, `environmentalHealth.weeklySymptoms` | `thermalComfortByGroup`, `weeklyDiscomfort` | Housing conditions and weekly symptoms |
+| `environmentalHealth.greenAccess`, `climate.concernByEducation` | `greenSpaceAccessByGroup`, `climateResponsesByGroup` | Green space access and attitudes by group |
+| `forestry.treeDensity`, `forestry.siteProductivity`, `forestry.regeneration` | `largeTreeDensity`, `sitePotential`, `seedlingEstablishment` | Productive forest structure and growth potential |
+| `forestEcology.woodHabitat`, `forestEcology.vegetationLayers` | `deadWoodByProtection`, `vegetationByLayer` | Dead wood per hectare and vegetation cover |
 | `environmentalHealth.childHealth`, `environmentalHealth.childHousing` | `childAsthma`, `childAllergies`, `childHomeDamp`, `childHomeTemperature` | Reported health and housing at age twelve |
 | `environmentalHealth.childOutdoors`, `environmentalHealth.schoolTravel` | `childGreenAccess`, `childGreenVisits`, `childSchoolTravel` | Access to green space, visits and travel modes at age twelve |
 | `studentFinance.academicFunding`, `studentFinance.academicRetraining` | `academicFinanceLevelPace`, `academicStudyAbroad`, `academicTransitionPace` | Recipients and payments by academic year ending in the selected year |
@@ -163,7 +170,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 2,489 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 2,803 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

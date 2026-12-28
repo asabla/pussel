@@ -1,0 +1,22 @@
+# Education and disability are separate breakdowns of the adult survey.
+query ClimateAndAccess {
+  discover(search: "klimatoro utbildningsnivå", topic: "climate") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    climate {
+      concernByEducation(year: 2023) {
+        compulsory { value unit }
+        secondary { value }
+        higher { value }
+      }
+    }
+    environmentalHealth {
+      greenAccess(year: 2023) {
+        withDisability { value unit }
+        withoutDisability { value }
+      }
+      weeklySymptoms(year: 2023) { headache { value } fatigue { value } }
+    }
+  }
+}

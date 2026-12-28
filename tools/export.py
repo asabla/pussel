@@ -100,6 +100,26 @@ def survey_responses(path, group, series):
         yield row
 
 
+def adult_breakdowns(topics, series):
+    """Match adult survey statistics within one published breakdown and wave."""
+    for topic in topics:
+        if topic["field"] not in ("environmentalHealth", "climate"):
+            continue
+        for group in topic["groups"]:
+            if group["dimensions"][-4:] != ["Breakdown", "Group", "Sex", "Statistic"]:
+                continue
+            if group["dimensions"][0] == "Category":
+                # Children's surveys have a single category and no response counts.
+                continue
+            path = f"sweden.{topic['field']}.{group['field']}"
+            for row in survey_statistics(path, group, series):
+                categories = row.pop("categories")
+                for name in ("Breakdown", "Group", "Sex"):
+                    row[name.lower()] = categories.pop(name)
+                row["categories"] = json.dumps(categories, ensure_ascii=False)
+                yield row
+
+
 def school_health(topics, series):
     """Separate the school health waves from the living conditions survey."""
     yield from survey_breakdowns(topics, series, "schoolLife")
@@ -367,10 +387,12 @@ def site_features(series, projections):
         if "locations" not in row:
             continue
         metadata = projections[key]
+        categories = json.loads(metadata["categories"])
         for site in row["locations"]:
             yield dict(
                 type="Feature",
-                id=site["id"],
+                # A place can supply separate design values for thirty durations.
+                id=f"{key}:{site['id']}" if "Days" in categories else site["id"],
                 geometry=dict(
                     type="Point", coordinates=[site["longitude"], site["latitude"]]
                 ),
@@ -379,13 +401,17 @@ def site_features(series, projections):
                     snapshot=row["snapshot"],
                     seriesId=key,
                     path=metadata["path"],
-                    **json.loads(metadata["categories"]),
+                    **categories,
                 ),
             )
 
 
 def write_examples(z):
     for example in (
+        "WinterDesign",
+        "HousingAndHeat",
+        "ForestConditions",
+        "ClimateAndAccess",
         "StudentPathways",
         "PowerAndCrops",
         "IncomeThresholds",
@@ -555,6 +581,24 @@ def main():
                 "sourceId",
             ],
             survey_intervals(topics, series),
+        )
+        table(
+            z,
+            "adult-environment",
+            [
+                "path",
+                "categories",
+                "breakdown",
+                "group",
+                "sex",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "responses",
+                "sourceId",
+            ],
+            adult_breakdowns(topics, series),
         )
         table(
             z,
@@ -757,6 +801,9 @@ def main():
             "README.md",
             f"""# Pussel • Sweden, retrieved {data["retrieved"]} UTC
 
+Use adult-environment.csv for survey waves by group. Match the breakdown and group before comparing responses.
+Use WinterDesign.graphql for the 2022 design temperatures from SMHI for Boverket, CC BY 4.0.
+The location snapshot date records retrieval. Each design location appears for 30 durations.
 Use survey-intervals.csv to compare working conditions, traffic noise and living habits.
 Filter by path and categories before comparing percentages. Blanks represent unavailable statistics.
 See StudentPathways.graphql for a comparison across three providers.

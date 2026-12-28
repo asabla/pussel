@@ -220,9 +220,48 @@ def biographies(key, raw):
         yield reading(key, choices, date(2023, 1, 1), "articles", total)
 
 
+def design_places(raw):
+    rows = csv.reader(StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    credit = next(rows)[0]
+    periods = [f"{days}-dygn" for days in range(1, 31)]
+    if not credit.endswith("SMHI på uppdrag av Boverket 2022"):
+        raise ValueError("Review the winter design edition")
+    if next(rows) != ["Ort", "Ortnr", "Latitud", "Longitud", *periods]:
+        raise ValueError("Unexpected winter design periods")
+
+    ids = set()
+    names = set()
+    for name, code, latitude, longitude, *values in rows:
+        if not code.isdecimal() or code in ids or not name.strip() or name in names:
+            raise ValueError("Missing or repeated design place")
+        ids.add(code)
+        names.add(name)
+        lat, lon = float(latitude), float(longitude)
+        if not (55 <= lat <= 70 and 10 <= lon <= 25):
+            raise ValueError("Unexpected Swedish place coordinates")
+        site = dict(id=code, name=name, latitude=lat, longitude=lon)
+        yield site, dict(zip(periods, values, strict=True))
+
+
+def design_temperatures(key, raw, captured):
+    # The coordinates describe the retrieved register. The values belong to
+    # the 2022 design edition, independent of the observation window.
+    for site, periods in design_places(raw):
+        for days, value in enumerate(periods.values(), start=1):
+            temperature = float(value)
+            if not isfinite(temperature):
+                raise ValueError("Invalid design temperature")
+            choices = dict(Place=site["name"], Days=str(days))
+            series = reading(key, choices, date(2022, 1, 1), "°C", temperature)
+            yield dict(series, locations=[site], snapshot=captured.isoformat())
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
+    if key == "Boverket-winter":
+        source["licence"] = "CC BY 4.0"
+        return design_temperatures(key, raw, captured)
     source["licence"] = "CC BY 4.0" if source["provider"] == "Snusjakten" else "CC0 1.0"
     if key == "Riksarkivet-biographies":
         return biographies(key, raw)

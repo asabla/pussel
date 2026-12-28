@@ -20,6 +20,19 @@ def run(query):
 
 
 cases = {
+    "housing.winterReference": "kirunaOneDay kirunaSevenDays stockholmOneDay stockholmSevenDays malmoOneDay malmoSevenDays",
+    "housing.apartmentMix": "oneRoom twoRooms threeRooms",
+    "housing.rentSurvey": "annual margin private municipal change changeMargin",
+    "propertyMarket.reassessment": "industrialUnits industrialRatio farmUnits farmRatio",
+    "forestry.treeDensity": "outside all",
+    "forestry.siteProductivity": "inside outside all",
+    "forestry.regeneration": "cultivated other",
+    "forestEcology.woodHabitat": "inside outside",
+    "forestEcology.vegetationLayers": "bottom field",
+    "environmentalHealth.weeklySymptoms": "headache fatigue",
+    "environmentalHealth.indoorHeat": "houses flats flatLower flatUpper",
+    "environmentalHealth.greenAccess": "withDisability withoutDisability",
+    "climate.concernByEducation": "compulsory secondary higher",
     "culture.biographies": "people women men unspecified families",
     "studentDebt.annuityDebt": "recentBorrowers recentBalance earlierBorrowers earlierBalance",
     "studentDebt.schemeAssessments": "recent earlier",

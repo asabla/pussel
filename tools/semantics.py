@@ -498,6 +498,9 @@ def read_topics(inputs, headlines):
     for path, title, description, aliases in lines("headlines.txt"):
         id_ = headlines.pop(path)
         topic, field = path.split(".")
+        # A measure and its shortcuts share the same GraphQL object type.
+        if any(group["field"] == field for group in topics[topic]["groups"]):
+            raise ValueError(f"Shortcut conflicts with a measure at {path}")
         h = dict(
             field=field, id=id_, name=title, description=description, aliases=aliases
         )

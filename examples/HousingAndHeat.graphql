@@ -1,0 +1,40 @@
+# These national figures describe separate populations. Only 2023 has all three readings.
+query HousingAndHeat {
+  sweden {
+    housing {
+      rentSurvey(year: 2025) {
+        annual { value unit source { publisher } }
+        private { value }
+        municipal { value }
+        change { value unit }
+        changeMargin { value unit }
+      }
+      apartmentMix(year: 2025) { twoRooms { value unit } }
+    }
+    propertyMarket {
+      reassessment(year: 2025) { industrialRatio { value unit } }
+    }
+    environmentalHealth {
+      indoorHeat(year: 2023) {
+        houses { value }
+        flats { value unit source { publisher } }
+        flatLower { value }
+        flatUpper { value }
+      }
+      gap: indoorHeat(year: 2022) { flats { status } }
+    }
+    compare(
+      fromYear: 2015
+      toYear: 2023
+      series: [
+        { named: ANNUAL_SQUARE_METRE_RENT }
+        { named: HOUSE_HEAT_DAILY }
+        { named: FLAT_HEAT_DAILY }
+      ]
+    ) {
+      commonYears
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

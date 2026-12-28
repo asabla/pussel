@@ -10,6 +10,15 @@ import registers
 CAPTURED = date(2026, 12, 28)
 
 
+def winter_table(place, days=30):
+    periods = ";".join(f"{n}-dygn" for n in range(1, 31))
+    values = ";".join(str(n) for n in range(-days, 0))
+    return (
+        f"SMHI på uppdrag av Boverket 2022\nOrt;Ortnr;Latitud;Longitud;{periods}\n"
+        f"{place};{values}\n"
+    ).encode()
+
+
 def ride_table(counties):
     rows = ["Statistik", ",".join(registers.RIDE_COLUMNS)]
     rows.extend(f"Area {area},,10,5,20,7,100,10" for area in counties)
@@ -34,6 +43,24 @@ def listings(*rows):
 
 
 class RegisterTests(unittest.TestCase):
+    def test_design_edition_and_coordinate_snapshot_are_separate(self):
+        raw = winter_table("Kiruna;102014;67.85;20.25")
+        rows = list(registers.design_temperatures("winter", raw, CAPTURED))
+        self.assertEqual(len(rows), 30)
+        self.assertEqual(rows[0]["points"], [dict(year=2022, value=-30)])
+        self.assertEqual(rows[-1]["points"], [dict(year=2022, value=-1)])
+        self.assertEqual(rows[-1]["axes"][1]["code"], "30")
+        self.assertEqual(rows[0]["locations"][0]["longitude"], 20.25)
+        self.assertEqual(rows[0]["snapshot"], CAPTURED.isoformat())
+
+    def test_design_places_reject_reversed_axes_and_missing_days(self):
+        for raw in (
+            winter_table("Kiruna;102014;20.25;67.85"),
+            winter_table("Kiruna;102014;67.85;20.25", days=29),
+        ):
+            with self.assertRaises(ValueError):
+                list(registers.design_temperatures("winter", raw, CAPTURED))
+
     def test_dictionary_articles_preserve_missing_volumes_and_family_entries(self):
         raw = (
             b"Article id;Type of article;SBL volume number;Gender\n"

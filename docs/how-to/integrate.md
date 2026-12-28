@@ -62,6 +62,8 @@ Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` 
 
 Open `school-health.csv` to compare survey waves for pupils aged 11, 13 and 15. Select a `path`, then one `breakdown` before filtering by `group` and `sex`. For weight status, also select a `category`. Each row shows the school year ending in `year`. The confidence limits are percentages. Blank cells mean the statistic is unavailable. Use `sourceId` to check the published period in `sources.csv`.
 
+Open `adult-environment.csv` for the adult survey by group. Match the path, categories, breakdown, group, sex and year before comparing estimates. Blank response counts or confidence limits indicate unpublished values.
+
 Open `environmental-health.csv` for the adult environmental health survey. Filter by `path`, then use `categories`, `age`, `sex` and `year` to select a population and response. Each row aligns the estimate and confidence limits in percent with the response count. Empty cells indicate missing values. Use `sourceId` to find the question wording and eligibility notes in `sources.csv`.
 
 Open `occupation-profiles.csv` to compare 400 occupational profiles with mean monthly salaries in SEK for 2023–2025. The `snapshotYear` applies only to counts of linked skills, titles and international groups. Use the four ID columns to join `series.csv` and follow each source separately. Keep blank pay cells missing.

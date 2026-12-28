@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import semantics
@@ -16,6 +17,16 @@ root = Path(__file__).resolve().parents[1]
 
 
 class Architecture(unittest.TestCase):
+    def test_measure_and_shortcut_cannot_share_a_public_field(self):
+        concepts = [
+            ["@housing", "Housing", "Homes and rents."],
+            ["rent", "Rent", "Rent by ownership.", "hyra"],
+        ]
+        shortcuts = [["housing.rent", "Mean rent", "Annual mean.", "medelhyra"]]
+        with patch.object(semantics, "lines", side_effect=[concepts, shortcuts]):
+            with self.assertRaisesRegex(ValueError, "conflicts.*housing.rent"):
+                semantics.read_topics({"rent": "survey"}, {"housing.rent": "mean"})
+
     def test_domain_files_do_not_name_inputs(self):
         names = [
             root / "tools" / f for f in ("concepts.txt", "headlines.txt", "named.json")
@@ -86,7 +97,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 2411)
+        self.assertEqual(len(linked), 2725)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])
@@ -151,6 +162,8 @@ class Architecture(unittest.TestCase):
                 sandbox / "Data/national.json.gz", "wt", compresslevel=1
             ) as f:
                 json.dump(release, f)
+            # Release the full panel before the compiler loads its own copy.
+            del release
             subprocess.run(
                 [sys.executable, "tools/semantics.py"], cwd=sandbox, check=True
             )

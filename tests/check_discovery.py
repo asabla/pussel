@@ -22,16 +22,29 @@ def fetch(query, **variables):
     return result["data"]
 
 
-def check_vocabulary(topics):
-    model = json.loads((root / "Data" / "domain-model.json").read_text())
-    concepts = {field: c for c in model for field in c["measures"]}
+def matching_measures(owner, term):
     query = """
-        query($subject: String!, $search: String!) {
-          discover(topic: $subject, search: $search, first: 100) {
+        query($subject: String!, $search: String!, $after: String) {
+          discover(topic: $subject, search: $search, first: 100, after: $after) {
             edges { node { path concept { key owner { field } } } }
+            pageInfo { hasNextPage endCursor }
           }
         }
     """
+    after = None
+    while True:
+        page = fetch(query, subject=owner, search=term, after=after)["discover"]
+        yield from (edge["node"] for edge in page["edges"])
+        if not page["pageInfo"]["hasNextPage"]:
+            return
+        cursor = page["pageInfo"]["endCursor"]
+        assert cursor and cursor != after
+        after = cursor
+
+
+def check_vocabulary(topics):
+    model = json.loads((root / "Data" / "domain-model.json").read_text())
+    concepts = {field: c for c in model for field in c["measures"]}
     for topic in topics:
         for group in topic["groups"]:
             field = group["field"]
@@ -42,11 +55,10 @@ def check_vocabulary(topics):
             # canonical owner, even when other subjects also expose the concept.
             title = " ".join(group["name"].split()[:5])
             for term in (title, group["aliases"].split()[0]):
-                result = fetch(query, subject=owner, search=term)["discover"]
                 matches = [
-                    edge["node"]["concept"]
-                    for edge in result["edges"]
-                    if edge["node"]["path"] == path
+                    measure["concept"]
+                    for measure in matching_measures(owner, term)
+                    if measure["path"] == path
                 ]
                 expected = dict(key=concept["key"], owner=dict(field=owner))
                 assert matches == [expected], (path, term, matches)
