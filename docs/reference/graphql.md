@@ -17,6 +17,25 @@ Annual facts cover calendar years within 1950–2025. Actual coverage varies. In
 
 Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integrated series. The existing `at`, `observations` and `sweden.compare` fields retain individual published series and flags. These can be useful for inspecting the original number.
 
+## Annual facts by subject
+
+The following paths start at `sweden`. Each annual field takes `year: Int!`. Use the measure alongside it to browse detailed classifications and build a comparison.
+
+| Annual field | Related measure | Interpretation |
+| --- | --- | --- |
+| `publicOpinion.polling` | `partySupport` | Mean percentage and contributing reports for each party |
+| `personalAssistance.coverage` | `assistanceProviders` | December recipients and mean weekly hours |
+| `personalAssistance.firstAwards` | `assistanceNeeds` | First awards during the year |
+| `careAbroad.reimbursements` | `medicalReimbursements`, `dentalReimbursements` | Recipients and payments by destination |
+| `propertyMarket.homeSales` | `apartmentSales`, `houseSales` | Counts and prices in thousands of SEK |
+| `propertyMarket.farmland` | `farmBuildings` | Sales and prices by development status |
+| `housing.buildingPrices` | `newHousePrices` | Gross price per square metre of living area |
+| `nonLifeInsurance.operations` | `insurerAccounts` | Nationwide insurers, millions of SEK |
+| `commerce.partnerTrade` | `servicePartners` | Service flows with the EU27 |
+| `incomeSupport.compensation` | `compensationDecisions` | Grants and refusals by benefit |
+| `publicSafety.eveningSafety` | `safetyPerceptions` | Survey shares by sex |
+| `digital.securityPolicies` | `securityGovernance` | Enterprises with at least ten employees |
+
 ## Comparisons
 
 - `sweden.compare` accepts 1–20 distinct selections in any combination of subjects. Each selection must resolve to one series before the year filter applies. A partial selection that matches several series gives an error with a suggestion to use `findSeries`.
@@ -42,7 +61,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,586 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 1,637 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

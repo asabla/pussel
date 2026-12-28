@@ -91,6 +91,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "SwedishPolls": annual_counts.party_support,
     "Lansstyrelserna": annual_counts.county_cases,
     "Vardbetyg": annual_counts.patient_survey,
     "Barnsakert": annual_counts.seat_tests,

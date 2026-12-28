@@ -439,6 +439,16 @@ def verify_layout(key, plan, source, records):
         key + " licence",
     )
     require(record["publisher"] == plan["publisher"], key + " publisher")
+    if plan["provider"] == "SwedishPolls":
+        # The portal omits a publisher. Credit the archive identified by the
+        # dataset URI only for its reviewed distribution.
+        require(
+            source["portalUri"] == "https://github.com/MansMeg/SwedishPolls"
+            and source["url"]
+            == "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
+            key + " unrecognised polling archive",
+        )
+        source["publisher"] = "SwedishPolls (MansMeg/SwedishPolls)"
 
     if plan["provider"] == "Kolada":
         kpi = plan["layout"]["indicator"]

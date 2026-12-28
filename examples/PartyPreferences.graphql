@@ -1,0 +1,21 @@
+query PartyPreferences {
+  discover(topic: "publicOpinion", search: "opinionsmätningar") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(search: "miljöpartiet", filters: [
+          { dimension: "Polling house", value: "All houses" }
+        ]) {
+          edges {
+            node {
+              selector
+              latest { year value unit source { publisher licence } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

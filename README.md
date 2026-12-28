@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **61 subjects**, **192,192 annual series** and **2,103,676 numeric observations** from 28 providers. The searchable catalogue contains 27,085 records. Of those, 1,586 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **66 subjects**, **198,071 annual series** and **2,172,274 numeric observations** from 29 providers. The searchable catalogue contains 27,085 records. Of those, 1,637 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Check what an average represents | [Compare apartment prices](docs/how-to/analysis.md#compare-prices-and-counts) · [Check polling coverage](docs/how-to/analysis.md#check-how-many-polls-reported-a-party-share) |
+| Explore trade in services | [Compare Swedish exports and imports by partner](examples/ServicePartners.graphql) |
 | Explore international investment | [Find a country and compare inward and outward investment](docs/how-to/analysis.md#compare-investment-between-sweden-and-germany) |
 | Compare groups | [Find vaccination coverage by income](docs/how-to/analysis.md#compare-vaccination-coverage-by-household-income) · [Query student debt, court times and health outcomes](examples/NationalOutcomes.graphql) |
 | Answer a specific question | [Find and compare series](docs/how-to/query.md) · [Examples by subject](docs/how-to/analysis.md) · [Export CSV](docs/how-to/integrate.md#export-for-analysis) |

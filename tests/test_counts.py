@@ -10,6 +10,41 @@ def table(header, **options):
     return dict(header=header.split(","), encoding="utf-8", delimiter=",", **options)
 
 
+class PartySupport(unittest.TestCase):
+    header = "PublYearMonth,house,A,B"
+    layout = table(header, houses=["East", "West"], parties={"A": "Alpha", "B": "Beta"})
+
+    def read(self, rows):
+        raw = f"{self.header}\n{rows}\n".encode()
+        return {
+            (tuple(code for _, code, _ in axes), year): value
+            for axes, _, year, value, _ in annual_counts.party_support(raw, self.layout)
+        }
+
+    def test_each_party_has_its_own_denominator_and_each_report_counts_once(self):
+        points = self.read(
+            "2022-K2,East,0,NA\n2022-jun,East,15,NA\n2022-jun,West,25,30\n2023-jan,West,NA,31"
+        )
+        self.assertEqual(points[("all", "A", "mean"), 2022], 13.3333)
+        self.assertEqual(points[("East", "A", "mean"), 2022], 7.5)
+        self.assertEqual(points[("all", "A", "reports"), 2022], 3)
+        self.assertEqual(points[("all", "B", "reports"), 2022], 1)
+        self.assertEqual(points[("all", "B", "mean"), 2022], 30)
+        self.assertNotIn((("East", "B", "mean"), 2022), points)
+        self.assertNotIn((("all", "A", "mean"), 2023), points)
+
+    def test_unreviewed_house_period_or_invalid_share_stops_projection(self):
+        for row in (
+            "2022-jan,all,1,2",
+            "2022-jan,South,1,2",
+            "2022-K5,East,1,2",
+            "2022-jan,East,101,2",
+            "2022-jan,East,NaN,2",
+        ):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.read(row)
+
+
 class CountyCases(unittest.TestCase):
     header = "lan,ar,Verksamhetsområde,inkomna"
     layout = table(

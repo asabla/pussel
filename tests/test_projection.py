@@ -18,6 +18,28 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_poll_archive_credit_requires_the_reviewed_distribution(self):
+        plan = dict(provider="SwedishPolls", publisher=None, layout={})
+        uri = "https://github.com/MansMeg/SwedishPolls"
+        url = "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv"
+        record = dict(
+            publisher=None,
+            licences=["https://creativecommons.org/publicdomain/zero/1.0/"],
+            distributions=[dict(downloads=[url], accessUrls=[])],
+        )
+        source = dict(portalUri=uri, url=url)
+        annual.verify_layout("polls", plan, source, {uri: record})
+        self.assertEqual(source["publisher"], "SwedishPolls (MansMeg/SwedishPolls)")
+
+        other = url.replace("Polls.csv", "Other.csv")
+        record["distributions"][0]["downloads"] = [other]
+        with self.assertRaisesRegex(ValueError, "unlinked distribution"):
+            annual.verify_layout("polls", plan, source, {uri: record})
+
+        source["url"] = other
+        with self.assertRaisesRegex(ValueError, "unrecognised polling archive"):
+            annual.verify_layout("polls", plan, source, {uri: record})
+
     def test_student_debt_uses_january_labels_instead_of_position_codes(self):
         axis = "Skuldberäkningsdatum"
         labels = {"1": "2010-01-01", "2": "2011-01-01"}

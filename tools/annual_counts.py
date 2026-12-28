@@ -3,8 +3,10 @@
 import csv
 import io
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import date
+from decimal import Decimal
 
 
 def read_rows(raw, spec):
@@ -103,3 +105,48 @@ def seat_tests(raw, spec):
         for grade, rating in {"all": "All", **spec["grades"]}.items():
             axes = (("Group", category, name), ("Grade", grade, rating))
             yield axes, "tests", year, results[grade], None
+
+
+def party_support(raw, spec):
+    # A missing party share says nothing about support. Each party therefore
+    # needs its own denominator, even within the same house and year.
+    reports = defaultdict(list)
+    for row in read_rows(raw, spec):
+        period = row["PublYearMonth"]
+        if not re.fullmatch(
+            r"[0-9]{4}-(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec|K[1-4])", period
+        ):
+            raise ValueError("Invalid publication period")
+        year = int(period[:4])
+        house = row["house"]
+        if house not in spec["houses"] or house == "all":
+            raise ValueError("Unknown polling house")
+        for party in spec["parties"]:
+            if row[party] == "NA":
+                continue
+            share = Decimal(row[party])
+            if not share.is_finite() or not 0 <= share <= 100:
+                raise ValueError("Invalid party share")
+            for scope in (house, "all"):
+                reports[year, scope, party].append(share)
+
+    for (year, scope, party), shares in reports.items():
+        axes = (
+            ("House", scope, "All houses" if scope == "all" else scope),
+            ("Party", party, spec["parties"][party]),
+        )
+        mean = round(sum(shares) / len(shares), 4)
+        yield (
+            (*axes, ("Statistic", "mean", "Mean support")),
+            "percent",
+            year,
+            float(mean),
+            None,
+        )
+        yield (
+            (*axes, ("Statistic", "reports", "Reports")),
+            "count",
+            year,
+            len(shares),
+            None,
+        )

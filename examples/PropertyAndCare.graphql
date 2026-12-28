@@ -1,0 +1,24 @@
+query PropertyAndCare {
+  sweden {
+    propertyMarket {
+      homeSales(year: 2025) {
+        apartments { value unit }
+        medianApartmentPrice { value unit source { publisher } }
+        meanApartmentPrice { value unit }
+      }
+    }
+    personalAssistance {
+      coverage(year: 2025) {
+        recipients { value source { publisher licence } }
+        weeklyHours { value unit }
+      }
+      firstAwards(year: 2025) { awards { value } }
+    }
+    careAbroad {
+      reimbursements(year: 2025) {
+        medicalRecipients { value status }
+        dentalRecipients { value status }
+      }
+    }
+  }
+}

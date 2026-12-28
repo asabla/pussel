@@ -538,6 +538,16 @@ type Reading {
 }
 
 type Sweden {
+  """Swedish reimbursements for planned medical and dental treatment abroad."""
+  careAbroad: SwedishCareAbroad!
+  """State assistance allowance, weekly hours and first awards for people with disabilities."""
+  personalAssistance: SwedishPersonalAssistance!
+  """Financial position, premiums and claims of non-life insurers."""
+  nonLifeInsurance: SwedishNonLifeInsurance!
+  """Sales, purchase prices and assessed values of homes, farms and commercial properties."""
+  propertyMarket: SwedishPropertyMarket!
+  """Reported party preferences and survey coverage by publication year."""
+  publicOpinion: SwedishPublicOpinion!
   """Adult learning, language courses, vocational programmes and non-formal education."""
   adultEducation: SwedishAdultEducation!
   """Research degrees, doctoral funding and academic staff."""
@@ -1329,6 +1339,16 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Swedish reimbursements for planned medical and dental treatment abroad."""
+  careAbroad: SwedishCareAbroadYear!
+  """State assistance allowance, weekly hours and first awards for people with disabilities."""
+  personalAssistance: SwedishPersonalAssistanceYear!
+  """Financial position, premiums and claims of non-life insurers."""
+  nonLifeInsurance: SwedishNonLifeInsuranceYear!
+  """Sales, purchase prices and assessed values of homes, farms and commercial properties."""
+  propertyMarket: SwedishPropertyMarketYear!
+  """Reported party preferences and survey coverage by publication year."""
+  publicOpinion: SwedishPublicOpinionYear!
   """Adult learning, language courses, vocational programmes and non-formal education."""
   adultEducation: SwedishAdultEducationYear!
   """Research degrees, doctoral funding and academic staff."""
@@ -1750,6 +1770,16 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Swedish reimbursements for planned medical and dental treatment abroad."""
+  careAbroad: SwedishCareAbroadSelection
+  """State assistance allowance, weekly hours and first awards for people with disabilities."""
+  personalAssistance: SwedishPersonalAssistanceSelection
+  """Financial position, premiums and claims of non-life insurers."""
+  nonLifeInsurance: SwedishNonLifeInsuranceSelection
+  """Sales, purchase prices and assessed values of homes, farms and commercial properties."""
+  propertyMarket: SwedishPropertyMarketSelection
+  """Reported party preferences and survey coverage by publication year."""
+  publicOpinion: SwedishPublicOpinionSelection
   """Adult learning, language courses, vocational programmes and non-formal education."""
   adultEducation: SwedishAdultEducationSelection
   """Research degrees, doctoral funding and academic staff."""
@@ -1877,6 +1907,102 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Unweighted annual mean of reported Social Democrat shares in percent."""
+  SOCIAL_DEMOCRAT_SUPPORT
+  """Reports publishing a Social Democrat share during the year."""
+  SOCIAL_DEMOCRAT_POLLS
+  """Unweighted annual mean of reported Moderate shares in percent."""
+  MODERATE_SUPPORT
+  """Reports publishing a Moderate share during the year."""
+  MODERATE_POLLS
+  """Unweighted annual mean of reported shares for Liberals in percent."""
+  LIBERAL_SUPPORT
+  """Reports publishing a share for Liberals during the year."""
+  LIBERAL_POLLS
+  """Unweighted annual mean of reported shares for Centre Party in percent."""
+  CENTRE_PARTY_SUPPORT
+  """Reports publishing a share for Centre Party during the year."""
+  CENTRE_PARTY_POLLS
+  """Unweighted annual mean of reported shares for Christian Democrats in percent."""
+  CHRISTIAN_DEMOCRAT_SUPPORT
+  """Reports publishing a share for Christian Democrats during the year."""
+  CHRISTIAN_DEMOCRAT_POLLS
+  """Unweighted annual mean of reported shares for Left Party in percent."""
+  LEFT_PARTY_SUPPORT
+  """Reports publishing a share for Left Party during the year."""
+  LEFT_PARTY_POLLS
+  """Unweighted annual mean of reported shares for Green Party in percent."""
+  GREEN_PARTY_SUPPORT
+  """Reports publishing a share for Green Party during the year."""
+  GREEN_PARTY_POLLS
+  """Unweighted annual mean of reported shares for Sweden Democrats in percent."""
+  SWEDEN_DEMOCRAT_SUPPORT
+  """Reports publishing a share for Sweden Democrats during the year."""
+  SWEDEN_DEMOCRAT_POLLS
+  """Unweighted annual mean of reported shares for Feminist Initiative in percent."""
+  FEMINIST_INITIATIVE_SUPPORT
+  """Reports publishing a share for Feminist Initiative during the year."""
+  FEMINIST_INITIATIVE_POLLS
+  """People entitled to personal assistance allowance in December."""
+  ASSISTANCE_RECIPIENTS_DECEMBER
+  """Mean weekly hours of personal assistance per recipient in December."""
+  ASSISTANCE_WEEKLY_HOURS
+  """First awards of personal assistance allowance during the year."""
+  FIRST_ASSISTANCE_AWARDS
+  """Mean weekly hours across all needs for first awards."""
+  FIRST_AWARD_HOURS
+  """Recipients of reimbursement for planned medical care abroad."""
+  MEDICAL_CARE_ABROAD
+  """Payments for planned medical treatment abroad in thousands of SEK."""
+  MEDICAL_PAYMENTS_ABROAD
+  """Recipients of reimbursement for planned dental care abroad."""
+  DENTAL_CARE_ABROAD
+  """Payments for planned dental care abroad in thousands of SEK."""
+  DENTAL_PAYMENTS_ABROAD
+  """Decisions granting activity compensation."""
+  ACTIVITY_APPROVALS
+  """Decisions refusing activity compensation."""
+  ACTIVITY_REFUSALS
+  """Decisions granting sickness compensation."""
+  SICKNESS_APPROVALS
+  """Decisions refusing sickness compensation."""
+  SICKNESS_REFUSALS
+  """Premium income after reinsurance for nationwide non-life insurers, million SEK."""
+  EARNED_PREMIUMS
+  """Claims incurred after reinsurance for nationwide non-life insurers, million SEK."""
+  INCURRED_CLAIMS
+  """Exports of all services to EU27 countries, million SEK."""
+  EU_SERVICE_EXPORTS
+  """Imports of all services from EU27 countries, million SEK."""
+  EU_SERVICE_IMPORTS
+  """Sales of tenant-owned apartments."""
+  APARTMENTS_SOLD
+  """Median sale price for tenant-owned apartments in thousands of SEK."""
+  MEDIAN_APARTMENT_PRICE
+  """Mean sale price for tenant-owned apartments in thousands of SEK."""
+  MEAN_APARTMENT_PRICE
+  """Sales of permanent one- and two-dwelling homes excluding leaseholds."""
+  PERMANENT_HOMES_SOLD
+  """Mean purchase price for permanent houses excluding leaseholds in thousands of SEK."""
+  MEAN_HOUSE_PRICE
+  """Sales of agricultural properties with or without buildings."""
+  FARMS_SOLD
+  """Mean sale price of agricultural properties in thousands of SEK."""
+  MEAN_FARM_PRICE
+  """Gross land price in SEK per square metre of living area."""
+  GROUP_HOUSE_LAND_PRICE
+  """Gross building price in SEK per square metre of living area."""
+  GROUP_HOUSE_BUILDING_PRICE
+  """Gross production price in SEK per square metre of living area."""
+  GROUP_HOUSE_TOTAL_PRICE
+  """Percentage of women aged 16 to 84 feeling unsafe outside late at night."""
+  WOMEN_UNSAFE_OUTSIDE
+  """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
+  MEN_UNSAFE_OUTSIDE
+  """Percentage of enterprises with documented information security policies or procedures."""
+  DOCUMENTED_SECURITY
+  """Percentage of enterprises insured against digital security incidents."""
+  CYBER_INSURANCE
   """All recorded child seat tests, including seats sold with different bases."""
   SEATS_TESTED
   """Tests with an overall grade of good. Excludes very good."""
@@ -7754,6 +7880,20 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Gross prices per square metre of living area for newly built group houses."""
+  buildingPrices(year: Int!): GroupHousePrices
+  """Gross production price in SEK per square metre of living area."""
+  groupHouseTotalPrice: StatisticalSeries!
+  """Gross building price in SEK per square metre of living area."""
+  groupHouseBuildingPrice: StatisticalSeries!
+  """Gross land price in SEK per square metre of living area."""
+  groupHouseLandPrice: StatisticalSeries!
+  """Gross and net prices for new group-built houses by developer. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHouseDevelopers: Measure!
+  """Gross and net prices for new group-built houses by tenure. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHouseTenure: Measure!
+  """Gross and net prices for new group-built houses. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHousePrices: Measure!
   """Crude shares living in overcrowded housing in percent."""
   crowding(year: Int!): OvercrowdingShares
   """Children and young people living in overcrowded housing in percent."""
@@ -7789,6 +7929,12 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Gross production price in SEK per square metre of living area."""
+  groupHouseTotalPrice: Reading!
+  """Gross building price in SEK per square metre of living area."""
+  groupHouseBuildingPrice: Reading!
+  """Gross land price in SEK per square metre of living area."""
+  groupHouseLandPrice: Reading!
   """Children and young people living in overcrowded housing in percent."""
   youthOvercrowding: Reading!
   """Adults aged 25 and older living in overcrowded housing in percent."""
@@ -7800,6 +7946,12 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Gross and net prices for new group-built houses by developer. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHouseDevelopers: NewHouseDevelopersChoices
+  """Gross and net prices for new group-built houses by tenure. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHouseTenure: NewHouseTenureChoices
+  """Gross and net prices for new group-built houses. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
+  newHousePrices: NewHousePricesChoices
   """Share living in overcrowded housing in percent, based on the dwelling register. Compare the same age group and standardisation."""
   overcrowding: OvercrowdingChoices
   """Survey medians and margins by tenure and household group. Income is in thousands of kronor. Cost burden is a percentage of disposable income."""
@@ -7979,6 +8131,22 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Enterprises with ten or more employees. Questions were asked in different survey years."""
+  securityPolicies(year: Int!): EnterpriseSecurityPolicies
+  """Percentage of enterprises insured against digital security incidents."""
+  cyberInsurance: StatisticalSeries!
+  """Percentage of enterprises with documented information security policies or procedures."""
+  documentedSecurity: StatisticalSeries!
+  """Percentage of enterprises using each digital solution to reduce energy consumption. Margins of error are in percentage points."""
+  energySavingTechnology: Measure!
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityDisruptions: Measure!
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityMeasures: Measure!
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityProviders: Measure!
+  """Percentage of enterprises with each policy or insurance cover. Survey years and business groups vary by question. Margins of error are in percentage points."""
+  securityGovernance: Measure!
   """Technology use in enterprises with at least ten employees."""
   workplace(year: Int!): EnterpriseWorkplace
   """Enterprises with ten or more employees conducting remote meetings, percent."""
@@ -8014,6 +8182,10 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Percentage of enterprises insured against digital security incidents."""
+  cyberInsurance: Reading!
+  """Percentage of enterprises with documented information security policies or procedures."""
+  documentedSecurity: Reading!
   """Enterprises with ten or more employees conducting remote meetings, percent."""
   remoteMeetingShare: Reading!
   """Enterprises with ten or more employees with a website, percent."""
@@ -8025,6 +8197,16 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Percentage of enterprises using each digital solution to reduce energy consumption. Margins of error are in percentage points."""
+  energySavingTechnology: EnergySavingTechnologyChoices
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityDisruptions: SecurityDisruptionsChoices
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityMeasures: SecurityMeasuresChoices
+  """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
+  securityProviders: SecurityProvidersChoices
+  """Percentage of enterprises with each policy or insurance cover. Survey years and business groups vary by question. Margins of error are in percentage points."""
+  securityGovernance: SecurityGovernanceChoices
   """Invoices sent by type and enterprise group. Survey estimates in percent with separate margins of error in percentage points."""
   invoiceFormats: InvoiceFormatsChoices
   """Difficulties enterprises experienced when recruiting ICT specialists. Survey estimates in percent with separate margins of error in percentage points."""
@@ -8355,6 +8537,26 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Annual decisions on applications for activity or sickness compensation."""
+  compensation(year: Int!): WorkCapacityDecisions
+  """Decisions refusing sickness compensation."""
+  sicknessRefusals: StatisticalSeries!
+  """Decisions granting sickness compensation."""
+  sicknessApprovals: StatisticalSeries!
+  """Decisions refusing activity compensation."""
+  activityRefusals: StatisticalSeries!
+  """Decisions granting activity compensation."""
+  activityApprovals: StatisticalSeries!
+  """Recipients and payments in thousands of SEK by benefit and sex. A person can receive multiple supplements."""
+  introductionBenefits: Measure!
+  """Cases ending during the year and percentage by reason. One person can have several cases."""
+  closedSicknessCases: Measure!
+  """Decisions and percentage shares by benefit, outcome, decision type and sex. Use the published total across outcomes."""
+  compensationDecisions: Measure!
+  """People and decisions by reason for applying, outcome and decision type. A person may have more than one decision."""
+  activityDecisions: Measure!
+  """Recipients and payments in thousands of SEK for vehicle purchase, adaptation and related grants. One recipient may have several grants."""
+  vehicleGrants: Measure!
   """Sickness and rehabilitation benefits and decisions on initial sickness applications."""
   sickness(year: Int!): SicknessInsurance
   """Paid sickness and rehabilitation benefits in full-day equivalents."""
@@ -8396,6 +8598,14 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Decisions refusing sickness compensation."""
+  sicknessRefusals: Reading!
+  """Decisions granting sickness compensation."""
+  sicknessApprovals: Reading!
+  """Decisions refusing activity compensation."""
+  activityRefusals: Reading!
+  """Decisions granting activity compensation."""
+  activityApprovals: Reading!
   """Paid sickness and rehabilitation benefits in full-day equivalents."""
   sicknessDays: Reading!
   """People receiving sickness or rehabilitation benefit."""
@@ -8409,6 +8619,16 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Recipients and payments in thousands of SEK by benefit and sex. A person can receive multiple supplements."""
+  introductionBenefits: IntroductionBenefitsChoices
+  """Cases ending during the year and percentage by reason. One person can have several cases."""
+  closedSicknessCases: ClosedSicknessCasesChoices
+  """Decisions and percentage shares by benefit, outcome, decision type and sex. Use the published total across outcomes."""
+  compensationDecisions: CompensationDecisionsChoices
+  """People and decisions by reason for applying, outcome and decision type. A person may have more than one decision."""
+  activityDecisions: ActivityDecisionsChoices
+  """Recipients and payments in thousands of SEK for vehicle purchase, adaptation and related grants. One recipient may have several grants."""
+  vehicleGrants: VehicleGrantsChoices
   """Personal assistance allowances ending during the year by sex and reason."""
   endedAssistance: EndedAssistanceChoices
   """First applications by outcome, age and sex, in counts or percent."""
@@ -8522,6 +8742,14 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Trade in services with EU27 countries, in millions of SEK."""
+  partnerTrade(year: Int!): EuropeanServiceTrade
+  """Imports of all services from EU27 countries, million SEK."""
+  euServiceImports: StatisticalSeries!
+  """Exports of all services to EU27 countries, million SEK."""
+  euServiceExports: StatisticalSeries!
+  """Exports and imports by service and partner, in millions of SEK. Partner groups overlap and include individual countries. Use the published world total."""
+  servicePartners: Measure!
   """Published imports, exports and balance of services in millions of SEK."""
   services(year: Int!): TradeFlows
   """Published imports, exports and balance of goods in millions of SEK."""
@@ -8551,6 +8779,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Imports of all services from EU27 countries, million SEK."""
+  euServiceImports: Reading!
+  """Exports of all services to EU27 countries, million SEK."""
+  euServiceExports: Reading!
   """Total imports of services in millions of SEK."""
   serviceImports: Reading!
   """Total exports of services in millions of SEK."""
@@ -8564,6 +8796,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Exports and imports by service and partner, in millions of SEK. Partner groups overlap and include individual countries. Use the published world total."""
+  servicePartners: ServicePartnersChoices
   """Sales including VAT in millions of SEK by food or drink category and price basis. Organic sales cover food and non-alcoholic drinks only. Subgroups overlap."""
   foodSales: FoodSalesChoices
   """Exports, imports and net services by service item in millions of SEK. Use the reported total across all services."""
@@ -9867,6 +10101,26 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Percentage feeling unsafe outside late at night in their own neighbourhood."""
+  eveningSafety(year: Int!): EveningInsecurity
+  """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
+  menUnsafeOutside: StatisticalSeries!
+  """Percentage of women aged 16 to 84 feeling unsafe outside late at night."""
+  womenUnsafeOutside: StatisticalSeries!
+  """Reported counts by legal category. Legislation and offence definitions change over time."""
+  reportedViolations: Measure!
+  """Offences against adults, by victim sex. Counts and percentage distribution describe reports, not the number of people affected."""
+  reportedMolestation: Measure!
+  """Reported offences against adults by relationship and offence type. Select a relationship total or a specific offence. Sex distribution is a share of reports."""
+  reportedRape: Measure!
+  """Reported offences against adults by location and whether the parties knew each other. Sex distribution is the percentage of reports in each category."""
+  reportedAssault: Measure!
+  """Survey percentages of people aged 16 to 84 reporting sexual offences, including separate lower and upper confidence limits."""
+  sexualVictimisation: Measure!
+  """Percent reporting assault or threats, with confidence limits. Age totals include the individual age bands."""
+  violenceByHousehold: Measure!
+  """Survey percentages and confidence limits by age and sex. Questions cover frequent worry, feeling unsafe outside late at night and changing travel choices. Earlier estimates reflect survey revisions."""
+  safetyPerceptions: Measure!
   """Median emergency response times in minutes."""
   response(year: Int!): EmergencyResponse
   """Perceptions and experiences of crime alongside reported offences."""
@@ -9898,6 +10152,10 @@ type SwedishPublicSafety {
 }
 
 type SwedishPublicSafetyYear {
+  """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
+  menUnsafeOutside: Reading!
+  """Percentage of women aged 16 to 84 feeling unsafe outside late at night."""
+  womenUnsafeOutside: Reading!
   """Median minutes from call to first rescue resource, June to June ending in this year."""
   rescueMinutes: Reading!
   """Median minutes from a priority 1 call to first ambulance response, June to June ending in this year."""
@@ -9907,6 +10165,20 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Reported counts by legal category. Legislation and offence definitions change over time."""
+  reportedViolations: ReportedViolationsChoices
+  """Offences against adults, by victim sex. Counts and percentage distribution describe reports, not the number of people affected."""
+  reportedMolestation: ReportedMolestationChoices
+  """Reported offences against adults by relationship and offence type. Select a relationship total or a specific offence. Sex distribution is a share of reports."""
+  reportedRape: ReportedRapeChoices
+  """Reported offences against adults by location and whether the parties knew each other. Sex distribution is the percentage of reports in each category."""
+  reportedAssault: ReportedAssaultChoices
+  """Survey percentages of people aged 16 to 84 reporting sexual offences, including separate lower and upper confidence limits."""
+  sexualVictimisation: SexualVictimisationChoices
+  """Percent reporting assault or threats, with confidence limits. Age totals include the individual age bands."""
+  violenceByHousehold: ViolenceByHouseholdChoices
+  """Survey percentages and confidence limits by age and sex. Questions cover frequent worry, feeling unsafe outside late at night and changing travel choices. Earlier estimates reflect survey revisions."""
+  safetyPerceptions: SafetyPerceptionsChoices
   """Traffic accidents with a rescue response per thousand residents and workplace accidents per thousand employed. Check the denominator."""
   accidentRates: AccidentRatesChoices
   """Service spending per resident and monthly salaried rescue staff across Sweden."""
@@ -10800,6 +11072,8 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Household consumption by durability. Amounts in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Select the household total to exclude non-profit institutions."""
+  spendingByDurability: Measure!
   """Households alone, in percent. Compare saving rates on the same pension basis."""
   saving(year: Int!): HouseholdSaving
   """Household net saving rate excluding pension reserves in percent."""
@@ -10856,6 +11130,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Household consumption by durability. Amounts in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Select the household total to exclude non-profit institutions."""
+  spendingByDurability: SpendingByDurabilityChoices
   """Annual rates and ratios in percent. Choose households alone or households together with non-profit institutions serving them. Pension reserve treatment differs by measure."""
   householdRatios: HouseholdRatiosChoices
   """Expenditure, price changes and volume changes by purpose. Choose one level of detail. Chain-linked volumes may be non-additive."""
@@ -12820,6 +13096,8 @@ input SwedishInjuryPreventionSelection {
 }
 
 type SwedishMaternalHealth {
+  """Percentage of women asked about exposure to violence during antenatal care across Sweden. This measures screening practice."""
+  violenceScreening: Measure!
   """Cumulative deaths per 1,000 births. The first week is included in the first year."""
   infancy(year: Int!): InfantDeathRates
   """Grade III and IV tears across all vaginal deliveries."""
@@ -12852,6 +13130,8 @@ type SwedishMaternalHealthYear {
 }
 
 input SwedishMaternalHealthSelection {
+  """Percentage of women asked about exposure to violence during antenatal care across Sweden. This measures screening practice."""
+  violenceScreening: ViolenceScreeningChoices
   """Deaths per 1,000 births by household income or parental education. The week, month and year are cumulative windows."""
   infantMortality: InfantMortalityChoices
   """Percentage asked about exposure to violence in maternity care. Screening rates cannot estimate the prevalence of violence."""
@@ -14030,4 +14310,667 @@ type AgreedWeeklyHours {
   women: AnnualFact!
   """Mean contracted weekly hours for employed men aged 20–74."""
   men: AnnualFact!
+}
+
+type SwedishPublicOpinion {
+  """Unweighted survey means and coverage counts across polling houses by publication year. Coverage varies by party."""
+  polling(year: Int!): AnnualPartyPolling
+  """Reports publishing a share for Feminist Initiative during the year."""
+  feministInitiativePolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Feminist Initiative in percent."""
+  feministInitiativeSupport: StatisticalSeries!
+  """Reports publishing a share for Sweden Democrats during the year."""
+  swedenDemocratPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Sweden Democrats in percent."""
+  swedenDemocratSupport: StatisticalSeries!
+  """Reports publishing a share for Green Party during the year."""
+  greenPartyPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Green Party in percent."""
+  greenPartySupport: StatisticalSeries!
+  """Reports publishing a share for Left Party during the year."""
+  leftPartyPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Left Party in percent."""
+  leftPartySupport: StatisticalSeries!
+  """Reports publishing a share for Christian Democrats during the year."""
+  christianDemocratPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Christian Democrats in percent."""
+  christianDemocratSupport: StatisticalSeries!
+  """Reports publishing a share for Centre Party during the year."""
+  centrePartyPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Centre Party in percent."""
+  centrePartySupport: StatisticalSeries!
+  """Reports publishing a share for Liberals during the year."""
+  liberalPolls: StatisticalSeries!
+  """Unweighted annual mean of reported shares for Liberals in percent."""
+  liberalSupport: StatisticalSeries!
+  """Reports publishing a Moderate share during the year."""
+  moderatePolls: StatisticalSeries!
+  """Unweighted annual mean of reported Moderate shares in percent."""
+  moderateSupport: StatisticalSeries!
+  """Reports publishing a Social Democrat share during the year."""
+  socialDemocratPolls: StatisticalSeries!
+  """Unweighted annual mean of reported Social Democrat shares in percent."""
+  socialDemocratSupport: StatisticalSeries!
+  """Unweighted mean of reported percentages by publication year, party and polling house. Reports count only polls with a value for that party. Includes election-day surveys. Coverage varies and results do not predict elections."""
+  partySupport: Measure!
+}
+
+type SwedishPublicOpinionYear {
+  """Reports publishing a share for Feminist Initiative during the year."""
+  feministInitiativePolls: Reading!
+  """Unweighted annual mean of reported shares for Feminist Initiative in percent."""
+  feministInitiativeSupport: Reading!
+  """Reports publishing a share for Sweden Democrats during the year."""
+  swedenDemocratPolls: Reading!
+  """Unweighted annual mean of reported shares for Sweden Democrats in percent."""
+  swedenDemocratSupport: Reading!
+  """Reports publishing a share for Green Party during the year."""
+  greenPartyPolls: Reading!
+  """Unweighted annual mean of reported shares for Green Party in percent."""
+  greenPartySupport: Reading!
+  """Reports publishing a share for Left Party during the year."""
+  leftPartyPolls: Reading!
+  """Unweighted annual mean of reported shares for Left Party in percent."""
+  leftPartySupport: Reading!
+  """Reports publishing a share for Christian Democrats during the year."""
+  christianDemocratPolls: Reading!
+  """Unweighted annual mean of reported shares for Christian Democrats in percent."""
+  christianDemocratSupport: Reading!
+  """Reports publishing a share for Centre Party during the year."""
+  centrePartyPolls: Reading!
+  """Unweighted annual mean of reported shares for Centre Party in percent."""
+  centrePartySupport: Reading!
+  """Reports publishing a share for Liberals during the year."""
+  liberalPolls: Reading!
+  """Unweighted annual mean of reported shares for Liberals in percent."""
+  liberalSupport: Reading!
+  """Reports publishing a Moderate share during the year."""
+  moderatePolls: Reading!
+  """Unweighted annual mean of reported Moderate shares in percent."""
+  moderateSupport: Reading!
+  """Reports publishing a Social Democrat share during the year."""
+  socialDemocratPolls: Reading!
+  """Unweighted annual mean of reported Social Democrat shares in percent."""
+  socialDemocratSupport: Reading!
+}
+
+input SwedishPublicOpinionSelection {
+  """Unweighted mean of reported percentages by publication year, party and polling house. Reports count only polls with a value for that party. Includes election-day surveys. Coverage varies and results do not predict elections."""
+  partySupport: PartySupportChoices
+}
+
+type SwedishPropertyMarket {
+  """Farm sales across all development categories. The maximum qualifying price rose in 2020."""
+  farmland(year: Int!): FarmTransactions
+  """Sales of tenant-owned apartments and permanent houses in Sweden."""
+  homeSales(year: Int!): ResidentialTransactions
+  """Mean sale price of agricultural properties in thousands of SEK."""
+  meanFarmPrice: StatisticalSeries!
+  """Sales of agricultural properties with or without buildings."""
+  farmsSold: StatisticalSeries!
+  """Mean purchase price for permanent houses excluding leaseholds in thousands of SEK."""
+  meanHousePrice: StatisticalSeries!
+  """Sales of permanent one- and two-dwelling homes excluding leaseholds."""
+  permanentHomesSold: StatisticalSeries!
+  """Mean sale price for tenant-owned apartments in thousands of SEK."""
+  meanApartmentPrice: StatisticalSeries!
+  """Median sale price for tenant-owned apartments in thousands of SEK."""
+  medianApartmentPrice: StatisticalSeries!
+  """Sales of tenant-owned apartments."""
+  apartmentsSold: StatisticalSeries!
+  """Sales by forestry value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmForestShare: Measure!
+  """Sales by agricultural value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmAgricultureShare: Measure!
+  """Sales by development, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmBuildings: Measure!
+  """Sales by property type and acquisition month within each year. Prices and assessments are means in thousands of SEK. Ratios are unweighted. Select Full year for annual figures."""
+  propertyAcquisitions: Measure!
+  """Transactions, mean prices and assessed values in thousands of SEK, and unweighted price ratios. Residential rental buildings can include commercial premises."""
+  businessPropertySales: Measure!
+  """National price index for permanent one- and two-dwelling homes with 1990 equal to 100."""
+  permanentHomeIndex: Measure!
+  """Sales, mean purchase and assessed values in thousands of SEK, and unweighted price ratios. Permanent homes exclude leaseholds."""
+  houseSales: Measure!
+  """Sales of tenant-owned apartments and their mean and median prices in thousands of SEK."""
+  apartmentSales: Measure!
+}
+
+type SwedishPropertyMarketYear {
+  """Mean sale price of agricultural properties in thousands of SEK."""
+  meanFarmPrice: Reading!
+  """Sales of agricultural properties with or without buildings."""
+  farmsSold: Reading!
+  """Mean purchase price for permanent houses excluding leaseholds in thousands of SEK."""
+  meanHousePrice: Reading!
+  """Sales of permanent one- and two-dwelling homes excluding leaseholds."""
+  permanentHomesSold: Reading!
+  """Mean sale price for tenant-owned apartments in thousands of SEK."""
+  meanApartmentPrice: Reading!
+  """Median sale price for tenant-owned apartments in thousands of SEK."""
+  medianApartmentPrice: Reading!
+  """Sales of tenant-owned apartments."""
+  apartmentsSold: Reading!
+}
+
+input SwedishPropertyMarketSelection {
+  """Sales by forestry value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmForestShare: FarmForestShareChoices
+  """Sales by agricultural value share, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmAgricultureShare: FarmAgricultureShareChoices
+  """Sales by development, mean prices and assessments in thousands of SEK and unweighted price ratios. The price ceiling rose from 10 to 30 million SEK in 2020."""
+  farmBuildings: FarmBuildingsChoices
+  """Sales by property type and acquisition month within each year. Prices and assessments are means in thousands of SEK. Ratios are unweighted. Select Full year for annual figures."""
+  propertyAcquisitions: PropertyAcquisitionsChoices
+  """Transactions, mean prices and assessed values in thousands of SEK, and unweighted price ratios. Residential rental buildings can include commercial premises."""
+  businessPropertySales: BusinessPropertySalesChoices
+  """National price index for permanent one- and two-dwelling homes with 1990 equal to 100."""
+  permanentHomeIndex: PermanentHomeIndexChoices
+  """Sales, mean purchase and assessed values in thousands of SEK, and unweighted price ratios. Permanent homes exclude leaseholds."""
+  houseSales: HouseSalesChoices
+  """Sales of tenant-owned apartments and their mean and median prices in thousands of SEK."""
+  apartmentSales: ApartmentSalesChoices
+}
+
+type SwedishNonLifeInsurance {
+  """Nationwide non-life insurers in millions of SEK. Excludes local insurers. Expenses retain their published sign."""
+  operations(year: Int!): NonLifeOperations
+  """Claims incurred after reinsurance for nationwide non-life insurers, million SEK."""
+  incurredClaims: StatisticalSeries!
+  """Premium income after reinsurance for nationwide non-life insurers, million SEK."""
+  earnedPremiums: StatisticalSeries!
+  """Annual results in millions of SEK by contract for insurers with assets above one billion SEK. Contract totals contain subcategories."""
+  insurerContracts: Measure!
+  """Income statement and balance sheet items in millions of SEK for nationwide and larger local non-life insurers. Use reported totals."""
+  insurerAccounts: Measure!
+}
+
+type SwedishNonLifeInsuranceYear {
+  """Claims incurred after reinsurance for nationwide non-life insurers, million SEK."""
+  incurredClaims: Reading!
+  """Premium income after reinsurance for nationwide non-life insurers, million SEK."""
+  earnedPremiums: Reading!
+}
+
+input SwedishNonLifeInsuranceSelection {
+  """Annual results in millions of SEK by contract for insurers with assets above one billion SEK. Contract totals contain subcategories."""
+  insurerContracts: InsurerContractsChoices
+  """Income statement and balance sheet items in millions of SEK for nationwide and larger local non-life insurers. Use reported totals."""
+  insurerAccounts: InsurerAccountsChoices
+}
+
+type SwedishPersonalAssistance {
+  """New awards during the year across all needs and groups."""
+  firstAwards(year: Int!): FirstAssistanceAwards
+  """People entitled to state assistance allowance in December and their mean weekly hours."""
+  coverage(year: Int!): DecemberAssistance
+  """Mean weekly hours across all needs for first awards."""
+  firstAwardHours: StatisticalSeries!
+  """First awards of personal assistance allowance during the year."""
+  firstAssistanceAwards: StatisticalSeries!
+  """Mean weekly hours of personal assistance per recipient in December."""
+  assistanceWeeklyHours: StatisticalSeries!
+  """People entitled to personal assistance allowance in December."""
+  assistanceRecipientsDecember: StatisticalSeries!
+  """First awards and mean weekly hours by personal need and statutory eligibility group. Basic needs are a subset of all needs. A person can have several needs."""
+  assistanceNeeds: Measure!
+  """December recipients and mean weekly hours by age, sex and type of organisation providing assistance. Use the published total across providers."""
+  assistanceProviders: Measure!
+  """Recipients and mean weekly hours of personal assistance in December. A person receiving support only earlier in the year falls outside this snapshot."""
+  assistanceCoverage: Measure!
+}
+
+type SwedishPersonalAssistanceYear {
+  """Mean weekly hours across all needs for first awards."""
+  firstAwardHours: Reading!
+  """First awards of personal assistance allowance during the year."""
+  firstAssistanceAwards: Reading!
+  """Mean weekly hours of personal assistance per recipient in December."""
+  assistanceWeeklyHours: Reading!
+  """People entitled to personal assistance allowance in December."""
+  assistanceRecipientsDecember: Reading!
+}
+
+input SwedishPersonalAssistanceSelection {
+  """First awards and mean weekly hours by personal need and statutory eligibility group. Basic needs are a subset of all needs. A person can have several needs."""
+  assistanceNeeds: AssistanceNeedsChoices
+  """December recipients and mean weekly hours by age, sex and type of organisation providing assistance. Use the published total across providers."""
+  assistanceProviders: AssistanceProvidersChoices
+  """Recipients and mean weekly hours of personal assistance in December. A person receiving support only earlier in the year falls outside this snapshot."""
+  assistanceCoverage: AssistanceCoverageChoices
+}
+
+type SwedishCareAbroad {
+  """Recipients of Swedish reimbursement for treatment planned abroad. A person can occur in both categories."""
+  reimbursements(year: Int!): PlannedCareReimbursements
+  """Payments for planned dental care abroad in thousands of SEK."""
+  dentalPaymentsAbroad: StatisticalSeries!
+  """Recipients of reimbursement for planned dental care abroad."""
+  dentalCareAbroad: StatisticalSeries!
+  """Payments for planned medical treatment abroad in thousands of SEK."""
+  medicalPaymentsAbroad: StatisticalSeries!
+  """Recipients of reimbursement for planned medical care abroad."""
+  medicalCareAbroad: StatisticalSeries!
+  """Recipients and payments in thousands of SEK for planned medical care abroad by sex and destination. Use the published total across destinations."""
+  medicalReimbursements: Measure!
+  """Recipients and payments in thousands of SEK for planned dental care abroad by sex and destination. Use the published total across destinations."""
+  dentalReimbursements: Measure!
+}
+
+type SwedishCareAbroadYear {
+  """Payments for planned dental care abroad in thousands of SEK."""
+  dentalPaymentsAbroad: Reading!
+  """Recipients of reimbursement for planned dental care abroad."""
+  dentalCareAbroad: Reading!
+  """Payments for planned medical treatment abroad in thousands of SEK."""
+  medicalPaymentsAbroad: Reading!
+  """Recipients of reimbursement for planned medical care abroad."""
+  medicalCareAbroad: Reading!
+}
+
+input SwedishCareAbroadSelection {
+  """Recipients and payments in thousands of SEK for planned medical care abroad by sex and destination. Use the published total across destinations."""
+  medicalReimbursements: MedicalReimbursementsChoices
+  """Recipients and payments in thousands of SEK for planned dental care abroad by sex and destination. Use the published total across destinations."""
+  dentalReimbursements: DentalReimbursementsChoices
+}
+
+"""Choose exact labels from partySupport.classifications. Omit a choice to browse."""
+input PartySupportChoices {
+  pollingHouse: String
+  party: String
+  statistic: String
+}
+
+"""Choose exact labels from assistanceCoverage.classifications. Omit a choice to browse."""
+input AssistanceCoverageChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from assistanceProviders.classifications. Omit a choice to browse."""
+input AssistanceProvidersChoices {
+  sex: String
+  age: String
+  providerType: String
+  statistic: String
+}
+
+"""Choose exact labels from assistanceNeeds.classifications. Omit a choice to browse."""
+input AssistanceNeedsChoices {
+  sex: String
+  need: String
+  eligibilityGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from dentalReimbursements.classifications. Omit a choice to browse."""
+input DentalReimbursementsChoices {
+  sex: String
+  destination: String
+  statistic: String
+}
+
+"""Choose exact labels from medicalReimbursements.classifications. Omit a choice to browse."""
+input MedicalReimbursementsChoices {
+  sex: String
+  destination: String
+  statistic: String
+}
+
+"""Choose exact labels from vehicleGrants.classifications. Omit a choice to browse."""
+input VehicleGrantsChoices {
+  sex: String
+  grant: String
+  statistic: String
+}
+
+"""Choose exact labels from activityDecisions.classifications. Omit a choice to browse."""
+input ActivityDecisionsChoices {
+  sex: String
+  reason: String
+  outcome: String
+  decisionType: String
+  statistic: String
+}
+
+"""Choose exact labels from compensationDecisions.classifications. Omit a choice to browse."""
+input CompensationDecisionsChoices {
+  sex: String
+  benefit: String
+  outcome: String
+  decisionType: String
+  statistic: String
+}
+
+"""Choose exact labels from closedSicknessCases.classifications. Omit a choice to browse."""
+input ClosedSicknessCasesChoices {
+  sex: String
+  age: String
+  reason: String
+  statistic: String
+}
+
+"""Choose exact labels from introductionBenefits.classifications. Omit a choice to browse."""
+input IntroductionBenefitsChoices {
+  sex: String
+  benefit: String
+  statistic: String
+}
+
+"""Choose exact labels from insurerAccounts.classifications. Omit a choice to browse."""
+input InsurerAccountsChoices {
+  account: String
+  insurerType: String
+}
+
+"""Choose exact labels from insurerContracts.classifications. Omit a choice to browse."""
+input InsurerContractsChoices {
+  account: String
+  insurerType: String
+  contract: String
+}
+
+"""Choose exact labels from spendingByDurability.classifications. Omit a choice to browse."""
+input SpendingByDurabilityChoices {
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from servicePartners.classifications. Omit a choice to browse."""
+input ServicePartnersChoices {
+  flow: String
+  service: String
+  partner: String
+}
+
+"""Choose exact labels from apartmentSales.classifications. Omit a choice to browse."""
+input ApartmentSalesChoices {
+  statistic: String
+}
+
+"""Choose exact labels from houseSales.classifications. Omit a choice to browse."""
+input HouseSalesChoices {
+  home: String
+  statistic: String
+}
+
+"""Choose exact labels from permanentHomeIndex.classifications. Omit a choice to browse."""
+input PermanentHomeIndexChoices {
+  statistic: String
+}
+
+"""Choose exact labels from businessPropertySales.classifications. Omit a choice to browse."""
+input BusinessPropertySalesChoices {
+  property: String
+  statistic: String
+}
+
+"""Choose exact labels from propertyAcquisitions.classifications. Omit a choice to browse."""
+input PropertyAcquisitionsChoices {
+  month: String
+  property: String
+  statistic: String
+}
+
+"""Choose exact labels from farmBuildings.classifications. Omit a choice to browse."""
+input FarmBuildingsChoices {
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from farmAgricultureShare.classifications. Omit a choice to browse."""
+input FarmAgricultureShareChoices {
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from farmForestShare.classifications. Omit a choice to browse."""
+input FarmForestShareChoices {
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from newHousePrices.classifications. Omit a choice to browse."""
+input NewHousePricesChoices {
+  basis: String
+  priceType: String
+  statistic: String
+}
+
+"""Choose exact labels from newHouseTenure.classifications. Omit a choice to browse."""
+input NewHouseTenureChoices {
+  basis: String
+  tenure: String
+  priceType: String
+  statistic: String
+}
+
+"""Choose exact labels from newHouseDevelopers.classifications. Omit a choice to browse."""
+input NewHouseDevelopersChoices {
+  basis: String
+  developer: String
+  priceType: String
+  statistic: String
+}
+
+"""Choose exact labels from violenceScreening.classifications. Omit a choice to browse."""
+input ViolenceScreeningChoices {
+  statistic: String
+}
+
+"""Choose exact labels from safetyPerceptions.classifications. Omit a choice to browse."""
+input SafetyPerceptionsChoices {
+  situation: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from violenceByHousehold.classifications. Omit a choice to browse."""
+input ViolenceByHouseholdChoices {
+  experience: String
+  household: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sexualVictimisation.classifications. Omit a choice to browse."""
+input SexualVictimisationChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedAssault.classifications. Omit a choice to browse."""
+input ReportedAssaultChoices {
+  circumstances: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedRape.classifications. Omit a choice to browse."""
+input ReportedRapeChoices {
+  circumstances: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedMolestation.classifications. Omit a choice to browse."""
+input ReportedMolestationChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedViolations.classifications. Omit a choice to browse."""
+input ReportedViolationsChoices {
+  offence: String
+}
+
+"""Choose exact labels from securityGovernance.classifications. Omit a choice to browse."""
+input SecurityGovernanceChoices {
+  practice: String
+  businessGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from securityProviders.classifications. Omit a choice to browse."""
+input SecurityProvidersChoices {
+  category: String
+  businessGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from securityMeasures.classifications. Omit a choice to browse."""
+input SecurityMeasuresChoices {
+  category: String
+  businessGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from securityDisruptions.classifications. Omit a choice to browse."""
+input SecurityDisruptionsChoices {
+  category: String
+  businessGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from energySavingTechnology.classifications. Omit a choice to browse."""
+input EnergySavingTechnologyChoices {
+  action: String
+  businessGroup: String
+  statistic: String
+}
+
+type AnnualPartyPolling {
+  """Unweighted annual mean of reported Social Democrat shares in percent."""
+  socialDemocrats: AnnualFact!
+  """Reports publishing a Social Democrat share during the year."""
+  socialDemocratReports: AnnualFact!
+  """Unweighted annual mean of reported Moderate shares in percent."""
+  moderates: AnnualFact!
+  """Reports publishing a Moderate share during the year."""
+  moderateReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Liberals in percent."""
+  liberals: AnnualFact!
+  """Reports publishing a share for Liberals during the year."""
+  liberalReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Centre Party in percent."""
+  centreParty: AnnualFact!
+  """Reports publishing a share for Centre Party during the year."""
+  centrePartyReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Christian Democrats in percent."""
+  christianDemocrats: AnnualFact!
+  """Reports publishing a share for Christian Democrats during the year."""
+  christianDemocratReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Left Party in percent."""
+  leftParty: AnnualFact!
+  """Reports publishing a share for Left Party during the year."""
+  leftPartyReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Green Party in percent."""
+  greenParty: AnnualFact!
+  """Reports publishing a share for Green Party during the year."""
+  greenPartyReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Sweden Democrats in percent."""
+  swedenDemocrats: AnnualFact!
+  """Reports publishing a share for Sweden Democrats during the year."""
+  swedenDemocratReports: AnnualFact!
+  """Unweighted annual mean of reported shares for Feminist Initiative in percent."""
+  feministInitiative: AnnualFact!
+  """Reports publishing a share for Feminist Initiative during the year."""
+  feministInitiativeReports: AnnualFact!
+}
+
+type DecemberAssistance {
+  """People entitled to personal assistance allowance in December."""
+  recipients: AnnualFact!
+  """Mean weekly hours of personal assistance per recipient in December."""
+  weeklyHours: AnnualFact!
+}
+
+type FirstAssistanceAwards {
+  """First awards of personal assistance allowance during the year."""
+  awards: AnnualFact!
+  """Mean weekly hours across all needs for first awards."""
+  weeklyHours: AnnualFact!
+}
+
+type PlannedCareReimbursements {
+  """Recipients of reimbursement for planned medical care abroad."""
+  medicalRecipients: AnnualFact!
+  """Payments for planned medical treatment abroad in thousands of SEK."""
+  medicalPayments: AnnualFact!
+  """Recipients of reimbursement for planned dental care abroad."""
+  dentalRecipients: AnnualFact!
+  """Payments for planned dental care abroad in thousands of SEK."""
+  dentalPayments: AnnualFact!
+}
+
+type WorkCapacityDecisions {
+  """Decisions granting activity compensation."""
+  activityGranted: AnnualFact!
+  """Decisions refusing activity compensation."""
+  activityRefused: AnnualFact!
+  """Decisions granting sickness compensation."""
+  sicknessGranted: AnnualFact!
+  """Decisions refusing sickness compensation."""
+  sicknessRefused: AnnualFact!
+}
+
+type NonLifeOperations {
+  """Premium income after reinsurance for nationwide non-life insurers, million SEK."""
+  premiums: AnnualFact!
+  """Claims incurred after reinsurance for nationwide non-life insurers, million SEK."""
+  claims: AnnualFact!
+}
+
+type EuropeanServiceTrade {
+  """Exports of all services to EU27 countries, million SEK."""
+  exports: AnnualFact!
+  """Imports of all services from EU27 countries, million SEK."""
+  imports: AnnualFact!
+}
+
+type ResidentialTransactions {
+  """Sales of tenant-owned apartments."""
+  apartments: AnnualFact!
+  """Median sale price for tenant-owned apartments in thousands of SEK."""
+  medianApartmentPrice: AnnualFact!
+  """Mean sale price for tenant-owned apartments in thousands of SEK."""
+  meanApartmentPrice: AnnualFact!
+  """Sales of permanent one- and two-dwelling homes excluding leaseholds."""
+  houses: AnnualFact!
+  """Mean purchase price for permanent houses excluding leaseholds in thousands of SEK."""
+  meanHousePrice: AnnualFact!
+}
+
+type FarmTransactions {
+  """Sales of agricultural properties with or without buildings."""
+  sales: AnnualFact!
+  """Mean sale price of agricultural properties in thousands of SEK."""
+  meanPrice: AnnualFact!
+}
+
+type GroupHousePrices {
+  """Gross land price in SEK per square metre of living area."""
+  land: AnnualFact!
+  """Gross building price in SEK per square metre of living area."""
+  building: AnnualFact!
+  """Gross production price in SEK per square metre of living area."""
+  total: AnnualFact!
+}
+
+type EveningInsecurity {
+  """Percentage of women aged 16 to 84 feeling unsafe outside late at night."""
+  women: AnnualFact!
+  """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
+  men: AnnualFact!
+}
+
+type EnterpriseSecurityPolicies {
+  """Percentage of enterprises with documented information security policies or procedures."""
+  documented: AnnualFact!
+  """Percentage of enterprises insured against digital security incidents."""
+  insured: AnnualFact!
 }

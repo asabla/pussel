@@ -1,0 +1,20 @@
+query ServicePartners {
+  sweden {
+    compare(
+      fromYear: 2021
+      toYear: 2025
+      series: [
+        { commerce: { servicePartners: {
+          flow: "Export", service: "All services", partner: "Germany"
+        } } }
+        { commerce: { servicePartners: {
+          flow: "Import", service: "All services", partner: "Germany"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -4,12 +4,35 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| What does an average hide? | [Apartment prices](#compare-prices-and-counts) · [Polling coverage](#check-how-many-polls-reported-a-party-share) |
+| What did Sweden trade with Germany? | [Services by partner](#compare-services-trade-by-partner) |
 | How much does Sweden invest abroad? | [Investment by country](#compare-investment-between-sweden-and-germany) |
 | What do these counts represent? | [Primary care, child seats and casework](#check-what-a-count-represents) · [Study and work](#compare-study-and-work) |
 | What pressures affect the environment? | [Household footprints](#compare-emissions-from-household-spending) · [Marine wildlife](#check-animal-monitoring-records) · [Industrial water](#compare-industrial-water-use-and-employment) |
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare prices and counts
+
+Run [PropertyAndCare](../../examples/PropertyAndCare.graphql). In 2025 the median price across 102,062 tenant-owned apartment sales was 2,295 thousand SEK. The mean was 2,888 thousand SEK. To track the typical transaction over time, change the year and compare the medians. A change in the mix of apartments sold can also move the median.
+
+The same query shows how the time period changes the meaning of a count. In December 2025, 13,547 people received personal assistance allowance. During 2025 there were 781 first awards. Dividing first awards by December recipients would mix two different populations.
+
+## Check how many polls reported a party share
+
+1. Run [PartyPreferences](../../examples/PartyPreferences.graphql). The Swedish search term `opinionsmätningar` finds the polling measure. The series search selects the Green Party.
+2. Read both results for 2025. The 71 reports that included a share for the party averaged 5.6586%. The count tells you how many reports contributed to the average. Sample sizes vary by survey.
+3. Replace `miljöpartiet` with `feministiskt initiativ`. Check the year before comparing. The latest average is 0.35% from just two reports in 2022.
+4. To restrict the calculation to one house, get the available names from `partySupport.classifications(dimension: "Polling house")` and replace `All houses` with a name.
+
+Read [how Pussel calculates the mean](../reference/coverage.md#public-opinion) before interpreting a trend.
+
+## Compare services trade by partner
+
+Run [ServicePartners](../../examples/ServicePartners.graphql). In 2025 Sweden exported services worth 95,937 million SEK to Germany and imported 104,701 million SEK. Subtract imports from exports to obtain a balance of −8,764 million SEK.
+
+Change the partner in both selectors to compare another market. Select `Travel` in both service fields to focus on travel. Use the published total for a whole region because the partner list includes both countries and regions.
 
 ## Compare investment between Sweden and Germany
 

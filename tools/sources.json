@@ -43795,5 +43795,1449 @@
       "0000072L": "percent",
       "0000072M": "percentage points"
     }
+  },
+  "SwedishPolls-support": {
+    "provider": "SwedishPolls",
+    "topic": "Public opinion",
+    "publisher": null,
+    "url": "https://raw.githubusercontent.com/MansMeg/SwedishPolls/master/Data/Polls.csv",
+    "portalUri": "https://github.com/MansMeg/SwedishPolls",
+    "title": "Svenska Opinionsundersökningar",
+    "method": "Unweighted mean of nonmissing party shares by publication year and polling house, rounded to four decimal places. Each report counts once per reported party.",
+    "notes": [
+      "SwedishPolls archive. The portal omits the publisher. House names follow the archive grouping across company name changes.",
+      "Includes election-day surveys. Coverage varies over time, especially before 2000. Reports may share respondents. These summaries do not estimate results or forecast elections."
+    ],
+    "layout": {
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "header": [
+        "PublYearMonth",
+        "Company",
+        "M",
+        "L",
+        "C",
+        "KD",
+        "S",
+        "V",
+        "MP",
+        "SD",
+        "FI",
+        "Uncertain",
+        "n",
+        "PublDate",
+        "collectPeriodFrom",
+        "collectPeriodTo",
+        "approxPeriod",
+        "house"
+      ],
+      "houses": [
+        "Demoskop",
+        "Gallup",
+        "Indikator",
+        "Infostat",
+        "Inizio",
+        "Ipsos",
+        "Novus",
+        "SCB",
+        "SVT",
+        "Sentio",
+        "Sifo",
+        "Skop",
+        "TV4",
+        "United Minds",
+        "YouGov"
+      ],
+      "parties": {
+        "M": "Moderates",
+        "L": "Liberals",
+        "C": "Centre Party",
+        "KD": "Christian Democrats",
+        "S": "Social Democrats",
+        "V": "Left Party",
+        "MP": "Green Party",
+        "SD": "Sweden Democrats",
+        "FI": "Feminist Initiative"
+      }
+    }
+  },
+  "FK-assistance-december": {
+    "provider": "FK",
+    "topic": "Personal assistance",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-mottagare/ASEAntalMottagareTimmarDecKon.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-mottagare/meta.json",
+    "title": "Antal personer som fått assistansersättning från och med 1994",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Recipients and mean weekly hours in December of each year.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        }
+      },
+      "fixed": {
+        "manad": "12"
+      },
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "timmar": [
+          "Mean weekly hours",
+          "hours per week"
+        ]
+      }
+    }
+  },
+  "FK-assistance-awards": {
+    "provider": "FK",
+    "topic": "Personal assistance",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-grundbehov/ASEGrundbehovPersonkrets.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-grundbehov/meta.json",
+    "title": "Antal förstagångsbeviljanden av assistansersättning efter typ av behov",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Needs overlap. Use All needs for first awards across all basic and other personal needs.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "behov_kod": {
+          "0": "All needs",
+          "1": "All basic needs",
+          "2": "Personal hygiene",
+          "3": "Dressing",
+          "4": "Meals",
+          "5": "Communication",
+          "6": "Other help requiring detailed knowledge",
+          "7": "Breathing",
+          "8": "Tube feeding",
+          "9": "Preventing harm related to mental disability",
+          "10": "Ongoing support for a medical condition"
+        },
+        "personkrets_kod": {
+          "ALL": "All",
+          "0": "Unknown",
+          "1": "Group 1",
+          "2": "Group 2",
+          "3": "Group 3"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "First awards",
+          "count"
+        ],
+        "timmar": [
+          "Mean weekly hours",
+          "hours per week"
+        ]
+      }
+    }
+  },
+  "FK-activity-decisions": {
+    "provider": "FK",
+    "topic": "Income support",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sa-beslut-anskanlae/SAbeslutArAnskanlAE.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sa-beslut-anskanlae/meta.json",
+    "title": "Antal beviljanden och avslag av aktivitetsersättning efter ansökningsanledning",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "ansokning_kod": {
+          "001": "Reduced work capacity",
+          "002": "Extended schooling",
+          "ALL": "All"
+        },
+        "beslut": {
+          "Avslag": "Refused",
+          "Bifall": "Granted"
+        },
+        "beslut_typ": {
+          "ALL": "All",
+          "Ater": "Recurring",
+          "Forl": "Extension",
+          "Forst": "First"
+        }
+      },
+      "fixed": {
+        "lan": "ALL"
+      },
+      "measures": {
+        "antal_beslut": [
+          "Decisions",
+          "count"
+        ],
+        "antal_pers": [
+          "People",
+          "persons"
+        ]
+      }
+    }
+  },
+  "FK-vehicle": {
+    "provider": "FK",
+    "topic": "Income support",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/bil-mottagare-lan/BILAntalMottagareBeloppBityp.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/bil-mottagare-lan/meta.json",
+    "title": "Antal personer som har fått bilstöd",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "bidragstyp_kod": {
+          "1": "Basic grant",
+          "2": "Purchase grant",
+          "3": "Adaptation grant",
+          "6": "Other",
+          "8": "Supplement for later adaptation",
+          "9": "Supplement for specially suitable car",
+          "10": "Equipment supplement"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "belopp": [
+          "Payments",
+          "SEK thousand"
+        ]
+      }
+    }
+  },
+  "FK-establishment": {
+    "provider": "FK",
+    "topic": "Income support",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/eta-mottagare-belopp/ASUEEETAAntalBeloppDelforman.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/eta-mottagare-belopp/meta.json",
+    "title": "Antal personer som har fått etableringsersättning",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "delforman_kod": {
+          "ALL": "All",
+          "BOE": "Housing allowance",
+          "ETE": "Introduction benefit",
+          "ETT": "Introduction supplement"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "belopp": [
+          "Payments",
+          "SEK thousand"
+        ]
+      }
+    }
+  },
+  "FK-assistance-organisation": {
+    "provider": "FK",
+    "topic": "Personal assistance",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-mottagare-atyp/ASEAntalMottagareTimmarAtypAld.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ase-mottagare-atyp/meta.json",
+    "title": "Antal personer som fått assistansersättning från och med 2013",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "December observations only. The publication breaks down recipients and weekly hours by age and provider type.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "aldersklass_kod": {
+          "ALL": "All",
+          "14": "0–14",
+          "19": "15–19",
+          "24": "20–24",
+          "29": "25–29",
+          "34": "30–34",
+          "39": "35–39",
+          "44": "40–44",
+          "49": "45–49",
+          "54": "50–54",
+          "59": "55–59",
+          "64": "60–64",
+          "65": "65+"
+        },
+        "anordnartyp_kod": {
+          "ALL": "All",
+          "1": "Municipality",
+          "2": "User cooperative",
+          "3": "Other service organisation",
+          "4": "Self-managed"
+        }
+      },
+      "fixed": {
+        "manad": "12"
+      },
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "timmar": [
+          "Mean weekly hours",
+          "hours per week"
+        ]
+      }
+    }
+  },
+  "FK-compensation-decisions": {
+    "provider": "FK",
+    "topic": "Income support",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sa-beslut-ar/SAbeslutarlan.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sa-beslut-ar/meta.json",
+    "title": "Antal och andel beviljanden och avslag av aktivitetsersättning och sjukersättning",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "delforman": {
+          "A": "Activity compensation",
+          "S": "Sickness compensation"
+        },
+        "beslut": {
+          "ALL": "All",
+          "Avslag": "Refused",
+          "Bifall": "Granted"
+        },
+        "beslut_typ": {
+          "ALL": "All",
+          "Ater": "Recurring",
+          "Forst": "First"
+        }
+      },
+      "fixed": {
+        "lan": "ALL"
+      },
+      "measures": {
+        "antal": [
+          "Decisions",
+          "count"
+        ],
+        "andel": [
+          "Share",
+          "percent"
+        ]
+      }
+    }
+  },
+  "FK-closed-sickness": {
+    "provider": "FK",
+    "topic": "Income support",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-avslutade-anledning/SJPAvslutadeAvslutsanledningALDER.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-avslutade-anledning/meta.json",
+    "title": "Avslutade sjukfall efter avslutsanledning",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Cases ending during the year. A person can have multiple cases.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "alder_kod": {
+          "ALL": "All",
+          "-29": "Up to 29",
+          "30-39": "30–39",
+          "40-49": "40–49",
+          "50-59": "50–59",
+          "60-64": "60–64",
+          "65-": "65+"
+        },
+        "avslutsgrupp": {
+          "ALL": "All",
+          "annan_forman": "Another benefit",
+          "arbetsfor": "Fit for work",
+          "avslag": "Refusal",
+          "ovriga_avslut": "Other"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "Cases",
+          "count"
+        ],
+        "andel": [
+          "Share",
+          "percent"
+        ]
+      }
+    }
+  },
+  "FK-dental-abroad": {
+    "provider": "FK",
+    "topic": "Care abroad",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/iv-planerad-tandvard/TIVplaneradkon.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/iv-planerad-tandvard/meta.json",
+    "title": "Antal personer som har fått ersättning för planerad tandvård utomlands",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "vardlandgrupp_kod": {
+          "ALL": "All",
+          "ES": "Spain",
+          "FI": "Finland",
+          "OE": "Other Europe",
+          "PL": "Poland"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "belopp": [
+          "Payments",
+          "SEK thousand"
+        ]
+      }
+    }
+  },
+  "FK-care-abroad": {
+    "provider": "FK",
+    "topic": "Care abroad",
+    "publisher": "Försäkringskassan",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/iv-planerad/IVplaneradvardland.json",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/iv-planerad/meta.json",
+    "title": "Antal personer som har fått ersättning för planerad vård utomlands",
+    "method": "Published national figures by year. Suppressed cells have no numeric value.",
+    "notes": [
+      "Use the published total when available. People may appear in several categories.",
+      "Försäkringskassan. Adapted for Pussel with English classifications and selected annual cells. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "vardland_kod": {
+          "ALL": "All",
+          "AF": "Afghanistan",
+          "AL": "Albania",
+          "BE": "Belgium",
+          "BG": "Bulgaria",
+          "CY": "Cyprus",
+          "DK": "Denmark",
+          "DJ": "Djibouti",
+          "EE": "Estonia",
+          "ET": "Ethiopia",
+          "FK": "Falkland Islands",
+          "FI": "Finland",
+          "FR": "France",
+          "AE": "United Arab Emirates",
+          "GR": "Greece",
+          "IE": "Ireland",
+          "IS": "Iceland",
+          "IT": "Italy",
+          "HR": "Croatia",
+          "LV": "Latvia",
+          "LI": "Liechtenstein",
+          "LT": "Lithuania",
+          "LU": "Luxembourg",
+          "MT": "Malta",
+          "NL": "Netherlands",
+          "NO": "Norway",
+          "PL": "Poland",
+          "PT": "Portugal",
+          "RO": "Romania",
+          "CH": "Switzerland",
+          "SK": "Slovakia",
+          "SI": "Slovenia",
+          "UM": "United States Minor Outlying Islands",
+          "SO": "Somalia",
+          "ES": "Spain",
+          "LK": "Sri Lanka",
+          "GB": "United Kingdom",
+          "CZ": "Czechia",
+          "DE": "Germany",
+          "HU": "Hungary",
+          "AT": "Austria",
+          "ÖÖ": "Unclassified"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ],
+        "belopp": [
+          "Payments",
+          "SEK thousand"
+        ]
+      }
+    }
+  },
+  "TAB5511": {
+    "provider": "SCB",
+    "topic": "Non-life insurance",
+    "publisher": "Finansinspektionen",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5511/data?lang=sv&valueCodes%5BKontopost%5D=*&valueCodes%5BStorlekForetag%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kontopost",
+      "StorlekForetag",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002YX": "miljoner kronor"
+    },
+    "measureUnits": {
+      "000002YX": "SEK million"
+    }
+  },
+  "TAB5711": {
+    "provider": "SCB",
+    "topic": "Non-life insurance",
+    "publisher": "Finansinspektionen",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5711/data?lang=sv&valueCodes%5BKontopost%5D=*&valueCodes%5BStorlekForetag%5D=*&valueCodes%5BKontraktstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kontopost",
+      "StorlekForetag",
+      "Kontraktstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002ZA": "miljoner kronor"
+    },
+    "measureUnits": {
+      "000002ZA": "SEK million"
+    }
+  },
+  "TAB4468": {
+    "provider": "SCB",
+    "topic": "Household economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4468/data?lang=sv&valueCodes%5BVaraktighet%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Varaktighet",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "00000414": "mnkr",
+      "00000413": "mnkr",
+      "00000415": "procent",
+      "000004K8": "procent"
+    },
+    "measureUnits": {
+      "00000414": "SEK million",
+      "00000413": "SEK million",
+      "00000415": "percent",
+      "000004K8": "percent"
+    }
+  },
+  "TAB3890": {
+    "provider": "SCB",
+    "topic": "Commerce",
+    "publisher": "Sveriges riksbank",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3890/data?lang=sv&valueCodes%5BExpImp%5D=*&valueCodes%5BKontopost%5D=*&valueCodes%5BLand%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ExpImp",
+      "Kontopost",
+      "Land",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006QH": "miljoner kr"
+    },
+    "measureUnits": {
+      "000006QH": "SEK million"
+    }
+  },
+  "TAB1148": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1148/data?lang=sv&valueCodes%5BLan%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Lan",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501R5": "index"
+    },
+    "measureUnits": {
+      "BO0501R5": "index"
+    },
+    "slice": {
+      "Lan": [
+        "00"
+      ]
+    }
+  },
+  "TAB1151": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1151/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501R6": "antal",
+      "BO0501R7": "tkr",
+      "BO0501R8": "tkr"
+    },
+    "measureUnits": {
+      "BO0501R6": "count",
+      "BO0501R7": "SEK thousand",
+      "BO0501R8": "SEK thousand"
+    }
+  },
+  "TAB1156": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1156/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BFastighetstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Fastighetstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501B1": "antal",
+      "BO0501B2": "medelvärde, tusen kronor",
+      "BO0501B3": "medelvärde, tusen kronor",
+      "BO0501B4": "köpeskilling/basvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501B1": "count",
+      "BO0501B2": "SEK thousand",
+      "BO0501B3": "SEK thousand",
+      "BO0501B4": "ratio"
+    }
+  },
+  "TAB1158": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1158/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BFastighetstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Fastighetstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501G5": "antal",
+      "BO0501G6": "medelvärde, tusen kronor",
+      "BO0501G7": "medelvärde, tusen kronor",
+      "BO0501G8": "köpeskilling/taxvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501G5": "count",
+      "BO0501G6": "SEK thousand",
+      "BO0501G7": "SEK thousand",
+      "BO0501G8": "ratio"
+    }
+  },
+  "TAB1161": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1161/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBebyggelse%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Bebyggelse",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501C5": "antal",
+      "BO0501C6": "medelvärde, tusen kronor",
+      "BO0501C7": "medelvärde, tusen kronor",
+      "BO0501C8": "köpeskilling/taxvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501C5": "count",
+      "BO0501C6": "SEK thousand",
+      "BO0501C7": "SEK thousand",
+      "BO0501C8": "ratio"
+    }
+  },
+  "TAB1163": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1163/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BJordbruksvarde%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Jordbruksvarde",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501E6": "antal",
+      "BO0501E7": "medelvärde, tusen kronor",
+      "BO0501E8": "medelvärde, tusen kronor",
+      "BO0501E9": "köpeskilling/basvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501E6": "count",
+      "BO0501E7": "SEK thousand",
+      "BO0501E8": "SEK thousand",
+      "BO0501E9": "ratio"
+    }
+  },
+  "TAB1164": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1164/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BSkogsbruksvarde%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Skogsbruksvarde",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501E2": "antal",
+      "BO0501E3": "medelvärde, tusen kronor",
+      "BO0501E4": "medelvärde, tusen kronor",
+      "BO0501E5": "köpeskilling/basvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501E2": "count",
+      "BO0501E3": "SEK thousand",
+      "BO0501E4": "SEK thousand",
+      "BO0501E5": "ratio"
+    }
+  },
+  "TAB1165": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1165/data?lang=sv&valueCodes%5BForvarvsmanad%5D=*&valueCodes%5BFastighetstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Forvarvsmanad",
+      "Fastighetstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501I6": "antal",
+      "BO0501I7": "medelvärde, tusen kronor",
+      "BO0501I8": "medelvärde, tusen kronor",
+      "BO0501I9": "köpeskilling/basvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501I6": "count",
+      "BO0501I7": "SEK thousand",
+      "BO0501I8": "SEK thousand",
+      "BO0501I9": "ratio"
+    }
+  },
+  "TAB1169": {
+    "provider": "SCB",
+    "topic": "Property market",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1169/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BFastighetstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Fastighetstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "BO0501C1": "antal",
+      "BO0501C2": "medelvärde, tusen kronor",
+      "BO0501C3": "medelvärde, tusen kronor",
+      "BO0501C4": "köpeskilling/basvärde, ovägt"
+    },
+    "measureUnits": {
+      "BO0501C1": "count",
+      "BO0501C2": "SEK thousand",
+      "BO0501C3": "SEK thousand",
+      "BO0501C4": "ratio"
+    }
+  },
+  "TAB5383": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5383/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003J5": "antal",
+      "000003J3": "antal",
+      "000003J1": "kvm",
+      "000003J4": "kr",
+      "000003J2": "kr",
+      "000003J6": "kr"
+    },
+    "measureUnits": {
+      "000003J5": "count",
+      "000003J3": "count",
+      "000003J1": "m²",
+      "000003J4": "SEK per m²",
+      "000003J2": "SEK per m²",
+      "000003J6": "SEK per m²"
+    }
+  },
+  "TAB5384": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5384/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BUpplatform%5D=*&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Upplatform",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003JB": "antal",
+      "000003J9": "antal",
+      "000003J7": "kvm",
+      "000003JA": "kr",
+      "000003J8": "kr",
+      "000003JC": "kr"
+    },
+    "measureUnits": {
+      "000003JB": "count",
+      "000003J9": "count",
+      "000003J7": "m²",
+      "000003JA": "SEK per m²",
+      "000003J8": "SEK per m²",
+      "000003JC": "SEK per m²"
+    }
+  },
+  "TAB5385": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5385/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BByggherre%5D=*&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Byggherre",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003JH": "antal",
+      "000003JF": "antal",
+      "000003JD": "kvm",
+      "000003JG": "kr",
+      "000003JE": "kr",
+      "000003JI": "kr"
+    },
+    "measureUnits": {
+      "000003JH": "count",
+      "000003JF": "count",
+      "000003JD": "m²",
+      "000003JG": "SEK per m²",
+      "000003JE": "SEK per m²",
+      "000003JI": "SEK per m²"
+    }
+  },
+  "TAB5386": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5386/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003JN": "antal",
+      "000003JL": "antal",
+      "000003JJ": "kvm",
+      "000003JM": "kr",
+      "000003JK": "kr",
+      "000003JO": "kr"
+    },
+    "measureUnits": {
+      "000003JN": "count",
+      "000003JL": "count",
+      "000003JJ": "m²",
+      "000003JM": "SEK per dwelling",
+      "000003JK": "SEK per dwelling",
+      "000003JO": "SEK per dwelling"
+    }
+  },
+  "TAB5387": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5387/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BUpplatform%5D=*&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Upplatform",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003JT": "antal",
+      "000003JR": "antal",
+      "000003JP": "antal",
+      "000003JS": "kr",
+      "000003JQ": "kr",
+      "000003JU": "kr"
+    },
+    "measureUnits": {
+      "000003JT": "count",
+      "000003JR": "count",
+      "000003JP": "count",
+      "000003JS": "SEK per dwelling",
+      "000003JQ": "SEK per dwelling",
+      "000003JU": "SEK per dwelling"
+    }
+  },
+  "TAB5388": {
+    "provider": "SCB",
+    "topic": "Housing",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5388/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BByggherre%5D=*&valueCodes%5BBruttoNetto%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Byggherre",
+      "BruttoNetto",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003JZ": "antal",
+      "000003JX": "antal",
+      "000003JV": "kvm",
+      "000003JY": "kr",
+      "000003JW": "kr",
+      "000003K0": "kr"
+    },
+    "measureUnits": {
+      "000003JZ": "count",
+      "000003JX": "count",
+      "000003JV": "m²",
+      "000003JY": "SEK per dwelling",
+      "000003JW": "SEK per dwelling",
+      "000003K0": "SEK per dwelling"
+    }
+  },
+  "TAB506": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB506/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000024T": "procent",
+      "0000024W": "procent",
+      "0000024S": "procent"
+    },
+    "measureUnits": {
+      "0000024T": "percent",
+      "0000024W": "percent",
+      "0000024S": "percent"
+    }
+  },
+  "TAB707": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB707/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004M4": "procent",
+      "000004M7": "procent",
+      "000004M8": "procent"
+    },
+    "measureUnits": {
+      "000004M4": "percent",
+      "000004M7": "percent",
+      "000004M8": "percent"
+    }
+  },
+  "TAB6351": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6351/data?lang=sv&valueCodes%5BRelOff%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "RelOff",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007H4": "antal",
+      "000007CW": "andel"
+    },
+    "measureUnits": {
+      "000007H4": "count",
+      "000007CW": "percent"
+    }
+  },
+  "TAB5519": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5519/data?lang=sv&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003TY": "antal"
+    },
+    "measureUnits": {
+      "000003TY": "count"
+    }
+  },
+  "TAB3460": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3460/data?lang=sv&valueCodes%5BRelationJam%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "RelationJam",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004NQ": "antal",
+      "000004NP": "andel"
+    },
+    "measureUnits": {
+      "000004NQ": "count",
+      "000004NP": "percent"
+    }
+  },
+  "TAB5522": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5522/data?lang=sv&valueCodes%5BBrottstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Brottstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003UA": "antal"
+    },
+    "measureUnits": {
+      "000003UA": "count"
+    }
+  },
+  "TAB6350": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6350/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007H1": "antal",
+      "000007H2": "procent"
+    },
+    "measureUnits": {
+      "000007H1": "count",
+      "000007H2": "percent"
+    }
+  },
+  "TAB975": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB975/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006GT": "procent",
+      "000006GU": "procent",
+      "000006GV": "procent"
+    },
+    "measureUnits": {
+      "000006GT": "percent",
+      "000006GU": "percent",
+      "000006GV": "percent"
+    }
+  },
+  "TAB1118": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1118/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006GZ": "procent",
+      "000006H0": "procent",
+      "000006JJ": "procent"
+    },
+    "measureUnits": {
+      "000006GZ": "percent",
+      "000006H0": "percent",
+      "000006JJ": "percent"
+    }
+  },
+  "TAB976": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB976/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006GW": "procent",
+      "000006GX": "procent",
+      "000006GY": "procent"
+    },
+    "measureUnits": {
+      "000006GW": "percent",
+      "000006GX": "percent",
+      "000006GY": "percent"
+    }
+  },
+  "TAB704": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB704/data?lang=sv&valueCodes%5BFamiljesituation%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Familjesituation",
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004M0": "andel",
+      "000004M2": "andel",
+      "000004M1": "andel"
+    },
+    "measureUnits": {
+      "000004M0": "percent",
+      "000004M2": "percent",
+      "000004M1": "percent"
+    }
+  },
+  "TAB705": {
+    "provider": "SCB",
+    "topic": "Public safety",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB705/data?lang=sv&valueCodes%5BFamiljesituation%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Familjesituation",
+      "Alder",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004M3": "procent",
+      "000004M5": "procent",
+      "000004M6": "procent"
+    },
+    "measureUnits": {
+      "000004M3": "percent",
+      "000004M5": "percent",
+      "000004M6": "percent"
+    }
+  },
+  "TAB6014": {
+    "provider": "SCB",
+    "topic": "Maternal and infant health",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6014/data?lang=sv&valueCodes%5BLandsting%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Landsting",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000005RL": "procent"
+    },
+    "measureUnits": {
+      "000005RL": "percent"
+    },
+    "slice": {
+      "Landsting": [
+        "00"
+      ]
+    }
+  },
+  "TAB5518": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5518/data?lang=sv&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003E3": "procent",
+      "000003TW": "procentenheter"
+    },
+    "measureUnits": {
+      "000003E3": "percent",
+      "000003TW": "percentage points"
+    }
+  },
+  "TAB6414": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6414/data?lang=sv&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007N2": "procent",
+      "000007N3": "procentenheter"
+    },
+    "measureUnits": {
+      "000007N2": "percent",
+      "000007N3": "percentage points"
+    }
+  },
+  "TAB5513": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5513/data?lang=sv&valueCodes%5BUtforare%5D=*&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Utforare",
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003TN": "procent",
+      "000003TO": "procentenheter"
+    },
+    "measureUnits": {
+      "000003TN": "percent",
+      "000003TO": "percentage points"
+    }
+  },
+  "TAB5508": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5508/data?lang=sv&valueCodes%5BTypAtgard%5D=*&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "TypAtgard",
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003T5": "procent",
+      "000003T6": "procentenheter"
+    },
+    "measureUnits": {
+      "000003T5": "percent",
+      "000003T6": "percentage points"
+    }
+  },
+  "TAB337": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB337/data?lang=sv&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000TG": "procent",
+      "00000100": "procentenheter"
+    },
+    "measureUnits": {
+      "000000TG": "percent",
+      "00000100": "percentage points"
+    }
+  },
+  "TAB345": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB345/data?lang=sv&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000017N": "procent",
+      "0000017O": "procentenheter"
+    },
+    "measureUnits": {
+      "0000017N": "percent",
+      "0000017O": "percentage points"
+    }
+  },
+  "TAB5517": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5517/data?lang=sv&valueCodes%5BProblemITsakerhet%5D=*&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ProblemITsakerhet",
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003TU": "procent",
+      "000003TV": "procentenheter"
+    },
+    "measureUnits": {
+      "000003TU": "percent",
+      "000003TV": "percentage points"
+    }
+  },
+  "TAB4900": {
+    "provider": "SCB",
+    "topic": "Digital economy",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4900/data?lang=sv&valueCodes%5BAtgard%5D=*&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Atgard",
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001YB": "procent",
+      "000001YC": "procentenheter"
+    },
+    "measureUnits": {
+      "000001YB": "percent",
+      "000001YC": "percentage points"
+    }
   }
 }

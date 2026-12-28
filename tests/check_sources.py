@@ -368,10 +368,33 @@ def seat_cells(layout, raw):
                     )
 
 
+def poll_cells(layout, raw):
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
+    for party in layout["parties"]:
+        for scope in ["all", *layout["houses"]]:
+            years = defaultdict(list)
+            for row in rows:
+                if scope != "all" and scope != row["house"]:
+                    continue
+                if row[party] != "NA":
+                    years[int(row["PublYearMonth"].split("-")[0])].append(
+                        Decimal(row[party])
+                    )
+            for year, values in years.items():
+                mean = sum(values) / len(values)
+                yield (
+                    (scope, party, "mean"),
+                    year,
+                    float(mean.quantize(Decimal("0.0001"))),
+                )
+                yield (scope, party, "reports"), year, len(values)
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
     counts = {
+        "SwedishPolls": poll_cells,
         "Lansstyrelserna": county_cells,
         "Vardbetyg": patient_cells,
         "Barnsakert": seat_cells,

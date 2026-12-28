@@ -46,4 +46,4 @@ python3 tests/check_discovery.py http://127.0.0.1:3000/graphql
 
 Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
 
-Start with `sweden.csv` for 309 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Start with `sweden.csv` for 357 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

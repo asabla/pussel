@@ -20,6 +20,18 @@ def run(query):
 
 
 cases = {
+    "publicOpinion.polling": "socialDemocrats socialDemocratReports moderates moderateReports liberals liberalReports centreParty centrePartyReports christianDemocrats christianDemocratReports leftParty leftPartyReports greenParty greenPartyReports swedenDemocrats swedenDemocratReports feministInitiative feministInitiativeReports",
+    "personalAssistance.coverage": "recipients weeklyHours",
+    "personalAssistance.firstAwards": "awards weeklyHours",
+    "careAbroad.reimbursements": "medicalRecipients medicalPayments dentalRecipients dentalPayments",
+    "incomeSupport.compensation": "activityGranted activityRefused sicknessGranted sicknessRefused",
+    "nonLifeInsurance.operations": "premiums claims",
+    "commerce.partnerTrade": "exports imports",
+    "propertyMarket.homeSales": "apartments medianApartmentPrice meanApartmentPrice houses meanHousePrice",
+    "propertyMarket.farmland": "sales meanPrice",
+    "housing.buildingPrices": "land building total",
+    "publicSafety.eveningSafety": "women men",
+    "digital.securityPolicies": "documented insured",
     "productSafety.childSeats": "tested good poor",
     "primaryCare.survey": "clinics invitations responses",
     "publicAdministration.environmentalCases": "incoming decided pending",

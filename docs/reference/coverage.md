@@ -1,16 +1,16 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 55 additional datasets retrieved on that date. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 51 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 328 | 122,431 | 1,330,883 |
+| SCB PxWeb v2 | 368 | 126,708 | 1,378,837 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and real estate | 1 | 45 | 675 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 4 | 491 | 8,424 |
-| Försäkringskassan, social insurance | 17 | 3,328 | 54,785 |
+| Försäkringskassan, social insurance | 27 | 4,666 | 70,225 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
@@ -32,9 +32,34 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | Länsstyrelserna gemensamt, administrative cases | 1 | 90 | 360 |
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
-| **Total** | **1,609** | **192,192** | **2,103,676** |
+| SwedishPolls, party preferences | 1 | 264 | 5,204 |
+| **Total** | **1,660** | **198,071** | **2,172,274** |
 
-The 61 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,609 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,586 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 66 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,660 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,637 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Public opinion
+
+[SwedishPolls](https://github.com/MansMeg/SwedishPolls) publishes the [poll archive](https://github.com/MansMeg/SwedishPolls/blob/master/Data/Polls.csv) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The portal record omits the publisher. Pussel credits the archive identified by the record and its linked file.
+
+Pussel groups reports by publication year, party and polling house. It uses the archive’s house grouping across company name changes. For each party it takes the arithmetic mean of reported percentages, rounded to four decimal places. Each report has equal weight regardless of sample size. Across all houses, the mean uses individual reports directly. Houses publishing more frequently therefore have more influence. A missing party share contributes neither a value nor a report. A published zero counts.
+
+The archive includes election-day surveys. Early coverage is uneven, historical party names change and surveys can share respondents. A change in the mix of polling houses can move the mean. Use the report count beside each estimate. The series describe the archive and do not predict an election.
+
+## Assistance and reimbursements
+
+[Försäkringskassan](https://www.forsakringskassan.se/) publishes the social insurance statistics under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects national observations, translates classifications and preserves suppression flags. Personal assistance coverage and weekly hours refer to December. First awards cover the year. Several needs can apply to one award.
+
+Planned medical and dental care abroad have separate coverage. Reimbursements are in thousands of SEK. One person can receive care in several countries. Use the published total across destinations. The dental series ends in 2024 in this release.
+
+## Property, insurance and services
+
+SCB publishes transaction counts, prices and assessments for different populations of properties. The farm price ceiling increased from 10 to 30 million SEK in 2020. Prices for new group-built houses use a separate sample and distinguish land from construction. A price per square metre uses living area.
+
+Finansinspektionen publishes non-life accounts through SCB. The contract breakdown covers insurers with assets above one billion SEK. Expenses keep their accounting sign. Services trade from Sveriges Riksbank includes individual partners and overlapping groups. Use the published aggregate for all services or for the world. The survey prioritises reliable totals by service. Estimates for smaller partners are less precise and a partner can drop out of publication.
+
+## Safety and security
+
+The Swedish Crime Survey measures experiences and perceptions. Police reports count recorded offences and depend on reporting and legal definitions. The antenatal measure records whether staff asked about violence. These measures have different denominators. Enterprise security surveys report the share of businesses and separate margins of error in percentage points. Questions vary across years.
 
 ## External accounts and direct investment
 

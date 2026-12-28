@@ -177,6 +177,16 @@ public sealed partial class Discovery
         BindEducationAndTraining();
         BindHouseholdSaving();
         BindPayAndHours();
+        BindPartyPolling();
+        BindPersonalAssistance();
+        BindInternationalCare();
+        BindCompensationDecisions();
+        BindGeneralInsurance();
+        BindServicePartners();
+        BindPropertyTransactions();
+        BindHouseProduction();
+        BindSafetyPerceptions();
+        BindInformationSecurity();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -377,6 +387,96 @@ public sealed partial class Discovery
 
         Map("AgreedWeeklyHours.women", "work.agreedHoursWomen", "hours");
         Map("AgreedWeeklyHours.men", "work.agreedHoursMen", "hours");
+    }
+
+    private void BindPartyPolling()
+    {
+        Map("AnnualPartyPolling.socialDemocrats", "publicOpinion.socialDemocratSupport", "%");
+        Map("AnnualPartyPolling.socialDemocratReports", "publicOpinion.socialDemocratPolls", "count");
+        Map("AnnualPartyPolling.moderates", "publicOpinion.moderateSupport", "%");
+        Map("AnnualPartyPolling.moderateReports", "publicOpinion.moderatePolls", "count");
+        Map("AnnualPartyPolling.liberals", "publicOpinion.liberalSupport", "%");
+        Map("AnnualPartyPolling.liberalReports", "publicOpinion.liberalPolls", "count");
+        Map("AnnualPartyPolling.centreParty", "publicOpinion.centrePartySupport", "%");
+        Map("AnnualPartyPolling.centrePartyReports", "publicOpinion.centrePartyPolls", "count");
+        Map("AnnualPartyPolling.christianDemocrats", "publicOpinion.christianDemocratSupport", "%");
+        Map("AnnualPartyPolling.christianDemocratReports", "publicOpinion.christianDemocratPolls", "count");
+        Map("AnnualPartyPolling.leftParty", "publicOpinion.leftPartySupport", "%");
+        Map("AnnualPartyPolling.leftPartyReports", "publicOpinion.leftPartyPolls", "count");
+        Map("AnnualPartyPolling.greenParty", "publicOpinion.greenPartySupport", "%");
+        Map("AnnualPartyPolling.greenPartyReports", "publicOpinion.greenPartyPolls", "count");
+        Map("AnnualPartyPolling.swedenDemocrats", "publicOpinion.swedenDemocratSupport", "%");
+        Map("AnnualPartyPolling.swedenDemocratReports", "publicOpinion.swedenDemocratPolls", "count");
+        Map("AnnualPartyPolling.feministInitiative", "publicOpinion.feministInitiativeSupport", "%");
+        Map("AnnualPartyPolling.feministInitiativeReports", "publicOpinion.feministInitiativePolls", "count");
+    }
+
+    private void BindPersonalAssistance()
+    {
+        Map("DecemberAssistance.recipients", "personalAssistance.assistanceRecipientsDecember", "persons");
+        Map("DecemberAssistance.weeklyHours", "personalAssistance.assistanceWeeklyHours", "hours per week");
+
+        Map("FirstAssistanceAwards.awards", "personalAssistance.firstAssistanceAwards", "count");
+        Map("FirstAssistanceAwards.weeklyHours", "personalAssistance.firstAwardHours", "hours per week");
+    }
+
+    private void BindInternationalCare()
+    {
+        Map("PlannedCareReimbursements.medicalRecipients", "careAbroad.medicalCareAbroad", "persons");
+        Map("PlannedCareReimbursements.medicalPayments", "careAbroad.medicalPaymentsAbroad", "SEK thousand");
+        Map("PlannedCareReimbursements.dentalRecipients", "careAbroad.dentalCareAbroad", "persons");
+        Map("PlannedCareReimbursements.dentalPayments", "careAbroad.dentalPaymentsAbroad", "SEK thousand");
+    }
+
+    private void BindCompensationDecisions()
+    {
+        Map("WorkCapacityDecisions.activityGranted", "incomeSupport.activityApprovals", "count");
+        Map("WorkCapacityDecisions.activityRefused", "incomeSupport.activityRefusals", "count");
+        Map("WorkCapacityDecisions.sicknessGranted", "incomeSupport.sicknessApprovals", "count");
+        Map("WorkCapacityDecisions.sicknessRefused", "incomeSupport.sicknessRefusals", "count");
+    }
+
+    private void BindGeneralInsurance()
+    {
+        Map("NonLifeOperations.premiums", "nonLifeInsurance.earnedPremiums", "SEK million");
+        Map("NonLifeOperations.claims", "nonLifeInsurance.incurredClaims", "SEK million");
+    }
+
+    private void BindServicePartners()
+    {
+        Map("EuropeanServiceTrade.exports", "commerce.euServiceExports", "SEK million");
+        Map("EuropeanServiceTrade.imports", "commerce.euServiceImports", "SEK million");
+    }
+
+    private void BindPropertyTransactions()
+    {
+        Map("ResidentialTransactions.apartments", "propertyMarket.apartmentsSold", "count");
+        Map("ResidentialTransactions.medianApartmentPrice", "propertyMarket.medianApartmentPrice", "SEK thousand");
+        Map("ResidentialTransactions.meanApartmentPrice", "propertyMarket.meanApartmentPrice", "SEK thousand");
+        Map("ResidentialTransactions.houses", "propertyMarket.permanentHomesSold", "count");
+        Map("ResidentialTransactions.meanHousePrice", "propertyMarket.meanHousePrice", "SEK thousand");
+
+        Map("FarmTransactions.sales", "propertyMarket.farmsSold", "count");
+        Map("FarmTransactions.meanPrice", "propertyMarket.meanFarmPrice", "SEK thousand");
+    }
+
+    private void BindHouseProduction()
+    {
+        Map("GroupHousePrices.land", "housing.groupHouseLandPrice", "SEK per m²");
+        Map("GroupHousePrices.building", "housing.groupHouseBuildingPrice", "SEK per m²");
+        Map("GroupHousePrices.total", "housing.groupHouseTotalPrice", "SEK per m²");
+    }
+
+    private void BindSafetyPerceptions()
+    {
+        Map("EveningInsecurity.women", "publicSafety.womenUnsafeOutside", "%");
+        Map("EveningInsecurity.men", "publicSafety.menUnsafeOutside", "%");
+    }
+
+    private void BindInformationSecurity()
+    {
+        Map("EnterpriseSecurityPolicies.documented", "digital.documentedSecurity", "%");
+        Map("EnterpriseSecurityPolicies.insured", "digital.cyberInsurance", "%");
     }
 
     private void BindEcosystems()
