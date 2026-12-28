@@ -1,0 +1,25 @@
+# A blank organisation number cannot identify a distinct organisation.
+query Accreditation {
+  discover(search: "fordonsreparationer") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    accreditation {
+      vehicleRepair(year: 2026) {
+        accreditations { value unit source { publisher licence } }
+        organisations { value unit }
+        undisclosed { value unit }
+      }
+    }
+    compare(
+      fromYear: 2025
+      toYear: 2026
+      series: [
+        { accreditation: { laboratoryFields: { field: "Chemical analysis", statistic: "Accreditations" } } }
+        { accreditation: { laboratoryFields: { field: "Microbiological analysis", statistic: "Accreditations" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# A centre can issue a returned device again.
+query MobilityAids {
+  discover(search: "rullstolar") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    assistiveTechnology {
+      wheelchairActivity(year: 2025) {
+        purchased { value unit }
+        issued { value unit }
+        returned { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: MANUAL_WHEELCHAIRS_ISSUED }
+        { assistiveTechnology: { mobilityAidFlows: { movement: "Issued on prescription", device: "Manual wheelchairs", statistic: "Rate" } } }
+      ]
+    ) {
+      columns { series { unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

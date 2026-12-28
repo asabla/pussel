@@ -1,0 +1,25 @@
+# Pupils can qualify for several upper secondary programmes.
+query SchoolPathways {
+  discover(search: "yrkesprogram") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    education {
+      programmeRoutes(year: 2025) {
+        science { value unit }
+        vocational { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: VOCATIONAL_ROUTE_ELIGIBILITY }
+        { named: SCIENCE_ROUTE_ELIGIBILITY }
+        { education: { allSubjectsPassed: { grade: "Grade 9", coverage: "All schools by location", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 336 additional portal datasets. The 2026 observations describe snapshots of framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 417 additional portal datasets. The 2026 observations describe snapshots of accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 798 | 624,210 | 4,403,637 |
-| Kolada, national indicators | 2,271 | 4,041 | 44,848 |
+| SCB PxWeb v2 | 815 | 630,153 | 4,460,781 |
+| Kolada, national indicators | 2,535 | 4,540 | 52,447 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,044 | 316,060 | 1,240,637 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,054 | 316,767 | 1,249,918 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -45,9 +45,30 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kammarkollegiet, Avropa framework agreements | 1 | 102 | 102 |
 | Myndigheten för yrkeshögskolan, qualifications | 1 | 108 | 108 |
 | Nobel Prize Outreach, international awards | 1 | 18 | 1,306 |
-| **Total** | **4,546** | **1,046,481** | **7,060,527** |
+| Swedac, accreditation register | 126 | 378 | 378 |
+| **Total** | **4,963** | **1,054,008** | **7,134,929** |
 
-The 85 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,546 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,484 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 86 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,963 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,901 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Accreditation, work, education and services
+
+These 417 datasets add 75 measures in 16 subjects. The [analysis guide](../how-to/analysis.md) includes complete queries.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Kolada | 264 | 499 | 7,599 |
+| Swedac | 126 | 378 | 378 |
+| Statistics Sweden | 17 | 5,943 | 57,144 |
+| Folkhälsomyndigheten | 10 | 707 | 9,281 |
+| **Total** | **417** | **7,527** | **74,402** |
+
+**Accreditation.** The [Swedac register](https://api2.swedac.se/) publishes accreditations under CC0 1.0. Each included area has a unique portal title and a complete result for Sweden. Counts distinguish accreditation numbers, distinct disclosed organisation numbers and accreditations missing an organisation number. An organisation may hold several accreditations. Fields overlap. The snapshot excludes ambiguous matches and areas where the filtered result disagreed with the register totals.
+
+**Employment.** Statistics Sweden (CC0 1.0) publishes Labour Force Survey estimates. The 15–74 and 65–89 survey populations overlap. Select a population and age band together. The employment rate uses the population while the unemployment rate uses the labour force. The survey omits questions on job seeking and availability after age 74. Use ages 65–74 to compare participation and employment rates among older adults. Reference week attendance differs from agreed hours.
+
+**Health and youth.** Folkhälsomyndigheten (CC0 1.0) distributes pupil surveys, living conditions data, youth labour statistics and a residential care infection survey. The weight survey for adults labels two-year waves by their first year through 2018. The pupil weight survey labels school years by their end year. Participation in the care survey varies by year.
+
+**National indicators.** Kolada ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) supplies the published national figures for education, care, disability support, public spending and coastal protection. Pussel translates the categories and selects annual observations. From 2022 most after-school staff moved from preschool to compulsory school in the staffing statistics. Service counts can overlap across types of support.
 
 ## Awards, research, prices, health and living conditions
 

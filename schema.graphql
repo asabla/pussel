@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
+  accreditation: SwedishAccreditation!
   """National scores on wellbeing and sustainability across social, economic and environmental themes."""
   qualityOfLife: SwedishQualityOfLife!
   """Worldwide awards, recipients and prize amounts by award year and field."""
@@ -1237,6 +1239,14 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Site-specific diagnoses per 100,000 residents."""
+  cancerRates(year: Int!): CancerIncidenceFacts
+  """New malignant melanoma cases per 100,000 residents."""
+  newMelanomaRate: StatisticalSeries!
+  """New lung cancer cases per 100,000 residents."""
+  newLungCancerRate: StatisticalSeries!
+  """New diagnoses per 100,000. The all-cancer rate is age standardised. Cervical cancer refers to women. Site rates do not sum to the total."""
+  tumourIncidence: Measure!
   """Positive attitudes to digital health services in percent."""
   digitalCare(year: Int!): DigitalCareFacts
   """Deaths per hundred thousand residents aged 0–74."""
@@ -1450,6 +1460,72 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Young people aged 15–24 in different work and study situations."""
+  studyAndWork(year: Int!): StudyAndWorkFacts
+  """Labour force participation and employment among people aged 65–74."""
+  olderParticipation(year: Int!): OlderParticipationFacts
+  """People aged 15–74 at work during the reference week in thousands."""
+  remoteWork(year: Int!): RemoteFrequencyFacts
+  """Average agreed weekly hours at ages 15–74."""
+  weeklyCommitment(year: Int!): WeeklyCommitmentFacts
+  """Duration of unemployment at ages 15–74."""
+  unemploymentSpells(year: Int!): UnemploymentSpellFacts
+  """Employees aged 15–74 without union membership by contract."""
+  unionsByContract(year: Int!): UnionContractFacts
+  """People aged 15–24 neither employed nor studying in thousands."""
+  youthOutsideBoth: StatisticalSeries!
+  """Employed students aged 15–24 in thousands."""
+  employedYoungStudents: StatisticalSeries!
+  """Employment rate among people aged 65–74."""
+  olderEmploymentRate: StatisticalSeries!
+  """Percentage of people aged 65–74 in the labour force."""
+  olderParticipationRate: StatisticalSeries!
+  """People at work with no days worked from home in the reference week."""
+  noHomeWorking: StatisticalSeries!
+  """People working from home more than half of their working days in the reference week."""
+  mostlyHomeWorking: StatisticalSeries!
+  """Survey margin of error for mean agreed weekly hours at ages 15–74."""
+  agreedHoursMargin: StatisticalSeries!
+  """Mean weekly hours agreed by employed people aged 15–74."""
+  agreedHoursMean: StatisticalSeries!
+  """Survey margin of error in weeks for mean unemployment duration at ages 15–74."""
+  unemploymentWeeksMargin: StatisticalSeries!
+  """Mean weeks unemployed among unemployed people aged 15–74."""
+  meanUnemploymentWeeks: StatisticalSeries!
+  """Temporary employees outside trade unions in thousands."""
+  temporaryNonMembers: StatisticalSeries!
+  """Permanent employees outside trade unions in thousands."""
+  permanentNonMembers: StatisticalSeries!
+  """People aged 15–24 outside both employment and education. Counts are in thousands and confidence bounds refer to percentages."""
+  youthStatusByParentEducation: Measure!
+  """Employed people in full-time or part-time education by age and sex."""
+  employedStudents: Measure!
+  """People outside the labour force aged 15–74 by reason, including changes and margins of error."""
+  outsideLabourForce: Measure!
+  """People and rates by labour force status. Unemployment uses the labour force as denominator. The two survey populations overlap."""
+  labourStatusByAge: Measure!
+  """People at work or absent all week and shares of employment. Survey populations overlap at ages 65–74."""
+  referenceWeekAttendance: Measure!
+  """Employed people at work aged 15–74 by share of reference week days worked from home and sector."""
+  homeWorkBySector: Measure!
+  """Employed people at work during the reference week by share of working days spent working from home."""
+  homeWorkByAge: Measure!
+  """Employed people aged 65–89 by weekly hours, including annual changes and survey margins."""
+  olderWorkerHours: Measure!
+  """Employed people by contracted hours per week, sex and age."""
+  weeklyHoursByAge: Measure!
+  """Employed people aged 15–74 by agreed hours and industry under NACE Rev. 2."""
+  weeklyHoursByIndustry: Measure!
+  """Average agreed hours per week for employed people by age and sex."""
+  averageAgreedHours: Measure!
+  """Unemployed people by weeks of unemployment, age and sex with margins of error."""
+  unemploymentWeeks: Measure!
+  """Mean weeks unemployed and unemployed population by age, including survey margins of error."""
+  averageUnemploymentSpell: Measure!
+  """Permanent, temporary and other employment by age. Select one survey population as older ages overlap. Annual changes are in thousands."""
+  employmentAttachment: Measure!
+  """Employees aged 15–74 by main union confederation, contract and sex. Margins of error accompany counts and shares."""
+  unionAffiliation: Measure!
   """Employees aged 15–74 in thousands across education groups."""
   jobAttachment(year: Int!): JobAttachmentFacts
   """Employed people aged 15–74 in thousands."""
@@ -1894,6 +1970,58 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Upper secondary eligibility at the end of grade 9 across schools by location."""
+  programmeRoutes(year: Int!): ProgrammeRouteFacts
+  """Municipal school grade 9 mathematics grades compared with the national test."""
+  gradeDifferences(year: Int!): MathematicsGradeFacts
+  """Resident pupils reaching at least grade E in grade 6."""
+  subjectResults(year: Int!): SubjectResultFacts
+  """Full-time work among monthly paid municipal compulsory school staff in November."""
+  staffTime(year: Int!): SchoolStaffTimeFacts
+  """Grade 9 pupils eligible for science and technology programmes as a percentage."""
+  scienceRouteEligibility: StatisticalSeries!
+  """Grade 9 pupils eligible for vocational programmes as a percentage."""
+  vocationalRouteEligibility: StatisticalSeries!
+  """Share with a lower final grade than the mathematics test grade."""
+  mathematicsBelowTest: StatisticalSeries!
+  """Share with a higher final grade than the mathematics test grade."""
+  mathematicsAboveTest: StatisticalSeries!
+  """Share reaching grade E or higher in Swedish including Swedish as a second language in grade 6."""
+  gradeSixSwedish: StatisticalSeries!
+  """Share reaching grade E or higher in mathematics in grade 6."""
+  gradeSixMathematics: StatisticalSeries!
+  """Share reaching grade E or higher in English in grade 6."""
+  gradeSixEnglish: StatisticalSeries!
+  """Share working full time among active monthly paid compulsory school staff."""
+  schoolFullTimeWork: StatisticalSeries!
+  """Share of monthly paid compulsory school staff contracted full time."""
+  schoolFullTimeAgreements: StatisticalSeries!
+  """Share of municipal school pupils with a documented special support programme."""
+  pupilSupportPlans: Measure!
+  """Pupils eligible for each upper secondary programme family. One pupil can qualify for several routes."""
+  programmeEligibility: Measure!
+  """Municipal school pupils in grade 9 whose final grade was higher or lower than the national test grade."""
+  testGradeComparison: Measure!
+  """Average merit score for 17 subjects by school operator, location or pupil residence."""
+  meritBySchool: Measure!
+  """Pupils passing all parts of the specified national subject test."""
+  primaryTestPass: Measure!
+  """Resident pupils with at least grade E in the indicated subject."""
+  sixthGradePass: Measure!
+  """Pupils meeting the grading criteria in all subjects studied. School location and residence are alternative populations."""
+  allSubjectsPassed: Measure!
+  """Percentage of full-time equivalent teachers in grades 1–9 with a higher education teaching qualification."""
+  teacherDegrees: Measure!
+  """Pupils per full-time equivalent teacher in grades 1–9 by school operator."""
+  teachingRatios: Measure!
+  """Municipal education employees in November. Ages 55 and over include both older bands."""
+  schoolEmployeesByAge: Measure!
+  """Share by working time band among monthly paid municipal staff in November. The actual basis covers those working."""
+  schoolWorkExtent: Measure!
+  """Share of November hours worked by municipal staff by employment arrangement and stage."""
+  schoolStaffHours: Measure!
+  """Share of municipal employees in November by pay arrangement, contract and education stage."""
+  schoolStaffContracts: Measure!
   """Government appropriations for transnational research."""
   coordinatedResearch(year: Int!): ResearchBudgetFacts
   """Eligibility across backgrounds in percent."""
@@ -2375,6 +2503,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
+  accreditation: SwedishAccreditationYear!
   """National scores on wellbeing and sustainability across social, economic and environmental themes."""
   qualityOfLife: SwedishQualityOfLifeYear!
   """Worldwide awards, recipients and prize amounts by award year and field."""
@@ -2766,6 +2896,10 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """New malignant melanoma cases per 100,000 residents."""
+  newMelanomaRate: Reading!
+  """New lung cancer cases per 100,000 residents."""
+  newLungCancerRate: Reading!
   """Share positive about care at home with digital support."""
   positiveHomeVisits: Reading!
   """Share positive about digital consultation and treatment."""
@@ -2845,6 +2979,30 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """People aged 15–24 neither employed nor studying in thousands."""
+  youthOutsideBoth: Reading!
+  """Employed students aged 15–24 in thousands."""
+  employedYoungStudents: Reading!
+  """Employment rate among people aged 65–74."""
+  olderEmploymentRate: Reading!
+  """Percentage of people aged 65–74 in the labour force."""
+  olderParticipationRate: Reading!
+  """People at work with no days worked from home in the reference week."""
+  noHomeWorking: Reading!
+  """People working from home more than half of their working days in the reference week."""
+  mostlyHomeWorking: Reading!
+  """Survey margin of error for mean agreed weekly hours at ages 15–74."""
+  agreedHoursMargin: Reading!
+  """Mean weekly hours agreed by employed people aged 15–74."""
+  agreedHoursMean: Reading!
+  """Survey margin of error in weeks for mean unemployment duration at ages 15–74."""
+  unemploymentWeeksMargin: Reading!
+  """Mean weeks unemployed among unemployed people aged 15–74."""
+  meanUnemploymentWeeks: Reading!
+  """Temporary employees outside trade unions in thousands."""
+  temporaryNonMembers: Reading!
+  """Permanent employees outside trade unions in thousands."""
+  permanentNonMembers: Reading!
   """Temporary employees aged 15–74."""
   temporaryEmployeeCount: Reading!
   """Permanent employees aged 15–74."""
@@ -3007,6 +3165,24 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Grade 9 pupils eligible for science and technology programmes as a percentage."""
+  scienceRouteEligibility: Reading!
+  """Grade 9 pupils eligible for vocational programmes as a percentage."""
+  vocationalRouteEligibility: Reading!
+  """Share with a lower final grade than the mathematics test grade."""
+  mathematicsBelowTest: Reading!
+  """Share with a higher final grade than the mathematics test grade."""
+  mathematicsAboveTest: Reading!
+  """Share reaching grade E or higher in Swedish including Swedish as a second language in grade 6."""
+  gradeSixSwedish: Reading!
+  """Share reaching grade E or higher in mathematics in grade 6."""
+  gradeSixMathematics: Reading!
+  """Share reaching grade E or higher in English in grade 6."""
+  gradeSixEnglish: Reading!
+  """Share working full time among active monthly paid compulsory school staff."""
+  schoolFullTimeWork: Reading!
+  """Share of monthly paid compulsory school staff contracted full time."""
+  schoolFullTimeAgreements: Reading!
   """Total appropriations for transnational research in millions of SEK."""
   coordinatedBudget: Reading!
   """Share eligible for higher education."""
@@ -3242,6 +3418,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
+  accreditation: SwedishAccreditationSelection
   """National scores on wellbeing and sustainability across social, economic and environmental themes."""
   qualityOfLife: SwedishQualityOfLifeSelection
   """Worldwide awards, recipients and prize amounts by award year and field."""
@@ -3417,6 +3595,120 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Distinct accreditation numbers for own vehicle repairs."""
+  REPAIR_ACCREDITATIONS
+  """Distinct disclosed organisation numbers for own vehicle repairs."""
+  IDENTIFIED_REPAIR_ORGANISATIONS
+  """Accreditations for own repairs with no published organisation number."""
+  REPAIR_ACCREDITATIONS_WITHOUT_ID
+  """Accreditation numbers for chemical analysis in Sweden."""
+  CHEMICAL_ANALYSIS_ACCREDITATIONS
+  """Distinct disclosed organisation numbers for chemical analysis."""
+  CHEMICAL_ANALYSIS_ORGANISATIONS
+  """Accreditations for quality management systems."""
+  QUALITY_SYSTEM_ACCREDITATIONS
+  """Accreditations for information security management systems."""
+  SECURITY_SYSTEM_ACCREDITATIONS
+  """Share of monthly paid compulsory school staff contracted full time."""
+  SCHOOL_FULL_TIME_AGREEMENTS
+  """Share working full time among active monthly paid compulsory school staff."""
+  SCHOOL_FULL_TIME_WORK
+  """Share reaching grade E or higher in English in grade 6."""
+  GRADE_SIX_ENGLISH
+  """Share reaching grade E or higher in mathematics in grade 6."""
+  GRADE_SIX_MATHEMATICS
+  """Share reaching grade E or higher in Swedish including Swedish as a second language in grade 6."""
+  GRADE_SIX_SWEDISH
+  """Share with a higher final grade than the mathematics test grade."""
+  MATHEMATICS_ABOVE_TEST
+  """Share with a lower final grade than the mathematics test grade."""
+  MATHEMATICS_BELOW_TEST
+  """Grade 9 pupils eligible for vocational programmes as a percentage."""
+  VOCATIONAL_ROUTE_ELIGIBILITY
+  """Grade 9 pupils eligible for science and technology programmes as a percentage."""
+  SCIENCE_ROUTE_ELIGIBILITY
+  """Municipal teaching cost per pupil in grades 1–9."""
+  TEACHING_PER_PUPIL
+  """Municipal meal cost per pupil in grades 1–9."""
+  MEALS_PER_PUPIL
+  """Preschool staff in full-time equivalents."""
+  PRESCHOOL_STAFF_EQUIVALENTS
+  """Enrolled children per full-time equivalent in preschool."""
+  PRESCHOOL_CHILD_LOAD
+  """People receiving housing under LSS."""
+  SUPPORTED_HOUSING_RECIPIENTS
+  """People receiving daily activities under LSS."""
+  DAILY_ACTIVITY_RECIPIENTS
+  """New manual wheelchairs purchased by regional centres."""
+  MANUAL_WHEELCHAIRS_PURCHASED
+  """Manual wheelchairs issued on personal prescription."""
+  MANUAL_WHEELCHAIRS_ISSUED
+  """Manual wheelchairs returned to regional centres."""
+  MANUAL_WHEELCHAIRS_RETURNED
+  """Percentage of sea area under marine protection."""
+  MARINE_AREA_SHARE
+  """Percentage of the sea shoreline affected by buildings."""
+  DEVELOPED_SHORE_SHARE
+  """New lung cancer cases per 100,000 residents."""
+  NEW_LUNG_CANCER_RATE
+  """New malignant melanoma cases per 100,000 residents."""
+  NEW_MELANOMA_RATE
+  """Percentage of examined 19-year-olds free of approximal caries."""
+  APPROXIMAL_CARIES_FREE_SHARE
+  """Median registered intact teeth in adults."""
+  MEDIAN_INTACT_TEETH
+  """Regional dental staff in full-time equivalents."""
+  DENTAL_STAFF_EQUIVALENTS
+  """Cost of dental care including medicines per resident."""
+  DENTAL_COST_PER_RESIDENT
+  """Patients in specialist outpatient care for harmful use or dependence."""
+  ADDICTION_OUTPATIENT_COUNT
+  """Specialist outpatient visits involving harmful use or dependence."""
+  ADDICTION_VISIT_COUNT
+  """Net cost of municipal labour market measures per resident."""
+  LABOUR_MEASURES_NET_COST
+  """Net cost of refugee reception per resident."""
+  REFUGEE_RECEPTION_NET_COST
+  """Permanent employees outside trade unions in thousands."""
+  PERMANENT_NON_MEMBERS
+  """Temporary employees outside trade unions in thousands."""
+  TEMPORARY_NON_MEMBERS
+  """Mean weeks unemployed among unemployed people aged 15–74."""
+  MEAN_UNEMPLOYMENT_WEEKS
+  """Survey margin of error in weeks for mean unemployment duration at ages 15–74."""
+  UNEMPLOYMENT_WEEKS_MARGIN
+  """Mean weekly hours agreed by employed people aged 15–74."""
+  AGREED_HOURS_MEAN
+  """Survey margin of error for mean agreed weekly hours at ages 15–74."""
+  AGREED_HOURS_MARGIN
+  """People working from home more than half of their working days in the reference week."""
+  MOSTLY_HOME_WORKING
+  """People at work with no days worked from home in the reference week."""
+  NO_HOME_WORKING
+  """Percentage of people aged 65–74 in the labour force."""
+  OLDER_PARTICIPATION_RATE
+  """Employment rate among people aged 65–74."""
+  OLDER_EMPLOYMENT_RATE
+  """Employed students aged 15–24 in thousands."""
+  EMPLOYED_YOUNG_STUDENTS
+  """People aged 15–24 neither employed nor studying in thousands."""
+  YOUTH_OUTSIDE_BOTH
+  """Percentage of pupils in grade 9 reporting lifetime drug use."""
+  GRADE_NINE_DRUG_USE
+  """Percentage of second-year upper secondary pupils reporting lifetime drug use."""
+  UPPER_SCHOOL_DRUG_USE
+  """Percentage of current cigarette smokers in grade 9."""
+  GRADE_NINE_SMOKING
+  """Percentage of current smokers in upper secondary year 2."""
+  UPPER_SCHOOL_SMOKING
+  """Share at ages 16–84 with BMI from 25 to below 30."""
+  ADULT_OVERWEIGHT_SHARE
+  """Share at ages 16–84 with BMI at least 30."""
+  ADULT_OBESITY_SHARE
+  """Percentage with healthcare-associated infections in the residential care survey."""
+  CARE_INFECTION_SHARE
+  """Residents in the denominator of the residential infection survey."""
+  INFECTION_SURVEY_RESIDENTS
   """Recipients of the Nobel Prize in Physics worldwide."""
   PHYSICS_LAUREATES
   """Recipients of the Nobel Prize in Chemistry worldwide."""
@@ -9094,6 +9386,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """New diagnoses per 100,000. The all-cancer rate is age standardised. Cervical cancer refers to women. Site rates do not sum to the total."""
+  tumourIncidence: TumourIncidenceChoices
   """Percentage fairly or very positive about online health services and digitally supported care."""
   digitalCareOpinions: DigitalCareOpinionsChoices
   """Deaths per 100,000 aged 0–74 classified as treatable through health care or preventable through public health policy."""
@@ -9662,6 +9956,36 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """People aged 15–24 outside both employment and education. Counts are in thousands and confidence bounds refer to percentages."""
+  youthStatusByParentEducation: YouthStatusByParentEducationChoices
+  """Employed people in full-time or part-time education by age and sex."""
+  employedStudents: EmployedStudentsChoices
+  """People outside the labour force aged 15–74 by reason, including changes and margins of error."""
+  outsideLabourForce: OutsideLabourForceChoices
+  """People and rates by labour force status. Unemployment uses the labour force as denominator. The two survey populations overlap."""
+  labourStatusByAge: LabourStatusByAgeChoices
+  """People at work or absent all week and shares of employment. Survey populations overlap at ages 65–74."""
+  referenceWeekAttendance: ReferenceWeekAttendanceChoices
+  """Employed people at work aged 15–74 by share of reference week days worked from home and sector."""
+  homeWorkBySector: HomeWorkBySectorChoices
+  """Employed people at work during the reference week by share of working days spent working from home."""
+  homeWorkByAge: HomeWorkByAgeChoices
+  """Employed people aged 65–89 by weekly hours, including annual changes and survey margins."""
+  olderWorkerHours: OlderWorkerHoursChoices
+  """Employed people by contracted hours per week, sex and age."""
+  weeklyHoursByAge: WeeklyHoursByAgeChoices
+  """Employed people aged 15–74 by agreed hours and industry under NACE Rev. 2."""
+  weeklyHoursByIndustry: WeeklyHoursByIndustryChoices
+  """Average agreed hours per week for employed people by age and sex."""
+  averageAgreedHours: AverageAgreedHoursChoices
+  """Unemployed people by weeks of unemployment, age and sex with margins of error."""
+  unemploymentWeeks: UnemploymentWeeksChoices
+  """Mean weeks unemployed and unemployed population by age, including survey margins of error."""
+  averageUnemploymentSpell: AverageUnemploymentSpellChoices
+  """Permanent, temporary and other employment by age. Select one survey population as older ages overlap. Annual changes are in thousands."""
+  employmentAttachment: EmploymentAttachmentChoices
+  """Employees aged 15–74 by main union confederation, contract and sex. Margins of error accompany counts and shares."""
+  unionAffiliation: UnionAffiliationChoices
   """Employment of people aged 15–74 in thousands and published margins of error. Permanent employees are included in total employees."""
   contractsByOccupation: ContractsByOccupationChoices
   """Employment of people aged 15–74 by contract status, including self-employed and family workers. Thousands of people."""
@@ -10086,6 +10410,32 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Share of municipal school pupils with a documented special support programme."""
+  pupilSupportPlans: PupilSupportPlansChoices
+  """Pupils eligible for each upper secondary programme family. One pupil can qualify for several routes."""
+  programmeEligibility: ProgrammeEligibilityChoices
+  """Municipal school pupils in grade 9 whose final grade was higher or lower than the national test grade."""
+  testGradeComparison: TestGradeComparisonChoices
+  """Average merit score for 17 subjects by school operator, location or pupil residence."""
+  meritBySchool: MeritBySchoolChoices
+  """Pupils passing all parts of the specified national subject test."""
+  primaryTestPass: PrimaryTestPassChoices
+  """Resident pupils with at least grade E in the indicated subject."""
+  sixthGradePass: SixthGradePassChoices
+  """Pupils meeting the grading criteria in all subjects studied. School location and residence are alternative populations."""
+  allSubjectsPassed: AllSubjectsPassedChoices
+  """Percentage of full-time equivalent teachers in grades 1–9 with a higher education teaching qualification."""
+  teacherDegrees: TeacherDegreesChoices
+  """Pupils per full-time equivalent teacher in grades 1–9 by school operator."""
+  teachingRatios: TeachingRatiosChoices
+  """Municipal education employees in November. Ages 55 and over include both older bands."""
+  schoolEmployeesByAge: SchoolEmployeesByAgeChoices
+  """Share by working time band among monthly paid municipal staff in November. The actual basis covers those working."""
+  schoolWorkExtent: SchoolWorkExtentChoices
+  """Share of November hours worked by municipal staff by employment arrangement and stage."""
+  schoolStaffHours: SchoolStaffHoursChoices
+  """Share of municipal employees in November by pay arrangement, contract and education stage."""
+  schoolStaffContracts: SchoolStaffContractsChoices
   """Appropriations for transnational research by recipient, in millions of SEK. Budget allocations differ from realised expenditures."""
   internationalResearchBudget: InternationalResearchBudgetChoices
   """Share eligible for upper secondary school or higher education, by sex and background. The stages have different eligible populations."""
@@ -14073,6 +14423,18 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Marine protection and coastal development use different spatial denominators."""
+  coastalIndicators(year: Int!): CoastalIndicatorFacts
+  """Percentage of the sea shoreline affected by buildings."""
+  developedShoreShare: StatisticalSeries!
+  """Percentage of sea area under marine protection."""
+  marineAreaShare: StatisticalSeries!
+  """Mean distance from residents to the nearest protected natural area."""
+  natureDistance: Measure!
+  """Buildings close to the sea and the percentage of sea shoreline affected by development."""
+  coastalDevelopment: Measure!
+  """Protected sea area in hectares and as a percentage of the total sea area in the reporting geography."""
+  marineCoverage: Measure!
   """Cultural reserves and the area they cover."""
   culturalLandscapes(year: Int!): CulturalLandscapeFacts
   """Area of cultural reserves in hectares."""
@@ -14162,6 +14524,10 @@ type SwedishNature {
 }
 
 type SwedishNatureYear {
+  """Percentage of the sea shoreline affected by buildings."""
+  developedShoreShare: Reading!
+  """Percentage of sea area under marine protection."""
+  marineAreaShare: Reading!
   """Area of cultural reserves in hectares."""
   culturalReserveArea: Reading!
   """Number of cultural reserves."""
@@ -14191,6 +14557,12 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Mean distance from residents to the nearest protected natural area."""
+  natureDistance: NatureDistanceChoices
+  """Buildings close to the sea and the percentage of sea shoreline affected by development."""
+  coastalDevelopment: CoastalDevelopmentChoices
+  """Protected sea area in hectares and as a percentage of the total sea area in the reporting geography."""
+  marineCoverage: MarineCoverageChoices
   """Designated cultural landscapes across Sweden. Select number of reserves or area in hectares."""
   cultureReserves: CultureReservesChoices
   """Percentage of each surface under protection in national parks, nature reserves, nature conservation areas or habitat protection areas."""
@@ -15032,6 +15404,16 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Healthcare-associated infections in participating residential care facilities on the survey day."""
+  infectionPrevalence(year: Int!): ResidentialInfectionFacts
+  """Residents in the denominator of the residential infection survey."""
+  infectionSurveyResidents: StatisticalSeries!
+  """Percentage with healthcare-associated infections in the residential care survey."""
+  careInfectionShare: StatisticalSeries!
+  """Healthcare-associated infection prevalence by type among participating residents. Confidence limits apply to shares."""
+  infectionTypes: Measure!
+  """Skin or urinary infections by wound or catheter status. Use the corresponding resident denominator for each category."""
+  infectionRiskGroups: Measure!
   """Antibiotic use among participating older residents on the survey day."""
   antibioticSurvey(year: Int!): CareAntibioticFacts
   """Residential care survey participants across all unit types."""
@@ -15103,6 +15485,10 @@ type SwedishElderCare {
 }
 
 type SwedishElderCareYear {
+  """Residents in the denominator of the residential infection survey."""
+  infectionSurveyResidents: Reading!
+  """Percentage with healthcare-associated infections in the residential care survey."""
+  careInfectionShare: Reading!
   """Count receiving antibiotics for any indication."""
   careAntibioticCount: Reading!
   """Percentage receiving antibiotics for any indication."""
@@ -15128,6 +15514,10 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Healthcare-associated infection prevalence by type among participating residents. Confidence limits apply to shares."""
+  infectionTypes: InfectionTypesChoices
+  """Skin or urinary infections by wound or catheter status. Use the corresponding resident denominator for each category."""
+  infectionRiskGroups: InfectionRiskGroupsChoices
   """Share and count of selected prescriptions within each indication. The denominator is eligible therapeutic prescriptions in the survey."""
   prescriptionComposition: PrescriptionCompositionChoices
   """Residents using antibiotics for skin or urinary conditions by wound or catheter status, with 95 percent confidence limits."""
@@ -16843,6 +17233,16 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Net municipal programme spending per resident."""
+  programmeSpending(year: Int!): LocalSpendingFacts
+  """Net cost of refugee reception per resident."""
+  refugeeReceptionNetCost: StatisticalSeries!
+  """Net cost of municipal labour market measures per resident."""
+  labourMeasuresNetCost: StatisticalSeries!
+  """Net municipal spending per resident for commercial services. Broad activities overlap their components."""
+  enterpriseNetCosts: Measure!
+  """National municipal costs, revenue and net costs per resident by programme."""
+  localProgrammes: Measure!
   """Distinct identifiers across all valid framework agreements at capture."""
   procurementCoverage(year: Int!): ProcurementCoverageFacts
   """Distinct supplier organisation numbers across all purchasing areas."""
@@ -16940,6 +17340,10 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Net cost of refugee reception per resident."""
+  refugeeReceptionNetCost: Reading!
+  """Net cost of municipal labour market measures per resident."""
+  labourMeasuresNetCost: Reading!
   """Distinct supplier organisation numbers across all purchasing areas."""
   frameworkSuppliers: Reading!
   """Distinct agreement numbers across all purchasing areas."""
@@ -16985,6 +17389,10 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Net municipal spending per resident for commercial services. Broad activities overlap their components."""
+  enterpriseNetCosts: EnterpriseNetCostsChoices
+  """National municipal costs, revenue and net costs per resident by programme."""
+  localProgrammes: LocalProgrammesChoices
   """Distinct agreement numbers or supplier organisations at capture. Each can occur in several areas. Use All for the national total. Counts cannot measure spending."""
   procurementRegister: ProcurementRegisterChoices
   """Local government utility costs, net costs and investment outlays in SEK per resident. Coverage differs by statistic."""
@@ -17669,6 +18077,20 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Self-reported weight status at ages 16–84. Through 2018 the year starts a two-year period."""
+  weightStatus(year: Int!): AdultWeightStatusFacts
+  """Share at ages 16–84 with BMI at least 30."""
+  adultObesityShare: StatisticalSeries!
+  """Share at ages 16–84 with BMI from 25 to below 30."""
+  adultOverweightShare: StatisticalSeries!
+  """Percentage and confidence limits by BMI category, age and sex. Through 2018 the year starts a two-year survey period."""
+  weightByAgeBand: Measure!
+  """Percentage and confidence limits by BMI category, residence duration and sex. Through 2018 the year starts a two-year survey period."""
+  weightByResidenceDuration: Measure!
+  """Percentage and confidence limits by BMI category, education and sex. Through 2018 the year starts a two-year survey period."""
+  weightByEducation: Measure!
+  """Percentage by age and sex. Select a classification system and weight range. School years use the ending year."""
+  pupilWeightStatus: Measure!
   """Reported height and weight. Before 2020 each year starts a two-year wave. From 2020 each observation covers one year. Shares and confidence bounds are percentages."""
   weightSurveyByUrbanisation: Measure!
   """Reported height and weight. Before 2020 each year starts a two-year wave. From 2020 each observation covers one year. Shares and confidence bounds are percentages."""
@@ -17836,6 +18258,10 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Share at ages 16–84 with BMI at least 30."""
+  adultObesityShare: Reading!
+  """Share at ages 16–84 with BMI from 25 to below 30."""
+  adultOverweightShare: Reading!
   """Percent aged 16 and over reporting unmet dental needs."""
   unmetDentalShare: Reading!
   """Percent aged 16 and over reporting unmet medical needs."""
@@ -17897,6 +18323,14 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Percentage and confidence limits by BMI category, age and sex. Through 2018 the year starts a two-year survey period."""
+  weightByAgeBand: WeightByAgeBandChoices
+  """Percentage and confidence limits by BMI category, residence duration and sex. Through 2018 the year starts a two-year survey period."""
+  weightByResidenceDuration: WeightByResidenceDurationChoices
+  """Percentage and confidence limits by BMI category, education and sex. Through 2018 the year starts a two-year survey period."""
+  weightByEducation: WeightByEducationChoices
+  """Percentage by age and sex. Select a classification system and weight range. School years use the ending year."""
+  pupilWeightStatus: PupilWeightStatusChoices
   """Reported height and weight. Before 2020 each year starts a two-year wave. From 2020 each observation covers one year. Shares and confidence bounds are percentages."""
   weightSurveyByUrbanisation: WeightSurveyByUrbanisationChoices
   """Reported height and weight. Before 2020 each year starts a two-year wave. From 2020 each observation covers one year. Shares and confidence bounds are percentages."""
@@ -17982,6 +18416,24 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Pupils who smoked in the past year and still smoke."""
+  pupilSmoking(year: Int!): PupilSmokingFacts
+  """Pupils reporting any lifetime illicit drug use."""
+  pupilSubstanceUse(year: Int!): PupilSubstanceFacts
+  """Percentage of current smokers in upper secondary year 2."""
+  upperSchoolSmoking: StatisticalSeries!
+  """Percentage of current cigarette smokers in grade 9."""
+  gradeNineSmoking: StatisticalSeries!
+  """Percentage of second-year upper secondary pupils reporting lifetime drug use."""
+  upperSchoolDrugUse: StatisticalSeries!
+  """Percentage of pupils in grade 9 reporting lifetime drug use."""
+  gradeNineDrugUse: StatisticalSeries!
+  """Pupils who smoked cigarettes in the past year and still smoke."""
+  pupilCigaretteUse: Measure!
+  """Percentage of pupil smokers who report buying their own cigarettes. The upper secondary group is under 18."""
+  pupilCigarettePurchases: Measure!
+  """Pupils reporting any lifetime illicit drug use by school year group and sex."""
+  pupilDrugUse: Measure!
   """Percent aged 16–84 with risky alcohol consumption on the AUDIT-C screen."""
   drinkingRisk(year: Int!): DrinkingRiskFacts
   """Daily use among residents aged 16–84 in percent. Groups can overlap."""
@@ -18165,6 +18617,14 @@ type SwedishLivingHabits {
 }
 
 type SwedishLivingHabitsYear {
+  """Percentage of current smokers in upper secondary year 2."""
+  upperSchoolSmoking: Reading!
+  """Percentage of current cigarette smokers in grade 9."""
+  gradeNineSmoking: Reading!
+  """Percentage of second-year upper secondary pupils reporting lifetime drug use."""
+  upperSchoolDrugUse: Reading!
+  """Percentage of pupils in grade 9 reporting lifetime drug use."""
+  gradeNineDrugUse: Reading!
   """Percent of men aged 16–84 screening positive on AUDIT-C."""
   drinkingRiskMen: Reading!
   """Percent of women aged 16–84 screening positive on AUDIT-C."""
@@ -18198,6 +18658,12 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Pupils who smoked cigarettes in the past year and still smoke."""
+  pupilCigaretteUse: PupilCigaretteUseChoices
+  """Percentage of pupil smokers who report buying their own cigarettes. The upper secondary group is under 18."""
+  pupilCigarettePurchases: PupilCigarettePurchasesChoices
+  """Pupils reporting any lifetime illicit drug use by school year group and sex."""
+  pupilDrugUse: PupilDrugUseChoices
   """Percent aged 17–84 reporting indoor exposure at least weekly or seeking treatment for suspected effects. These are separate survey questions."""
   secondHandSmokeSurvey: SecondHandSmokeSurveyChoices
   """Survey percentages. Cigarette and snus dependence can overlap."""
@@ -21694,6 +22160,8 @@ input SwedishNonLifeInsuranceSelection {
 }
 
 type SwedishPersonalAssistance {
+  """Average hours granted per recipient under the Social Insurance Code in December."""
+  assistanceHours: Measure!
   """Annual personal assistance payments for all ages combined."""
   paymentsByAge(year: Int!): AssistancePaymentsByAge
   """Personal assistance payments in thousand SEK."""
@@ -21738,6 +22206,8 @@ type SwedishPersonalAssistanceYear {
 }
 
 input SwedishPersonalAssistanceSelection {
+  """Average hours granted per recipient under the Social Insurance Code in December."""
+  assistanceHours: AssistanceHoursChoices
   """Annual recipients and payments in thousand SEK by age and sex."""
   assistanceByAgeAndSex: AssistanceByAgeAndSexChoices
   """First awards and mean weekly hours by personal need and statutory eligibility group. Basic needs are a subset of all needs. A person can have several needs."""
@@ -23010,6 +23480,18 @@ type ResearchExpenditure {
 }
 
 type SwedishEducationFinance {
+  """Operating costs per pupil in municipal grades 1–9."""
+  pupilCosts(year: Int!): PupilCostFacts
+  """Municipal meal cost per pupil in grades 1–9."""
+  mealsPerPupil: StatisticalSeries!
+  """Municipal teaching cost per pupil in grades 1–9."""
+  teachingPerPupil: StatisticalSeries!
+  """Municipal net costs per resident by stage. The combined stage includes preschool class."""
+  schoolNetSpending: Measure!
+  """Home municipality spending by stage per pupil or per resident."""
+  residentSchoolCosts: Measure!
+  """Municipally run schools by component and stage. Stages overlap. Use the published total for each stage."""
+  instructionCosts: Measure!
   """Cost per full-time student in municipally operated adult education."""
   adultSpending(year: Int!): AdultSpendingFacts
   """Upper secondary programme cost in SEK per full-time student."""
@@ -23053,6 +23535,10 @@ type SwedishEducationFinance {
 }
 
 type SwedishEducationFinanceYear {
+  """Municipal meal cost per pupil in grades 1–9."""
+  mealsPerPupil: Reading!
+  """Municipal teaching cost per pupil in grades 1–9."""
+  teachingPerPupil: Reading!
   """Upper secondary programme cost in SEK per full-time student."""
   secondaryAdultCost: Reading!
   """Basic programme cost in SEK per full-time student."""
@@ -23068,6 +23554,12 @@ type SwedishEducationFinanceYear {
 }
 
 input SwedishEducationFinanceSelection {
+  """Municipal net costs per resident by stage. The combined stage includes preschool class."""
+  schoolNetSpending: SchoolNetSpendingChoices
+  """Home municipality spending by stage per pupil or per resident."""
+  residentSchoolCosts: ResidentSchoolCostsChoices
+  """Municipally run schools by component and stage. Stages overlap. Use the published total for each stage."""
+  instructionCosts: InstructionCostsChoices
   """SEK per full-time student in municipally operated adult education."""
   adultUnitCost: AdultUnitCostChoices
   """SEK per pupil in municipally operated adapted schools. Components are included in the total."""
@@ -29908,6 +30400,18 @@ type ClimateConcernFacts {
 }
 
 type SwedishAssistiveTechnology {
+  """Movements of manual wheelchairs through regional centres."""
+  wheelchairActivity(year: Int!): WheelchairActivityFacts
+  """Manual wheelchairs returned to regional centres."""
+  manualWheelchairsReturned: StatisticalSeries!
+  """Manual wheelchairs issued on personal prescription."""
+  manualWheelchairsIssued: StatisticalSeries!
+  """New manual wheelchairs purchased by regional centres."""
+  manualWheelchairsPurchased: StatisticalSeries!
+  """Visits per 1,000 residents in disability and assistive technology services."""
+  assistiveCareVisits: Measure!
+  """New purchases, devices issued on personal prescription and returns. Each movement has a count and a rate per 10,000 residents."""
+  mobilityAidFlows: Measure!
   """Devices prescribed for hearing or vision."""
   sensoryAids(year: Int!): SensoryAidsFacts
   """Prescribed mobility aids, counted as devices."""
@@ -29925,6 +30429,12 @@ type SwedishAssistiveTechnology {
 }
 
 type SwedishAssistiveTechnologyYear {
+  """Manual wheelchairs returned to regional centres."""
+  manualWheelchairsReturned: Reading!
+  """Manual wheelchairs issued on personal prescription."""
+  manualWheelchairsIssued: Reading!
+  """New manual wheelchairs purchased by regional centres."""
+  manualWheelchairsPurchased: Reading!
   """Number of video magnifiers prescribed during the year."""
   prescribedVideoMagnifiers: Reading!
   """Number of hearing aids prescribed during the year."""
@@ -29936,6 +30446,10 @@ type SwedishAssistiveTechnologyYear {
 }
 
 input SwedishAssistiveTechnologySelection {
+  """Visits per 1,000 residents in disability and assistive technology services."""
+  assistiveCareVisits: AssistiveCareVisitsChoices
+  """New purchases, devices issued on personal prescription and returns. Each movement has a count and a rate per 10,000 residents."""
+  mobilityAidFlows: MobilityAidFlowsChoices
   """Number of devices prescribed during the year, by device type. A person can receive multiple devices. Reporting coverage can change."""
   prescribedDevices: PrescribedDevicesChoices
 }
@@ -31145,6 +31659,26 @@ input SwedishMedicineSupplySelection {
 }
 
 type SwedishDentalCare {
+  """Regional dental staffing and spending."""
+  dentalResources(year: Int!): DentalResourceFacts
+  """Tooth condition in examined young people and adults."""
+  toothHealth(year: Int!): ToothHealthFacts
+  """Cost of dental care including medicines per resident."""
+  dentalCostPerResident: StatisticalSeries!
+  """Regional dental staff in full-time equivalents."""
+  dentalStaffEquivalents: StatisticalSeries!
+  """Median registered intact teeth in adults."""
+  medianIntactTeeth: StatisticalSeries!
+  """Percentage of examined 19-year-olds free of approximal caries."""
+  approximalCariesFreeShare: StatisticalSeries!
+  """Share of time worked by regional dental staff by employment arrangement."""
+  dentalHours: Measure!
+  """Regionally employed dental staff on monthly pay and full-time equivalents."""
+  dentalWorkforce: Measure!
+  """Costs including medicines and net costs per resident."""
+  dentalExpenditure: Measure!
+  """Examined 19-year-olds free of decay between teeth and median intact teeth in adults."""
+  toothCondition: Measure!
   """Percent of examined children without caries at each age."""
   childDentalHealth(year: Int!): ChildDentalFacts
   """Annual visits and coverage of examinations over two years."""
@@ -31178,6 +31712,14 @@ type SwedishDentalCare {
 }
 
 type SwedishDentalCareYear {
+  """Cost of dental care including medicines per resident."""
+  dentalCostPerResident: Reading!
+  """Regional dental staff in full-time equivalents."""
+  dentalStaffEquivalents: Reading!
+  """Median registered intact teeth in adults."""
+  medianIntactTeeth: Reading!
+  """Percentage of examined 19-year-olds free of approximal caries."""
+  approximalCariesFreeShare: Reading!
   """Percent without caries at age twelve."""
   cariesFreeAtTwelve: Reading!
   """Percent without caries at age six."""
@@ -31191,6 +31733,14 @@ type SwedishDentalCareYear {
 }
 
 input SwedishDentalCareSelection {
+  """Share of time worked by regional dental staff by employment arrangement."""
+  dentalHours: DentalHoursChoices
+  """Regionally employed dental staff on monthly pay and full-time equivalents."""
+  dentalWorkforce: DentalWorkforceChoices
+  """Costs including medicines and net costs per resident."""
+  dentalExpenditure: DentalExpenditureChoices
+  """Examined 19-year-olds free of decay between teeth and median intact teeth in adults."""
+  toothCondition: ToothConditionChoices
   """Share receiving disease treatment by condition, percent."""
   dentalTreatment: DentalTreatmentChoices
   """Patient share with one or more extractions for each disease, percent."""
@@ -31210,6 +31760,20 @@ input SwedishDentalCareSelection {
 }
 
 type SwedishChildcare {
+  """Preschool staffing across operators."""
+  preschoolWork(year: Int!): PreschoolWorkFacts
+  """Enrolled children per full-time equivalent in preschool."""
+  preschoolChildLoad: StatisticalSeries!
+  """Preschool staff in full-time equivalents."""
+  preschoolStaffEquivalents: StatisticalSeries!
+  """Staff and enrolled children per employee in educational care."""
+  educationalCareStaffing: Measure!
+  """Share of enrolled children in educational care by operator."""
+  educationalCareMix: Measure!
+  """Staff in full-time equivalents and enrolled children per full-time equivalent."""
+  preschoolStaffing: Measure!
+  """Share of full-time equivalent posts by qualification and operator. Qualifications may overlap."""
+  preschoolQualifications: Measure!
   """Annual cost in SEK per enrolled child."""
   enrolledChildCosts(year: Int!): EnrolledChildCostFacts
   """After-school enrolment as a percentage of residents in each age range."""
@@ -31259,6 +31823,10 @@ type SwedishChildcare {
 }
 
 type SwedishChildcareYear {
+  """Enrolled children per full-time equivalent in preschool."""
+  preschoolChildLoad: Reading!
+  """Preschool staff in full-time equivalents."""
+  preschoolStaffEquivalents: Reading!
   """SEK per child enrolled in after-school care."""
   afterSchoolCostPerChild: Reading!
   """SEK per child enrolled in preschool."""
@@ -31274,6 +31842,14 @@ type SwedishChildcareYear {
 }
 
 input SwedishChildcareSelection {
+  """Staff and enrolled children per employee in educational care."""
+  educationalCareStaffing: EducationalCareStaffingChoices
+  """Share of enrolled children in educational care by operator."""
+  educationalCareMix: EducationalCareMixChoices
+  """Staff in full-time equivalents and enrolled children per full-time equivalent."""
+  preschoolStaffing: PreschoolStaffingChoices
+  """Share of full-time equivalent posts by qualification and operator. Qualifications may overlap."""
+  preschoolQualifications: PreschoolQualificationsChoices
   """SEK per enrolled child for each service."""
   childcareUnitCosts: ChildcareUnitCostsChoices
   """Revenue, cost and net cost in SEK per resident for each service."""
@@ -32380,6 +32956,18 @@ input SwedishLandUseSelection {
 }
 
 type SwedishDisabilitySupport {
+  """People receiving services under LSS. Service groups may overlap."""
+  supportParticipation(year: Int!): SupportParticipationFacts
+  """People receiving daily activities under LSS."""
+  dailyActivityRecipients: StatisticalSeries!
+  """People receiving housing under LSS."""
+  supportedHousingRecipients: StatisticalSeries!
+  """People with LSS services per 10,000 residents in the same age group."""
+  supportReach: Measure!
+  """Percentage of people receiving LSS support who use each service."""
+  recipientShares: Measure!
+  """People and rates per 10,000 residents. Services fall under LSS unless SFB is specified. A person may receive several services."""
+  serviceRecipients: Measure!
   """Municipal personal assistants in headcount and full-time equivalents."""
   assistantStaffing(year: Int!): AssistantStaffingFacts
   """Units participating in the disability service survey."""
@@ -32421,6 +33009,10 @@ type SwedishDisabilitySupport {
 }
 
 type SwedishDisabilitySupportYear {
+  """People receiving daily activities under LSS."""
+  dailyActivityRecipients: Reading!
+  """People receiving housing under LSS."""
+  supportedHousingRecipients: Reading!
   """Municipally employed personal assistants in full-time equivalents."""
   personalAssistantEquivalents: Reading!
   """Monthly paid personal assistants in municipal employment."""
@@ -32436,6 +33028,12 @@ type SwedishDisabilitySupportYear {
 }
 
 input SwedishDisabilitySupportSelection {
+  """People with LSS services per 10,000 residents in the same age group."""
+  supportReach: SupportReachChoices
+  """Percentage of people receiving LSS support who use each service."""
+  recipientShares: RecipientSharesChoices
+  """People and rates per 10,000 residents. Services fall under LSS unless SFB is specified. A person may receive several services."""
+  serviceRecipients: ServiceRecipientsChoices
   """Monthly paid staff and full-time equivalents in municipal employment."""
   assistantWorkforce: AssistantWorkforceChoices
   """Survey percentages for prevention procedures and structured teaching competence. Check the denominator for each practice."""
@@ -32459,6 +33057,18 @@ input SwedishDisabilitySupportSelection {
 }
 
 type SwedishSocialWork {
+  """Specialist outpatient care involving harmful substance use or dependence."""
+  dependencyServices(year: Int!): DependencyServiceFacts
+  """Specialist outpatient visits involving harmful use or dependence."""
+  addictionVisitCount: StatisticalSeries!
+  """Patients in specialist outpatient care for harmful use or dependence."""
+  addictionOutpatientCount: StatisticalSeries!
+  """Patient and visit counts and rates per 1,000 residents for harmful use or dependence in specialist outpatient care."""
+  addictionOutpatients: Measure!
+  """Residential support and institutional care days per resident aged 21–64."""
+  addictionCareDays: Measure!
+  """Municipal spending and revenue for adult care per resident. Open services include the housing and individual support components."""
+  addictionAccounts: Measure!
   """Municipally employed social workers."""
   socialStaffing(year: Int!): SocialStaffingFacts
   """Individual and family social services in SEK per resident."""
@@ -32484,6 +33094,10 @@ type SwedishSocialWork {
 }
 
 type SwedishSocialWorkYear {
+  """Specialist outpatient visits involving harmful use or dependence."""
+  addictionVisitCount: Reading!
+  """Patients in specialist outpatient care for harmful use or dependence."""
+  addictionOutpatientCount: Reading!
   """Social workers in full-time equivalents."""
   socialWorkerEquivalents: Reading!
   """Monthly paid social workers."""
@@ -32495,6 +33109,12 @@ type SwedishSocialWorkYear {
 }
 
 input SwedishSocialWorkSelection {
+  """Patient and visit counts and rates per 1,000 residents for harmful use or dependence in specialist outpatient care."""
+  addictionOutpatients: AddictionOutpatientsChoices
+  """Residential support and institutional care days per resident aged 21–64."""
+  addictionCareDays: AddictionCareDaysChoices
+  """Municipal spending and revenue for adult care per resident. Open services include the housing and individual support components."""
+  addictionAccounts: AddictionAccountsChoices
   """Percent of staff by age, with counts for older staff. Age groups overlap."""
   socialWorkAge: SocialWorkAgeChoices
   """Monthly paid staff by contracted or worked share of full time in percent."""
@@ -34589,4 +35209,774 @@ type IndustrialResearchFacts {
   people: AnnualFact!
   """Internal business research in full-time equivalents."""
   equivalents: AnnualFact!
+}
+
+type SwedishAccreditation {
+  """Accreditations by management system on the capture date. Fields can overlap."""
+  systemCertification(year: Int!): SystemCertificationFacts
+  """Accreditation coverage for chemical analysis on the capture date."""
+  chemicalAnalysis(year: Int!): ChemicalAnalysisFacts
+  """Swedish accreditations for own vehicle repairs on the capture date."""
+  vehicleRepair(year: Int!): VehicleRepairFacts
+  """Accreditations for information security management systems."""
+  securitySystemAccreditations: StatisticalSeries!
+  """Accreditations for quality management systems."""
+  qualitySystemAccreditations: StatisticalSeries!
+  """Distinct disclosed organisation numbers for chemical analysis."""
+  chemicalAnalysisOrganisations: StatisticalSeries!
+  """Accreditation numbers for chemical analysis in Sweden."""
+  chemicalAnalysisAccreditations: StatisticalSeries!
+  """Accreditations for own repairs with no published organisation number."""
+  repairAccreditationsWithoutId: StatisticalSeries!
+  """Distinct disclosed organisation numbers for own vehicle repairs."""
+  identifiedRepairOrganisations: StatisticalSeries!
+  """Distinct accreditation numbers for own vehicle repairs."""
+  repairAccreditations: StatisticalSeries!
+  """Quality assessment of professional and public services. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  serviceQuality: Measure!
+  """Assessment of protective equipment, information security and risk. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  securityAssessment: Measure!
+  """Designation of third party bodies by role and applicable standard. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  assuranceBodies: Measure!
+  """Technical certification of personnel by occupation or specialism. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  technicalCompetence: Measure!
+  """Verification of climate reporting, environmental performance and production practices. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  environmentalVerification: Measure!
+  """Assessment of management systems by their intended purpose. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  managementSystems: Measure!
+  """Performance, durability and production controls for materials, products and manufacturing processes. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  productTesting: Measure!
+  """Laboratory and clinical procedures in human and animal health. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  medicalTesting: Measure!
+  """Analysis of substances, biological samples, food and agricultural inputs. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  laboratoryFields: Measure!
+  """Physical quantities and regulated measuring equipment. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  measurementFields: Measure!
+  """Inspection of industrial equipment and processes for storing and handling pressurised substances. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  pressureSafety: Measure!
+  """Inspection services, workshop controls and instruments used in road traffic. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  vehicleInspection: Measure!
+}
+
+type SwedishAccreditationYear {
+  """Accreditations for information security management systems."""
+  securitySystemAccreditations: Reading!
+  """Accreditations for quality management systems."""
+  qualitySystemAccreditations: Reading!
+  """Distinct disclosed organisation numbers for chemical analysis."""
+  chemicalAnalysisOrganisations: Reading!
+  """Accreditation numbers for chemical analysis in Sweden."""
+  chemicalAnalysisAccreditations: Reading!
+  """Accreditations for own repairs with no published organisation number."""
+  repairAccreditationsWithoutId: Reading!
+  """Distinct disclosed organisation numbers for own vehicle repairs."""
+  identifiedRepairOrganisations: Reading!
+  """Distinct accreditation numbers for own vehicle repairs."""
+  repairAccreditations: Reading!
+}
+
+input SwedishAccreditationSelection {
+  """Quality assessment of professional and public services. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  serviceQuality: ServiceQualityChoices
+  """Assessment of protective equipment, information security and risk. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  securityAssessment: SecurityAssessmentChoices
+  """Designation of third party bodies by role and applicable standard. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  assuranceBodies: AssuranceBodiesChoices
+  """Technical certification of personnel by occupation or specialism. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  technicalCompetence: TechnicalCompetenceChoices
+  """Verification of climate reporting, environmental performance and production practices. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  environmentalVerification: EnvironmentalVerificationChoices
+  """Assessment of management systems by their intended purpose. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  managementSystems: ManagementSystemsChoices
+  """Performance, durability and production controls for materials, products and manufacturing processes. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  productTesting: ProductTestingChoices
+  """Laboratory and clinical procedures in human and animal health. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  medicalTesting: MedicalTestingChoices
+  """Analysis of substances, biological samples, food and agricultural inputs. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  laboratoryFields: LaboratoryFieldsChoices
+  """Physical quantities and regulated measuring equipment. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  measurementFields: MeasurementFieldsChoices
+  """Inspection of industrial equipment and processes for storing and handling pressurised substances. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  pressureSafety: PressureSafetyChoices
+  """Inspection services, workshop controls and instruments used in road traffic. Register snapshot. Identified organisations exclude blank numbers. Fields overlap."""
+  vehicleInspection: VehicleInspectionChoices
+}
+
+"""Choose exact labels from vehicleInspection.classifications. Omit a choice to browse."""
+input VehicleInspectionChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from pressureSafety.classifications. Omit a choice to browse."""
+input PressureSafetyChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from measurementFields.classifications. Omit a choice to browse."""
+input MeasurementFieldsChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from laboratoryFields.classifications. Omit a choice to browse."""
+input LaboratoryFieldsChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from medicalTesting.classifications. Omit a choice to browse."""
+input MedicalTestingChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from productTesting.classifications. Omit a choice to browse."""
+input ProductTestingChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from managementSystems.classifications. Omit a choice to browse."""
+input ManagementSystemsChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from environmentalVerification.classifications. Omit a choice to browse."""
+input EnvironmentalVerificationChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from technicalCompetence.classifications. Omit a choice to browse."""
+input TechnicalCompetenceChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from assuranceBodies.classifications. Omit a choice to browse."""
+input AssuranceBodiesChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from securityAssessment.classifications. Omit a choice to browse."""
+input SecurityAssessmentChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from serviceQuality.classifications. Omit a choice to browse."""
+input ServiceQualityChoices {
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolStaffContracts.classifications. Omit a choice to browse."""
+input SchoolStaffContractsChoices {
+  contract: String
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from schoolStaffHours.classifications. Omit a choice to browse."""
+input SchoolStaffHoursChoices {
+  contract: String
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from schoolWorkExtent.classifications. Omit a choice to browse."""
+input SchoolWorkExtentChoices {
+  extent: String
+  basis: String
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from schoolEmployeesByAge.classifications. Omit a choice to browse."""
+input SchoolEmployeesByAgeChoices {
+  age: String
+  statistic: String
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from teachingRatios.classifications. Omit a choice to browse."""
+input TeachingRatiosChoices {
+  coverage: String
+}
+
+"""Choose exact labels from teacherDegrees.classifications. Omit a choice to browse."""
+input TeacherDegreesChoices {
+  coverage: String
+}
+
+"""Choose exact labels from allSubjectsPassed.classifications. Omit a choice to browse."""
+input AllSubjectsPassedChoices {
+  coverage: String
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from sixthGradePass.classifications. Omit a choice to browse."""
+input SixthGradePassChoices {
+  subject: String
+  sex: String
+}
+
+"""Choose exact labels from primaryTestPass.classifications. Omit a choice to browse."""
+input PrimaryTestPassChoices {
+  coverage: String
+  subject: String
+  sex: String
+}
+
+"""Choose exact labels from meritBySchool.classifications. Omit a choice to browse."""
+input MeritBySchoolChoices {
+  coverage: String
+  sex: String
+}
+
+"""Choose exact labels from testGradeComparison.classifications. Omit a choice to browse."""
+input TestGradeComparisonChoices {
+  finalGrade: String
+  subject: String
+  sex: String
+}
+
+"""Choose exact labels from programmeEligibility.classifications. Omit a choice to browse."""
+input ProgrammeEligibilityChoices {
+  programme: String
+  coverage: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSupportPlans.classifications. Omit a choice to browse."""
+input PupilSupportPlansChoices {
+  grade: String
+}
+
+"""Choose exact labels from instructionCosts.classifications. Omit a choice to browse."""
+input InstructionCostsChoices {
+  component: String
+  stage: String
+}
+
+"""Choose exact labels from residentSchoolCosts.classifications. Omit a choice to browse."""
+input ResidentSchoolCostsChoices {
+  stage: String
+  basis: String
+}
+
+"""Choose exact labels from schoolNetSpending.classifications. Omit a choice to browse."""
+input SchoolNetSpendingChoices {
+  stage: String
+}
+
+"""Choose exact labels from preschoolQualifications.classifications. Omit a choice to browse."""
+input PreschoolQualificationsChoices {
+  operator: String
+  qualification: String
+}
+
+"""Choose exact labels from preschoolStaffing.classifications. Omit a choice to browse."""
+input PreschoolStaffingChoices {
+  operator: String
+  statistic: String
+}
+
+"""Choose exact labels from educationalCareMix.classifications. Omit a choice to browse."""
+input EducationalCareMixChoices {
+  operator: String
+}
+
+"""Choose exact labels from educationalCareStaffing.classifications. Omit a choice to browse."""
+input EducationalCareStaffingChoices {
+  statistic: String
+}
+
+"""Choose exact labels from serviceRecipients.classifications. Omit a choice to browse."""
+input ServiceRecipientsChoices {
+  service: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from recipientShares.classifications. Omit a choice to browse."""
+input RecipientSharesChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from supportReach.classifications. Omit a choice to browse."""
+input SupportReachChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from assistanceHours.classifications. Omit a choice to browse."""
+input AssistanceHoursChoices {
+  basis: String
+  sex: String
+}
+
+"""Choose exact labels from mobilityAidFlows.classifications. Omit a choice to browse."""
+input MobilityAidFlowsChoices {
+  movement: String
+  device: String
+  statistic: String
+}
+
+"""Choose exact labels from assistiveCareVisits.classifications. Omit a choice to browse."""
+input AssistiveCareVisitsChoices {
+  service: String
+}
+
+"""Choose exact labels from marineCoverage.classifications. Omit a choice to browse."""
+input MarineCoverageChoices {
+  statistic: String
+}
+
+"""Choose exact labels from coastalDevelopment.classifications. Omit a choice to browse."""
+input CoastalDevelopmentChoices {
+  statistic: String
+}
+
+"""Choose exact labels from natureDistance.classifications. Omit a choice to browse."""
+input NatureDistanceChoices {
+  statistic: String
+}
+
+"""Choose exact labels from tumourIncidence.classifications. Omit a choice to browse."""
+input TumourIncidenceChoices {
+  site: String
+  sex: String
+}
+
+"""Choose exact labels from toothCondition.classifications. Omit a choice to browse."""
+input ToothConditionChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from dentalExpenditure.classifications. Omit a choice to browse."""
+input DentalExpenditureChoices {
+  basis: String
+}
+
+"""Choose exact labels from dentalWorkforce.classifications. Omit a choice to browse."""
+input DentalWorkforceChoices {
+  statistic: String
+}
+
+"""Choose exact labels from dentalHours.classifications. Omit a choice to browse."""
+input DentalHoursChoices {
+  contract: String
+  sex: String
+}
+
+"""Choose exact labels from addictionAccounts.classifications. Omit a choice to browse."""
+input AddictionAccountsChoices {
+  component: String
+}
+
+"""Choose exact labels from addictionCareDays.classifications. Omit a choice to browse."""
+input AddictionCareDaysChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from addictionOutpatients.classifications. Omit a choice to browse."""
+input AddictionOutpatientsChoices {
+  statistic: String
+  basis: String
+  sex: String
+}
+
+"""Choose exact labels from localProgrammes.classifications. Omit a choice to browse."""
+input LocalProgrammesChoices {
+  activity: String
+  account: String
+}
+
+"""Choose exact labels from enterpriseNetCosts.classifications. Omit a choice to browse."""
+input EnterpriseNetCostsChoices {
+  activity: String
+}
+
+"""Choose exact labels from unionAffiliation.classifications. Omit a choice to browse."""
+input UnionAffiliationChoices {
+  contract: String
+  affiliation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentAttachment.classifications. Omit a choice to browse."""
+input EmploymentAttachmentChoices {
+  population: String
+  status: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from averageUnemploymentSpell.classifications. Omit a choice to browse."""
+input AverageUnemploymentSpellChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from unemploymentWeeks.classifications. Omit a choice to browse."""
+input UnemploymentWeeksChoices {
+  duration: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from averageAgreedHours.classifications. Omit a choice to browse."""
+input AverageAgreedHoursChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyHoursByIndustry.classifications. Omit a choice to browse."""
+input WeeklyHoursByIndustryChoices {
+  hours: String
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyHoursByAge.classifications. Omit a choice to browse."""
+input WeeklyHoursByAgeChoices {
+  hours: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from olderWorkerHours.classifications. Omit a choice to browse."""
+input OlderWorkerHoursChoices {
+  hours: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from homeWorkByAge.classifications. Omit a choice to browse."""
+input HomeWorkByAgeChoices {
+  frequency: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from homeWorkBySector.classifications. Omit a choice to browse."""
+input HomeWorkBySectorChoices {
+  frequency: String
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from referenceWeekAttendance.classifications. Omit a choice to browse."""
+input ReferenceWeekAttendanceChoices {
+  population: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from labourStatusByAge.classifications. Omit a choice to browse."""
+input LabourStatusByAgeChoices {
+  population: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from outsideLabourForce.classifications. Omit a choice to browse."""
+input OutsideLabourForceChoices {
+  reason: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from employedStudents.classifications. Omit a choice to browse."""
+input EmployedStudentsChoices {
+  study: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from youthStatusByParentEducation.classifications. Omit a choice to browse."""
+input YouthStatusByParentEducationChoices {
+  statistic: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDrugUse.classifications. Omit a choice to browse."""
+input PupilDrugUseChoices {
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from pupilCigarettePurchases.classifications. Omit a choice to browse."""
+input PupilCigarettePurchasesChoices {
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from pupilCigaretteUse.classifications. Omit a choice to browse."""
+input PupilCigaretteUseChoices {
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from pupilWeightStatus.classifications. Omit a choice to browse."""
+input PupilWeightStatusChoices {
+  classification: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weightByEducation.classifications. Omit a choice to browse."""
+input WeightByEducationChoices {
+  category: String
+  statistic: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from weightByResidenceDuration.classifications. Omit a choice to browse."""
+input WeightByResidenceDurationChoices {
+  category: String
+  statistic: String
+  residenceDuration: String
+  sex: String
+}
+
+"""Choose exact labels from weightByAgeBand.classifications. Omit a choice to browse."""
+input WeightByAgeBandChoices {
+  category: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from infectionRiskGroups.classifications. Omit a choice to browse."""
+input InfectionRiskGroupsChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from infectionTypes.classifications. Omit a choice to browse."""
+input InfectionTypesChoices {
+  infection: String
+  statistic: String
+}
+
+type VehicleRepairFacts {
+  """Distinct accreditation numbers for own vehicle repairs."""
+  accreditations: AnnualFact!
+  """Distinct disclosed organisation numbers for own vehicle repairs."""
+  organisations: AnnualFact!
+  """Accreditations for own repairs with no published organisation number."""
+  undisclosed: AnnualFact!
+}
+
+type ChemicalAnalysisFacts {
+  """Accreditation numbers for chemical analysis in Sweden."""
+  accreditations: AnnualFact!
+  """Distinct disclosed organisation numbers for chemical analysis."""
+  organisations: AnnualFact!
+}
+
+type SystemCertificationFacts {
+  """Accreditations for quality management systems."""
+  quality: AnnualFact!
+  """Accreditations for information security management systems."""
+  security: AnnualFact!
+}
+
+type SchoolStaffTimeFacts {
+  """Share of monthly paid compulsory school staff contracted full time."""
+  agreed: AnnualFact!
+  """Share working full time among active monthly paid compulsory school staff."""
+  actual: AnnualFact!
+}
+
+type SubjectResultFacts {
+  """Share reaching grade E or higher in English in grade 6."""
+  english: AnnualFact!
+  """Share reaching grade E or higher in mathematics in grade 6."""
+  mathematics: AnnualFact!
+  """Share reaching grade E or higher in Swedish including Swedish as a second language in grade 6."""
+  swedish: AnnualFact!
+}
+
+type MathematicsGradeFacts {
+  """Share with a higher final grade than the mathematics test grade."""
+  above: AnnualFact!
+  """Share with a lower final grade than the mathematics test grade."""
+  below: AnnualFact!
+}
+
+type ProgrammeRouteFacts {
+  """Grade 9 pupils eligible for vocational programmes as a percentage."""
+  vocational: AnnualFact!
+  """Grade 9 pupils eligible for science and technology programmes as a percentage."""
+  science: AnnualFact!
+}
+
+type PupilCostFacts {
+  """Municipal teaching cost per pupil in grades 1–9."""
+  teaching: AnnualFact!
+  """Municipal meal cost per pupil in grades 1–9."""
+  meals: AnnualFact!
+}
+
+type PreschoolWorkFacts {
+  """Preschool staff in full-time equivalents."""
+  staff: AnnualFact!
+  """Enrolled children per full-time equivalent in preschool."""
+  childrenPerStaff: AnnualFact!
+}
+
+type SupportParticipationFacts {
+  """People receiving housing under LSS."""
+  housing: AnnualFact!
+  """People receiving daily activities under LSS."""
+  activities: AnnualFact!
+}
+
+type WheelchairActivityFacts {
+  """New manual wheelchairs purchased by regional centres."""
+  purchased: AnnualFact!
+  """Manual wheelchairs issued on personal prescription."""
+  issued: AnnualFact!
+  """Manual wheelchairs returned to regional centres."""
+  returned: AnnualFact!
+}
+
+type CoastalIndicatorFacts {
+  """Percentage of sea area under marine protection."""
+  protectedShare: AnnualFact!
+  """Percentage of the sea shoreline affected by buildings."""
+  developedShare: AnnualFact!
+}
+
+type CancerIncidenceFacts {
+  """New lung cancer cases per 100,000 residents."""
+  lung: AnnualFact!
+  """New malignant melanoma cases per 100,000 residents."""
+  melanoma: AnnualFact!
+}
+
+type ToothHealthFacts {
+  """Percentage of examined 19-year-olds free of approximal caries."""
+  youngPeople: AnnualFact!
+  """Median registered intact teeth in adults."""
+  adults: AnnualFact!
+}
+
+type DentalResourceFacts {
+  """Regional dental staff in full-time equivalents."""
+  staff: AnnualFact!
+  """Cost of dental care including medicines per resident."""
+  cost: AnnualFact!
+}
+
+type DependencyServiceFacts {
+  """Patients in specialist outpatient care for harmful use or dependence."""
+  patients: AnnualFact!
+  """Specialist outpatient visits involving harmful use or dependence."""
+  visits: AnnualFact!
+}
+
+type LocalSpendingFacts {
+  """Net cost of municipal labour market measures per resident."""
+  employment: AnnualFact!
+  """Net cost of refugee reception per resident."""
+  reception: AnnualFact!
+}
+
+type UnionContractFacts {
+  """Permanent employees outside trade unions in thousands."""
+  permanent: AnnualFact!
+  """Temporary employees outside trade unions in thousands."""
+  temporary: AnnualFact!
+}
+
+type UnemploymentSpellFacts {
+  """Mean weeks unemployed among unemployed people aged 15–74."""
+  weeks: AnnualFact!
+  """Survey margin of error in weeks for mean unemployment duration at ages 15–74."""
+  margin: AnnualFact!
+}
+
+type WeeklyCommitmentFacts {
+  """Mean weekly hours agreed by employed people aged 15–74."""
+  hours: AnnualFact!
+  """Survey margin of error for mean agreed weekly hours at ages 15–74."""
+  margin: AnnualFact!
+}
+
+type RemoteFrequencyFacts {
+  """People working from home more than half of their working days in the reference week."""
+  frequent: AnnualFact!
+  """People at work with no days worked from home in the reference week."""
+  none: AnnualFact!
+}
+
+type OlderParticipationFacts {
+  """Percentage of people aged 65–74 in the labour force."""
+  participation: AnnualFact!
+  """Employment rate among people aged 65–74."""
+  employment: AnnualFact!
+}
+
+type StudyAndWorkFacts {
+  """Employed students aged 15–24 in thousands."""
+  both: AnnualFact!
+  """People aged 15–24 neither employed nor studying in thousands."""
+  neither: AnnualFact!
+}
+
+type PupilSubstanceFacts {
+  """Percentage of pupils in grade 9 reporting lifetime drug use."""
+  gradeNine: AnnualFact!
+  """Percentage of second-year upper secondary pupils reporting lifetime drug use."""
+  upperSecondary: AnnualFact!
+}
+
+type PupilSmokingFacts {
+  """Percentage of current cigarette smokers in grade 9."""
+  gradeNine: AnnualFact!
+  """Percentage of current smokers in upper secondary year 2."""
+  upperSecondary: AnnualFact!
+}
+
+type AdultWeightStatusFacts {
+  """Share at ages 16–84 with BMI from 25 to below 30."""
+  overweight: AnnualFact!
+  """Share at ages 16–84 with BMI at least 30."""
+  obesity: AnnualFact!
+}
+
+type ResidentialInfectionFacts {
+  """Percentage with healthcare-associated infections in the residential care survey."""
+  share: AnnualFact!
+  """Residents in the denominator of the residential infection survey."""
+  residents: AnnualFact!
 }

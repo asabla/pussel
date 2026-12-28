@@ -412,6 +412,21 @@ public sealed partial class Discovery
         BindBasketPriceReadings();
         BindEmploymentAndEarnings();
         BindResearchExpenditureAndStaff();
+        BindAccreditationComparisons();
+        BindEducationComparisons();
+        BindEducationFinanceComparisons();
+        BindChildcareComparisons();
+        BindDisabilitySupportComparisons();
+        BindAssistiveTechnologyComparisons();
+        BindNatureComparisons();
+        BindHealthComparisons();
+        BindDentalCareComparisons();
+        BindSocialWorkComparisons();
+        BindPublicAdministrationComparisons();
+        BindWorkComparisons();
+        BindLivingHabitsComparisons();
+        BindHealthEquityComparisons();
+        BindElderCareComparisons();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -2412,6 +2427,135 @@ public sealed partial class Discovery
 
         Map("IndustrialResearchFacts.people", "researchAndDevelopment.industryResearchStaff", "persons");
         Map("IndustrialResearchFacts.equivalents", "researchAndDevelopment.industryResearchEquivalents", "full-time equivalents");
+    }
+
+    private void BindAccreditationComparisons()
+    {
+        Map("VehicleRepairFacts.accreditations", "accreditation.repairAccreditations", "accreditations");
+        Map("VehicleRepairFacts.organisations", "accreditation.identifiedRepairOrganisations", "organisations");
+        Map("VehicleRepairFacts.undisclosed", "accreditation.repairAccreditationsWithoutId", "accreditations");
+
+        Map("ChemicalAnalysisFacts.accreditations", "accreditation.chemicalAnalysisAccreditations", "accreditations");
+        Map("ChemicalAnalysisFacts.organisations", "accreditation.chemicalAnalysisOrganisations", "organisations");
+
+        Map("SystemCertificationFacts.quality", "accreditation.qualitySystemAccreditations", "accreditations");
+        Map("SystemCertificationFacts.security", "accreditation.securitySystemAccreditations", "accreditations");
+    }
+
+    private void BindEducationComparisons()
+    {
+        Map("SchoolStaffTimeFacts.agreed", "education.schoolFullTimeAgreements", "%");
+        Map("SchoolStaffTimeFacts.actual", "education.schoolFullTimeWork", "%");
+
+        Map("SubjectResultFacts.english", "education.gradeSixEnglish", "%");
+        Map("SubjectResultFacts.mathematics", "education.gradeSixMathematics", "%");
+        Map("SubjectResultFacts.swedish", "education.gradeSixSwedish", "%");
+
+        Map("MathematicsGradeFacts.above", "education.mathematicsAboveTest", "%");
+        Map("MathematicsGradeFacts.below", "education.mathematicsBelowTest", "%");
+
+        Map("ProgrammeRouteFacts.vocational", "education.vocationalRouteEligibility", "%");
+        Map("ProgrammeRouteFacts.science", "education.scienceRouteEligibility", "%");
+    }
+
+    private void BindEducationFinanceComparisons()
+    {
+        Map("PupilCostFacts.teaching", "educationFinance.teachingPerPupil", "SEK per pupil");
+        Map("PupilCostFacts.meals", "educationFinance.mealsPerPupil", "SEK per pupil");
+    }
+
+    private void BindChildcareComparisons()
+    {
+        Map("PreschoolWorkFacts.staff", "childcare.preschoolStaffEquivalents", "full-time equivalents");
+        Map("PreschoolWorkFacts.childrenPerStaff", "childcare.preschoolChildLoad", "children per full-time equivalent");
+    }
+
+    private void BindDisabilitySupportComparisons()
+    {
+        Map("SupportParticipationFacts.housing", "disabilitySupport.supportedHousingRecipients", "persons");
+        Map("SupportParticipationFacts.activities", "disabilitySupport.dailyActivityRecipients", "persons");
+    }
+
+    private void BindAssistiveTechnologyComparisons()
+    {
+        Map("WheelchairActivityFacts.purchased", "assistiveTechnology.manualWheelchairsPurchased", "devices");
+        Map("WheelchairActivityFacts.issued", "assistiveTechnology.manualWheelchairsIssued", "devices");
+        Map("WheelchairActivityFacts.returned", "assistiveTechnology.manualWheelchairsReturned", "devices");
+    }
+
+    private void BindNatureComparisons()
+    {
+        Map("CoastalIndicatorFacts.protectedShare", "nature.marineAreaShare", "%");
+        Map("CoastalIndicatorFacts.developedShare", "nature.developedShoreShare", "%");
+    }
+
+    private void BindHealthComparisons()
+    {
+        Map("CancerIncidenceFacts.lung", "health.newLungCancerRate", "per 100,000 residents");
+        Map("CancerIncidenceFacts.melanoma", "health.newMelanomaRate", "per 100,000 residents");
+    }
+
+    private void BindDentalCareComparisons()
+    {
+        Map("ToothHealthFacts.youngPeople", "dentalCare.approximalCariesFreeShare", "%");
+        Map("ToothHealthFacts.adults", "dentalCare.medianIntactTeeth", "teeth");
+
+        Map("DentalResourceFacts.staff", "dentalCare.dentalStaffEquivalents", "full-time equivalents");
+        Map("DentalResourceFacts.cost", "dentalCare.dentalCostPerResident", "SEK per resident");
+    }
+
+    private void BindSocialWorkComparisons()
+    {
+        Map("DependencyServiceFacts.patients", "socialWork.addictionOutpatientCount", "patients");
+        Map("DependencyServiceFacts.visits", "socialWork.addictionVisitCount", "visits");
+    }
+
+    private void BindPublicAdministrationComparisons()
+    {
+        Map("LocalSpendingFacts.employment", "publicAdministration.labourMeasuresNetCost", "SEK per resident");
+        Map("LocalSpendingFacts.reception", "publicAdministration.refugeeReceptionNetCost", "SEK per resident");
+    }
+
+    private void BindWorkComparisons()
+    {
+        Map("UnionContractFacts.permanent", "work.permanentNonMembers", "thousand persons");
+        Map("UnionContractFacts.temporary", "work.temporaryNonMembers", "thousand persons");
+
+        Map("UnemploymentSpellFacts.weeks", "work.meanUnemploymentWeeks", "weeks");
+        Map("UnemploymentSpellFacts.margin", "work.unemploymentWeeksMargin", "weeks");
+
+        Map("WeeklyCommitmentFacts.hours", "work.agreedHoursMean", "hours per week");
+        Map("WeeklyCommitmentFacts.margin", "work.agreedHoursMargin", "hours per week");
+
+        Map("RemoteFrequencyFacts.frequent", "work.mostlyHomeWorking", "thousand persons");
+        Map("RemoteFrequencyFacts.none", "work.noHomeWorking", "thousand persons");
+
+        Map("OlderParticipationFacts.participation", "work.olderParticipationRate", "%");
+        Map("OlderParticipationFacts.employment", "work.olderEmploymentRate", "%");
+
+        Map("StudyAndWorkFacts.both", "work.employedYoungStudents", "thousand persons");
+        Map("StudyAndWorkFacts.neither", "work.youthOutsideBoth", "thousand persons");
+    }
+
+    private void BindLivingHabitsComparisons()
+    {
+        Map("PupilSubstanceFacts.gradeNine", "livingHabits.gradeNineDrugUse", "%");
+        Map("PupilSubstanceFacts.upperSecondary", "livingHabits.upperSchoolDrugUse", "%");
+
+        Map("PupilSmokingFacts.gradeNine", "livingHabits.gradeNineSmoking", "%");
+        Map("PupilSmokingFacts.upperSecondary", "livingHabits.upperSchoolSmoking", "%");
+    }
+
+    private void BindHealthEquityComparisons()
+    {
+        Map("AdultWeightStatusFacts.overweight", "healthEquity.adultOverweightShare", "%");
+        Map("AdultWeightStatusFacts.obesity", "healthEquity.adultObesityShare", "%");
+    }
+
+    private void BindElderCareComparisons()
+    {
+        Map("ResidentialInfectionFacts.share", "elderCare.careInfectionShare", "%");
+        Map("ResidentialInfectionFacts.residents", "elderCare.infectionSurveyResidents", "residents");
     }
 
     private void BindEcosystems()

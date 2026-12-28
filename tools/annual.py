@@ -570,6 +570,15 @@ def verify_layout(key, plan, source, records):
                 registers.listing_link(plan["provider"], source["url"], linked),
                 key + " unlinked register",
             )
+        elif plan["provider"] == "Swedac":
+            require(
+                record["title"] == source["title"]
+                and registers.accreditation_area_is_unique(record, records.values())
+                and registers.accreditation_link(
+                    source["url"], linked, record["title"]
+                ),
+                key + " unlinked accreditation area",
+            )
         elif plan["provider"] == "Nobel":
             # The catalogue URL redirects to version 2.1. Pin that target explicitly.
             require(

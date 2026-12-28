@@ -1,0 +1,25 @@
+# The two series cover different groups of people aged 15–24.
+query YouthParticipation {
+  discover(search: "föräldrarnas utbildningsnivå") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    work {
+      studyAndWork(year: 2025) {
+        both { value unit source { publisher } }
+        neither { value unit source { publisher } }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: EMPLOYED_YOUNG_STUDENTS }
+        { named: YOUTH_OUTSIDE_BOTH }
+      ]
+    ) {
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -332,6 +332,68 @@ def school_units(key, raw, captured):
             yield reading(key, choices, captured, "school units", counts[status])
 
 
+def accreditation_area_is_unique(record, catalogue):
+    # The register filters by title and cannot distinguish homonymous portal entries.
+    return not any(
+        candidate["uri"] != record["uri"]
+        and candidate["kind"] == "DATASET"
+        and candidate["publisher"] == record["publisher"]
+        and candidate["title"] == record["title"]
+        for candidate in catalogue
+    )
+
+
+def accreditation_link(url, linked, area):
+    root = "https://api2.swedac.se"
+    query = "/v2/accreditations?country=Sverige&area="
+    return root in linked and url == root + query + quote(area, safe="") + "&limit=500"
+
+
+def verify_accreditation_scope(result, area):
+    total = result["totalCount"]
+    if not result["hits"] or len(result["hits"]) != total:
+        raise ValueError("Incomplete accreditation result")
+
+    # Facets may also list other countries and overlapping fields of work.
+    for facet, label in (("countries", "Sverige"), ("areas", area)):
+        counts = [
+            entry["docCount"]
+            for entry in result["aggregations"][facet]
+            if entry["key"] == label
+        ]
+        if counts != [total]:
+            raise ValueError("Unexpected accreditation scope")
+
+
+def accreditations(key, raw, area, captured):
+    result = json.loads(raw)
+    verify_accreditation_scope(result, area)
+    numbers = set()
+    organisations = set()
+    undisclosed = 0
+    for hit in result["hits"]:
+        number = hit["accNo"]
+        if not number.isdecimal() or number in numbers:
+            raise ValueError("Invalid or repeated accreditation number")
+        numbers.add(number)
+
+        # A missing identifier cannot establish a distinct organisation.
+        identity = hit["orgNumber"]
+        if identity == "":
+            undisclosed += 1
+        elif re.fullmatch(r"[0-9]{6}-[0-9]{4}", identity):
+            organisations.add(identity)
+        else:
+            raise ValueError("Invalid organisation number")
+
+    for statistic, unit, value in (
+        ("Accreditations", "accreditations", len(numbers)),
+        ("Identified organisations", "organisations", len(organisations)),
+        ("Undisclosed organisation number", "accreditations", undisclosed),
+    ):
+        yield reading(key, dict(Statistic=statistic), captured, unit, value)
+
+
 def listing_link(provider, url, linked):
     # The portal lists the download page or the paged endpoint.
     distributions = {
@@ -366,6 +428,8 @@ def snapshot(key, raw, source, captured):
     source["licence"] = (
         "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
     )
+    if source["provider"] == "Swedac":
+        return accreditations(key, raw, source["title"], captured)
     if key == "Riksarkivet-biographies":
         return biographies(key, raw)
     if source["provider"] == "JobTech":

@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many organisations hold accreditations? | [Count accredited organisations](#count-accredited-organisations) |
+| How many young people study and work? | [Compare youth participation](#compare-youth-participation) |
+| Which programmes can grade 9 pupils enter? | [Compare school pathways](#compare-school-pathways) |
+| How many manual wheelchairs were issued? | [Compare device movements](#compare-device-movements) |
 | How did food prices and hourly pay change? | [Compare prices and pay](#compare-prices-and-pay) |
 | How can I compare pharmacy and care survey data? | [Compare health and ageing](#compare-health-and-ageing) |
 | How much research takes place within each sector? | [Separate research spending](#separate-research-spending) |
@@ -42,6 +46,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Count accredited organisations
+
+Run [Accreditation](../../examples/Accreditation.graphql). Search for `fordonsreparationer` or `vehicle repairs` to find the inspection measure. The register recorded 385 accreditations for own vehicle repairs on 28 December 2026. There were 381 distinct disclosed organisation numbers and four entries without a number. The total number of distinct organisations is unknown.
+
+To explore another field, open `sweden.accreditation.laboratoryFields.classifications` and use the exact field and statistic labels in the comparison. The 2025 row returns `NO_OBSERVATION` because the register describes a single day. An accreditation can cover several fields, so adding the chemical and microbiological counts can double count it.
+
+## Compare youth participation
+
+Run [YouthParticipation](../../examples/YouthParticipation.graphql) and check the unit on both columns. In 2025, an estimated 173,800 people aged 15–24 were both employed and studying. About 60,500 were doing neither. The two groups leave out people who only worked or only studied.
+
+To examine differences by parental education, select `work.youthStatusByParentEducation`. The education category uses the highest level attained by either biological or adoptive parent. Use the share and its confidence limits together. The count is in thousands. Both publications draw on the Labour Force Survey.
+
+## Compare school pathways
+
+Run [SchoolPathways](../../examples/SchoolPathways.graphql). Keep the school population fixed at `All schools by location`. In 2025, 84.1% of grade 9 pupils were eligible for vocational programmes and 78.9% for science and technology. The difference is 5.2 percentage points. A pupil can qualify for both routes. The third column shows the separate requirement of passing every subject studied.
+
+## Compare device movements
+
+Run [MobilityAids](../../examples/MobilityAids.graphql). In 2025, regional centres issued 103,472 manual wheelchairs on personal prescription, about 97.56 per 10,000 residents. Change the device selection to `Rollators` to explore another aid. For a like-for-like comparison, use the same movement and statistic for both devices.
+
+Centres can reuse equipment. Purchases, issues and returns count movements and cannot establish how many people used a wheelchair during the year.
 
 ## Compare prices and pay
 

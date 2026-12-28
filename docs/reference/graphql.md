@@ -25,6 +25,10 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `accreditation.vehicleRepair`, `chemicalAnalysis`, `systemCertification` | Swedish register on 28 December 2026. Other years return `NO_OBSERVATION` |
+| `healthEquity.weightStatus` | First year of a two-year survey wave through 2018, single year from 2020 |
+| `healthEquity.pupilWeightStatus` | School year ending in the selected year. Keep IOTF and WHO classifications separate |
+| `elderCare.infectionPrevalence` | Survey day in participating residential care facilities |
 | `internationalAwards.prizeOutcomes` | Award year, worldwide. Economic sciences begins in 1969. No payment value for an unawarded category |
 | `researchAndDevelopment.inHouseResearch`, `externalResearch` | Reporting year of the research survey. Intervening years can be absent |
 | `economy.priceMovements` | Reporting year relative to the preceding year, which equals 100 |
@@ -66,6 +70,17 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `accreditation.vehicleRepair`, `chemicalAnalysis`, `systemCertification` | `vehicleInspection`, `laboratoryFields`, `managementSystems` | One accreditation number can appear in several fields |
+| `work.olderParticipation`, `studyAndWork` | `labourStatusByAge`, `employedStudents`, `youthStatusByParentEducation` | Rates at ages 65–74 and counts in thousands at ages 15–24 |
+| `work.unionsByContract`, `unemploymentSpells`, `weeklyCommitment`, `remoteWork` | `unionAffiliation`, `averageUnemploymentSpell`, `averageAgreedHours`, `homeWorkByAge` | Labour Force Survey at ages 15–74 |
+| `education.programmeRoutes`, `subjectResults`, `gradeDifferences` | `programmeEligibility`, `sixthGradePass`, `testGradeComparison` | Check grade and school population |
+| `education.staffTime`, `educationFinance.pupilCosts`, `childcare.preschoolWork` | `schoolWorkExtent`, `instructionCosts`, `preschoolStaffing` | Staff working time, cost per pupil and preschool full-time equivalents |
+| `assistiveTechnology.wheelchairActivity`, `disabilitySupport.supportParticipation` | `mobilityAidFlows`, `serviceRecipients` | Devices and recipients use different counting units |
+| `nature.coastalIndicators` | `marineCoverage`, `coastalDevelopment` | Sea area and shoreline length have different denominators |
+| `health.cancerRates`, `elderCare.infectionPrevalence` | `tumourIncidence`, `infectionTypes` | New diagnoses per 100,000 and prevalence in participating care facilities |
+| `dentalCare.toothHealth`, `dentalResources` | `toothCondition`, `dentalWorkforce`, `dentalExpenditure` | Separate age groups, staffing volume and spending per resident |
+| `socialWork.dependencyServices`, `publicAdministration.programmeSpending` | `addictionOutpatients`, `localProgrammes` | Specialist patient and visit counts, municipal net costs per resident |
+| `livingHabits.pupilSubstanceUse`, `pupilSmoking`, `healthEquity.weightStatus` | `pupilDrugUse`, `pupilCigaretteUse`, `weightByAgeBand` | Pupil reports and adult BMI estimates |
 | `education.schoolRegister` | `schoolUnits` | Select form and register status. All forms counts distinct units |
 | `regionalFinance.operatingResults`, `financialPosition`, `productionCosts` | `regionalIncome`, `regionalSolvency`, `regionalProduction` | Regional governments across Sweden. Select accounting scope where available |
 | `publicAdministration.regionalStaffing`, `welfareEmployment` | `regionalStaff`, `welfareStaff` | Employees and full-time equivalents have different coverage |
@@ -210,7 +225,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 4,484 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 4,901 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

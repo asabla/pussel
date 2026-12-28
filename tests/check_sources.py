@@ -880,8 +880,28 @@ def check_qualifications(raw, series, captured):
     return len(series)
 
 
+def check_accreditations(raw, series, captured):
+    result = json.loads(raw)
+    hits = result["hits"]
+    disclosed = [hit["orgNumber"] for hit in hits if hit["orgNumber"]]
+    total = len({hit["accNo"] for hit in hits})
+    assert total == len(hits) == result["totalCount"]
+    expected = {
+        "Accreditations": ("accreditations", total),
+        "Identified organisations": ("organisations", len(set(disclosed))),
+        "Undisclosed organisation number": ("accreditations", total - len(disclosed)),
+    }
+    for row in series:
+        unit, value = expected.pop(row["label"])
+        assert row["unit"] == unit
+        assert row["points"] == [dict(year=int(captured[:4]), value=value)]
+    assert not expected
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
     audits = {
+        "Swedac": check_accreditations,
         "Avropa": check_agreements,
         "MYH": check_qualifications,
         "Skolverket": check_school_units,
