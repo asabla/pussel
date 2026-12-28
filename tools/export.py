@@ -338,6 +338,40 @@ def participation_estimates(topics, series):
             yield from estimates_by_population(path, group, series, statistics)
 
 
+def living_conditions_estimates(topics, series):
+    """Align the two scales and their margins within a single survey wave."""
+    measures = {
+        "unmetTreatment",
+        "housingSurvey",
+        "leisureSurvey",
+        "healthSurveyHistory",
+        "closeFriends",
+        "reportedMainActivity",
+        "reportedEmploymentPosition",
+        "jobArrangements",
+        "politicalEngagement",
+        "jobDemands",
+        "jobControl",
+        "unionMembership",
+        "personalSecurity",
+        "workplaceViolence",
+        "unexpectedBills",
+    }
+    statistics = {
+        "Share": ("share_pct", "%"),
+        "Share margin of error": ("margin_pp", "percentage points"),
+        "People": ("people_thousands", "thousand people"),
+        "Count margin of error": ("margin_thousands", "thousand people"),
+    }
+    for topic in topics:
+        for group in topic["groups"]:
+            if group["field"] not in measures:
+                continue
+
+            path = f"sweden.{topic['field']}.{group['field']}"
+            yield from estimates_by_population(path, group, series, statistics)
+
+
 def digital_estimates(topics, series):
     """Keep the original person counts alongside the digital survey percentages."""
     statistics = {
@@ -438,6 +472,10 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "SchoolProvision",
+        "RegionalServices",
+        "SeasonalHealth",
+        "LivingConditionsHistory",
         "DigitalParticipation",
         "PhysicalGoods",
         "NeighbourhoodConditions",
@@ -581,6 +619,21 @@ def main():
                 "sourceId",
             ],
             digital_estimates(topics, series),
+        )
+        table(
+            z,
+            "living-conditions",
+            [
+                "path",
+                "categories",
+                "year",
+                "share_pct",
+                "margin_pp",
+                "people_thousands",
+                "margin_thousands",
+                "sourceId",
+            ],
+            living_conditions_estimates(topics, series),
         )
         table(
             z,
@@ -908,7 +961,10 @@ Court percentiles use months. Fast-track medians use weeks and different startin
 Use digital-participation.csv for internet use, digital skills and shopping. Match the population,
 sex, activity and year. Counts and their margins are in people. Share margins are in percentage points.
 DigitalParticipation.graphql compares the same age range across survey years.
-Use participation.csv for living conditions and disability at work. Each row keeps the exact population,
+Use living-conditions.csv for survey waves, including work, safety, housing, health and civic life.
+Read the ending year alongside the period list in the source notes. Share margins use percentage
+points, while count estimates and their margins use thousands of people. See LivingConditionsHistory.graphql.
+Use participation.csv for disability and work. Each row keeps the exact population,
 percentage share, margin in percentage points, estimated people and count margin in thousands. A blank
 means that no numeric value was published. Do not combine the different disability definitions.
 Use environmental-health.csv for adult environmental survey responses by age, sex and survey year.

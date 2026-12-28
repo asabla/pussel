@@ -1,0 +1,26 @@
+# Use commonYears to align coverage. Each column retains its own unit and scope.
+query RegionalServices {
+  sweden {
+    regionalFinance {
+      operatingResults(year: 2024) { taxRevenue { value } result { value unit } }
+      financialPosition(year: 2024) { equityRatio { value } includingPensions { value } }
+    }
+    health { healthFinancing(year: 2024) { total { value unit } outOfPocket { value } } }
+    hospitalCare {
+      waitingTimes(year: 2024) { firstContact { value unit } procedure { value } }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2025
+      series: [
+        { regionalFinance: { regionalProduction: { item: "Health care total" } } }
+        { named: CURRENT_CARE_SPENDING }
+        { named: COMPLETED_CONTACT_WAIT }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

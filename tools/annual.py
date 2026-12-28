@@ -115,6 +115,15 @@ def academic_year(label):
 
 def period_end(period, code, label):
     # Represent each wave only once. The publisher's period remains in the source notes.
+    if period == "julyToJune":
+        require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid season")
+        start, end = code.split("-")
+        require(
+            int(end) == int(start) + 1 and label == f"1 juli {start} - 30 juni {end}",
+            "Unexpected respiratory season",
+        )
+        return int(end)
+
     require(code == label, "Unexpected reporting period label")
     if period == "academic":
         require(re.fullmatch(r"[0-9]{4}/[0-9]{2}", code), "Invalid academic year")
@@ -128,9 +137,13 @@ def period_end(period, code, label):
         require(end == start + 1, "Nonconsecutive crop year")
         return end
 
-    span = {"school": 1, "triennial": 2, "fourYear": 3}[period]
     require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid reporting period")
     start, end = map(int, code.split("-"))
+    if period == "livingConditions":
+        require(end - start in (0, 1), "Unexpected survey wave")
+        return end
+
+    span = {"school": 1, "triennial": 2, "fourYear": 3}[period]
     require(end == start + span, "Unexpected reporting period length")
     return end
 
@@ -289,6 +302,8 @@ def time_dimension(key, plan, ids):
         return "Skuldberäkningsdatum"
     if provider == "SLU":
         return annual_land.inventory_period(ids)
+    if provider == "FOHM" and plan.get("period") == "julyToJune":
+        return "Period"
     if year_axis := plan.get("yearAxis"):
         require(
             provider == "CSN"

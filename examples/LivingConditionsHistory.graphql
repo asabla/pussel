@@ -1,0 +1,23 @@
+# A survey wave appears only in its ending year. Missing years remain empty.
+query LivingConditionsHistory {
+  sweden {
+    health { tobaccoHabits(year: 2025) { smoking { value unit } snuff { value } } }
+    compare(
+      fromYear: 2018
+      toYear: 2025
+      series: [
+        { named: SURVEY_DAILY_SMOKING }
+        { health: { healthSurveyHistory: {
+          indicator: "Smoke daily", age: "16+ years", sex: "All", statistic: "Share margin of error"
+        } } }
+        { health: { healthSurveyHistory: {
+          indicator: "Smoke daily", age: "16+ years", sex: "All", statistic: "People"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

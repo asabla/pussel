@@ -46,6 +46,15 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `education.schoolRegister` | `schoolUnits` | Select form and register status. All forms counts distinct units |
+| `regionalFinance.operatingResults`, `financialPosition`, `productionCosts` | `regionalIncome`, `regionalSolvency`, `regionalProduction` | Regional governments across Sweden. Select accounting scope where available |
+| `publicAdministration.regionalStaffing`, `welfareEmployment` | `regionalStaff`, `welfareStaff` | Employees and full-time equivalents have different coverage |
+| `health.healthFinancing`, `cancerDeaths`, `respiratorySeasons`, `tobaccoHabits` | `careFunding`, `cancerDeathRates`, `respiratoryByAge`, `healthSurveyHistory` | Seasons and survey waves use the end year |
+| `hospitalCare.waitingTimes`, `primaryCare.responseTimes` | `specialistWaiting`, `primaryResponse` | Days for completed care and percentages meeting response targets |
+| `transport.specialTransport`, `incomeSupport.sicknessBurden` | `accessibleTravel`, `permitUse`, `sicknessRate` | Check units before comparing rates |
+| `maternalHealth.infantSurvivalRates`, `healthEquity.treatmentNeeds` | `infantDeathsWindows`, `unmetTreatment` | First-year deaths per thousand births and reported unmet care needs |
+| `housing.homeProtection`, `culture.leisureHabits`, `civilSociety.politicalParticipation` | `housingSurvey`, `leisureSurvey`, `politicalEngagement` | Survey estimates at ages 16 and over |
+| `work.jobConditions`, `publicSafety.safetySurvey` | `jobDemands`, `personalSecurity` | Work questions cover ages 16–74 and safety questions cover ages 16 and over |
 | `digitalInclusion.internetReach`, `digitalSkills`, `privacyChoices`, `homeDevices` | `householdInternet`, `digitalCompetence`, `privacyActions`, `homeMediaDevices` | Ages 16–74 in the annual fields. Choose a population, sex and statistic in the measures |
 | `commerce.shoppingHabits`, `connectivity.gigabitAccess` | `onlinePurchaseRecency`, `gigabitReach` | People aged 16–74 for purchases and households for broadband |
 | `assistiveTechnology.mobilityAids`, `sensoryAids` | `prescribedDevices` | Number of devices prescribed during the year |
@@ -181,7 +190,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 3,089 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 3,327 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

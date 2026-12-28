@@ -42,6 +42,62 @@ def listings(*rows):
     return list(registers.pouches("contents", raw, CAPTURED))
 
 
+def school_extracts():
+    return {
+        form: dict(
+            data=dict(
+                type="schoolunit",
+                attributes=[dict(schoolUnitCode="12345678", status="AKTIV")],
+            ),
+            meta=dict(extractDate="2026-12-28T01:00:00+01:00"),
+        )
+        for form in registers.SCHOOL_FORMS
+    }
+
+
+class SchoolRegisterTests(unittest.TestCase):
+    def test_all_forms_counts_each_unit_once(self):
+        extracts = school_extracts()
+        active = dict(schoolUnitCode="98765432", status="AKTIV")
+        extracts["All"]["data"]["attributes"].append(active)
+        rows = registers.school_units("schools", json.dumps(extracts), CAPTURED)
+        counts = {row["label"]: row["points"][0]["value"] for row in rows}
+        self.assertEqual(counts["All forms · Active"], 2)
+        self.assertEqual(counts["Compulsory school · Active"], 1)
+        self.assertEqual(counts["Preschool class · Active"], 1)
+        self.assertEqual(counts["All forms · Closed"], 0)
+
+    def test_register_rejects_missing_forms_and_mixed_capture_dates(self):
+        extracts = school_extracts()
+        extracts["GR"]["meta"]["extractDate"] = "2026-12-27T23:59:59+01:00"
+        with self.assertRaisesRegex(ValueError, "date"):
+            list(registers.school_units("schools", json.dumps(extracts), CAPTURED))
+
+        del extracts["GR"]
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            list(registers.school_units("schools", json.dumps(extracts), CAPTURED))
+
+    def test_school_forms_must_agree_with_the_register(self):
+        for code, status in (
+            ("12345678", "PLANERAD"),
+            ("98765432", "AKTIV"),
+            ("12345678", "UNKNOWN"),
+            ("invalid", "AKTIV"),
+        ):
+            extracts = school_extracts()
+            row = extracts["GR"]["data"]["attributes"][0]
+            row.update(schoolUnitCode=code, status=status)
+            with self.subTest(code=code, status=status), self.assertRaises(ValueError):
+                list(registers.school_units("schools", json.dumps(extracts), CAPTURED))
+
+    def test_repeated_codes_are_rejected_within_one_extract(self):
+        extracts = school_extracts()
+        rows = extracts["All"]["data"]["attributes"]
+        rows.append(rows[0])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            list(registers.school_units("schools", json.dumps(extracts), CAPTURED))
+
+
 class RegisterTests(unittest.TestCase):
     def test_design_edition_and_coordinate_snapshot_are_separate(self):
         raw = winter_table("Kiruna;102014;67.85;20.25")
@@ -159,8 +215,20 @@ class RegisterTests(unittest.TestCase):
             with self.subTest(row=row), self.assertRaises(ValueError):
                 listings(valid, row)
 
+    def test_respiratory_season_requires_matching_july_and_june_boundaries(self):
+        label = "1 juli 2023 - 30 juni 2024"
+        self.assertEqual(annual.period_end("julyToJune", "2023-2024", label), 2024)
+        for code, text in (
+            ("2022-2024", label),
+            ("2023-2024", "1 januari 2023 - 30 juni 2024"),
+        ):
+            with self.assertRaises(ValueError):
+                annual.period_end("julyToJune", code, text)
+
     def test_reference_year_requires_the_expected_window(self):
         for period, valid, invalid in (
+            ("livingConditions", "2025-2025", "2023-2025"),
+            ("livingConditions", "2024-2025", "2026-2025"),
             ("crop", "2024/2025", "2023/2025"),
             ("fourYear", "2022-2025", "2023-2025"),
         ):

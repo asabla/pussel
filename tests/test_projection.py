@@ -19,6 +19,37 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_survey_export_keeps_scale_and_population_when_a_margin_is_missing(self):
+        group = dict(
+            field="housingSurvey",
+            dimensions=["Indicator", "Age", "Sex", "Statistic"],
+            items=[
+                dict(
+                    id="count",
+                    values=["Insured", "16+", "All", "People"],
+                    unit="thousand people",
+                ),
+                dict(
+                    id="margin",
+                    values=["Insured", "16+", "All", "Count margin of error"],
+                    unit="thousand people",
+                ),
+                dict(id="share", values=["Insured", "16+", "Women", "Share"], unit="%"),
+            ],
+        )
+        series = {
+            key: dict(sourceId="survey", points=[dict(year=2025, value=value)])
+            for key, value in (("count", 120), ("margin", 4), ("share", 93))
+        }
+
+        topics = [dict(field="housing", groups=[group])]
+        all_people, women = export.living_conditions_estimates(topics, series)
+        self.assertEqual(all_people["people_thousands"], 120)
+        self.assertEqual(all_people["margin_thousands"], 4)
+        self.assertNotIn("share_pct", all_people)
+        self.assertEqual(women["share_pct"], 93)
+        self.assertNotIn("margin_pp", women)
+
     def test_poll_archive_credit_requires_the_reviewed_distribution(self):
         plan = dict(provider="SwedishPolls", publisher=None, layout={})
         uri = "https://github.com/MansMeg/SwedishPolls"

@@ -757,7 +757,53 @@ def check_biographies(raw, series):
     return len(series)
 
 
+def check_school_units(raw, series, captured):
+    extracts = json.loads(raw)
+    forms = {
+        "All": "All forms",
+        "FKLASS": "Preschool class",
+        "FTH": "School-age childcare",
+        "OPPFTH": "Open leisure activities",
+        "GR": "Compulsory school",
+        "GRAN": "Adapted compulsory school",
+        "SP": "Special school",
+        "SAM": "Sami school",
+        "GY": "Upper secondary school",
+        "GYAN": "Adapted upper secondary school",
+        "VUX": "Municipal adult education",
+    }
+    states = {
+        "AKTIV": "Active",
+        "VILANDE": "Dormant",
+        "UPPHORT": "Closed",
+        "PLANERAD": "Planned",
+    }
+    expected = {}
+    assert extracts.keys() == forms.keys()
+    for code, extract in extracts.items():
+        assert extract["meta"]["extractDate"][:10] == captured
+        units = extract["data"]["attributes"]
+        for state, label in states.items():
+            ids = {u["schoolUnitCode"] for u in units if u["status"] == state}
+            expected[forms[code], label] = len(ids)
+        assert sum(expected[forms[code], label] for label in states.values()) == len(
+            units
+        )
+
+    for row in series:
+        choices = tuple(axis["label"] for axis in row["axes"])
+        assert row["unit"] == "school units"
+        assert row["points"] == [
+            dict(year=int(captured[:4]), value=expected.pop(choices))
+        ]
+    assert not expected
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
+    if provider == "Skolverket":
+        return check_school_units(raw, series, captured)
+
     if provider == "Riksarkivet":
         return check_biographies(raw, series)
 
@@ -885,13 +931,19 @@ def calendar_year(axis, labels, code, provider):
         assert provider == "CSN" and int(end) == int(start) + 1
         return int(end)
 
+    if axis == "Period":
+        start, end = code.split("-")
+        assert provider == "FOHM" and int(end) == int(start) + 1
+        assert labels[code] == f"1 juli {start} - 30 juni {end}"
+        return int(end)
+
     if provider == "SCB" and "/" in labels[code]:
         start, end = labels[code].split("/")
         assert str(int(start) + 1)[-len(end) :] == end and len(end) in (2, 4)
         return int(start) + 1
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
-        assert int(end) - int(start) in ((1, 3) if provider == "FOHM" else (2,))
+        assert int(end) - int(start) in ((1, 3) if provider == "FOHM" else (0, 1, 2))
         return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])
@@ -911,6 +963,7 @@ def check_table(source, raw, series, plan, migration):
             "time",
             "Kalenderår",
             "Läsår",
+            "Period",
             "Skuldberäkningsdatum",
             "År",
             "Betalningsår",

@@ -261,6 +261,51 @@ public sealed partial class Pilot : IDisposable
         return Contract(source);
     }
 
+    private static string UpdateServiceDescription(string line)
+    {
+        const string previousPrimaryCare = "Participation in patient surveys at primary care clinics.";
+        const string currentPrimaryCare = "Primary care response times and clinic participation in patient surveys.";
+        const string previousPublicAdministration = "Purchasing, orders and invoicing by responding public authorities.";
+        const string currentPublicAdministration = "Public service finances, staffing, welfare provision and government procurement.";
+        const string previousHospitalCare = "Hospital use, treatment, staffing, costs and patient experience in Sweden.";
+        const string currentHospitalCare = "Hospital use, specialist waiting times, treatment, staffing, costs and patient experience.";
+        const string previousCivilSociety = "Organisations, jobs, funding and financial results in civil society.";
+        const string currentCivilSociety = "Organisations, membership, political participation, jobs and funding in civil society.";
+        const string previousCulture = "Public library access, collections and borrowing, and spending on arts, sport and leisure.";
+        const string currentCulture = "Public libraries, reading, holiday travel and spending on arts, sport and leisure.";
+        const string previousEducation = "Educational attainment and research funding.";
+        const string currentEducation = "School units, enrolment, school results, educational attainment and research funding.";
+
+        return line switch
+        {
+            "Sweden.primaryCare():SwedishPrimaryCare! " + previousPrimaryCare =>
+                "Sweden.primaryCare():SwedishPrimaryCare! " + currentPrimaryCare,
+            "SwedenYear.primaryCare():SwedishPrimaryCareYear! " + previousPrimaryCare =>
+                "SwedenYear.primaryCare():SwedishPrimaryCareYear! " + currentPrimaryCare,
+            "Sweden.publicAdministration():SwedishPublicAdministration! " + previousPublicAdministration =>
+                "Sweden.publicAdministration():SwedishPublicAdministration! " + currentPublicAdministration,
+            "SwedenYear.publicAdministration():SwedishPublicAdministrationYear! " + previousPublicAdministration =>
+                "SwedenYear.publicAdministration():SwedishPublicAdministrationYear! " + currentPublicAdministration,
+            "Sweden.hospitalCare():SwedishHospitalCare! " + previousHospitalCare =>
+                "Sweden.hospitalCare():SwedishHospitalCare! " + currentHospitalCare,
+            "SwedenYear.hospitalCare():SwedishHospitalCareYear! " + previousHospitalCare =>
+                "SwedenYear.hospitalCare():SwedishHospitalCareYear! " + currentHospitalCare,
+            "Sweden.civilSociety():SwedishCivilSociety! " + previousCivilSociety =>
+                "Sweden.civilSociety():SwedishCivilSociety! " + currentCivilSociety,
+            "SwedenYear.civilSociety():SwedishCivilSocietyYear! " + previousCivilSociety =>
+                "SwedenYear.civilSociety():SwedishCivilSocietyYear! " + currentCivilSociety,
+            "Sweden.culture():SwedishCulture! " + previousCulture =>
+                "Sweden.culture():SwedishCulture! " + currentCulture,
+            "SwedenYear.culture():SwedishCultureYear! " + previousCulture =>
+                "SwedenYear.culture():SwedishCultureYear! " + currentCulture,
+            "Sweden.education():SwedishEducation! " + previousEducation =>
+                "Sweden.education():SwedishEducation! " + currentEducation,
+            "SwedenYear.education():SwedishEducationYear! " + previousEducation =>
+                "SwedenYear.education():SwedishEducationYear! " + currentEducation,
+            _ => line,
+        };
+    }
+
     private static string UpdateCoverageDescription(string line)
     {
         // Only these descriptions have changed. A different field or return type still fails the contract check.
@@ -307,7 +352,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "1a7666712e2258107fc55ede132dcf4e3fae9bd8b84a3d7aad7a351b68f1a7f4");
+        var expected = ReadContract("schema.graphql", "b63b39a4aadd0933aa9eb098313fdb9f5379819b4c7b14c77b08c723f7b1c4b0");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -323,6 +368,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-access.graphql", "1a7666712e2258107fc55ede132dcf4e3fae9bd8b84a3d7aad7a351b68f1a7f4"),
             ("approved-habitats.graphql", "859715a274c6ec41875912a96748eca2f257428fe6b7f3c5fc2a749c8917a9e4"),
             ("approved-pathways.graphql", "b0dc9dd99259e8e6bfaa581b91527325403e95768b5249ecfc03e6e204d4a9c7"),
             ("approved-occupations.graphql", "6c2aa9748ac6491731b851b118f4f1c0f1689c47cbc92c43d223d746580dbeba"),
@@ -338,7 +384,7 @@ public sealed partial class Pilot : IDisposable
         ];
         foreach (var (filename, hash) in previous)
         {
-            var prior = ReadContract(filename, hash).Select(UpdateCoverageDescription);
+            var prior = ReadContract(filename, hash).Select(UpdateCoverageDescription).Select(UpdateServiceDescription);
             Assert.Empty(prior.Except(expected));
         }
 

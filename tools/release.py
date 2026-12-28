@@ -13,9 +13,11 @@ from urllib import parse, request
 import annual
 import annual_public
 import portal
+import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Skolverket="api.skolverket.se",
     Riksarkivet="filer.riksarkivet.se",
     JobTech="data.jobtechdev.se",
     Skjutsgruppen="resor.skjutsgruppen.se",
@@ -102,6 +104,10 @@ def download(cache, plans):
                 for u in plan["layout"]["urls"].values()
             ]
             data = json.dumps(files, ensure_ascii=False).encode()
+        elif provider == "Skolverket":
+            data = registers.school_register(
+                url, lambda endpoint: fetch(key, endpoint, 12, provider)
+            )
         elif provider == "Kolada":
             # Each evidence record keeps the checksum of its original multi-indicator response.
             if url not in batches:

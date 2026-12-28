@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """National totals and ratios for Swedish regional governments, their groups and the services they produce."""
+  regionalFinance: SwedishRegionalFinance!
   """Devices prescribed to support mobility, sensory function, communication and daily living."""
   assistiveTechnology: SwedishAssistiveTechnology!
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
@@ -578,7 +580,7 @@ type Sweden {
   directInvestment: SwedishDirectInvestment!
   """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
   externalAccounts: SwedishExternalAccounts!
-  """Participation in patient surveys at primary care clinics."""
+  """Primary care response times and clinic participation in patient surveys."""
   primaryCare: SwedishPrimaryCare!
   """Independent product tests by year, product group and overall grade."""
   productSafety: SwedishProductSafety!
@@ -612,7 +614,7 @@ type Sweden {
   digitalInclusion: SwedishDigitalInclusion!
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivity!
-  """Purchasing, orders and invoicing by responding public authorities."""
+  """Public service finances, staffing, welfare provision and government procurement."""
   publicAdministration: SwedishPublicAdministration!
   """Research funding decisions, annual commitments and published calls for innovation support."""
   researchFunding: SwedishResearchFunding!
@@ -624,11 +626,11 @@ type Sweden {
   childhood: SwedishChildhood!
   """Household income, material living standards and consumption across Sweden."""
   householdEconomy: SwedishHouseholdEconomy!
-  """Hospital use, treatment, staffing, costs and patient experience in Sweden."""
+  """Hospital use, specialist waiting times, treatment, staffing, costs and patient experience."""
   hospitalCare: SwedishHospitalCare!
   """Assessed incomes, deductions, taxable benefits and tax reporting in Sweden."""
   taxation: SwedishTaxation!
-  """Organisations, jobs, funding and financial results in civil society."""
+  """Organisations, membership, political participation, jobs and funding in civil society."""
   civilSociety: SwedishCivilSociety!
   """Enterprise structure, production, balance sheets and business performance by industry and size."""
   business: SwedishBusiness!
@@ -644,7 +646,7 @@ type Sweden {
   nature: SwedishNature!
   """Income protection around pregnancy, parenthood, care of children and support for relatives."""
   familySupport: SwedishFamilySupport!
-  """Public library access, collections and borrowing, and spending on arts, sport and leisure."""
+  """Public libraries, reading, holiday travel and spending on arts, sport and leisure."""
   culture: SwedishCulture!
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemography!
@@ -698,7 +700,7 @@ type Sweden {
   work: SwedishWork!
   """Vehicle fleets, charging points, roads, cycleways, public transport and road safety."""
   transport: SwedishTransport!
-  """Educational attainment and research funding."""
+  """School units, enrolment, school results, educational attainment and research funding."""
   education: SwedishEducation!
   """Crop yields, harvests and organic farming."""
   agriculture: SwedishAgriculture!
@@ -1169,6 +1171,48 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Reported daily use among people aged 16 and over in the survey wave ending that year."""
+  tobaccoHabits(year: Int!): TobaccoHabitsFacts
+  """Crude deaths per 100,000 people aged 45 and over for the season ending in June."""
+  respiratorySeasons(year: Int!): RespiratorySeasonFacts
+  """Age-standardised deaths per 100,000 women or men aged 25 and over."""
+  cancerDeaths(year: Int!): CancerDeathFacts
+  """Current health spending in SEK million across functions."""
+  healthFinancing(year: Int!): HealthFinancingFacts
+  """People aged 16 and over reporting daily snuff use, percent."""
+  surveyDailySnuff: StatisticalSeries!
+  """People aged 16 and over reporting daily smoking, percent."""
+  surveyDailySmoking: StatisticalSeries!
+  """Influenza deaths per 100,000 people aged 45 and over, July to June."""
+  seasonalFluDeaths: StatisticalSeries!
+  """COVID-19 deaths per 100,000 people aged 45 and over, July to June."""
+  seasonalCovidDeaths: StatisticalSeries!
+  """Age-standardised prostate cancer deaths per 100,000 men aged 25 and over."""
+  prostateCancerDeathRate: StatisticalSeries!
+  """Age-standardised breast cancer deaths per 100,000 women aged 25 and over."""
+  breastCancerDeathRate: StatisticalSeries!
+  """Household out-of-pocket health payments in SEK million."""
+  directCareSpending: StatisticalSeries!
+  """Current health spending across financing schemes in SEK million."""
+  currentCareSpending: StatisticalSeries!
+  """Tobacco use, body mass categories, sleep and pain. Indicator coverage varies over time. Survey waves use the ending year. Counts and their margins are in thousands."""
+  healthSurveyHistory: Measure!
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByAge: Measure!
+  """Deaths per 100,000 women for breast cancer or men for prostate cancer, ages 25 and over. Keep crude and standardised totals separate."""
+  cancerDeathRates: Measure!
+  """Net costs in SEK per resident. Coverage of medicines and dental services differs between totals."""
+  regionalCareNetCosts: Measure!
+  """Costs in SEK per resident under alternative definitions of covered services."""
+  regionalCareCosts: Measure!
+  """Health care investment by asset type and provider in SEK million."""
+  careInvestment: Measure!
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  carePayments: Measure!
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  careDelivery: Measure!
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  careFunding: Measure!
   """Reported cases for all ages and sexes. Case counts depend on testing and notification."""
   infectionNotifications(year: Int!): NotificationFacts
   """Reported tuberculosis cases."""
@@ -1294,6 +1338,26 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Reported working conditions at ages 16–74 by survey ending year."""
+  jobConditions(year: Int!): JobConditionsFacts
+  """Percent reporting heavy lifting at work."""
+  liftingAtWork: StatisticalSeries!
+  """Percent reporting mentally strenuous work."""
+  mentalStrainAtWork: StatisticalSeries!
+  """Reported threats or violence in the workplace. Survey waves use the ending year. Counts and their margins are in thousands."""
+  workplaceViolence: Measure!
+  """Reported membership of a trade union. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unionMembership: Measure!
+  """Lack of control over work planning or pace. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobControl: Measure!
+  """Reported work strain, movements, learning and recovery. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobDemands: Measure!
+  """Permanent and temporary employment and shift or scheduled work. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobArrangements: Measure!
+  """Employees and self-employed people or family workers. Survey waves use the ending year. Counts and their margins are in thousands."""
+  reportedEmploymentPosition: Measure!
+  """Reported work, study, unemployment or retirement at ages 16–74. Survey waves use the ending year. Counts and their margins are in thousands."""
+  reportedMainActivity: Measure!
   """Young people aged 15–24 outside both employment and education."""
   youthParticipation(year: Int!): YouthParticipationFacts
   """Labour force percentages for ages 15–74. Long-term unemployment means at least a year."""
@@ -1523,6 +1587,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Access to and use of transport for people with disabilities."""
+  specialTransport(year: Int!): SpecialTransportFacts
+  """Percent of permit holders using special transport."""
+  specialTransportUse: StatisticalSeries!
+  """Permit holders per thousand residents."""
+  specialTransportPermits: StatisticalSeries!
+  """Percentage of permit holders who used the service, by sex."""
+  permitUse: Measure!
+  """People per 1,000 residents. Local permit holders and national service users represent different populations."""
+  accessibleTravel: Measure!
   """Passenger cars per 1,000 residents."""
   carsPerResident(year: Int!): CarOwnershipFacts
   """Public charging points and the cycleway network."""
@@ -1630,6 +1704,14 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Distinct registered units across all forms on the capture date."""
+  schoolRegister(year: Int!): SchoolRegisterFacts
+  """School units marked as planned on the register date."""
+  plannedSchoolUnits: StatisticalSeries!
+  """Active school units counted once across forms."""
+  activeSchoolUnits: StatisticalSeries!
+  """Distinct units on the register date. A unit can offer several forms. Use All forms for national totals. Closed units are a stock, never annual closures."""
+  schoolUnits: Measure!
   """Percent eligible for upper secondary school on leaving compulsory school by neighbourhood conditions."""
   areaProgression(year: Int!): AreaProgressionFacts
   """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
@@ -2047,6 +2129,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """National totals and ratios for Swedish regional governments, their groups and the services they produce."""
+  regionalFinance: SwedishRegionalFinanceYear!
   """Devices prescribed to support mobility, sensory function, communication and daily living."""
   assistiveTechnology: SwedishAssistiveTechnologyYear!
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
@@ -2085,7 +2169,7 @@ type SwedenYear {
   directInvestment: SwedishDirectInvestmentYear!
   """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
   externalAccounts: SwedishExternalAccountsYear!
-  """Participation in patient surveys at primary care clinics."""
+  """Primary care response times and clinic participation in patient surveys."""
   primaryCare: SwedishPrimaryCareYear!
   """Independent product tests by year, product group and overall grade."""
   productSafety: SwedishProductSafetyYear!
@@ -2119,7 +2203,7 @@ type SwedenYear {
   digitalInclusion: SwedishDigitalInclusionYear!
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivityYear!
-  """Purchasing, orders and invoicing by responding public authorities."""
+  """Public service finances, staffing, welfare provision and government procurement."""
   publicAdministration: SwedishPublicAdministrationYear!
   """Research funding decisions, annual commitments and published calls for innovation support."""
   researchFunding: SwedishResearchFundingYear!
@@ -2131,11 +2215,11 @@ type SwedenYear {
   childhood: SwedishChildhoodYear!
   """Household income, material living standards and consumption across Sweden."""
   householdEconomy: SwedishHouseholdEconomyYear!
-  """Hospital use, treatment, staffing, costs and patient experience in Sweden."""
+  """Hospital use, specialist waiting times, treatment, staffing, costs and patient experience."""
   hospitalCare: SwedishHospitalCareYear!
   """Assessed incomes, deductions, taxable benefits and tax reporting in Sweden."""
   taxation: SwedishTaxationYear!
-  """Organisations, jobs, funding and financial results in civil society."""
+  """Organisations, membership, political participation, jobs and funding in civil society."""
   civilSociety: SwedishCivilSocietyYear!
   """Enterprise structure, production, balance sheets and business performance by industry and size."""
   business: SwedishBusinessYear!
@@ -2151,7 +2235,7 @@ type SwedenYear {
   nature: SwedishNatureYear!
   """Income protection around pregnancy, parenthood, care of children and support for relatives."""
   familySupport: SwedishFamilySupportYear!
-  """Public library access, collections and borrowing, and spending on arts, sport and leisure."""
+  """Public libraries, reading, holiday travel and spending on arts, sport and leisure."""
   culture: SwedishCultureYear!
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemographyYear!
@@ -2188,7 +2272,7 @@ type SwedenYear {
   work: SwedishWorkYear!
   """Vehicle fleets, charging points, roads, cycleways, public transport and road safety."""
   transport: SwedishTransportYear!
-  """Educational attainment and research funding."""
+  """School units, enrolment, school results, educational attainment and research funding."""
   education: SwedishEducationYear!
   """Crop yields, harvests and organic farming."""
   agriculture: SwedishAgricultureYear!
@@ -2402,6 +2486,22 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """People aged 16 and over reporting daily snuff use, percent."""
+  surveyDailySnuff: Reading!
+  """People aged 16 and over reporting daily smoking, percent."""
+  surveyDailySmoking: Reading!
+  """Influenza deaths per 100,000 people aged 45 and over, July to June."""
+  seasonalFluDeaths: Reading!
+  """COVID-19 deaths per 100,000 people aged 45 and over, July to June."""
+  seasonalCovidDeaths: Reading!
+  """Age-standardised prostate cancer deaths per 100,000 men aged 25 and over."""
+  prostateCancerDeathRate: Reading!
+  """Age-standardised breast cancer deaths per 100,000 women aged 25 and over."""
+  breastCancerDeathRate: Reading!
+  """Household out-of-pocket health payments in SEK million."""
+  directCareSpending: Reading!
+  """Current health spending across financing schemes in SEK million."""
+  currentCareSpending: Reading!
   """Reported tuberculosis cases."""
   tuberculosisNotifications: Reading!
   """Reported cases of tick-borne encephalitis."""
@@ -2443,6 +2543,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Percent reporting heavy lifting at work."""
+  liftingAtWork: Reading!
+  """Percent reporting mentally strenuous work."""
+  mentalStrainAtWork: Reading!
   """Percentage neither working nor studying."""
   youthOutsideShare: Reading!
   """Young people neither working nor studying in thousands."""
@@ -2512,6 +2616,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Percent of permit holders using special transport."""
+  specialTransportUse: Reading!
+  """Permit holders per thousand residents."""
+  specialTransportPermits: Reading!
   """Electric passenger cars per 1,000 residents, excluding hybrids."""
   electricCarsPerThousand: Reading!
   """All passenger cars per 1,000 residents."""
@@ -2563,6 +2671,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """School units marked as planned on the register date."""
+  plannedSchoolUnits: Reading!
+  """Active school units counted once across forms."""
+  activeSchoolUnits: Reading!
   """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
   areaProgressionAdvantaged: Reading!
   """Percent eligible for upper secondary school on leaving compulsory school in areas with major socioeconomic challenges."""
@@ -2770,6 +2882,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """National totals and ratios for Swedish regional governments, their groups and the services they produce."""
+  regionalFinance: SwedishRegionalFinanceSelection
   """Devices prescribed to support mobility, sensory function, communication and daily living."""
   assistiveTechnology: SwedishAssistiveTechnologySelection
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
@@ -2808,7 +2922,7 @@ input SeriesSelection {
   directInvestment: SwedishDirectInvestmentSelection
   """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
   externalAccounts: SwedishExternalAccountsSelection
-  """Participation in patient surveys at primary care clinics."""
+  """Primary care response times and clinic participation in patient surveys."""
   primaryCare: SwedishPrimaryCareSelection
   """Independent product tests by year, product group and overall grade."""
   productSafety: SwedishProductSafetySelection
@@ -2842,7 +2956,7 @@ input SeriesSelection {
   digitalInclusion: SwedishDigitalInclusionSelection
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivitySelection
-  """Purchasing, orders and invoicing by responding public authorities."""
+  """Public service finances, staffing, welfare provision and government procurement."""
   publicAdministration: SwedishPublicAdministrationSelection
   """Research funding decisions, annual commitments and published calls for innovation support."""
   researchFunding: SwedishResearchFundingSelection
@@ -2854,11 +2968,11 @@ input SeriesSelection {
   childhood: SwedishChildhoodSelection
   """Household income, material living standards and consumption across Sweden."""
   householdEconomy: SwedishHouseholdEconomySelection
-  """Hospital use, treatment, staffing, costs and patient experience in Sweden."""
+  """Hospital use, specialist waiting times, treatment, staffing, costs and patient experience."""
   hospitalCare: SwedishHospitalCareSelection
   """Assessed incomes, deductions, taxable benefits and tax reporting in Sweden."""
   taxation: SwedishTaxationSelection
-  """Organisations, jobs, funding and financial results in civil society."""
+  """Organisations, membership, political participation, jobs and funding in civil society."""
   civilSociety: SwedishCivilSocietySelection
   """Enterprise structure, production, balance sheets and business performance by industry and size."""
   business: SwedishBusinessSelection
@@ -2874,7 +2988,7 @@ input SeriesSelection {
   nature: SwedishNatureSelection
   """Income protection around pregnancy, parenthood, care of children and support for relatives."""
   familySupport: SwedishFamilySupportSelection
-  """Public library access, collections and borrowing, and spending on arts, sport and leisure."""
+  """Public libraries, reading, holiday travel and spending on arts, sport and leisure."""
   culture: SwedishCultureSelection
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemographySelection
@@ -2911,7 +3025,7 @@ input SeriesSelection {
   work: SwedishWorkSelection
   "Vehicle fleets, charging points, roads, cycleways, public transport and road safety."
   transport: SwedishTransportSelection
-  "Educational attainment and research funding."
+  "School units, enrolment, school results, educational attainment and research funding."
   education: SwedishEducationSelection
   "Crop yields, harvests and organic farming."
   agriculture: SwedishAgricultureSelection
@@ -2925,6 +3039,92 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Regional tax revenue in SEK per resident."""
+  REGIONAL_TAX_REVENUE
+  """Annual result of regions in SEK per resident."""
+  REGIONAL_ANNUAL_RESULT
+  """Regional equity as a percentage of assets."""
+  REGIONAL_EQUITY_RATIO
+  """Equity ratio including pension commitments, percent."""
+  REGIONAL_EQUITY_WITH_PENSIONS
+  """Regional health care production cost in SEK per resident."""
+  HEALTH_PRODUCTION_COST
+  """Regional production cost across activities in SEK per resident."""
+  TOTAL_REGIONAL_PRODUCTION_COST
+  """Regional staff paid monthly in November."""
+  MONTHLY_REGIONAL_EMPLOYEES
+  """Regional full-time equivalents including hourly paid staff."""
+  REGIONAL_FULL_TIME_EQUIVALENTS
+  """People working in education across sectors."""
+  EDUCATION_EMPLOYEES
+  """People working in health care across sectors."""
+  HEALTH_SERVICE_EMPLOYEES
+  """People working in social services across sectors."""
+  SOCIAL_SERVICE_EMPLOYEES
+  """Active school units counted once across forms."""
+  ACTIVE_SCHOOL_UNITS
+  """School units marked as planned on the register date."""
+  PLANNED_SCHOOL_UNITS
+  """Permit holders per thousand residents."""
+  SPECIAL_TRANSPORT_PERMITS
+  """Percent of permit holders using special transport."""
+  SPECIAL_TRANSPORT_USE
+  """Current health spending across financing schemes in SEK million."""
+  CURRENT_CARE_SPENDING
+  """Household out-of-pocket health payments in SEK million."""
+  DIRECT_CARE_SPENDING
+  """Age-standardised breast cancer deaths per 100,000 women aged 25 and over."""
+  BREAST_CANCER_DEATH_RATE
+  """Age-standardised prostate cancer deaths per 100,000 men aged 25 and over."""
+  PROSTATE_CANCER_DEATH_RATE
+  """COVID-19 deaths per 100,000 people aged 45 and over, July to June."""
+  SEASONAL_COVID_DEATHS
+  """Influenza deaths per 100,000 people aged 45 and over, July to June."""
+  SEASONAL_FLU_DEATHS
+  """People aged 16 and over reporting daily smoking, percent."""
+  SURVEY_DAILY_SMOKING
+  """People aged 16 and over reporting daily snuff use, percent."""
+  SURVEY_DAILY_SNUFF
+  """Median days to completed first specialist contact."""
+  COMPLETED_CONTACT_WAIT
+  """Median days to completed operation or procedure."""
+  COMPLETED_PROCEDURE_WAIT
+  """Medical assessments in primary care within three days, percent."""
+  PRIMARY_ASSESSMENT_TARGET
+  """Primary care calls answered on the same day, percent."""
+  PRIMARY_CALL_TARGET
+  """Sickness rate in days at ages 20–64."""
+  SICKNESS_RATE_DAYS
+  """Percent contributing to the sickness rate at ages 20–64."""
+  SICKNESS_RATE_CONTRIBUTORS
+  """Deaths of girls before age one per thousand live births of girls."""
+  INFANT_MORTALITY_GIRLS
+  """Deaths of boys before age one per thousand live births of boys."""
+  INFANT_MORTALITY_BOYS
+  """Percent aged 16 and over reporting unmet medical needs."""
+  UNMET_MEDICAL_SHARE
+  """Percent aged 16 and over reporting unmet dental needs."""
+  UNMET_DENTAL_SHARE
+  """Percent aged 16 and over with home insurance."""
+  INSURED_HOME_SHARE
+  """Margin of error in percentage points."""
+  INSURED_HOME_MARGIN
+  """Percent aged 16 and over taking a holiday of a week or more."""
+  WEEK_HOLIDAY_SHARE
+  """Percent aged 16 and over reading books weekly in their spare time."""
+  WEEKLY_READING_SHARE
+  """Percent aged 16 and over belonging to a party."""
+  PARTY_MEMBER_SHARE
+  """Percent aged 16 and over usually joining political discussions."""
+  POLITICAL_DISCUSSION_SHARE
+  """Percent reporting mentally strenuous work."""
+  MENTAL_STRAIN_AT_WORK
+  """Percent reporting heavy lifting at work."""
+  LIFTING_AT_WORK
+  """Percent aged 16 and over reporting threats or violence."""
+  SURVEY_THREATS_OR_VIOLENCE
+  """Percent aged 16 and over reporting that they avoided going out."""
+  SURVEY_STAYED_IN
   """Municipal parks, net cost in SEK per resident."""
   PARK_NET_COST
   """Municipal tourism services, net cost in SEK per resident."""
@@ -8032,6 +8232,24 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Tobacco use, body mass categories, sleep and pain. Indicator coverage varies over time. Survey waves use the ending year. Counts and their margins are in thousands."""
+  healthSurveyHistory: HealthSurveyHistoryChoices
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByAge: RespiratoryByAgeChoices
+  """Deaths per 100,000 women for breast cancer or men for prostate cancer, ages 25 and over. Keep crude and standardised totals separate."""
+  cancerDeathRates: CancerDeathRatesChoices
+  """Net costs in SEK per resident. Coverage of medicines and dental services differs between totals."""
+  regionalCareNetCosts: RegionalCareNetCostsChoices
+  """Costs in SEK per resident under alternative definitions of covered services."""
+  regionalCareCosts: RegionalCareCostsChoices
+  """Health care investment by asset type and provider in SEK million."""
+  careInvestment: CareInvestmentChoices
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  carePayments: CarePaymentsChoices
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  careDelivery: CareDeliveryChoices
+  """National health accounts in SEK million. Totals and subcategories overlap. Use one breakdown at a time."""
+  careFunding: CareFundingChoices
   """Reported cases and rates per 100,000 residents by disease, age and sex. Counts reflect notification and testing."""
   infectionNotificationsByAge: InfectionNotificationsByAgeChoices
   """Reported cases and rates per 100,000 residents by likely place of infection, age and sex. Official statistics from 2023. Unknown origin is a separate category."""
@@ -8568,6 +8786,20 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Reported threats or violence in the workplace. Survey waves use the ending year. Counts and their margins are in thousands."""
+  workplaceViolence: WorkplaceViolenceChoices
+  """Reported membership of a trade union. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unionMembership: UnionMembershipChoices
+  """Lack of control over work planning or pace. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobControl: JobControlChoices
+  """Reported work strain, movements, learning and recovery. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobDemands: JobDemandsChoices
+  """Permanent and temporary employment and shift or scheduled work. Survey waves use the ending year. Counts and their margins are in thousands."""
+  jobArrangements: JobArrangementsChoices
+  """Employees and self-employed people or family workers. Survey waves use the ending year. Counts and their margins are in thousands."""
+  reportedEmploymentPosition: ReportedEmploymentPositionChoices
+  """Reported work, study, unemployment or retirement at ages 16–74. Survey waves use the ending year. Counts and their margins are in thousands."""
+  reportedMainActivity: ReportedMainActivityChoices
   """Employment in thousands, employment rates and confidence limits. Select one age band."""
   employmentByEducation: EmploymentByEducationChoices
   """Employment counts in thousands and rates by birthplace, education, age and sex. Some education counts are withheld from 2024."""
@@ -8780,6 +9012,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Percentage of permit holders who used the service, by sex."""
+  permitUse: PermitUseChoices
+  """People per 1,000 residents. Local permit holders and national service users represent different populations."""
+  accessibleTravel: AccessibleTravelChoices
   """Cars per 1,000 residents and percentage of cars by fuel. Electric cars and plug-in hybrids have separate categories."""
   carFleetMix: CarFleetMixChoices
   """Road and cycleway networks by responsible party in metres or metres per resident. Coverage differs by year."""
@@ -8946,6 +9182,8 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Distinct units on the register date. A unit can offer several forms. Use All forms for national totals. Closed units are a stock, never annual closures."""
+  schoolUnits: SchoolUnitsChoices
   """Percent enrolled in preschool in the year children turn three, eligible for upper secondary school on leaving compulsory school or completing an upper secondary diploma within four years. Each stage has its own cohort."""
   schoolOutcomesByArea: SchoolOutcomesByAreaChoices
   """Pupils and percentage distribution by programme, parental education and background. Indexed by school year end."""
@@ -10106,6 +10344,14 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Home insurance among people aged 16 and over by survey ending year."""
+  homeProtection(year: Int!): HousingSurveyFacts
+  """Margin of error in percentage points."""
+  insuredHomeMargin: StatisticalSeries!
+  """Percent aged 16 and over with home insurance."""
+  insuredHomeShare: StatisticalSeries!
+  """Housing type, tenure, space standards and insurance by age. Survey waves use the ending year. Counts and their margins are in thousands."""
+  housingSurvey: Measure!
   """Shares of dwelling stock in percent."""
   tenureMix(year: Int!): TenureMixFacts
   """Cooperative dwellings as a percentage of all dwellings."""
@@ -10307,6 +10553,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Margin of error in percentage points."""
+  insuredHomeMargin: Reading!
+  """Percent aged 16 and over with home insurance."""
+  insuredHomeShare: Reading!
   """Cooperative dwellings as a percentage of all dwellings."""
   cooperativeStockShare: Reading!
   """Rented dwellings as a percentage of all dwellings."""
@@ -10382,6 +10632,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Housing type, tenure, space standards and insurance by age. Survey waves use the ending year. Counts and their margins are in thousands."""
+  housingSurvey: HousingSurveyChoices
   """Percentage of people aged 25 and older in crowded housing by socioeconomic area type. Choose crude or age-standardised figures."""
   neighbourhoodCrowding: NeighbourhoodCrowdingChoices
   """Percentage of residents in multi-dwelling buildings excluding special housing. Standards 2 and 3 use different limits on sharing a room."""
@@ -11315,6 +11567,14 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Sickness rate and population contributing to it at ages 20–64."""
+  sicknessBurden(year: Int!): SicknessBurdenFacts
+  """Percent contributing to the sickness rate at ages 20–64."""
+  sicknessRateContributors: StatisticalSeries!
+  """Sickness rate in days at ages 20–64."""
+  sicknessRateDays: StatisticalSeries!
+  """Ages 20–64. Select sickness rate in days or the percent contributing to that rate. Background groups overlap."""
+  sicknessRate: Measure!
   """Relief for high sick pay costs across payroll sizes."""
   employerRelief(year: Int!): EmployerSickPayRelief
   """New recipients across all diagnostic groups."""
@@ -11412,6 +11672,10 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Percent contributing to the sickness rate at ages 20–64."""
+  sicknessRateContributors: Reading!
+  """Sickness rate in days at ages 20–64."""
+  sicknessRateDays: Reading!
   """Payments for high sick pay costs in thousand SEK."""
   sickPayReimbursement: Reading!
   """Employers compensated for high sick pay costs."""
@@ -11451,6 +11715,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Ages 20–64. Select sickness rate in days or the percent contributing to that rate. Background groups overlap."""
+  sicknessRate: SicknessRateChoices
   """Employers reporting sick pay, employers compensated and amounts in thousand SEK by annual payroll."""
   sickPayRelief: SickPayReliefChoices
   """Refusal counts and rates by review interval, age and sex in the rehabilitation process."""
@@ -12263,6 +12529,14 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Leisure among people aged 16 and over by survey ending year."""
+  leisureHabits(year: Int!): LeisureHabitsFacts
+  """Percent aged 16 and over reading books weekly in their spare time."""
+  weeklyReadingShare: StatisticalSeries!
+  """Percent aged 16 and over taking a holiday of a week or more."""
+  weekHolidayShare: StatisticalSeries!
+  """Holidays of a week or longer and weekly reading during the preceding year. Survey waves use the ending year. Counts and their margins are in thousands."""
+  leisureSurvey: Measure!
   """Net costs of regional cultural activities in SEK per resident. Select an activity to follow its funding over time."""
   regionalCultureCosts: Measure!
   """Swedish Biographical Dictionary articles in the 2023 edition."""
@@ -12326,6 +12600,10 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """Percent aged 16 and over reading books weekly in their spare time."""
+  weeklyReadingShare: Reading!
+  """Percent aged 16 and over taking a holiday of a week or more."""
+  weekHolidayShare: Reading!
   """Articles about families, counted separately from individual people."""
   familyArticles: Reading!
   """Person articles with no gender recorded."""
@@ -12363,6 +12641,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Holidays of a week or longer and weekly reading during the preceding year. Survey waves use the ending year. Counts and their margins are in thousands."""
+  leisureSurvey: LeisureSurveyChoices
   """Net costs of regional cultural activities in SEK per resident. Select an activity to follow its funding over time."""
   regionalCultureCosts: RegionalCultureCostsChoices
   """Swedish Biographical Dictionary, 2023 edition. Person articles are grouped by recorded gender. Families are counted separately."""
@@ -13305,6 +13585,14 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Reported personal safety at ages 16 and over by survey ending year."""
+  safetySurvey(year: Int!): SafetySurveyFacts
+  """Percent aged 16 and over reporting that they avoided going out."""
+  surveyStayedIn: StatisticalSeries!
+  """Percent aged 16 and over reporting threats or violence."""
+  surveyThreatsOrViolence: StatisticalSeries!
+  """Reports of violence, threats, avoiding going out and worry over finances. Survey waves use the ending year. Counts and their margins are in thousands."""
+  personalSecurity: Measure!
   """Offences reported per 100,000 residents."""
   crimeReports(year: Int!): CrimeReportsFacts
   """Reported residential burglaries per 100,000 residents."""
@@ -13366,6 +13654,10 @@ type SwedishPublicSafety {
 }
 
 type SwedishPublicSafetyYear {
+  """Percent aged 16 and over reporting that they avoided going out."""
+  surveyStayedIn: Reading!
+  """Percent aged 16 and over reporting threats or violence."""
+  surveyThreatsOrViolence: Reading!
   """Reported residential burglaries per 100,000 residents."""
   residentialBurglaryRate: Reading!
   """All reported offences per 100,000 residents."""
@@ -13383,6 +13675,8 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Reports of violence, threats, avoiding going out and worry over finances. Survey waves use the ending year. Counts and their margins are in thousands."""
+  personalSecurity: PersonalSecurityChoices
   """Offences reported per 100,000 residents of all ages. Categories overlap and include an overall total. Reports count offences, so one victim can appear more than once."""
   offenceRates: OffenceRatesChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -13621,6 +13915,14 @@ input SwedishBusinessSelection {
 }
 
 type SwedishCivilSociety {
+  """Political activity among people aged 16 and over by survey ending year."""
+  politicalParticipation(year: Int!): PoliticalParticipationFacts
+  """Percent aged 16 and over usually joining political discussions."""
+  politicalDiscussionShare: StatisticalSeries!
+  """Percent aged 16 and over belonging to a party."""
+  partyMemberShare: StatisticalSeries!
+  """Reported membership and participation in political discussions. Survey waves use the ending year. Counts and their margins are in thousands."""
+  politicalEngagement: Measure!
   """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   unionActivity: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -13642,6 +13944,10 @@ type SwedishCivilSociety {
 }
 
 type SwedishCivilSocietyYear {
+  """Percent aged 16 and over usually joining political discussions."""
+  politicalDiscussionShare: Reading!
+  """Percent aged 16 and over belonging to a party."""
+  partyMemberShare: Reading!
   """Employees of civil society organisations across all purposes."""
   nonprofitEmployees: Reading!
   """Organisations in civil society across all purposes."""
@@ -13649,6 +13955,8 @@ type SwedishCivilSocietyYear {
 }
 
 input SwedishCivilSocietySelection {
+  """Reported membership and participation in political discussions. Survey waves use the ending year. Counts and their margins are in thousands."""
+  politicalEngagement: PoliticalEngagementChoices
   """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   unionActivity: UnionActivityChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -14263,6 +14571,16 @@ type ElectricityMarketPrices {
 }
 
 type SwedishHospitalCare {
+  """Median waits in days for completed specialist care, based on monthly medians."""
+  waitingTimes(year: Int!): SpecialistWaitingFacts
+  """Median days to completed operation or procedure."""
+  completedProcedureWait: StatisticalSeries!
+  """Median days to completed first specialist contact."""
+  completedContactWait: StatisticalSeries!
+  """Doctor visits per thousand residents by consumption or production perspective."""
+  specialistVisits: Measure!
+  """Select people still waiting or completed care. Compare the share within 90 days or median days based on monthly medians. Reporting changed in 2024."""
+  specialistWaiting: Measure!
   """Case-mix adjusted unit costs."""
   costs(year: Int!): HospitalCosts
   """Selected measures of screening and clinical follow-up."""
@@ -14310,6 +14628,10 @@ type SwedishHospitalCare {
 }
 
 type SwedishHospitalCareYear {
+  """Median days to completed operation or procedure."""
+  completedProcedureWait: Reading!
+  """Median days to completed first specialist contact."""
+  completedContactWait: Reading!
   """Share with a follow-up visit at a midwifery clinic, percent."""
   postnatalVisitShare: Reading!
   """Overall patient impression index in inpatient specialist hospital care."""
@@ -14325,6 +14647,10 @@ type SwedishHospitalCareYear {
 }
 
 input SwedishHospitalCareSelection {
+  """Doctor visits per thousand residents by consumption or production perspective."""
+  specialistVisits: SpecialistVisitsChoices
+  """Select people still waiting or completed care. Compare the share within 90 days or median days based on monthly medians. Reporting changed in 2024."""
+  specialistWaiting: SpecialistWaitingChoices
   """Resource-adjusted specialist care costs by diagnostic family and hospital type. Cost per diagnosis-related group point in kronor. Points adjust for resource intensity and are distinct from admission counts."""
   costByCondition: CostByConditionChoices
   """Specialist somatic care across hospital types. Cost per diagnosis-related group point in kronor. Points adjust for resource intensity and are distinct from admission counts."""
@@ -14893,6 +15219,38 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """People employed across all sectors by service."""
+  welfareEmployment(year: Int!): WelfareEmploymentFacts
+  """Regional employees and labour input across occupations."""
+  regionalStaffing(year: Int!): RegionalStaffingFacts
+  """People working in social services across sectors."""
+  socialServiceEmployees: StatisticalSeries!
+  """People working in health care across sectors."""
+  healthServiceEmployees: StatisticalSeries!
+  """People working in education across sectors."""
+  educationEmployees: StatisticalSeries!
+  """Regional full-time equivalents including hourly paid staff."""
+  regionalFullTimeEquivalents: StatisticalSeries!
+  """Regional staff paid monthly in November."""
+  monthlyRegionalEmployees: StatisticalSeries!
+  """People employed by industry and sector, or the percentage distribution by sex within each group."""
+  welfareStaff: Measure!
+  """Payments from each financing sector to providing sectors in SEK million. Combined services include the individual sectors."""
+  welfareFlows: Measure!
+  """Share of all sickness absence lasting more than 59 days, in percent."""
+  regionalLongAbsence: Measure!
+  """Sickness absence as a percentage of regular working time by age or sex where available."""
+  regionalAbsence: Measure!
+  """Permanent monthly paid staff joining or leaving relative to the previous staff base, in percent."""
+  regionalTurnover: Measure!
+  """Percent by age. The 55 and older group includes both older age bands."""
+  regionalStaffAge: Measure!
+  """Monthly paid staff grouped by contracted or worked share of full time. Select headcount or percentage."""
+  regionalHours: Measure!
+  """Permanent and fixed-term employment by pay arrangement. Compare counts, employee shares or shares of hours worked."""
+  regionalContracts: Measure!
+  """November headcounts cover monthly paid employees. Full-time equivalents also cover hourly paid employees. Occupational groups overlap."""
+  regionalStaff: Measure!
   """National net costs of public services in SEK per resident."""
   serviceCosts(year: Int!): ServiceCostsFacts
   """Municipal tourism services, net cost in SEK per resident."""
@@ -14938,6 +15296,16 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """People working in social services across sectors."""
+  socialServiceEmployees: Reading!
+  """People working in health care across sectors."""
+  healthServiceEmployees: Reading!
+  """People working in education across sectors."""
+  educationEmployees: Reading!
+  """Regional full-time equivalents including hourly paid staff."""
+  regionalFullTimeEquivalents: Reading!
+  """Regional staff paid monthly in November."""
+  monthlyRegionalEmployees: Reading!
   """Municipal tourism services, net cost in SEK per resident."""
   tourismNetCost: Reading!
   """Municipal parks, net cost in SEK per resident."""
@@ -14965,6 +15333,24 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """People employed by industry and sector, or the percentage distribution by sex within each group."""
+  welfareStaff: WelfareStaffChoices
+  """Payments from each financing sector to providing sectors in SEK million. Combined services include the individual sectors."""
+  welfareFlows: WelfareFlowsChoices
+  """Share of all sickness absence lasting more than 59 days, in percent."""
+  regionalLongAbsence: RegionalLongAbsenceChoices
+  """Sickness absence as a percentage of regular working time by age or sex where available."""
+  regionalAbsence: RegionalAbsenceChoices
+  """Permanent monthly paid staff joining or leaving relative to the previous staff base, in percent."""
+  regionalTurnover: RegionalTurnoverChoices
+  """Percent by age. The 55 and older group includes both older age bands."""
+  regionalStaffAge: RegionalStaffAgeChoices
+  """Monthly paid staff grouped by contracted or worked share of full time. Select headcount or percentage."""
+  regionalHours: RegionalHoursChoices
+  """Permanent and fixed-term employment by pay arrangement. Compare counts, employee shares or shares of hours worked."""
+  regionalContracts: RegionalContractsChoices
+  """November headcounts cover monthly paid employees. Full-time equivalents also cover hourly paid employees. Occupational groups overlap."""
+  regionalStaff: RegionalStaffChoices
   """Costs and net costs of regional development across Sweden in SEK per resident. The overall figure includes additional activities."""
   developmentAccounts: DevelopmentAccountsChoices
   """Municipal services across Sweden in SEK per resident. Cost, revenue and net cost follow separate accounting definitions. Overall figures include further activities."""
@@ -15623,6 +16009,26 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Reported unmet needs at ages 16 and over, percent by survey ending year."""
+  treatmentNeeds(year: Int!): TreatmentNeedsFacts
+  """Percent aged 16 and over reporting unmet dental needs."""
+  unmetDentalShare: StatisticalSeries!
+  """Percent aged 16 and over reporting unmet medical needs."""
+  unmetMedicalShare: StatisticalSeries!
+  """People aged 16 and over who needed care, including those deterred by cost. Groups overlap. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unmetTreatment: Measure!
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByEducation: Measure!
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByIncome: Measure!
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByOrigin: Measure!
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByEducation: Measure!
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByIncome: Measure!
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByOrigin: Measure!
   """Age-standardised deaths per 100,000 residents aged 25–64 by neighbourhood conditions."""
   earlyMortality(year: Int!): EarlyMortalityFacts
   """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
@@ -15764,6 +16170,10 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Percent aged 16 and over reporting unmet dental needs."""
+  unmetDentalShare: Reading!
+  """Percent aged 16 and over reporting unmet medical needs."""
+  unmetMedicalShare: Reading!
   """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
   earlyMortalityAdvantaged: Reading!
   """Age-standardised deaths per 100,000 residents aged 25–64 in areas with major socioeconomic challenges."""
@@ -15821,6 +16231,20 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """People aged 16 and over who needed care, including those deterred by cost. Groups overlap. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unmetTreatment: UnmetTreatmentChoices
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByEducation: ProstateMortalityByEducationChoices
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByIncome: ProstateMortalityByIncomeChoices
+  """Deaths per 100,000 men aged 25 and over. Select crude or age-standardised rates."""
+  prostateMortalityByOrigin: ProstateMortalityByOriginChoices
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByEducation: RespiratoryByEducationChoices
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByIncome: RespiratoryByIncomeChoices
+  """People aged 45 and over per 100,000 in each group. Each year ends a July to June season. Select intensive care or death."""
+  respiratoryByOrigin: RespiratoryByOriginChoices
   """Deaths per 100,000 residents aged 25–64 by socioeconomic area type and sex. Choose crude or age-standardised rates."""
   prematureMortalityByArea: PrematureMortalityByAreaChoices
   """Difficulty falling asleep or being woken by traffic noise. Check the age range and standardisation of totals."""
@@ -16043,6 +16467,10 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """People unable to cover an unexpected expense during 1980–2005. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unexpectedBills: Measure!
+  """People who reported having no close friend. Survey waves use the ending year. Counts and their margins are in thousands."""
+  closeFriends: Measure!
   """Respondents who felt mistreated in the preceding three months by socioeconomic area type. Choose percentage, confidence limit or response count."""
   mistreatmentByArea: Measure!
   """Unadjusted trust indicators for ages 16–84."""
@@ -16101,6 +16529,10 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """People unable to cover an unexpected expense during 1980–2005. Survey waves use the ending year. Counts and their margins are in thousands."""
+  unexpectedBills: UnexpectedBillsChoices
+  """People who reported having no close friend. Survey waves use the ending year. Counts and their margins are in thousands."""
+  closeFriends: CloseFriendsChoices
   """Respondents who felt mistreated in the preceding three months by socioeconomic area type. Choose percentage, confidence limit or response count."""
   mistreatmentByArea: MistreatmentByAreaChoices
   """Respondents reporting physical violence or threats. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
@@ -17344,6 +17776,16 @@ input SwedishInjuryPreventionSelection {
 }
 
 type SwedishMaternalHealth {
+  """First-year deaths by sex per thousand live births."""
+  infantSurvivalRates(year: Int!): InfantSurvivalFacts
+  """Deaths of boys before age one per thousand live births of boys."""
+  infantMortalityBoys: StatisticalSeries!
+  """Deaths of girls before age one per thousand live births of girls."""
+  infantMortalityGirls: StatisticalSeries!
+  """Deaths per 1,000 births through the first week, month or year. The windows are cumulative."""
+  infantDeathsWindows: Measure!
+  """Deaths per 1,000 births through the first week, month or year. The windows are cumulative."""
+  infantDeathsByOrigin: Measure!
   """Deaths per 1,000 births in the first week, month or year of life. The periods overlap."""
   infantMortalityByArea: Measure!
   """Percent with risky alcohol use at registration for maternity care by socioeconomic area type."""
@@ -17387,6 +17829,10 @@ type SwedishMaternalHealth {
 }
 
 type SwedishMaternalHealthYear {
+  """Deaths of boys before age one per thousand live births of boys."""
+  infantMortalityBoys: Reading!
+  """Deaths of girls before age one per thousand live births of girls."""
+  infantMortalityGirls: Reading!
   """Smoking recorded in early pregnancy."""
   pregnancySmokingShare: Reading!
   """Women and partners participating in parental support."""
@@ -17404,6 +17850,10 @@ type SwedishMaternalHealthYear {
 }
 
 input SwedishMaternalHealthSelection {
+  """Deaths per 1,000 births through the first week, month or year. The windows are cumulative."""
+  infantDeathsWindows: InfantDeathsWindowsChoices
+  """Deaths per 1,000 births through the first week, month or year. The windows are cumulative."""
+  infantDeathsByOrigin: InfantDeathsByOriginChoices
   """Deaths per 1,000 births in the first week, month or year of life. The periods overlap."""
   infantMortalityByArea: InfantMortalityByAreaChoices
   """Percent with risky alcohol use at registration for maternity care by socioeconomic area type."""
@@ -17926,6 +18376,14 @@ input SwedishProductSafetySelection {
 }
 
 type SwedishPrimaryCare {
+  """Percent meeting each primary care response target."""
+  responseTimes(year: Int!): PrimaryResponseFacts
+  """Primary care calls answered on the same day, percent."""
+  primaryCallTarget: StatisticalSeries!
+  """Medical assessments in primary care within three days, percent."""
+  primaryAssessmentTarget: StatisticalSeries!
+  """Percent meeting each target. Calls and medical assessments use different denominators."""
+  primaryResponse: Measure!
   """Clinic and participation counts from the primary care patient survey. Includes clinics with too few responses for scores."""
   survey(year: Int!): PrimaryCareParticipation
   """Total responses across surveyed primary care clinics."""
@@ -17939,6 +18397,10 @@ type SwedishPrimaryCare {
 }
 
 type SwedishPrimaryCareYear {
+  """Primary care calls answered on the same day, percent."""
+  primaryCallTarget: Reading!
+  """Medical assessments in primary care within three days, percent."""
+  primaryAssessmentTarget: Reading!
   """Total responses across surveyed primary care clinics."""
   patientResponses: Reading!
   """Total invitations across clinics reporting a survey period."""
@@ -17948,6 +18410,8 @@ type SwedishPrimaryCareYear {
 }
 
 input SwedishPrimaryCareSelection {
+  """Percent meeting each target. Calls and medical assessments use different denominators."""
+  primaryResponse: PrimaryResponseChoices
   """Clinics with a reported survey period, invitations and responses by operator. Includes clinics with too few responses for scores. No clinic ratings are averaged."""
   surveyParticipation: SurveyParticipationChoices
 }
@@ -27613,4 +28077,588 @@ type ShoppingHabitsFacts {
   recent: AnnualFact!
   """Never bought or ordered online among people aged 16–74, percent."""
   never: AnnualFact!
+}
+
+type SwedishRegionalFinance {
+  """Regional production costs in SEK per resident."""
+  productionCosts(year: Int!): RegionalProductionFacts
+  """Regional equity ratios with alternative pension treatments."""
+  financialPosition(year: Int!): RegionalPositionFacts
+  """Regional government income and results in SEK per resident, excluding group companies."""
+  operatingResults(year: Int!): RegionalResultsFacts
+  """Regional production cost across activities in SEK per resident."""
+  totalRegionalProductionCost: StatisticalSeries!
+  """Regional health care production cost in SEK per resident."""
+  healthProductionCost: StatisticalSeries!
+  """Equity ratio including pension commitments, percent."""
+  regionalEquityWithPensions: StatisticalSeries!
+  """Regional equity as a percentage of assets."""
+  regionalEquityRatio: StatisticalSeries!
+  """Annual result of regions in SEK per resident."""
+  regionalAnnualResult: StatisticalSeries!
+  """Regional tax revenue in SEK per resident."""
+  regionalTaxRevenue: StatisticalSeries!
+  """Production costs in SEK per resident. Health and development totals include their component activities."""
+  regionalProduction: Measure!
+  """Investment outlays and loan interest are flows. Holdings, loans and receivables are balances. All amounts in SEK per resident."""
+  regionalCapital: Measure!
+  """Obligations, provisions and pension payments in SEK per resident. Separate outstanding commitments from annual payments."""
+  regionalCommitments: Measure!
+  """Percent by accounting scope. Choose whether the equity ratio includes pension commitments."""
+  regionalSolvency: Measure!
+  """Stocks in SEK per resident for regions and consolidated groups. Totals include component items."""
+  regionalBalance: Measure!
+  """Grants and charges per resident by equalisation component in SEK. Retain the published sign."""
+  regionalEqualisation: Measure!
+  """SEK per resident by accounting item. Compare regions alone or their consolidated groups. The two scopes overlap."""
+  regionalIncome: Measure!
+}
+
+type SwedishRegionalFinanceYear {
+  """Regional production cost across activities in SEK per resident."""
+  totalRegionalProductionCost: Reading!
+  """Regional health care production cost in SEK per resident."""
+  healthProductionCost: Reading!
+  """Equity ratio including pension commitments, percent."""
+  regionalEquityWithPensions: Reading!
+  """Regional equity as a percentage of assets."""
+  regionalEquityRatio: Reading!
+  """Annual result of regions in SEK per resident."""
+  regionalAnnualResult: Reading!
+  """Regional tax revenue in SEK per resident."""
+  regionalTaxRevenue: Reading!
+}
+
+input SwedishRegionalFinanceSelection {
+  """Production costs in SEK per resident. Health and development totals include their component activities."""
+  regionalProduction: RegionalProductionChoices
+  """Investment outlays and loan interest are flows. Holdings, loans and receivables are balances. All amounts in SEK per resident."""
+  regionalCapital: RegionalCapitalChoices
+  """Obligations, provisions and pension payments in SEK per resident. Separate outstanding commitments from annual payments."""
+  regionalCommitments: RegionalCommitmentsChoices
+  """Percent by accounting scope. Choose whether the equity ratio includes pension commitments."""
+  regionalSolvency: RegionalSolvencyChoices
+  """Stocks in SEK per resident for regions and consolidated groups. Totals include component items."""
+  regionalBalance: RegionalBalanceChoices
+  """Grants and charges per resident by equalisation component in SEK. Retain the published sign."""
+  regionalEqualisation: RegionalEqualisationChoices
+  """SEK per resident by accounting item. Compare regions alone or their consolidated groups. The two scopes overlap."""
+  regionalIncome: RegionalIncomeChoices
+}
+
+"""Choose exact labels from regionalIncome.classifications. Omit a choice to browse."""
+input RegionalIncomeChoices {
+  item: String
+  scope: String
+}
+
+"""Choose exact labels from regionalEqualisation.classifications. Omit a choice to browse."""
+input RegionalEqualisationChoices {
+  item: String
+}
+
+"""Choose exact labels from regionalBalance.classifications. Omit a choice to browse."""
+input RegionalBalanceChoices {
+  item: String
+  scope: String
+}
+
+"""Choose exact labels from regionalSolvency.classifications. Omit a choice to browse."""
+input RegionalSolvencyChoices {
+  ratio: String
+  scope: String
+}
+
+"""Choose exact labels from regionalCommitments.classifications. Omit a choice to browse."""
+input RegionalCommitmentsChoices {
+  item: String
+}
+
+"""Choose exact labels from regionalCapital.classifications. Omit a choice to browse."""
+input RegionalCapitalChoices {
+  item: String
+}
+
+"""Choose exact labels from regionalProduction.classifications. Omit a choice to browse."""
+input RegionalProductionChoices {
+  item: String
+}
+
+"""Choose exact labels from regionalStaff.classifications. Omit a choice to browse."""
+input RegionalStaffChoices {
+  occupation: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from regionalContracts.classifications. Omit a choice to browse."""
+input RegionalContractsChoices {
+  contract: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from regionalHours.classifications. Omit a choice to browse."""
+input RegionalHoursChoices {
+  workload: String
+  basis: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from regionalStaffAge.classifications. Omit a choice to browse."""
+input RegionalStaffAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from regionalTurnover.classifications. Omit a choice to browse."""
+input RegionalTurnoverChoices {
+  movement: String
+  sex: String
+}
+
+"""Choose exact labels from regionalAbsence.classifications. Omit a choice to browse."""
+input RegionalAbsenceChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from regionalLongAbsence.classifications. Omit a choice to browse."""
+input RegionalLongAbsenceChoices {
+  duration: String
+}
+
+"""Choose exact labels from welfareFlows.classifications. Omit a choice to browse."""
+input WelfareFlowsChoices {
+  funder: String
+  provider: String
+  service: String
+}
+
+"""Choose exact labels from welfareStaff.classifications. Omit a choice to browse."""
+input WelfareStaffChoices {
+  service: String
+  sector: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolUnits.classifications. Omit a choice to browse."""
+input SchoolUnitsChoices {
+  form: String
+  status: String
+}
+
+"""Choose exact labels from accessibleTravel.classifications. Omit a choice to browse."""
+input AccessibleTravelChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from permitUse.classifications. Omit a choice to browse."""
+input PermitUseChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from careFunding.classifications. Omit a choice to browse."""
+input CareFundingChoices {
+  function: String
+  funder: String
+}
+
+"""Choose exact labels from careDelivery.classifications. Omit a choice to browse."""
+input CareDeliveryChoices {
+  function: String
+  provider: String
+}
+
+"""Choose exact labels from carePayments.classifications. Omit a choice to browse."""
+input CarePaymentsChoices {
+  provider: String
+  funder: String
+}
+
+"""Choose exact labels from careInvestment.classifications. Omit a choice to browse."""
+input CareInvestmentChoices {
+  asset: String
+  provider: String
+}
+
+"""Choose exact labels from regionalCareCosts.classifications. Omit a choice to browse."""
+input RegionalCareCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from regionalCareNetCosts.classifications. Omit a choice to browse."""
+input RegionalCareNetCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from cancerDeathRates.classifications. Omit a choice to browse."""
+input CancerDeathRatesChoices {
+  cancer: String
+  age: String
+}
+
+"""Choose exact labels from respiratoryByAge.classifications. Omit a choice to browse."""
+input RespiratoryByAgeChoices {
+  disease: String
+  outcome: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from healthSurveyHistory.classifications. Omit a choice to browse."""
+input HealthSurveyHistoryChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from specialistWaiting.classifications. Omit a choice to browse."""
+input SpecialistWaitingChoices {
+  stage: String
+  progress: String
+  statistic: String
+}
+
+"""Choose exact labels from specialistVisits.classifications. Omit a choice to browse."""
+input SpecialistVisitsChoices {
+  perspective: String
+  sex: String
+}
+
+"""Choose exact labels from primaryResponse.classifications. Omit a choice to browse."""
+input PrimaryResponseChoices {
+  target: String
+  sex: String
+}
+
+"""Choose exact labels from sicknessRate.classifications. Omit a choice to browse."""
+input SicknessRateChoices {
+  sex: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from infantDeathsByOrigin.classifications. Omit a choice to browse."""
+input InfantDeathsByOriginChoices {
+  window: String
+  maternalBirthplace: String
+  sex: String
+}
+
+"""Choose exact labels from infantDeathsWindows.classifications. Omit a choice to browse."""
+input InfantDeathsWindowsChoices {
+  window: String
+  sex: String
+}
+
+"""Choose exact labels from respiratoryByOrigin.classifications. Omit a choice to browse."""
+input RespiratoryByOriginChoices {
+  disease: String
+  outcome: String
+  age: String
+  sex: String
+  birthplace: String
+}
+
+"""Choose exact labels from respiratoryByIncome.classifications. Omit a choice to browse."""
+input RespiratoryByIncomeChoices {
+  disease: String
+  outcome: String
+  age: String
+  sex: String
+  householdIncome: String
+}
+
+"""Choose exact labels from respiratoryByEducation.classifications. Omit a choice to browse."""
+input RespiratoryByEducationChoices {
+  disease: String
+  outcome: String
+  age: String
+  sex: String
+  education: String
+}
+
+"""Choose exact labels from prostateMortalityByOrigin.classifications. Omit a choice to browse."""
+input ProstateMortalityByOriginChoices {
+  birthplace: String
+  rate: String
+}
+
+"""Choose exact labels from prostateMortalityByIncome.classifications. Omit a choice to browse."""
+input ProstateMortalityByIncomeChoices {
+  householdIncome: String
+  rate: String
+}
+
+"""Choose exact labels from prostateMortalityByEducation.classifications. Omit a choice to browse."""
+input ProstateMortalityByEducationChoices {
+  education: String
+  rate: String
+}
+
+"""Choose exact labels from unmetTreatment.classifications. Omit a choice to browse."""
+input UnmetTreatmentChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from housingSurvey.classifications. Omit a choice to browse."""
+input HousingSurveyChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from leisureSurvey.classifications. Omit a choice to browse."""
+input LeisureSurveyChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from closeFriends.classifications. Omit a choice to browse."""
+input CloseFriendsChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unexpectedBills.classifications. Omit a choice to browse."""
+input UnexpectedBillsChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedMainActivity.classifications. Omit a choice to browse."""
+input ReportedMainActivityChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedEmploymentPosition.classifications. Omit a choice to browse."""
+input ReportedEmploymentPositionChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobArrangements.classifications. Omit a choice to browse."""
+input JobArrangementsChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobDemands.classifications. Omit a choice to browse."""
+input JobDemandsChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobControl.classifications. Omit a choice to browse."""
+input JobControlChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unionMembership.classifications. Omit a choice to browse."""
+input UnionMembershipChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from workplaceViolence.classifications. Omit a choice to browse."""
+input WorkplaceViolenceChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from politicalEngagement.classifications. Omit a choice to browse."""
+input PoliticalEngagementChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from personalSecurity.classifications. Omit a choice to browse."""
+input PersonalSecurityChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+type RegionalResultsFacts {
+  """Regional tax revenue in SEK per resident."""
+  taxRevenue: AnnualFact!
+  """Annual result of regions in SEK per resident."""
+  result: AnnualFact!
+}
+
+type RegionalPositionFacts {
+  """Regional equity as a percentage of assets."""
+  equityRatio: AnnualFact!
+  """Equity ratio including pension commitments, percent."""
+  includingPensions: AnnualFact!
+}
+
+type RegionalProductionFacts {
+  """Regional health care production cost in SEK per resident."""
+  health: AnnualFact!
+  """Regional production cost across activities in SEK per resident."""
+  total: AnnualFact!
+}
+
+type RegionalStaffingFacts {
+  """Regional staff paid monthly in November."""
+  employees: AnnualFact!
+  """Regional full-time equivalents including hourly paid staff."""
+  equivalents: AnnualFact!
+}
+
+type WelfareEmploymentFacts {
+  """People working in education across sectors."""
+  education: AnnualFact!
+  """People working in health care across sectors."""
+  health: AnnualFact!
+  """People working in social services across sectors."""
+  socialServices: AnnualFact!
+}
+
+type SchoolRegisterFacts {
+  """Active school units counted once across forms."""
+  active: AnnualFact!
+  """School units marked as planned on the register date."""
+  planned: AnnualFact!
+}
+
+type SpecialTransportFacts {
+  """Permit holders per thousand residents."""
+  holders: AnnualFact!
+  """Percent of permit holders using special transport."""
+  use: AnnualFact!
+}
+
+type HealthFinancingFacts {
+  """Current health spending across financing schemes in SEK million."""
+  total: AnnualFact!
+  """Household out-of-pocket health payments in SEK million."""
+  outOfPocket: AnnualFact!
+}
+
+type CancerDeathFacts {
+  """Age-standardised breast cancer deaths per 100,000 women aged 25 and over."""
+  breast: AnnualFact!
+  """Age-standardised prostate cancer deaths per 100,000 men aged 25 and over."""
+  prostate: AnnualFact!
+}
+
+type RespiratorySeasonFacts {
+  """COVID-19 deaths per 100,000 people aged 45 and over, July to June."""
+  covid: AnnualFact!
+  """Influenza deaths per 100,000 people aged 45 and over, July to June."""
+  influenza: AnnualFact!
+}
+
+type TobaccoHabitsFacts {
+  """People aged 16 and over reporting daily smoking, percent."""
+  smoking: AnnualFact!
+  """People aged 16 and over reporting daily snuff use, percent."""
+  snuff: AnnualFact!
+}
+
+type SpecialistWaitingFacts {
+  """Median days to completed first specialist contact."""
+  firstContact: AnnualFact!
+  """Median days to completed operation or procedure."""
+  procedure: AnnualFact!
+}
+
+type PrimaryResponseFacts {
+  """Medical assessments in primary care within three days, percent."""
+  assessment: AnnualFact!
+  """Primary care calls answered on the same day, percent."""
+  calls: AnnualFact!
+}
+
+type SicknessBurdenFacts {
+  """Sickness rate in days at ages 20–64."""
+  days: AnnualFact!
+  """Percent contributing to the sickness rate at ages 20–64."""
+  share: AnnualFact!
+}
+
+type InfantSurvivalFacts {
+  """Deaths of girls before age one per thousand live births of girls."""
+  girls: AnnualFact!
+  """Deaths of boys before age one per thousand live births of boys."""
+  boys: AnnualFact!
+}
+
+type TreatmentNeedsFacts {
+  """Percent aged 16 and over reporting unmet medical needs."""
+  medical: AnnualFact!
+  """Percent aged 16 and over reporting unmet dental needs."""
+  dental: AnnualFact!
+}
+
+type HousingSurveyFacts {
+  """Percent aged 16 and over with home insurance."""
+  insured: AnnualFact!
+  """Margin of error in percentage points."""
+  margin: AnnualFact!
+}
+
+type LeisureHabitsFacts {
+  """Percent aged 16 and over taking a holiday of a week or more."""
+  travel: AnnualFact!
+  """Percent aged 16 and over reading books weekly in their spare time."""
+  reading: AnnualFact!
+}
+
+type PoliticalParticipationFacts {
+  """Percent aged 16 and over belonging to a party."""
+  members: AnnualFact!
+  """Percent aged 16 and over usually joining political discussions."""
+  discussion: AnnualFact!
+}
+
+type JobConditionsFacts {
+  """Percent reporting mentally strenuous work."""
+  mentalStrain: AnnualFact!
+  """Percent reporting heavy lifting at work."""
+  lifting: AnnualFact!
+}
+
+type SafetySurveyFacts {
+  """Percent aged 16 and over reporting threats or violence."""
+  exposure: AnnualFact!
+  """Percent aged 16 and over reporting that they avoided going out."""
+  stayedIn: AnnualFact!
 }

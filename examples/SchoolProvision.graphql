@@ -1,0 +1,26 @@
+# The national register counts a unit once even if it offers several forms.
+query SchoolProvision {
+  discover(search: "skolenheter", topic: "education") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    education {
+      schoolRegister(year: 2026) {
+        active { value unit source { publisher licence } }
+        planned { value }
+      }
+      previous: schoolRegister(year: 2025) { active { status } }
+    }
+    compare(
+      fromYear: 2026
+      toYear: 2026
+      series: [
+        { named: ACTIVE_SCHOOL_UNITS }
+        { education: { schoolUnits: { form: "Compulsory school", status: "Active" } } }
+        { education: { schoolUnits: { form: "School-age childcare", status: "Active" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

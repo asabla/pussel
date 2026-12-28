@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many school units are active? | [Count distinct units](#count-active-school-units) |
+| Which years have costs and waiting times? | [Compare health spending and access](#compare-health-spending-and-access) |
+| How do I read seasonal and survey periods? | [Match reporting periods](#match-reporting-periods) |
 | How do internet access and digital skills compare? | [Compare online participation](#compare-online-participation) |
 | How do outcomes vary across neighbourhoods? | [Match area types](#compare-neighbourhood-conditions) |
 | How many rollators were prescribed? | [Find prescribed devices](#find-prescribed-devices) |
@@ -35,6 +38,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Count active school units
+
+Run [SchoolProvision](../../examples/SchoolProvision.graphql). Search for `skolenheter` and follow the `schoolProvision` concept to `sweden.education.schoolUnits`. Select a form and status or use `schoolRegister(year: 2026)` for the whole register.
+
+The snapshot has 7,459 active school units. Of these, 4,645 offer compulsory school and 4,022 offer school-age childcare. A single unit can offer both. Use the national figure directly. A request for 2025 returns `NO_OBSERVATION`.
+
+## Compare health spending and access
+
+Run [RegionalServices](../../examples/RegionalServices.graphql). Read `commonYears` before plotting the three columns. The years 2021–2024 have observations for all three.
+
+Plot each column on its own scale. Regional production costs are in SEK per resident, national expenditure in SEK million and the median wait in days. To study the current queue, select `specialistWaiting` with `progress: "Waiting"`. The example measures completed first contacts. Changes in reporting in 2024 limit comparisons.
+
+## Match reporting periods
+
+Run [SeasonalHealth](../../examples/SeasonalHealth.graphql) to compare age-standardised influenza mortality by household income. The 2024 row covers July 2023 through June 2024. The lowest and highest income fifths recorded 19.1 and 8.4 deaths per 100,000 respectively among people aged 45 and over. Leave the missing 2021 rates blank.
+
+Run [LivingConditionsHistory](../../examples/LivingConditionsHistory.graphql) to pair a survey estimate with its margin. In 2025, 8.4% of people aged 16 and over reported daily smoking. The margin was 0.6 percentage points. Multiply the count of 729 by 1,000 to get an estimated 729,000 people. Use the source notes to identify two-year waves before joining other data.
 
 ## Compare online participation
 

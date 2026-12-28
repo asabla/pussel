@@ -1,0 +1,31 @@
+# The 2024 season runs from July 2023 through June 2024.
+query SeasonalHealth {
+  discover(search: "influensa") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    health {
+      respiratorySeasons(year: 2024) {
+        covid { value unit source { publisher } }
+        influenza { value unit }
+      }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2024
+      series: [
+        { healthEquity: { respiratoryByIncome: {
+          disease: "Influenza", outcome: "Deaths", age: "45 and older, age-standardised",
+          sex: "All", householdIncome: "Lowest fifth"
+        } } }
+        { healthEquity: { respiratoryByIncome: {
+          disease: "Influenza", outcome: "Deaths", age: "45 and older, age-standardised",
+          sex: "All", householdIncome: "Highest fifth"
+        } } }
+      ]
+    ) {
+      commonYears
+      rows { year readings { value status } }
+    }
+  }
+}

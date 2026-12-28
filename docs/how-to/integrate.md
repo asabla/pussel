@@ -56,6 +56,8 @@ The discovery check searches each measure by name and by an alias under its cano
 
 Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
 
+Use `living-conditions.csv` for the long-running living conditions surveys. To reproduce [LivingConditionsHistory](../../examples/LivingConditionsHistory.graphql), filter `path` to `sweden.health.healthSurveyHistory` and choose the indicator `Smoke daily`, age `16+ years` and sex `All` in `categories`. Read `share_pct` with `margin_pp`. Multiply both `people_thousands` and `margin_thousands` by 1,000 for person counts. Join `sourceId` to `sources.csv` for wave dates.
+
 Use `digital-participation.csv` for internet use, digital skills and online shopping. Filter the population, sex, question and year together. The `people` and `margin_people` columns count individuals. Pair `share_pct` with `margin_pp`.
 
 Use `participation.csv` to analyse living conditions and disability at work. Filter by `path` and inspect the population labels in `categories`. Pair `share_pct` with `margin_pp` and `people_thousands` with `margin_thousands`. Leave empty values missing.

@@ -2,8 +2,9 @@
 
 import csv
 import json
+import re
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
 from io import StringIO
 from math import isfinite
 from statistics import median
@@ -256,6 +257,79 @@ def design_temperatures(key, raw, captured):
             yield dict(series, locations=[site], snapshot=captured.isoformat())
 
 
+SCHOOL_REGISTER = "https://api.skolverket.se/skolenhetsregistret"
+SCHOOL_FORMS = {
+    "All": "All forms",
+    "FKLASS": "Preschool class",
+    "FTH": "School-age childcare",
+    "OPPFTH": "Open leisure activities",
+    "GR": "Compulsory school",
+    "GRAN": "Adapted compulsory school",
+    "SP": "Special school",
+    "SAM": "Sami school",
+    "GY": "Upper secondary school",
+    "GYAN": "Adapted upper secondary school",
+    "VUX": "Municipal adult education",
+}
+SCHOOL_STATUSES = {
+    "AKTIV": "Active",
+    "VILANDE": "Dormant",
+    "UPPHORT": "Closed",
+    "PLANERAD": "Planned",
+}
+
+
+def school_register(url, fetch):
+    if url != SCHOOL_REGISTER + "/swagger-ui/index.html":
+        raise ValueError("Unrecognised school register distribution")
+
+    endpoint = SCHOOL_REGISTER + "/v2/school-units"
+    extracts = {}
+    for form in SCHOOL_FORMS:
+        query = "" if form == "All" else "?school_type=" + form
+        extracts[form] = json.loads(fetch(endpoint + query))
+    return json.dumps(extracts, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def school_statuses(extract, captured):
+    published = datetime.fromisoformat(extract["meta"]["extractDate"])
+    if published.date() != captured:
+        raise ValueError("School register date differs from capture date")
+
+    data = extract["data"]
+    if data["type"] != "schoolunit" or not data["attributes"]:
+        raise ValueError("Expected a nonempty school unit extract")
+
+    statuses = {}
+    for row in data["attributes"]:
+        code, status = row["schoolUnitCode"], row["status"]
+        if not re.fullmatch("[0-9]{8}", code) or code in statuses:
+            raise ValueError("Invalid or duplicate school unit code")
+        if status not in SCHOOL_STATUSES:
+            raise ValueError("Unknown school unit status")
+        statuses[code] = status
+    return statuses
+
+
+def school_units(key, raw, captured):
+    extracts = json.loads(raw)
+    if extracts.keys() != SCHOOL_FORMS.keys():
+        raise ValueError("Unexpected school register coverage")
+
+    # A school unit may offer several forms. Only the unfiltered register
+    # supplies a count of distinct units across all forms.
+    national = school_statuses(extracts["All"], captured)
+    for code, form in SCHOOL_FORMS.items():
+        units = national if code == "All" else school_statuses(extracts[code], captured)
+        if not units.items() <= national.items():
+            raise ValueError("School form disagrees with national register")
+
+        counts = Counter(units.values())
+        for status, label in SCHOOL_STATUSES.items():
+            choices = dict(Form=form, Status=label)
+            yield reading(key, choices, captured, "school units", counts[status])
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
@@ -269,5 +343,10 @@ def snapshot(key, raw, source, captured):
         return occupation_links(key, raw, captured)
     if key == "CivicTech-aircraft":
         return aircraft(key, raw, captured)
-    readers = {"Skjutsgruppen": rides, "Snusjakten": pouches, "CivicTech": recycling}
+    readers = {
+        "Skolverket": school_units,
+        "Skjutsgruppen": rides,
+        "Snusjakten": pouches,
+        "CivicTech": recycling,
+    }
     return readers[source["provider"]](key, raw, captured)

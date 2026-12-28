@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **75 subjects**, **935,342 annual series** and **5,961,675 numeric observations** from 36 providers. The searchable catalogue contains 27,085 records. Of those, 3,089 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **76 subjects**, **957,189 annual series** and **6,296,012 numeric observations** from 37 providers. The searchable catalogue contains 27,085 records. Of those, 3,327 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Count schools by form and status | [Find active school units](docs/how-to/analysis.md#count-active-school-units) |
+| Compare spending and access to care | [Align regional costs and waiting times](docs/how-to/analysis.md#compare-health-spending-and-access) |
 | Compare internet access, digital skills and shopping | [Find shared survey years](docs/how-to/analysis.md#compare-online-participation) |
 | Explore income, education and life expectancy | [Match neighbourhood types](docs/how-to/analysis.md#compare-neighbourhood-conditions) |
 | Find prescribed mobility aids | [Search for rollators](docs/how-to/analysis.md#find-prescribed-devices) |

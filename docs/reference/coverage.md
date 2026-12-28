@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 286 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 238 additional portal datasets. The 2026 observations describe snapshots of school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 674 | 527,977 | 3,392,726 |
-| Kolada, national indicators | 1,116 | 2,098 | 19,631 |
+| SCB PxWeb v2 | 696 | 548,987 | 3,718,163 |
+| Kolada, national indicators | 1,316 | 2,366 | 24,559 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 933 | 303,401 | 1,179,633 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 948 | 303,926 | 1,183,561 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -40,13 +40,35 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
-| **Total** | **3,151** | **935,342** | **5,961,675** |
+| Skolverket, national school register | 1 | 44 | 44 |
+| **Total** | **3,389** | **957,189** | **6,296,012** |
 
-The 75 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,151 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,089 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 76 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,389 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,327 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Regional services, school provision and living conditions
+
+These additions cover 16 subjects, with 21,847 series and 334,337 numeric observations from 238 linked datasets.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Statistics Sweden | 22 | 21,010 | 325,437 |
+| Kolada | 200 | 268 | 4,928 |
+| Public Health Agency of Sweden | 15 | 525 | 3,928 |
+| Skolverket | 1 | 44 | 44 |
+
+**School provision.** The [school register](https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html) from Skolverket (CC0 1.0) contains 12,066 unit codes on 28 December 2026. Each of the ten school form extracts uses the same date and agrees with national statuses. Forms overlap. Closed and planned are register statuses on that date. They cannot establish how many units opened or closed during the year. Only aggregate counts enter the bundle.
+
+**Regional services.** Kolada (CC BY 4.0) supplies national figures for regional governments. The consolidated scope includes group companies. The regional government scope excludes them. Headcounts of monthly paid staff and full-time equivalents differ in both coverage and unit. Specialist waiting times distinguish patients still waiting from completed contacts or procedures. Changes in regional reporting systems affect 2024 comparisons.
+
+**Financing.** Statistics Sweden (CC0 1.0) reports [health expenditure by purpose and payer](https://statistikdatabasen.scb.se/dataset/TAB5067), [health capital](https://statistikdatabasen.scb.se/dataset/TAB5068) and [welfare service flows](https://statistikdatabasen.scb.se/dataset/TAB6848) in millions of SEK. Alternative breakdowns of the same spending overlap. They cover different activity from regional production costs per resident.
+
+**Survey waves.** In the [Living Conditions Surveys](https://statistikdatabasen.scb.se/dataset/TAB6441), one- and two-year waves appear once, in the final year. Age coverage varies by question. The estimates, counts and margins have separate series. Repeated totals in the [unmet needs survey](https://statistikdatabasen.scb.se/dataset/TAB6061), duplicate 65–74 age bands and a repeated foreign-born group in the [sickness rate table](https://statistikdatabasen.scb.se/dataset/TAB1770) were checked for identical values and flags before selecting one copy.
+
+**Mortality and intensive care.** The Public Health Agency of Sweden (CC0 1.0) reports [influenza](https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/InfluensaAld.px) and COVID-19 rates per 100,000 people aged 45 and over for July through June. The year identifies the end of the season. Compare crude rates with crude rates and standardised rates with standardised rates. Infant mortality windows overlap. Breast and prostate cancer mortality use sex-specific denominators.
 
 ## Digital participation, neighbourhoods and public services
 
-This update adds 286 linked datasets across 23 subjects, with 86,889 series and 237,756 numeric observations. The three providers already supplied other measures.
+The digital participation and public services release added 286 linked datasets across 23 subjects, with 86,889 series and 237,756 numeric observations. The three providers already supplied other measures.
 
 | Provider | Added datasets | Added series | Added values |
 | --- | ---: | ---: | ---: |
