@@ -318,6 +318,24 @@ public sealed partial class Discovery
         BindIndoorHeatFacts();
         BindGreenAccessFacts();
         BindClimateConcernFacts();
+        BindServiceCostsFacts();
+        BindCrimeReportsFacts();
+        BindRoadTransportFacts();
+        BindGigabitAccessFacts();
+        BindTenureMixFacts();
+        BindPropertyTransfersFacts();
+        BindDeviceProvision();
+        BindWaterDemandFacts();
+        BindProtectedSharesFacts();
+        BindResearchIntensityFacts();
+        BindAirReleasesFacts();
+        BindSectorFootprintFacts();
+        BindNeighbourhoodIncomeFacts();
+        BindEarlyMortalityFacts();
+        BindAreaProgressionFacts();
+        BindAreaLongevityFacts();
+        BindDigitalParticipationFacts();
+        BindShoppingHabitsFacts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1559,6 +1577,130 @@ public sealed partial class Discovery
         Map("ClimateConcernFacts.compulsory", "climate.compulsoryClimateConcern", "%");
         Map("ClimateConcernFacts.secondary", "climate.secondaryClimateConcern", "%");
         Map("ClimateConcernFacts.higher", "climate.higherClimateConcern", "%");
+    }
+
+    private void BindServiceCostsFacts()
+    {
+        Map("ServiceCostsFacts.parks", "publicAdministration.parkNetCost", "SEK per resident");
+        Map("ServiceCostsFacts.tourism", "publicAdministration.tourismNetCost", "SEK per resident");
+    }
+
+    private void BindCrimeReportsFacts()
+    {
+        Map("CrimeReportsFacts.all", "publicSafety.reportedCrimeRate", "offences per 100,000 residents");
+        Map("CrimeReportsFacts.burglary", "publicSafety.residentialBurglaryRate", "offences per 100,000 residents");
+    }
+
+    private void BindRoadTransportFacts()
+    {
+        Map("RoadAccessFacts.chargers", "transport.publicChargingPoints", "charging points");
+        Map("RoadAccessFacts.ultraFast", "transport.ultraFastPoints", "charging points");
+        Map("RoadAccessFacts.cycleways", "transport.cyclewayMetres", "metres");
+
+        Map("CarOwnershipFacts.all", "transport.carsPerThousand", "cars per 1,000 residents");
+        Map("CarOwnershipFacts.electric", "transport.electricCarsPerThousand", "cars per 1,000 residents");
+    }
+
+    private void BindGigabitAccessFacts()
+    {
+        Map("GigabitAccessFacts.dense", "connectivity.denseGigabit", "%");
+        Map("GigabitAccessFacts.sparse", "connectivity.sparseGigabit", "%");
+    }
+
+    private void BindTenureMixFacts()
+    {
+        Map("TenureMixFacts.rental", "housing.rentalStockShare", "%");
+        Map("TenureMixFacts.cooperative", "housing.cooperativeStockShare", "%");
+    }
+
+    private void BindPropertyTransfersFacts()
+    {
+        Map("PropertyTransfersFacts.houses", "propertyMarket.soldHouses", "sales");
+        Map("PropertyTransfersFacts.holidayHomes", "propertyMarket.soldHolidayHomes", "sales");
+    }
+
+    private void BindDeviceProvision()
+    {
+        Map("MobilityAidsFacts.rollators", "assistiveTechnology.prescribedRollators", "devices");
+        Map("MobilityAidsFacts.walkingFrames", "assistiveTechnology.prescribedWalkingFrames", "devices");
+
+        Map("SensoryAidsFacts.hearingAids", "assistiveTechnology.prescribedHearingAids", "devices");
+        Map("SensoryAidsFacts.videoMagnifiers", "assistiveTechnology.prescribedVideoMagnifiers", "devices");
+    }
+
+    private void BindWaterDemandFacts()
+    {
+        Map("WaterDemandFacts.households", "water.householdWaterPerResident", "m³ per resident");
+        Map("WaterDemandFacts.industry", "water.industrialWaterPerResident", "m³ per resident");
+    }
+
+    private void BindProtectedSharesFacts()
+    {
+        Map("ProtectedSharesFacts.land", "nature.protectedLandPercent", "%");
+        Map("ProtectedSharesFacts.inlandWater", "nature.protectedInlandWaterPercent", "%");
+    }
+
+    private void BindResearchIntensityFacts()
+    {
+        Map("ResearchIntensityFacts.business", "researchAndDevelopment.businessResearchPerResident", "SEK per resident");
+        Map("ResearchIntensityFacts.higherEducation", "researchAndDevelopment.universityResearchPerResident", "SEK per resident");
+    }
+
+    private void BindAirReleasesFacts()
+    {
+        Map("AirReleasesFacts.nitrogenOxides", "environment.nitrogenOxidesPerResident", "kg per resident");
+        Map("AirReleasesFacts.ammonia", "environment.ammoniaPerResident", "kg per resident");
+    }
+
+    private void BindSectorFootprintFacts()
+    {
+        Map("SectorFootprintFacts.transport", "climate.transportCarbonPerResident", "tonnes CO₂e per resident");
+        Map("SectorFootprintFacts.industry", "climate.industryCarbonPerResident", "tonnes CO₂e per resident");
+    }
+
+    private void BindNeighbourhoodIncomeFacts()
+    {
+        Map("NeighbourhoodIncomeFacts.majorChallenges", "householdEconomy.neighbourhoodIncomeChallenged", "%");
+        Map("NeighbourhoodIncomeFacts.veryGoodConditions", "householdEconomy.neighbourhoodIncomeAdvantaged", "%");
+    }
+
+    private void BindEarlyMortalityFacts()
+    {
+        Map("EarlyMortalityFacts.majorChallenges", "healthEquity.earlyMortalityChallenged", "deaths per 100,000");
+        Map("EarlyMortalityFacts.veryGoodConditions", "healthEquity.earlyMortalityAdvantaged", "deaths per 100,000");
+    }
+
+    private void BindAreaProgressionFacts()
+    {
+        Map("AreaProgressionFacts.majorChallenges", "education.areaProgressionChallenged", "%");
+        Map("AreaProgressionFacts.veryGoodConditions", "education.areaProgressionAdvantaged", "%");
+    }
+
+    private void BindAreaLongevityFacts()
+    {
+        Map("AreaLongevityFacts.majorChallenges", "lifeExpectancy.areaLongevityChallenged", "years");
+        Map("AreaLongevityFacts.veryGoodConditions", "lifeExpectancy.areaLongevityAdvantaged", "years");
+    }
+
+    private void BindDigitalParticipationFacts()
+    {
+        Map("InternetReachFacts.home", "digitalInclusion.internetAtHome", "%");
+        Map("InternetReachFacts.recent", "digitalInclusion.recentInternetUsers", "%");
+
+        Map("DigitalSkillsFacts.basicOrHigher", "digitalInclusion.atLeastBasicSkills", "%");
+        Map("DigitalSkillsFacts.margin", "digitalInclusion.basicSkillsMargin", "percentage points");
+
+        Map("PrivacyChoicesFacts.location", "digitalInclusion.restrictedLocationAccess", "%");
+        Map("PrivacyChoicesFacts.advertising", "digitalInclusion.refusedAdvertisingUse", "%");
+
+        Map("HomeDevicesFacts.television", "digitalInclusion.connectedTelevisions", "%");
+        Map("HomeDevicesFacts.console", "digitalInclusion.connectedConsoles", "%");
+    }
+
+    private void BindShoppingHabitsFacts()
+    {
+        Map("ShoppingHabitsFacts.recent", "commerce.recentOnlineBuyers", "%");
+        Map("ShoppingHabitsFacts.never", "commerce.neverBoughtOnline", "%");
     }
 
     private void BindEcosystems()

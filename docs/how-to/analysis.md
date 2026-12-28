@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How do internet access and digital skills compare? | [Compare online participation](#compare-online-participation) |
+| How do outcomes vary across neighbourhoods? | [Match area types](#compare-neighbourhood-conditions) |
+| How many rollators were prescribed? | [Find prescribed devices](#find-prescribed-devices) |
 | How do rent and indoor heat compare across survey waves? | [Match the survey years](#compare-rent-and-indoor-heat) |
 | What winter temperature should I use for a building? | [Look up a design value](#find-a-winter-design-temperature) |
 | How does forest habitat vary by protection? | [Compare forest estimates](#compare-forest-estimates) |
@@ -32,6 +35,30 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare online participation
+
+1. Run [DigitalParticipation](../../examples/DigitalParticipation.graphql). The Swedish search for `digitala färdigheter` leads to `digitalInclusion.digitalCompetence`.
+2. Read the percentages for ages 16–74. In 2025, 97% had internet access at home, 70% had at least basic digital skills and 81% had made an online purchase in the preceding three months. The skills estimate has a margin of error of 2 percentage points.
+3. Check `commonYears` before comparing trends. Digital skills were measured in 2023 and 2025. Leave the 2024 gap empty. The broadband figures describe households, so keep them separate from population shares.
+4. To compare answers within one survey question, run [PhysicalGoods](../../examples/PhysicalGoods.graphql). Use the two reported percentages directly. Subtracting either from 100 would incorrectly assign the remaining respondents to the other answer.
+
+## Compare neighbourhood conditions
+
+Run [NeighbourhoodConditions](../../examples/NeighbourhoodConditions.graphql) for 2024. The same two area types appear across four subjects.
+
+| Measure | Major socioeconomic challenges | Very good socioeconomic conditions |
+| --- | ---: | ---: |
+| Relative income poverty, ages 25 and over | 34.2% | 3.4% |
+| Eligibility for upper secondary school | 67.9% | 94.0% |
+| Remaining life expectancy at age 65 | 19.2 years | 22.8 years |
+| Age-standardised deaths per 100,000 residents aged 25–64 | 232.2 | 90.4 |
+
+To include the three middle groups, open `householdEconomy.povertyByArea.classifications` and select an area. Keep the same population, threshold, duration and age adjustment across comparisons. Each row describes a different population. These figures cannot establish how an individual’s income affects their life expectancy.
+
+## Find prescribed devices
+
+Run [MobilityAndAccess](../../examples/MobilityAndAccess.graphql). Searching for `rollatorer` leads to `assistiveTechnology.prescribedDevices`. In 2025, 233,236 rollators and 21,895 walking frames were prescribed. A person may receive several devices. To look up wheelchairs instead, browse the `Device` classification and choose a manual or powered type.
 
 ## Compare rent and indoor heat
 

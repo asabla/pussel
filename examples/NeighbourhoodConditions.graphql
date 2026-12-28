@@ -1,0 +1,20 @@
+# The area types are shared across measures. Each measure has a different population.
+query NeighbourhoodConditions {
+  sweden {
+    householdEconomy {
+      neighbourhoodIncome(year: 2024) {
+        majorChallenges { value unit source { publisher } }
+        veryGoodConditions { value }
+      }
+    }
+    education {
+      areaProgression(year: 2024) { majorChallenges { value } veryGoodConditions { value } }
+    }
+    lifeExpectancy {
+      areaLongevity(year: 2024) { majorChallenges { value unit } veryGoodConditions { value } }
+    }
+    healthEquity {
+      earlyMortality(year: 2024) { majorChallenges { value unit } veryGoodConditions { value } }
+    }
+  }
+}

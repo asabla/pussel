@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Devices prescribed to support mobility, sensory function, communication and daily living."""
+  assistiveTechnology: SwedishAssistiveTechnology!
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
   consumerProducts: SwedishConsumerProducts!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
@@ -606,7 +608,7 @@ type Sweden {
   livingHabits: SwedishLivingHabits!
   """National health survey outcomes by economic circumstances, education, employment and birthplace. Compare like populations."""
   healthEquity: SwedishHealthEquity!
-  """Access to devices, assistance and use of online services in surveys of older people."""
+  """Internet access and use, digital skills, privacy, connected devices and support with digital services."""
   digitalInclusion: SwedishDigitalInclusion!
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivity!
@@ -636,7 +638,7 @@ type Sweden {
   elderCare: SwedishElderCare!
   """Crime reports, victim experiences, trust in justice and emergency response across Sweden."""
   publicSafety: SwedishPublicSafety!
-  """Drinking water supply, sewage disposal, sludge and discharges from treatment plants."""
+  """Water use, water body status, groundwater chemistry, drinking water supply, sewage disposal, sludge and treatment plant discharges."""
   water: SwedishWater!
   """Protected land, inland waters and seas, conservation agreements, access to nature and development of wetlands."""
   nature: SwedishNature!
@@ -646,7 +648,7 @@ type Sweden {
   culture: SwedishCulture!
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemography!
-  """International trade in goods and services and domestic retail sales."""
+  """Online shopping by individuals, domestic retail sales and international trade in goods and services."""
   commerce: SwedishCommerce!
   """Voter eligibility, turnout, ballots, seats and representation at elections in Sweden."""
   elections: SwedishElections!
@@ -694,7 +696,7 @@ type Sweden {
   health: SwedishHealth!
   """Employment, unemployment and pay by population group."""
   work: SwedishWork!
-  """Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate."""
+  """Vehicle fleets, charging points, roads, cycleways, public transport and road safety."""
   transport: SwedishTransport!
   """Educational attainment and research funding."""
   education: SwedishEducation!
@@ -857,6 +859,14 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Greenhouse gas emissions in tonnes of carbon dioxide equivalent per resident."""
+  sectorFootprint(year: Int!): SectorFootprintFacts
+  """Industrial emissions in tonnes of CO₂ equivalent per resident."""
+  industryCarbonPerResident: StatisticalSeries!
+  """Transport emissions in tonnes of CO₂ equivalent per resident."""
+  transportCarbonPerResident: StatisticalSeries!
+  """Reported emissions in tonnes of carbon dioxide equivalent or tonnes per resident. Coverage differs by sector and time. Use the published total for overall emissions."""
+  sectorCarbonEmissions: Measure!
   """Adults who often worry about climate change by educational attainment."""
   concernByEducation(year: Int!): ClimateConcernFacts
   """Adults with higher education who often worry about climate change, in percent."""
@@ -942,6 +952,14 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """National emissions of air pollutants in kilograms per resident."""
+  airReleases(year: Int!): AirReleasesFacts
+  """Total ammonia emissions in kg per resident."""
+  ammoniaPerResident: StatisticalSeries!
+  """Total nitrogen oxide emissions in kg per resident."""
+  nitrogenOxidesPerResident: StatisticalSeries!
+  """Emissions of nitrogen oxides, fine particles and ammonia in kg or kg per resident. National totals and sector figures are published separately. Keep international transport separate."""
+  airPollutantEmissions: Measure!
   """Annual nitrogen oxide emissions in tonnes. These selected sources do not cover the whole inventory."""
   nitrogenOxides(year: Int!): NitrogenOxideSources
   """All packaging in the 2025 edition. Reported and adjusted supply use different denominators."""
@@ -1505,6 +1523,26 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Passenger cars per 1,000 residents."""
+  carsPerResident(year: Int!): CarOwnershipFacts
+  """Public charging points and the cycleway network."""
+  roadAccess(year: Int!): RoadAccessFacts
+  """Electric passenger cars per 1,000 residents, excluding hybrids."""
+  electricCarsPerThousand: StatisticalSeries!
+  """All passenger cars per 1,000 residents."""
+  carsPerThousand: StatisticalSeries!
+  """Cycleway length in metres across all managers."""
+  cyclewayMetres: StatisticalSeries!
+  """Public charging points above 150 kW."""
+  ultraFastPoints: StatisticalSeries!
+  """Number of publicly accessible charging points."""
+  publicChargingPoints: StatisticalSeries!
+  """Cars per 1,000 residents and percentage of cars by fuel. Electric cars and plug-in hybrids have separate categories."""
+  carFleetMix: Measure!
+  """Road and cycleway networks by responsible party in metres or metres per resident. Coverage differs by year."""
+  networkLength: Measure!
+  """Publicly accessible vehicle connectors across all operators. Published categories cover normal charging up to 50 kW, fast charging at 50–150 kW and ultra-fast charging above 150 kW."""
+  vehicleCharging: Measure!
   """Aircraft register records at retrieval in 2026. Registration does not establish operational status."""
   registrations(year: Int!): AircraftRegistrationFacts
   """Register records with a removal date, across all removal years."""
@@ -1592,6 +1630,14 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Percent eligible for upper secondary school on leaving compulsory school by neighbourhood conditions."""
+  areaProgression(year: Int!): AreaProgressionFacts
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
+  areaProgressionAdvantaged: StatisticalSeries!
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with major socioeconomic challenges."""
+  areaProgressionChallenged: StatisticalSeries!
+  """Percent enrolled in preschool in the year children turn three, eligible for upper secondary school on leaving compulsory school or completing an upper secondary diploma within four years. Each stage has its own cohort."""
+  schoolOutcomesByArea: Measure!
   """Mean year nine merit rating by school year end."""
   gradeAverages(year: Int!): YearNineMerit
   """Mean merit points for boys completing year nine."""
@@ -2001,6 +2047,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Devices prescribed to support mobility, sensory function, communication and daily living."""
+  assistiveTechnology: SwedishAssistiveTechnologyYear!
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
   consumerProducts: SwedishConsumerProductsYear!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
@@ -2067,7 +2115,7 @@ type SwedenYear {
   livingHabits: SwedishLivingHabitsYear!
   """National health survey outcomes by economic circumstances, education, employment and birthplace. Compare like populations."""
   healthEquity: SwedishHealthEquityYear!
-  """Access to devices, assistance and use of online services in surveys of older people."""
+  """Internet access and use, digital skills, privacy, connected devices and support with digital services."""
   digitalInclusion: SwedishDigitalInclusionYear!
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivityYear!
@@ -2097,7 +2145,7 @@ type SwedenYear {
   elderCare: SwedishElderCareYear!
   """Crime reports, victim experiences, trust in justice and emergency response across Sweden."""
   publicSafety: SwedishPublicSafetyYear!
-  """Drinking water supply, sewage disposal, sludge and discharges from treatment plants."""
+  """Water use, water body status, groundwater chemistry, drinking water supply, sewage disposal, sludge and treatment plant discharges."""
   water: SwedishWaterYear!
   """Protected land, inland waters and seas, conservation agreements, access to nature and development of wetlands."""
   nature: SwedishNatureYear!
@@ -2107,7 +2155,7 @@ type SwedenYear {
   culture: SwedishCultureYear!
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemographyYear!
-  """International trade in goods and services and domestic retail sales."""
+  """Online shopping by individuals, domestic retail sales and international trade in goods and services."""
   commerce: SwedishCommerceYear!
   """Voter eligibility, turnout, ballots, seats and representation at elections in Sweden."""
   elections: SwedishElectionsYear!
@@ -2138,7 +2186,7 @@ type SwedenYear {
   health: SwedishHealthYear!
   """Employment, unemployment and pay by population group."""
   work: SwedishWorkYear!
-  """Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate."""
+  """Vehicle fleets, charging points, roads, cycleways, public transport and road safety."""
   transport: SwedishTransportYear!
   """Educational attainment and research funding."""
   education: SwedishEducationYear!
@@ -2218,6 +2266,10 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Industrial emissions in tonnes of CO₂ equivalent per resident."""
+  industryCarbonPerResident: Reading!
+  """Transport emissions in tonnes of CO₂ equivalent per resident."""
+  transportCarbonPerResident: Reading!
   """Adults with higher education who often worry about climate change, in percent."""
   higherClimateConcern: Reading!
   """Adults with upper secondary education who often worry about climate change, in percent."""
@@ -2255,6 +2307,10 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Total ammonia emissions in kg per resident."""
+  ammoniaPerResident: Reading!
+  """Total nitrogen oxide emissions in kg per resident."""
+  nitrogenOxidesPerResident: Reading!
   """Tonnes of nitrogen oxides from solvents and other product use."""
   productsNitrogenOxides: Reading!
   """Tonnes of nitrogen oxides from international transport as classified in the emissions inventory."""
@@ -2456,6 +2512,16 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Electric passenger cars per 1,000 residents, excluding hybrids."""
+  electricCarsPerThousand: Reading!
+  """All passenger cars per 1,000 residents."""
+  carsPerThousand: Reading!
+  """Cycleway length in metres across all managers."""
+  cyclewayMetres: Reading!
+  """Public charging points above 150 kW."""
+  ultraFastPoints: Reading!
+  """Number of publicly accessible charging points."""
+  publicChargingPoints: Reading!
   """Register records with a removal date, across all removal years."""
   removedAircraft: Reading!
   """Register records without a removal date."""
@@ -2497,6 +2563,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
+  areaProgressionAdvantaged: Reading!
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with major socioeconomic challenges."""
+  areaProgressionChallenged: Reading!
   """Mean merit points for boys completing year nine."""
   meritBoys: Reading!
   """Mean merit points for girls completing year nine."""
@@ -2700,6 +2770,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Devices prescribed to support mobility, sensory function, communication and daily living."""
+  assistiveTechnology: SwedishAssistiveTechnologySelection
   """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
   consumerProducts: SwedishConsumerProductsSelection
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
@@ -2766,7 +2838,7 @@ input SeriesSelection {
   livingHabits: SwedishLivingHabitsSelection
   """National health survey outcomes by economic circumstances, education, employment and birthplace. Compare like populations."""
   healthEquity: SwedishHealthEquitySelection
-  """Access to devices, assistance and use of online services in surveys of older people."""
+  """Internet access and use, digital skills, privacy, connected devices and support with digital services."""
   digitalInclusion: SwedishDigitalInclusionSelection
   """Availability of electronic communications by technology, speed and type of settlement."""
   connectivity: SwedishConnectivitySelection
@@ -2796,7 +2868,7 @@ input SeriesSelection {
   elderCare: SwedishElderCareSelection
   """Crime reports, victim experiences, trust in justice and emergency response across Sweden."""
   publicSafety: SwedishPublicSafetySelection
-  """Drinking water supply, sewage disposal, sludge and discharges from treatment plants."""
+  """Water use, water body status, groundwater chemistry, drinking water supply, sewage disposal, sludge and treatment plant discharges."""
   water: SwedishWaterSelection
   """Protected land, inland waters and seas, conservation agreements, access to nature and development of wetlands."""
   nature: SwedishNatureSelection
@@ -2806,7 +2878,7 @@ input SeriesSelection {
   culture: SwedishCultureSelection
   """Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025."""
   demography: SwedishDemographySelection
-  """International trade in goods and services and domestic retail sales."""
+  """Online shopping by individuals, domestic retail sales and international trade in goods and services."""
   commerce: SwedishCommerceSelection
   """Voter eligibility, turnout, ballots, seats and representation at elections in Sweden."""
   elections: SwedishElectionsSelection
@@ -2837,7 +2909,7 @@ input SeriesSelection {
   health: SwedishHealthSelection
   "Employment, unemployment and pay by population group."
   work: SwedishWorkSelection
-  "Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate."
+  "Vehicle fleets, charging points, roads, cycleways, public transport and road safety."
   transport: SwedishTransportSelection
   "Educational attainment and research funding."
   education: SwedishEducationSelection
@@ -2853,6 +2925,100 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Municipal parks, net cost in SEK per resident."""
+  PARK_NET_COST
+  """Municipal tourism services, net cost in SEK per resident."""
+  TOURISM_NET_COST
+  """All reported offences per 100,000 residents."""
+  REPORTED_CRIME_RATE
+  """Reported residential burglaries per 100,000 residents."""
+  RESIDENTIAL_BURGLARY_RATE
+  """Number of publicly accessible charging points."""
+  PUBLIC_CHARGING_POINTS
+  """Public charging points above 150 kW."""
+  ULTRA_FAST_POINTS
+  """Cycleway length in metres across all managers."""
+  CYCLEWAY_METRES
+  """All passenger cars per 1,000 residents."""
+  CARS_PER_THOUSAND
+  """Electric passenger cars per 1,000 residents, excluding hybrids."""
+  ELECTRIC_CARS_PER_THOUSAND
+  """Households in densely built areas with gigabit access or nearby fibre, percent."""
+  DENSE_GIGABIT
+  """Households in sparsely built areas with gigabit access or nearby fibre, percent."""
+  SPARSE_GIGABIT
+  """Rented dwellings as a percentage of all dwellings."""
+  RENTAL_STOCK_SHARE
+  """Cooperative dwellings as a percentage of all dwellings."""
+  COOPERATIVE_STOCK_SHARE
+  """Number of permanent houses sold."""
+  SOLD_HOUSES
+  """Number of holiday homes sold."""
+  SOLD_HOLIDAY_HOMES
+  """Number of rollators prescribed during the year."""
+  PRESCRIBED_ROLLATORS
+  """Number of walking frames prescribed during the year."""
+  PRESCRIBED_WALKING_FRAMES
+  """Number of hearing aids prescribed during the year."""
+  PRESCRIBED_HEARING_AIDS
+  """Number of video magnifiers prescribed during the year."""
+  PRESCRIBED_VIDEO_MAGNIFIERS
+  """Cubic metres used by households per resident."""
+  HOUSEHOLD_WATER_PER_RESIDENT
+  """Cubic metres used by industry per resident."""
+  INDUSTRIAL_WATER_PER_RESIDENT
+  """Protected land as a percentage of land area."""
+  PROTECTED_LAND_PERCENT
+  """Protected inland water as a percentage of inland water area."""
+  PROTECTED_INLAND_WATER_PERCENT
+  """Business research and development spending in SEK per resident."""
+  BUSINESS_RESEARCH_PER_RESIDENT
+  """Higher education research and development spending in SEK per resident."""
+  UNIVERSITY_RESEARCH_PER_RESIDENT
+  """Total nitrogen oxide emissions in kg per resident."""
+  NITROGEN_OXIDES_PER_RESIDENT
+  """Total ammonia emissions in kg per resident."""
+  AMMONIA_PER_RESIDENT
+  """Transport emissions in tonnes of CO₂ equivalent per resident."""
+  TRANSPORT_CARBON_PER_RESIDENT
+  """Industrial emissions in tonnes of CO₂ equivalent per resident."""
+  INDUSTRY_CARBON_PER_RESIDENT
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with major socioeconomic challenges."""
+  NEIGHBOURHOOD_INCOME_CHALLENGED
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with very good socioeconomic conditions."""
+  NEIGHBOURHOOD_INCOME_ADVANTAGED
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with major socioeconomic challenges."""
+  EARLY_MORTALITY_CHALLENGED
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
+  EARLY_MORTALITY_ADVANTAGED
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with major socioeconomic challenges."""
+  AREA_PROGRESSION_CHALLENGED
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
+  AREA_PROGRESSION_ADVANTAGED
+  """Remaining years of life at age 65 in areas with major socioeconomic challenges."""
+  AREA_LONGEVITY_CHALLENGED
+  """Remaining years of life at age 65 in areas with very good socioeconomic conditions."""
+  AREA_LONGEVITY_ADVANTAGED
+  """Home internet access among people aged 16–74, percent."""
+  INTERNET_AT_HOME
+  """Internet use in the last three months among people aged 16–74, percent."""
+  RECENT_INTERNET_USERS
+  """At least basic digital skills among people aged 16–74, percent."""
+  AT_LEAST_BASIC_SKILLS
+  """Margin of error for at least basic digital skills among people aged 16–74, percentage points."""
+  BASIC_SKILLS_MARGIN
+  """Restricted or refused location access among people aged 16–74, percent."""
+  RESTRICTED_LOCATION_ACCESS
+  """Refused use of personal data for advertising among people aged 16–74, percent."""
+  REFUSED_ADVERTISING_USE
+  """Internet use on a connected television among people aged 16–74, percent."""
+  CONNECTED_TELEVISIONS
+  """Internet use on a connected game console among people aged 16–74, percent."""
+  CONNECTED_CONSOLES
+  """Online purchases in the last three months among people aged 16–74, percent."""
+  RECENT_ONLINE_BUYERS
+  """Never bought or ordered online among people aged 16–74, percent."""
+  NEVER_BOUGHT_ONLINE
   """One-day winter design temperature in Kiruna in °C."""
   KIRUNA_DAY_DESIGN
   """Seven-day winter design temperature in Kiruna in °C."""
@@ -5504,6 +5670,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Reported emissions in tonnes of carbon dioxide equivalent or tonnes per resident. Coverage differs by sector and time. Use the published total for overall emissions."""
+  sectorCarbonEmissions: SectorCarbonEmissionsChoices
   """Frequency of attitudes and personal action among adults aged 18–84. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
   climateResponsesByGroup: ClimateResponsesByGroupChoices
   """Emissions from solvents and other product use. Gas mass and carbon dioxide equivalents use different units."""
@@ -6103,6 +6271,8 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Emissions of nitrogen oxides, fine particles and ammonia in kg or kg per resident. National totals and sector figures are published separately. Keep international transport separate."""
+  airPollutantEmissions: AirPollutantEmissionsChoices
   """Air pollution from solvents and product use. Units vary by pollutant. Subcategories can be included in broader totals."""
   productAirPollution: ProductAirPollutionChoices
   """Air pollution from international transport. Units vary by pollutant. Subcategories can be included in broader totals."""
@@ -8610,6 +8780,12 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Cars per 1,000 residents and percentage of cars by fuel. Electric cars and plug-in hybrids have separate categories."""
+  carFleetMix: CarFleetMixChoices
+  """Road and cycleway networks by responsible party in metres or metres per resident. Coverage differs by year."""
+  networkLength: NetworkLengthChoices
+  """Publicly accessible vehicle connectors across all operators. Published categories cover normal charging up to 50 kW, fast charging at 50–150 kW and ultra-fast charging above 150 kW."""
+  vehicleCharging: VehicleChargingChoices
   """Register entries by removal status and maximum takeoff weight. No recorded removal does not establish airworthiness. Zero weights have their own category."""
   aircraftRegister: AircraftRegisterChoices
   """Private purchases from a transport company or an individual. Counts and percentages have separate margins. Check group ages and survey year."""
@@ -8770,6 +8946,8 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Percent enrolled in preschool in the year children turn three, eligible for upper secondary school on leaving compulsory school or completing an upper secondary diploma within four years. Each stage has its own cohort."""
+  schoolOutcomesByArea: SchoolOutcomesByAreaChoices
   """Pupils and percentage distribution by programme, parental education and background. Indexed by school year end."""
   programmeChoices: ProgrammeChoicesChoices
   """Mean final grade points by parental education, background and sex. Indexed by school year end."""
@@ -9928,6 +10106,22 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Shares of dwelling stock in percent."""
+  tenureMix(year: Int!): TenureMixFacts
+  """Cooperative dwellings as a percentage of all dwellings."""
+  cooperativeStockShare: StatisticalSeries!
+  """Rented dwellings as a percentage of all dwellings."""
+  rentalStockShare: StatisticalSeries!
+  """Percentage of people aged 25 and older in crowded housing by socioeconomic area type. Choose crude or age-standardised figures."""
+  neighbourhoodCrowding: Measure!
+  """Percentage of residents in multi-dwelling buildings excluding special housing. Standards 2 and 3 use different limits on sharing a room."""
+  flatCrowding: Measure!
+  """Dwellings completed during the year per 1,000 residents, by tenure and building type."""
+  completionDensity: Measure!
+  """Percentage of the dwelling stock by tenure. Unknown tenure can leave the shares below 100 percent."""
+  tenureShares: Measure!
+  """Dwellings per 1,000 residents by tenure. All includes dwellings with unknown tenure."""
+  dwellingsPerCapita: Measure!
   """Annual rent per square metre and mean change in the surveyed stock."""
   rentSurvey(year: Int!): RentalSurveyFacts
   """Dwellings with a separate kitchen in multi-dwelling buildings."""
@@ -10113,6 +10307,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Cooperative dwellings as a percentage of all dwellings."""
+  cooperativeStockShare: Reading!
+  """Rented dwellings as a percentage of all dwellings."""
+  rentalStockShare: Reading!
   """Margin of error for mean rent change in percentage points."""
   rentChangeMargin: Reading!
   """Mean annual rent change in percent for comparable dwellings."""
@@ -10184,6 +10382,16 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Percentage of people aged 25 and older in crowded housing by socioeconomic area type. Choose crude or age-standardised figures."""
+  neighbourhoodCrowding: NeighbourhoodCrowdingChoices
+  """Percentage of residents in multi-dwelling buildings excluding special housing. Standards 2 and 3 use different limits on sharing a room."""
+  flatCrowding: FlatCrowdingChoices
+  """Dwellings completed during the year per 1,000 residents, by tenure and building type."""
+  completionDensity: CompletionDensityChoices
+  """Percentage of the dwelling stock by tenure. Unknown tenure can leave the shares below 100 percent."""
+  tenureShares: TenureSharesChoices
+  """Dwellings per 1,000 residents by tenure. All includes dwellings with unknown tenure."""
+  dwellingsPerCapita: DwellingsPerCapitaChoices
   """Changes in percent and margins in percentage points. Keep the same survey breakdown. Major renovations are excluded."""
   rentChanges: RentChangesChoices
   """Rent by room count or construction period and ownership. Select the rent basis before comparing estimates or margins."""
@@ -11394,6 +11602,30 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Online purchases of goods or services. Ages 16–74."""
+  shoppingHabits(year: Int!): ShoppingHabitsFacts
+  """Never bought or ordered online among people aged 16–74, percent."""
+  neverBoughtOnline: StatisticalSeries!
+  """Online purchases in the last three months among people aged 16–74, percent."""
+  recentOnlineBuyers: StatisticalSeries!
+  """Characteristics people considered important when buying a phone, tablet or computer. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  devicePurchaseFactors: Measure!
+  """Reported spending ranges in SEK. Band boundaries vary by survey year. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineSpendingBands: Measure!
+  """Difficulties people encountered buying online. Several problems can apply. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineOrderProblems: Measure!
+  """Private stays booked through companies or individuals. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  holidayBookings: Measure!
+  """Products bought for streaming or download. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  digitalPurchases: Measure!
+  """How often people bought or ordered goods and services online. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineOrderFrequency: Measure!
+  """Where people ordered goods and services online, including unknown origins. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineSellerLocation: Measure!
+  """Goods and services ordered online. Product groups can overlap. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlinePurchases: Measure!
+  """Time since buying or ordering online. Last year includes the last three months. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlinePurchaseRecency: Measure!
   """Euro shares of invoiced trade in goods outside the EU across all products."""
   invoiceCurrencies(year: Int!): TradeCurrencies
   """Euro share of goods exports to countries outside the EU."""
@@ -11439,6 +11671,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Never bought or ordered online among people aged 16–74, percent."""
+  neverBoughtOnline: Reading!
+  """Online purchases in the last three months among people aged 16–74, percent."""
+  recentOnlineBuyers: Reading!
   """Euro share of goods exports to countries outside the EU."""
   euroExportShare: Reading!
   """Euro share of goods imports from outside the EU."""
@@ -11460,6 +11696,24 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Characteristics people considered important when buying a phone, tablet or computer. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  devicePurchaseFactors: DevicePurchaseFactorsChoices
+  """Reported spending ranges in SEK. Band boundaries vary by survey year. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineSpendingBands: OnlineSpendingBandsChoices
+  """Difficulties people encountered buying online. Several problems can apply. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineOrderProblems: OnlineOrderProblemsChoices
+  """Private stays booked through companies or individuals. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  holidayBookings: HolidayBookingsChoices
+  """Products bought for streaming or download. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  digitalPurchases: DigitalPurchasesChoices
+  """How often people bought or ordered goods and services online. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineOrderFrequency: OnlineOrderFrequencyChoices
+  """Where people ordered goods and services online, including unknown origins. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineSellerLocation: OnlineSellerLocationChoices
+  """Goods and services ordered online. Product groups can overlap. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlinePurchases: OnlinePurchasesChoices
+  """Time since buying or ordering online. Last year includes the last three months. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlinePurchaseRecency: OnlinePurchaseRecencyChoices
   """Share of trade value by currency, direction and product group for goods traded outside the EU."""
   invoicingCurrency: InvoicingCurrencyChoices
   """Exports and imports by service and partner, in millions of SEK. Partner groups overlap and include individual countries. Use the published world total."""
@@ -12009,6 +12263,8 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Net costs of regional cultural activities in SEK per resident. Select an activity to follow its funding over time."""
+  regionalCultureCosts: Measure!
   """Swedish Biographical Dictionary articles in the 2023 edition."""
   biographies(year: Int!): BiographicalCoverageFacts
   """Articles about families, counted separately from individual people."""
@@ -12107,6 +12363,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Net costs of regional cultural activities in SEK per resident. Select an activity to follow its funding over time."""
+  regionalCultureCosts: RegionalCultureCostsChoices
   """Swedish Biographical Dictionary, 2023 edition. Person articles are grouped by recorded gender. Families are counted separately."""
   biographicalArticles: BiographicalArticlesChoices
   """Visits to cultural venues and other leisure activities. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
@@ -12233,6 +12491,14 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Protected fractions of land and inland water, in percent."""
+  surfaceProtection(year: Int!): ProtectedSharesFacts
+  """Protected inland water as a percentage of inland water area."""
+  protectedInlandWaterPercent: StatisticalSeries!
+  """Protected land as a percentage of land area."""
+  protectedLandPercent: StatisticalSeries!
+  """Percentage of each surface under protection in national parks, nature reserves, nature conservation areas or habitat protection areas."""
+  protectedSurface: Measure!
   """Cumulative decisions to establish nature reserves by authority."""
   designations(year: Int!): NatureReserveDecisions
   """Cumulative decisions establishing nature reserves by municipalities."""
@@ -12306,6 +12572,10 @@ type SwedishNature {
 }
 
 type SwedishNatureYear {
+  """Protected inland water as a percentage of inland water area."""
+  protectedInlandWaterPercent: Reading!
+  """Protected land as a percentage of land area."""
+  protectedLandPercent: Reading!
   """Cumulative decisions establishing nature reserves by municipalities."""
   localReserveDecisions: Reading!
   """Cumulative decisions establishing nature reserves by county administrative boards."""
@@ -12327,6 +12597,8 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Percentage of each surface under protection in national parks, nature reserves, nature conservation areas or habitat protection areas."""
+  protectedSurface: ProtectedSurfaceChoices
   """Cumulative decisions, total area and land area by authority and protection type. Protected areas can overlap."""
   protectionDecisions: ProtectionDecisionsChoices
   """Number of areas and total and land area in hectares by manager and protection type."""
@@ -12374,6 +12646,16 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Latest measured water use by sector in cubic metres per resident."""
+  sectorUsePerResident(year: Int!): WaterDemandFacts
+  """Cubic metres used by industry per resident."""
+  industrialWaterPerResident: StatisticalSeries!
+  """Cubic metres used by households per resident."""
+  householdWaterPerResident: StatisticalSeries!
+  """Share with good ecological status for surface waters or good chemical and quantitative status for groundwater. Combined figures exclude coastal waters."""
+  waterBodyStatus: Measure!
+  """Latest measured water use by sector in cubic metres per resident. Check reference years before comparing sectors."""
+  waterUsePerResident: Measure!
   """Unweighted annual medians among reporting monitoring sites. The sample changes across years and indicators."""
   groundwater(year: Int!): GroundwaterChemistry
   """Median groundwater alkalinity as mg bicarbonate per litre."""
@@ -12459,6 +12741,10 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Cubic metres used by industry per resident."""
+  industrialWaterPerResident: Reading!
+  """Cubic metres used by households per resident."""
+  householdWaterPerResident: Reading!
   """Median groundwater alkalinity as mg bicarbonate per litre."""
   medianAlkalinity: Reading!
   """Median groundwater chloride in mg/L."""
@@ -12486,6 +12772,10 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Share with good ecological status for surface waters or good chemical and quantitative status for groundwater. Combined figures exclude coastal waters."""
+  waterBodyStatus: WaterBodyStatusChoices
+  """Latest measured water use by sector in cubic metres per resident. Check reference years before comparing sectors."""
+  waterUsePerResident: WaterUsePerResidentChoices
   """Site readings, unweighted medians and reporting site counts. The acidification indicator divides alkalinity by sulphate in equivalent units. Coverage changes with year and indicator."""
   groundwaterReadings: GroundwaterReadingsChoices
   """Tonnes of phosphorus, nitrogen or chemical oxygen demand from major industrial facilities by receiving waters. The total includes coastal and inland waters."""
@@ -13015,6 +13305,14 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Offences reported per 100,000 residents."""
+  crimeReports(year: Int!): CrimeReportsFacts
+  """Reported residential burglaries per 100,000 residents."""
+  residentialBurglaryRate: StatisticalSeries!
+  """All reported offences per 100,000 residents."""
+  reportedCrimeRate: StatisticalSeries!
+  """Offences reported per 100,000 residents of all ages. Categories overlap and include an overall total. Reports count offences, so one victim can appear more than once."""
+  offenceRates: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   securityAndExposure: Measure!
   """Percentage feeling unsafe outside late at night in their own neighbourhood."""
@@ -13068,6 +13366,10 @@ type SwedishPublicSafety {
 }
 
 type SwedishPublicSafetyYear {
+  """Reported residential burglaries per 100,000 residents."""
+  residentialBurglaryRate: Reading!
+  """All reported offences per 100,000 residents."""
+  reportedCrimeRate: Reading!
   """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
   menUnsafeOutside: Reading!
   """Percentage of women aged 16 to 84 feeling unsafe outside late at night."""
@@ -13081,6 +13383,8 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Offences reported per 100,000 residents of all ages. Categories overlap and include an overall total. Reports count offences, so one victim can appear more than once."""
+  offenceRates: OffenceRatesChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   securityAndExposure: SecurityAndExposureChoices
   """Reported counts by legal category. Legislation and offence definitions change over time."""
@@ -14046,6 +14350,16 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """People aged 25 and over below 60% of national median equivalised income, crude percent by neighbourhood conditions."""
+  neighbourhoodIncome(year: Int!): NeighbourhoodIncomeFacts
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with very good socioeconomic conditions."""
+  neighbourhoodIncomeAdvantaged: StatisticalSeries!
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with major socioeconomic challenges."""
+  neighbourhoodIncomeChallenged: StatisticalSeries!
+  """Share below 60% of national median equivalised income or unable to cover basic needs. Persistent poverty covers the current year and at least two of the three preceding years. Compare ages 0–24 or 25 and over using the same age adjustment."""
+  povertyByArea: Measure!
+  """Median equivalised disposable household income for people aged 25 and over in thousands of SEK by socioeconomic area type and sex."""
+  incomeByArea: Measure!
   """Unadjusted percentages of people aged 25 and over. Persistent means this year and at least two of the three preceding years."""
   povertyIndicators(year: Int!): IncomePovertyFacts
   """Share persistently below the basic needs threshold."""
@@ -14141,6 +14455,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with very good socioeconomic conditions."""
+  neighbourhoodIncomeAdvantaged: Reading!
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with major socioeconomic challenges."""
+  neighbourhoodIncomeChallenged: Reading!
   """Share persistently below the basic needs threshold."""
   persistentBasicNeedsPoverty: Reading!
   """Share in households unable to cover basic expenses with income."""
@@ -14176,6 +14494,10 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Share below 60% of national median equivalised income or unable to cover basic needs. Persistent poverty covers the current year and at least two of the three preceding years. Compare ages 0–24 or 25 and over using the same age adjustment."""
+  povertyByArea: PovertyByAreaChoices
+  """Median equivalised disposable household income for people aged 25 and over in thousands of SEK by socioeconomic area type and sex."""
+  incomeByArea: IncomeByAreaChoices
   """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over. Select one age group or total."""
   persistentNeedsShortfallByAge: PersistentNeedsShortfallByAgeChoices
   """Income below basic expenditure this year and in at least two of the previous three years. Percentages for people aged 25 and over by education or birthplace."""
@@ -14571,6 +14893,16 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """National net costs of public services in SEK per resident."""
+  serviceCosts(year: Int!): ServiceCostsFacts
+  """Municipal tourism services, net cost in SEK per resident."""
+  tourismNetCost: StatisticalSeries!
+  """Municipal parks, net cost in SEK per resident."""
+  parkNetCost: StatisticalSeries!
+  """Costs and net costs of regional development across Sweden in SEK per resident. The overall figure includes additional activities."""
+  developmentAccounts: Measure!
+  """Municipal services across Sweden in SEK per resident. Cost, revenue and net cost follow separate accounting definitions. Overall figures include further activities."""
+  infrastructureAccounts: Measure!
   """Employees and full-time equivalents for selected agencies in the register. Agency boundaries can change."""
   staffing(year: Int!): AgencyStaffing
   """Workforce of the Swedish Tax Agency in full-time equivalents."""
@@ -14606,6 +14938,10 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Municipal tourism services, net cost in SEK per resident."""
+  tourismNetCost: Reading!
+  """Municipal parks, net cost in SEK per resident."""
+  parkNetCost: Reading!
   """Workforce of the Swedish Tax Agency in full-time equivalents."""
   taxAgencyFullTimeEquivalents: Reading!
   """Employees of the Swedish Tax Agency."""
@@ -14629,6 +14965,10 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Costs and net costs of regional development across Sweden in SEK per resident. The overall figure includes additional activities."""
+  developmentAccounts: DevelopmentAccountsChoices
+  """Municipal services across Sweden in SEK per resident. Cost, revenue and net cost follow separate accounting definitions. Overall figures include further activities."""
+  infrastructureAccounts: InfrastructureAccountsChoices
   """Employees and full-time equivalents in the agency register. Compare the same agency over time and check for reorganisations. The register covers a changing set of agencies."""
   agencyStaff: AgencyStaffChoices
   """National sums for 15 activities with complete counts from all 21 boards in 2016–2019. Backlogs are stocks. Cases open over two years are part of the closing backlog."""
@@ -15067,6 +15407,14 @@ type WasteEmissions {
 }
 
 type SwedishConnectivity {
+  """Households with gigabit access or nearby fibre, in percent."""
+  gigabitAccess(year: Int!): GigabitAccessFacts
+  """Households in sparsely built areas with gigabit access or nearby fibre, percent."""
+  sparseGigabit: StatisticalSeries!
+  """Households in densely built areas with gigabit access or nearby fibre, percent."""
+  denseGigabit: StatisticalSeries!
+  """Households with access to at least 1 Gbit/s or fibre in the immediate vicinity, by settlement density. Availability includes potential connections."""
+  gigabitReach: Measure!
   """Share of mapped area under the zero additional signal loss assumption."""
   mobile(year: Int!): MobileAvailability
   """Household access to 100 Mbit/s broadband by settlement type, alongside fibre in the building."""
@@ -15090,6 +15438,10 @@ type SwedishConnectivity {
 }
 
 type SwedishConnectivityYear {
+  """Households in sparsely built areas with gigabit access or nearby fibre, percent."""
+  sparseGigabit: Reading!
+  """Households in densely built areas with gigabit access or nearby fibre, percent."""
+  denseGigabit: Reading!
   """Share of mapped area with voice service at zero additional signal loss."""
   mobileVoiceArea: Reading!
   """Households with fibre in the building, percent."""
@@ -15103,6 +15455,8 @@ type SwedishConnectivityYear {
 }
 
 input SwedishConnectivitySelection {
+  """Households with access to at least 1 Gbit/s or fibre in the immediate vicinity, by settlement density. Availability includes potential connections."""
+  gigabitReach: GigabitReachChoices
   """Percentage of Swedish area covered across all operators in November 2025. Compare the same signal loss assumption. Area excludes the Baltic Sea and three large lakes."""
   mobileCoverage: MobileCoverageChoices
   """Share of households or workplaces with each network technology. Technologies can overlap."""
@@ -15112,6 +15466,68 @@ input SwedishConnectivitySelection {
 }
 
 type SwedishDigitalInclusion {
+  """Internet use on home entertainment equipment. Ages 16–74."""
+  homeDevices(year: Int!): HomeDevicesFacts
+  """Actions taken to protect personal data. Ages 16–74."""
+  privacyChoices(year: Int!): PrivacyChoicesFacts
+  """At least basic skills in all five digital competence areas. Ages 16–74."""
+  digitalSkills(year: Int!): DigitalSkillsFacts
+  """Home internet access and recent use. Ages 16–74."""
+  internetReach(year: Int!): InternetReachFacts
+  """Internet use on a connected game console among people aged 16–74, percent."""
+  connectedConsoles: StatisticalSeries!
+  """Internet use on a connected television among people aged 16–74, percent."""
+  connectedTelevisions: StatisticalSeries!
+  """Refused use of personal data for advertising among people aged 16–74, percent."""
+  refusedAdvertisingUse: StatisticalSeries!
+  """Restricted or refused location access among people aged 16–74, percent."""
+  restrictedLocationAccess: StatisticalSeries!
+  """Margin of error for at least basic digital skills among people aged 16–74, percentage points."""
+  basicSkillsMargin: StatisticalSeries!
+  """At least basic digital skills among people aged 16–74, percent."""
+  atLeastBasicSkills: StatisticalSeries!
+  """Internet use in the last three months among people aged 16–74, percent."""
+  recentInternetUsers: StatisticalSeries!
+  """Home internet access among people aged 16–74, percent."""
+  internetAtHome: StatisticalSeries!
+  """Problems people encountered using connected devices for personal purposes. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDeviceProblems: Measure!
+  """Reasons people gave for not using connected devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDeviceBarriers: Measure!
+  """Internet use on home entertainment equipment. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  homeMediaDevices: Measure!
+  """Types of connected devices and systems used privately. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDevices: Measure!
+  """Exposure to hostile or degrading messages, including messages directed at particular groups. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineHostility: Measure!
+  """Online identification methods in the 2020 survey. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineIdentification: Measure!
+  """Steps people took to manage their personal data online. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  privacyActions: Measure!
+  """Reasons people gave for leaving online information unchecked. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  uncheckedInformation: Measure!
+  """Exposure to doubtful online information and steps taken to verify it. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  informationChecks: Measure!
+  """Tasks performed on computers and mobile devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  softwareActivities: Measure!
+  """Participation in online learning for education, work or private purposes. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetLearningPurpose: Measure!
+  """Online learning activities including courses and educational materials. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetLearning: Measure!
+  """Overall and component skill levels. At least basic includes above basic skills. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  digitalCompetence: Measure!
+  """People opening or deleting accounts for free services or apps. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  freeOnlineServices: Measure!
+  """People using the internet for investments or credit. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  personalFinanceOnline: Measure!
+  """Uses of the internet including communication, information, entertainment and banking. Activities overlap. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineActivities: Measure!
+  """Equipment people use to access the internet. A person can use several devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetDevices: Measure!
+  """Time since a person last went online, including people who have never used the internet. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  recentInternetUse: Measure!
+  """People with or without access at home. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  householdInternet: Measure!
   """Internet access at home among people aged 16 and over. Groups use the Washington Group definition."""
   homeAccess(year: Int!): HomeInternetAccess
   """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
@@ -15133,6 +15549,22 @@ type SwedishDigitalInclusion {
 }
 
 type SwedishDigitalInclusionYear {
+  """Internet use on a connected game console among people aged 16–74, percent."""
+  connectedConsoles: Reading!
+  """Internet use on a connected television among people aged 16–74, percent."""
+  connectedTelevisions: Reading!
+  """Refused use of personal data for advertising among people aged 16–74, percent."""
+  refusedAdvertisingUse: Reading!
+  """Restricted or refused location access among people aged 16–74, percent."""
+  restrictedLocationAccess: Reading!
+  """Margin of error for at least basic digital skills among people aged 16–74, percentage points."""
+  basicSkillsMargin: Reading!
+  """At least basic digital skills among people aged 16–74, percent."""
+  atLeastBasicSkills: Reading!
+  """Internet use in the last three months among people aged 16–74, percent."""
+  recentInternetUsers: Reading!
+  """Home internet access among people aged 16–74, percent."""
+  internetAtHome: Reading!
   """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
   internetComparisonGroup: Reading!
   """Percent of people aged 16 and over with disabilities who have home internet access under the Washington Group definition."""
@@ -15146,6 +15578,44 @@ type SwedishDigitalInclusionYear {
 }
 
 input SwedishDigitalInclusionSelection {
+  """Problems people encountered using connected devices for personal purposes. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDeviceProblems: ConnectedDeviceProblemsChoices
+  """Reasons people gave for not using connected devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDeviceBarriers: ConnectedDeviceBarriersChoices
+  """Internet use on home entertainment equipment. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  homeMediaDevices: HomeMediaDevicesChoices
+  """Types of connected devices and systems used privately. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  connectedDevices: ConnectedDevicesChoices
+  """Exposure to hostile or degrading messages, including messages directed at particular groups. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineHostility: OnlineHostilityChoices
+  """Online identification methods in the 2020 survey. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineIdentification: OnlineIdentificationChoices
+  """Steps people took to manage their personal data online. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  privacyActions: PrivacyActionsChoices
+  """Reasons people gave for leaving online information unchecked. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  uncheckedInformation: UncheckedInformationChoices
+  """Exposure to doubtful online information and steps taken to verify it. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  informationChecks: InformationChecksChoices
+  """Tasks performed on computers and mobile devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  softwareActivities: SoftwareActivitiesChoices
+  """Participation in online learning for education, work or private purposes. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetLearningPurpose: InternetLearningPurposeChoices
+  """Online learning activities including courses and educational materials. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetLearning: InternetLearningChoices
+  """Overall and component skill levels. At least basic includes above basic skills. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  digitalCompetence: DigitalCompetenceChoices
+  """People opening or deleting accounts for free services or apps. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  freeOnlineServices: FreeOnlineServicesChoices
+  """People using the internet for investments or credit. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  personalFinanceOnline: PersonalFinanceOnlineChoices
+  """Uses of the internet including communication, information, entertainment and banking. Activities overlap. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  onlineActivities: OnlineActivitiesChoices
+  """Equipment people use to access the internet. A person can use several devices. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  internetDevices: InternetDevicesChoices
+  """Time since a person last went online, including people who have never used the internet. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  recentInternetUse: RecentInternetUseChoices
+  """People with or without access at home. Select a population group, sex and statistic. Counts and percentages have separate margins of error."""
+  householdInternet: HouseholdInternetChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   onlineAccess: OnlineAccessChoices
   """Answer counts by age in an online survey starting in 2022. Answered includes unsure and no opinion. All includes missing ages and those under 65. Results describe participants only."""
@@ -15153,6 +15623,14 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Age-standardised deaths per 100,000 residents aged 25–64 by neighbourhood conditions."""
+  earlyMortality(year: Int!): EarlyMortalityFacts
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
+  earlyMortalityAdvantaged: StatisticalSeries!
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with major socioeconomic challenges."""
+  earlyMortalityChallenged: StatisticalSeries!
+  """Deaths per 100,000 residents aged 25–64 by socioeconomic area type and sex. Choose crude or age-standardised rates."""
+  prematureMortalityByArea: Measure!
   """Sleep disturbance from traffic noise near home among people aged 16–84. Unadjusted percentages."""
   trafficSleep(year: Int!): TrafficSleepFacts
   """Men reporting difficulty falling asleep or being woken."""
@@ -15286,6 +15764,10 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
+  earlyMortalityAdvantaged: Reading!
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with major socioeconomic challenges."""
+  earlyMortalityChallenged: Reading!
   """Men reporting difficulty falling asleep or being woken."""
   trafficSleepMen: Reading!
   """Women reporting difficulty falling asleep or being woken."""
@@ -15339,6 +15821,8 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Deaths per 100,000 residents aged 25–64 by socioeconomic area type and sex. Choose crude or age-standardised rates."""
+  prematureMortalityByArea: PrematureMortalityByAreaChoices
   """Difficulty falling asleep or being woken by traffic noise. Check the age range and standardisation of totals."""
   trafficSleepByAge: TrafficSleepByAgeChoices
   """Sleep disturbance due to traffic noise. Choose a breakdown and age adjustment."""
@@ -15559,6 +16043,8 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Respondents who felt mistreated in the preceding three months by socioeconomic area type. Choose percentage, confidence limit or response count."""
+  mistreatmentByArea: Measure!
   """Unadjusted trust indicators for ages 16–84."""
   trust(year: Int!): AdultTrust
   """Percentage aged 16–84 with low confidence in institutions."""
@@ -15615,6 +16101,8 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Respondents who felt mistreated in the preceding three months by socioeconomic area type. Choose percentage, confidence limit or response count."""
+  mistreatmentByArea: MistreatmentByAreaChoices
   """Respondents reporting physical violence or threats. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
   violenceOrThreats: ViolenceOrThreatsChoices
   """Respondents reporting offensive or degrading treatment. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
@@ -16576,6 +17064,14 @@ input ReserveOwnersChoices {
 }
 
 type SwedishLifeExpectancy {
+  """Remaining years of life at age 65 by neighbourhood conditions."""
+  areaLongevity(year: Int!): AreaLongevityFacts
+  """Remaining years of life at age 65 in areas with very good socioeconomic conditions."""
+  areaLongevityAdvantaged: StatisticalSeries!
+  """Remaining years of life at age 65 in areas with major socioeconomic challenges."""
+  areaLongevityChallenged: StatisticalSeries!
+  """Remaining years of life at a given age by socioeconomic area type, birthplace and sex. Compare the same starting age."""
+  lifespanByArea: Measure!
   """Expected years of life at birth under current mortality conditions."""
   atBirth(year: Int!): LifeExpectancyAtBirth
   """Expected years of life at birth for men."""
@@ -16597,6 +17093,10 @@ type SwedishLifeExpectancy {
 }
 
 type SwedishLifeExpectancyYear {
+  """Remaining years of life at age 65 in areas with very good socioeconomic conditions."""
+  areaLongevityAdvantaged: Reading!
+  """Remaining years of life at age 65 in areas with major socioeconomic challenges."""
+  areaLongevityChallenged: Reading!
   """Expected years of life at birth for men."""
   maleLifeExpectancy: Reading!
   """Expected years of life at birth for women."""
@@ -16604,6 +17104,8 @@ type SwedishLifeExpectancyYear {
 }
 
 input SwedishLifeExpectancySelection {
+  """Remaining years of life at a given age by socioeconomic area type, birthplace and sex. Compare the same starting age."""
+  lifespanByArea: LifespanByAreaChoices
   """Deaths per 100,000 of the mean population by cause, sex and education at ages 35–84. Selected causes overlap. Suicide includes undetermined intent."""
   causeMortalityByEducation: CauseMortalityByEducationChoices
   """Deaths per 100,000 of the mean population by cause, sex and age group. Selected causes overlap. Suicide includes undetermined intent."""
@@ -16619,6 +17121,8 @@ input SwedishLifeExpectancySelection {
 }
 
 type SwedishImmunisation {
+  """Percent of children with registered measles, mumps and rubella vaccination. Incomplete reporting and doses given abroad can depress recorded coverage."""
+  mmrByArea: Measure!
   """Registered coverage in percent. Vaccinations abroad are missing from the register."""
   coverage(year: Int!): ChildVaccinationCoverage
   """Registered measles, mumps and rubella vaccine coverage in percent."""
@@ -16637,6 +17141,8 @@ type SwedishImmunisationYear {
 }
 
 input SwedishImmunisationSelection {
+  """Percent of children with registered measles, mumps and rubella vaccination. Incomplete reporting and doses given abroad can depress recorded coverage."""
+  mmrByArea: MmrByAreaChoices
   """Percent with registered HPV or measles, mumps and rubella vaccination. Registration from 2021 misses doses given abroad and some local doses. Compare within each programme."""
   vaccineUptake: VaccineUptakeChoices
 }
@@ -16838,6 +17344,10 @@ input SwedishInjuryPreventionSelection {
 }
 
 type SwedishMaternalHealth {
+  """Deaths per 1,000 births in the first week, month or year of life. The periods overlap."""
+  infantMortalityByArea: Measure!
+  """Percent with risky alcohol use at registration for maternity care by socioeconomic area type."""
+  alcoholRiskByArea: Measure!
   """Published maternity register percentages. Coverage years differ between registers."""
   antenatalParticipation(year: Int!): AntenatalParticipationFacts
   """Smoking recorded in early pregnancy."""
@@ -16894,6 +17404,10 @@ type SwedishMaternalHealthYear {
 }
 
 input SwedishMaternalHealthSelection {
+  """Deaths per 1,000 births in the first week, month or year of life. The periods overlap."""
+  infantMortalityByArea: InfantMortalityByAreaChoices
+  """Percent with risky alcohol use at registration for maternity care by socioeconomic area type."""
+  alcoholRiskByArea: AlcoholRiskByAreaChoices
   """Smoking in early pregnancy as recorded by the medical birth register. Percentages by age, income, birthplace or education."""
   pregnancySmoking: PregnancySmokingChoices
   """Early registration for maternity care. Percentages by age, income, birthplace or education."""
@@ -18386,6 +18900,16 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Numbers of residential sales."""
+  propertyTransfers(year: Int!): PropertyTransfersFacts
+  """Number of holiday homes sold."""
+  soldHolidayHomes: StatisticalSeries!
+  """Number of permanent houses sold."""
+  soldHouses: StatisticalSeries!
+  """Number of sales by property type. Definitions for holiday homes and permanent dwellings changed in 2015."""
+  homeSaleCounts: Measure!
+  """Sale prices in SEK per square metre by property type. Compare the same type across years."""
+  homePricesPerSquareMetre: Measure!
   """Weighted changes in assessed values and comparable tax unit counts."""
   reassessment(year: Int!): ReassessmentFacts
   """Weighted farm assessed value relative to the preceding year."""
@@ -18439,6 +18963,10 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Number of holiday homes sold."""
+  soldHolidayHomes: Reading!
+  """Number of permanent houses sold."""
+  soldHouses: Reading!
   """Weighted farm assessed value relative to the preceding year."""
   farmReassessment: Reading!
   """Farm assessment units comparable with the previous year."""
@@ -18464,6 +18992,10 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Number of sales by property type. Definitions for holiday homes and permanent dwellings changed in 2015."""
+  homeSaleCounts: HomeSaleCountsChoices
+  """Sale prices in SEK per square metre by property type. Compare the same type across years."""
+  homePricesPerSquareMetre: HomePricesPerSquareMetreChoices
   """Comparable industrial and farm units. A ratio of 1 means no change from the year before assessment."""
   assessmentChanges: AssessmentChangesChoices
   """Tax units by plot category and assessed value band in thousands of SEK."""
@@ -19090,6 +19622,14 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Research and development spending per resident."""
+  researchIntensity(year: Int!): ResearchIntensityFacts
+  """Higher education research and development spending in SEK per resident."""
+  universityResearchPerResident: StatisticalSeries!
+  """Business research and development spending in SEK per resident."""
+  businessResearchPerResident: StatisticalSeries!
+  """Research and development spending by performing sector in SEK per resident. Measurements follow a biennial schedule."""
+  researchPerResident: Measure!
   """Spending on research and development performed within each sector, in millions of SEK."""
   expenditure(year: Int!): ResearchExpenditure
   """Internal research and development personnel across occupations and sectors."""
@@ -19145,6 +19685,10 @@ type SwedishResearchAndDevelopment {
 }
 
 type SwedishResearchAndDevelopmentYear {
+  """Higher education research and development spending in SEK per resident."""
+  universityResearchPerResident: Reading!
+  """Business research and development spending in SEK per resident."""
+  businessResearchPerResident: Reading!
   """Higher education expenditure on intramural R&D in millions of SEK."""
   academicIntramuralResearch: Reading!
   """Business expenditure on intramural R&D in millions of SEK."""
@@ -19158,6 +19702,8 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Research and development spending by performing sector in SEK per resident. Measurements follow a biennial schedule."""
+  researchPerResident: ResearchPerResidentChoices
   """Intramural research expenditure in millions of SEK by public sector body type and cost. Use totals across categories."""
   publicResearchCosts: PublicResearchCostsChoices
   """Intramural research expenditure in millions of SEK by public sector body type and research type. Use totals across categories."""
@@ -20995,6 +21541,8 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Difficulty falling asleep or being woken by traffic noise, by area type. Choose percentage, confidence limit or response count."""
+  sleepByArea: Measure!
   """Green space within walking distance by self-reported disability."""
   greenAccess(year: Int!): GreenAccessFacts
   """Adults reporting daily excess summer heat by housing type. Estimates and confidence limits are percentages."""
@@ -21431,6 +21979,8 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Difficulty falling asleep or being woken by traffic noise, by area type. Choose percentage, confidence limit or response count."""
+  sleepByArea: SleepByAreaChoices
   """Housing register information for survey respondents under Swedish crowding standard 2. Choose one breakdown among birthplace, construction period, disability, education, housing type. Ages 18–84."""
   surveyCrowdingByGroup: SurveyCrowdingByGroupChoices
   """Deliberate choice of foods grown without chemical pesticides. Choose one breakdown among birthplace, disability, education. Ages 18–84."""
@@ -26451,4 +27001,616 @@ type ClimateConcernFacts {
   secondary: AnnualFact!
   """Adults with higher education who often worry about climate change, in percent."""
   higher: AnnualFact!
+}
+
+type SwedishAssistiveTechnology {
+  """Devices prescribed for hearing or vision."""
+  sensoryAids(year: Int!): SensoryAidsFacts
+  """Prescribed mobility aids, counted as devices."""
+  mobilityAids(year: Int!): MobilityAidsFacts
+  """Number of video magnifiers prescribed during the year."""
+  prescribedVideoMagnifiers: StatisticalSeries!
+  """Number of hearing aids prescribed during the year."""
+  prescribedHearingAids: StatisticalSeries!
+  """Number of walking frames prescribed during the year."""
+  prescribedWalkingFrames: StatisticalSeries!
+  """Number of rollators prescribed during the year."""
+  prescribedRollators: StatisticalSeries!
+  """Number of devices prescribed during the year, by device type. A person can receive multiple devices. Reporting coverage can change."""
+  prescribedDevices: Measure!
+}
+
+type SwedishAssistiveTechnologyYear {
+  """Number of video magnifiers prescribed during the year."""
+  prescribedVideoMagnifiers: Reading!
+  """Number of hearing aids prescribed during the year."""
+  prescribedHearingAids: Reading!
+  """Number of walking frames prescribed during the year."""
+  prescribedWalkingFrames: Reading!
+  """Number of rollators prescribed during the year."""
+  prescribedRollators: Reading!
+}
+
+input SwedishAssistiveTechnologySelection {
+  """Number of devices prescribed during the year, by device type. A person can receive multiple devices. Reporting coverage can change."""
+  prescribedDevices: PrescribedDevicesChoices
+}
+
+"""Choose exact labels from infrastructureAccounts.classifications. Omit a choice to browse."""
+input InfrastructureAccountsChoices {
+  service: String
+  statistic: String
+}
+
+"""Choose exact labels from developmentAccounts.classifications. Omit a choice to browse."""
+input DevelopmentAccountsChoices {
+  service: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalCultureCosts.classifications. Omit a choice to browse."""
+input RegionalCultureCostsChoices {
+  activity: String
+}
+
+"""Choose exact labels from offenceRates.classifications. Omit a choice to browse."""
+input OffenceRatesChoices {
+  offence: String
+}
+
+"""Choose exact labels from vehicleCharging.classifications. Omit a choice to browse."""
+input VehicleChargingChoices {
+  power: String
+}
+
+"""Choose exact labels from networkLength.classifications. Omit a choice to browse."""
+input NetworkLengthChoices {
+  manager: String
+  network: String
+  statistic: String
+}
+
+"""Choose exact labels from carFleetMix.classifications. Omit a choice to browse."""
+input CarFleetMixChoices {
+  fuel: String
+  statistic: String
+}
+
+"""Choose exact labels from gigabitReach.classifications. Omit a choice to browse."""
+input GigabitReachChoices {
+  settlement: String
+}
+
+"""Choose exact labels from dwellingsPerCapita.classifications. Omit a choice to browse."""
+input DwellingsPerCapitaChoices {
+  tenure: String
+}
+
+"""Choose exact labels from tenureShares.classifications. Omit a choice to browse."""
+input TenureSharesChoices {
+  tenure: String
+}
+
+"""Choose exact labels from completionDensity.classifications. Omit a choice to browse."""
+input CompletionDensityChoices {
+  tenure: String
+  building: String
+}
+
+"""Choose exact labels from flatCrowding.classifications. Omit a choice to browse."""
+input FlatCrowdingChoices {
+  standard: String
+  sex: String
+}
+
+"""Choose exact labels from neighbourhoodCrowding.classifications. Omit a choice to browse."""
+input NeighbourhoodCrowdingChoices {
+  area: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from homePricesPerSquareMetre.classifications. Omit a choice to browse."""
+input HomePricesPerSquareMetreChoices {
+  property: String
+}
+
+"""Choose exact labels from homeSaleCounts.classifications. Omit a choice to browse."""
+input HomeSaleCountsChoices {
+  property: String
+}
+
+"""Choose exact labels from prescribedDevices.classifications. Omit a choice to browse."""
+input PrescribedDevicesChoices {
+  device: String
+}
+
+"""Choose exact labels from waterUsePerResident.classifications. Omit a choice to browse."""
+input WaterUsePerResidentChoices {
+  use: String
+}
+
+"""Choose exact labels from waterBodyStatus.classifications. Omit a choice to browse."""
+input WaterBodyStatusChoices {
+  water: String
+}
+
+"""Choose exact labels from protectedSurface.classifications. Omit a choice to browse."""
+input ProtectedSurfaceChoices {
+  surface: String
+}
+
+"""Choose exact labels from researchPerResident.classifications. Omit a choice to browse."""
+input ResearchPerResidentChoices {
+  sector: String
+}
+
+"""Choose exact labels from airPollutantEmissions.classifications. Omit a choice to browse."""
+input AirPollutantEmissionsChoices {
+  sector: String
+  pollutant: String
+  statistic: String
+}
+
+"""Choose exact labels from sectorCarbonEmissions.classifications. Omit a choice to browse."""
+input SectorCarbonEmissionsChoices {
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeByArea.classifications. Omit a choice to browse."""
+input IncomeByAreaChoices {
+  area: String
+  sex: String
+}
+
+"""Choose exact labels from povertyByArea.classifications. Omit a choice to browse."""
+input PovertyByAreaChoices {
+  population: String
+  threshold: String
+  duration: String
+  area: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from prematureMortalityByArea.classifications. Omit a choice to browse."""
+input PrematureMortalityByAreaChoices {
+  area: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from schoolOutcomesByArea.classifications. Omit a choice to browse."""
+input SchoolOutcomesByAreaChoices {
+  stage: String
+  area: String
+  sex: String
+}
+
+"""Choose exact labels from lifespanByArea.classifications. Omit a choice to browse."""
+input LifespanByAreaChoices {
+  age: String
+  area: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from mmrByArea.classifications. Omit a choice to browse."""
+input MmrByAreaChoices {
+  area: String
+  sex: String
+}
+
+"""Choose exact labels from alcoholRiskByArea.classifications. Omit a choice to browse."""
+input AlcoholRiskByAreaChoices {
+  area: String
+}
+
+"""Choose exact labels from infantMortalityByArea.classifications. Omit a choice to browse."""
+input InfantMortalityByAreaChoices {
+  period: String
+  area: String
+  sex: String
+}
+
+"""Choose exact labels from sleepByArea.classifications. Omit a choice to browse."""
+input SleepByAreaChoices {
+  area: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from mistreatmentByArea.classifications. Omit a choice to browse."""
+input MistreatmentByAreaChoices {
+  area: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from householdInternet.classifications. Omit a choice to browse."""
+input HouseholdInternetChoices {
+  access: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recentInternetUse.classifications. Omit a choice to browse."""
+input RecentInternetUseChoices {
+  recency: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from internetDevices.classifications. Omit a choice to browse."""
+input InternetDevicesChoices {
+  device: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineActivities.classifications. Omit a choice to browse."""
+input OnlineActivitiesChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from personalFinanceOnline.classifications. Omit a choice to browse."""
+input PersonalFinanceOnlineChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from freeOnlineServices.classifications. Omit a choice to browse."""
+input FreeOnlineServicesChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from digitalCompetence.classifications. Omit a choice to browse."""
+input DigitalCompetenceChoices {
+  skill: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from internetLearning.classifications. Omit a choice to browse."""
+input InternetLearningChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from internetLearningPurpose.classifications. Omit a choice to browse."""
+input InternetLearningPurposeChoices {
+  purpose: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from softwareActivities.classifications. Omit a choice to browse."""
+input SoftwareActivitiesChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from informationChecks.classifications. Omit a choice to browse."""
+input InformationChecksChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from uncheckedInformation.classifications. Omit a choice to browse."""
+input UncheckedInformationChoices {
+  reason: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privacyActions.classifications. Omit a choice to browse."""
+input PrivacyActionsChoices {
+  activity: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineIdentification.classifications. Omit a choice to browse."""
+input OnlineIdentificationChoices {
+  method: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineHostility.classifications. Omit a choice to browse."""
+input OnlineHostilityChoices {
+  exposure: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from connectedDevices.classifications. Omit a choice to browse."""
+input ConnectedDevicesChoices {
+  device: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from homeMediaDevices.classifications. Omit a choice to browse."""
+input HomeMediaDevicesChoices {
+  device: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from connectedDeviceBarriers.classifications. Omit a choice to browse."""
+input ConnectedDeviceBarriersChoices {
+  reason: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from connectedDeviceProblems.classifications. Omit a choice to browse."""
+input ConnectedDeviceProblemsChoices {
+  problem: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlinePurchaseRecency.classifications. Omit a choice to browse."""
+input OnlinePurchaseRecencyChoices {
+  recency: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlinePurchases.classifications. Omit a choice to browse."""
+input OnlinePurchasesChoices {
+  product: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineSellerLocation.classifications. Omit a choice to browse."""
+input OnlineSellerLocationChoices {
+  location: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineOrderFrequency.classifications. Omit a choice to browse."""
+input OnlineOrderFrequencyChoices {
+  frequency: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from digitalPurchases.classifications. Omit a choice to browse."""
+input DigitalPurchasesChoices {
+  product: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from holidayBookings.classifications. Omit a choice to browse."""
+input HolidayBookingsChoices {
+  supplier: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineOrderProblems.classifications. Omit a choice to browse."""
+input OnlineOrderProblemsChoices {
+  problem: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineSpendingBands.classifications. Omit a choice to browse."""
+input OnlineSpendingBandsChoices {
+  amount: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from devicePurchaseFactors.classifications. Omit a choice to browse."""
+input DevicePurchaseFactorsChoices {
+  feature: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+type ServiceCostsFacts {
+  """Municipal parks, net cost in SEK per resident."""
+  parks: AnnualFact!
+  """Municipal tourism services, net cost in SEK per resident."""
+  tourism: AnnualFact!
+}
+
+type CrimeReportsFacts {
+  """All reported offences per 100,000 residents."""
+  all: AnnualFact!
+  """Reported residential burglaries per 100,000 residents."""
+  burglary: AnnualFact!
+}
+
+type RoadAccessFacts {
+  """Number of publicly accessible charging points."""
+  chargers: AnnualFact!
+  """Public charging points above 150 kW."""
+  ultraFast: AnnualFact!
+  """Cycleway length in metres across all managers."""
+  cycleways: AnnualFact!
+}
+
+type CarOwnershipFacts {
+  """All passenger cars per 1,000 residents."""
+  all: AnnualFact!
+  """Electric passenger cars per 1,000 residents, excluding hybrids."""
+  electric: AnnualFact!
+}
+
+type GigabitAccessFacts {
+  """Households in densely built areas with gigabit access or nearby fibre, percent."""
+  dense: AnnualFact!
+  """Households in sparsely built areas with gigabit access or nearby fibre, percent."""
+  sparse: AnnualFact!
+}
+
+type TenureMixFacts {
+  """Rented dwellings as a percentage of all dwellings."""
+  rental: AnnualFact!
+  """Cooperative dwellings as a percentage of all dwellings."""
+  cooperative: AnnualFact!
+}
+
+type PropertyTransfersFacts {
+  """Number of permanent houses sold."""
+  houses: AnnualFact!
+  """Number of holiday homes sold."""
+  holidayHomes: AnnualFact!
+}
+
+type MobilityAidsFacts {
+  """Number of rollators prescribed during the year."""
+  rollators: AnnualFact!
+  """Number of walking frames prescribed during the year."""
+  walkingFrames: AnnualFact!
+}
+
+type SensoryAidsFacts {
+  """Number of hearing aids prescribed during the year."""
+  hearingAids: AnnualFact!
+  """Number of video magnifiers prescribed during the year."""
+  videoMagnifiers: AnnualFact!
+}
+
+type WaterDemandFacts {
+  """Cubic metres used by households per resident."""
+  households: AnnualFact!
+  """Cubic metres used by industry per resident."""
+  industry: AnnualFact!
+}
+
+type ProtectedSharesFacts {
+  """Protected land as a percentage of land area."""
+  land: AnnualFact!
+  """Protected inland water as a percentage of inland water area."""
+  inlandWater: AnnualFact!
+}
+
+type ResearchIntensityFacts {
+  """Business research and development spending in SEK per resident."""
+  business: AnnualFact!
+  """Higher education research and development spending in SEK per resident."""
+  higherEducation: AnnualFact!
+}
+
+type AirReleasesFacts {
+  """Total nitrogen oxide emissions in kg per resident."""
+  nitrogenOxides: AnnualFact!
+  """Total ammonia emissions in kg per resident."""
+  ammonia: AnnualFact!
+}
+
+type SectorFootprintFacts {
+  """Transport emissions in tonnes of CO₂ equivalent per resident."""
+  transport: AnnualFact!
+  """Industrial emissions in tonnes of CO₂ equivalent per resident."""
+  industry: AnnualFact!
+}
+
+type NeighbourhoodIncomeFacts {
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with major socioeconomic challenges."""
+  majorChallenges: AnnualFact!
+  """People aged 25 and over below 60% of national median equivalised income, crude percent in areas with very good socioeconomic conditions."""
+  veryGoodConditions: AnnualFact!
+}
+
+type EarlyMortalityFacts {
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with major socioeconomic challenges."""
+  majorChallenges: AnnualFact!
+  """Age-standardised deaths per 100,000 residents aged 25–64 in areas with very good socioeconomic conditions."""
+  veryGoodConditions: AnnualFact!
+}
+
+type AreaProgressionFacts {
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with major socioeconomic challenges."""
+  majorChallenges: AnnualFact!
+  """Percent eligible for upper secondary school on leaving compulsory school in areas with very good socioeconomic conditions."""
+  veryGoodConditions: AnnualFact!
+}
+
+type AreaLongevityFacts {
+  """Remaining years of life at age 65 in areas with major socioeconomic challenges."""
+  majorChallenges: AnnualFact!
+  """Remaining years of life at age 65 in areas with very good socioeconomic conditions."""
+  veryGoodConditions: AnnualFact!
+}
+
+type InternetReachFacts {
+  """Home internet access among people aged 16–74, percent."""
+  home: AnnualFact!
+  """Internet use in the last three months among people aged 16–74, percent."""
+  recent: AnnualFact!
+}
+
+type DigitalSkillsFacts {
+  """At least basic digital skills among people aged 16–74, percent."""
+  basicOrHigher: AnnualFact!
+  """Margin of error for at least basic digital skills among people aged 16–74, percentage points."""
+  margin: AnnualFact!
+}
+
+type PrivacyChoicesFacts {
+  """Restricted or refused location access among people aged 16–74, percent."""
+  location: AnnualFact!
+  """Refused use of personal data for advertising among people aged 16–74, percent."""
+  advertising: AnnualFact!
+}
+
+type HomeDevicesFacts {
+  """Internet use on a connected television among people aged 16–74, percent."""
+  television: AnnualFact!
+  """Internet use on a connected game console among people aged 16–74, percent."""
+  console: AnnualFact!
+}
+
+type ShoppingHabitsFacts {
+  """Online purchases in the last three months among people aged 16–74, percent."""
+  recent: AnnualFact!
+  """Never bought or ordered online among people aged 16–74, percent."""
+  never: AnnualFact!
 }

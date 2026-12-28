@@ -115,6 +115,57 @@ class ProjectionTests(unittest.TestCase):
             )
         )
 
+    def test_digital_survey_keeps_person_counts_and_matches_margins_by_population(self):
+        group = dict(
+            field="digitalCompetence",
+            dimensions=["Skill", "Population", "Sex", "Statistic"],
+            items=[
+                dict(
+                    id="count",
+                    values=["Basic", "16–24 years", "All", "People"],
+                    unit="persons",
+                ),
+                dict(
+                    id="margin",
+                    values=["Basic", "16–24 years", "All", "People margin of error"],
+                    unit="persons",
+                ),
+                dict(
+                    id="share",
+                    values=["Basic", "25–34 years", "All", "Share"],
+                    unit="%",
+                ),
+            ],
+        )
+        topics = [dict(field="digitalInclusion", groups=[group])]
+        series = {
+            key: dict(sourceId="survey", points=[dict(year=2025, value=value)])
+            for key, value in [("count", 12000), ("margin", 200), ("share", 0)]
+        }
+
+        younger, older = export.digital_estimates(topics, series)
+        self.assertEqual(younger["people"], 12000)
+        self.assertEqual(younger["margin_people"], 200)
+        self.assertNotIn("share_pct", younger)
+        self.assertEqual(older["share_pct"], 0)
+        self.assertNotIn("margin_people", older)
+
+    def test_digital_survey_rejects_counts_scaled_to_thousands(self):
+        group = dict(
+            field="onlinePurchases",
+            dimensions=["Product", "Population", "Sex", "Statistic"],
+            items=[
+                dict(
+                    id="count",
+                    values=["Music", "16–24 years", "All", "People"],
+                    unit="thousand people",
+                )
+            ],
+        )
+        topics = [dict(field="commerce", groups=[group])]
+        with self.assertRaisesRegex(ValueError, "Unexpected People unit"):
+            list(export.digital_estimates(topics, {}))
+
     def test_age_adjustment_is_distinct_from_workplace_adjustment(self):
         population = dict(
             field="crowdingByArea", dimensions=["Area", "Adjustment", "Sex"]

@@ -1,0 +1,24 @@
+# Counts of devices include multiple prescriptions for the same person.
+query MobilityAndAccess {
+  discover(search: "rollatorer") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    assistiveTechnology {
+      mobilityAids(year: 2025) {
+        rollators { value unit source { publisher licence } }
+        walkingFrames { value }
+      }
+      sensoryAids(year: 2025) { hearingAids { value } videoMagnifiers { value } }
+    }
+    transport {
+      roadAccess(year: 2025) {
+        chargers { value unit }
+        ultraFast { value }
+        cycleways { value unit }
+      }
+      carsPerResident(year: 2025) { electric { value unit } }
+    }
+    environment { airReleases(year: 2024) { nitrogenOxides { value unit } } }
+  }
+}

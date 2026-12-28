@@ -1,0 +1,22 @@
+# Select the two published answers separately. Some respondents fall outside both.
+query PhysicalGoods {
+  sweden {
+    compare(
+      fromYear: 2025
+      toYear: 2025
+      series: [
+        { commerce: { onlinePurchases: {
+          product: "Bought physical goods online in the last three months"
+          population: "Total, 16–74 years", sex: "All", statistic: "Share"
+        } } }
+        { commerce: { onlinePurchases: {
+          product: "Did not buy physical goods online in the last three months"
+          population: "Total, 16–74 years", sex: "All", statistic: "Share"
+        } } }
+      ]
+    ) {
+      columns { series { name unit selector } }
+      rows { year readings { value status } }
+    }
+  }
+}

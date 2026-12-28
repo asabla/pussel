@@ -263,12 +263,36 @@ public sealed partial class Pilot : IDisposable
 
     private static string UpdateCoverageDescription(string line)
     {
-        // The child survey expands the population on the existing subject and year views.
+        // Only these descriptions have changed. A different field or return type still fails the contract check.
+        const string previousDigitalInclusion = "Access to devices, assistance and use of online services in surveys of older people.";
+        const string currentDigitalInclusion = "Internet access and use, digital skills, privacy, connected devices and support with digital services.";
+        const string previousTransport = "Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate.";
+        const string currentTransport = "Vehicle fleets, charging points, roads, cycleways, public transport and road safety.";
+        const string previousCommerce = "International trade in goods and services and domestic retail sales.";
+        const string currentCommerce = "Online shopping by individuals, domestic retail sales and international trade in goods and services.";
+        const string previousWater = "Drinking water supply, sewage disposal, sludge and discharges from treatment plants.";
+        const string currentWater = "Water use, water body status, groundwater chemistry, drinking water supply, sewage disposal, sludge and treatment plant discharges.";
         const string adults = "Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question.";
         const string families = "Environmental health surveys of children and adults. Choose the population, breakdown and statistic. Survey waves and eligible respondents vary by question.";
 
         return line switch
         {
+            "Sweden.digitalInclusion():SwedishDigitalInclusion! " + previousDigitalInclusion =>
+                "Sweden.digitalInclusion():SwedishDigitalInclusion! " + currentDigitalInclusion,
+            "SwedenYear.digitalInclusion():SwedishDigitalInclusionYear! " + previousDigitalInclusion =>
+                "SwedenYear.digitalInclusion():SwedishDigitalInclusionYear! " + currentDigitalInclusion,
+            "Sweden.transport():SwedishTransport! " + previousTransport =>
+                "Sweden.transport():SwedishTransport! " + currentTransport,
+            "SwedenYear.transport():SwedishTransportYear! " + previousTransport =>
+                "SwedenYear.transport():SwedishTransportYear! " + currentTransport,
+            "Sweden.commerce():SwedishCommerce! " + previousCommerce =>
+                "Sweden.commerce():SwedishCommerce! " + currentCommerce,
+            "SwedenYear.commerce():SwedishCommerceYear! " + previousCommerce =>
+                "SwedenYear.commerce():SwedishCommerceYear! " + currentCommerce,
+            "Sweden.water():SwedishWater! " + previousWater =>
+                "Sweden.water():SwedishWater! " + currentWater,
+            "SwedenYear.water():SwedishWaterYear! " + previousWater =>
+                "SwedenYear.water():SwedishWaterYear! " + currentWater,
             "Sweden.environmentalHealth():SwedishEnvironmentalHealth! " + adults =>
                 "Sweden.environmentalHealth():SwedishEnvironmentalHealth! " + families,
             "SwedenYear.environmentalHealth():SwedishEnvironmentalHealthYear! " + adults =>
@@ -283,7 +307,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "859715a274c6ec41875912a96748eca2f257428fe6b7f3c5fc2a749c8917a9e4");
+        var expected = ReadContract("schema.graphql", "1a7666712e2258107fc55ede132dcf4e3fae9bd8b84a3d7aad7a351b68f1a7f4");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -299,6 +323,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-habitats.graphql", "859715a274c6ec41875912a96748eca2f257428fe6b7f3c5fc2a749c8917a9e4"),
             ("approved-pathways.graphql", "b0dc9dd99259e8e6bfaa581b91527325403e95768b5249ecfc03e6e204d4a9c7"),
             ("approved-occupations.graphql", "6c2aa9748ac6491731b851b118f4f1c0f1689c47cbc92c43d223d746580dbeba"),
             ("approved-harvest.graphql", "ca2815a00f2ee0c34c470af351adaba3b677939eb8e4f603920cb53a861a2d5e"),

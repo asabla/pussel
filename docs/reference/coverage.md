@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 314 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 286 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 646 | 442,200 | 3,167,735 |
-| Kolada, national indicators | 878 | 1,856 | 16,400 |
+| SCB PxWeb v2 | 674 | 527,977 | 3,392,726 |
+| Kolada, national indicators | 1,116 | 2,098 | 19,631 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 913 | 302,531 | 1,170,099 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 933 | 303,401 | 1,179,633 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -40,9 +40,27 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
-| **Total** | **2,865** | **848,453** | **5,723,919** |
+| **Total** | **3,151** | **935,342** | **5,961,675** |
 
-The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,865 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,803 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 75 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,151 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,089 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Digital participation, neighbourhoods and public services
+
+This update adds 286 linked datasets across 23 subjects, with 86,889 series and 237,756 numeric observations. The three providers already supplied other measures.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Statistics Sweden | 28 | 85,777 | 224,991 |
+| Kolada | 238 | 242 | 3,231 |
+| Public Health Agency of Sweden | 20 | 870 | 9,534 |
+
+**Digital participation.** Statistics Sweden publishes [internet use](https://statistikdatabasen.scb.se/dataset/TAB4853), [digital skills](https://statistikdatabasen.scb.se/dataset/TAB5462) and online purchases. The release includes selected reporting groups. These groups overlap, and age limits and question wording can change. A missing estimate can indicate insufficient precision. Counts refer to people. The margin on a share is in percentage points.
+
+For [physical purchases](https://statistikdatabasen.scb.se/dataset/TAB4912), the English publication repeats the positive answer for two categories. The [Swedish category labels](https://statistikdatabasen.scb.se/api/v2/tables/TAB4912/metadata?lang=sv) distinguish purchases (2000) from non-purchases (2010). Pussel uses that distinction and preserves the published estimates.
+
+**Neighbourhoods.** The Public Health Agency publishes national breakdowns by five socioeconomic area types. A classification describes the neighbourhood where people live. Individuals in the same type of area can have very different circumstances. Income measures distinguish people aged 25 and over from ages 0–24. The four adult poverty series for all areas match the corresponding age-table totals for every published year, sex and adjustment.
+
+**Public services and infrastructure.** The [Kolada national indicators](https://www.kolada.se/) include prescribed devices, charging points, vehicle fleets, housing, crime reports, public spending, water use and emissions. Pussel uses published Sweden aggregates. Water use can repeat the most recent measurement across years. Compare pollutant mass and mass per resident separately. The sector breakdowns can include international transport outside the national total. Different protected-area measures can include different legal designations. See each source’s notes for coverage and attribution.
 
 ## Housing, climate and forest conditions
 

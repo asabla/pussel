@@ -35,6 +35,8 @@ depends = ["build"]
 run = "dotnet run --no-build -- status"
 
 [tasks.architecture]
+# Both suites load the full release. Avoid competing for memory during timed GraphQL requests.
+wait_for = ["test"]
 run = [
   "python3 tests/test_projection.py",
   "PYTHONPATH=tools python3 tests/test_land.py",

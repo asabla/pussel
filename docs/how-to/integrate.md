@@ -56,6 +56,8 @@ The discovery check searches each measure by name and by an alias under its cano
 
 Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
 
+Use `digital-participation.csv` for internet use, digital skills and online shopping. Filter the population, sex, question and year together. The `people` and `margin_people` columns count individuals. Pair `share_pct` with `margin_pp`.
+
 Use `participation.csv` to analyse living conditions and disability at work. Filter by `path` and inspect the population labels in `categories`. Pair `share_pct` with `margin_pp` and `people_thousands` with `margin_thousands`. Leave empty values missing.
 
 Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` that joins to `id` in `series.csv`. Use the `snapshot` property for the register date. Filter `path` to `sweden.environment.recyclingNetwork` for recycling stations. Preserve the full feature ID, including leading zeroes and the local code.

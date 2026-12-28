@@ -335,28 +335,58 @@ def participation_estimates(topics, series):
                 continue
             assert dimensions[-1] == "Statistic"
             path = "sweden." + topic["field"] + "." + group["field"]
-            rows = {}
-            for item in group["items"]:
-                *labels, statistic = item["values"]
-                column, unit = statistics[statistic]
-                assert item["unit"] == unit
-                source = series[item["id"]]
-                categories = dict(zip(dimensions[:-1], labels, strict=True))
-                for point in source["points"]:
-                    if point["value"] is None:
-                        continue
-                    key = (source["sourceId"], *labels, point["year"])
-                    if key not in rows:
-                        rows[key] = dict(
-                            path=path,
-                            categories=json.dumps(categories, ensure_ascii=False),
-                            year=point["year"],
-                            sourceId=source["sourceId"],
-                        )
-                    if column in rows[key]:
-                        raise ValueError("Repeated survey estimate")
-                    rows[key][column] = point["value"]
-            yield from (rows[k] for k in sorted(rows))
+            yield from estimates_by_population(path, group, series, statistics)
+
+
+def digital_estimates(topics, series):
+    """Keep the original person counts alongside the digital survey percentages."""
+    statistics = {
+        "Share": ("share_pct", "%"),
+        "Share margin of error": ("margin_pp", "percentage points"),
+        "People": ("people", "persons"),
+        "People margin of error": ("margin_people", "persons"),
+    }
+    for topic in topics:
+        if topic["field"] not in ("digitalInclusion", "commerce"):
+            continue
+
+        for group in topic["groups"]:
+            if group["dimensions"][-3:] != ["Population", "Sex", "Statistic"]:
+                continue
+
+            path = f"sweden.{topic['field']}.{group['field']}"
+            yield from estimates_by_population(path, group, series, statistics)
+
+
+def estimates_by_population(path, group, series, statistics):
+    dimensions = group["dimensions"]
+    rows = {}
+    for item in group["items"]:
+        *labels, statistic = item["values"]
+        column, unit = statistics[statistic]
+        if item["unit"] != unit:
+            raise ValueError(f"Unexpected {statistic} unit in {path}")
+
+        source = series[item["id"]]
+        categories = dict(zip(dimensions[:-1], labels, strict=True))
+
+        for point in source["points"]:
+            if point["value"] is None:
+                continue
+
+            key = (source["sourceId"], *labels, point["year"])
+            if key not in rows:
+                rows[key] = dict(
+                    path=path,
+                    categories=json.dumps(categories, ensure_ascii=False),
+                    year=point["year"],
+                    sourceId=source["sourceId"],
+                )
+
+            if column in rows[key]:
+                raise ValueError("Repeated survey estimate")
+            rows[key][column] = point["value"]
+    yield from (rows[k] for k in sorted(rows))
 
 
 def wide_columns(topics):
@@ -408,6 +438,10 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "DigitalParticipation",
+        "PhysicalGoods",
+        "NeighbourhoodConditions",
+        "MobilityAndAccess",
         "WinterDesign",
         "HousingAndHeat",
         "ForestConditions",
@@ -532,6 +566,21 @@ def main():
                 dict(year=y, **{k: v.get(y) for k, v in lookup.items()})
                 for y in range(1950, 2027)
             ),
+        )
+        table(
+            z,
+            "digital-participation",
+            [
+                "path",
+                "categories",
+                "year",
+                "share_pct",
+                "margin_pp",
+                "people",
+                "margin_people",
+                "sourceId",
+            ],
+            digital_estimates(topics, series),
         )
         table(
             z,
@@ -856,6 +905,9 @@ Student loan balances and annual assessments refer to 1 January. Amounts assesse
 CompareVaccination.graphql holds vaccine and sex fixed across household income quintiles.
 Vaccinations abroad and some local doses are missing from the register. Compare within each programme.
 Court percentiles use months. Fast-track medians use weeks and different starting events.
+Use digital-participation.csv for internet use, digital skills and shopping. Match the population,
+sex, activity and year. Counts and their margins are in people. Share margins are in percentage points.
+DigitalParticipation.graphql compares the same age range across survey years.
 Use participation.csv for living conditions and disability at work. Each row keeps the exact population,
 percentage share, margin in percentage points, estimated people and count margin in thousands. A blank
 means that no numeric value was published. Do not combine the different disability definitions.

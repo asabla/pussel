@@ -46,6 +46,17 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `digitalInclusion.internetReach`, `digitalSkills`, `privacyChoices`, `homeDevices` | `householdInternet`, `digitalCompetence`, `privacyActions`, `homeMediaDevices` | Ages 16–74 in the annual fields. Choose a population, sex and statistic in the measures |
+| `commerce.shoppingHabits`, `connectivity.gigabitAccess` | `onlinePurchaseRecency`, `gigabitReach` | People aged 16–74 for purchases and households for broadband |
+| `assistiveTechnology.mobilityAids`, `sensoryAids` | `prescribedDevices` | Number of devices prescribed during the year |
+| `householdEconomy.neighbourhoodIncome`, `education.areaProgression` | `povertyByArea`, `schoolOutcomesByArea` | Relative income poverty among people aged 25 and over and eligibility for upper secondary school |
+| `healthEquity.earlyMortality`, `lifeExpectancy.areaLongevity` | `prematureMortalityByArea`, `lifespanByArea` | Age-standardised death rates at ages 25–64 and remaining life expectancy at 65 |
+| `transport.roadAccess`, `carsPerResident` | `vehicleCharging`, `networkLength`, `carFleetMix` | Charging points, cycleway length and cars per 1,000 residents |
+| `environment.airReleases`, `climate.sectorFootprint` | `airPollutantEmissions`, `sectorCarbonEmissions` | Kilograms of air pollutants or tonnes of CO₂ equivalent per resident |
+| `water.sectorUsePerResident`, `nature.surfaceProtection` | `waterUsePerResident`, `protectedSurface` | Latest measured water use and percentage of area under protection |
+| `housing.tenureMix`, `propertyMarket.propertyTransfers` | `tenureShares`, `homeSaleCounts` | Share of dwelling stock and counts of sales |
+| `publicSafety.crimeReports` | `offenceRates` | Reported offences per 100,000 residents |
+| `publicAdministration.serviceCosts`, `researchAndDevelopment.researchIntensity` | `infrastructureAccounts`, `researchPerResident` | Net service costs and research spending in SEK per resident |
 | `adultEducation.programmeAdmissions`, `programmeResults` | `programmeApplicants`, `programmeOutcomes` | Applicants and admissions by start year, students and graduation rates |
 | `adultEducation.furtherStudy`, `studyAssociations` | `folkSchoolProgression`, `associationParticipants` | Progression by eligibility year and unique participants in non-formal education |
 | `studentDebt.annuityDebt`, `schemeAssessments`, `recoveryDebt` | `annuityBalances`, `schemeRepayments`, `outstandingRecovery` | Opening balances and amounts assessed on 1 January |
@@ -170,7 +181,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 2,803 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 3,089 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

@@ -1,0 +1,35 @@
+# The survey covers people. The gigabit measure covers households and includes nearby fibre.
+query DigitalParticipation {
+  discover(search: "digitala färdigheter", topic: "digitalInclusion") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    digitalInclusion {
+      internetReach(year: 2025) { home { value unit } recent { value } }
+      digitalSkills(year: 2025) {
+        basicOrHigher { value unit source { publisher licence } }
+        margin { value unit }
+      }
+      gap: digitalSkills(year: 2024) { basicOrHigher { status } }
+    }
+    connectivity {
+      gigabitAccess(year: 2025) {
+        dense { value unit source { publisher licence } }
+        sparse { value }
+      }
+    }
+    commerce { shoppingHabits(year: 2025) { recent { value } never { value } } }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: INTERNET_AT_HOME }
+        { named: AT_LEAST_BASIC_SKILLS }
+        { named: RECENT_ONLINE_BUYERS }
+      ]
+    ) {
+      commonYears
+      rows { year readings { value status } }
+    }
+  }
+}
