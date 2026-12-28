@@ -4,6 +4,11 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How often were porpoises detected? | [Count detections](#count-harbour-porpoise-detections) |
+| How much electrical waste was collected? | [Compare sales and collections](#compare-sales-and-collections) |
+| How were parliamentary seats awarded? | [Check election years](#check-election-years) |
+| How did diabetes check rates change? | [Compare examinations](#compare-diabetes-examinations) |
+| How many people received transition study support? | [Use the published total](#count-recipients-once) |
 | Which ages attend sports clubs most often? | [Compare sports participation](#compare-sports-participation) |
 | How many patent documents were published? | [Count patent documents](#count-patent-documents) |
 | How much did timber growth exceed losses? | [Calculate net timber growth](#calculate-net-timber-growth) |
@@ -54,6 +59,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Count harbour porpoise detections
+
+Run [MarineDetections](../../examples/MarineDetections.graphql). Search for `tumlare` and follow the result under `marineObservations`. Compare the positive records with all records for the **same programme and year**.
+
+In 2023, 1,847 of 4,419 records were positive, about **41.8%**. The series ends in 2023. The missing 2024 value gives no information about how many porpoises were present. To explore another species, choose a scientific name offered by the programme and keep the statistic set to `Detections`.
+
+## Compare sales and collections
+
+Run [ElectricalWaste](../../examples/ElectricalWaste.graphql). In 2024, 4,393.8 tonnes of portable alkaline batteries were sold and 2,921.4 tonnes were collected. Older batteries can enter the waste stream, so the ratio of these figures cannot tell you what fraction of the 2024 sales was returned. For recycling quantities, filter `batteryTreatment` by treatment and battery type.
+
+## Check election years
+
+Run [ParliamentarySeats](../../examples/ParliamentarySeats.graphql). The 2022 election awarded 67 seats by preference votes and 282 by comparison numbers. Their sum matches all 349 seats. Check the European electorate for 2024. The 2022 row is missing because the European election took place in another year.
+
+## Compare diabetes examinations
+
+Run [DiabetesFollowUp](../../examples/DiabetesFollowUp.graphql). Keep the setting fixed at primary care. From 2024 to 2025 the reported foot examination share fell from 76% to 72%, a decrease of four percentage points. The retinal examination share rose from 80% to 82%. The same patient may have both examinations.
+
+## Count recipients once
+
+Run [TransitionFunding](../../examples/TransitionFunding.graphql). In 2025, 20,917 people received a transition study grant and 10,516 received a loan. Use the published total of **20,920** people because the two groups overlap. The school survey and graduate follow-up in the same query describe different populations and years. Read each publisher and unit before drawing comparisons.
 
 ## Compare sports participation
 
@@ -471,7 +498,7 @@ Use `householdFootprint.classifications(dimension: "Purpose")` to choose another
 
 ## Check animal monitoring records
 
-Run [DiscoverWildlife](../../examples/DiscoverWildlife.graphql) and look for the harbour porpoise selector. Run [LandAndSea](../../examples/LandAndSea.graphql) for group totals. In 2025, 19 of 20 cetacean records were harbour porpoises. Leave the species count out of the sum when counting all cetaceans.
+Run [DiscoverWildlife](../../examples/DiscoverWildlife.graphql) and choose the harbour porpoise selector under `marineMonitoring` for examinations. Run [LandAndSea](../../examples/LandAndSea.graphql) for group totals. In 2025, 19 of 20 cetacean records were harbour porpoises. Leave the species count out of the sum when counting all cetaceans.
 
 ## Compare industrial water use and employment
 

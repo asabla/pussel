@@ -1,0 +1,27 @@
+# These statistics describe separate groups. A grant recipient can also have a loan.
+query TransitionFunding {
+  discover(search: "omställningsstudiestöd") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      careerFunding(year: 2025) {
+        total { value unit source { publisher } }
+        grants { value }
+        loans { value }
+      }
+    }
+    education {
+      afterSchool(year: 2024) {
+        diploma { value unit source { publisher } }
+        certificate { value unit }
+      }
+    }
+    schoolLife {
+      schoolSymptoms(year: 2022) {
+        girls { value unit source { publisher } }
+        boys { value unit }
+      }
+    }
+  }
+}

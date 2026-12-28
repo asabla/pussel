@@ -1,0 +1,23 @@
+# The same animal can trigger repeated detections. Records include explicit absences.
+query MarineDetections {
+  discover(search: "tumlare") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    marineWildlife {
+      porpoiseSurvey(year: 2023) {
+        records { value unit source { publisher licence } }
+        detections { value unit }
+      }
+    }
+    compare(
+      fromYear: 2022
+      toYear: 2024
+      series: [
+        { marineWildlife: { marineMammalRecords: { programme: "Harbour porpoise", statistic: "Detections", taxon: "Phocoena phocoena" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

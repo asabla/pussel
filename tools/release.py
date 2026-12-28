@@ -22,6 +22,7 @@ HOSTS = dict(
     EHealth="ngs.ehalsomyndigheten.se",
     Swedac="api2.swedac.se",
     Nobel="api.nobelprize.org",
+    SHARK="www.gbif.se",
     PRV="www.prv.se",
     MYH="qdb-external-api.myh.se",
     Avropa="www.avropa.se",

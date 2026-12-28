@@ -192,6 +192,32 @@ def research_cells(layout, raw):
             )
 
 
+def marine_cells(layout, raw):
+    with ZipFile(io.BytesIO(raw)) as archive:
+
+        def records(name):
+            text = archive.read(name).decode("utf-8-sig").splitlines()
+            return csv.DictReader(text, delimiter="\t", quoting=csv.QUOTE_NONE)
+
+        dates = {row["id"]: row["eventDate"] for row in records("event.txt")}
+        by_year = defaultdict(list)
+        for row in records("occurrence.txt"):
+            year = int(dates[row["eventID"]][:4])
+            by_year[year].append(row)
+
+    for year, rows in by_year.items():
+        names = defaultdict(int)
+        for row in rows:
+            if row["occurrenceStatus"] in ("present", "detected"):
+                names[row["scientificName"].strip()] += 1
+        yield ("records", "all"), year, len(rows)
+        yield ("samples", "all"), year, len({r["eventID"] for r in rows})
+        yield ("names", "all"), year, len(names)
+        yield ("positive", "all"), year, sum(names.values())
+        for name, count in names.items():
+            yield ("positive", name), year, count
+
+
 def patent_cells(layout, raw):
     counts = defaultdict(int)
     with ZipFile(io.BytesIO(raw)) as archive:
@@ -615,6 +641,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Vardbetyg": patient_cells,
         "Barnsakert": seat_cells,
         "Nobel": prize_cells,
+        "SHARK": marine_cells,
         "PRV": patent_cells,
         "SVA": examination_counts,
     }

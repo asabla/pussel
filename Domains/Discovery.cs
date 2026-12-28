@@ -219,7 +219,7 @@ public sealed partial class Discovery
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "semantics.json.gz"));
         version = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (version != "fef874c53f9a39318926437a8229818036a43b4da1ee64f37746d3d893ee25cc")
+        if (version != "33ae034d91418b4c556ef0c7fe7501af3ff0f85b783dafea0888e0886e59210c")
         {
             throw new InvalidDataException("Unreviewed semantic map.");
         }
@@ -351,9 +351,25 @@ public sealed partial class Discovery
     }
 
     // Short sex terms and numbers must not match unrelated prefixes like "mental" or "150".
+    private static string WordPattern(string word) =>
+        " " + word + (word is "men" or "man" or "male" or "women" or "female" or "kvinnor"
+            || char.IsDigit(word[0]) ? " " : "");
+
     internal static bool MatchesWord(string text, string word) =>
-        text.Contains(" " + word + (word is "men" or "man" or "male" or "women" or "female" or "kvinnor"
-            || char.IsDigit(word[0]) ? " " : ""), StringComparison.Ordinal);
+        text.Contains(WordPattern(word), StringComparison.Ordinal);
+
+    private static bool MatchesAll(string text, string[] patterns)
+    {
+        foreach (var pattern in patterns)
+        {
+            if (!text.Contains(pattern, StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 
     internal static string[] Words(string? search)
     {
@@ -384,8 +400,10 @@ public sealed partial class Discovery
         }
 
         var hasAge = g.Items[0].Categories.Any(c => c.Dimension == "Age");
-        var remaining = words.Where(w => (hasAge && char.IsDigit(w[0])) || !MatchesWord(g.Search, w)).ToArray();
-        return remaining.Length == 0 ? g.Items : g.Items.Where(s => remaining.All(w => Discovery.MatchesWord(s.Search, w))).ToArray();
+        // Build word boundaries once per measure before scanning its series.
+        var remaining = words.Where(w => (hasAge && char.IsDigit(w[0])) || !MatchesWord(g.Search, w))
+            .Select(WordPattern).ToArray();
+        return remaining.Length == 0 ? g.Items : g.Items.Where(s => MatchesAll(s.Search, remaining)).ToArray();
     }
 
     private IEnumerable<Measure> Matching(string[] words, string? topic)

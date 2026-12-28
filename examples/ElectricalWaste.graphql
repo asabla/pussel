@@ -1,0 +1,18 @@
+# Collected batteries can have been sold many years earlier.
+query ElectricalWaste {
+  discover(search: "batterier") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    environment {
+      batteryFlows(year: 2024) {
+        sold { value unit source { publisher licence } }
+        collected { value unit }
+      }
+      equipmentFlows(year: 2024) {
+        sold { value unit }
+        collected { value unit }
+      }
+    }
+  }
+}

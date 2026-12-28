@@ -11,6 +11,7 @@ import annual_connectivity
 import annual_counts
 import annual_land
 import annual_libraries
+import annual_marine
 import annual_medicines
 import annual_patents
 import annual_programmes
@@ -88,6 +89,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "SHARK",
     "MYH",
     "MPA",
     "Snusjakten",
@@ -102,6 +104,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "SHARK": annual_marine.monitoring,
     "CivicTech": annual_activity.staffing,
     "SwedishPolls": annual_counts.party_support,
     "Lansstyrelserna": annual_counts.county_cases,

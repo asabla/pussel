@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **87 subjects**, **1,139,619 annual series** and **7,413,535 numeric observations** from 45 providers. The searchable catalogue contains 27,085 records. Of those, 5,689 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **87 subjects**, **1,155,138 annual series** and **7,509,485 numeric observations** from 46 provider feeds. The searchable catalogue contains 27,085 records. Of those, 6,039 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Count marine detections | [Follow a species from discovery to a time series](docs/how-to/analysis.md#count-harbour-porpoise-detections) |
+| Track batteries and electronic waste | [Compare sales and collections](docs/how-to/analysis.md#compare-sales-and-collections) |
 | Compare youth sports participation | [Count attendance by age and sport](docs/how-to/analysis.md#compare-sports-participation) |
 | Track patent activity | [Separate public applications, specifications and translations](docs/how-to/analysis.md#count-patent-documents) |
 | Compare growth and loss in Swedish forests | [Read the timber balance](docs/how-to/analysis.md#calculate-net-timber-growth) |

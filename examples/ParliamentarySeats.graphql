@@ -1,0 +1,22 @@
+# The two election calendars differ. Choose an election year for each chamber.
+query ParliamentarySeats {
+  discover(search: "personröster") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    elections {
+      parliamentSeats(year: 2022) {
+        preference { value unit source { publisher } }
+        comparison { value }
+        total { value }
+      }
+      national: firstTimeElectorate(year: 2022) {
+        parliament { value }
+        european { value status }
+      }
+      eu: firstTimeElectorate(year: 2024) {
+        european { value }
+      }
+    }
+  }
+}

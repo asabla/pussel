@@ -16,6 +16,7 @@ import annual_connectivity
 import annual_csv
 import annual_land
 import annual_libraries
+import annual_marine
 import annual_patents
 import annual_public
 import annual_services
@@ -588,6 +589,13 @@ def verify_layout(key, plan, source, records):
                     source["url"], linked, record["title"]
                 ),
                 key + " unlinked accreditation area",
+            )
+        elif plan["provider"] == "SHARK":
+            require(
+                annual_marine.archive_link(
+                    plan["layout"]["resource"], source["url"], linked
+                ),
+                key + " unlinked monitoring archive",
             )
         elif plan["provider"] == "PRV":
             require(

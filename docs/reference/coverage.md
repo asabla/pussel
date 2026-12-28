@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 280 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 350 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 877 | 710,237 | 4,683,027 |
-| Kolada, national indicators | 3,151 | 5,924 | 76,774 |
+| SCB PxWeb v2 | 897 | 721,307 | 4,744,461 |
+| Kolada, national indicators | 3,454 | 6,457 | 83,703 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,094 | 320,341 | 1,263,440 |
-| CSN, student finance | 99 | 60,208 | 790,344 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,101 | 321,628 | 1,267,691 |
+| CSN, student finance | 110 | 61,930 | 807,066 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -49,9 +49,28 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | K-samsök, cultural heritage collections | 38 | 38 | 38 |
 | E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
 | Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
-| **Total** | **5,751** | **1,139,619** | **7,413,535** |
+| SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
+| **Total** | **6,101** | **1,155,138** | **7,509,485** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 5,751 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 5,689 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,101 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,039 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Marine monitoring, product flows and public services
+
+This update links 350 additional portal datasets to 104 measures across 41 canonical concepts and 17 subjects. It adds 15,519 series and 95,950 numeric observations. The [examples](../how-to/analysis.md#count-harbour-porpoise-detections) show how to query the figures and inspect missing years.
+
+| Feed | Datasets | Series | Numeric values | Licence |
+| --- | ---: | ---: | ---: | --- |
+| Kolada | 303 | 533 | 6,929 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Statistics Sweden | 20 | 11,070 | 61,434 | CC0 |
+| CSN | 11 | 1,722 | 16,722 | CC0 |
+| SMHI SHARK | 9 | 907 | 6,614 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Public Health Agency of Sweden | 7 | 1,287 | 4,251 | CC0 |
+
+**Marine observations.** Pussel aggregates nine [SMHI SHARK](https://www.smhi.se/) monitoring archives distributed by [GBIF Sweden](https://www.gbif.se/ipt/). SHARK counts separately from the SMHI weather feed. Each sample contributes once to the annual sample count if it has occurrence records. Records include explicit absences. Detections include only positive reports. Scientific names can represent groups above species level. The same animal may appear repeatedly. The regional seabed programme includes other studies and should be analysed separately from national monitoring.
+
+**Materials and elections.** Statistics Sweden distributes the Environmental Protection Agency’s figures on batteries, electrical equipment and packaging. Collection and sales in one year describe different product cohorts. Historical packaging data end in 2019. Election surveys include sample sizes and margins of error. Parliamentary candidate statistics include overlapping background classifications.
+
+**Education and health.** CSN reports calendar-year recipients and payments across registered addresses. A person can receive multiple forms of support. School health surveys use the ending year of the survey wave. Kolada supplies national indicators, including explicitly different populations based on residence and school operator. Clinical indicators have different eligibility rules. Inspect the source notes before comparing patient groups.
 
 ## Patent documents, sport, forests and living conditions
 

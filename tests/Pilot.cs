@@ -263,6 +263,8 @@ public sealed partial class Pilot : IDisposable
 
     private static string UpdateServiceDescription(string line)
     {
+        const string previousMarine = "Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined.";
+        const string currentMarine = "Surveys of marine life and examinations of recovered mammals. Coverage depends on sampling effort.";
         const string previousPrimaryCare = "Participation in patient surveys at primary care clinics.";
         const string currentPrimaryCare = "Primary care response times and clinic participation in patient surveys.";
         const string previousPublicAdministration = "Purchasing, orders and invoicing by responding public authorities.";
@@ -278,6 +280,10 @@ public sealed partial class Pilot : IDisposable
 
         return line switch
         {
+            "Sweden.marineWildlife():SwedishMarineWildlife! " + previousMarine =>
+                "Sweden.marineWildlife():SwedishMarineWildlife! " + currentMarine,
+            "SwedenYear.marineWildlife():SwedishMarineWildlifeYear! " + previousMarine =>
+                "SwedenYear.marineWildlife():SwedishMarineWildlifeYear! " + currentMarine,
             "Sweden.primaryCare():SwedishPrimaryCare! " + previousPrimaryCare =>
                 "Sweden.primaryCare():SwedishPrimaryCare! " + currentPrimaryCare,
             "SwedenYear.primaryCare():SwedishPrimaryCareYear! " + previousPrimaryCare =>
@@ -358,7 +364,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "84dfd6a2ac82c86c0b20040f7cf03a47767e4f80fb6a72c21f043614466a69d0");
+        var expected = ReadContract("schema.graphql", "0197708e729b1ca18b6dbdd70066f8be40fcb350e2d4adb8fa72e204157e0a38");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -374,6 +380,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-publication.graphql", "84dfd6a2ac82c86c0b20040f7cf03a47767e4f80fb6a72c21f043614466a69d0"),
             ("approved-digital-surveys.graphql", "dfbd1f8a74a2c7b81ada0515d3fa3d88eb09e596cdcb89482b8ddad1f2012686"),
             ("approved-participation.graphql", "119abd34f55aa33e5849b8bd2c67b38bf238534b01d1d78f83bda581f6b882d3"),
             ("approved-awards.graphql", "78da6d21485850c2105eec548b5b3681ceb73560edb04e619d016d9dd857cff4"),

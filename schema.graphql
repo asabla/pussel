@@ -622,7 +622,7 @@ type Sweden {
   environmentalEconomy: SwedishEnvironmentalEconomy!
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
   forestEcology: SwedishForestEcology!
-  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  """Surveys of marine life and examinations of recovered mammals. Coverage depends on sampling effort."""
   marineWildlife: SwedishMarineWildlife!
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigration!
@@ -735,6 +735,24 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Long interruptions to electricity supply measured per customer."""
+  powerInterruptions(year: Int!): EnergyPowerInterruptionsFacts
+  """Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  energyPerResident(year: Int!): EnergyPerResidentFacts
+  """Customers with frequent unplanned outages. Long interruptions to electricity supply measured per customer."""
+  powerInterruptionsFrequent: StatisticalSeries!
+  """Annual minutes without power. Long interruptions to electricity supply measured per customer."""
+  powerInterruptionsMinutes: StatisticalSeries!
+  """Electricity balance. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  energyPerResidentElectricity: StatisticalSeries!
+  """Final household energy use. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  energyPerResidentHouseholds: StatisticalSeries!
+  """Minutes of long interruptions per customer and share of customers with at least four long unplanned outages in a year."""
+  customerInterruptions: Measure!
+  """Total reported district heating production across energy sources in megawatt hours."""
+  districtOutput: Measure!
+  """Household final energy use and the electricity balance per resident. The balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  localEnergyIntensity: Measure!
   """Final energy use in MWh. Transport is included in the total."""
   energyUse(year: Int!): FinalEnergyFacts
   """Installed electrical capacity in MW."""
@@ -1000,6 +1018,46 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchases(year: Int!): EnvironmentRegionalPurchasesFacts
+  """Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistory(year: Int!): EnvironmentPackagingHistoryFacts
+  """Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  equipmentFlows(year: Int!): EnvironmentEquipmentFlowsFacts
+  """Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  batteryFlows(year: Int!): EnvironmentBatteryFlowsFacts
+  """Recycled share of hospital waste by weight. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesWaste: StatisticalSeries!
+  """Renewable share of public transport energy. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesFuel: StatisticalSeries!
+  """Organic share of food purchase value. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesFood: StatisticalSeries!
+  """Glass recycling rate. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryRate: StatisticalSeries!
+  """Glass recycled. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryRecycled: StatisticalSeries!
+  """Glass placed on the market. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryMarket: StatisticalSeries!
+  """Screens collected. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  equipmentFlowsCollected: StatisticalSeries!
+  """Screens sold. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  equipmentFlowsSold: StatisticalSeries!
+  """Alkaline batteries collected. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  batteryFlowsCollected: StatisticalSeries!
+  """Alkaline batteries sold. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  batteryFlowsSold: StatisticalSeries!
+  """Organic food by purchase value, renewable public transport fuels by energy content and hospital waste recycling by weight. Each share uses a separate denominator."""
+  regionalSustainability: Measure!
+  """Tonnes by product and treatment. The classification and treatment options changed in 2019."""
+  equipmentTreatment: Measure!
+  """Tonnes by intended user and product. Category definitions changed in 2019. Collected equipment can have been sold in prior years."""
+  equipmentCollection: Measure!
+  """Tonnes placed on the market, tonnes recycled and the published percentage by packaging material for 2012–2019."""
+  packagingFlows: Measure!
+  """Tonnes by battery type and treatment. Exported material may be treated elsewhere."""
+  batteryTreatment: Measure!
+  """Tonnes of batteries by use and chemistry. Collection includes earlier sales. A reported zero can reflect rounding."""
+  batteryCollection: Measure!
   """Energy peat extraction concessions."""
   peatRights(year: Int!): PeatRightsFacts
   """Collected waste in kilograms per adjusted resident."""
@@ -1226,6 +1284,18 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Swedish municipal revenue in SEK per resident, covering the whole country."""
+  localRevenue(year: Int!): FinanceLocalRevenueFacts
+  """General grants and equalisation. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  localRevenueGrants: StatisticalSeries!
+  """Local tax revenue. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  localRevenueTaxes: StatisticalSeries!
+  """Self-financing, net investment relative to taxes and grants, and solvency including pensions. Each percentage has a separate denominator."""
+  localInvestmentRatios: Measure!
+  """Annual investment flows and year-end balance sheet items per resident. Several totals overlap."""
+  localCapital: Measure!
+  """National municipal accounts in SEK per resident. Net costs, operating components and results are separate accounting items."""
+  localAccounts: Measure!
   """Municipal balance sheet in SEK per resident."""
   localAssets(year: Int!): LocalAssetsFacts
   """Total municipal liabilities per resident."""
@@ -1281,6 +1351,36 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Documented assessments during the last week of life."""
+  finalWeek(year: Int!): HealthFinalWeekFacts
+  """Examinations of adults with diabetes in primary care."""
+  diabetesChecks(year: Int!): HealthDiabetesChecksFacts
+  """Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  heartAttackRates(year: Int!): HealthHeartAttackRatesFacts
+  """Oral health assessment. Documented assessments during the last week of life."""
+  finalWeekOral: StatisticalSeries!
+  """Pain assessment. Documented assessments during the last week of life."""
+  finalWeekPain: StatisticalSeries!
+  """Retinal examination in primary care. Examinations of adults with diabetes in primary care."""
+  diabetesChecksRetina: StatisticalSeries!
+  """Foot examination in primary care. Examinations of adults with diabetes in primary care."""
+  diabetesChecksFoot: StatisticalSeries!
+  """Heart attacks at age 25 and above. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  heartAttackRatesAdults: StatisticalSeries!
+  """Heart attacks at ages 20–79. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  heartAttackRatesWorkingAges: StatisticalSeries!
+  """Share with an as-needed prescription for the specified treatment. Prescriptions do not measure doses administered."""
+  palliativePrescriptions: Measure!
+  """Share with an oral health or pain assessment recorded during the last week of life."""
+  lastWeekAssessments: Measure!
+  """Share undergoing spirometry or reporting an Asthma Control Test score of at least 20. Each indicator has its own eligible population."""
+  asthmaFollowUp: Measure!
+  """Share with blood pressure at or below 140/85 mmHg. The primary care indicator is labelled type 2 diabetes."""
+  diabetesPressure: Measure!
+  """Shares recorded for patients with type 1 diabetes in specialist care or patients with diabetes in primary care. High blood sugar means HbA1c above 70 mmol/mol."""
+  diabetesMonitoring: Measure!
+  """Incidence per 100,000 residents in different age ranges. The groups overlap and are not directly comparable."""
+  coronaryIncidence: Measure!
   """Shares reporting foregone care over four years ending in the selected year."""
   unmetNeeds(year: Int!): UnmetNeedsFacts
   """Underlying or contributory causes of death per 100,000 aged 15 or older."""
@@ -2088,6 +2188,124 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Established in employment or studying two years after leaving upper secondary school by residence."""
+  afterSchool(year: Int!): EducationAfterSchoolFacts
+  """Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  adaptedCapacity(year: Int!): EducationAdaptedCapacityFacts
+  """Average grade points among upper secondary diploma recipients across school operators."""
+  graduateGrades(year: Int!): EducationGraduateGradesFacts
+  """Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  eligibilityTiming(year: Int!): EducationEligibilityTimingFacts
+  """Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  residentCompletion(year: Int!): EducationResidentCompletionFacts
+  """Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRoll(year: Int!): EducationSecondaryRollFacts
+  """Share of full-time equivalent teachers with both a licence and the required qualification."""
+  teachingCredentials(year: Int!): EducationTeachingCredentialsFacts
+  """Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  leaverSurvey(year: Int!): EducationLeaverSurveyFacts
+  """Work or study after certificate. Established in employment or studying two years after leaving upper secondary school by residence."""
+  afterSchoolCertificate: StatisticalSeries!
+  """Work or study after diploma. Established in employment or studying two years after leaving upper secondary school by residence."""
+  afterSchoolDiploma: StatisticalSeries!
+  """Adapted upper secondary teachers. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  adaptedCapacityTeachers: StatisticalSeries!
+  """Adapted upper secondary pupils. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  adaptedCapacityPupils: StatisticalSeries!
+  """Preparatory programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  graduateGradesPreparatory: StatisticalSeries!
+  """Vocational programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  graduateGradesVocational: StatisticalSeries!
+  """Eligibility after preparatory entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  eligibilityTimingPreparatory: StatisticalSeries!
+  """Eligibility after vocational entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  eligibilityTimingVocational: StatisticalSeries!
+  """Graduation within four years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  residentCompletionFourYears: StatisticalSeries!
+  """Graduation within three years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  residentCompletionThreeYears: StatisticalSeries!
+  """All upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollTotal: StatisticalSeries!
+  """Independent upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollIndependent: StatisticalSeries!
+  """Municipal upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollMunicipal: StatisticalSeries!
+  """Qualified upper secondary teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  teachingCredentialsSecondary: StatisticalSeries!
+  """Qualified compulsory teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  teachingCredentialsCompulsory: StatisticalSeries!
+  """Any unemployment in three years. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  leaverSurveyUnemployed: StatisticalSeries!
+  """Study as main activity. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  leaverSurveyStudying: StatisticalSeries!
+  """Shares two years after an upper secondary study certificate. Combined and component outcomes overlap."""
+  certificateDestinations: Measure!
+  """Share established in employment or studying two years after an upper secondary diploma. Compare school operators on the same basis."""
+  schoolDestinations: Measure!
+  """Pupils in municipal adapted compulsory schools and all adapted upper secondary schools."""
+  adaptedRolls: Measure!
+  """Teachers with teaching or special education degrees as a percentage of teaching capacity. Qualifications may overlap."""
+  adaptedQualifications: Measure!
+  """Pupils per full-time equivalent teacher. The two school levels have different operator coverage."""
+  adaptedRatio: Measure!
+  """Full-time equivalent teachers. Compulsory figures cover municipal schools and upper secondary figures cover all operators."""
+  adaptedStaff: Measure!
+  """Shares of resident pupils attending schools by operator and relationship to the home municipality."""
+  residentOperator: Measure!
+  """Shares of resident upper secondary pupils in selected combinations of location and school operator."""
+  schoolTravel: Measure!
+  """Pupils grouped by home municipality, aggregated nationally. Some school levels overlap."""
+  residentRolls: Measure!
+  """Programme shares among upper secondary pupils grouped by residence."""
+  residentMix: Measure!
+  """Average grade points of upper secondary diploma recipients grouped by residence."""
+  residentGrades: Measure!
+  """Average grade points among upper secondary diploma recipients by programme and operator."""
+  gradePoints: Measure!
+  """Numbers starting a programme three years earlier and graduating within three years in municipal schools."""
+  municipalGraduates: Measure!
+  """Share moving from an introductory to a national upper secondary programme by reporting basis."""
+  programmeChanges: Measure!
+  """Share of introductory programme entrants meeting basic university entry requirements within three years."""
+  introEligibility: Measure!
+  """Share of introductory programme entrants graduating within three or four years by school operator."""
+  introDiplomas: Measure!
+  """Share meeting basic university entry requirements within four years in municipal or independent schools."""
+  fourYearAccess: Measure!
+  """Share meeting basic higher education entry requirements within three years, by programme and school operator."""
+  universityAccessBySchool: Measure!
+  """Share of upper secondary entrants meeting basic university entry requirements within three or four years by initial programme."""
+  universityAccess: Measure!
+  """Share receiving a diploma or a study certificate within the selected time, by residence."""
+  completionDocuments: Measure!
+  """National cohorts grouped by residence at entry. Share graduating within three or four years by initial programme."""
+  graduationTiming: Measure!
+  """Percentage of the pupils at each group of schools taking each programme type."""
+  secondaryMix: Measure!
+  """Shares of pupils by characteristic. The parental education and background groups overlap."""
+  schoolBackground: Measure!
+  """Enrolled pupils by school location and operator. The preschool class to year 9 total includes years 1–9."""
+  schoolRolls: Measure!
+  """Employment in full-time equivalents across municipal employers by occupation."""
+  educationWorkload: Measure!
+  """Monthly paid employees by occupation across municipal employers nationally."""
+  educationEmployees: Measure!
+  """Teachers with a higher education teaching qualification as a share of teaching capacity. Series ends in 2024."""
+  secondaryDegrees: Measure!
+  """Pupils divided by full-time equivalent teachers. This ratio differs from class size."""
+  secondaryClassLoad: Measure!
+  """Full-time equivalent teachers by school location and sector, including the combined total."""
+  teachingCapacity: Measure!
+  """Share of full-time equivalent teachers with both a teaching licence and the required qualification. Compulsory school covers years 1–9."""
+  teacherEligibility: Measure!
+  """Education considered sufficient for the work. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  jobEducationNeeded: Measure!
+  """Work matching vocational training fully or to a large extent. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  vocationalAlignment: Measure!
+  """Any unemployment in the three years since school. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  leaverUnemployment: Measure!
+  """Study as the main activity. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  leaverStudies: Measure!
   """Post-secondary education by age."""
   adultAttainment(year: Int!): AdultAttainmentFacts
   """Share of residents aged 45–64 with post-secondary education."""
@@ -2464,6 +2682,56 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  studyPayments(year: Int!): StudentFinanceStudyPaymentsFacts
+  """Transition study support. Grant and loan recipients can overlap."""
+  careerFunding(year: Int!): StudentFinanceCareerFundingFacts
+  """School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrants(year: Int!): StudentFinanceSchoolGrantsFacts
+  """Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  apprenticePayments(year: Int!): StudentFinanceApprenticePaymentsFacts
+  """Basic loans paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  studyPaymentsLoans: StatisticalSeries!
+  """Basic grants paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  studyPaymentsGrants: StatisticalSeries!
+  """All transition recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingTotal: StatisticalSeries!
+  """Transition loan recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingLoans: StatisticalSeries!
+  """Transition grant recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingGrants: StatisticalSeries!
+  """Extra allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsExtra: StatisticalSeries!
+  """Boarding allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsBoarding: StatisticalSeries!
+  """Study grant recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsStudy: StatisticalSeries!
+  """Apprenticeship payments. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  apprenticePaymentsPayments: StatisticalSeries!
+  """Apprentice recipients. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  apprenticePaymentsRecipients: StatisticalSeries!
+  """Student aid in Sweden by type of grant or loan. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingType: Measure!
+  """Student aid in Sweden by support type, grant level and age at year end. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingAge: Measure!
+  """Student aid in Sweden by type of institution. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingSetting: Measure!
+  """Transition support by level of education. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingLevel: Measure!
+  """Transition support by annual income band in SEK. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingIncome: Measure!
+  """Transition study support by type. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingType: Measure!
+  """School support in Sweden by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantAge: Measure!
+  """School support in Sweden by type of institution. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantSetting: Measure!
+  """Study grants, supplements and boarding support in Sweden. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantType: Measure!
+  """RG grants for pupils at designated national upper secondary schools by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  nationalSchoolTravel: Measure!
+  """Apprentice compensation by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  apprenticeSupport: Measure!
   """School aid withdrawn for unauthorised absence by ending school year."""
   absenceWithdrawals(year: Int!): AbsenceWithdrawalsFacts
   """Percentage with withdrawals. School aid withdrawn for unauthorised absence by ending school year."""
@@ -2733,7 +3001,7 @@ type SwedenYear {
   environmentalEconomy: SwedishEnvironmentalEconomyYear!
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
   forestEcology: SwedishForestEcologyYear!
-  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  """Surveys of marine life and examinations of recovered mammals. Coverage depends on sampling effort."""
   marineWildlife: SwedishMarineWildlifeYear!
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigrationYear!
@@ -2829,6 +3097,14 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Customers with frequent unplanned outages. Long interruptions to electricity supply measured per customer."""
+  powerInterruptionsFrequent: Reading!
+  """Annual minutes without power. Long interruptions to electricity supply measured per customer."""
+  powerInterruptionsMinutes: Reading!
+  """Electricity balance. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  energyPerResidentElectricity: Reading!
+  """Final household energy use. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  energyPerResidentHouseholds: Reading!
   """Final energy use for transport in MWh."""
   transportFinalEnergy: Reading!
   """Total final energy use in MWh."""
@@ -2943,6 +3219,26 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Recycled share of hospital waste by weight. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesWaste: Reading!
+  """Renewable share of public transport energy. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesFuel: Reading!
+  """Organic share of food purchase value. National shares in regional services. Each measure uses its own denominator."""
+  regionalPurchasesFood: Reading!
+  """Glass recycling rate. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryRate: Reading!
+  """Glass recycled. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryRecycled: Reading!
+  """Glass placed on the market. Glass packaging from 2012 through 2019 using the historical material classification."""
+  packagingHistoryMarket: Reading!
+  """Screens collected. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  equipmentFlowsCollected: Reading!
+  """Screens sold. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  equipmentFlowsSold: Reading!
+  """Alkaline batteries collected. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  batteryFlowsCollected: Reading!
+  """Alkaline batteries sold. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  batteryFlowsSold: Reading!
   """Area in hectares. Energy peat extraction concessions."""
   peatRightsArea: Reading!
   """Number of concessions. Energy peat extraction concessions."""
@@ -3039,6 +3335,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """General grants and equalisation. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  localRevenueGrants: Reading!
+  """Local tax revenue. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  localRevenueTaxes: Reading!
   """Total municipal liabilities per resident."""
   localAssetsLiabilities: Reading!
   """Total municipal assets per resident."""
@@ -3064,6 +3364,18 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Oral health assessment. Documented assessments during the last week of life."""
+  finalWeekOral: Reading!
+  """Pain assessment. Documented assessments during the last week of life."""
+  finalWeekPain: Reading!
+  """Retinal examination in primary care. Examinations of adults with diabetes in primary care."""
+  diabetesChecksRetina: Reading!
+  """Foot examination in primary care. Examinations of adults with diabetes in primary care."""
+  diabetesChecksFoot: Reading!
+  """Heart attacks at age 25 and above. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  heartAttackRatesAdults: Reading!
+  """Heart attacks at ages 20–79. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  heartAttackRatesWorkingAges: Reading!
   """Needed dental care skipped for financial reasons. Shares reporting foregone care over four years ending in the selected year."""
   unmetNeedsDental: Reading!
   """Needed medical care. Shares reporting foregone care over four years ending in the selected year."""
@@ -3367,6 +3679,40 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Work or study after certificate. Established in employment or studying two years after leaving upper secondary school by residence."""
+  afterSchoolCertificate: Reading!
+  """Work or study after diploma. Established in employment or studying two years after leaving upper secondary school by residence."""
+  afterSchoolDiploma: Reading!
+  """Adapted upper secondary teachers. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  adaptedCapacityTeachers: Reading!
+  """Adapted upper secondary pupils. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  adaptedCapacityPupils: Reading!
+  """Preparatory programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  graduateGradesPreparatory: Reading!
+  """Vocational programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  graduateGradesVocational: Reading!
+  """Eligibility after preparatory entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  eligibilityTimingPreparatory: Reading!
+  """Eligibility after vocational entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  eligibilityTimingVocational: Reading!
+  """Graduation within four years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  residentCompletionFourYears: Reading!
+  """Graduation within three years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  residentCompletionThreeYears: Reading!
+  """All upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollTotal: Reading!
+  """Independent upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollIndependent: Reading!
+  """Municipal upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  secondaryRollMunicipal: Reading!
+  """Qualified upper secondary teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  teachingCredentialsSecondary: Reading!
+  """Qualified compulsory teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  teachingCredentialsCompulsory: Reading!
+  """Any unemployment in three years. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  leaverSurveyUnemployed: Reading!
+  """Study as main activity. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  leaverSurveyStudying: Reading!
   """Share of residents aged 45–64 with post-secondary education."""
   adultAttainmentOlder: Reading!
   """Share of residents aged 25–44 with post-secondary education."""
@@ -3535,6 +3881,26 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Basic loans paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  studyPaymentsLoans: Reading!
+  """Basic grants paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  studyPaymentsGrants: Reading!
+  """All transition recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingTotal: Reading!
+  """Transition loan recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingLoans: Reading!
+  """Transition grant recipients. Transition study support. Grant and loan recipients can overlap."""
+  careerFundingGrants: Reading!
+  """Extra allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsExtra: Reading!
+  """Boarding allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsBoarding: Reading!
+  """Study grant recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  schoolGrantsStudy: Reading!
+  """Apprenticeship payments. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  apprenticePaymentsPayments: Reading!
+  """Apprentice recipients. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  apprenticePaymentsRecipients: Reading!
   """Percentage with withdrawals. School aid withdrawn for unauthorised absence by ending school year."""
   absenceWithdrawalsShare: Reading!
   """Recipients with withdrawals. School aid withdrawn for unauthorised absence by ending school year."""
@@ -3716,7 +4082,7 @@ input SeriesSelection {
   environmentalEconomy: SwedishEnvironmentalEconomySelection
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
   forestEcology: SwedishForestEcologySelection
-  """Monitoring of animals recovered in Swedish waters. Sample composition depends on which animals are examined."""
+  """Surveys of marine life and examinations of recovered mammals. Coverage depends on sampling effort."""
   marineWildlife: SwedishMarineWildlifeSelection
   """Cross-border moves, residence and citizenship, and enrolment in the asylum reception system."""
   migration: SwedishMigrationSelection
@@ -3813,6 +4179,190 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Recorded observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  PORPOISE_SURVEY_RECORDS
+  """Positive observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  PORPOISE_SURVEY_DETECTIONS
+  """Samples with records. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  SEABED_SURVEY_SAMPLES
+  """Different scientific names detected. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  SEABED_SURVEY_NAMES
+  """Alkaline batteries sold. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  BATTERY_FLOWS_SOLD
+  """Alkaline batteries collected. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  BATTERY_FLOWS_COLLECTED
+  """Screens sold. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  EQUIPMENT_FLOWS_SOLD
+  """Screens collected. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  EQUIPMENT_FLOWS_COLLECTED
+  """Glass placed on the market. Glass packaging from 2012 through 2019 using the historical material classification."""
+  PACKAGING_HISTORY_MARKET
+  """Glass recycled. Glass packaging from 2012 through 2019 using the historical material classification."""
+  PACKAGING_HISTORY_RECYCLED
+  """Glass recycling rate. Glass packaging from 2012 through 2019 using the historical material classification."""
+  PACKAGING_HISTORY_RATE
+  """First-time parliamentary voters. First-time voters eligible for the selected election. The election calendars differ."""
+  FIRST_TIME_ELECTORATE_PARLIAMENT
+  """First-time European Parliament voters. First-time voters eligible for the selected election. The election calendars differ."""
+  FIRST_TIME_ELECTORATE_EUROPEAN
+  """Youth turnout estimate. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  TURNOUT_SURVEY_ESTIMATE
+  """Youth turnout margin. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  TURNOUT_SURVEY_MARGIN
+  """Members elected by preference votes. Elected members of the Swedish parliament by basis of election."""
+  PARLIAMENT_SEATS_PREFERENCE
+  """Members elected by comparison numbers. Elected members of the Swedish parliament by basis of election."""
+  PARLIAMENT_SEATS_COMPARISON
+  """All elected members. Elected members of the Swedish parliament by basis of election."""
+  PARLIAMENT_SEATS_TOTAL
+  """Young nominees. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  PARLIAMENTARY_CANDIDATES_NOMINATED
+  """Young elected members. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  PARLIAMENTARY_CANDIDATES_ELECTED
+  """Defence and contingency budget. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  RESEARCH_BUDGET_TOTAL
+  """Defence and contingency research. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  RESEARCH_BUDGET_RESEARCH
+  """In-house research in the 2020–2022 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  INNOVATION_SPENDING_EARLIER
+  """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  INNOVATION_SPENDING_LATER
+  """Study as main activity. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  LEAVER_SURVEY_STUDYING
+  """Any unemployment in three years. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  LEAVER_SURVEY_UNEMPLOYED
+  """Apprentice recipients. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  APPRENTICE_PAYMENTS_RECIPIENTS
+  """Apprenticeship payments. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  APPRENTICE_PAYMENTS_PAYMENTS
+  """Study grant recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  SCHOOL_GRANTS_STUDY
+  """Boarding allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  SCHOOL_GRANTS_BOARDING
+  """Extra allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  SCHOOL_GRANTS_EXTRA
+  """Transition grant recipients. Transition study support. Grant and loan recipients can overlap."""
+  CAREER_FUNDING_GRANTS
+  """Transition loan recipients. Transition study support. Grant and loan recipients can overlap."""
+  CAREER_FUNDING_LOANS
+  """All transition recipients. Transition study support. Grant and loan recipients can overlap."""
+  CAREER_FUNDING_TOTAL
+  """Basic grants paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  STUDY_PAYMENTS_GRANTS
+  """Basic loans paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  STUDY_PAYMENTS_LOANS
+  """Girls in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  ONLINE_CONTACT_GIRLS
+  """Boys in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  ONLINE_CONTACT_BOYS
+  """Girls reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  BULLYING_FREQUENCY_GIRLS
+  """Boys reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  BULLYING_FREQUENCY_BOYS
+  """Girls reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  SCHOOL_SYMPTOMS_GIRLS
+  """Boys reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  SCHOOL_SYMPTOMS_BOYS
+  """Qualified compulsory teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  TEACHING_CREDENTIALS_COMPULSORY
+  """Qualified upper secondary teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  TEACHING_CREDENTIALS_SECONDARY
+  """Municipal upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  SECONDARY_ROLL_MUNICIPAL
+  """Independent upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  SECONDARY_ROLL_INDEPENDENT
+  """All upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  SECONDARY_ROLL_TOTAL
+  """Graduation within three years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  RESIDENT_COMPLETION_THREE_YEARS
+  """Graduation within four years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  RESIDENT_COMPLETION_FOUR_YEARS
+  """Eligibility after vocational entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  ELIGIBILITY_TIMING_VOCATIONAL
+  """Eligibility after preparatory entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  ELIGIBILITY_TIMING_PREPARATORY
+  """Vocational programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  GRADUATE_GRADES_VOCATIONAL
+  """Preparatory programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  GRADUATE_GRADES_PREPARATORY
+  """Adapted upper secondary pupils. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  ADAPTED_CAPACITY_PUPILS
+  """Adapted upper secondary teachers. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  ADAPTED_CAPACITY_TEACHERS
+  """Work or study after diploma. Established in employment or studying two years after leaving upper secondary school by residence."""
+  AFTER_SCHOOL_DIPLOMA
+  """Work or study after certificate. Established in employment or studying two years after leaving upper secondary school by residence."""
+  AFTER_SCHOOL_CERTIFICATE
+  """Home help at ages 65–79. Share receiving home help in ordinary housing within each age group."""
+  HOME_HELP_COVERAGE_YOUNGER
+  """Home help at age 80 and above. Share receiving home help in ordinary housing within each age group."""
+  HOME_HELP_COVERAGE_OLDER
+  """Ten or more medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  MEDICINE_BURDEN_MULTIPLE
+  """Three or more psychotropic medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  MEDICINE_BURDEN_PSYCHOTROPIC
+  """Residents aged 65 or older. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  OLDER_AGE_SHARES_ALL_OLDER
+  """Residents aged 65 to 79. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  OLDER_AGE_SHARES_YOUNGER
+  """Births per thousand women aged 15–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  BIRTH_RATES_ALL
+  """Births per thousand women aged 15–19. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  BIRTH_RATES_YOUNGER
+  """Births per thousand women aged 20–34. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  BIRTH_RATES_MIDDLE
+  """Births per thousand women aged 35–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  BIRTH_RATES_OLDER
+  """Agency accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  RECEPTION_PLACES_AGENCY
+  """Self-arranged accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  RECEPTION_PLACES_OWN
+  """Other reception accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  RECEPTION_PLACES_OTHER
+  """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  RECEPTION_PLACES_TOTAL
+  """Final household energy use. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  ENERGY_PER_RESIDENT_HOUSEHOLDS
+  """Electricity balance. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  ENERGY_PER_RESIDENT_ELECTRICITY
+  """Annual minutes without power. Long interruptions to electricity supply measured per customer."""
+  POWER_INTERRUPTIONS_MINUTES
+  """Customers with frequent unplanned outages. Long interruptions to electricity supply measured per customer."""
+  POWER_INTERRUPTIONS_FREQUENT
+  """Local tax revenue. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  LOCAL_REVENUE_TAXES
+  """General grants and equalisation. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  LOCAL_REVENUE_GRANTS
+  """Heart attacks at ages 20–79. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  HEART_ATTACK_RATES_WORKING_AGES
+  """Heart attacks at age 25 and above. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  HEART_ATTACK_RATES_ADULTS
+  """Reasonable hospital waiting time. Respondents who consider waiting times reasonable by type of care."""
+  CARE_ACCESS_SURVEY_HOSPITAL
+  """Reasonable primary care waiting time. Respondents who consider waiting times reasonable by type of care."""
+  CARE_ACCESS_SURVEY_PRIMARY
+  """Survival after planned surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  COLON_SURGERY_PLANNED
+  """Survival after emergency surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  COLON_SURGERY_EMERGENCY
+  """Satisfied with rehabilitation. Patient survey three months after stroke."""
+  STROKE_FOLLOW_UP_REHABILITATION
+  """Support needs fully met. Patient survey three months after stroke."""
+  STROKE_FOLLOW_UP_SUPPORT
+  """Foot examination in primary care. Examinations of adults with diabetes in primary care."""
+  DIABETES_CHECKS_FOOT
+  """Retinal examination in primary care. Examinations of adults with diabetes in primary care."""
+  DIABETES_CHECKS_RETINA
+  """Pain assessment. Documented assessments during the last week of life."""
+  FINAL_WEEK_PAIN
+  """Oral health assessment. Documented assessments during the last week of life."""
+  FINAL_WEEK_ORAL
+  """Organic share of food purchase value. National shares in regional services. Each measure uses its own denominator."""
+  REGIONAL_PURCHASES_FOOD
+  """Renewable share of public transport energy. National shares in regional services. Each measure uses its own denominator."""
+  REGIONAL_PURCHASES_FUEL
+  """Recycled share of hospital waste by weight. National shares in regional services. Each measure uses its own denominator."""
+  REGIONAL_PURCHASES_WASTE
   """Public patent applications. Dated patent documents by publication year, including published documents with missing archive copies."""
   PATENT_DOCUMENTS_APPLICATIONS
   """Patent specifications in the modern national series. Dated patent documents by publication year, including published documents with missing archive copies."""
@@ -6797,6 +7347,12 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Minutes of long interruptions per customer and share of customers with at least four long unplanned outages in a year."""
+  customerInterruptions: CustomerInterruptionsChoices
+  """Total reported district heating production across energy sources in megawatt hours."""
+  districtOutput: DistrictOutputChoices
+  """Household final energy use and the electricity balance per resident. The balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  localEnergyIntensity: LocalEnergyIntensityChoices
   """MWh or MWh per resident by activity or dwelling type. Select Total for the national figure."""
   energyEndUses: EnergyEndUsesChoices
   """Final use in MWh per resident by energy carrier."""
@@ -8165,6 +8721,18 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Organic food by purchase value, renewable public transport fuels by energy content and hospital waste recycling by weight. Each share uses a separate denominator."""
+  regionalSustainability: RegionalSustainabilityChoices
+  """Tonnes by product and treatment. The classification and treatment options changed in 2019."""
+  equipmentTreatment: EquipmentTreatmentChoices
+  """Tonnes by intended user and product. Category definitions changed in 2019. Collected equipment can have been sold in prior years."""
+  equipmentCollection: EquipmentCollectionChoices
+  """Tonnes placed on the market, tonnes recycled and the published percentage by packaging material for 2012–2019."""
+  packagingFlows: PackagingFlowsChoices
+  """Tonnes by battery type and treatment. Exported material may be treated elsewhere."""
+  batteryTreatment: BatteryTreatmentChoices
+  """Tonnes of batteries by use and chemistry. Collection includes earlier sales. A reported zero can reflect rounding."""
+  batteryCollection: BatteryCollectionChoices
   """Number and area of extraction concessions for energy peat. The series ends in 2021."""
   peatConcessions: PeatConcessionsChoices
   """Share collected for material recycling, including biological treatment. This describes collection before processing."""
@@ -8746,6 +9314,12 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Self-financing, net investment relative to taxes and grants, and solvency including pensions. Each percentage has a separate denominator."""
+  localInvestmentRatios: LocalInvestmentRatiosChoices
+  """Annual investment flows and year-end balance sheet items per resident. Several totals overlap."""
+  localCapital: LocalCapitalChoices
+  """National municipal accounts in SEK per resident. Net costs, operating components and results are separate accounting items."""
+  localAccounts: LocalAccountsChoices
   """National investment spending per resident for selected activities."""
   localCapitalSpending: LocalCapitalSpendingChoices
   """National amounts per resident for municipalities alone and consolidated groups. These accounting scopes overlap."""
@@ -9952,6 +10526,18 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Share with an as-needed prescription for the specified treatment. Prescriptions do not measure doses administered."""
+  palliativePrescriptions: PalliativePrescriptionsChoices
+  """Share with an oral health or pain assessment recorded during the last week of life."""
+  lastWeekAssessments: LastWeekAssessmentsChoices
+  """Share undergoing spirometry or reporting an Asthma Control Test score of at least 20. Each indicator has its own eligible population."""
+  asthmaFollowUp: AsthmaFollowUpChoices
+  """Share with blood pressure at or below 140/85 mmHg. The primary care indicator is labelled type 2 diabetes."""
+  diabetesPressure: DiabetesPressureChoices
+  """Shares recorded for patients with type 1 diabetes in specialist care or patients with diabetes in primary care. High blood sugar means HbA1c above 70 mmol/mol."""
+  diabetesMonitoring: DiabetesMonitoringChoices
+  """Incidence per 100,000 residents in different age ranges. The groups overlap and are not directly comparable."""
+  coronaryIncidence: CoronaryIncidenceChoices
   """People forgoing needed medical care or skipping dental care for financial reasons. Four-year survey windows end in the selected year."""
   foregoneServices: ForegoneServicesChoices
   """Deaths per 100,000 in each population. COPD and lung cancer include contributing causes. Poisoning uses the underlying cause only."""
@@ -11002,6 +11588,74 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Shares two years after an upper secondary study certificate. Combined and component outcomes overlap."""
+  certificateDestinations: CertificateDestinationsChoices
+  """Share established in employment or studying two years after an upper secondary diploma. Compare school operators on the same basis."""
+  schoolDestinations: SchoolDestinationsChoices
+  """Pupils in municipal adapted compulsory schools and all adapted upper secondary schools."""
+  adaptedRolls: AdaptedRollsChoices
+  """Teachers with teaching or special education degrees as a percentage of teaching capacity. Qualifications may overlap."""
+  adaptedQualifications: AdaptedQualificationsChoices
+  """Pupils per full-time equivalent teacher. The two school levels have different operator coverage."""
+  adaptedRatio: AdaptedRatioChoices
+  """Full-time equivalent teachers. Compulsory figures cover municipal schools and upper secondary figures cover all operators."""
+  adaptedStaff: AdaptedStaffChoices
+  """Shares of resident pupils attending schools by operator and relationship to the home municipality."""
+  residentOperator: ResidentOperatorChoices
+  """Shares of resident upper secondary pupils in selected combinations of location and school operator."""
+  schoolTravel: SchoolTravelChoices
+  """Pupils grouped by home municipality, aggregated nationally. Some school levels overlap."""
+  residentRolls: ResidentRollsChoices
+  """Programme shares among upper secondary pupils grouped by residence."""
+  residentMix: ResidentMixChoices
+  """Average grade points of upper secondary diploma recipients grouped by residence."""
+  residentGrades: ResidentGradesChoices
+  """Average grade points among upper secondary diploma recipients by programme and operator."""
+  gradePoints: GradePointsChoices
+  """Numbers starting a programme three years earlier and graduating within three years in municipal schools."""
+  municipalGraduates: MunicipalGraduatesChoices
+  """Share moving from an introductory to a national upper secondary programme by reporting basis."""
+  programmeChanges: ProgrammeChangesChoices
+  """Share of introductory programme entrants meeting basic university entry requirements within three years."""
+  introEligibility: IntroEligibilityChoices
+  """Share of introductory programme entrants graduating within three or four years by school operator."""
+  introDiplomas: IntroDiplomasChoices
+  """Share meeting basic university entry requirements within four years in municipal or independent schools."""
+  fourYearAccess: FourYearAccessChoices
+  """Share meeting basic higher education entry requirements within three years, by programme and school operator."""
+  universityAccessBySchool: UniversityAccessBySchoolChoices
+  """Share of upper secondary entrants meeting basic university entry requirements within three or four years by initial programme."""
+  universityAccess: UniversityAccessChoices
+  """Share receiving a diploma or a study certificate within the selected time, by residence."""
+  completionDocuments: CompletionDocumentsChoices
+  """National cohorts grouped by residence at entry. Share graduating within three or four years by initial programme."""
+  graduationTiming: GraduationTimingChoices
+  """Percentage of the pupils at each group of schools taking each programme type."""
+  secondaryMix: SecondaryMixChoices
+  """Shares of pupils by characteristic. The parental education and background groups overlap."""
+  schoolBackground: SchoolBackgroundChoices
+  """Enrolled pupils by school location and operator. The preschool class to year 9 total includes years 1–9."""
+  schoolRolls: SchoolRollsChoices
+  """Employment in full-time equivalents across municipal employers by occupation."""
+  educationWorkload: EducationWorkloadChoices
+  """Monthly paid employees by occupation across municipal employers nationally."""
+  educationEmployees: EducationEmployeesChoices
+  """Teachers with a higher education teaching qualification as a share of teaching capacity. Series ends in 2024."""
+  secondaryDegrees: SecondaryDegreesChoices
+  """Pupils divided by full-time equivalent teachers. This ratio differs from class size."""
+  secondaryClassLoad: SecondaryClassLoadChoices
+  """Full-time equivalent teachers by school location and sector, including the combined total."""
+  teachingCapacity: TeachingCapacityChoices
+  """Share of full-time equivalent teachers with both a teaching licence and the required qualification. Compulsory school covers years 1–9."""
+  teacherEligibility: TeacherEligibilityChoices
+  """Education considered sufficient for the work. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  jobEducationNeeded: JobEducationNeededChoices
+  """Work matching vocational training fully or to a large extent. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  vocationalAlignment: VocationalAlignmentChoices
+  """Any unemployment in the three years since school. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  leaverUnemployment: LeaverUnemploymentChoices
+  """Study as the main activity. Survey by follow-up year. Keep the diploma cohort separate and allow for the 2011 school reform."""
+  leaverStudies: LeaverStudiesChoices
   """Shares by highest education level in each population age group, including unknown levels."""
   educationComposition: EducationCompositionChoices
   """Share of municipal school pupils with a documented special support programme."""
@@ -11770,6 +12424,28 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Student aid in Sweden by type of grant or loan. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingType: StudentFundingTypeChoices
+  """Student aid in Sweden by support type, grant level and age at year end. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingAge: StudentFundingAgeChoices
+  """Student aid in Sweden by type of institution. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  studentFundingSetting: StudentFundingSettingChoices
+  """Transition support by level of education. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingLevel: CareerFundingLevelChoices
+  """Transition support by annual income band in SEK. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingIncome: CareerFundingIncomeChoices
+  """Transition study support by type. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  careerFundingType: CareerFundingTypeChoices
+  """School support in Sweden by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantAge: SchoolGrantAgeChoices
+  """School support in Sweden by type of institution. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantSetting: SchoolGrantSettingChoices
+  """Study grants, supplements and boarding support in Sweden. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  schoolGrantType: SchoolGrantTypeChoices
+  """RG grants for pupils at designated national upper secondary schools by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  nationalSchoolTravel: NationalSchoolTravelChoices
+  """Apprentice compensation by age. Recipients and payments in millions of SEK by calendar year. Use published totals."""
+  apprenticeSupport: ApprenticeSupportChoices
   """Student aid recipients and withdrawals due to unauthorised absence, by school sector and sex. The year ends the school year."""
   aidWithdrawals: AidWithdrawalsChoices
   """Education entry grant by level and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories. The publisher lists two full-time categories separately. Do not combine them."""
@@ -14179,6 +14855,42 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  parliamentaryCandidates(year: Int!): ElectionsParliamentaryCandidatesFacts
+  """Elected members of the Swedish parliament by basis of election."""
+  parliamentSeats(year: Int!): ElectionsParliamentSeatsFacts
+  """Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  turnoutSurvey(year: Int!): ElectionsTurnoutSurveyFacts
+  """First-time voters eligible for the selected election. The election calendars differ."""
+  firstTimeElectorate(year: Int!): ElectionsFirstTimeElectorateFacts
+  """Young elected members. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  parliamentaryCandidatesElected: StatisticalSeries!
+  """Young nominees. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  parliamentaryCandidatesNominated: StatisticalSeries!
+  """All elected members. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsTotal: StatisticalSeries!
+  """Members elected by comparison numbers. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsComparison: StatisticalSeries!
+  """Members elected by preference votes. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsPreference: StatisticalSeries!
+  """Youth turnout margin. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  turnoutSurveyMargin: StatisticalSeries!
+  """Youth turnout estimate. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  turnoutSurveyEstimate: StatisticalSeries!
+  """First-time European Parliament voters. First-time voters eligible for the selected election. The election calendars differ."""
+  firstTimeElectorateEuropean: StatisticalSeries!
+  """First-time parliamentary voters. First-time voters eligible for the selected election. The election calendars differ."""
+  firstTimeElectorateParliament: StatisticalSeries!
+  """Nominated and elected candidates by party, sex and background. Compare each classification separately. Differences from the electorate use percentage points."""
+  candidateProfile: Measure!
+  """Candidates elected on preference votes or comparison numbers by party and sex."""
+  seatBasis: Measure!
+  """Survey estimates of turnout and electorate size, their margins of error and sample counts. Age bands overlap."""
+  sampleTurnout: Measure!
+  """Eligible European Parliament voters by voting rights, sex and age or first-time status. Age ranges overlap."""
+  europeanEligibility: Measure!
+  """Eligible voters by registration, sex and age or first-time status. Age ranges overlap."""
+  parliamentEligibility: Measure!
   """Municipal election turnout by income fifth. The latest election can repeat across years."""
   turnoutGap(year: Int!): TurnoutGapFacts
   """Turnout among voters in the highest income fifth."""
@@ -14248,6 +14960,24 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Young elected members. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  parliamentaryCandidatesElected: Reading!
+  """Young nominees. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  parliamentaryCandidatesNominated: Reading!
+  """All elected members. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsTotal: Reading!
+  """Members elected by comparison numbers. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsComparison: Reading!
+  """Members elected by preference votes. Elected members of the Swedish parliament by basis of election."""
+  parliamentSeatsPreference: Reading!
+  """Youth turnout margin. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  turnoutSurveyMargin: Reading!
+  """Youth turnout estimate. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  turnoutSurveyEstimate: Reading!
+  """First-time European Parliament voters. First-time voters eligible for the selected election. The election calendars differ."""
+  firstTimeElectorateEuropean: Reading!
+  """First-time parliamentary voters. First-time voters eligible for the selected election. The election calendars differ."""
+  firstTimeElectorateParliament: Reading!
   """Turnout among voters in the highest income fifth."""
   turnoutGapHighest: Reading!
   """Turnout among voters in the lowest income fifth."""
@@ -14271,6 +15001,16 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Nominated and elected candidates by party, sex and background. Compare each classification separately. Differences from the electorate use percentage points."""
+  candidateProfile: CandidateProfileChoices
+  """Candidates elected on preference votes or comparison numbers by party and sex."""
+  seatBasis: SeatBasisChoices
+  """Survey estimates of turnout and electorate size, their margins of error and sample counts. Age bands overlap."""
+  sampleTurnout: SampleTurnoutChoices
+  """Eligible European Parliament voters by voting rights, sex and age or first-time status. Age ranges overlap."""
+  europeanEligibility: EuropeanEligibilityChoices
+  """Eligible voters by registration, sex and age or first-time status. Age ranges overlap."""
+  parliamentEligibility: ParliamentEligibilityChoices
   """Eligible voters who voted in the most recent municipal election by income fifth. A reporting year can repeat an election."""
   turnoutByIncome: TurnoutByIncomeChoices
   """Number of elected auditors by level of government."""
@@ -14459,6 +15199,30 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRates(year: Int!): DemographyBirthRatesFacts
+  """Shares of Sweden’s residents in overlapping older age groups at year end."""
+  olderAgeShares(year: Int!): DemographyOlderAgeSharesFacts
+  """Births per thousand women aged 35–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesOlder: StatisticalSeries!
+  """Births per thousand women aged 20–34. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesMiddle: StatisticalSeries!
+  """Births per thousand women aged 15–19. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesYounger: StatisticalSeries!
+  """Births per thousand women aged 15–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesAll: StatisticalSeries!
+  """Residents aged 65 to 79. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  olderAgeSharesYounger: StatisticalSeries!
+  """Residents aged 65 or older. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  olderAgeSharesAllOlder: StatisticalSeries!
+  """Births per thousand women in each age range. The 15–44 range includes all three narrower groups."""
+  maternalAgeRates: Measure!
+  """Shares of the population born in Sweden by the number of parents born abroad."""
+  parentOrigins: Measure!
+  """National shares in selected overlapping age ranges. Use one age range at a time."""
+  ageGroupShares: Measure!
+  """Published national counts by age from the regional indicators. The adult total overlaps the narrower groups."""
+  ageGroupCounts: Measure!
   """Births and deaths during the year."""
   naturalChange(year: Int!): NaturalChangeFacts
   """Year-end numbers at the youngest and oldest ages."""
@@ -14632,6 +15396,18 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Births per thousand women aged 35–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesOlder: Reading!
+  """Births per thousand women aged 20–34. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesMiddle: Reading!
+  """Births per thousand women aged 15–19. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesYounger: Reading!
+  """Births per thousand women aged 15–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  birthRatesAll: Reading!
+  """Residents aged 65 to 79. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  olderAgeSharesYounger: Reading!
+  """Residents aged 65 or older. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  olderAgeSharesAllOlder: Reading!
   """Number of deaths during the year."""
   naturalChangeDeaths: Reading!
   """Number of live births during the year."""
@@ -14691,6 +15467,14 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Births per thousand women in each age range. The 15–44 range includes all three narrower groups."""
+  maternalAgeRates: MaternalAgeRatesChoices
+  """Shares of the population born in Sweden by the number of parents born abroad."""
+  parentOrigins: ParentOriginsChoices
+  """National shares in selected overlapping age ranges. Use one age range at a time."""
+  ageGroupShares: AgeGroupSharesChoices
+  """Published national counts by age from the regional indicators. The adult total overlaps the narrower groups."""
+  ageGroupCounts: AgeGroupCountsChoices
   """Residents outside the working age interval divided by those inside it. The working age interval differs by horizon."""
   projectedDependency: ProjectedDependencyChoices
   """Share of projected residents within each age group at the horizon, by base year. Age groups overlap."""
@@ -16502,6 +17286,34 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  medicineBurden(year: Int!): ElderCareMedicineBurdenFacts
+  """Share receiving home help in ordinary housing within each age group."""
+  homeHelpCoverage(year: Int!): ElderCareHomeHelpCoverageFacts
+  """Three or more psychotropic medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  medicineBurdenPsychotropic: StatisticalSeries!
+  """Ten or more medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  medicineBurdenMultiple: StatisticalSeries!
+  """Home help at age 80 and above. Share receiving home help in ordinary housing within each age group."""
+  homeHelpCoverageOlder: StatisticalSeries!
+  """Home help at ages 65–79. Share receiving home help in ordinary housing within each age group."""
+  homeHelpCoverageYounger: StatisticalSeries!
+  """Shares reporting overall satisfaction or severe anxiety in residential care by operator."""
+  residentialExperience: Measure!
+  """Care staff and nurses per place in special housing on weekdays and holidays through 2023."""
+  residentialStaffing: Measure!
+  """Compliance with basic hygiene and dress rules in special housing for older people through 2023."""
+  residentialHygiene: Measure!
+  """Share of residents aged 75 and over in special housing with the selected medication pattern. Groups overlap."""
+  residentialMedicines: Measure!
+  """Share of home help units with a current procedure for the selected care situation."""
+  homeHelpProcedures: Measure!
+  """Share of home help recipients aged 65 and over by operator in ordinary housing."""
+  homeHelpProvision: Measure!
+  """Recipients in ordinary housing by age, including the combined total from age 65."""
+  homeHelpRecipients: Measure!
+  """Share of residents in each age group receiving home help in ordinary housing. Ages 65 and over include both age bands."""
+  homeHelpReach: Measure!
   """Share of home help recipients aged 75 or older."""
   medicinesAtHome(year: Int!): MedicinesAtHomeFacts
   """Elder care spending per resident."""
@@ -16631,6 +17443,14 @@ type SwedishElderCare {
 }
 
 type SwedishElderCareYear {
+  """Three or more psychotropic medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  medicineBurdenPsychotropic: Reading!
+  """Ten or more medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  medicineBurdenMultiple: Reading!
+  """Home help at age 80 and above. Share receiving home help in ordinary housing within each age group."""
+  homeHelpCoverageOlder: Reading!
+  """Home help at ages 65–79. Share receiving home help in ordinary housing within each age group."""
+  homeHelpCoverageYounger: Reading!
   """Three or more psychotropics. Share of home help recipients aged 75 or older."""
   medicinesAtHomePsychotropics: Reading!
   """Ten or more medicines. Share of home help recipients aged 75 or older."""
@@ -16676,6 +17496,22 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Shares reporting overall satisfaction or severe anxiety in residential care by operator."""
+  residentialExperience: ResidentialExperienceChoices
+  """Care staff and nurses per place in special housing on weekdays and holidays through 2023."""
+  residentialStaffing: ResidentialStaffingChoices
+  """Compliance with basic hygiene and dress rules in special housing for older people through 2023."""
+  residentialHygiene: ResidentialHygieneChoices
+  """Share of residents aged 75 and over in special housing with the selected medication pattern. Groups overlap."""
+  residentialMedicines: ResidentialMedicinesChoices
+  """Share of home help units with a current procedure for the selected care situation."""
+  homeHelpProcedures: HomeHelpProceduresChoices
+  """Share of home help recipients aged 65 and over by operator in ordinary housing."""
+  homeHelpProvision: HomeHelpProvisionChoices
+  """Recipients in ordinary housing by age, including the combined total from age 65."""
+  homeHelpRecipients: HomeHelpRecipientsChoices
+  """Share of residents in each age group receiving home help in ordinary housing. Ages 65 and over include both age bands."""
+  homeHelpReach: HomeHelpReachChoices
   """Overall satisfaction and severe anxiety reported by older people receiving home help by operator type."""
   homeHelpOperators: HomeHelpOperatorsChoices
   """Share of people aged 75 or older receiving home help with each medication pattern. Groups overlap."""
@@ -16830,6 +17666,14 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  innovationSpending(year: Int!): BusinessInnovationSpendingFacts
+  """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  innovationSpendingLater: StatisticalSeries!
+  """In-house research in the 2020–2022 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  innovationSpendingEarlier: StatisticalSeries!
+  """Expenditure by cost, industry and enterprise size in millions of SEK with published uncertainty. Each three-year survey is indexed by its last year. Industry coverage changes between surveys."""
+  innovationCosts: Measure!
   """Business satisfaction index by public service."""
   businessServiceRatings(year: Int!): BusinessServiceRatingsFacts
   """Food inspections. Business satisfaction index by public service."""
@@ -16919,6 +17763,10 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  innovationSpendingLater: Reading!
+  """In-house research in the 2020–2022 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  innovationSpendingEarlier: Reading!
   """Food inspections. Business satisfaction index by public service."""
   businessServiceRatingsInspections: Reading!
   """Building permits. Business satisfaction index by public service."""
@@ -16952,6 +17800,8 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Expenditure by cost, industry and enterprise size in millions of SEK with published uncertainty. Each three-year survey is indexed by its last year. Industry coverage changes between surveys."""
+  innovationCosts: InnovationCostsChoices
   """Business satisfaction index by aspect of service delivery."""
   authorityExperience: AuthorityExperienceChoices
   """Business satisfaction index by service area, including permits, inspections and procurement."""
@@ -17671,6 +18521,38 @@ type ElectricityMarketPrices {
 }
 
 type SwedishHospitalCare {
+  """Patient survey three months after stroke."""
+  strokeFollowUp(year: Int!): HospitalCareStrokeFollowUpFacts
+  """Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  colonSurgery(year: Int!): HospitalCareColonSurgeryFacts
+  """Respondents who consider waiting times reasonable by type of care."""
+  careAccessSurvey(year: Int!): HospitalCareAccessSurveyFacts
+  """Support needs fully met. Patient survey three months after stroke."""
+  strokeFollowUpSupport: StatisticalSeries!
+  """Satisfied with rehabilitation. Patient survey three months after stroke."""
+  strokeFollowUpRehabilitation: StatisticalSeries!
+  """Survival after emergency surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  colonSurgeryEmergency: StatisticalSeries!
+  """Survival after planned surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  colonSurgeryPlanned: StatisticalSeries!
+  """Reasonable primary care waiting time. Respondents who consider waiting times reasonable by type of care."""
+  careAccessSurveyPrimary: StatisticalSeries!
+  """Reasonable hospital waiting time. Respondents who consider waiting times reasonable by type of care."""
+  careAccessSurveyHospital: StatisticalSeries!
+  """Share reporting satisfaction with rehabilitation or that needs for help and support were fully met at three months."""
+  strokeRecovery: Measure!
+  """Share alive 30 days after emergency or planned colon cancer surgery. The two patient populations differ."""
+  colonSurvival: Measure!
+  """Share of newly diagnosed cases offered a contact nurse by diagnosis."""
+  cancerNurseOffers: Measure!
+  """Share of eligible cancer cases discussed by a multidisciplinary team. Eligibility and timing depend on the diagnosis."""
+  tumourBoards: Measure!
+  """Overcrowding in somatic inpatient care per 100 available beds. Patients in spaces that do not meet bed requirements count towards this measure."""
+  hospitalCapacityPressure: Measure!
+  """Respondents with access to needed care or who consider waiting times reasonable. These are survey responses rather than measured waiting times."""
+  reportedCareAccess: Measure!
+  """Shares reporting confidence in the healthcare system, hospitals and care on equal terms. Based on survey responses."""
+  confidenceInCare: Measure!
   """Admission and recovery after stroke."""
   strokeOutcomes(year: Int!): StrokeOutcomesFacts
   """Use of available hospital beds."""
@@ -17794,6 +18676,18 @@ type SwedishHospitalCare {
 }
 
 type SwedishHospitalCareYear {
+  """Support needs fully met. Patient survey three months after stroke."""
+  strokeFollowUpSupport: Reading!
+  """Satisfied with rehabilitation. Patient survey three months after stroke."""
+  strokeFollowUpRehabilitation: Reading!
+  """Survival after emergency surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  colonSurgeryEmergency: Reading!
+  """Survival after planned surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  colonSurgeryPlanned: Reading!
+  """Reasonable primary care waiting time. Respondents who consider waiting times reasonable by type of care."""
+  careAccessSurveyPrimary: Reading!
+  """Reasonable hospital waiting time. Respondents who consider waiting times reasonable by type of care."""
+  careAccessSurveyHospital: Reading!
   """Share dependent in daily activities or dead 90 days after stroke."""
   strokeOutcomesDependentOrDead: Reading!
   """Stroke patients admitted directly to stroke or intensive care units."""
@@ -17837,6 +18731,20 @@ type SwedishHospitalCareYear {
 }
 
 input SwedishHospitalCareSelection {
+  """Share reporting satisfaction with rehabilitation or that needs for help and support were fully met at three months."""
+  strokeRecovery: StrokeRecoveryChoices
+  """Share alive 30 days after emergency or planned colon cancer surgery. The two patient populations differ."""
+  colonSurvival: ColonSurvivalChoices
+  """Share of newly diagnosed cases offered a contact nurse by diagnosis."""
+  cancerNurseOffers: CancerNurseOffersChoices
+  """Share of eligible cancer cases discussed by a multidisciplinary team. Eligibility and timing depend on the diagnosis."""
+  tumourBoards: TumourBoardsChoices
+  """Overcrowding in somatic inpatient care per 100 available beds. Patients in spaces that do not meet bed requirements count towards this measure."""
+  hospitalCapacityPressure: HospitalCapacityPressureChoices
+  """Respondents with access to needed care or who consider waiting times reasonable. These are survey responses rather than measured waiting times."""
+  reportedCareAccess: ReportedCareAccessChoices
+  """Shares reporting confidence in the healthcare system, hospitals and care on equal terms. Based on survey responses."""
+  confidenceInCare: ConfidenceInCareChoices
   """Percentage use of the WHO safe surgery checklist."""
   surgeryChecklist: SurgeryChecklistChoices
   """Direct admission to a stroke unit or intensive care and dependency in daily activities or death at 90 days."""
@@ -18595,6 +19503,8 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """National municipal costs per resident. Broad service categories include several detailed activities."""
+  businessServiceCosts: Measure!
   """Monthly paid municipal employees."""
   staffHours(year: Int!): StaffHoursFacts
   """Sickness absence among municipal employees."""
@@ -18787,6 +19697,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """National municipal costs per resident. Broad service categories include several detailed activities."""
+  businessServiceCosts: BusinessServiceCostsChoices
   """Percentage of sickness absence lasting more than 59 days."""
   longSickness: LongSicknessChoices
   """Sickness absence as a percentage of regular working time by employee age."""
@@ -20494,6 +21406,22 @@ input SwedishSocialConditionsSelection {
 }
 
 type SwedishMigration {
+  """Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlaces(year: Int!): MigrationReceptionPlacesFacts
+  """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesTotal: StatisticalSeries!
+  """Other reception accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesOther: StatisticalSeries!
+  """Self-arranged accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesOwn: StatisticalSeries!
+  """Agency accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesAgency: StatisticalSeries!
+  """All people received after obtaining residence permits and the subset received by assignment."""
+  settlementRoute: Measure!
+  """Children and young people received by municipalities after obtaining residence permits, by age."""
+  youngArrivals: Measure!
+  """People registered in the reception system at year end by type of accommodation, including the published total. The listed categories do not exhaust that total."""
+  receptionHousing: Measure!
   """People in need of protection and their relatives aged 20–64. Groups can overlap."""
   refugeeParticipation(year: Int!): RefugeeParticipationFacts
   """Share of leavers 90 days after leaving introduction programmes."""
@@ -20573,6 +21501,14 @@ type SwedishMigration {
 }
 
 type SwedishMigrationYear {
+  """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesTotal: Reading!
+  """Other reception accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesOther: Reading!
+  """Self-arranged accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesOwn: Reading!
+  """Agency accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  receptionPlacesAgency: Reading!
   """Share studying. People in need of protection and their relatives aged 20–64. Groups can overlap."""
   refugeeParticipationStudying: Reading!
   """Share working. People in need of protection and their relatives aged 20–64. Groups can overlap."""
@@ -20602,6 +21538,12 @@ type SwedishMigrationYear {
 }
 
 input SwedishMigrationSelection {
+  """All people received after obtaining residence permits and the subset received by assignment."""
+  settlementRoute: SettlementRouteChoices
+  """Children and young people received by municipalities after obtaining residence permits, by age."""
+  youngArrivals: YoungArrivalsChoices
+  """People registered in the reception system at year end by type of accommodation, including the published total. The listed categories do not exhaust that total."""
+  receptionHousing: ReceptionHousingChoices
   """Length of residence in Sweden among people in need of protection and relatives. Duration groups overlap."""
   refugeeResidence: RefugeeResidenceChoices
   """Educational attainment of people in need of protection and their relatives."""
@@ -21014,6 +21956,24 @@ type ProtectedAreaShares {
 }
 
 type SwedishMarineWildlife {
+  """National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  seabedSurvey(year: Int!): MarineWildlifeSeabedSurveyFacts
+  """Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  porpoiseSurvey(year: Int!): MarineWildlifePorpoiseSurveyFacts
+  """Different scientific names detected. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  seabedSurveyNames: StatisticalSeries!
+  """Samples with records. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  seabedSurveySamples: StatisticalSeries!
+  """Positive observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  porpoiseSurveyDetections: StatisticalSeries!
+  """Recorded observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  porpoiseSurveyRecords: StatisticalSeries!
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  seabedRecords: Measure!
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  planktonRecords: Measure!
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  marineMammalRecords: Measure!
   """Records by year found in Swedish waters. Porpoises are included in cetaceans. Counts depend on sampling."""
   examinations(year: Int!): MarineExaminations
   """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
@@ -21027,6 +21987,14 @@ type SwedishMarineWildlife {
 }
 
 type SwedishMarineWildlifeYear {
+  """Different scientific names detected. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  seabedSurveyNames: Reading!
+  """Samples with records. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  seabedSurveySamples: Reading!
+  """Positive observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  porpoiseSurveyDetections: Reading!
+  """Recorded observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  porpoiseSurveyRecords: Reading!
   """Harbour porpoise examination records by year found. These are a subset of cetacean records."""
   porpoiseRecords: Reading!
   """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
@@ -21036,6 +22004,12 @@ type SwedishMarineWildlifeYear {
 }
 
 input SwedishMarineWildlifeSelection {
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  seabedRecords: SeabedRecordsChoices
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  planktonRecords: PlanktonRecordsChoices
+  """Samples with records, records including explicit absences, positive records or distinct scientific names detected. Select All or filter detections by scientific name. These counts depend on sampling effort and can include repeat observations."""
+  marineMammalRecords: MarineMammalRecordsChoices
   """Records by year found in 2020–2025. All includes every recorded origin within that animal group. Blank combinations have no records in the sample. Sampling varies, so counts cannot estimate abundance or mortality."""
   mammalExaminations: MammalExaminationsChoices
 }
@@ -24492,6 +25466,14 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  researchBudget(year: Int!): ResearchAndDevelopmentResearchBudgetFacts
+  """Defence and contingency research. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  researchBudgetResearch: StatisticalSeries!
+  """Defence and contingency budget. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  researchBudgetTotal: StatisticalSeries!
+  """Budget appropriations and estimated research and development allocations by expenditure area, in millions of SEK."""
+  budgetResearch: Measure!
   """Dated patent documents by publication year, including published documents with missing archive copies."""
   patentDocuments(year: Int!): PatentDocumentsFacts
   """Translations of European patents. Dated patent documents by publication year, including published documents with missing archive copies."""
@@ -24623,6 +25605,10 @@ type SwedishResearchAndDevelopment {
 }
 
 type SwedishResearchAndDevelopmentYear {
+  """Defence and contingency research. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  researchBudgetResearch: Reading!
+  """Defence and contingency budget. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  researchBudgetTotal: Reading!
   """Translations of European patents. Dated patent documents by publication year, including published documents with missing archive copies."""
   patentDocumentsTranslations: Reading!
   """Patent specifications in the modern national series. Dated patent documents by publication year, including published documents with missing archive copies."""
@@ -24666,6 +25652,8 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Budget appropriations and estimated research and development allocations by expenditure area, in millions of SEK."""
+  budgetResearch: BudgetResearchChoices
   """Dated documents by publication year. Applications use public availability dates. Corrections and translations are separate publications. Gaps need not mean zero."""
   patentPublications: PatentPublicationsChoices
   """Internal business research personnel with doctoral degrees by industry and sex."""
@@ -25242,6 +26230,8 @@ type ResearchExpenditure {
 }
 
 type SwedishEducationFinance {
+  """Costs, revenues and net costs per resident across schools and early education. The education total includes individual services."""
+  educationServices: Measure!
   """Operating costs per pupil in municipal grades 1–9."""
   pupilCosts(year: Int!): PupilCostFacts
   """Municipal meal cost per pupil in grades 1–9."""
@@ -25316,6 +26306,8 @@ type SwedishEducationFinanceYear {
 }
 
 input SwedishEducationFinanceSelection {
+  """Costs, revenues and net costs per resident across schools and early education. The education total includes individual services."""
+  educationServices: EducationServicesChoices
   """Municipal net costs per resident by stage. The combined stage includes preschool class."""
   schoolNetSpending: SchoolNetSpendingChoices
   """Home municipality spending by stage per pupil or per resident."""
@@ -28176,6 +29168,38 @@ type OccupationalHealthSurvey {
 }
 
 type SwedishSchoolLife {
+  """Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  schoolSymptoms(year: Int!): SchoolLifeSchoolSymptomsFacts
+  """Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  bullyingFrequency(year: Int!): SchoolLifeBullyingFrequencyFacts
+  """Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  onlineContact(year: Int!): SchoolLifeOnlineContactFacts
+  """Boys reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  schoolSymptomsBoys: StatisticalSeries!
+  """Girls reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  schoolSymptomsGirls: StatisticalSeries!
+  """Boys reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  bullyingFrequencyBoys: StatisticalSeries!
+  """Girls reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  bullyingFrequencyGirls: StatisticalSeries!
+  """Boys in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  onlineContactBoys: StatisticalSeries!
+  """Girls in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  onlineContactGirls: StatisticalSeries!
+  """Share by product and number of days used. Distinguish lifetime use from the previous 30 days. Survey waves indexed by final school year."""
+  pupilTobacco: Measure!
+  """Self-reported symptoms in the last six months by age and sex. Survey percentages by ending school year."""
+  complaintFrequency: Measure!
+  """Frequency of taking medicine in the past month by complaint. Self-reported percentages by ending school year."""
+  pupilMedication: Measure!
+  """Pupils aged 11, 13 and 15 with at least two symptoms more than once a week. Shares and confidence limits by perceived family finances."""
+  symptomsByFinances: Measure!
+  """Pupils reporting each experience by frequency, age and sex. Survey waves indexed by final school year. Some questions were added later."""
+  bullyingExperiences: Measure!
+  """Agreement that talking online is easier than face to face by subject. Percent of pupils in 2017–2018."""
+  sharingOnline: Measure!
+  """Frequency of online contact by relationship. Percent of pupils in the 2017–2018 survey."""
+  contactFrequency: Measure!
   """Children reporting on habits, employment and absence. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
   youthHabits: Measure!
   """Children reporting on school stress. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
@@ -28345,6 +29369,18 @@ type SwedishSchoolLife {
 }
 
 type SwedishSchoolLifeYear {
+  """Boys reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  schoolSymptomsBoys: Reading!
+  """Girls reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  schoolSymptomsGirls: Reading!
+  """Boys reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  bullyingFrequencyBoys: Reading!
+  """Girls reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  bullyingFrequencyGirls: Reading!
+  """Boys in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  onlineContactBoys: Reading!
+  """Girls in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  onlineContactGirls: Reading!
   """Boys aged 15 who strongly agree that they can discuss problems with family."""
   familyTrustBoys: Reading!
   """Girls aged 15 who strongly agree that they can discuss problems with family."""
@@ -28392,6 +29428,20 @@ type SwedishSchoolLifeYear {
 }
 
 input SwedishSchoolLifeSelection {
+  """Share by product and number of days used. Distinguish lifetime use from the previous 30 days. Survey waves indexed by final school year."""
+  pupilTobacco: PupilTobaccoChoices
+  """Self-reported symptoms in the last six months by age and sex. Survey percentages by ending school year."""
+  complaintFrequency: ComplaintFrequencyChoices
+  """Frequency of taking medicine in the past month by complaint. Self-reported percentages by ending school year."""
+  pupilMedication: PupilMedicationChoices
+  """Pupils aged 11, 13 and 15 with at least two symptoms more than once a week. Shares and confidence limits by perceived family finances."""
+  symptomsByFinances: SymptomsByFinancesChoices
+  """Pupils reporting each experience by frequency, age and sex. Survey waves indexed by final school year. Some questions were added later."""
+  bullyingExperiences: BullyingExperiencesChoices
+  """Agreement that talking online is easier than face to face by subject. Percent of pupils in 2017–2018."""
+  sharingOnline: SharingOnlineChoices
+  """Frequency of online contact by relationship. Percent of pupils in the 2017–2018 survey."""
+  contactFrequency: ContactFrequencyChoices
   """Children reporting on habits, employment and absence. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
   youthHabits: YouthHabitsChoices
   """Children reporting on school stress. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
@@ -39940,4 +40990,970 @@ type ForestLandFacts {
   productive: AnnualFact!
   """Unproductive forest. Forest area in thousands of hectares under the detailed forest classification."""
   unproductive: AnnualFact!
+}
+
+"""Choose exact labels from marineMammalRecords.classifications. Omit a choice to browse."""
+input MarineMammalRecordsChoices {
+  programme: String
+  statistic: String
+  taxon: String
+}
+
+"""Choose exact labels from planktonRecords.classifications. Omit a choice to browse."""
+input PlanktonRecordsChoices {
+  programme: String
+  statistic: String
+  taxon: String
+}
+
+"""Choose exact labels from seabedRecords.classifications. Omit a choice to browse."""
+input SeabedRecordsChoices {
+  programme: String
+  statistic: String
+  taxon: String
+}
+
+"""Choose exact labels from batteryCollection.classifications. Omit a choice to browse."""
+input BatteryCollectionChoices {
+  battery: String
+  flow: String
+}
+
+"""Choose exact labels from batteryTreatment.classifications. Omit a choice to browse."""
+input BatteryTreatmentChoices {
+  treatment: String
+  battery: String
+}
+
+"""Choose exact labels from packagingFlows.classifications. Omit a choice to browse."""
+input PackagingFlowsChoices {
+  material: String
+  statistic: String
+}
+
+"""Choose exact labels from equipmentCollection.classifications. Omit a choice to browse."""
+input EquipmentCollectionChoices {
+  classification: String
+  use: String
+  product: String
+  flow: String
+}
+
+"""Choose exact labels from equipmentTreatment.classifications. Omit a choice to browse."""
+input EquipmentTreatmentChoices {
+  classification: String
+  treatment: String
+  product: String
+}
+
+"""Choose exact labels from regionalSustainability.classifications. Omit a choice to browse."""
+input RegionalSustainabilityChoices {
+  indicator: String
+}
+
+"""Choose exact labels from parliamentEligibility.classifications. Omit a choice to browse."""
+input ParliamentEligibilityChoices {
+  residence: String
+  sex: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanEligibility.classifications. Omit a choice to browse."""
+input EuropeanEligibilityChoices {
+  eligibility: String
+  sex: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from sampleTurnout.classifications. Omit a choice to browse."""
+input SampleTurnoutChoices {
+  election: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from seatBasis.classifications. Omit a choice to browse."""
+input SeatBasisChoices {
+  party: String
+  sex: String
+  basis: String
+}
+
+"""Choose exact labels from candidateProfile.classifications. Omit a choice to browse."""
+input CandidateProfileChoices {
+  sex: String
+  party: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from budgetResearch.classifications. Omit a choice to browse."""
+input BudgetResearchChoices {
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationCosts.classifications. Omit a choice to browse."""
+input InnovationCostsChoices {
+  survey: String
+  cost: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from leaverStudies.classifications. Omit a choice to browse."""
+input LeaverStudiesChoices {
+  cohort: String
+  programme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from leaverUnemployment.classifications. Omit a choice to browse."""
+input LeaverUnemploymentChoices {
+  cohort: String
+  programme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalAlignment.classifications. Omit a choice to browse."""
+input VocationalAlignmentChoices {
+  cohort: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobEducationNeeded.classifications. Omit a choice to browse."""
+input JobEducationNeededChoices {
+  cohort: String
+  programme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from teacherEligibility.classifications. Omit a choice to browse."""
+input TeacherEligibilityChoices {
+  level: String
+  operator: String
+}
+
+"""Choose exact labels from teachingCapacity.classifications. Omit a choice to browse."""
+input TeachingCapacityChoices {
+  level: String
+  operator: String
+}
+
+"""Choose exact labels from secondaryClassLoad.classifications. Omit a choice to browse."""
+input SecondaryClassLoadChoices {
+  operator: String
+}
+
+"""Choose exact labels from secondaryDegrees.classifications. Omit a choice to browse."""
+input SecondaryDegreesChoices {
+  operator: String
+}
+
+"""Choose exact labels from educationEmployees.classifications. Omit a choice to browse."""
+input EducationEmployeesChoices {
+  role: String
+}
+
+"""Choose exact labels from educationWorkload.classifications. Omit a choice to browse."""
+input EducationWorkloadChoices {
+  role: String
+}
+
+"""Choose exact labels from schoolRolls.classifications. Omit a choice to browse."""
+input SchoolRollsChoices {
+  level: String
+  operator: String
+  sex: String
+}
+
+"""Choose exact labels from schoolBackground.classifications. Omit a choice to browse."""
+input SchoolBackgroundChoices {
+  level: String
+  operator: String
+  characteristic: String
+}
+
+"""Choose exact labels from secondaryMix.classifications. Omit a choice to browse."""
+input SecondaryMixChoices {
+  operator: String
+  programme: String
+}
+
+"""Choose exact labels from graduationTiming.classifications. Omit a choice to browse."""
+input GraduationTimingChoices {
+  years: String
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from completionDocuments.classifications. Omit a choice to browse."""
+input CompletionDocumentsChoices {
+  years: String
+  sex: String
+}
+
+"""Choose exact labels from universityAccess.classifications. Omit a choice to browse."""
+input UniversityAccessChoices {
+  years: String
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from universityAccessBySchool.classifications. Omit a choice to browse."""
+input UniversityAccessBySchoolChoices {
+  operator: String
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from fourYearAccess.classifications. Omit a choice to browse."""
+input FourYearAccessChoices {
+  operator: String
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from introDiplomas.classifications. Omit a choice to browse."""
+input IntroDiplomasChoices {
+  years: String
+  operator: String
+  sex: String
+}
+
+"""Choose exact labels from introEligibility.classifications. Omit a choice to browse."""
+input IntroEligibilityChoices {
+  operator: String
+  sex: String
+}
+
+"""Choose exact labels from programmeChanges.classifications. Omit a choice to browse."""
+input ProgrammeChangesChoices {
+  basis: String
+}
+
+"""Choose exact labels from municipalGraduates.classifications. Omit a choice to browse."""
+input MunicipalGraduatesChoices {
+  programme: String
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from gradePoints.classifications. Omit a choice to browse."""
+input GradePointsChoices {
+  programme: String
+  operator: String
+  sex: String
+}
+
+"""Choose exact labels from residentGrades.classifications. Omit a choice to browse."""
+input ResidentGradesChoices {
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from residentMix.classifications. Omit a choice to browse."""
+input ResidentMixChoices {
+  programme: String
+  sex: String
+}
+
+"""Choose exact labels from residentRolls.classifications. Omit a choice to browse."""
+input ResidentRollsChoices {
+  level: String
+  sex: String
+}
+
+"""Choose exact labels from schoolTravel.classifications. Omit a choice to browse."""
+input SchoolTravelChoices {
+  destination: String
+}
+
+"""Choose exact labels from residentOperator.classifications. Omit a choice to browse."""
+input ResidentOperatorChoices {
+  operator: String
+  sex: String
+}
+
+"""Choose exact labels from adaptedStaff.classifications. Omit a choice to browse."""
+input AdaptedStaffChoices {
+  level: String
+}
+
+"""Choose exact labels from adaptedRatio.classifications. Omit a choice to browse."""
+input AdaptedRatioChoices {
+  level: String
+}
+
+"""Choose exact labels from adaptedQualifications.classifications. Omit a choice to browse."""
+input AdaptedQualificationsChoices {
+  level: String
+  qualification: String
+}
+
+"""Choose exact labels from adaptedRolls.classifications. Omit a choice to browse."""
+input AdaptedRollsChoices {
+  level: String
+  sex: String
+}
+
+"""Choose exact labels from schoolDestinations.classifications. Omit a choice to browse."""
+input SchoolDestinationsChoices {
+  basis: String
+  sex: String
+}
+
+"""Choose exact labels from certificateDestinations.classifications. Omit a choice to browse."""
+input CertificateDestinationsChoices {
+  destination: String
+  sex: String
+}
+
+"""Choose exact labels from apprenticeSupport.classifications. Omit a choice to browse."""
+input ApprenticeSupportChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nationalSchoolTravel.classifications. Omit a choice to browse."""
+input NationalSchoolTravelChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolGrantType.classifications. Omit a choice to browse."""
+input SchoolGrantTypeChoices {
+  grant: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolGrantSetting.classifications. Omit a choice to browse."""
+input SchoolGrantSettingChoices {
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolGrantAge.classifications. Omit a choice to browse."""
+input SchoolGrantAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from careerFundingType.classifications. Omit a choice to browse."""
+input CareerFundingTypeChoices {
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from careerFundingIncome.classifications. Omit a choice to browse."""
+input CareerFundingIncomeChoices {
+  support: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from careerFundingLevel.classifications. Omit a choice to browse."""
+input CareerFundingLevelChoices {
+  support: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentFundingSetting.classifications. Omit a choice to browse."""
+input StudentFundingSettingChoices {
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentFundingAge.classifications. Omit a choice to browse."""
+input StudentFundingAgeChoices {
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentFundingType.classifications. Omit a choice to browse."""
+input StudentFundingTypeChoices {
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from contactFrequency.classifications. Omit a choice to browse."""
+input ContactFrequencyChoices {
+  relationship: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from sharingOnline.classifications. Omit a choice to browse."""
+input SharingOnlineChoices {
+  subject: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from bullyingExperiences.classifications. Omit a choice to browse."""
+input BullyingExperiencesChoices {
+  experience: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from symptomsByFinances.classifications. Omit a choice to browse."""
+input SymptomsByFinancesChoices {
+  finances: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilMedication.classifications. Omit a choice to browse."""
+input PupilMedicationChoices {
+  complaint: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from complaintFrequency.classifications. Omit a choice to browse."""
+input ComplaintFrequencyChoices {
+  complaint: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilTobacco.classifications. Omit a choice to browse."""
+input PupilTobaccoChoices {
+  product: String
+  days: String
+  period: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from homeHelpReach.classifications. Omit a choice to browse."""
+input HomeHelpReachChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from homeHelpRecipients.classifications. Omit a choice to browse."""
+input HomeHelpRecipientsChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from homeHelpProvision.classifications. Omit a choice to browse."""
+input HomeHelpProvisionChoices {
+  operator: String
+}
+
+"""Choose exact labels from homeHelpProcedures.classifications. Omit a choice to browse."""
+input HomeHelpProceduresChoices {
+  procedure: String
+}
+
+"""Choose exact labels from residentialMedicines.classifications. Omit a choice to browse."""
+input ResidentialMedicinesChoices {
+  treatment: String
+  sex: String
+}
+
+"""Choose exact labels from residentialHygiene.classifications. Omit a choice to browse."""
+input ResidentialHygieneChoices {
+  rule: String
+}
+
+"""Choose exact labels from residentialStaffing.classifications. Omit a choice to browse."""
+input ResidentialStaffingChoices {
+  day: String
+  role: String
+}
+
+"""Choose exact labels from residentialExperience.classifications. Omit a choice to browse."""
+input ResidentialExperienceChoices {
+  operator: String
+  indicator: String
+}
+
+"""Choose exact labels from ageGroupCounts.classifications. Omit a choice to browse."""
+input AgeGroupCountsChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from ageGroupShares.classifications. Omit a choice to browse."""
+input AgeGroupSharesChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from parentOrigins.classifications. Omit a choice to browse."""
+input ParentOriginsChoices {
+  parents: String
+  sex: String
+}
+
+"""Choose exact labels from maternalAgeRates.classifications. Omit a choice to browse."""
+input MaternalAgeRatesChoices {
+  age: String
+}
+
+"""Choose exact labels from receptionHousing.classifications. Omit a choice to browse."""
+input ReceptionHousingChoices {
+  accommodation: String
+  sex: String
+}
+
+"""Choose exact labels from youngArrivals.classifications. Omit a choice to browse."""
+input YoungArrivalsChoices {
+  age: String
+}
+
+"""Choose exact labels from settlementRoute.classifications. Omit a choice to browse."""
+input SettlementRouteChoices {
+  route: String
+  sex: String
+}
+
+"""Choose exact labels from localEnergyIntensity.classifications. Omit a choice to browse."""
+input LocalEnergyIntensityChoices {
+  flow: String
+}
+
+"""Choose exact labels from districtOutput.classifications. Omit a choice to browse."""
+input DistrictOutputChoices {
+  source: String
+}
+
+"""Choose exact labels from customerInterruptions.classifications. Omit a choice to browse."""
+input CustomerInterruptionsChoices {
+  statistic: String
+}
+
+"""Choose exact labels from businessServiceCosts.classifications. Omit a choice to browse."""
+input BusinessServiceCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from localAccounts.classifications. Omit a choice to browse."""
+input LocalAccountsChoices {
+  item: String
+}
+
+"""Choose exact labels from localCapital.classifications. Omit a choice to browse."""
+input LocalCapitalChoices {
+  item: String
+}
+
+"""Choose exact labels from localInvestmentRatios.classifications. Omit a choice to browse."""
+input LocalInvestmentRatiosChoices {
+  item: String
+}
+
+"""Choose exact labels from educationServices.classifications. Omit a choice to browse."""
+input EducationServicesChoices {
+  service: String
+}
+
+"""Choose exact labels from coronaryIncidence.classifications. Omit a choice to browse."""
+input CoronaryIncidenceChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from diabetesMonitoring.classifications. Omit a choice to browse."""
+input DiabetesMonitoringChoices {
+  indicator: String
+  setting: String
+}
+
+"""Choose exact labels from diabetesPressure.classifications. Omit a choice to browse."""
+input DiabetesPressureChoices {
+  population: String
+}
+
+"""Choose exact labels from asthmaFollowUp.classifications. Omit a choice to browse."""
+input AsthmaFollowUpChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from lastWeekAssessments.classifications. Omit a choice to browse."""
+input LastWeekAssessmentsChoices {
+  assessment: String
+  sex: String
+}
+
+"""Choose exact labels from palliativePrescriptions.classifications. Omit a choice to browse."""
+input PalliativePrescriptionsChoices {
+  treatment: String
+  sex: String
+}
+
+"""Choose exact labels from confidenceInCare.classifications. Omit a choice to browse."""
+input ConfidenceInCareChoices {
+  question: String
+  sex: String
+}
+
+"""Choose exact labels from reportedCareAccess.classifications. Omit a choice to browse."""
+input ReportedCareAccessChoices {
+  question: String
+  sex: String
+}
+
+"""Choose exact labels from hospitalCapacityPressure.classifications. Omit a choice to browse."""
+input HospitalCapacityPressureChoices {
+  setting: String
+}
+
+"""Choose exact labels from tumourBoards.classifications. Omit a choice to browse."""
+input TumourBoardsChoices {
+  diagnosis: String
+}
+
+"""Choose exact labels from cancerNurseOffers.classifications. Omit a choice to browse."""
+input CancerNurseOffersChoices {
+  diagnosis: String
+}
+
+"""Choose exact labels from colonSurvival.classifications. Omit a choice to browse."""
+input ColonSurvivalChoices {
+  surgery: String
+}
+
+"""Choose exact labels from strokeRecovery.classifications. Omit a choice to browse."""
+input StrokeRecoveryChoices {
+  indicator: String
+}
+
+type MarineWildlifePorpoiseSurveyFacts {
+  """Recorded observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  records: AnnualFact!
+  """Positive observations. Harbour porpoise monitoring, including explicit absences. A detection is a positive record and the same animal can recur."""
+  detections: AnnualFact!
+}
+
+type MarineWildlifeSeabedSurveyFacts {
+  """Samples with records. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  samples: AnnualFact!
+  """Different scientific names detected. National monitoring of soft bottom fauna. Names can include higher taxa. Coverage varies with sampling effort."""
+  names: AnnualFact!
+}
+
+type EnvironmentBatteryFlowsFacts {
+  """Alkaline batteries sold. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  sold: AnnualFact!
+  """Alkaline batteries collected. Portable alkaline batteries in tonnes. Sales and returns relate to different product cohorts."""
+  collected: AnnualFact!
+}
+
+type EnvironmentEquipmentFlowsFacts {
+  """Screens sold. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  sold: AnnualFact!
+  """Screens collected. Consumer screens and monitors in tonnes under the classification introduced in 2019."""
+  collected: AnnualFact!
+}
+
+type EnvironmentPackagingHistoryFacts {
+  """Glass placed on the market. Glass packaging from 2012 through 2019 using the historical material classification."""
+  market: AnnualFact!
+  """Glass recycled. Glass packaging from 2012 through 2019 using the historical material classification."""
+  recycled: AnnualFact!
+  """Glass recycling rate. Glass packaging from 2012 through 2019 using the historical material classification."""
+  rate: AnnualFact!
+}
+
+type ElectionsFirstTimeElectorateFacts {
+  """First-time parliamentary voters. First-time voters eligible for the selected election. The election calendars differ."""
+  parliament: AnnualFact!
+  """First-time European Parliament voters. First-time voters eligible for the selected election. The election calendars differ."""
+  european: AnnualFact!
+}
+
+type ElectionsTurnoutSurveyFacts {
+  """Youth turnout estimate. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  estimate: AnnualFact!
+  """Youth turnout margin. Parliamentary election survey of voters aged 18 to 24. Margins use percentage points."""
+  margin: AnnualFact!
+}
+
+type ElectionsParliamentSeatsFacts {
+  """Members elected by preference votes. Elected members of the Swedish parliament by basis of election."""
+  preference: AnnualFact!
+  """Members elected by comparison numbers. Elected members of the Swedish parliament by basis of election."""
+  comparison: AnnualFact!
+  """All elected members. Elected members of the Swedish parliament by basis of election."""
+  total: AnnualFact!
+}
+
+type ElectionsParliamentaryCandidatesFacts {
+  """Young nominees. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  nominated: AnnualFact!
+  """Young elected members. Nominations and seats for people aged 18 to 29 in parliamentary elections."""
+  elected: AnnualFact!
+}
+
+type ResearchAndDevelopmentResearchBudgetFacts {
+  """Defence and contingency budget. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  total: AnnualFact!
+  """Defence and contingency research. Central government defence and contingency appropriations in millions of SEK. Research is part of the total."""
+  research: AnnualFact!
+}
+
+type BusinessInnovationSpendingFacts {
+  """In-house research in the 2020–2022 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  earlier: AnnualFact!
+  """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
+  later: AnnualFact!
+}
+
+type EducationLeaverSurveyFacts {
+  """Study as main activity. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  studying: AnnualFact!
+  """Any unemployment in three years. Survey of upper secondary leavers three years after leaving. The two outcomes may overlap."""
+  unemployed: AnnualFact!
+}
+
+type StudentFinanceApprenticePaymentsFacts {
+  """Apprentice recipients. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  recipients: AnnualFact!
+  """Apprenticeship payments. Apprenticeship allowance in Sweden by calendar year. Payments are in millions of SEK."""
+  payments: AnnualFact!
+}
+
+type StudentFinanceSchoolGrantsFacts {
+  """Study grant recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  study: AnnualFact!
+  """Boarding allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  boarding: AnnualFact!
+  """Extra allowance recipients. School support in Sweden. Recipients can receive more than one type of grant."""
+  extra: AnnualFact!
+}
+
+type StudentFinanceCareerFundingFacts {
+  """Transition grant recipients. Transition study support. Grant and loan recipients can overlap."""
+  grants: AnnualFact!
+  """Transition loan recipients. Transition study support. Grant and loan recipients can overlap."""
+  loans: AnnualFact!
+  """All transition recipients. Transition study support. Grant and loan recipients can overlap."""
+  total: AnnualFact!
+}
+
+type StudentFinanceStudyPaymentsFacts {
+  """Basic grants paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  grants: AnnualFact!
+  """Basic loans paid. Domestic student finance. Grants and loans are separate payment streams in millions of SEK."""
+  loans: AnnualFact!
+}
+
+type SchoolLifeOnlineContactFacts {
+  """Girls in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  girls: AnnualFact!
+  """Boys in near-constant contact. Fifteen-year-olds reporting almost constant daytime online contact with close friends in 2017–2018."""
+  boys: AnnualFact!
+}
+
+type SchoolLifeBullyingFrequencyFacts {
+  """Girls reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  girls: AnnualFact!
+  """Boys reporting no school bullying. Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
+  boys: AnnualFact!
+}
+
+type SchoolLifeSchoolSymptomsFacts {
+  """Girls reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  girls: AnnualFact!
+  """Boys reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
+  boys: AnnualFact!
+}
+
+type EducationTeachingCredentialsFacts {
+  """Qualified compulsory teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  compulsory: AnnualFact!
+  """Qualified upper secondary teachers. Share of full-time equivalent teachers with both a licence and the required qualification."""
+  secondary: AnnualFact!
+}
+
+type EducationSecondaryRollFacts {
+  """Municipal upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  municipal: AnnualFact!
+  """Independent upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  independent: AnnualFact!
+  """All upper secondary pupils. Enrolled upper secondary pupils by school operator, based on the location of the school."""
+  total: AnnualFact!
+}
+
+type EducationResidentCompletionFacts {
+  """Graduation within three years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  threeYears: AnnualFact!
+  """Graduation within four years. Share of upper secondary entrants graduating in the specified time by residence. The entry cohorts differ."""
+  fourYears: AnnualFact!
+}
+
+type EducationEligibilityTimingFacts {
+  """Eligibility after vocational entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  vocational: AnnualFact!
+  """Eligibility after preparatory entry. Basic university entry eligibility within three years, by initial upper secondary programme and residence."""
+  preparatory: AnnualFact!
+}
+
+type EducationGraduateGradesFacts {
+  """Vocational programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  vocational: AnnualFact!
+  """Preparatory programme grade points. Average grade points among upper secondary diploma recipients across school operators."""
+  preparatory: AnnualFact!
+}
+
+type EducationAdaptedCapacityFacts {
+  """Adapted upper secondary pupils. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  pupils: AnnualFact!
+  """Adapted upper secondary teachers. Adapted upper secondary schooling across operators. Teaching staff are measured in full-time equivalents."""
+  teachers: AnnualFact!
+}
+
+type EducationAfterSchoolFacts {
+  """Work or study after diploma. Established in employment or studying two years after leaving upper secondary school by residence."""
+  diploma: AnnualFact!
+  """Work or study after certificate. Established in employment or studying two years after leaving upper secondary school by residence."""
+  certificate: AnnualFact!
+}
+
+type ElderCareHomeHelpCoverageFacts {
+  """Home help at ages 65–79. Share receiving home help in ordinary housing within each age group."""
+  younger: AnnualFact!
+  """Home help at age 80 and above. Share receiving home help in ordinary housing within each age group."""
+  older: AnnualFact!
+}
+
+type ElderCareMedicineBurdenFacts {
+  """Ten or more medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  multiple: AnnualFact!
+  """Three or more psychotropic medicines. Medicine use in special housing among residents aged at least 75. Groups can overlap."""
+  psychotropic: AnnualFact!
+}
+
+type DemographyOlderAgeSharesFacts {
+  """Residents aged 65 or older. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  allOlder: AnnualFact!
+  """Residents aged 65 to 79. Shares of Sweden’s residents in overlapping older age groups at year end."""
+  younger: AnnualFact!
+}
+
+type DemographyBirthRatesFacts {
+  """Births per thousand women aged 15–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  all: AnnualFact!
+  """Births per thousand women aged 15–19. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  younger: AnnualFact!
+  """Births per thousand women aged 20–34. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  middle: AnnualFact!
+  """Births per thousand women aged 35–44. Births per thousand women by maternal age. The combined age group includes the narrower groups."""
+  older: AnnualFact!
+}
+
+type MigrationReceptionPlacesFacts {
+  """Agency accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  agency: AnnualFact!
+  """Self-arranged accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  own: AnnualFact!
+  """Other reception accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  other: AnnualFact!
+  """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
+  total: AnnualFact!
+}
+
+type EnergyPerResidentFacts {
+  """Final household energy use. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  households: AnnualFact!
+  """Electricity balance. Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
+  electricity: AnnualFact!
+}
+
+type EnergyPowerInterruptionsFacts {
+  """Annual minutes without power. Long interruptions to electricity supply measured per customer."""
+  minutes: AnnualFact!
+  """Customers with frequent unplanned outages. Long interruptions to electricity supply measured per customer."""
+  frequent: AnnualFact!
+}
+
+type FinanceLocalRevenueFacts {
+  """Local tax revenue. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  taxes: AnnualFact!
+  """General grants and equalisation. Swedish municipal revenue in SEK per resident, covering the whole country."""
+  grants: AnnualFact!
+}
+
+type HealthHeartAttackRatesFacts {
+  """Heart attacks at ages 20–79. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  workingAges: AnnualFact!
+  """Heart attacks at age 25 and above. Heart attack incidence per 100,000 residents within each age range. The groups overlap."""
+  adults: AnnualFact!
+}
+
+type HospitalCareAccessSurveyFacts {
+  """Reasonable hospital waiting time. Respondents who consider waiting times reasonable by type of care."""
+  hospital: AnnualFact!
+  """Reasonable primary care waiting time. Respondents who consider waiting times reasonable by type of care."""
+  primary: AnnualFact!
+}
+
+type HospitalCareColonSurgeryFacts {
+  """Survival after planned surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  planned: AnnualFact!
+  """Survival after emergency surgery. Survival thirty days after colon cancer surgery. Case mix differs by urgency."""
+  emergency: AnnualFact!
+}
+
+type HospitalCareStrokeFollowUpFacts {
+  """Satisfied with rehabilitation. Patient survey three months after stroke."""
+  rehabilitation: AnnualFact!
+  """Support needs fully met. Patient survey three months after stroke."""
+  support: AnnualFact!
+}
+
+type HealthDiabetesChecksFacts {
+  """Foot examination in primary care. Examinations of adults with diabetes in primary care."""
+  foot: AnnualFact!
+  """Retinal examination in primary care. Examinations of adults with diabetes in primary care."""
+  retina: AnnualFact!
+}
+
+type HealthFinalWeekFacts {
+  """Pain assessment. Documented assessments during the last week of life."""
+  pain: AnnualFact!
+  """Oral health assessment. Documented assessments during the last week of life."""
+  oral: AnnualFact!
+}
+
+type EnvironmentRegionalPurchasesFacts {
+  """Organic share of food purchase value. National shares in regional services. Each measure uses its own denominator."""
+  food: AnnualFact!
+  """Renewable share of public transport energy. National shares in regional services. Each measure uses its own denominator."""
+  fuel: AnnualFact!
+  """Recycled share of hospital waste by weight. National shares in regional services. Each measure uses its own denominator."""
+  waste: AnnualFact!
 }

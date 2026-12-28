@@ -44,8 +44,9 @@ public sealed partial class Pilot
         var result = await Send(client, Example("DiscoverWildlife"));
         Assert.Null(result["errors"]);
 
-        var measure = result["data"]!["discover"]!["edges"]!.AsArray().Single()!["node"]!;
-        Assert.Equal("sweden.marineWildlife.mammalExaminations", (string)measure["path"]!);
+        var measures = result["data"]!["discover"]!["edges"]!.AsArray().Select(edge => edge!["node"]!);
+        Assert.Contains(measures, node => (string)node["path"]! == "sweden.marineWildlife.marineMammalRecords");
+        var measure = measures.Single(node => (string)node["path"]! == "sweden.marineWildlife.mammalExaminations");
         Assert.Equal("marineMonitoring", (string)measure["concept"]!["key"]!);
 
         var matches = measure["series"]!["edges"]!.AsArray();
