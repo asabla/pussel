@@ -1,0 +1,24 @@
+# The same age adjustment and question apply to both household income groups.
+query HealthByIncome {
+  discover(search: "självskattad hälsa", topic: "healthEquity") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    healthEquity {
+      healthByIncome(year: 2024) {
+        lowest { value unit source { publisher } }
+        highest { value unit }
+      }
+      medicalAccess(year: 2025) {
+        share { value unit source { publisher } }
+        lower { value unit }
+        upper { value unit }
+        responses { value unit }
+      }
+      diabetes(year: 2023) {
+        newCases { value unit }
+        prevalence { value unit source { method } }
+      }
+    }
+  }
+}

@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
+  consumerProducts: SwedishConsumerProducts!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLife!
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
@@ -707,6 +709,18 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Mining and manufacturing including transport in GWh. Selected carriers form part of the total."""
+  energyWithTransport(year: Int!): IndustrialEnergyWithTransport
+  """Biofuels used in mining and manufacturing including transport in GWh."""
+  industryBiofuelsWithTransport: StatisticalSeries!
+  """Electricity used in mining and manufacturing including transport in GWh."""
+  industryPowerWithTransport: StatisticalSeries!
+  """Total GWh including transport in mining and manufacturing."""
+  industryEnergyWithTransport: StatisticalSeries!
+  """Energy use in mining and manufacturing including transport by energy carrier in GWh or TJ."""
+  energyByCarrierWithTransport: Measure!
+  """Energy use in mining and manufacturing including transport. GWh and TJ are alternative units. Industry totals overlap."""
+  energyByIndustryWithTransport: Measure!
   """Household changes of natural gas supplier. Reporting changed in 2020–2022."""
   gasSwitching(year: Int!): GasSupplierSwitches
   """Household installations changing gas supplier."""
@@ -829,6 +843,18 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Greenhouse gas emissions from solvents and other product use."""
+  productUse(year: Int!): ProductUseFootprint
+  """Greenhouse gas emissions associated with Swedish consumption."""
+  consumptionTotal(year: Int!): NationalConsumptionFootprint
+  """Greenhouse gas emissions from solvents and other product use in thousand tonnes of carbon dioxide equivalent."""
+  productUseCarbon: StatisticalSeries!
+  """Consumption emissions in million tonnes of carbon dioxide equivalent."""
+  consumptionEmissionsTotal: StatisticalSeries!
+  """Emissions from solvents and other product use. Gas mass and carbon dioxide equivalents use different units."""
+  productUseEmissions: Measure!
+  """National consumption emissions in million tonnes of carbon dioxide equivalent."""
+  consumptionIndicator: Measure!
   """Adult environmental health survey. These percentages describe reported attitudes and behaviour."""
   attitudes(year: Int!): ClimateSurvey
   """Adults who often act to reduce their climate footprint, percent."""
@@ -892,6 +918,46 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Annual nitrogen oxide emissions in tonnes. These selected sources do not cover the whole inventory."""
+  nitrogenOxides(year: Int!): NitrogenOxideSources
+  """All packaging in the 2025 edition. Reported and adjusted supply use different denominators."""
+  packaging(year: Int!): PackagingFlows
+  """Recycling station register at retrieval in 2026. Coverage is partial."""
+  collectionNetwork(year: Int!): CollectionNetwork
+  """Tonnes of nitrogen oxides from solvents and other product use."""
+  productsNitrogenOxides: StatisticalSeries!
+  """Tonnes of nitrogen oxides from international transport as classified in the emissions inventory."""
+  internationalNitrogenOxides: StatisticalSeries!
+  """Tonnes of nitrogen oxides from domestic transport across all fuels."""
+  domesticNitrogenOxides: StatisticalSeries!
+  """Tonnes of nitrogen oxides from electricity and district heating."""
+  powerNitrogenOxides: StatisticalSeries!
+  """Tonnes of nitrogen oxides from off-road vehicles and other machinery."""
+  machineryNitrogenOxides: StatisticalSeries!
+  """Percentage recycled using reported supply in 2025."""
+  reportedPackagingRate: StatisticalSeries!
+  """Tonnes of packaging recycled in 2025."""
+  recycledPackaging: StatisticalSeries!
+  """Tonnes of packaging collected separately in 2025."""
+  collectedPackaging: StatisticalSeries!
+  """Reported tonnes of packaging placed on the market in 2025."""
+  reportedPackagingSupply: StatisticalSeries!
+  """Distinct listings by local register and station ID. Inspect locations for publisher coordinates."""
+  recyclingStations: StatisticalSeries!
+  """Air pollution from solvents and product use. Units vary by pollutant. Subcategories can be included in broader totals."""
+  productAirPollution: Measure!
+  """Air pollution from international transport. Units vary by pollutant. Subcategories can be included in broader totals."""
+  internationalTransportPollution: Measure!
+  """Air pollution from domestic transport across all fuels. Units vary by pollutant. Subcategories can be included in broader totals."""
+  domesticTransportPollution: Measure!
+  """Air pollution from power and district heat. Units vary by pollutant. Subcategories can be included in broader totals."""
+  powerAirPollution: Measure!
+  """Air pollution from off-road machinery. Units vary by pollutant. Subcategories can be included in broader totals."""
+  machineryAirPollution: Measure!
+  """Select the edition covering the year. Reported and adjusted supply give different recycling rates. Deposit packaging is also included in broader categories. Separate collection appears in 2025."""
+  packagingRecovery: Measure!
+  """Station listings at retrieval in 2026. Coverage is partial. Locations are supplied by the publisher and some appear misplaced. Multiple IDs can share coordinates."""
+  recyclingNetwork: Measure!
   """Mapped sites in the register snapshot. This is coverage of reported positions, not an annual measure of sampling."""
   networks(year: Int!): MonitoringNetworks
   """Mapped sites in the agricultural land programme."""
@@ -957,6 +1023,16 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Gross fixed capital formation across the whole economy."""
+  investment(year: Int!): FixedInvestment
+  """Annual percentage change in the volume of fixed investment."""
+  investmentVolumeChange: StatisticalSeries!
+  """Gross fixed capital formation in million SEK at 2020 reference prices."""
+  fixedInvestmentConstant: StatisticalSeries!
+  """Gross fixed capital formation in million SEK at current prices."""
+  fixedInvestmentCurrent: StatisticalSeries!
+  """All fixed assets. Current prices, 2020 reference prices and percentage changes in prices and volume. Industry groups overlap."""
+  fixedInvestment: Measure!
   """Employment, hours and labour costs for the total economy in the national accounts."""
   production(year: Int!): ProductionInputs
   """Labour costs across the total economy in millions of SEK."""
@@ -1303,6 +1379,10 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Private purchases from a transport company or an individual. Counts and percentages have separate margins. Check group ages and survey year."""
+  onlineTransportPurchases: Measure!
+  """County totals at retrieval in 2026. The listing period is unknown. Offers and requests do not establish completed trips."""
+  rideSharing: Measure!
   """Residents and dwellings near a public transport stop."""
   stopAccess(year: Int!): TransitProximity
   """Scheduled and charter departures from Swedish airports. The total includes unclassified routes."""
@@ -1459,6 +1539,40 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Survey estimates of nitrogen applied to arable crops in tonnes by ending year. Plant availability differs from total nitrogen content."""
+  nitrogen(year: Int!): CropNitrogenInputs
+  """Nutrients in mineral fertilisers sold for agriculture and horticulture in thousand tonnes by ending year."""
+  fertiliser(year: Int!): MineralFertiliserSales
+  """Tonnes of total nitrogen applied in manure."""
+  manureCropNitrogen: StatisticalSeries!
+  """Tonnes of nitrogen applied in mineral fertiliser."""
+  mineralCropNitrogen: StatisticalSeries!
+  """Tonnes of plant available nitrogen from manure and mineral fertiliser."""
+  availableCropNitrogen: StatisticalSeries!
+  """Thousand tonnes of potassium sold in mineral fertilisers."""
+  potassiumSales: StatisticalSeries!
+  """Thousand tonnes of phosphorus sold in mineral fertilisers."""
+  phosphorusSales: StatisticalSeries!
+  """Thousand tonnes of nitrogen sold in mineral fertilisers."""
+  nitrogenSales: StatisticalSeries!
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nitrogenByCrop: Measure!
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nitrogenByGroup: Measure!
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nutrientsByCrop: Measure!
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nutrientsByGroup: Measure!
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nitrogenRatesByCrop: Measure!
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nitrogenRatesByGroup: Measure!
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nutrientRatesByCrop: Measure!
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nutrientRatesByGroup: Measure!
+  """Nutrients sold for agriculture and horticulture in thousand tonnes or kilograms per hectare of utilised arable land. Indexed by ending year."""
+  fertiliserSales: Measure!
   """Nutrient balances per hectare."""
   pressures(year: Int!): FarmPressures
   """Water use in agriculture."""
@@ -1641,6 +1755,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
+  consumerProducts: SwedishConsumerProductsYear!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLifeYear!
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
@@ -1791,6 +1907,12 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Biofuels used in mining and manufacturing including transport in GWh."""
+  industryBiofuelsWithTransport: Reading!
+  """Electricity used in mining and manufacturing including transport in GWh."""
+  industryPowerWithTransport: Reading!
+  """Total GWh including transport in mining and manufacturing."""
+  industryEnergyWithTransport: Reading!
   """Household installations changing gas supplier."""
   gasInstallationsSwitching: Reading!
   """Household customers switching natural gas supplier."""
@@ -1842,6 +1964,10 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Greenhouse gas emissions from solvents and other product use in thousand tonnes of carbon dioxide equivalent."""
+  productUseCarbon: Reading!
+  """Consumption emissions in million tonnes of carbon dioxide equivalent."""
+  consumptionEmissionsTotal: Reading!
   """Adults who often act to reduce their climate footprint, percent."""
   frequentAction: Reading!
   """Adults who often worry about climate change, percent."""
@@ -1869,6 +1995,26 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Tonnes of nitrogen oxides from solvents and other product use."""
+  productsNitrogenOxides: Reading!
+  """Tonnes of nitrogen oxides from international transport as classified in the emissions inventory."""
+  internationalNitrogenOxides: Reading!
+  """Tonnes of nitrogen oxides from domestic transport across all fuels."""
+  domesticNitrogenOxides: Reading!
+  """Tonnes of nitrogen oxides from electricity and district heating."""
+  powerNitrogenOxides: Reading!
+  """Tonnes of nitrogen oxides from off-road vehicles and other machinery."""
+  machineryNitrogenOxides: Reading!
+  """Percentage recycled using reported supply in 2025."""
+  reportedPackagingRate: Reading!
+  """Tonnes of packaging recycled in 2025."""
+  recycledPackaging: Reading!
+  """Tonnes of packaging collected separately in 2025."""
+  collectedPackaging: Reading!
+  """Reported tonnes of packaging placed on the market in 2025."""
+  reportedPackagingSupply: Reading!
+  """Distinct listings by local register and station ID. Inspect locations for publisher coordinates."""
+  recyclingStations: Reading!
   """Mapped sites in the agricultural land programme."""
   farmlandSites: Reading!
   """Mapped sites for radiation monitoring."""
@@ -1894,6 +2040,12 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Annual percentage change in the volume of fixed investment."""
+  investmentVolumeChange: Reading!
+  """Gross fixed capital formation in million SEK at 2020 reference prices."""
+  fixedInvestmentConstant: Reading!
+  """Gross fixed capital formation in million SEK at current prices."""
+  fixedInvestmentCurrent: Reading!
   """Labour costs across the total economy in millions of SEK."""
   productionLabourCosts: Reading!
   """Hours worked across the total economy in units of ten thousand hours."""
@@ -2076,6 +2228,18 @@ type SwedishEducationYear {
 }
 
 type SwedishAgricultureYear {
+  """Tonnes of total nitrogen applied in manure."""
+  manureCropNitrogen: Reading!
+  """Tonnes of nitrogen applied in mineral fertiliser."""
+  mineralCropNitrogen: Reading!
+  """Tonnes of plant available nitrogen from manure and mineral fertiliser."""
+  availableCropNitrogen: Reading!
+  """Thousand tonnes of potassium sold in mineral fertilisers."""
+  potassiumSales: Reading!
+  """Thousand tonnes of phosphorus sold in mineral fertilisers."""
+  phosphorusSales: Reading!
+  """Thousand tonnes of nitrogen sold in mineral fertilisers."""
+  nitrogenSales: Reading!
   """Inputs less removals of phosphorus in kilograms per hectare."""
   phosphorusBalance: Reading!
   """Inputs less removals of nitrogen in kilograms per hectare."""
@@ -2192,6 +2356,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Composition and coverage of products listed for sale. A snapshot of listings cannot measure consumption."""
+  consumerProducts: SwedishConsumerProductsSelection
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLifeSelection
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
@@ -2343,6 +2509,102 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Distinct product listings across all formats including products reporting zero nicotine."""
+  NICOTINE_POUCH_LISTINGS
+  """Median milligrams per pouch across listings. Includes listings reporting zero nicotine."""
+  MEDIAN_NICOTINE_CONTENT
+  """Distinct listings by local register and station ID. Inspect locations for publisher coordinates."""
+  RECYCLING_STATIONS
+  """Reported tonnes of packaging placed on the market in 2025."""
+  REPORTED_PACKAGING_SUPPLY
+  """Tonnes of packaging collected separately in 2025."""
+  COLLECTED_PACKAGING
+  """Tonnes of packaging recycled in 2025."""
+  RECYCLED_PACKAGING
+  """Percentage recycled using reported supply in 2025."""
+  REPORTED_PACKAGING_RATE
+  """Tonnes of nitrogen oxides from off-road vehicles and other machinery."""
+  MACHINERY_NITROGEN_OXIDES
+  """Tonnes of nitrogen oxides from electricity and district heating."""
+  POWER_NITROGEN_OXIDES
+  """Tonnes of nitrogen oxides from domestic transport across all fuels."""
+  DOMESTIC_NITROGEN_OXIDES
+  """Tonnes of nitrogen oxides from international transport as classified in the emissions inventory."""
+  INTERNATIONAL_NITROGEN_OXIDES
+  """Tonnes of nitrogen oxides from solvents and other product use."""
+  PRODUCTS_NITROGEN_OXIDES
+  """Thousand tonnes of nitrogen sold in mineral fertilisers."""
+  NITROGEN_SALES
+  """Thousand tonnes of phosphorus sold in mineral fertilisers."""
+  PHOSPHORUS_SALES
+  """Thousand tonnes of potassium sold in mineral fertilisers."""
+  POTASSIUM_SALES
+  """Tonnes of plant available nitrogen from manure and mineral fertiliser."""
+  AVAILABLE_CROP_NITROGEN
+  """Tonnes of nitrogen applied in mineral fertiliser."""
+  MINERAL_CROP_NITROGEN
+  """Tonnes of total nitrogen applied in manure."""
+  MANURE_CROP_NITROGEN
+  """Agricultural tax units in the forest land assessment."""
+  FOREST_TAX_UNITS
+  """Hectares of forest land in the assessment."""
+  ASSESSED_FOREST_AREA
+  """Average assessed forestry value in SEK per hectare."""
+  FOREST_VALUE_PER_HECTARE
+  """Cumulative decisions establishing nature reserves by county administrative boards."""
+  COUNTY_RESERVE_DECISIONS
+  """Cumulative decisions establishing nature reserves by municipalities."""
+  LOCAL_RESERVE_DECISIONS
+  """Total GWh including transport in mining and manufacturing."""
+  INDUSTRY_ENERGY_WITH_TRANSPORT
+  """Electricity used in mining and manufacturing including transport in GWh."""
+  INDUSTRY_POWER_WITH_TRANSPORT
+  """Biofuels used in mining and manufacturing including transport in GWh."""
+  INDUSTRY_BIOFUELS_WITH_TRANSPORT
+  """Environmental sector value added in million SEK across counties."""
+  ENVIRONMENTAL_VALUE_ADDED
+  """People employed in environmental activities across counties."""
+  ENVIRONMENTAL_JOBS
+  """Gross fixed capital formation in million SEK at current prices."""
+  FIXED_INVESTMENT_CURRENT
+  """Gross fixed capital formation in million SEK at 2020 reference prices."""
+  FIXED_INVESTMENT_CONSTANT
+  """Annual percentage change in the volume of fixed investment."""
+  INVESTMENT_VOLUME_CHANGE
+  """Consumption emissions in million tonnes of carbon dioxide equivalent."""
+  CONSUMPTION_EMISSIONS_TOTAL
+  """Greenhouse gas emissions from solvents and other product use in thousand tonnes of carbon dioxide equivalent."""
+  PRODUCT_USE_CARBON
+  """Percentage aged 16–84 reporting stress."""
+  ADULT_STRESS
+  """Percentage aged 16–84 reporting serious psychological distress."""
+  ADULT_SERIOUS_DISTRESS
+  """Percentage aged 16–84 reporting good mental wellbeing."""
+  ADULT_WELLBEING
+  """Age-standardised percentage reporting good health in the lowest household income fifth."""
+  GOOD_HEALTH_LOWEST_INCOME
+  """Age-standardised percentage reporting good health in the highest household income fifth."""
+  GOOD_HEALTH_HIGHEST_INCOME
+  """Percentage aged 16–84 reporting at least 150 minutes of physical activity a week."""
+  ADULTS_ACTIVE_WEEKLY
+  """Percentage aged 16–84 sitting for at least ten hours a day."""
+  ADULTS_SITTING_DAILY
+  """Percentage aged 16–84 finding it hard to trust other people."""
+  LOW_PERSONAL_TRUST
+  """Percentage aged 16–84 with low confidence in institutions."""
+  LOW_INSTITUTIONAL_TRUST
+  """Percentage aged 16 and over forgoing medical care despite a need."""
+  SKIPPED_CARE_SHARE
+  """Lower confidence limit for unmet medical care in percent."""
+  SKIPPED_CARE_LOWER
+  """Upper confidence limit for unmet medical care in percent."""
+  SKIPPED_CARE_UPPER
+  """Responses to the unmet medical care question."""
+  SKIPPED_CARE_RESPONSES
+  """Four-year average of new type 2 diabetes registrations per 100,000 residents aged 25 and over."""
+  REGISTERED_DIABETES_INCIDENCE
+  """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
+  REGISTERED_DIABETES_PREVALENCE
   """Highest daily maximum in Stockholm in °C."""
   STOCKHOLM_MAXIMUM
   """Lowest daily minimum in Stockholm in °C."""
@@ -3853,6 +4115,10 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Energy use in mining and manufacturing including transport by energy carrier in GWh or TJ."""
+  energyByCarrierWithTransport: EnergyByCarrierWithTransportChoices
+  """Energy use in mining and manufacturing including transport. GWh and TJ are alternative units. Industry totals overlap."""
+  energyByIndustryWithTransport: EnergyByIndustryWithTransportChoices
   """Customers and installations switching suppliers. Reporting shifted from grid operators to gas retailers in 2020–2022."""
   gasSupplierChanges: GasSupplierChangesChoices
   """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use the reported total within each form."""
@@ -4600,6 +4866,10 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Emissions from solvents and other product use. Gas mass and carbon dioxide equivalents use different units."""
+  productUseEmissions: ProductUseEmissionsChoices
+  """National consumption emissions in million tonnes of carbon dioxide equivalent."""
+  consumptionIndicator: ConsumptionIndicatorChoices
   """Frequency of attitudes and personal action among adults aged 18–84."""
   climateResponses: ClimateResponsesChoices
   """Greenhouse gas footprint of Swedish consumption in tonnes of carbon dioxide equivalent per person."""
@@ -5193,6 +5463,20 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Air pollution from solvents and product use. Units vary by pollutant. Subcategories can be included in broader totals."""
+  productAirPollution: ProductAirPollutionChoices
+  """Air pollution from international transport. Units vary by pollutant. Subcategories can be included in broader totals."""
+  internationalTransportPollution: InternationalTransportPollutionChoices
+  """Air pollution from domestic transport across all fuels. Units vary by pollutant. Subcategories can be included in broader totals."""
+  domesticTransportPollution: DomesticTransportPollutionChoices
+  """Air pollution from power and district heat. Units vary by pollutant. Subcategories can be included in broader totals."""
+  powerAirPollution: PowerAirPollutionChoices
+  """Air pollution from off-road machinery. Units vary by pollutant. Subcategories can be included in broader totals."""
+  machineryAirPollution: MachineryAirPollutionChoices
+  """Select the edition covering the year. Reported and adjusted supply give different recycling rates. Deposit packaging is also included in broader categories. Separate collection appears in 2025."""
+  packagingRecovery: PackagingRecoveryChoices
+  """Station listings at retrieval in 2026. Coverage is partial. Locations are supplied by the publisher and some appear misplaced. Multiple IDs can share coordinates."""
+  recyclingNetwork: RecyclingNetworkChoices
   """Registered public sites with WGS 84 point coordinates by programme. Use locations for the dated snapshot, names and map bounds. Several sites can share one station."""
   monitoringSites: MonitoringSitesChoices
   """Tonnes used by industry and hazard class. A chemical can fall into more than one class. Petroleum fuels are identified separately."""
@@ -5433,6 +5717,8 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """All fixed assets. Current prices, 2020 reference prices and percentage changes in prices and volume. Industry groups overlap."""
+  fixedInvestment: FixedInvestmentChoices
   """Wages, employer contributions and payroll taxes in millions of SEK. Cost categories include subtotals."""
   labourCostComponents: LabourCostComponentsChoices
   """Average employment in thousands of people and hours worked in units of ten thousand hours. Volume changes are percentages."""
@@ -7640,6 +7926,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Private purchases from a transport company or an individual. Counts and percentages have separate margins. Check group ages and survey year."""
+  onlineTransportPurchases: OnlineTransportPurchasesChoices
+  """County totals at retrieval in 2026. The listing period is unknown. Offers and requests do not establish completed trips."""
+  rideSharing: RideSharingChoices
   """Passenger cars registered to residents on 31 December by road use status. Excludes vehicles registered to businesses."""
   privatelyRegisteredCars: PrivatelyRegisteredCarsChoices
   """Dwellings and percentage within each distance of a public transport stop. Newly added dwellings form a subset."""
@@ -7893,6 +8183,24 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nitrogenByCrop: NitrogenByCropChoices
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nitrogenByGroup: NitrogenByGroupChoices
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nutrientsByCrop: NutrientsByCropChoices
+  """Estimated tonnes applied during each survey period by ending year. Mineral fertiliser is included in combined totals."""
+  nutrientsByGroup: NutrientsByGroupChoices
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nitrogenRatesByCrop: NitrogenRatesByCropChoices
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nitrogenRatesByGroup: NitrogenRatesByGroupChoices
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nutrientRatesByCrop: NutrientRatesByCropChoices
+  """Survey estimates of area and application rates by fertiliser type. Aggregate and detailed fertiliser categories overlap. Indexed by ending year."""
+  nutrientRatesByGroup: NutrientRatesByGroupChoices
+  """Nutrients sold for agriculture and horticulture in thousand tonnes or kilograms per hectare of utilised arable land. Indexed by ending year."""
+  fertiliserSales: FertiliserSalesChoices
   """Emissions by pollutant and agricultural activity. Units vary by pollutant. Subsector totals and individual activities overlap."""
   farmAirPollution: FarmAirPollutionChoices
   """Nitrogen and phosphorus inputs, removal and balance. Select tonnes or kilograms per hectare. Totals and components overlap."""
@@ -9264,6 +9572,22 @@ input SwedishJusticeSelection {
 }
 
 type SwedishForestry {
+  """Forest land in the agricultural property assessment across owners and size classes."""
+  assessments(year: Int!): ForestLandAssessments
+  """Average assessed forestry value in SEK per hectare."""
+  forestValuePerHectare: StatisticalSeries!
+  """Hectares of forest land in the assessment."""
+  assessedForestArea: StatisticalSeries!
+  """Agricultural tax units in the forest land assessment."""
+  forestTaxUnits: StatisticalSeries!
+  """Tax units, hectares and average assessed forestry value per hectare by owner category and forest area."""
+  forestOwnershipValues: Measure!
+  """Assessed value per hectare and per forest cubic metre and area by growing stock and productivity class."""
+  forestStockValues: Measure!
+  """Assessment units by standing volume per hectare and forest area."""
+  forestValuationUnits: Measure!
+  """Valuation units, forest area, standing volume and assessed forestry value. Productivity classes overlap with totals."""
+  forestProductivityValues: Measure!
   """Forest land by owner in thousand hectares. Five-year estimates."""
   ownership(year: Int!): ForestOwnershipArea
   """Forest land held by individual owners in thousand hectares, five-year estimate."""
@@ -9307,6 +9631,12 @@ type SwedishForestry {
 }
 
 type SwedishForestryYear {
+  """Average assessed forestry value in SEK per hectare."""
+  forestValuePerHectare: Reading!
+  """Hectares of forest land in the assessment."""
+  assessedForestArea: Reading!
+  """Agricultural tax units in the forest land assessment."""
+  forestTaxUnits: Reading!
   """Forest land held by individual owners in thousand hectares, five-year estimate."""
   individualForestLand: Reading!
   """Forest land across all ownership categories in thousand hectares, five-year estimate."""
@@ -9318,6 +9648,14 @@ type SwedishForestryYear {
 }
 
 input SwedishForestrySelection {
+  """Tax units, hectares and average assessed forestry value per hectare by owner category and forest area."""
+  forestOwnershipValues: ForestOwnershipValuesChoices
+  """Assessed value per hectare and per forest cubic metre and area by growing stock and productivity class."""
+  forestStockValues: ForestStockValuesChoices
+  """Assessment units by standing volume per hectare and forest area."""
+  forestValuationUnits: ForestValuationUnitsChoices
+  """Valuation units, forest area, standing volume and assessed forestry value. Productivity classes overlap with totals."""
+  forestProductivityValues: ForestProductivityValuesChoices
   """Mean annual area and share of harvested area with residue removal on productive forest outside protected areas. Five-year estimates."""
   harvestResidues: HarvestResiduesChoices
   """Area of forest land in thousand hectares by owner group. Five-year estimates."""
@@ -10835,6 +11173,14 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Cumulative decisions to establish nature reserves by authority."""
+  designations(year: Int!): NatureReserveDecisions
+  """Cumulative decisions establishing nature reserves by municipalities."""
+  localReserveDecisions: StatisticalSeries!
+  """Cumulative decisions establishing nature reserves by county administrative boards."""
+  countyReserveDecisions: StatisticalSeries!
+  """Cumulative decisions, total area and land area by authority and protection type. Protected areas can overlap."""
+  protectionDecisions: Measure!
   """Nature reserves by manager."""
   management(year: Int!): ReserveManagers
   """Number of nature reserves managed by county administrative boards."""
@@ -10900,6 +11246,10 @@ type SwedishNature {
 }
 
 type SwedishNatureYear {
+  """Cumulative decisions establishing nature reserves by municipalities."""
+  localReserveDecisions: Reading!
+  """Cumulative decisions establishing nature reserves by county administrative boards."""
+  countyReserveDecisions: Reading!
   """Number of nature reserves managed by county administrative boards."""
   countyReserves: Reading!
   """Number of nature reserves managed by municipalities."""
@@ -10917,6 +11267,8 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Cumulative decisions, total area and land area by authority and protection type. Protected areas can overlap."""
+  protectionDecisions: ProtectionDecisionsChoices
   """Number of areas and total and land area in hectares by manager and protection type."""
   protectedAreaManagers: ProtectedAreaManagersChoices
   """Percentage by owner within each land area class of nature reserves."""
@@ -13687,6 +14039,56 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Four-year averages of registered type 2 diabetes per 100,000 people aged 25 and over by ending year. Unadjusted."""
+  diabetes(year: Int!): RegisteredDiabetes
+  """Living conditions survey for ages 16 and over. Unadjusted estimates and bounds in percent."""
+  medicalAccess(year: Int!): ForgoneMedicalCare
+  """Age-standardised share reporting good or very good health by equivalised household income fifth."""
+  healthByIncome(year: Int!): HealthByIncome
+  """Unadjusted public health survey estimates for ages 16–84."""
+  mentalWellbeing(year: Int!): AdultMentalWellbeing
+  """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
+  registeredDiabetesPrevalence: StatisticalSeries!
+  """Four-year average of new type 2 diabetes registrations per 100,000 residents aged 25 and over."""
+  registeredDiabetesIncidence: StatisticalSeries!
+  """Responses to the unmet medical care question."""
+  skippedCareResponses: StatisticalSeries!
+  """Upper confidence limit for unmet medical care in percent."""
+  skippedCareUpper: StatisticalSeries!
+  """Lower confidence limit for unmet medical care in percent."""
+  skippedCareLower: StatisticalSeries!
+  """Percentage aged 16 and over forgoing medical care despite a need."""
+  skippedCareShare: StatisticalSeries!
+  """Age-standardised percentage reporting good health in the highest household income fifth."""
+  goodHealthHighestIncome: StatisticalSeries!
+  """Age-standardised percentage reporting good health in the lowest household income fifth."""
+  goodHealthLowestIncome: StatisticalSeries!
+  """Percentage aged 16–84 reporting good mental wellbeing."""
+  adultWellbeing: StatisticalSeries!
+  """Percentage aged 16–84 reporting serious psychological distress."""
+  adultSeriousDistress: StatisticalSeries!
+  """Percentage aged 16–84 reporting stress."""
+  adultStress: StatisticalSeries!
+  """Prevalence of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
+  diabetesPrevalence: Measure!
+  """New registrations of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
+  diabetesIncidence: Measure!
+  """Body mass index from self-reported height and weight. Categories overlap. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  weightThresholds: Measure!
+  """Respondents reporting severe musculoskeletal pain. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  severePain: Measure!
+  """Respondents reporting stress. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  perceivedStress: Measure!
+  """Self-rated health reported as good or very good. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  goodHealthByGroup: Measure!
+  """Respondents reporting good psychological wellbeing. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  positiveMentalHealth: Measure!
+  """Respondents reporting severe mental distress. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  seriousDistress: Measure!
+  """Needed dental care but abstained for financial reasons. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  dentalCostBarrier: Measure!
+  """Reported unmet need for medical care in the living conditions survey. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  skippedMedicalCare: Measure!
   """Unmet medical and dental needs among people aged 16 and over using the Washington Group definition of disability."""
   unmetNeeds(year: Int!): UnmetCareNeeds
   """Percent reporting an unmet dental need in the Washington Group comparison population."""
@@ -13758,6 +14160,28 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
+  registeredDiabetesPrevalence: Reading!
+  """Four-year average of new type 2 diabetes registrations per 100,000 residents aged 25 and over."""
+  registeredDiabetesIncidence: Reading!
+  """Responses to the unmet medical care question."""
+  skippedCareResponses: Reading!
+  """Upper confidence limit for unmet medical care in percent."""
+  skippedCareUpper: Reading!
+  """Lower confidence limit for unmet medical care in percent."""
+  skippedCareLower: Reading!
+  """Percentage aged 16 and over forgoing medical care despite a need."""
+  skippedCareShare: Reading!
+  """Age-standardised percentage reporting good health in the highest household income fifth."""
+  goodHealthHighestIncome: Reading!
+  """Age-standardised percentage reporting good health in the lowest household income fifth."""
+  goodHealthLowestIncome: Reading!
+  """Percentage aged 16–84 reporting good mental wellbeing."""
+  adultWellbeing: Reading!
+  """Percentage aged 16–84 reporting serious psychological distress."""
+  adultSeriousDistress: Reading!
+  """Percentage aged 16–84 reporting stress."""
+  adultStress: Reading!
   """Percent reporting an unmet dental need in the Washington Group comparison population."""
   unmetDentalComparison: Reading!
   """Percent reporting an unmet dental need among people with disabilities under the Washington Group definition."""
@@ -13785,6 +14209,26 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Prevalence of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
+  diabetesPrevalence: DiabetesPrevalenceChoices
+  """New registrations of type 2 diabetes per 100,000 residents aged 25 and over. Four-year average by final year. Keep age-standardised estimates separate."""
+  diabetesIncidence: DiabetesIncidenceChoices
+  """Body mass index from self-reported height and weight. Categories overlap. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  weightThresholds: WeightThresholdsChoices
+  """Respondents reporting severe musculoskeletal pain. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  severePain: SeverePainChoices
+  """Respondents reporting stress. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  perceivedStress: PerceivedStressChoices
+  """Self-rated health reported as good or very good. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  goodHealthByGroup: GoodHealthByGroupChoices
+  """Respondents reporting good psychological wellbeing. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  positiveMentalHealth: PositiveMentalHealthChoices
+  """Respondents reporting severe mental distress. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  seriousDistress: SeriousDistressChoices
+  """Needed dental care but abstained for financial reasons. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  dentalCostBarrier: DentalCostBarrierChoices
+  """Reported unmet need for medical care in the living conditions survey. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  skippedMedicalCare: SkippedMedicalCareChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   unmetCare: UnmetCareChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -13822,6 +14266,28 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Unadjusted activity estimates for ages 16–84."""
+  activityLevels(year: Int!): AdultActivityLevels
+  """Percentage aged 16–84 sitting for at least ten hours a day."""
+  adultsSittingDaily: StatisticalSeries!
+  """Percentage aged 16–84 reporting at least 150 minutes of physical activity a week."""
+  adultsActiveWeekly: StatisticalSeries!
+  """Respondents reporting daily tobacco smoking. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  dailySmokingByGroup: Measure!
+  """Time spent sitting or sedentary leisure. Definitions differ by indicator. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  sedentaryPatterns: Measure!
+  """Respondents reporting risky gambling. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  gamblingRisk: Measure!
+  """Self-reported use of narcotics in the last year. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  recentDrugUse: Measure!
+  """Vegetables and roots at least twice daily. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  vegetableFrequency: Measure!
+  """Physical activity by published duration threshold. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  activityThresholds: Measure!
+  """Sweetened drinks at least twice weekly. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  sweetenedDrinkFrequency: Measure!
+  """Adults reporting risky alcohol consumption. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  riskyDrinking: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   dailyTobacco: Measure!
   """Reported smoking and vaping, ages 16–84."""
@@ -13869,6 +14335,10 @@ type SwedishLivingHabits {
 }
 
 type SwedishLivingHabitsYear {
+  """Percentage aged 16–84 sitting for at least ten hours a day."""
+  adultsSittingDaily: Reading!
+  """Percentage aged 16–84 reporting at least 150 minutes of physical activity a week."""
+  adultsActiveWeekly: Reading!
   """People aged 16–84 reporting daily electronic cigarette use, percent."""
   dailyVaping: Reading!
   """People aged 16–84 in the highest income fifth reporting at least 150 active minutes weekly, percent."""
@@ -13882,6 +14352,22 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Respondents reporting daily tobacco smoking. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  dailySmokingByGroup: DailySmokingByGroupChoices
+  """Time spent sitting or sedentary leisure. Definitions differ by indicator. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  sedentaryPatterns: SedentaryPatternsChoices
+  """Respondents reporting risky gambling. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  gamblingRisk: GamblingRiskChoices
+  """Self-reported use of narcotics in the last year. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  recentDrugUse: RecentDrugUseChoices
+  """Vegetables and roots at least twice daily. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  vegetableFrequency: VegetableFrequencyChoices
+  """Physical activity by published duration threshold. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  activityThresholds: ActivityThresholdsChoices
+  """Sweetened drinks at least twice weekly. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  sweetenedDrinkFrequency: SweetenedDrinkFrequencyChoices
+  """Adults reporting risky alcohol consumption. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  riskyDrinking: RiskyDrinkingChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   dailyTobacco: DailyTobaccoChoices
   """Participation in gambling and risky gambling. Questions changed in 2024. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
@@ -13913,6 +14399,24 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Unadjusted trust indicators for ages 16–84."""
+  trust(year: Int!): AdultTrust
+  """Percentage aged 16–84 with low confidence in institutions."""
+  lowInstitutionalTrust: StatisticalSeries!
+  """Percentage aged 16–84 finding it hard to trust other people."""
+  lowPersonalTrust: StatisticalSeries!
+  """Respondents reporting physical violence or threats. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  violenceOrThreats: Measure!
+  """Respondents reporting offensive or degrading treatment. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  demeaningTreatment: Measure!
+  """Reports of low confidence in public institutions. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  institutionalDistrust: Measure!
+  """Reports of difficulty trusting other people. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  interpersonalDistrust: Measure!
+  """Unable to cover an unexpected expense. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  unexpectedExpenses: Measure!
+  """Avoided going out alone for fear of assault or harassment. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  avoidingGoingOut: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   trustAndLoneliness: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -13938,6 +14442,10 @@ type SwedishSocialConditions {
 }
 
 type SwedishSocialConditionsYear {
+  """Percentage aged 16–84 with low confidence in institutions."""
+  lowInstitutionalTrust: Reading!
+  """Percentage aged 16–84 finding it hard to trust other people."""
+  lowPersonalTrust: Reading!
   """People aged 16–84 often or always feeling lonely, percent."""
   frequentLoneliness: Reading!
   """People aged 16–84 reporting a financial crisis, percent."""
@@ -13947,6 +14455,18 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Respondents reporting physical violence or threats. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  violenceOrThreats: ViolenceOrThreatsChoices
+  """Respondents reporting offensive or degrading treatment. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  demeaningTreatment: DemeaningTreatmentChoices
+  """Reports of low confidence in public institutions. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  institutionalDistrust: InstitutionalDistrustChoices
+  """Reports of difficulty trusting other people. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  interpersonalDistrust: InterpersonalDistrustChoices
+  """Unable to cover an unexpected expense. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  unexpectedExpenses: UnexpectedExpensesChoices
+  """Avoided going out alone for fear of assault or harassment. Select one breakdown and population. Check source notes for age coverage. Confidence limits are percentages. Responses count answers."""
+  avoidingGoingOut: AvoidingGoingOutChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   trustAndLoneliness: TrustAndLonelinessChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -14496,6 +15016,14 @@ input SwedishForestEcologySelection {
 }
 
 type SwedishEnvironmentalEconomy {
+  """Sweden aggregate from the regional environmental accounts."""
+  regionalOutput(year: Int!): RegionalEnvironmentalOutput
+  """People employed in environmental activities across counties."""
+  environmentalJobs: StatisticalSeries!
+  """Environmental sector value added in million SEK across counties."""
+  environmentalValueAdded: StatisticalSeries!
+  """Value added and output in million SEK and employment in persons. Includes a national total."""
+  environmentalSectorByCounty: Measure!
   """Environmental goods and services across all industries."""
   industryTotals(year: Int!): EnvironmentalSectorTotals
   """Environmental goods and services production in million SEK."""
@@ -14527,6 +15055,10 @@ type SwedishEnvironmentalEconomy {
 }
 
 type SwedishEnvironmentalEconomyYear {
+  """People employed in environmental activities across counties."""
+  environmentalJobs: Reading!
+  """Environmental sector value added in million SEK across counties."""
+  environmentalValueAdded: Reading!
   """Environmental goods and services production in million SEK."""
   greenProduction: Reading!
   """Environmental goods and services exports in million SEK."""
@@ -14540,6 +15072,8 @@ type SwedishEnvironmentalEconomyYear {
 }
 
 input SwedishEnvironmentalEconomySelection {
+  """Value added and output in million SEK and employment in persons. Includes a national total."""
+  environmentalSectorByCounty: EnvironmentalSectorByCountyChoices
   """Values in million SEK and employment by industry. Broad and detailed classifications overlap. Exports are available for broad groups."""
   environmentalSector: EnvironmentalSectorChoices
   """Environmentally motivated transfers by industry and either sector or environmental area, in thousands of kronor. These views overlap."""
@@ -20855,4 +21389,608 @@ type EnvironmentalInnovation {
 type DigitalEnvironmentalTools {
   """Percentage using digital systems to reduce energy consumption."""
   energy: AnnualFact!
+}
+
+type SwedishConsumerProducts {
+  """Products listed at retrieval in 2026. Each listing has equal weight."""
+  pouches(year: Int!): NicotinePouchListings
+  """Median milligrams per pouch across listings. Includes listings reporting zero nicotine."""
+  medianNicotineContent: StatisticalSeries!
+  """Distinct product listings across all formats including products reporting zero nicotine."""
+  nicotinePouchListings: StatisticalSeries!
+  """2026 snapshot. Median milligrams per pouch across distinct listings, including reported zeroes. Content per pouch differs from individual intake."""
+  pouchComposition: Measure!
+}
+
+type SwedishConsumerProductsYear {
+  """Median milligrams per pouch across listings. Includes listings reporting zero nicotine."""
+  medianNicotineContent: Reading!
+  """Distinct product listings across all formats including products reporting zero nicotine."""
+  nicotinePouchListings: Reading!
+}
+
+input SwedishConsumerProductsSelection {
+  """2026 snapshot. Median milligrams per pouch across distinct listings, including reported zeroes. Content per pouch differs from individual intake."""
+  pouchComposition: PouchCompositionChoices
+}
+
+"""Choose exact labels from rideSharing.classifications. Omit a choice to browse."""
+input RideSharingChoices {
+  county: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineTransportPurchases.classifications. Omit a choice to browse."""
+input OnlineTransportPurchasesChoices {
+  seller: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from pouchComposition.classifications. Omit a choice to browse."""
+input PouchCompositionChoices {
+  format: String
+  statistic: String
+}
+
+"""Choose exact labels from recyclingNetwork.classifications. Omit a choice to browse."""
+input RecyclingNetworkChoices {
+  network: String
+}
+
+"""Choose exact labels from packagingRecovery.classifications. Omit a choice to browse."""
+input PackagingRecoveryChoices {
+  edition: String
+  material: String
+  statistic: String
+}
+
+"""Choose exact labels from machineryAirPollution.classifications. Omit a choice to browse."""
+input MachineryAirPollutionChoices {
+  pollutant: String
+  activity: String
+}
+
+"""Choose exact labels from powerAirPollution.classifications. Omit a choice to browse."""
+input PowerAirPollutionChoices {
+  pollutant: String
+  fuel: String
+}
+
+"""Choose exact labels from domesticTransportPollution.classifications. Omit a choice to browse."""
+input DomesticTransportPollutionChoices {
+  pollutant: String
+  mode: String
+}
+
+"""Choose exact labels from internationalTransportPollution.classifications. Omit a choice to browse."""
+input InternationalTransportPollutionChoices {
+  pollutant: String
+  mode: String
+}
+
+"""Choose exact labels from productAirPollution.classifications. Omit a choice to browse."""
+input ProductAirPollutionChoices {
+  pollutant: String
+  activity: String
+}
+
+"""Choose exact labels from fertiliserSales.classifications. Omit a choice to browse."""
+input FertiliserSalesChoices {
+  nutrient: String
+  statistic: String
+}
+
+"""Choose exact labels from nutrientRatesByGroup.classifications. Omit a choice to browse."""
+input NutrientRatesByGroupChoices {
+  nutrient: String
+  cropGroup: String
+  fertiliser: String
+  statistic: String
+}
+
+"""Choose exact labels from nutrientRatesByCrop.classifications. Omit a choice to browse."""
+input NutrientRatesByCropChoices {
+  nutrient: String
+  crop: String
+  fertiliser: String
+  statistic: String
+}
+
+"""Choose exact labels from nitrogenRatesByGroup.classifications. Omit a choice to browse."""
+input NitrogenRatesByGroupChoices {
+  cropGroup: String
+  fertiliser: String
+  statistic: String
+}
+
+"""Choose exact labels from nitrogenRatesByCrop.classifications. Omit a choice to browse."""
+input NitrogenRatesByCropChoices {
+  crop: String
+  fertiliser: String
+  statistic: String
+}
+
+"""Choose exact labels from nutrientsByGroup.classifications. Omit a choice to browse."""
+input NutrientsByGroupChoices {
+  nutrient: String
+  cropGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from nutrientsByCrop.classifications. Omit a choice to browse."""
+input NutrientsByCropChoices {
+  nutrient: String
+  crop: String
+  statistic: String
+}
+
+"""Choose exact labels from nitrogenByGroup.classifications. Omit a choice to browse."""
+input NitrogenByGroupChoices {
+  cropGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from nitrogenByCrop.classifications. Omit a choice to browse."""
+input NitrogenByCropChoices {
+  crop: String
+  statistic: String
+}
+
+"""Choose exact labels from forestProductivityValues.classifications. Omit a choice to browse."""
+input ForestProductivityValuesChoices {
+  productivity: String
+  statistic: String
+}
+
+"""Choose exact labels from forestValuationUnits.classifications. Omit a choice to browse."""
+input ForestValuationUnitsChoices {
+  volume: String
+  area: String
+}
+
+"""Choose exact labels from forestStockValues.classifications. Omit a choice to browse."""
+input ForestStockValuesChoices {
+  volume: String
+  productivity: String
+  statistic: String
+}
+
+"""Choose exact labels from forestOwnershipValues.classifications. Omit a choice to browse."""
+input ForestOwnershipValuesChoices {
+  owner: String
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from protectionDecisions.classifications. Omit a choice to browse."""
+input ProtectionDecisionsChoices {
+  authority: String
+  protection: String
+  statistic: String
+}
+
+"""Choose exact labels from energyByIndustryWithTransport.classifications. Omit a choice to browse."""
+input EnergyByIndustryWithTransportChoices {
+  industry: String
+  unit: String
+}
+
+"""Choose exact labels from energyByCarrierWithTransport.classifications. Omit a choice to browse."""
+input EnergyByCarrierWithTransportChoices {
+  carrier: String
+  unit: String
+}
+
+"""Choose exact labels from environmentalSectorByCounty.classifications. Omit a choice to browse."""
+input EnvironmentalSectorByCountyChoices {
+  county: String
+  statistic: String
+}
+
+"""Choose exact labels from fixedInvestment.classifications. Omit a choice to browse."""
+input FixedInvestmentChoices {
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from consumptionIndicator.classifications. Omit a choice to browse."""
+input ConsumptionIndicatorChoices {
+  statistic: String
+}
+
+"""Choose exact labels from productUseEmissions.classifications. Omit a choice to browse."""
+input ProductUseEmissionsChoices {
+  gas: String
+  activity: String
+}
+
+"""Choose exact labels from riskyDrinking.classifications. Omit a choice to browse."""
+input RiskyDrinkingChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sweetenedDrinkFrequency.classifications. Omit a choice to browse."""
+input SweetenedDrinkFrequencyChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from activityThresholds.classifications. Omit a choice to browse."""
+input ActivityThresholdsChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from vegetableFrequency.classifications. Omit a choice to browse."""
+input VegetableFrequencyChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recentDrugUse.classifications. Omit a choice to browse."""
+input RecentDrugUseChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gamblingRisk.classifications. Omit a choice to browse."""
+input GamblingRiskChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sedentaryPatterns.classifications. Omit a choice to browse."""
+input SedentaryPatternsChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dailySmokingByGroup.classifications. Omit a choice to browse."""
+input DailySmokingByGroupChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from avoidingGoingOut.classifications. Omit a choice to browse."""
+input AvoidingGoingOutChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unexpectedExpenses.classifications. Omit a choice to browse."""
+input UnexpectedExpensesChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from interpersonalDistrust.classifications. Omit a choice to browse."""
+input InterpersonalDistrustChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from institutionalDistrust.classifications. Omit a choice to browse."""
+input InstitutionalDistrustChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from demeaningTreatment.classifications. Omit a choice to browse."""
+input DemeaningTreatmentChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from violenceOrThreats.classifications. Omit a choice to browse."""
+input ViolenceOrThreatsChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from skippedMedicalCare.classifications. Omit a choice to browse."""
+input SkippedMedicalCareChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dentalCostBarrier.classifications. Omit a choice to browse."""
+input DentalCostBarrierChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from seriousDistress.classifications. Omit a choice to browse."""
+input SeriousDistressChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from positiveMentalHealth.classifications. Omit a choice to browse."""
+input PositiveMentalHealthChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from goodHealthByGroup.classifications. Omit a choice to browse."""
+input GoodHealthByGroupChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from perceivedStress.classifications. Omit a choice to browse."""
+input PerceivedStressChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from severePain.classifications. Omit a choice to browse."""
+input SeverePainChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from weightThresholds.classifications. Omit a choice to browse."""
+input WeightThresholdsChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from diabetesIncidence.classifications. Omit a choice to browse."""
+input DiabetesIncidenceChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from diabetesPrevalence.classifications. Omit a choice to browse."""
+input DiabetesPrevalenceChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+type NicotinePouchListings {
+  """Distinct product listings across all formats including products reporting zero nicotine."""
+  listings: AnnualFact!
+  """Median milligrams per pouch across listings. Includes listings reporting zero nicotine."""
+  median: AnnualFact!
+}
+
+type CollectionNetwork {
+  """Distinct listings by local register and station ID. Inspect locations for publisher coordinates."""
+  stations: AnnualFact!
+}
+
+type PackagingFlows {
+  """Reported tonnes of packaging placed on the market in 2025."""
+  supply: AnnualFact!
+  """Tonnes of packaging collected separately in 2025."""
+  collected: AnnualFact!
+  """Tonnes of packaging recycled in 2025."""
+  recycled: AnnualFact!
+  """Percentage recycled using reported supply in 2025."""
+  rate: AnnualFact!
+}
+
+type NitrogenOxideSources {
+  """Tonnes of nitrogen oxides from off-road vehicles and other machinery."""
+  machinery: AnnualFact!
+  """Tonnes of nitrogen oxides from electricity and district heating."""
+  power: AnnualFact!
+  """Tonnes of nitrogen oxides from domestic transport across all fuels."""
+  domestic: AnnualFact!
+  """Tonnes of nitrogen oxides from international transport as classified in the emissions inventory."""
+  international: AnnualFact!
+  """Tonnes of nitrogen oxides from solvents and other product use."""
+  products: AnnualFact!
+}
+
+type MineralFertiliserSales {
+  """Thousand tonnes of nitrogen sold in mineral fertilisers."""
+  nitrogen: AnnualFact!
+  """Thousand tonnes of phosphorus sold in mineral fertilisers."""
+  phosphorus: AnnualFact!
+  """Thousand tonnes of potassium sold in mineral fertilisers."""
+  potassium: AnnualFact!
+}
+
+type CropNitrogenInputs {
+  """Tonnes of plant available nitrogen from manure and mineral fertiliser."""
+  available: AnnualFact!
+  """Tonnes of nitrogen applied in mineral fertiliser."""
+  mineral: AnnualFact!
+  """Tonnes of total nitrogen applied in manure."""
+  manure: AnnualFact!
+}
+
+type ForestLandAssessments {
+  """Agricultural tax units in the forest land assessment."""
+  units: AnnualFact!
+  """Hectares of forest land in the assessment."""
+  area: AnnualFact!
+  """Average assessed forestry value in SEK per hectare."""
+  value: AnnualFact!
+}
+
+type NatureReserveDecisions {
+  """Cumulative decisions establishing nature reserves by county administrative boards."""
+  county: AnnualFact!
+  """Cumulative decisions establishing nature reserves by municipalities."""
+  local: AnnualFact!
+}
+
+type IndustrialEnergyWithTransport {
+  """Total GWh including transport in mining and manufacturing."""
+  total: AnnualFact!
+  """Electricity used in mining and manufacturing including transport in GWh."""
+  electricity: AnnualFact!
+  """Biofuels used in mining and manufacturing including transport in GWh."""
+  biofuels: AnnualFact!
+}
+
+type RegionalEnvironmentalOutput {
+  """Environmental sector value added in million SEK across counties."""
+  valueAdded: AnnualFact!
+  """People employed in environmental activities across counties."""
+  employed: AnnualFact!
+}
+
+type FixedInvestment {
+  """Gross fixed capital formation in million SEK at current prices."""
+  current: AnnualFact!
+  """Gross fixed capital formation in million SEK at 2020 reference prices."""
+  constant: AnnualFact!
+  """Annual percentage change in the volume of fixed investment."""
+  volumeChange: AnnualFact!
+}
+
+type NationalConsumptionFootprint {
+  """Consumption emissions in million tonnes of carbon dioxide equivalent."""
+  emissions: AnnualFact!
+}
+
+type ProductUseFootprint {
+  """Greenhouse gas emissions from solvents and other product use in thousand tonnes of carbon dioxide equivalent."""
+  emissions: AnnualFact!
+}
+
+type AdultMentalWellbeing {
+  """Percentage aged 16–84 reporting stress."""
+  stress: AnnualFact!
+  """Percentage aged 16–84 reporting serious psychological distress."""
+  distress: AnnualFact!
+  """Percentage aged 16–84 reporting good mental wellbeing."""
+  wellbeing: AnnualFact!
+}
+
+type HealthByIncome {
+  """Age-standardised percentage reporting good health in the lowest household income fifth."""
+  lowest: AnnualFact!
+  """Age-standardised percentage reporting good health in the highest household income fifth."""
+  highest: AnnualFact!
+}
+
+type AdultActivityLevels {
+  """Percentage aged 16–84 reporting at least 150 minutes of physical activity a week."""
+  active: AnnualFact!
+  """Percentage aged 16–84 sitting for at least ten hours a day."""
+  sedentary: AnnualFact!
+}
+
+type AdultTrust {
+  """Percentage aged 16–84 finding it hard to trust other people."""
+  people: AnnualFact!
+  """Percentage aged 16–84 with low confidence in institutions."""
+  institutions: AnnualFact!
+}
+
+type ForgoneMedicalCare {
+  """Percentage aged 16 and over forgoing medical care despite a need."""
+  share: AnnualFact!
+  """Lower confidence limit for unmet medical care in percent."""
+  lower: AnnualFact!
+  """Upper confidence limit for unmet medical care in percent."""
+  upper: AnnualFact!
+  """Responses to the unmet medical care question."""
+  responses: AnnualFact!
+}
+
+type RegisteredDiabetes {
+  """Four-year average of new type 2 diabetes registrations per 100,000 residents aged 25 and over."""
+  newCases: AnnualFact!
+  """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
+  prevalence: AnnualFact!
 }

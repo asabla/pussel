@@ -1,0 +1,25 @@
+# These counts describe the listings available at retrieval.
+query ListingSnapshots {
+  sweden {
+    transport {
+      rideSharing { classifications(dimension: "County", first: 25) { totalCount edges { node { value } } } }
+    }
+    compare(
+      fromYear: 2026
+      toYear: 2026
+      series: [
+        { transport: { rideSharing: { county: "Blekinge län", statistic: "Offered trips" } } }
+        { transport: { rideSharing: { county: "Blekinge län", statistic: "Requested trips" } } }
+      ]
+    ) {
+      columns { series { unit source { publisher method } } }
+      rows { year readings { value status } }
+    }
+    consumerProducts {
+      pouches(year: 2026) {
+        listings { value unit }
+        median { value unit source { publisher licence } }
+      }
+    }
+  }
+}

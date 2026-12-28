@@ -1,0 +1,26 @@
+query AirAndIndustry {
+  sweden {
+    environment {
+      nitrogenOxides(year: 2025) {
+        machinery { value unit }
+        power { value unit }
+        domestic { value unit source { publisher } }
+        international { value unit }
+      }
+    }
+    energy {
+      energyWithTransport(year: 2025) {
+        total { value unit source { publisher } }
+        electricity { value unit }
+        biofuels { value unit }
+      }
+    }
+    economy {
+      investment(year: 2024) {
+        current { value unit }
+        constant { value unit }
+        volumeChange { value unit }
+      }
+    }
+  }
+}

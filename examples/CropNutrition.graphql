@@ -1,0 +1,18 @@
+# Both periods end in 2025. Sales and application estimates use different units.
+query CropNutrition {
+  sweden {
+    agriculture {
+      fertiliser(year: 2025) {
+        nitrogen { value unit source { method } }
+        phosphorus { value unit }
+        potassium { value unit }
+      }
+      nitrogen(year: 2025) {
+        available { value unit }
+        mineral { value unit }
+        manure { value unit }
+      }
+      gap: nitrogen(year: 2024) { available { value status } }
+    }
+  }
+}

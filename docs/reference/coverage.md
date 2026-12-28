@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 104 additional portal datasets. Only the environmental monitoring register has a 2026 observation. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 149 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing and nicotine pouch listings. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 562 | 353,254 | 2,512,204 |
+| SCB PxWeb v2 | 591 | 359,071 | 2,591,090 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 319 | 98,697 | 613,855 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 436 | 111,723 | 721,544 |
 | CSN, student finance | 44 | 27,942 | 247,708 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -33,12 +33,35 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
-| Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
+| Civic Tech Sweden, agency workforce and recycling stations | 2 | 605 | 9,004 |
+| Skjutsgruppen, ridesharing | 1 | 126 | 126 |
+| Snusjakten, nicotine pouch contents | 1 | 18 | 18 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
-| **Total** | **2,101** | **510,589** | **3,914,323** |
+| **Total** | **2,250** | **529,577** | **4,101,043** |
 
-The 73 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,101 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,039 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,250 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,188 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Listings on 28 December 2026
+
+| Source | Unit of observation | Limits |
+| --- | --- | --- |
+| [Skjutsgruppen ideell förening](https://resor.skjutsgruppen.se/api/statistik.csv), CC0 1.0 | Six published statistics for each of 21 counties | Local rows sit below the county totals and are excluded. The listing period is unknown. Offers and requests cannot establish completed trips, occupancy or distance saved. |
+| [Snusjakten](https://snusjakten.se/oppen-nikotindata.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Pussel groups 900 product listings by format and calculates the median nicotine content in mg per pouch | Each listing has equal weight, including reported zeroes. The figures describe listed products. Sales and exposure are unknown. |
+| [Civic Tech Sweden](https://github.com/civictechsweden/oppna-atervinningsdata), CC0 1.0 | 4,753 station listings across 256 local codes | Coverage is partial. Station numbers can recur in other areas. Some points share coordinates or appear misplaced. Pussel keeps the supplied positions. |
+
+## Health by population group
+
+The release adds 102 National Public Health Survey tables, five living conditions survey tables on care and ten tables on registered type 2 diabetes via Folkhälsomyndigheten. The public health survey covered ages 16–84 through 2020 and expanded to ages 16 and above. Some series retain the narrower age range. Check the population and source notes for the age limits on education breakdowns. Compare income fifths within one survey and adjustment method.
+
+The diabetes rates cover people aged 25 and over per 100,000 residents of the selected population. The year identifies the end of a four-year average. The 2022 and 2023 observations share three years of data.
+
+## Resources and production
+
+- Fertiliser sales and applications use the final year of the crop year. Application surveys leave gaps. Distinguish nutrients available to plants from total nutrient content.
+- Packaging editions cover 2020–2023, 2024 and 2025. Select the corresponding edition and supply basis when comparing recycling rates. Deposit packaging overlaps broader material categories. Separate collection appears in the 2025 edition.
+- Industrial energy including transport covers mining and manufacturing. Domestic and international transport emissions have different inventory boundaries. Check the pollutant and unit before aggregating.
+- Forest assessments use valuation or tax units, depending on the table. Reserve decisions accumulate by authority. Areas can overlap, so adding them can overstate protected land.
 
 ## School, family and working life
 

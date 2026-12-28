@@ -306,6 +306,12 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "HealthByIncome",
+        "CompareHealthByIncome",
+        "RecyclingStations",
+        "CropNutrition",
+        "AirAndIndustry",
+        "ListingSnapshots",
         "SchoolLife",
         "CompareSchoolPressure",
         "TemperatureExtremes",
@@ -611,6 +617,11 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use CompareHealthByIncome.graphql and health-survey.csv for income fifths. Keep the same population,
+sex, statistic and age adjustment. HealthByIncome.graphql includes overlapping four-year diabetes estimates.
+Use CropNutrition.graphql for ending crop years and AirAndIndustry.graphql for nitrogen oxide sources.
+ListingSnapshots.graphql covers published ridesharing offers and requests and product listings at retrieval.
+RecyclingStations.graphql uses a map window. Recycling listings can share coordinates and coverage is partial.
 Use school-health.csv for school health waves at ages 11, 13 and 15. Filter by one breakdown
 before selecting a group. The category column distinguishes overweight from obesity.
 Use SchoolLife.graphql and CompareSchoolPressure.graphql for school surveys by ending year.
@@ -623,7 +634,7 @@ Use StudentPayments.graphql for loan receipts, charges and vocational courses.
 Use WorkAndIncome.graphql for work-related health problems and income measures.
 Open sites.geojson in a GIS or use MonitoringSites.graphql to filter by map bounds.
 Coordinates are longitude then latitude in WGS 84 degrees. Join seriesId to series.csv.
-The 2026 counts describe mapped sites on the snapshot date. They do not measure sampling activity.
+Mapped counts describe registered sites at retrieval. They do not measure sampling or recycling activity.
 Use HouseholdResources.graphql for rent and residual incomes, StudentSupport.graphql for grants and loans,
 EnterpriseTechnology.graphql for digital access and InfectionReports.graphql for reported cases and rates.
 Use LibraryVisits.graphql to check response coverage alongside reported visits.
@@ -698,7 +709,7 @@ Blank cells have no numeric observation. The source flag and notes may explain w
 Use the long table for quality flags and sample counts. The wide table only contains numeric values.
 For the survey, confidence limits, response counts and percentages are separate series. Years without a
 survey stay blank. Use published totals where groups overlap. Do not sum categories alongside their totals.
-Riksbank figures average reported days. SMHI figures average 12 monthly means for an individual station.
+Riksbank figures average reported days. SMHI station means average 12 monthly means. Extremes require complete daily calendars.
 Component coverage varies. Transport emissions cover all domestic transport, including other modes besides cars.
 
 UTF-8 CSV with a BOM. Import identifiers and dimension codes as text. Array fields contain JSON.

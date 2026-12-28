@@ -248,6 +248,25 @@ public sealed partial class Discovery
         BindLabourMigrationFamilies();
         BindEnvironmentalInnovation();
         BindDigitalEnvironmentalTools();
+        BindNicotinePouchListings();
+        BindCollectionNetwork();
+        BindPackagingFlows();
+        BindNitrogenOxideSources();
+        BindMineralFertiliserSales();
+        BindCropNitrogenInputs();
+        BindForestLandAssessments();
+        BindNatureReserveDecisions();
+        BindIndustrialEnergyWithTransport();
+        BindRegionalEnvironmentalOutput();
+        BindFixedInvestment();
+        BindNationalConsumptionFootprint();
+        BindProductUseFootprint();
+        BindAdultMentalWellbeing();
+        BindHealthByIncome();
+        BindAdultActivityLevels();
+        BindAdultTrust();
+        BindForgoneMedicalCare();
+        BindRegisteredDiabetes();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1016,6 +1035,130 @@ public sealed partial class Discovery
     private void BindDigitalEnvironmentalTools()
     {
         Map("DigitalEnvironmentalTools.energy", "digital.digitalEnergySavings", "%");
+    }
+
+    private void BindNicotinePouchListings()
+    {
+        Map("NicotinePouchListings.listings", "consumerProducts.nicotinePouchListings", "listings");
+        Map("NicotinePouchListings.median", "consumerProducts.medianNicotineContent", "mg/pouch");
+    }
+
+    private void BindCollectionNetwork()
+    {
+        Map("CollectionNetwork.stations", "environment.recyclingStations", "sites");
+    }
+
+    private void BindPackagingFlows()
+    {
+        Map("PackagingFlows.supply", "environment.reportedPackagingSupply", "tonnes");
+        Map("PackagingFlows.collected", "environment.collectedPackaging", "tonnes");
+        Map("PackagingFlows.recycled", "environment.recycledPackaging", "tonnes");
+        Map("PackagingFlows.rate", "environment.reportedPackagingRate", "%");
+    }
+
+    private void BindNitrogenOxideSources()
+    {
+        Map("NitrogenOxideSources.machinery", "environment.machineryNitrogenOxides", "tonnes");
+        Map("NitrogenOxideSources.power", "environment.powerNitrogenOxides", "tonnes");
+        Map("NitrogenOxideSources.domestic", "environment.domesticNitrogenOxides", "tonnes");
+        Map("NitrogenOxideSources.international", "environment.internationalNitrogenOxides", "tonnes");
+        Map("NitrogenOxideSources.products", "environment.productsNitrogenOxides", "tonnes");
+    }
+
+    private void BindMineralFertiliserSales()
+    {
+        Map("MineralFertiliserSales.nitrogen", "agriculture.nitrogenSales", "thousand tonnes");
+        Map("MineralFertiliserSales.phosphorus", "agriculture.phosphorusSales", "thousand tonnes");
+        Map("MineralFertiliserSales.potassium", "agriculture.potassiumSales", "thousand tonnes");
+    }
+
+    private void BindCropNitrogenInputs()
+    {
+        Map("CropNitrogenInputs.available", "agriculture.availableCropNitrogen", "tonnes");
+        Map("CropNitrogenInputs.mineral", "agriculture.mineralCropNitrogen", "tonnes");
+        Map("CropNitrogenInputs.manure", "agriculture.manureCropNitrogen", "tonnes");
+    }
+
+    private void BindForestLandAssessments()
+    {
+        Map("ForestLandAssessments.units", "forestry.forestTaxUnits", "tax units");
+        Map("ForestLandAssessments.area", "forestry.assessedForestArea", "hectares");
+        Map("ForestLandAssessments.value", "forestry.forestValuePerHectare", "SEK/ha");
+    }
+
+    private void BindNatureReserveDecisions()
+    {
+        Map("NatureReserveDecisions.county", "nature.countyReserveDecisions", "decisions");
+        Map("NatureReserveDecisions.local", "nature.localReserveDecisions", "decisions");
+    }
+
+    private void BindIndustrialEnergyWithTransport()
+    {
+        Map("IndustrialEnergyWithTransport.total", "energy.industryEnergyWithTransport", "GWh");
+        Map("IndustrialEnergyWithTransport.electricity", "energy.industryPowerWithTransport", "GWh");
+        Map("IndustrialEnergyWithTransport.biofuels", "energy.industryBiofuelsWithTransport", "GWh");
+    }
+
+    private void BindRegionalEnvironmentalOutput()
+    {
+        Map("RegionalEnvironmentalOutput.valueAdded", "environmentalEconomy.environmentalValueAdded", "SEK million");
+        Map("RegionalEnvironmentalOutput.employed", "environmentalEconomy.environmentalJobs", "persons");
+    }
+
+    private void BindFixedInvestment()
+    {
+        Map("FixedInvestment.current", "economy.fixedInvestmentCurrent", "SEK million");
+        Map("FixedInvestment.constant", "economy.fixedInvestmentConstant", "SEK million (2020 prices)");
+        Map("FixedInvestment.volumeChange", "economy.investmentVolumeChange", "%");
+    }
+
+    private void BindNationalConsumptionFootprint()
+    {
+        Map("NationalConsumptionFootprint.emissions", "climate.consumptionEmissionsTotal", "million tonnes CO₂e");
+    }
+
+    private void BindProductUseFootprint()
+    {
+        Map("ProductUseFootprint.emissions", "climate.productUseCarbon", "kt CO₂e");
+    }
+
+    private void BindAdultMentalWellbeing()
+    {
+        Map("AdultMentalWellbeing.stress", "healthEquity.adultStress", "%");
+        Map("AdultMentalWellbeing.distress", "healthEquity.adultSeriousDistress", "%");
+        Map("AdultMentalWellbeing.wellbeing", "healthEquity.adultWellbeing", "%");
+    }
+
+    private void BindHealthByIncome()
+    {
+        Map("HealthByIncome.lowest", "healthEquity.goodHealthLowestIncome", "%");
+        Map("HealthByIncome.highest", "healthEquity.goodHealthHighestIncome", "%");
+    }
+
+    private void BindAdultActivityLevels()
+    {
+        Map("AdultActivityLevels.active", "livingHabits.adultsActiveWeekly", "%");
+        Map("AdultActivityLevels.sedentary", "livingHabits.adultsSittingDaily", "%");
+    }
+
+    private void BindAdultTrust()
+    {
+        Map("AdultTrust.people", "socialConditions.lowPersonalTrust", "%");
+        Map("AdultTrust.institutions", "socialConditions.lowInstitutionalTrust", "%");
+    }
+
+    private void BindForgoneMedicalCare()
+    {
+        Map("ForgoneMedicalCare.share", "healthEquity.skippedCareShare", "%");
+        Map("ForgoneMedicalCare.lower", "healthEquity.skippedCareLower", "%");
+        Map("ForgoneMedicalCare.upper", "healthEquity.skippedCareUpper", "%");
+        Map("ForgoneMedicalCare.responses", "healthEquity.skippedCareResponses", "responses");
+    }
+
+    private void BindRegisteredDiabetes()
+    {
+        Map("RegisteredDiabetes.newCases", "healthEquity.registeredDiabetesIncidence", "per 100,000 people");
+        Map("RegisteredDiabetes.prevalence", "healthEquity.registeredDiabetesPrevalence", "per 100,000 people");
     }
 
     private void BindEcosystems()

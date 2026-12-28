@@ -1,0 +1,22 @@
+query CompareHealthByIncome {
+  sweden {
+    compare(
+      fromYear: 2020
+      toYear: 2024
+      series: [
+        { healthEquity: { goodHealthByGroup: {
+          indicator: "Good or very good health", breakdown: "Income", group: "Lowest fifth",
+          population: "Age standardised", sex: "All", statistic: "Estimate"
+        } } }
+        { healthEquity: { goodHealthByGroup: {
+          indicator: "Good or very good health", breakdown: "Income", group: "Highest fifth",
+          population: "Age standardised", sex: "All", statistic: "Estimate"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

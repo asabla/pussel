@@ -662,6 +662,66 @@ def check_measurements(key, series, cells):
     return checked
 
 
+def check_register(raw, series, provider, captured):
+    if provider == "CivicTech":
+        (row,) = series
+        sites = {
+            site["municipalityCode"] + ":" + site["id"]: (
+                site["name"] or None,
+                site["longitude"],
+                site["latitude"],
+            )
+            for site in json.loads(raw)
+        }
+        assert row["snapshot"] == captured
+        assert len(row["locations"]) == len(sites)
+        for site in row["locations"]:
+            assert sites.pop(site["id"]) == (
+                site["name"],
+                site["longitude"],
+                site["latitude"],
+            )
+        assert row["points"] == [
+            dict(year=int(captured[:4]), value=len(row["locations"]))
+        ]
+        return 1
+
+    actual = {}
+    for item in series:
+        (point,) = item["points"]
+        assert point["year"] == int(captured[:4])
+        actual[tuple(a["code"] for a in item["axes"])] = point["value"]
+    assert len(actual) == len(series)
+    rows = raw.decode("utf-8-sig").splitlines()
+    if provider == "Skjutsgruppen":
+        measures = (
+            "Offered trips",
+            "Requested trips",
+            "Offered seats",
+            "Requested seats",
+            "Distance",
+            "Distance per trip",
+        )
+        for county, local, *values in list(csv.reader(rows))[2:]:
+            if not local:
+                for measure, value in zip(measures, values, strict=True):
+                    assert actual.pop((county, measure)) == int(value)
+    else:
+        assert provider == "Snusjakten"
+        groups = defaultdict(list)
+        for product in csv.DictReader(rows):
+            for size in {"All", product["format"].strip() or "Unspecified"}:
+                groups[size].append(Decimal(product["mg_per_pouch"]))
+        for size, amounts in groups.items():
+            amounts.sort()
+            middle = len(amounts) // 2
+            center = (amounts[middle] + amounts[~middle]) / 2
+            assert actual.pop((size, "Median content")) == float(center)
+            assert actual.pop((size, "Listings")) == len(amounts)
+    assert not actual
+    return len(series)
+
+
 def check_sites(raw, series, host):
     collection = json.loads(raw)
     assert collection["numberMatched"] == len(collection["features"])
@@ -720,11 +780,11 @@ def calendar_year(axis, labels, code, provider):
 
     if provider == "SCB" and "/" in labels[code]:
         start, end = labels[code].split("/")
-        assert (int(start) + 1) % 100 == int(end)
+        assert str(int(start) + 1)[-len(end) :] == end and len(end) in (2, 4)
         return int(start) + 1
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
-        assert int(end) == int(start) + (1 if provider == "FOHM" else 2)
+        assert int(end) - int(start) in ((1, 3) if provider == "FOHM" else (2,))
         return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])
@@ -822,6 +882,10 @@ def main():
 
         if source["provider"] == "NV":
             checked += check_sites(raw, series, plan["layout"]["host"])
+        elif plan.get("layout", {}).get("snapshot"):
+            checked += check_register(
+                raw, series, source["provider"], data["retrieved"]
+            )
         elif "layout" in plan:
             cells = service_cells(plan, raw, source, cache, overrides)
             checked += check_measurements(key, series, cells)

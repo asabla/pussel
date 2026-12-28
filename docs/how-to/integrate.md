@@ -17,6 +17,10 @@ Keep provider identifiers in the import plans and private bindings. Map inputs t
 
 Add a raw observation check in `tests/check_sources.py`, an example under `examples/` and an HTTP regression test under `tests/`. Check discovery in both English and Swedish.
 
+## Add a dated register
+
+After defining the measure, dimensions and units, confirm the portal distribution and licence. Bind the input with `layout.snapshot` and add a reader in `tools/registers.py`. Use the capture date for the snapshot and document the period covered by any counts. Reject duplicate keys within their reporting area. Test the reader with `tests/test_registers.py` and reconcile the released observations independently in `tests/check_sources.py`.
+
 ## Add a monitoring programme
 
 Confirm that the catalogue links both the feature service and the programme filter. Use the reviewed projection in `tools/monitoring.py`. Check the returned CRS, date, matched count, public status and unique site IDs. Omit records with no position from the mapped total and report the exclusion count. Keep the programme name in the canonical classification. The source binding owns the service filter.
@@ -54,10 +58,10 @@ Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. T
 
 Use `participation.csv` to analyse living conditions and disability at work. Filter by `path` and inspect the population labels in `categories`. Pair `share_pct` with `margin_pp` and `people_thousands` with `margin_thousands`. Leave empty values missing.
 
-Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` that joins to `id` in `series.csv`. Use the `snapshot` property for the register date.
+Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` that joins to `id` in `series.csv`. Use the `snapshot` property for the register date. Filter `path` to `sweden.environment.recyclingNetwork` for recycling stations. Preserve the full feature ID, including leading zeroes and the local code.
 
 Open `school-health.csv` to compare survey waves for pupils aged 11, 13 and 15. Select a `path`, then one `breakdown` before filtering by `group` and `sex`. For weight status, also select a `category`. Each row shows the school year ending in `year`. The confidence limits are percentages. Blank cells mean the statistic is unavailable. Use `sourceId` to check the published period in `sources.csv`.
 
 Open `environmental-health.csv` for the adult environmental health survey. Filter by `path`, then use `categories`, `age`, `sex` and `year` to select a population and response. Each row aligns the estimate and confidence limits in percent with the response count. Empty cells indicate missing values. Use `sourceId` to find the question wording and eligibility notes in `sources.csv`.
 
-Start with `sweden.csv` for 567 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Start with `sweden.csv` for 615 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

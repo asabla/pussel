@@ -16,6 +16,8 @@ import portal
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Skjutsgruppen="resor.skjutsgruppen.se",
+    Snusjakten="snusjakten.se",
     NV="stationsregister.miljodatasamverkan.se",
     KB="bibstat.kb.se",
     CivicTech="raw.githubusercontent.com",
@@ -141,7 +143,7 @@ def main():
     retrieved = args.offline or download(args.cache, plans)
     catalogue = portal.project(args.cache / "all.rdf")
     rows = {r["uri"]: r for r in catalogue["records"]}
-    panel = annual.build(args.cache, plans, rows)
+    panel = annual.build(args.cache, plans, rows, retrieved)
     n = sum(p["value"] is not None for s in panel["series"] for p in s["points"])
     annual.require(
         n >= 710000 and len(panel["series"]) >= 55000, "Unexpected annual coverage loss"

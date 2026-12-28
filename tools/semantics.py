@@ -36,6 +36,7 @@ UNITS = {
     "t": "tonnes",
     "kt": "thousand tonnes",
     "kt CO2-eqv.": "kt CO₂e",
+    "kt CO2-ekv.": "kt CO₂e",
     "Rate": "deaths per 100,000 people",
     "1 000 nm3": "thousand normal cubic metres",
     "Kg per hectare": "kg per hectare",

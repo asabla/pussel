@@ -393,6 +393,18 @@ public static class Graph
             RegisterAnnualFields("SwedishMigration", "labourMigration");
             RegisterAnnualFields("SwedishBusiness", "innovation");
             RegisterAnnualFields("SwedishDigital", "environmentalTools");
+            RegisterAnnualFields("SwedishConsumerProducts", "pouches");
+            RegisterAnnualFields("SwedishEnvironment", "collectionNetwork", "packaging", "nitrogenOxides");
+            RegisterAnnualFields("SwedishAgriculture", "fertiliser", "nitrogen");
+            RegisterAnnualFields("SwedishForestry", "assessments");
+            RegisterAnnualFields("SwedishNature", "designations");
+            RegisterAnnualFields("SwedishEnergy", "energyWithTransport");
+            RegisterAnnualFields("SwedishEnvironmentalEconomy", "regionalOutput");
+            RegisterAnnualFields("SwedishEconomy", "investment");
+            RegisterAnnualFields("SwedishClimate", "consumptionTotal", "productUse");
+            RegisterAnnualFields("SwedishHealthEquity", "mentalWellbeing", "healthByIncome", "medicalAccess", "diabetes");
+            RegisterAnnualFields("SwedishLivingHabits", "activityLevels");
+            RegisterAnnualFields("SwedishSocialConditions", "trust");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");

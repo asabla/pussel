@@ -46,6 +46,17 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `healthEquity.healthByIncome`, `healthEquity.mentalWellbeing` | `goodHealthByGroup`, `perceivedStress`, `seriousDistress`, `positiveMentalHealth` | Age-standardised income comparison and unadjusted adult mental health estimates |
+| `healthEquity.medicalAccess`, `healthEquity.diabetes` | `skippedMedicalCare`, `diabetesIncidence`, `diabetesPrevalence` | Survey estimates with limits and separate four-year register averages |
+| `livingHabits.activityLevels`, `socialConditions.trust` | `activityThresholds`, `sedentaryPatterns`, `interpersonalDistrust`, `institutionalDistrust` | Unadjusted estimates for ages 16–84 |
+| `consumerProducts.pouches` | `pouchComposition` | Listings and median milligrams per pouch by format |
+| `environment.collectionNetwork`, `environment.packaging` | `recyclingNetwork`, `packagingRecovery` | Station snapshot and separate national packaging flows |
+| `environment.nitrogenOxides` | `domesticTransportPollution`, `internationalTransportPollution`, `machineryAirPollution`, `powerAirPollution`, `productAirPollution` | Selected sources in tonnes |
+| `agriculture.fertiliser`, `agriculture.nitrogen` | `fertiliserSales`, `nitrogenByGroup` | Sales and applications by crop year ending in the selected year |
+| `forestry.assessments`, `nature.designations` | `forestOwnershipValues`, `protectionDecisions` | Forest assessments and cumulative reserve decisions |
+| `energy.energyWithTransport` | `energyByIndustryWithTransport`, `energyByCarrierWithTransport` | Mining and manufacturing energy in GWh |
+| `economy.investment`, `environmentalEconomy.regionalOutput` | `fixedInvestment`, `environmentalSectorByCounty` | Gross fixed capital formation and national environmental accounts totals |
+| `climate.consumptionTotal`, `climate.productUse` | `consumptionIndicator`, `productUseEmissions` | Consumption emissions in million tonnes and product use emissions in thousand tonnes of CO₂ equivalent |
 | `environmentalHealth.outdoors`, `environmentalHealth.drinkingWater` | `greenSpaceAccess`, `privateWellTesting` | Adult survey estimates, limits and response counts by survey wave |
 | `environmentalHealth.homes`, `environmentalHealth.noise`, `environmentalHealth.hearing` | `dampAndMould`, `noiseAnnoyance`, `hearingDifficulty` | Indoor conditions, disturbance, hearing loss and aid use |
 | `environmentalHealth.symptoms`, `environmentalHealth.sun`, `environmentalHealth.tobacco` | `nickelSensitivity`, `sunburnFrequency`, `smokingHabits` | Self-reported health and exposures |
@@ -131,7 +142,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 2,039 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 2,188 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

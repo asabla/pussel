@@ -19,6 +19,7 @@ import annual_libraries
 import annual_public
 import annual_services
 import monitoring
+import registers
 import temperature
 
 TIME_AXES = {
@@ -110,7 +111,13 @@ def period_end(period, code, label):
         require(end % 100 == int(code[-2:]), "Nonconsecutive academic year")
         return end
 
-    span = {"school": 1, "triennial": 2}[period]
+    if period == "crop":
+        require(re.fullmatch(r"[0-9]{4}/[0-9]{4}", code), "Invalid crop year")
+        start, end = map(int, code.split("/"))
+        require(end == start + 1, "Nonconsecutive crop year")
+        return end
+
+    span = {"school": 1, "triennial": 2, "fourYear": 3}[period]
     require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid reporting period")
     start, end = map(int, code.split("-"))
     require(end == start + span, "Unexpected reporting period length")
@@ -570,7 +577,7 @@ def precipitation(key, raw, source, records):
     yield dict(id=key, axes=[], label=title, unit="mm", points=points)
 
 
-def read_series(key, plan, raw, source, cache, records):
+def read_series(key, plan, raw, source, cache, records, retrieved):
     if plan["provider"] == "NV":
         reader = monitoring.snapshot(
             key, plan, raw, source, records[source["portalUri"]]
@@ -579,6 +586,9 @@ def read_series(key, plan, raw, source, cache, records):
         reader = temperature.extremes(key, raw, source, records[source["portalUri"]])
     elif key.startswith("SMHI-rain-"):
         reader = precipitation(key, raw, source, records)
+    elif plan.get("layout", {}).get("snapshot"):
+        verify_layout(key, plan, source, records)
+        reader = registers.snapshot(key, raw, source, retrieved)
     elif "layout" in plan:
         verify_layout(key, plan, source, records)
         reader = annual_services.project(key, plan, raw, source, cache)
@@ -680,7 +690,7 @@ def append_continuations(cache, plans, series, sources):
                 notes.append(spec["credit"])
 
 
-def build(cache, plans, records):
+def build(cache, plans, records, retrieved):
     sources, series, seen = [], [], set()
     for key, plan in plans.items():
         raw = (cache / key).read_bytes()
@@ -712,7 +722,7 @@ def build(cache, plans, records):
                 )
             },
         )
-        rows = read_series(key, plan, raw, source, cache, records)
+        rows = read_series(key, plan, raw, source, cache, records, retrieved)
         assign_source(key, rows, seen)
 
         sources.append(source)

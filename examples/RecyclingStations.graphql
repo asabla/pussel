@@ -1,0 +1,26 @@
+# The register snapshot and packaging flows have separate dates and coverage.
+query RecyclingStations {
+  sweden {
+    environment {
+      recyclingStations {
+        latest { year value unit }
+        at(year: 2025) { status value }
+        locations(
+          within: { west: 17.9, south: 59.25, east: 18.2, north: 59.4 }
+          first: 3
+        ) {
+          snapshot
+          totalCount
+          edges { node { id name longitude latitude } }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+      packaging(year: 2025) {
+        supply { value unit }
+        collected { value unit }
+        recycled { value unit }
+        rate { value unit }
+      }
+    }
+  }
+}
