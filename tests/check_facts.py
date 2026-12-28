@@ -20,6 +20,20 @@ def run(query):
 
 
 cases = {
+    "education.progression": "preschool eligible graduated",
+    "immunisation.coverage": "hpv mmr",
+    "injuryPrevention.treatment": "olderFalls youthAccidents",
+    "housing.crowding": "adults childrenAndYouth",
+    "healthEquity.incidence": "heartAttack stroke",
+    "healthEquity.earlyDeaths": "lowest highest",
+    "lifeExpectancy.atBirth": "women men",
+    "maternalHealth.childbirth": "cases share",
+    "maternalHealth.infancy": "firstWeek firstYear",
+    "studentDebt.balances": "borrowers debt",
+    "studentDebt.assessments": "borrowers amount",
+    "courtPerformance.districtTimes": "criminal civil",
+    "courtPerformance.fastTrack": "decisions fromOffence fromIndictment",
+    "elderCare.serviceCoverage": "women men",
     "marineWildlife.examinations": "seals cetaceans porpoises",
     "forestEcology.berries": "bilberries lingonberries",
     "forestEcology.defoliation": "pine spruce",

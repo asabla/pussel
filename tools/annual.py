@@ -72,7 +72,31 @@ def published_unit(dimensions, cats):
     return cats["ContentsCode"]["unit"][dimensions["ContentsCode"]]["base"]
 
 
+def debt_unit(dimensions, categories):
+    metric = next(axis for axis in dimensions if axis.startswith("Antal personer"))
+    label = categories[metric]["label"][dimensions[metric]]
+    return {"Antal personer": "persons", "Belopp (MSEK)": "SEK million"}[label]
+
+
+def observation_years(provider, axis, codes, categories):
+    if axis == "Skuldberäkningsdatum":
+        # The codes are ordinal. The observation is the opening balance on 1 January.
+        dates = [date.fromisoformat(categories[axis]["label"][code]) for code in codes]
+        require(
+            all((day.month, day.day) == (1, 1) for day in dates),
+            "Unexpected debt reference date",
+        )
+        return [day.year for day in dates]
+
+    if provider in ("SLU", "Courts"):
+        return [int(categories[axis]["label"][code]) for code in codes]
+
+    return [int(code) for code in codes]
+
+
 def unit_for(key, dimensions, cats, plan):
+    if plan.get("debt"):
+        return debt_unit(dimensions, cats)
     if "measureUnits" in plan:
         return plan["measureUnits"][dimensions["ContentsCode"]]
     if plan["provider"] == "Courts":
@@ -113,6 +137,19 @@ def unit_for(key, dimensions, cats, plan):
 
 
 def validate_scope(key, plan, codes, cats):
+    if "publishedUnits" in plan:
+        units = cats["ContentsCode"]["unit"]
+        bases = {code: units[code]["base"] for code in codes["ContentsCode"]}
+        require(bases == plan["publishedUnits"], key + " changed publication units")
+
+    if "Landsting" in codes:
+        # The pregnancy register publishes national and regional rows together.
+        require(
+            plan.get("slice", {}).get("Landsting") == ["00"]
+            and cats["Landsting"]["label"].get("00") == "Riket",
+            key + " requires the national maternity care total",
+        )
+
     if "Region" in codes:
         national = plan.get("nationalCode", "00")
         require(
@@ -143,7 +180,14 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         licence="Eurostat reuse policy" if provider == "Eurostat" else "CC0 1.0",
     )
 
-    if provider == "CSN":
+    if plan.get("debt"):
+        source["method"] = (
+            "Published figures at 1 January, across student loan schemes."
+        )
+        source["notes"].append(
+            "Use published totals. Amounts assessed for repayment are not cash received."
+        )
+    elif provider == "CSN":
         source["notes"].append(
             "Use reported totals. A student can appear in several categories."
         )
@@ -170,14 +214,21 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         )
 
 
+def time_dimension(key, plan, ids):
+    provider = plan["provider"]
+    if plan.get("debt"):
+        require(provider == "CSN", key + " unexpected loan provider")
+        return "Skuldberäkningsdatum"
+    if provider == "SLU":
+        return annual_land.inventory_period(ids)
+    return TIME_AXES[provider]
+
+
 def jsonstat(key, plan, raw, source):
     d = json.loads(raw)
     ids, sizes = d["id"], d["size"]
     provider = plan["provider"]
-    if provider == "SLU":
-        time_axis = annual_land.inventory_period(ids)
-    else:
-        time_axis = TIME_AXES[provider]
+    time_axis = time_dimension(key, plan, ids)
 
     require(
         d["class"] == "dataset"
@@ -199,11 +250,8 @@ def jsonstat(key, plan, raw, source):
     # JSON-stat uses row-major order. CSN places year before sex and measure.
     strides = {k: prod(sizes[i + 1 :]) for i, k in enumerate(ids)}
     time_codes = codes.pop(time_axis)
-    # PxWeb uses ordinal codes for the court and forest tables, including non-final time axes.
-    years = [
-        int(cats[time_axis]["label"][y] if provider in ("SLU", "Courts") else y)
-        for y in time_codes
-    ]
+    years = observation_years(provider, time_axis, time_codes, cats)
+
     for axis, selection in plan.get("slice", {}).items():
         require(set(selection) <= set(codes[axis]), key + " unknown category")
         codes[axis] = selection
@@ -547,6 +595,8 @@ def build(cache, plans, records):
                     "nationalCode",
                     "inventory",
                     "measureUnits",
+                    "debt",
+                    "publishedUnits",
                     "csv",
                     "layout",
                 )

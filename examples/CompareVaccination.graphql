@@ -1,0 +1,21 @@
+# Keep vaccine, sex and income definition fixed. Compare the bottom and top fifths.
+query CompareVaccination {
+  sweden {
+    compare(
+      fromYear: 2021
+      toYear: 2025
+      series: [
+        { immunisation: { vaccineUptake: {
+          indicator: "MMR", breakdown: "Household income", group: "Income quintile 1", sex: "All"
+        } } }
+        { immunisation: { vaccineUptake: {
+          indicator: "MMR", breakdown: "Household income", group: "Income quintile 5", sex: "All"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

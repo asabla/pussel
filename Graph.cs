@@ -297,6 +297,16 @@ public static class Graph
                 graph.AddResolver("SwedishCommerce", trade, c => FactPeriod.At(c.ArgumentValue<int>("year")) with { Segment = trade });
             }
 
+            RegisterAnnualFields("SwedishEducation", "progression");
+            RegisterAnnualFields("SwedishImmunisation", "coverage");
+            RegisterAnnualFields("SwedishInjuryPrevention", "treatment");
+            RegisterAnnualFields("SwedishHousing", "crowding");
+            RegisterAnnualFields("SwedishHealthEquity", "incidence", "earlyDeaths");
+            RegisterAnnualFields("SwedishLifeExpectancy", "atBirth");
+            RegisterAnnualFields("SwedishMaternalHealth", "childbirth", "infancy");
+            RegisterAnnualFields("SwedishStudentDebt", "balances", "assessments");
+            RegisterAnnualFields("SwedishCourtPerformance", "districtTimes", "fastTrack");
+            RegisterAnnualFields("SwedishElderCare", "serviceCoverage");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");

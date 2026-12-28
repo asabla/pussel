@@ -165,6 +165,9 @@ public sealed partial class Discovery
 
     private void BindFacts()
     {
+        BindLivingConditionsAndPrevention();
+        BindHealthOutcomes();
+        BindStudentLoansAndCourts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -229,6 +232,59 @@ public sealed partial class Discovery
 
     private StatisticalSeries Exact(string group, params string[] labels) => measures[group].Items
         .Single(s => s.Categories.Select(c => c.Value).SequenceEqual(labels));
+
+    private void BindLivingConditionsAndPrevention()
+    {
+        Map("SchoolProgressionRates.preschool", "education.preschoolEntry", "%");
+        Map("SchoolProgressionRates.eligible", "education.secondaryEligibility", "%");
+        Map("SchoolProgressionRates.graduated", "education.fourYearGraduation", "%");
+
+        Map("ChildVaccinationCoverage.hpv", "immunisation.hpvCoverage", "%");
+        Map("ChildVaccinationCoverage.mmr", "immunisation.mmrCoverage", "%");
+
+        Map("TreatedInjuryRates.olderFalls", "injuryPrevention.olderFallRate", "per 100,000 people");
+        Map("TreatedInjuryRates.youthAccidents", "injuryPrevention.youthAccidentRate", "per 100,000 people");
+
+        Map("OvercrowdingShares.adults", "housing.adultOvercrowding", "%");
+        Map("OvercrowdingShares.childrenAndYouth", "housing.youthOvercrowding", "%");
+
+        Map("HomeHelpCoverage.women", "elderCare.womenWithHomeHelp", "%");
+        Map("HomeHelpCoverage.men", "elderCare.menWithHomeHelp", "%");
+    }
+
+    private void BindHealthOutcomes()
+    {
+        Map("VascularIncidence.heartAttack", "healthEquity.standardisedHeartAttacks", "per 100,000 people");
+        Map("VascularIncidence.stroke", "healthEquity.standardisedStrokes", "per 100,000 people");
+
+        Map("PrematureMortalityByIncome.lowest", "healthEquity.lowIncomeMortality", "per 100,000 people");
+        Map("PrematureMortalityByIncome.highest", "healthEquity.highIncomeMortality", "per 100,000 people");
+
+        Map("LifeExpectancyAtBirth.women", "lifeExpectancy.femaleLifeExpectancy", "years");
+        Map("LifeExpectancyAtBirth.men", "lifeExpectancy.maleLifeExpectancy", "years");
+
+        Map("SeverePerinealTears.cases", "maternalHealth.severeTears", "cases");
+        Map("SeverePerinealTears.share", "maternalHealth.severeTearShare", "%");
+
+        Map("InfantDeathRates.firstWeek", "maternalHealth.firstWeekDeaths", "deaths per 1,000 births");
+        Map("InfantDeathRates.firstYear", "maternalHealth.firstYearDeaths", "deaths per 1,000 births");
+    }
+
+    private void BindStudentLoansAndCourts()
+    {
+        Map("StudentLoanBalances.borrowers", "studentDebt.loanBorrowers", "persons");
+        Map("StudentLoanBalances.debt", "studentDebt.openingDebt", "SEK million");
+
+        Map("AnnualLoanAssessments.borrowers", "studentDebt.assessedBorrowers", "persons");
+        Map("AnnualLoanAssessments.amount", "studentDebt.assessedAmount", "SEK million");
+
+        Map("DistrictCourtTimes.criminal", "courtPerformance.districtCriminalTime", "months");
+        Map("DistrictCourtTimes.civil", "courtPerformance.districtCivilTime", "months");
+
+        Map("FastTrackJustice.decisions", "courtPerformance.fastTrackDecisions", "cases");
+        Map("FastTrackJustice.fromOffence", "courtPerformance.offenceToDecision", "weeks");
+        Map("FastTrackJustice.fromIndictment", "courtPerformance.indictmentToDecision", "weeks");
+    }
 
     private void BindEcosystems()
     {

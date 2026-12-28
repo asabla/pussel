@@ -89,6 +89,9 @@ def health_survey(topics, series):
         if topic["field"] not in ("healthEquity", "livingHabits", "socialConditions"):
             continue
         for group in topic["groups"]:
+            # Register-based rates share the subject but have no survey statistics.
+            if "Statistic" not in group["dimensions"]:
+                continue
             assert group["dimensions"] == [
                 "Indicator",
                 "Breakdown",
@@ -158,6 +161,9 @@ def wide_columns(topics):
 
 def write_examples(z):
     for example in (
+        "NationalOutcomes",
+        "DiscoverVaccination",
+        "CompareVaccination",
         "LandAndSea",
         "DiscoverWildlife",
         "CompareFootprints",
@@ -373,6 +379,10 @@ def main():
             f"""# Pussel • Sweden, retrieved {data["retrieved"]} UTC
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
+Student loan balances and annual assessments refer to 1 January. Amounts assessed differ from payments.
+CompareVaccination.graphql holds vaccine and sex fixed across household income quintiles.
+Vaccinations abroad and some local doses are missing from the register. Compare within each programme.
+Court percentiles use months. Fast-track medians use weeks and different starting events.
 Use health-survey.csv for aligned survey percentages, published confidence limits and response counts.
 Compare within one breakdown, age range and sex. Groups can overlap. Response counts are not population weights.
 The income and birthplace breakdowns cover ages 16–84, education 25–84 and employment 16–64.

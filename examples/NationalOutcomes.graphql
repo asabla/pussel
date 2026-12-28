@@ -1,0 +1,24 @@
+query NationalOutcomes {
+  sweden {
+    studentDebt {
+      balances(year: 2025) {
+        borrowers { value unit }
+        debt { value unit source { publisher } }
+      }
+      assessments(year: 2025) { amount { value unit } }
+    }
+    courtPerformance {
+      districtTimes(year: 2025) { criminal { value unit } civil { value unit } }
+      fastTrack(year: 2025) { decisions { value unit } fromOffence { value unit } }
+    }
+    lifeExpectancy {
+      atBirth(year: 2025) { women { value unit } men { value unit } }
+    }
+    healthEquity {
+      earlyDeaths(year: 2025) { lowest { value unit } highest { value unit } }
+    }
+    maternalHealth {
+      childbirth(year: 2025) { cases { value status } }
+    }
+  }
+}

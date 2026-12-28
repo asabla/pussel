@@ -453,17 +453,31 @@ def check_averages(source, raw, series):
     return checked
 
 
+def calendar_year(axis, labels, code, provider):
+    if axis == "Skuldberäkningsdatum":
+        year, month, day = labels[code].split("-")
+        assert (month, day) == ("01", "01")
+        return int(year)
+
+    if provider in ("Courts", "SLU"):
+        return int(labels[code])
+    return int(code)
+
+
 def check_table(source, raw, series, plan, migration):
     key = source["id"]
     table = json.loads(raw)
     dims = table["id"]
     time = next(
-        k for k in dims if k in ("Tid", "time", "Kalenderår") or k.startswith("År")
+        k
+        for k in dims
+        if k in ("Tid", "time", "Kalenderår", "Skuldberäkningsdatum", "År")
+        or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
     years = {
-        int(v if source["provider"] in ("Courts", "SLU") else k): k
-        for k, v in time_labels.items()
+        calendar_year(time, time_labels, code, source["provider"]): code
+        for code in time_labels
     }
     indexes = [table["dimension"][dim]["category"]["index"] for dim in dims]
 
@@ -484,9 +498,7 @@ def check_table(source, raw, series, plan, migration):
         product(*(sorted(index, key=index.get) for index in indexes))
     ):
         code = coords[dims.index(time)]
-        year = int(
-            time_labels[code] if source["provider"] in ("Courts", "SLU") else code
-        )
+        year = calendar_year(time, time_labels, code, source["provider"])
         if not 1950 <= year <= 2025 or any(
             coords[dims.index(a)] not in accepted
             for a, accepted in plan.get("slice", {}).items()

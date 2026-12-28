@@ -1,0 +1,20 @@
+query DiscoverVaccination {
+  discover(search: "mässling inkomst") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(search: "MPR", filters: [{ dimension: "Group", value: "Income quintile 1" }]) {
+          edges {
+            node {
+              selector
+              categories { dimension value }
+              latest { year value unit source { publisher portalUri } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

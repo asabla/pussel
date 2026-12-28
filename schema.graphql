@@ -538,6 +538,18 @@ type Reading {
 }
 
 type Sweden {
+  """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
+  courtPerformance: SwedishCourtPerformance!
+  """Care during pregnancy, birth injuries and infant survival."""
+  maternalHealth: SwedishMaternalHealth!
+  """Injuries treated after falls, accidents and violence by population group."""
+  injuryPrevention: SwedishInjuryPrevention!
+  """Student loan balances, repayment liability and annual assessments on 1 January."""
+  studentDebt: SwedishStudentDebt!
+  """Childhood vaccine coverage and differences between population groups."""
+  immunisation: SwedishImmunisation!
+  """Remaining years of life and mortality by age, cause and socioeconomic circumstances."""
+  lifeExpectancy: SwedishLifeExpectancy!
   """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
   environmentalEconomy: SwedishEnvironmentalEconomy!
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
@@ -1104,6 +1116,16 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Shares in percent for three different cohorts. These figures cannot trace individual pupils."""
+  progression(year: Int!): SchoolProgressionRates
+  """Percent graduating from upper secondary school within four years."""
+  fourYearGraduation: StatisticalSeries!
+  """Percent eligible for upper secondary school."""
+  secondaryEligibility: StatisticalSeries!
+  """Percent enrolled on 15 October in the year children turn three."""
+  preschoolEntry: StatisticalSeries!
+  """Percent enrolled in preschool on 15 October in the year children turn three, eligible for upper secondary school or graduating within four years. Each stage has its own cohort."""
+  schoolProgression: Measure!
   """Compare marks and national tests on their own grading scales."""
   assessment(year: Int!): SchoolAssessment
   """Mean mathematics national test grade points in year 9, all schools."""
@@ -1241,6 +1263,18 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
+  courtPerformance: SwedishCourtPerformanceYear!
+  """Care during pregnancy, birth injuries and infant survival."""
+  maternalHealth: SwedishMaternalHealthYear!
+  """Injuries treated after falls, accidents and violence by population group."""
+  injuryPrevention: SwedishInjuryPreventionYear!
+  """Student loan balances, repayment liability and annual assessments on 1 January."""
+  studentDebt: SwedishStudentDebtYear!
+  """Childhood vaccine coverage and differences between population groups."""
+  immunisation: SwedishImmunisationYear!
+  """Remaining years of life and mortality by age, cause and socioeconomic circumstances."""
+  lifeExpectancy: SwedishLifeExpectancyYear!
   """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
   environmentalEconomy: SwedishEnvironmentalEconomyYear!
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
@@ -1515,6 +1549,12 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Percent graduating from upper secondary school within four years."""
+  fourYearGraduation: Reading!
+  """Percent eligible for upper secondary school."""
+  secondaryEligibility: Reading!
+  """Percent enrolled on 15 October in the year children turn three."""
+  preschoolEntry: Reading!
   """Mean mathematics national test grade points in year 9, all schools."""
   gradeNineMathTest: Reading!
   """Mean final mathematics grade points in year 9, all schools."""
@@ -1618,6 +1658,18 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
+  courtPerformance: SwedishCourtPerformanceSelection
+  """Care during pregnancy, birth injuries and infant survival."""
+  maternalHealth: SwedishMaternalHealthSelection
+  """Injuries treated after falls, accidents and violence by population group."""
+  injuryPrevention: SwedishInjuryPreventionSelection
+  """Student loan balances, repayment liability and annual assessments on 1 January."""
+  studentDebt: SwedishStudentDebtSelection
+  """Childhood vaccine coverage and differences between population groups."""
+  immunisation: SwedishImmunisationSelection
+  """Remaining years of life and mortality by age, cause and socioeconomic circumstances."""
+  lifeExpectancy: SwedishLifeExpectancySelection
   """Output and jobs in environmental activities, spending on environmental protection and public transfers."""
   environmentalEconomy: SwedishEnvironmentalEconomySelection
   """Tree health, forest vegetation, dead wood, biomass and wild berries. Check the averaging period on each measure."""
@@ -1719,6 +1771,66 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Percent enrolled on 15 October in the year children turn three."""
+  PRESCHOOL_ENTRY
+  """Percent eligible for upper secondary school."""
+  SECONDARY_ELIGIBILITY
+  """Percent graduating from upper secondary school within four years."""
+  FOUR_YEAR_GRADUATION
+  """Registered human papillomavirus vaccine coverage in percent."""
+  HPV_COVERAGE
+  """Registered measles, mumps and rubella vaccine coverage in percent."""
+  MMR_COVERAGE
+  """People treated for falls per 100,000 aged 65 and older, crude rate."""
+  OLDER_FALL_RATE
+  """People treated after accidents per 100,000 aged 0–24, crude rate."""
+  YOUTH_ACCIDENT_RATE
+  """Adults aged 25 and older living in overcrowded housing in percent."""
+  ADULT_OVERCROWDING
+  """Children and young people living in overcrowded housing in percent."""
+  YOUTH_OVERCROWDING
+  """Age-standardised heart attack incidence per 100,000 aged 25 and older."""
+  STANDARDISED_HEART_ATTACKS
+  """Age-standardised stroke incidence per 100,000 aged 25 and older."""
+  STANDARDISED_STROKES
+  """Age-standardised deaths per 100,000 aged 25–64 in the lowest household income quintile."""
+  LOW_INCOME_MORTALITY
+  """Age-standardised deaths per 100,000 aged 25–64 in the highest household income quintile."""
+  HIGH_INCOME_MORTALITY
+  """Expected years of life at birth for women."""
+  FEMALE_LIFE_EXPECTANCY
+  """Expected years of life at birth for men."""
+  MALE_LIFE_EXPECTANCY
+  """Grade III and IV tears during vaginal delivery, number of cases."""
+  SEVERE_TEARS
+  """Vaginal deliveries with grade III and IV tears in percent."""
+  SEVERE_TEAR_SHARE
+  """Deaths in the first week of life per 1,000 births."""
+  FIRST_WEEK_DEATHS
+  """Deaths in the first year of life per 1,000 births."""
+  FIRST_YEAR_DEATHS
+  """Borrowers across student loan schemes on 1 January."""
+  LOAN_BORROWERS
+  """Outstanding student debt on 1 January in million SEK."""
+  OPENING_DEBT
+  """Borrowers in the annual assessment table including the zero amount band."""
+  ASSESSED_BORROWERS
+  """Assessed annual repayment on 1 January in million SEK."""
+  ASSESSED_AMOUNT
+  """75th percentile in months for district criminal cases excluding priority cases."""
+  DISTRICT_CRIMINAL_TIME
+  """75th percentile in months for district civil cases excluding joint divorce petitions."""
+  DISTRICT_CIVIL_TIME
+  """District court cases decided in fast-track proceedings."""
+  FAST_TRACK_DECISIONS
+  """Median weeks from the offence to the fast-track decision."""
+  OFFENCE_TO_DECISION
+  """Median weeks from the filing of the indictment to the fast-track decision."""
+  INDICTMENT_TO_DECISION
+  """Women aged 65 and older receiving home help in ordinary housing in percent."""
+  WOMEN_WITH_HOME_HELP
+  """Men aged 65 and older receiving home help in ordinary housing in percent."""
+  MEN_WITH_HOME_HELP
   """Seal examination records by year found in Swedish waters, all recovery circumstances."""
   SEAL_RECORDS
   """Whale, dolphin and porpoise examination records by year found in Swedish waters."""
@@ -6396,6 +6508,8 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Percent enrolled in preschool on 15 October in the year children turn three, eligible for upper secondary school or graduating within four years. Each stage has its own cohort."""
+  schoolProgression: SchoolProgressionChoices
   """Mean grade points on national tests by year group, subject, school sector and sex. Missing test years remain blank."""
   nationalTestScores: NationalTestScoresChoices
   """Mean subject grade points in years 6 and 9 on the Swedish grading scale by school sector and sex. Compare the same grade and subject."""
@@ -7420,6 +7534,14 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Crude shares living in overcrowded housing in percent."""
+  crowding(year: Int!): OvercrowdingShares
+  """Children and young people living in overcrowded housing in percent."""
+  youthOvercrowding: StatisticalSeries!
+  """Adults aged 25 and older living in overcrowded housing in percent."""
+  adultOvercrowding: StatisticalSeries!
+  """Share living in overcrowded housing in percent, based on the dwelling register. Compare the same age group and standardisation."""
+  overcrowding: Measure!
   """National rent, property prices, vacancies and affordability in the specified year."""
   market(year: Int!): HousingMarket
   """Homes completed in new buildings, by building type."""
@@ -7447,6 +7569,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Children and young people living in overcrowded housing in percent."""
+  youthOvercrowding: Reading!
+  """Adults aged 25 and older living in overcrowded housing in percent."""
+  adultOvercrowding: Reading!
   """Permanent one- or two-dwelling buildings, 1981 equals 100."""
   housePriceIndex: Reading!
   """Median annual rent per square metre in rented homes in Sweden."""
@@ -7454,6 +7580,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Share living in overcrowded housing in percent, based on the dwelling register. Compare the same age group and standardisation."""
+  overcrowding: OvercrowdingChoices
   """Survey medians and margins by tenure and household group. Income is in thousands of kronor. Cost burden is a percentage of disposable income."""
   affordability: AffordabilityChoices
   """Multi-dwelling housing on 1 March in survey years. Counts, shares and sampling errors are distinct."""
@@ -7473,6 +7601,14 @@ input SwedishHousingSelection {
 }
 
 type SwedishJustice {
+  """Counts and sex distribution for offences against the person. Subcategories are included in broader totals."""
+  principalOffences: Measure!
+  """Decided cases by court level and leave to appeal status, excluding migration cases."""
+  appealPermission: Measure!
+  """Filed, decided and year-end pending cases and matters at first instance and on appeal."""
+  patentCases: Measure!
+  """Filed, decided and year-end pending cases and matters by court and subject."""
+  landCases: Measure!
   """Caseload at the selected court level. District courts are the default."""
   courts(year: Int!, level: CourtLevel! = DISTRICT): CourtWorkload
   """Criminal cases and hearings across district courts."""
@@ -7511,6 +7647,14 @@ type SwedishJusticeYear {
 }
 
 input SwedishJusticeSelection {
+  """Counts and sex distribution for offences against the person. Subcategories are included in broader totals."""
+  principalOffences: PrincipalOffencesChoices
+  """Decided cases by court level and leave to appeal status, excluding migration cases."""
+  appealPermission: AppealPermissionChoices
+  """Filed, decided and year-end pending cases and matters at first instance and on appeal."""
+  patentCases: PatentCasesChoices
+  """Filed, decided and year-end pending cases and matters by court and subject."""
+  landCases: LandCasesChoices
   """Held main and detention hearings and reasons for cancelled main hearings at district courts."""
   hearings: HearingsChoices
   """Percentages by appeal route and case category. Appeal and amendment rates have different denominators."""
@@ -9564,6 +9708,14 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Share with home help in ordinary housing among people aged 65 and older."""
+  serviceCoverage(year: Int!): HomeHelpCoverage
+  """Men aged 65 and older receiving home help in ordinary housing in percent."""
+  menWithHomeHelp: StatisticalSeries!
+  """Women aged 65 and older receiving home help in ordinary housing in percent."""
+  womenWithHomeHelp: StatisticalSeries!
+  """Percent of each age and sex group with home help in ordinary housing, special housing or a personal alarm decision. Services may overlap."""
+  elderServices: Measure!
   """Elder care coverage and reported satisfaction by setting."""
   support(year: Int!): ElderSupport
   """Satisfied residential care survey respondents, percent."""
@@ -9583,6 +9735,10 @@ type SwedishElderCare {
 }
 
 type SwedishElderCareYear {
+  """Men aged 65 and older receiving home help in ordinary housing in percent."""
+  menWithHomeHelp: Reading!
+  """Women aged 65 and older receiving home help in ordinary housing in percent."""
+  womenWithHomeHelp: Reading!
   """Satisfied residential care survey respondents, percent."""
   residentialSatisfaction: Reading!
   """Satisfied home help survey respondents, percent."""
@@ -9592,6 +9748,8 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Percent of each age and sex group with home help in ordinary housing, special housing or a personal alarm decision. Services may overlap."""
+  elderServices: ElderServicesChoices
   """Number of respondents and survey response rate by care setting."""
   careSurvey: CareSurveyChoices
   """Percentage of older survey respondents reporting each experience by setting. Severe anxiety and loneliness are adverse outcomes."""
@@ -9603,6 +9761,10 @@ input SwedishElderCareSelection {
 }
 
 type SwedishSocialAssistance {
+  """Recipients of LSS support on 1 October per 10,000 residents by statutory eligibility group. Age bands overlap."""
+  disabilityServices: Measure!
+  """Adults receiving assessed outpatient help or voluntary institutional care on 1 November per 100,000 people."""
+  dependencyCare: Measure!
   """Adults receiving long-term social assistance and size of each group by sex, age, residence duration and background. Background categories overlap."""
   sustainedAssistance: Measure!
   """People receiving financial assistance and payments to households."""
@@ -9635,6 +9797,10 @@ type SwedishSocialAssistanceYear {
 }
 
 input SwedishSocialAssistanceSelection {
+  """Recipients of LSS support on 1 October per 10,000 residents by statutory eligibility group. Age bands overlap."""
+  disabilityServices: DisabilityServicesChoices
+  """Adults receiving assessed outpatient help or voluntary institutional care on 1 November per 100,000 people."""
+  dependencyCare: DependencyCareChoices
   """Adults receiving long-term social assistance and size of each group by sex, age, residence duration and background. Background categories overlap."""
   sustainedAssistance: SustainedAssistanceChoices
   """Cost, revenue and net cost per resident. Total costs include administration."""
@@ -11157,6 +11323,28 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Age-standardised mortality at ages 25–64 per 100,000 in each household income quintile."""
+  earlyDeaths(year: Int!): PrematureMortalityByIncome
+  """Age-standardised rates per 100,000 aged 25 and older after seven years without the same event."""
+  incidence(year: Int!): VascularIncidence
+  """Age-standardised deaths per 100,000 aged 25–64 in the highest household income quintile."""
+  highIncomeMortality: StatisticalSeries!
+  """Age-standardised deaths per 100,000 aged 25–64 in the lowest household income quintile."""
+  lowIncomeMortality: StatisticalSeries!
+  """Age-standardised stroke incidence per 100,000 aged 25 and older."""
+  standardisedStrokes: StatisticalSeries!
+  """Age-standardised heart attack incidence per 100,000 aged 25 and older."""
+  standardisedHeartAttacks: StatisticalSeries!
+  """Deaths per 100,000 by population. Youth series cover ages 15–24. The alcohol index and other causes can overlap. Suicide includes confirmed cases only."""
+  externalMortality: Measure!
+  """Deaths per 100,000 at age 25 or older. Breast cancer rates use women as the denominator. The four sites cover only selected cancers."""
+  cancerMortality: Measure!
+  """Deaths per 100,000 people aged 25–64 by household income, birthplace or education."""
+  prematureDeaths: Measure!
+  """Deaths from circulatory disease per 100,000 people aged 25 and older."""
+  circulatoryMortality: Measure!
+  """New events per 100,000 people aged 25 and older after seven years without the same event. Keep crude and age-standardised rates separate."""
+  vascularEvents: Measure!
   """Good mental wellbeing by employment status."""
   wellbeing(year: Int!): WellbeingByEmployment
   """Good or very good self-rated health, ages 16–84, in the lowest and highest income fifths. Limits are survey confidence bounds."""
@@ -11186,6 +11374,14 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Age-standardised deaths per 100,000 aged 25–64 in the highest household income quintile."""
+  highIncomeMortality: Reading!
+  """Age-standardised deaths per 100,000 aged 25–64 in the lowest household income quintile."""
+  lowIncomeMortality: Reading!
+  """Age-standardised stroke incidence per 100,000 aged 25 and older."""
+  standardisedStrokes: Reading!
+  """Age-standardised heart attack incidence per 100,000 aged 25 and older."""
+  standardisedHeartAttacks: Reading!
   """Unemployed people aged 16–64 reporting good mental wellbeing, percent."""
   unemployedWellbeing: Reading!
   """Employed people aged 16–64 reporting good mental wellbeing, percent."""
@@ -11197,6 +11393,16 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Deaths per 100,000 by population. Youth series cover ages 15–24. The alcohol index and other causes can overlap. Suicide includes confirmed cases only."""
+  externalMortality: ExternalMortalityChoices
+  """Deaths per 100,000 at age 25 or older. Breast cancer rates use women as the denominator. The four sites cover only selected cancers."""
+  cancerMortality: CancerMortalityChoices
+  """Deaths per 100,000 people aged 25–64 by household income, birthplace or education."""
+  prematureDeaths: PrematureDeathsChoices
+  """Deaths from circulatory disease per 100,000 people aged 25 and older."""
+  circulatoryMortality: CirculatoryMortalityChoices
+  """New events per 100,000 people aged 25 and older after seven years without the same event. Keep crude and age-standardised rates separate."""
+  vascularEvents: VascularEventsChoices
   """Effects of traffic noise on rest and everyday activities. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
   noiseDisturbance: NoiseDisturbanceChoices
   """Weight categories based on reported height and weight. Some categories overlap. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
@@ -12195,4 +12401,595 @@ input MarineSitesChoices {
 input ReserveOwnersChoices {
   size: String
   owner: String
+}
+
+type SwedishLifeExpectancy {
+  """Expected years of life at birth under current mortality conditions."""
+  atBirth(year: Int!): LifeExpectancyAtBirth
+  """Expected years of life at birth for men."""
+  maleLifeExpectancy: StatisticalSeries!
+  """Expected years of life at birth for women."""
+  femaleLifeExpectancy: StatisticalSeries!
+  """Deaths per 100,000 of the mean population by cause, sex and education at ages 35–84. Selected causes overlap. Suicide includes undetermined intent."""
+  causeMortalityByEducation: Measure!
+  """Deaths per 100,000 of the mean population by cause, sex and age group. Selected causes overlap. Suicide includes undetermined intent."""
+  causeMortalityByAge: Measure!
+  """Expected years remaining at ages 30 and 65 by education and birthplace and sex."""
+  longevityByEducation: Measure!
+  """Expected years remaining at ages 25, 30, 50 and 65 by household income and birthplace and sex."""
+  longevityByIncome: Measure!
+  """Expected years remaining at ages 25, 30, 50 and 65 by birthplace and sex."""
+  longevityByBirthplace: Measure!
+  """Expected years remaining at birth, age 30 or age 65 by sex."""
+  remainingYears: Measure!
+}
+
+type SwedishLifeExpectancyYear {
+  """Expected years of life at birth for men."""
+  maleLifeExpectancy: Reading!
+  """Expected years of life at birth for women."""
+  femaleLifeExpectancy: Reading!
+}
+
+input SwedishLifeExpectancySelection {
+  """Deaths per 100,000 of the mean population by cause, sex and education at ages 35–84. Selected causes overlap. Suicide includes undetermined intent."""
+  causeMortalityByEducation: CauseMortalityByEducationChoices
+  """Deaths per 100,000 of the mean population by cause, sex and age group. Selected causes overlap. Suicide includes undetermined intent."""
+  causeMortalityByAge: CauseMortalityByAgeChoices
+  """Expected years remaining at ages 30 and 65 by education and birthplace and sex."""
+  longevityByEducation: LongevityByEducationChoices
+  """Expected years remaining at ages 25, 30, 50 and 65 by household income and birthplace and sex."""
+  longevityByIncome: LongevityByIncomeChoices
+  """Expected years remaining at ages 25, 30, 50 and 65 by birthplace and sex."""
+  longevityByBirthplace: LongevityByBirthplaceChoices
+  """Expected years remaining at birth, age 30 or age 65 by sex."""
+  remainingYears: RemainingYearsChoices
+}
+
+type SwedishImmunisation {
+  """Registered coverage in percent. Vaccinations abroad are missing from the register."""
+  coverage(year: Int!): ChildVaccinationCoverage
+  """Registered measles, mumps and rubella vaccine coverage in percent."""
+  mmrCoverage: StatisticalSeries!
+  """Registered human papillomavirus vaccine coverage in percent."""
+  hpvCoverage: StatisticalSeries!
+  """Percent with registered HPV or measles, mumps and rubella vaccination. Registration from 2021 misses doses given abroad and some local doses. Compare within each programme."""
+  vaccineUptake: Measure!
+}
+
+type SwedishImmunisationYear {
+  """Registered measles, mumps and rubella vaccine coverage in percent."""
+  mmrCoverage: Reading!
+  """Registered human papillomavirus vaccine coverage in percent."""
+  hpvCoverage: Reading!
+}
+
+input SwedishImmunisationSelection {
+  """Percent with registered HPV or measles, mumps and rubella vaccination. Registration from 2021 misses doses given abroad and some local doses. Compare within each programme."""
+  vaccineUptake: VaccineUptakeChoices
+}
+
+type SwedishStudentDebt {
+  """Annual assessments on 1 January exclude recalled loans. Actual payments may differ."""
+  assessments(year: Int!): AnnualLoanAssessments
+  """Opening position on 1 January. Each borrower counts once across schemes."""
+  balances(year: Int!): StudentLoanBalances
+  """Assessed annual repayment on 1 January in million SEK."""
+  assessedAmount: StatisticalSeries!
+  """Borrowers in the annual assessment table including the zero amount band."""
+  assessedBorrowers: StatisticalSeries!
+  """Outstanding student debt on 1 January in million SEK."""
+  openingDebt: StatisticalSeries!
+  """Borrowers across student loan schemes on 1 January."""
+  loanBorrowers: StatisticalSeries!
+  """Borrowers and assessed annual amounts in million SEK on 1 January by amount band in SEK. Excludes recalled loans. Includes certain fees from 2019. Cash payments can differ."""
+  repaymentBands: Measure!
+  """Borrowers by opening balance band in SEK for ordinary and recalled loans. Measured on 1 January. Certain fees enter the figures in 2019."""
+  loanBands: Measure!
+  """Borrowers and opening balance in million SEK for ordinary loans and loans called for immediate repayment. Use published totals. Measured on 1 January. Certain fees enter the figures in 2019."""
+  loanBalances: Measure!
+  """Borrowers by repayment liability and opening balance band in SEK. Measured on 1 January. Certain fees enter the figures in 2019."""
+  debtBands: Measure!
+  """Borrowers counted once across schemes and opening balance in million SEK by repayment liability and age. Measured on 1 January. Certain fees enter the figures in 2019."""
+  debtByAge: Measure!
+}
+
+type SwedishStudentDebtYear {
+  """Assessed annual repayment on 1 January in million SEK."""
+  assessedAmount: Reading!
+  """Borrowers in the annual assessment table including the zero amount band."""
+  assessedBorrowers: Reading!
+  """Outstanding student debt on 1 January in million SEK."""
+  openingDebt: Reading!
+  """Borrowers across student loan schemes on 1 January."""
+  loanBorrowers: Reading!
+}
+
+input SwedishStudentDebtSelection {
+  """Borrowers and assessed annual amounts in million SEK on 1 January by amount band in SEK. Excludes recalled loans. Includes certain fees from 2019. Cash payments can differ."""
+  repaymentBands: RepaymentBandsChoices
+  """Borrowers by opening balance band in SEK for ordinary and recalled loans. Measured on 1 January. Certain fees enter the figures in 2019."""
+  loanBands: LoanBandsChoices
+  """Borrowers and opening balance in million SEK for ordinary loans and loans called for immediate repayment. Use published totals. Measured on 1 January. Certain fees enter the figures in 2019."""
+  loanBalances: LoanBalancesChoices
+  """Borrowers by repayment liability and opening balance band in SEK. Measured on 1 January. Certain fees enter the figures in 2019."""
+  debtBands: DebtBandsChoices
+  """Borrowers counted once across schemes and opening balance in million SEK by repayment liability and age. Measured on 1 January. Certain fees enter the figures in 2019."""
+  debtByAge: DebtByAgeChoices
+}
+
+type SwedishInjuryPrevention {
+  """Crude rates per 100,000 in each age group."""
+  treatment(year: Int!): TreatedInjuryRates
+  """People treated after accidents per 100,000 aged 0–24, crude rate."""
+  youthAccidentRate: StatisticalSeries!
+  """People treated for falls per 100,000 aged 65 and older, crude rate."""
+  olderFallRate: StatisticalSeries!
+  """Adults aged 25 and older treated for violence-related injuries per 100,000. Includes hospital and specialist outpatient care."""
+  violentInjuries: Measure!
+  """People aged 0–24 treated after accidents or violence per 100,000. Choose crude or age-standardised rates."""
+  youthInjuries: Measure!
+  """People aged 65 and older treated for falls per 100,000. Includes hospital and specialist outpatient care."""
+  fallInjuries: Measure!
+}
+
+type SwedishInjuryPreventionYear {
+  """People treated after accidents per 100,000 aged 0–24, crude rate."""
+  youthAccidentRate: Reading!
+  """People treated for falls per 100,000 aged 65 and older, crude rate."""
+  olderFallRate: Reading!
+}
+
+input SwedishInjuryPreventionSelection {
+  """Adults aged 25 and older treated for violence-related injuries per 100,000. Includes hospital and specialist outpatient care."""
+  violentInjuries: ViolentInjuriesChoices
+  """People aged 0–24 treated after accidents or violence per 100,000. Choose crude or age-standardised rates."""
+  youthInjuries: YouthInjuriesChoices
+  """People aged 65 and older treated for falls per 100,000. Includes hospital and specialist outpatient care."""
+  fallInjuries: FallInjuriesChoices
+}
+
+type SwedishMaternalHealth {
+  """Cumulative deaths per 1,000 births. The first week is included in the first year."""
+  infancy(year: Int!): InfantDeathRates
+  """Grade III and IV tears across all vaginal deliveries."""
+  childbirth(year: Int!): SeverePerinealTears
+  """Deaths in the first year of life per 1,000 births."""
+  firstYearDeaths: StatisticalSeries!
+  """Deaths in the first week of life per 1,000 births."""
+  firstWeekDeaths: StatisticalSeries!
+  """Vaginal deliveries with grade III and IV tears in percent."""
+  severeTearShare: StatisticalSeries!
+  """Grade III and IV tears during vaginal delivery, number of cases."""
+  severeTears: StatisticalSeries!
+  """Deaths per 1,000 births by household income or parental education. The week, month and year are cumulative windows."""
+  infantMortality: Measure!
+  """Percentage asked about exposure to violence in maternity care. Screening rates cannot estimate the prevalence of violence."""
+  antenatalScreening: Measure!
+  """Grade III and IV tears in vaginal deliveries by parity. Choose case count or percentage."""
+  perinealTears: Measure!
+}
+
+type SwedishMaternalHealthYear {
+  """Deaths in the first year of life per 1,000 births."""
+  firstYearDeaths: Reading!
+  """Deaths in the first week of life per 1,000 births."""
+  firstWeekDeaths: Reading!
+  """Vaginal deliveries with grade III and IV tears in percent."""
+  severeTearShare: Reading!
+  """Grade III and IV tears during vaginal delivery, number of cases."""
+  severeTears: Reading!
+}
+
+input SwedishMaternalHealthSelection {
+  """Deaths per 1,000 births by household income or parental education. The week, month and year are cumulative windows."""
+  infantMortality: InfantMortalityChoices
+  """Percentage asked about exposure to violence in maternity care. Screening rates cannot estimate the prevalence of violence."""
+  antenatalScreening: AntenatalScreeningChoices
+  """Grade III and IV tears in vaginal deliveries by parity. Choose case count or percentage."""
+  perinealTears: PerinealTearsChoices
+}
+
+type SwedishCourtPerformance {
+  """District court decisions under accelerated criminal proceedings and median times in weeks."""
+  fastTrack(year: Int!): FastTrackJustice
+  """Time to decision in months at the 75th percentile across district courts."""
+  districtTimes(year: Int!): DistrictCourtTimes
+  """Median weeks from the filing of the indictment to the fast-track decision."""
+  indictmentToDecision: StatisticalSeries!
+  """Median weeks from the offence to the fast-track decision."""
+  offenceToDecision: StatisticalSeries!
+  """District court cases decided in fast-track proceedings."""
+  fastTrackDecisions: StatisticalSeries!
+  """75th percentile in months for district civil cases excluding joint divorce petitions."""
+  districtCivilTime: StatisticalSeries!
+  """75th percentile in months for district criminal cases excluding priority cases."""
+  districtCriminalTime: StatisticalSeries!
+  """Median weeks from the offence or the filing of the indictment to the district court decision."""
+  fastTrackDuration: Measure!
+  """District court decisions. All criminal cases with indictment provide a comparison. Fast-track subgroups may overlap."""
+  fastTrackCases: Measure!
+  """Months by court and case category. At the 75th percentile three quarters of cases took at most this long. Compare the same percentile and exclusions."""
+  courtTimeliness: Measure!
+}
+
+type SwedishCourtPerformanceYear {
+  """Median weeks from the filing of the indictment to the fast-track decision."""
+  indictmentToDecision: Reading!
+  """Median weeks from the offence to the fast-track decision."""
+  offenceToDecision: Reading!
+  """District court cases decided in fast-track proceedings."""
+  fastTrackDecisions: Reading!
+  """75th percentile in months for district civil cases excluding joint divorce petitions."""
+  districtCivilTime: Reading!
+  """75th percentile in months for district criminal cases excluding priority cases."""
+  districtCriminalTime: Reading!
+}
+
+input SwedishCourtPerformanceSelection {
+  """Median weeks from the offence or the filing of the indictment to the district court decision."""
+  fastTrackDuration: FastTrackDurationChoices
+  """District court decisions. All criminal cases with indictment provide a comparison. Fast-track subgroups may overlap."""
+  fastTrackCases: FastTrackCasesChoices
+  """Months by court and case category. At the 75th percentile three quarters of cases took at most this long. Compare the same percentile and exclusions."""
+  courtTimeliness: CourtTimelinessChoices
+}
+
+"""Choose exact labels from schoolProgression.classifications. Omit a choice to browse."""
+input SchoolProgressionChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from vaccineUptake.classifications. Omit a choice to browse."""
+input VaccineUptakeChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from fallInjuries.classifications. Omit a choice to browse."""
+input FallInjuriesChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from youthInjuries.classifications. Omit a choice to browse."""
+input YouthInjuriesChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from violentInjuries.classifications. Omit a choice to browse."""
+input ViolentInjuriesChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from overcrowding.classifications. Omit a choice to browse."""
+input OvercrowdingChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from vascularEvents.classifications. Omit a choice to browse."""
+input VascularEventsChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from circulatoryMortality.classifications. Omit a choice to browse."""
+input CirculatoryMortalityChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from prematureDeaths.classifications. Omit a choice to browse."""
+input PrematureDeathsChoices {
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from cancerMortality.classifications. Omit a choice to browse."""
+input CancerMortalityChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from externalMortality.classifications. Omit a choice to browse."""
+input ExternalMortalityChoices {
+  indicator: String
+  breakdown: String
+  group: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from remainingYears.classifications. Omit a choice to browse."""
+input RemainingYearsChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from longevityByBirthplace.classifications. Omit a choice to browse."""
+input LongevityByBirthplaceChoices {
+  age: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from longevityByIncome.classifications. Omit a choice to browse."""
+input LongevityByIncomeChoices {
+  age: String
+  birthplace: String
+  income: String
+  sex: String
+}
+
+"""Choose exact labels from longevityByEducation.classifications. Omit a choice to browse."""
+input LongevityByEducationChoices {
+  age: String
+  birthplace: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from causeMortalityByAge.classifications. Omit a choice to browse."""
+input CauseMortalityByAgeChoices {
+  cause: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from causeMortalityByEducation.classifications. Omit a choice to browse."""
+input CauseMortalityByEducationChoices {
+  cause: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from perinealTears.classifications. Omit a choice to browse."""
+input PerinealTearsChoices {
+  parity: String
+  statistic: String
+}
+
+"""Choose exact labels from antenatalScreening.classifications. Omit a choice to browse."""
+input AntenatalScreeningChoices {
+  area: String
+}
+
+"""Choose exact labels from infantMortality.classifications. Omit a choice to browse."""
+input InfantMortalityChoices {
+  period: String
+  breakdown: String
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from debtByAge.classifications. Omit a choice to browse."""
+input DebtByAgeChoices {
+  repayment: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from debtBands.classifications. Omit a choice to browse."""
+input DebtBandsChoices {
+  repayment: String
+  debtBand: String
+  sex: String
+}
+
+"""Choose exact labels from loanBalances.classifications. Omit a choice to browse."""
+input LoanBalancesChoices {
+  loanStatus: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loanBands.classifications. Omit a choice to browse."""
+input LoanBandsChoices {
+  loanStatus: String
+  debtBand: String
+  sex: String
+}
+
+"""Choose exact labels from repaymentBands.classifications. Omit a choice to browse."""
+input RepaymentBandsChoices {
+  annualAmount: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from courtTimeliness.classifications. Omit a choice to browse."""
+input CourtTimelinessChoices {
+  jurisdiction: String
+  percentile: String
+  court: String
+  caseCategory: String
+}
+
+"""Choose exact labels from fastTrackCases.classifications. Omit a choice to browse."""
+input FastTrackCasesChoices {
+  court: String
+  category: String
+}
+
+"""Choose exact labels from fastTrackDuration.classifications. Omit a choice to browse."""
+input FastTrackDurationChoices {
+  court: String
+  interval: String
+}
+
+"""Choose exact labels from landCases.classifications. Omit a choice to browse."""
+input LandCasesChoices {
+  court: String
+  subject: String
+  status: String
+}
+
+"""Choose exact labels from patentCases.classifications. Omit a choice to browse."""
+input PatentCasesChoices {
+  court: String
+  status: String
+}
+
+"""Choose exact labels from appealPermission.classifications. Omit a choice to browse."""
+input AppealPermissionChoices {
+  jurisdiction: String
+  status: String
+}
+
+"""Choose exact labels from principalOffences.classifications. Omit a choice to browse."""
+input PrincipalOffencesChoices {
+  offence: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from elderServices.classifications. Omit a choice to browse."""
+input ElderServicesChoices {
+  service: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from dependencyCare.classifications. Omit a choice to browse."""
+input DependencyCareChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from disabilityServices.classifications. Omit a choice to browse."""
+input DisabilityServicesChoices {
+  eligibility: String
+  age: String
+  sex: String
+}
+
+type SchoolProgressionRates {
+  """Percent enrolled on 15 October in the year children turn three."""
+  preschool: AnnualFact!
+  """Percent eligible for upper secondary school."""
+  eligible: AnnualFact!
+  """Percent graduating from upper secondary school within four years."""
+  graduated: AnnualFact!
+}
+
+type ChildVaccinationCoverage {
+  """Registered human papillomavirus vaccine coverage in percent."""
+  hpv: AnnualFact!
+  """Registered measles, mumps and rubella vaccine coverage in percent."""
+  mmr: AnnualFact!
+}
+
+type TreatedInjuryRates {
+  """People treated for falls per 100,000 aged 65 and older, crude rate."""
+  olderFalls: AnnualFact!
+  """People treated after accidents per 100,000 aged 0–24, crude rate."""
+  youthAccidents: AnnualFact!
+}
+
+type OvercrowdingShares {
+  """Adults aged 25 and older living in overcrowded housing in percent."""
+  adults: AnnualFact!
+  """Children and young people living in overcrowded housing in percent."""
+  childrenAndYouth: AnnualFact!
+}
+
+type VascularIncidence {
+  """Age-standardised heart attack incidence per 100,000 aged 25 and older."""
+  heartAttack: AnnualFact!
+  """Age-standardised stroke incidence per 100,000 aged 25 and older."""
+  stroke: AnnualFact!
+}
+
+type PrematureMortalityByIncome {
+  """Age-standardised deaths per 100,000 aged 25–64 in the lowest household income quintile."""
+  lowest: AnnualFact!
+  """Age-standardised deaths per 100,000 aged 25–64 in the highest household income quintile."""
+  highest: AnnualFact!
+}
+
+type LifeExpectancyAtBirth {
+  """Expected years of life at birth for women."""
+  women: AnnualFact!
+  """Expected years of life at birth for men."""
+  men: AnnualFact!
+}
+
+type SeverePerinealTears {
+  """Grade III and IV tears during vaginal delivery, number of cases."""
+  cases: AnnualFact!
+  """Vaginal deliveries with grade III and IV tears in percent."""
+  share: AnnualFact!
+}
+
+type InfantDeathRates {
+  """Deaths in the first week of life per 1,000 births."""
+  firstWeek: AnnualFact!
+  """Deaths in the first year of life per 1,000 births."""
+  firstYear: AnnualFact!
+}
+
+type StudentLoanBalances {
+  """Borrowers across student loan schemes on 1 January."""
+  borrowers: AnnualFact!
+  """Outstanding student debt on 1 January in million SEK."""
+  debt: AnnualFact!
+}
+
+type AnnualLoanAssessments {
+  """Borrowers in the annual assessment table including the zero amount band."""
+  borrowers: AnnualFact!
+  """Assessed annual repayment on 1 January in million SEK."""
+  amount: AnnualFact!
+}
+
+type DistrictCourtTimes {
+  """75th percentile in months for district criminal cases excluding priority cases."""
+  criminal: AnnualFact!
+  """75th percentile in months for district civil cases excluding joint divorce petitions."""
+  civil: AnnualFact!
+}
+
+type FastTrackJustice {
+  """District court cases decided in fast-track proceedings."""
+  decisions: AnnualFact!
+  """Median weeks from the offence to the fast-track decision."""
+  fromOffence: AnnualFact!
+  """Median weeks from the filing of the indictment to the fast-track decision."""
+  fromIndictment: AnnualFact!
+}
+
+type HomeHelpCoverage {
+  """Women aged 65 and older receiving home help in ordinary housing in percent."""
+  women: AnnualFact!
+  """Men aged 65 and older receiving home help in ordinary housing in percent."""
+  men: AnnualFact!
 }

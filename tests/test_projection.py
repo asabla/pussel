@@ -18,6 +18,34 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_student_debt_uses_january_labels_instead_of_position_codes(self):
+        axis = "Skuldberäkningsdatum"
+        labels = {"1": "2010-01-01", "2": "2011-01-01"}
+        categories = {axis: {"label": labels}}
+        self.assertEqual(
+            annual.observation_years("CSN", axis, ["2", "1"], categories),
+            [2011, 2010],
+        )
+        labels["1"] = "2010-12-31"
+        with self.assertRaisesRegex(ValueError, "reference date"):
+            annual.observation_years("CSN", axis, ["1"], categories)
+
+    def test_mapped_units_must_match_the_publication(self):
+        plan = {"provider": "SCB", "publishedUnits": {"A": "Antal"}}
+        codes = {"ContentsCode": ["A"]}
+        categories = {"ContentsCode": {"unit": {"A": {"base": "Andel"}}}}
+        with self.assertRaisesRegex(ValueError, "publication units"):
+            annual.validate_scope("sample", plan, codes, categories)
+
+    def test_maternity_screening_requires_the_national_total(self):
+        codes = {"Landsting": ["00", "01"]}
+        categories = {"Landsting": {"label": {"00": "Riket", "01": "Stockholm"}}}
+        plan = {"provider": "SCB", "slice": {"Landsting": ["00"]}}
+        annual.validate_scope("care", plan, codes, categories)
+        plan["slice"]["Landsting"] = ["01"]
+        with self.assertRaisesRegex(ValueError, "national maternity"):
+            annual.validate_scope("care", plan, codes, categories)
+
     def test_broadband_requires_national_rows_and_explicit_units(self):
         from unittest.mock import patch
 

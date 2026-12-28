@@ -4,7 +4,7 @@ The snapshot covers 1950–2025. Each series has its own first and last observat
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 265 | 116,404 | 1,228,704 |
+| SCB PxWeb v2 | 276 | 116,698 | 1,231,827 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -15,10 +15,10 @@ The snapshot covers 1950–2025. Each series has its own first and last observat
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 5 | 31 | 803 |
-| Domstolsverket, Swedish courts | 19 | 3,951 | 77,291 |
+| Domstolsverket, Swedish courts | 33 | 4,493 | 81,998 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 125 | 47,872 | 431,829 |
-| CSN, student finance | 6 | 3,503 | 31,832 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 204 | 50,502 | 472,095 |
+| CSN, student finance | 11 | 4,085 | 41,595 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature stations | 14 | 14 | 804 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -29,9 +29,25 @@ The snapshot covers 1950–2025. Each series has its own first and last observat
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
 | Statens veterinärmedicinska anstalt, marine mammals | 2 | 36 | 130 |
-| **Total** | **1,445** | **182,267** | **1,946,137** |
+| **Total** | **1,554** | **186,315** | **2,003,996** |
 
-The 48 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,445 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,422 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 54 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,554 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,531 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Registers, education and health
+
+The [Public Health Agency](https://www.folkhalsomyndigheten.se/) publishes breakdowns by household income, education and birthplace. Each breakdown has its own total. Adding totals across breakdowns counts the same population repeatedly. The income scale runs from 1 (lowest) to 5 (highest). Unknown income is separate.
+
+- The National Vaccination Register supplies MMR and HPV figures from 2021. Vaccinations abroad and some local vaccinations are absent. Earlier collection methods are incompatible.
+- Preschool enrolment refers to 15 October in the year children turn three. Eligibility and four-year graduation concern different cohorts. These tables use parental education.
+- Heart attack and stroke incidence count events after seven years without the same event. Mortality rates distinguish crude and age-standardised populations. Confirmed suicides and the broader category that includes undetermined intent have different definitions.
+- Life expectancy measures remaining years at the stated age. Infant mortality uses cumulative windows per 1,000 births. Maternity screening describes whether patients were asked about violence.
+- Elder care coverage uses percentages. Disability support under LSS uses recipients per 10,000 on 1 October. Adult addiction services use recipients per 100,000 on 1 November. Some age bands overlap.
+
+## Student loans and court proceedings
+
+[CSN](https://www.csn.se/) reports opening balances on 1 January across loan schemes. Borrower totals count each person once. Certain fees enter the figures in 2019. Annual assessments exclude loans called for immediate repayment. Amount bands use SEK and monetary totals use million SEK.
+
+[Domstolsverket](https://www.domstol.se/) publishes court turnaround times in months. District courts report the 75th percentile. Migration courts and the two supreme courts report the 90th. Fast-track statistics use median weeks from either the offence or the indictment. They exclude cases involving minors. Check case exclusions before comparing courts.
 
 ## Forest, marine and environmental data
 

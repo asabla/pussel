@@ -5,9 +5,33 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | Question | Examples |
 | --- | --- |
 | What pressures affect the environment? | [Household footprints](#compare-emissions-from-household-spending) · [Marine wildlife](#check-animal-monitoring-records) · [Industrial water](#compare-industrial-water-use-and-employment) |
-| How do conditions vary between groups? | [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
+| How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare vaccination coverage by household income
+
+1. Run [DiscoverVaccination](../../examples/DiscoverVaccination.graphql). The Swedish search `mässling inkomst` finds `sweden.immunisation.vaccineUptake`. Follow its concept to explore related measures.
+2. Look for the series with `Sex` set to `All`. Copy its `selector` into `sweden.compare`. Keep the MMR vaccine and household income breakdown fixed. Change only the income group in the second column.
+3. Run [CompareVaccination](../../examples/CompareVaccination.graphql) for the complete comparison. The first and fifth quintiles represent the lowest and highest income groups.
+
+| Year | Lowest fifth | Highest fifth | Highest minus lowest |
+| --- | ---: | ---: | ---: |
+| 2021 | 92.2% | 91.6% | −0.6 percentage points |
+| 2025 | 92.1% | 96.6% | +4.5 percentage points |
+
+These are registered vaccinations against measles, mumps and rubella. Vaccinations given abroad and some local doses are missing. The figures alone cannot establish why the gap changed. See the [coverage notes](../reference/coverage.md#registers-education-and-health).
+
+## Check annual figures across subjects
+
+Run [NationalOutcomes](../../examples/NationalOutcomes.graphql). Read the unit and reference period before using any figures together.
+
+| Question | Field under `sweden` | How to read the 2025 result |
+| --- | --- | --- |
+| How much student debt was outstanding? | `studentDebt.balances` | On 1 January, 1,791,239 borrowers owed 290,436.8 million SEK. The separate annual assessment of 17,951.9 million SEK measures amounts charged. Actual collections can differ. |
+| How long did criminal proceedings take? | `courtPerformance.districtTimes` | Three quarters of non-priority criminal cases took at most three months. The fast-track median of 8.7 weeks starts at the offence and covers a narrower set of cases. |
+| How did premature mortality vary by income? | `healthEquity.earlyDeaths` | The age-standardised rates at ages 25–64 were 362.4 and 72.8 deaths per 100,000 in the lowest and highest fifths respectively. |
+| How many severe birth injuries were reported? | `maternalHealth.childbirth` | The 2025 result is `NO_OBSERVATION`. Change the year to 2024 to see 2,050 cases of grade III or IV tears. |
 
 ## Compare emissions from household spending
 
