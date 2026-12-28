@@ -26,7 +26,7 @@ type Query {
   portalResource(uri: String!): PortalRecord
   """Search annual indicators by name, code, topic, publisher or component. Use selections for exact dimension=code pairs, all of which must match."""
   indicators(search: String, topic: String, publisher: String, sourceId: String, portalUri: String, year: Int, selections: [String!], first: Int! = 20, after: String): IndicatorPage @deprecated(reason: "Use sweden.findSeries and its categories, source and observations.")
-  """One to twenty distinct series in input order. Years are inclusive, from 1950 through 2025."""
+  """One to twenty distinct series in input order. Years are inclusive, from 1950 through 2026."""
   compare(ids: [String!]!, fromYear: Int!, toYear: Int!): AnnualPanel @deprecated(reason: "Use sweden.compare with selections from sweden.findSeries.")
 
   """Look up a county by its two-digit code, including leading zeroes."""
@@ -478,6 +478,8 @@ type StatisticalSeriesEdge { cursor: String! node: StatisticalSeries! }
 
 """One annual time series. Its definition, unit and categories apply to every observation."""
 type StatisticalSeries {
+  """Public map points behind this series, or null without a spatial snapshot. Filter by inclusive bounds and case-insensitive name. Use first from 0 to 100."""
+  locations(within: MapBounds, search: String, first: Int! = 20, after: String): SitePage
   concept: Concept!
   """Resolve reviewed comparable observations for this exact series and calendar year."""
   fact(year: Int!): AnnualFact
@@ -670,7 +672,7 @@ type Sweden {
   findSeries(search: String, selection: SeriesSelection, year: Int, first: Int! = 10, after: String): StatisticalSeriesConnection
   """Align 1–20 distinct series by year, in selection order. Each selection must identify exactly one series. Use findSeries for suggestions."""
   compare(series: [SeriesSelection!]!, fromYear: Int!, toYear: Int!): Comparison
-  """Align named measures by calendar year. Both years are inclusive, from 1950 through 2025."""
+  """Align named measures by calendar year. Both years are inclusive, from 1950 through 2026."""
   annual(fromYear: Int!, toYear: Int!): [SwedenYear!]
   """Electricity generation, consumption, heat and renewable energy."""
   energy: SwedishEnergy!
@@ -870,6 +872,18 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Mapped sites in the register snapshot. This is coverage of reported positions, not an annual measure of sampling."""
+  networks(year: Int!): MonitoringNetworks
+  """Mapped sites in the agricultural land programme."""
+  farmlandSites: StatisticalSeries!
+  """Mapped sites for radiation monitoring."""
+  radiationSites: StatisticalSeries!
+  """Mapped sites in the environmental contaminants programme."""
+  contaminantSites: StatisticalSeries!
+  """Public sites with coordinates in the air quality programme."""
+  airMonitoringSites: StatisticalSeries!
+  """Registered public sites with WGS 84 point coordinates by programme. Use locations for the dated snapshot, names and map bounds. Several sites can share one station."""
+  monitoringSites: Measure!
   """Tonnes used by industry and hazard class. A chemical can fall into more than one class. Petroleum fuels are identified separately."""
   hazardousProductUse: Measure!
   """Environmental taxes as a percentage of total tax receipts."""
@@ -1017,6 +1031,16 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """All ages and places of infection. Notifications depend on testing and reporting."""
+  notifications(year: Int!): IntestinalNotifications
+  """Reported cases of campylobacter across all ages."""
+  campylobacterCases: StatisticalSeries!
+  """Reported cases of salmonella per 100,000 residents."""
+  salmonellaRate: StatisticalSeries!
+  """Reported cases of salmonella across all ages."""
+  salmonellaCases: StatisticalSeries!
+  """Reported cases and rates per 100,000 residents by likely place of infection, age and sex. Official statistics from 2023. Unknown origin is a separate category."""
+  intestinalInfections: Measure!
   """High-cost dental protection across the published age range. Eligibility can change over time."""
   dentalProtection(year: Int!): DentalProtection
   """Recipients of high-cost dental support as a percentage of the published population."""
@@ -1124,6 +1148,24 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Employees working as software and systems developers across all sectors."""
+  workforce(year: Int!): SoftwareEmployment
+  """Men employed as software and systems developers."""
+  menDevelopers: StatisticalSeries!
+  """Women employed as software and systems developers."""
+  womenDevelopers: StatisticalSeries!
+  """Employees by sex, education and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsByEducation: Measure!
+  """Employees by sex, sector and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsBySector: Measure!
+  """Employees by sex, region of birth and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsByOrigin: Measure!
+  """Self-employed people by sex, birthplace and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  proprietorsByOrigin: Measure!
+  """Employees by sex, region of birth and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  employeesByOrigin: Measure!
+  """Employees by sex, workplace sector and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  employeesBySector: Measure!
   """People aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   mainActivity: Measure!
   """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -1440,6 +1482,66 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Education entry grants across all schools and study paces."""
+  entrySupport(year: Int!): EntrySupport
+  """Swedish student aid for studies abroad across education levels and ages."""
+  studyAbroad(year: Int!): InternationalStudents
+  """Career transition study support across school types and study paces."""
+  retraining(year: Int!): StudyTransition
+  """Boarding allowance for studies in Sweden and abroad together."""
+  boarding(year: Int!): BoardingSupport
+  """Total payments in millions of SEK."""
+  entryPayments: StatisticalSeries!
+  """Students receiving education entry support."""
+  entryRecipients: StatisticalSeries!
+  """Grants and loans for studies abroad in millions of SEK."""
+  aidPaymentsAbroad: StatisticalSeries!
+  """Recipients of student aid for studies outside Sweden."""
+  aidRecipientsAbroad: StatisticalSeries!
+  """Transition study support paid in millions of SEK."""
+  retrainingPayments: StatisticalSeries!
+  """Recipients of transition study support across all types of support."""
+  retrainingRecipients: StatisticalSeries!
+  """Total payments in millions of SEK."""
+  boardingPayments: StatisticalSeries!
+  """Recipients across all distance bands."""
+  boardingRecipients: StatisticalSeries!
+  """Entry grants and supplementary grants by level and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entryLevel: Measure!
+  """Entry grants and supplementary grants by school, level and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entryAge: Measure!
+  """Entry grants and supplementary grants by school and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entrySchool: Measure!
+  """Grants and loans by education level and pace. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidEducationPace: Measure!
+  """Grants and loans by study pace and grant level. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidPaceGrant: Measure!
+  """Grants and loans by grant level and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidGrantAge: Measure!
+  """Grants and loans by education level and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidEducationAge: Measure!
+  """Grants and loans by education and grant level. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidGrantEducation: Measure!
+  """Grants and loans by study pace and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidPaceAge: Measure!
+  """Grants and loans by school and study pace. Covers domestic studies. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidSchoolPace: Measure!
+  """Career transition grants and loans by age and annual income. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionIncomeAge: Measure!
+  """Career transition grants and loans by education level and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionLevel: Measure!
+  """Career transition grants and loans by school and annual income. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionEarnings: Measure!
+  """Career transition grants and loans by school and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionAge: Measure!
+  """Career transition grants and loans by school and study pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionPace: Measure!
+  """Domestic boarding allowance by distance class and school type. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  domesticBoarding: Measure!
+  """Boarding allowance by study location and distance band. Use the combined total for Sweden and abroad. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  boardingAllowance: Measure!
+  """Extra allowance in Sweden by financial assessment band and school type. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  extraAllowance: Measure!
   """Recipients, payments and transition support. Groups may overlap."""
   support(year: Int!): StudySupport
   """People receiving student grants or loans for study in Sweden. Uses the published total across support types. Unit — persons."""
@@ -1679,6 +1781,14 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Mapped sites in the agricultural land programme."""
+  farmlandSites: Reading!
+  """Mapped sites for radiation monitoring."""
+  radiationSites: Reading!
+  """Mapped sites in the environmental contaminants programme."""
+  contaminantSites: Reading!
+  """Public sites with coordinates in the air quality programme."""
+  airMonitoringSites: Reading!
   """Nitrogen oxides from heating houses and premises in tonnes."""
   heatingNitrogenOxides: Reading!
   """Emissions of nitrogen oxides from the waste sector in tonnes."""
@@ -1736,6 +1846,12 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Reported cases of campylobacter across all ages."""
+  campylobacterCases: Reading!
+  """Reported cases of salmonella per 100,000 residents."""
+  salmonellaRate: Reading!
+  """Reported cases of salmonella across all ages."""
+  salmonellaCases: Reading!
   """Recipients of high-cost dental support as a percentage of the published population."""
   dentalProtectionShare: Reading!
   """People receiving high-cost dental support during the year."""
@@ -1767,6 +1883,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Men employed as software and systems developers."""
+  menDevelopers: Reading!
+  """Women employed as software and systems developers."""
+  womenDevelopers: Reading!
   """Mean contracted weekly hours for employed men aged 20–74."""
   agreedHoursMen: Reading!
   """Mean contracted weekly hours for employed women aged 20–74."""
@@ -1899,6 +2019,22 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Total payments in millions of SEK."""
+  entryPayments: Reading!
+  """Students receiving education entry support."""
+  entryRecipients: Reading!
+  """Grants and loans for studies abroad in millions of SEK."""
+  aidPaymentsAbroad: Reading!
+  """Recipients of student aid for studies outside Sweden."""
+  aidRecipientsAbroad: Reading!
+  """Transition study support paid in millions of SEK."""
+  retrainingPayments: Reading!
+  """Recipients of transition study support across all types of support."""
+  retrainingRecipients: Reading!
+  """Total payments in millions of SEK."""
+  boardingPayments: Reading!
+  """Recipients across all distance bands."""
+  boardingRecipients: Reading!
   """People receiving student grants or loans for study in Sweden. Uses the published total across support types. Unit — persons."""
   studentAidRecipients: Reading!
   """Total grants and loans paid for study in Sweden, in millions of kronor. Unit — SEK million."""
@@ -2093,6 +2229,76 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Public sites with coordinates in the air quality programme."""
+  AIR_MONITORING_SITES
+  """Mapped sites in the environmental contaminants programme."""
+  CONTAMINANT_SITES
+  """Mapped sites for radiation monitoring."""
+  RADIATION_SITES
+  """Mapped sites in the agricultural land programme."""
+  FARMLAND_SITES
+  """Reported cases of salmonella across all ages."""
+  SALMONELLA_CASES
+  """Reported cases of salmonella per 100,000 residents."""
+  SALMONELLA_RATE
+  """Reported cases of campylobacter across all ages."""
+  CAMPYLOBACTER_CASES
+  """Published count of households in Sweden."""
+  REGISTERED_HOUSEHOLDS
+  """Mean number of people per household."""
+  MEAN_HOUSEHOLD_SIZE
+  """Percentage of the population linked to a household."""
+  HOUSEHOLD_LINKAGE
+  """Rent component of housing expenditure for renting households in SEK."""
+  MEAN_RENT_EXPENSE
+  """Margin of error of mean annual rent in SEK."""
+  RENT_EXPENSE_MARGIN
+  """Median equalised disposable income for renters."""
+  RENTER_DISPOSABLE_INCOME
+  """Median equalised income after housing costs for renters."""
+  RENTER_RESIDUAL_INCOME
+  """Share of children at home aged 0–17 with a mother in employment."""
+  MOTHER_EMPLOYED
+  """Share of children at home aged 0–17 with a father in employment."""
+  FATHER_EMPLOYED
+  """Children aged 0–17 living at home."""
+  CHILDREN_AT_HOME
+  """Average space per person for children aged 0–17 living at home."""
+  CHILD_LIVING_SPACE
+  """Euro share of goods imports from outside the EU."""
+  EURO_IMPORT_SHARE
+  """Euro share of goods exports to countries outside the EU."""
+  EURO_EXPORT_SHARE
+  """Women employed as software and systems developers."""
+  WOMEN_DEVELOPERS
+  """Men employed as software and systems developers."""
+  MEN_DEVELOPERS
+  """Share with sufficient fixed internet speed for normal requirements."""
+  ADEQUATE_BROADBAND
+  """Margin of error in percentage points for adequate speeds."""
+  BROADBAND_MARGIN
+  """Share of enterprises offering remote access to email."""
+  REMOTE_EMAIL
+  """Share considering environmental impact in IT purchases."""
+  GREEN_PURCHASING_SHARE
+  """Businesses with a product catalogue or price list on their website."""
+  ONLINE_CATALOGUE
+  """Recipients across all distance bands."""
+  BOARDING_RECIPIENTS
+  """Total payments in millions of SEK."""
+  BOARDING_PAYMENTS
+  """Recipients of transition study support across all types of support."""
+  RETRAINING_RECIPIENTS
+  """Transition study support paid in millions of SEK."""
+  RETRAINING_PAYMENTS
+  """Recipients of student aid for studies outside Sweden."""
+  AID_RECIPIENTS_ABROAD
+  """Grants and loans for studies abroad in millions of SEK."""
+  AID_PAYMENTS_ABROAD
+  """Students receiving education entry support."""
+  ENTRY_RECIPIENTS
+  """Total payments in millions of SEK."""
+  ENTRY_PAYMENTS
   """Physical visits reported by public libraries excluding integrated public and school libraries."""
   PUBLIC_LIBRARY_VISITS
   """Public library organisations reporting physical visits, including explicit zeros."""
@@ -4685,6 +4891,8 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Registered public sites with WGS 84 point coordinates by programme. Use locations for the dated snapshot, names and map bounds. Several sites can share one station."""
+  monitoringSites: MonitoringSitesChoices
   """Tonnes used by industry and hazard class. A chemical can fall into more than one class. Petroleum fuels are identified separately."""
   hazardousProductUse: HazardousProductUseChoices
   """Environmental taxes as a percentage of total tax receipts."""
@@ -6426,6 +6634,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Reported cases and rates per 100,000 residents by likely place of infection, age and sex. Official statistics from 2023. Unknown origin is a separate category."""
+  intestinalInfections: IntestinalInfectionsChoices
   """Recipients of high-cost dental support and their share of the population by sex and age. Eligibility varies by year."""
   dentalCostProtection: DentalCostProtectionChoices
   """Rates of care for fall injuries among older people, accidents among young people and violence-related injuries. Rates per 100,000 in each population. Keep crude and age-standardised rates separate."""
@@ -6958,6 +7168,18 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Employees by sex, education and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsByEducation: OccupationGroupsByEducationChoices
+  """Employees by sex, sector and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsBySector: OccupationGroupsBySectorChoices
+  """Employees by sex, region of birth and three-digit occupational group. Occupational totals can include people with no identified occupation."""
+  occupationGroupsByOrigin: OccupationGroupsByOriginChoices
+  """Self-employed people by sex, birthplace and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  proprietorsByOrigin: ProprietorsByOriginChoices
+  """Employees by sex, region of birth and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  employeesByOrigin: EmployeesByOriginChoices
+  """Employees by sex, workplace sector and four-digit occupation. Occupational totals can include people with no identified occupation."""
+  employeesBySector: EmployeesBySectorChoices
   """People aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   mainActivity: MainActivityChoices
   """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
@@ -7928,6 +8150,42 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Entry grants and supplementary grants by level and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entryLevel: EntryLevelChoices
+  """Entry grants and supplementary grants by school, level and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entryAge: EntryAgeChoices
+  """Entry grants and supplementary grants by school and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  entrySchool: EntrySchoolChoices
+  """Grants and loans by education level and pace. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidEducationPace: AidEducationPaceChoices
+  """Grants and loans by study pace and grant level. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidPaceGrant: AidPaceGrantChoices
+  """Grants and loans by grant level and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidGrantAge: AidGrantAgeChoices
+  """Grants and loans by education level and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidEducationAge: AidEducationAgeChoices
+  """Grants and loans by education and grant level. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidGrantEducation: AidGrantEducationChoices
+  """Grants and loans by study pace and age. Use the combined location for overall participation. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidPaceAge: AidPaceAgeChoices
+  """Grants and loans by school and study pace. Covers domestic studies. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  aidSchoolPace: AidSchoolPaceChoices
+  """Career transition grants and loans by age and annual income. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionIncomeAge: TransitionIncomeAgeChoices
+  """Career transition grants and loans by education level and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionLevel: TransitionLevelChoices
+  """Career transition grants and loans by school and annual income. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionEarnings: TransitionEarningsChoices
+  """Career transition grants and loans by school and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionAge: TransitionAgeChoices
+  """Career transition grants and loans by school and study pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  transitionPace: TransitionPaceChoices
+  """Domestic boarding allowance by distance class and school type. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  domesticBoarding: DomesticBoardingChoices
+  """Boarding allowance by study location and distance band. Use the combined total for Sweden and abroad. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  boardingAllowance: BoardingAllowanceChoices
+  """Extra allowance in Sweden by financial assessment band and school type. Recipients can occur in multiple groups. Payments are in millions of SEK."""
+  extraAllowance: ExtraAllowanceChoices
   "People receiving support for career changes and amounts paid, by school and education level."
   transitionSupport: TransitionSupportFilter
   "School study aid recipients and payments by school type, age and sex."
@@ -7966,7 +8224,7 @@ type ClassificationEdge { cursor: String! node: Category! }
 enum FactStatus { AVAILABLE NO_OBSERVATION CONFLICT }
 enum FactReason { SINGLE_SOURCE AGREEMENT PREFERRED_SOURCE }
 
-"""One calendar year, from 1950 through 2025. Only AVAILABLE has a value and a selected observation."""
+"""One calendar year, from 1950 through 2026. Only AVAILABLE has a value and a selected observation."""
 type AnnualFact {
   year: Int!
   name: String!
@@ -8288,6 +8546,50 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Median equalised income of renters in thousands of SEK. Differences of medians do not estimate median spending."""
+  incomeAfterHousing(year: Int!): HousingResources
+  """Mean annual expenses of renting for all household types."""
+  expenseItems(year: Int!): HousingItems
+  """Registered households and occupancy. Figures from 2025 include disclosure adjustment."""
+  occupancy(year: Int!): HouseholdOccupancy
+  """Median equalised income after housing costs for renters."""
+  renterResidualIncome: StatisticalSeries!
+  """Median equalised disposable income for renters."""
+  renterDisposableIncome: StatisticalSeries!
+  """Margin of error of mean annual rent in SEK."""
+  rentExpenseMargin: StatisticalSeries!
+  """Rent component of housing expenditure for renting households in SEK."""
+  meanRentExpense: StatisticalSeries!
+  """Percentage of the population linked to a household."""
+  householdLinkage: StatisticalSeries!
+  """Mean number of people per household."""
+  meanHouseholdSize: StatisticalSeries!
+  """Published count of households in Sweden."""
+  registeredHouseholds: StatisticalSeries!
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and dwelling layout, population counts and margins of error."""
+  residualByRooms: Measure!
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and household type, population counts and margins of error."""
+  residualByFamily: Measure!
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and age of household head, population counts and margins of error."""
+  residualByAge: Measure!
+  """Mean annual expense, share, numbers of households and their margins of error. Household groups cover composition, age and floor space and can overlap."""
+  housingExpenseItems: Measure!
+  """Mean square metres per person by household composition and dwelling type."""
+  spacePerResident: Measure!
+  """Dwellings for students, older people or people with disabilities, and other special housing. Counts dwellings regardless of occupancy."""
+  specialHousing: Measure!
+  """Counts and percentages by housing type and household composition. Use published totals as categories overlap."""
+  householdsByType: Measure!
+  """Counts and percentages by housing type and household size. Use published totals as categories overlap."""
+  householdsBySize: Measure!
+  """Counts and percentages by housing type and floor space. Excludes special housing."""
+  householdsByArea: Measure!
+  """Households and mean household size by dwelling layout and housing type. Excludes one- and two-dwelling buildings."""
+  occupancyByRooms: Measure!
+  """Mean household size by building and tenure. The total includes different types of accommodation."""
+  occupancyByHome: Measure!
+  """Population, residents linked to a household, their share, household count and mean occupancy. Disclosure adjustments apply from 2025."""
+  householdCoverage: Measure!
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   livingArrangements: Measure!
   """Household housing costs and shares of disposable income."""
@@ -8361,6 +8663,20 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Median equalised income after housing costs for renters."""
+  renterResidualIncome: Reading!
+  """Median equalised disposable income for renters."""
+  renterDisposableIncome: Reading!
+  """Margin of error of mean annual rent in SEK."""
+  rentExpenseMargin: Reading!
+  """Rent component of housing expenditure for renting households in SEK."""
+  meanRentExpense: Reading!
+  """Percentage of the population linked to a household."""
+  householdLinkage: Reading!
+  """Mean number of people per household."""
+  meanHouseholdSize: Reading!
+  """Published count of households in Sweden."""
+  registeredHouseholds: Reading!
   """Median share of disposable income spent on housing by renters in percent."""
   renterHousingShare: Reading!
   """Median share of disposable income spent on housing across tenures in percent."""
@@ -8384,6 +8700,30 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and dwelling layout, population counts and margins of error."""
+  residualByRooms: ResidualByRoomsChoices
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and household type, population counts and margins of error."""
+  residualByFamily: ResidualByFamilyChoices
+  """Median equalised disposable and residual incomes in thousands of SEK by tenure and age of household head, population counts and margins of error."""
+  residualByAge: ResidualByAgeChoices
+  """Mean annual expense, share, numbers of households and their margins of error. Household groups cover composition, age and floor space and can overlap."""
+  housingExpenseItems: HousingExpenseItemsChoices
+  """Mean square metres per person by household composition and dwelling type."""
+  spacePerResident: SpacePerResidentChoices
+  """Dwellings for students, older people or people with disabilities, and other special housing. Counts dwellings regardless of occupancy."""
+  specialHousing: SpecialHousingChoices
+  """Counts and percentages by housing type and household composition. Use published totals as categories overlap."""
+  householdsByType: HouseholdsByTypeChoices
+  """Counts and percentages by housing type and household size. Use published totals as categories overlap."""
+  householdsBySize: HouseholdsBySizeChoices
+  """Counts and percentages by housing type and floor space. Excludes special housing."""
+  householdsByArea: HouseholdsByAreaChoices
+  """Households and mean household size by dwelling layout and housing type. Excludes one- and two-dwelling buildings."""
+  occupancyByRooms: OccupancyByRoomsChoices
+  """Mean household size by building and tenure. The total includes different types of accommodation."""
+  occupancyByHome: OccupancyByHomeChoices
+  """Population, residents linked to a household, their share, household count and mean occupancy. Disclosure adjustments apply from 2025."""
+  householdCoverage: HouseholdCoverageChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   livingArrangements: LivingArrangementsChoices
   """Median annual income before and after housing expenses per consumption unit in thousands of SEK and estimated population by tenure. Margins of error are separate."""
@@ -8637,6 +8977,48 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Use of online services by enterprises with at least ten employees."""
+  webServices(year: Int!): EnterpriseWeb
+  """Environmental considerations in IT purchases by businesses with ten or more employees."""
+  greenPurchasing(year: Int!): GreenPurchasing
+  """Remote access provided by businesses with at least ten employees."""
+  remoteSystems(year: Int!): RemoteSystems
+  """Adequacy of fixed internet for businesses with at least ten employees."""
+  internetUse(year: Int!): InternetCapacity
+  """Businesses with a product catalogue or price list on their website."""
+  onlineCatalogue: StatisticalSeries!
+  """Share considering environmental impact in IT purchases."""
+  greenPurchasingShare: StatisticalSeries!
+  """Share of enterprises offering remote access to email."""
+  remoteEmail: StatisticalSeries!
+  """Margin of error in percentage points for adequate speeds."""
+  broadbandMargin: StatisticalSeries!
+  """Share with sufficient fixed internet speed for normal requirements."""
+  adequateBroadband: StatisticalSeries!
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  salesChannels: Measure!
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  websiteServices: Measure!
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  socialPlatforms: Measure!
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  retiredEquipment: Measure!
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  greenTechnology: Measure!
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  greenProcurement: Measure!
+  """Share of businesses informing employees about security duties by method, with margins of error. Several methods may apply."""
+  securityAwareness: Measure!
+  """Share of enterprises by reporting group and margin of error in percentage points. Staff categories and services may overlap."""
+  technologyStaff: Measure!
+  """Share of enterprises by reporting group and margin of error in percentage points. Staff categories and services may overlap."""
+  remoteTools: Measure!
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  sufficientSpeed: Measure!
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  connectionSpeed: Measure!
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  businessConnections: Measure!
   """Enterprises with ten or more employees. Questions were asked in different survey years."""
   securityPolicies(year: Int!): EnterpriseSecurityPolicies
   """Percentage of enterprises insured against digital security incidents."""
@@ -8688,6 +9070,16 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Businesses with a product catalogue or price list on their website."""
+  onlineCatalogue: Reading!
+  """Share considering environmental impact in IT purchases."""
+  greenPurchasingShare: Reading!
+  """Share of enterprises offering remote access to email."""
+  remoteEmail: Reading!
+  """Margin of error in percentage points for adequate speeds."""
+  broadbandMargin: Reading!
+  """Share with sufficient fixed internet speed for normal requirements."""
+  adequateBroadband: Reading!
   """Percentage of enterprises insured against digital security incidents."""
   cyberInsurance: Reading!
   """Percentage of enterprises with documented information security policies or procedures."""
@@ -8703,6 +9095,30 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  salesChannels: SalesChannelsChoices
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  websiteServices: WebsiteServicesChoices
+  """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
+  socialPlatforms: SocialPlatformsChoices
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  retiredEquipment: RetiredEquipmentChoices
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  greenTechnology: GreenTechnologyChoices
+  """Share of enterprises with the practice and its margin in percentage points. Different practices and reporting groups can overlap."""
+  greenProcurement: GreenProcurementChoices
+  """Share of businesses informing employees about security duties by method, with margins of error. Several methods may apply."""
+  securityAwareness: SecurityAwarenessChoices
+  """Share of enterprises by reporting group and margin of error in percentage points. Staff categories and services may overlap."""
+  technologyStaff: TechnologyStaffChoices
+  """Share of enterprises by reporting group and margin of error in percentage points. Staff categories and services may overlap."""
+  remoteTools: RemoteToolsChoices
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  sufficientSpeed: SufficientSpeedChoices
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  connectionSpeed: ConnectionSpeedChoices
+  """Share of enterprises and margin of error by reporting group. Industry, region and size cuts overlap. Rounded zeros may represent positive shares under 0.5%."""
+  businessConnections: BusinessConnectionsChoices
   """Percentage of enterprises using each digital solution to reduce energy consumption. Margins of error are in percentage points."""
   energySavingTechnology: EnergySavingTechnologyChoices
   """Enterprise survey shares by business group. Margins of error are in percentage points. Coverage varies by survey year."""
@@ -9280,6 +9696,14 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Euro shares of invoiced trade in goods outside the EU across all products."""
+  invoiceCurrencies(year: Int!): TradeCurrencies
+  """Euro share of goods exports to countries outside the EU."""
+  euroExportShare: StatisticalSeries!
+  """Euro share of goods imports from outside the EU."""
+  euroImportShare: StatisticalSeries!
+  """Share of trade value by currency, direction and product group for goods traded outside the EU."""
+  invoicingCurrency: Measure!
   """Trade in services with EU27 countries, in millions of SEK."""
   partnerTrade(year: Int!): EuropeanServiceTrade
   """Imports of all services from EU27 countries, million SEK."""
@@ -9317,6 +9741,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Euro share of goods exports to countries outside the EU."""
+  euroExportShare: Reading!
+  """Euro share of goods imports from outside the EU."""
+  euroImportShare: Reading!
   """Imports of all services from EU27 countries, million SEK."""
   euServiceImports: Reading!
   """Exports of all services to EU27 countries, million SEK."""
@@ -9334,6 +9762,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Share of trade value by currency, direction and product group for goods traded outside the EU."""
+  invoicingCurrency: InvoicingCurrencyChoices
   """Exports and imports by service and partner, in millions of SEK. Partner groups overlap and include individual countries. Use the published world total."""
   servicePartners: ServicePartnersChoices
   """Sales including VAT in millions of SEK by food or drink category and price basis. Organic sales cover food and non-alcoholic drinks only. Subgroups overlap."""
@@ -11769,6 +12199,32 @@ input SwedishHouseholdEconomySelection {
 }
 
 type SwedishChildhood {
+  """Children aged 0–17 living at home, all housing types."""
+  livingSpace(year: Int!): ChildLivingSpace
+  """Shares of children aged 0–17 at home with a working mother or father, counted separately."""
+  parentsAtWork(year: Int!): ParentsAtWork
+  """Average space per person for children aged 0–17 living at home."""
+  childLivingSpace: StatisticalSeries!
+  """Children aged 0–17 living at home."""
+  childrenAtHome: StatisticalSeries!
+  """Share of children at home aged 0–17 with a father in employment."""
+  fatherEmployed: StatisticalSeries!
+  """Share of children at home aged 0–17 with a mother in employment."""
+  motherEmployed: StatisticalSeries!
+  """Children and young people aged 0–21 by number of siblings in the home. Totals and individual ages overlap."""
+  siblingsAtHome: Measure!
+  """Children and young people living at home and their average living space by housing type. The two age ranges overlap."""
+  childHousing: Measure!
+  """Families and mean number of children by family type. The age bands overlap."""
+  familySizes: Measure!
+  """Number and share of children aged 0–17 at home by parental birthplace. Mothers and fathers are separate perspectives on children."""
+  parentsByBirthplace: Measure!
+  """Number and share of children aged 0–17 at home by parental education. Mothers and fathers are separate perspectives on children."""
+  parentsByEducation: Measure!
+  """Number and share of children aged 0–17 at home by family type. Mothers and fathers are separate perspectives on children."""
+  parentsByFamily: Measure!
+  """Number and share of children aged 0–17 at home by age of child. Mothers and fathers are separate perspectives on children."""
+  parentsByAge: Measure!
   """Children in households with limited resources, by definition."""
   livingConditions(year: Int!): ChildLivingConditions
   """Children aged 0–17 living at home in households whose resources fall short of basic costs."""
@@ -11790,6 +12246,14 @@ type SwedishChildhood {
 }
 
 type SwedishChildhoodYear {
+  """Average space per person for children aged 0–17 living at home."""
+  childLivingSpace: Reading!
+  """Children aged 0–17 living at home."""
+  childrenAtHome: Reading!
+  """Share of children at home aged 0–17 with a father in employment."""
+  fatherEmployed: Reading!
+  """Share of children at home aged 0–17 with a mother in employment."""
+  motherEmployed: Reading!
   """Children aged 0–17 living at home in households whose resources fall short of basic costs."""
   childrenWithLowIncome: Reading!
   """Children aged 0–17 living at home in families receiving economic assistance."""
@@ -11797,6 +12261,20 @@ type SwedishChildhoodYear {
 }
 
 input SwedishChildhoodSelection {
+  """Children and young people aged 0–21 by number of siblings in the home. Totals and individual ages overlap."""
+  siblingsAtHome: SiblingsAtHomeChoices
+  """Children and young people living at home and their average living space by housing type. The two age ranges overlap."""
+  childHousing: ChildHousingChoices
+  """Families and mean number of children by family type. The age bands overlap."""
+  familySizes: FamilySizesChoices
+  """Number and share of children aged 0–17 at home by parental birthplace. Mothers and fathers are separate perspectives on children."""
+  parentsByBirthplace: ParentsByBirthplaceChoices
+  """Number and share of children aged 0–17 at home by parental education. Mothers and fathers are separate perspectives on children."""
+  parentsByEducation: ParentsByEducationChoices
+  """Number and share of children aged 0–17 at home by family type. Mothers and fathers are separate perspectives on children."""
+  parentsByFamily: ParentsByFamilyChoices
+  """Number and share of children aged 0–17 at home by age of child. Mothers and fathers are separate perspectives on children."""
+  parentsByAge: ParentsByAgeChoices
   """Children and young people whose families received economic assistance and total children in the group."""
   childAssistanceByBackground: ChildAssistanceByBackgroundChoices
   """Median household income standard for children and young people living at home and size of each group. A ratio of one means resources cover basic costs."""
@@ -17132,4 +17610,604 @@ type PendingCriminalCases {
   overYear: AnnualFact!
   """Criminal cases pending for more than two years in district courts at year-end."""
   overTwoYears: AnnualFact!
+}
+
+"""Choose exact labels from monitoringSites.classifications. Omit a choice to browse."""
+input MonitoringSitesChoices {
+  programme: String
+}
+
+"""Choose exact labels from intestinalInfections.classifications. Omit a choice to browse."""
+input IntestinalInfectionsChoices {
+  infection: String
+  exposure: String
+  age: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from householdCoverage.classifications. Omit a choice to browse."""
+input HouseholdCoverageChoices {
+  statistic: String
+}
+
+"""Choose exact labels from occupancyByHome.classifications. Omit a choice to browse."""
+input OccupancyByHomeChoices {
+  housing: String
+}
+
+"""Choose exact labels from occupancyByRooms.classifications. Omit a choice to browse."""
+input OccupancyByRoomsChoices {
+  housing: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from householdsByArea.classifications. Omit a choice to browse."""
+input HouseholdsByAreaChoices {
+  housing: String
+  floorSpace: String
+  statistic: String
+}
+
+"""Choose exact labels from householdsBySize.classifications. Omit a choice to browse."""
+input HouseholdsBySizeChoices {
+  housing: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from householdsByType.classifications. Omit a choice to browse."""
+input HouseholdsByTypeChoices {
+  household: String
+  housing: String
+  statistic: String
+}
+
+"""Choose exact labels from specialHousing.classifications. Omit a choice to browse."""
+input SpecialHousingChoices {
+  use: String
+  floorSpace: String
+}
+
+"""Choose exact labels from spacePerResident.classifications. Omit a choice to browse."""
+input SpacePerResidentChoices {
+  household: String
+  housing: String
+}
+
+"""Choose exact labels from housingExpenseItems.classifications. Omit a choice to browse."""
+input HousingExpenseItemsChoices {
+  tenure: String
+  expense: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from residualByAge.classifications. Omit a choice to browse."""
+input ResidualByAgeChoices {
+  tenure: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from residualByFamily.classifications. Omit a choice to browse."""
+input ResidualByFamilyChoices {
+  tenure: String
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from residualByRooms.classifications. Omit a choice to browse."""
+input ResidualByRoomsChoices {
+  tenure: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from parentsByAge.classifications. Omit a choice to browse."""
+input ParentsByAgeChoices {
+  parent: String
+  status: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from parentsByFamily.classifications. Omit a choice to browse."""
+input ParentsByFamilyChoices {
+  parent: String
+  status: String
+  family: String
+  statistic: String
+}
+
+"""Choose exact labels from parentsByEducation.classifications. Omit a choice to browse."""
+input ParentsByEducationChoices {
+  parent: String
+  status: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from parentsByBirthplace.classifications. Omit a choice to browse."""
+input ParentsByBirthplaceChoices {
+  parent: String
+  status: String
+  birthplace: String
+  statistic: String
+}
+
+"""Choose exact labels from familySizes.classifications. Omit a choice to browse."""
+input FamilySizesChoices {
+  age: String
+  family: String
+  statistic: String
+}
+
+"""Choose exact labels from childHousing.classifications. Omit a choice to browse."""
+input ChildHousingChoices {
+  sex: String
+  age: String
+  housing: String
+  statistic: String
+}
+
+"""Choose exact labels from siblingsAtHome.classifications. Omit a choice to browse."""
+input SiblingsAtHomeChoices {
+  sex: String
+  age: String
+  siblings: String
+  family: String
+  background: String
+}
+
+"""Choose exact labels from invoicingCurrency.classifications. Omit a choice to browse."""
+input InvoicingCurrencyChoices {
+  currency: String
+  flow: String
+  products: String
+}
+
+"""Choose exact labels from employeesBySector.classifications. Omit a choice to browse."""
+input EmployeesBySectorChoices {
+  occupation: String
+  sector: String
+  sex: String
+}
+
+"""Choose exact labels from employeesByOrigin.classifications. Omit a choice to browse."""
+input EmployeesByOriginChoices {
+  occupation: String
+  birthRegion: String
+  sex: String
+}
+
+"""Choose exact labels from proprietorsByOrigin.classifications. Omit a choice to browse."""
+input ProprietorsByOriginChoices {
+  occupation: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from occupationGroupsByOrigin.classifications. Omit a choice to browse."""
+input OccupationGroupsByOriginChoices {
+  occupationGroup: String
+  birthRegion: String
+  sex: String
+}
+
+"""Choose exact labels from occupationGroupsBySector.classifications. Omit a choice to browse."""
+input OccupationGroupsBySectorChoices {
+  occupationGroup: String
+  sector: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from occupationGroupsByEducation.classifications. Omit a choice to browse."""
+input OccupationGroupsByEducationChoices {
+  occupationGroup: String
+  education: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from businessConnections.classifications. Omit a choice to browse."""
+input BusinessConnectionsChoices {
+  connection: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from connectionSpeed.classifications. Omit a choice to browse."""
+input ConnectionSpeedChoices {
+  speed: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from sufficientSpeed.classifications. Omit a choice to browse."""
+input SufficientSpeedChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from remoteTools.classifications. Omit a choice to browse."""
+input RemoteToolsChoices {
+  system: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from technologyStaff.classifications. Omit a choice to browse."""
+input TechnologyStaffChoices {
+  role: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from securityAwareness.classifications. Omit a choice to browse."""
+input SecurityAwarenessChoices {
+  method: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from greenProcurement.classifications. Omit a choice to browse."""
+input GreenProcurementChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from greenTechnology.classifications. Omit a choice to browse."""
+input GreenTechnologyChoices {
+  action: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from retiredEquipment.classifications. Omit a choice to browse."""
+input RetiredEquipmentChoices {
+  action: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from socialPlatforms.classifications. Omit a choice to browse."""
+input SocialPlatformsChoices {
+  platform: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from websiteServices.classifications. Omit a choice to browse."""
+input WebsiteServicesChoices {
+  service: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from salesChannels.classifications. Omit a choice to browse."""
+input SalesChannelsChoices {
+  channel: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from extraAllowance.classifications. Omit a choice to browse."""
+input ExtraAllowanceChoices {
+  resources: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from boardingAllowance.classifications. Omit a choice to browse."""
+input BoardingAllowanceChoices {
+  location: String
+  distance: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from domesticBoarding.classifications. Omit a choice to browse."""
+input DomesticBoardingChoices {
+  distance: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionPace.classifications. Omit a choice to browse."""
+input TransitionPaceChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionAge.classifications. Omit a choice to browse."""
+input TransitionAgeChoices {
+  support: String
+  school: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionEarnings.classifications. Omit a choice to browse."""
+input TransitionEarningsChoices {
+  support: String
+  school: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionLevel.classifications. Omit a choice to browse."""
+input TransitionLevelChoices {
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionIncomeAge.classifications. Omit a choice to browse."""
+input TransitionIncomeAgeChoices {
+  support: String
+  age: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidSchoolPace.classifications. Omit a choice to browse."""
+input AidSchoolPaceChoices {
+  location: String
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidPaceAge.classifications. Omit a choice to browse."""
+input AidPaceAgeChoices {
+  location: String
+  support: String
+  pace: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidGrantEducation.classifications. Omit a choice to browse."""
+input AidGrantEducationChoices {
+  location: String
+  support: String
+  level: String
+  grantLevel: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidEducationAge.classifications. Omit a choice to browse."""
+input AidEducationAgeChoices {
+  location: String
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidGrantAge.classifications. Omit a choice to browse."""
+input AidGrantAgeChoices {
+  location: String
+  support: String
+  grantLevel: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidPaceGrant.classifications. Omit a choice to browse."""
+input AidPaceGrantChoices {
+  location: String
+  support: String
+  pace: String
+  grantLevel: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidEducationPace.classifications. Omit a choice to browse."""
+input AidEducationPaceChoices {
+  location: String
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from entrySchool.classifications. Omit a choice to browse."""
+input EntrySchoolChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from entryAge.classifications. Omit a choice to browse."""
+input EntryAgeChoices {
+  support: String
+  school: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from entryLevel.classifications. Omit a choice to browse."""
+input EntryLevelChoices {
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+type MonitoringNetworks {
+  """Public sites with coordinates in the air quality programme."""
+  air: AnnualFact!
+  """Mapped sites in the environmental contaminants programme."""
+  pollutants: AnnualFact!
+  """Mapped sites for radiation monitoring."""
+  radiation: AnnualFact!
+  """Mapped sites in the agricultural land programme."""
+  farmland: AnnualFact!
+}
+
+type IntestinalNotifications {
+  """Reported cases of salmonella across all ages."""
+  salmonella: AnnualFact!
+  """Reported cases of salmonella per 100,000 residents."""
+  rate: AnnualFact!
+  """Reported cases of campylobacter across all ages."""
+  campylobacter: AnnualFact!
+}
+
+type HouseholdOccupancy {
+  """Published count of households in Sweden."""
+  households: AnnualFact!
+  """Mean number of people per household."""
+  meanSize: AnnualFact!
+  """Percentage of the population linked to a household."""
+  coverage: AnnualFact!
+}
+
+type HousingItems {
+  """Rent component of housing expenditure for renting households in SEK."""
+  rent: AnnualFact!
+  """Margin of error of mean annual rent in SEK."""
+  rentMargin: AnnualFact!
+}
+
+type HousingResources {
+  """Median equalised disposable income for renters."""
+  disposable: AnnualFact!
+  """Median equalised income after housing costs for renters."""
+  residual: AnnualFact!
+}
+
+type ParentsAtWork {
+  """Share of children at home aged 0–17 with a mother in employment."""
+  mother: AnnualFact!
+  """Share of children at home aged 0–17 with a father in employment."""
+  father: AnnualFact!
+}
+
+type ChildLivingSpace {
+  """Children aged 0–17 living at home."""
+  children: AnnualFact!
+  """Average space per person for children aged 0–17 living at home."""
+  space: AnnualFact!
+}
+
+type TradeCurrencies {
+  """Euro share of goods imports from outside the EU."""
+  imports: AnnualFact!
+  """Euro share of goods exports to countries outside the EU."""
+  exports: AnnualFact!
+}
+
+type SoftwareEmployment {
+  """Women employed as software and systems developers."""
+  women: AnnualFact!
+  """Men employed as software and systems developers."""
+  men: AnnualFact!
+}
+
+type InternetCapacity {
+  """Share with sufficient fixed internet speed for normal requirements."""
+  adequate: AnnualFact!
+  """Margin of error in percentage points for adequate speeds."""
+  margin: AnnualFact!
+}
+
+type RemoteSystems {
+  """Share of enterprises offering remote access to email."""
+  email: AnnualFact!
+}
+
+type GreenPurchasing {
+  """Share considering environmental impact in IT purchases."""
+  share: AnnualFact!
+}
+
+type EnterpriseWeb {
+  """Businesses with a product catalogue or price list on their website."""
+  catalogue: AnnualFact!
+}
+
+type BoardingSupport {
+  """Recipients across all distance bands."""
+  students: AnnualFact!
+  """Total payments in millions of SEK."""
+  paid: AnnualFact!
+}
+
+type StudyTransition {
+  """Recipients of transition study support across all types of support."""
+  students: AnnualFact!
+  """Transition study support paid in millions of SEK."""
+  paid: AnnualFact!
+}
+
+type InternationalStudents {
+  """Recipients of student aid for studies outside Sweden."""
+  students: AnnualFact!
+  """Grants and loans for studies abroad in millions of SEK."""
+  paid: AnnualFact!
+}
+
+type EntrySupport {
+  """Students receiving education entry support."""
+  students: AnnualFact!
+  """Total payments in millions of SEK."""
+  paid: AnnualFact!
+}
+
+"""West and east are longitudes, south and north are latitudes in WGS 84 degrees. Edges are inclusive. Bounds cannot cross the antimeridian."""
+input MapBounds {
+  west: Float!
+  south: Float!
+  east: Float!
+  north: Float!
+}
+
+"""One public site. Several sites may share a name or coordinates."""
+type MappedSite {
+  id: ID!
+  name: String
+  longitude: Float!
+  latitude: Float!
+}
+
+type SiteEdge {
+  cursor: String!
+  node: MappedSite!
+}
+
+type SitePage {
+  """UTC date of the register snapshot, independent of sampling dates."""
+  snapshot: LocalDate!
+  """Sites matching the bounds and name before pagination."""
+  totalCount: Int!
+  edges: [SiteEdge!]!
+  pageInfo: PageInfo!
 }

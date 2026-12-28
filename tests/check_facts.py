@@ -20,6 +20,23 @@ def run(query):
 
 
 cases = {
+    "environment.networks": "air pollutants radiation farmland",
+    "health.notifications": "salmonella rate campylobacter",
+    "housing.occupancy": "households meanSize coverage",
+    "housing.expenseItems": "rent rentMargin",
+    "housing.incomeAfterHousing": "disposable residual",
+    "childhood.parentsAtWork": "mother father",
+    "childhood.livingSpace": "children space",
+    "commerce.invoiceCurrencies": "imports exports",
+    "work.workforce": "women men",
+    "digital.internetUse": "adequate margin",
+    "digital.remoteSystems": "email",
+    "digital.greenPurchasing": "share",
+    "digital.webServices": "catalogue",
+    "studentFinance.boarding": "students paid",
+    "studentFinance.retraining": "students paid",
+    "studentFinance.studyAbroad": "students paid",
+    "studentFinance.entrySupport": "students paid",
     "culture.services": "publicVisits publicReports integratedVisits integratedReports universityVisits universityReports",
     "health.dentalProtection": "recipients share",
     "incomeSupport.annuityOutcomes": "decisions granted grantShare",
@@ -234,7 +251,7 @@ def verify(fact, year):
 count = 0
 for path, fields in cases.items():
     parts = path.split(".")
-    for year in (1950, 2022, 2023, 2024, 2025):
+    for year in (1950, 2022, 2023, 2024, 2025, 2026):
         body = " ".join(k + sample.replace("YEAR", str(year)) for k in fields.split())
         query = (
             "{sweden{"

@@ -267,7 +267,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "21249764dd640d37a9625d2816e647ed724879774310328234927c11c17b1790");
+        var expected = ReadContract("schema.graphql", "0bbda4c82123420579180d5fa46cdb55e668aa8abf6a4ec7f70fd5bd13b7da09");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -283,6 +283,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-living.graphql", "21249764dd640d37a9625d2816e647ed724879774310328234927c11c17b1790"),
             ("approved-activity.graphql", "b2a11a8f8720f0a80e1cfbac9c89d85120eac27f1e1b53eb85412850d402ac94"),
             ("approved-society-trade.graphql", "c740074b5f9a06728641586b562121e0e0fefb40fc94bbfc0c3a9d1e8cbff27c"),
             ("approved-markets.graphql", "ae23a093d7d79770a508222d834d6f9cc7f3096b640fd564d621242c3ffafcb0"),
@@ -290,7 +291,10 @@ public sealed partial class Pilot : IDisposable
         ];
         foreach (var (filename, hash) in previous)
         {
-            Assert.Empty(ReadContract(filename, hash).Except(expected));
+            // The new site snapshot extends the documented calendar range by one year.
+            var prior = ReadContract(filename, hash).Select(line =>
+                line.Replace("1950 through 2025", "1950 through 2026", StringComparison.Ordinal));
+            Assert.Empty(prior.Except(expected));
         }
 
         var actual = Contract(await app.GetTestClient().GetStringAsync("/graphql?sdl"));

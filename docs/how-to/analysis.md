@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Which sites fall in a map window? | [Map monitoring sites](#map-monitoring-sites) |
+| Which figures can I compare? | [Check populations and units](#check-populations-and-units) |
 | What does an average hide? | [Apartment prices](#compare-prices-and-counts) · [Polling coverage](#check-how-many-polls-reported-a-party-share) |
 | What did Sweden trade with Germany? | [Services by partner](#compare-services-trade-by-partner) |
 | How much does Sweden invest abroad? | [Investment by country](#compare-investment-between-sweden-and-germany) |
@@ -654,3 +656,21 @@ Send GraphQL operations as POST requests to `http://127.0.0.1:3000/graphql`. In 
 ```
 
 Use the returned municipality ID for InspectPopulation and the county ID for CountyMembers. Pass the previous page's endCursor as after. Stop with Ctrl+C. `docker compose down` leaves the named database volume in place.
+
+## Map monitoring sites
+
+1. Run [MonitoringSites](../../examples/MonitoringSites.graphql). The Swedish search `miljöövervakning` and the English search `monitoring sites` both lead to `sweden.environment.monitoringSites`.
+2. Leave the programme set to `Air quality`. The unfiltered series has 774 sites. The example box around Stockholm covers 40, and the first page returns five. A rectangle can cross administrative boundaries.
+3. Set `search: "Hornsgatan"` inside `locations` to see three sites. To page through a larger result, pass `pageInfo.endCursor` as `after` until `hasNextPage` is false. Start again without a cursor if the bounds change.
+4. For a full map, open `sites.geojson` from the [analysis export](integrate.md#export-for-analysis). Plot longitude on the horizontal axis and latitude on the vertical axis.
+
+Check `snapshot` before treating two layers as contemporaneous. For the scope of each programme, see [monitoring coverage](../reference/coverage.md#environmental-monitoring-sites).
+
+## Check populations and units
+
+| Run | What to check |
+| --- | --- |
+| [Household resources](../../examples/HouseholdResources.graphql) | Mean rent in 2024 was 94,430 SEK with a margin of 2,034 SEK. The income fields use thousands of SEK per consumption unit. Subtracting medians cannot recover mean rent. |
+| [Student support](../../examples/StudentSupport.graphql) | In 2025, 20,920 people received transition study support. Payments were 2,252.5 million SEK. Avoid summing overlapping support types. |
+| [Enterprise technology](../../examples/EnterpriseTechnology.graphql) | The workforce counts employees. Internet adequacy is a share of businesses with at least ten employees. These measures have different denominators. |
+| [Infection reports](../../examples/InfectionReports.graphql) | Sweden recorded 1,431 salmonella notifications in 2025, or 13.5 per 100,000 residents. Use the rate for comparisons across populations. |

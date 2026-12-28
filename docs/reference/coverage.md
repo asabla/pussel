@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 69 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 75 additional portal datasets. Only the environmental monitoring register has a 2026 observation in this release. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 467 | 203,050 | 1,782,178 |
+| SCB PxWeb v2 | 507 | 282,047 | 2,202,703 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 57 | 13,448 | 244,344 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 204 | 50,502 | 472,095 |
-| CSN, student finance | 11 | 4,085 | 41,595 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 210 | 52,510 | 499,689 |
+| CSN, student finance | 36 | 26,394 | 229,903 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 28 | 28 | 1,436 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -35,9 +35,35 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
 | Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
-| **Total** | **1,803** | **284,858** | **2,762,784** |
+| Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
+| **Total** | **1,878** | **388,176** | **3,399,215** |
 
-The 71 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,803 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,767 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 71 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,878 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,842 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Environmental monitoring sites
+
+[Naturvårdsverket’s station register](https://stationsregister.miljodatasamverkan.se/) publishes the four programme layers under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The 28 December 2026 snapshot contains 16,699 public site points. The four counts above represent programme totals. The points are available separately in GraphQL and GeoJSON.
+
+| Programme | Mapped sites | Records without a position |
+| --- | ---: | ---: |
+| Air quality | 774 | 0 |
+| Environmental contaminants | 15,843 | 16 |
+| Radiation | 80 | 0 |
+| Agricultural land | 2 | 0 |
+
+One site ID counts once per programme. Multiple sites can share coordinates or belong to one station. Locations include offshore sites. The register describes where monitoring sites are recorded. It does not show whether anyone took samples on the snapshot date. The agricultural land total describes the published layer only.
+
+## Households, childhood and work
+
+Housing registers separate household size, composition, floor space and tenure. Controlled disclosure adjustments apply to 2025 figures. Housing cost surveys report annual expenses in SEK and median equalised incomes in thousands of SEK. Their margins apply to individual estimates. Children’s housing and sibling counts include overlapping age bands. Parent employment groups cover children aged 0–17 at home.
+
+Employment tables distinguish three-digit occupational groups from four-digit occupations. Employees and self-employed people have separate populations and reference years. Enterprise technology tables distinguish the share of businesses from its margin in percentage points. A published zero can represent a positive estimate below 0.5. Size classes, industries and regions are alternative breakdowns. Trade currency shares cover goods outside the EU.
+
+Student finance covers recipients and payments by education level, study pace, age, school, support type and other classifications where published. Combined totals for Sweden and studies abroad can count a person only once even if they studied in both places. Use published totals.
+
+## Reported intestinal infections
+
+The six national notification series groups cover 2010–2025. Select infection, likely place of infection, age, sex and counts or rates per 100,000 residents. Reports depend on testing and notification. The statistics are official from 2023. Earlier figures use the same reporting system and lack the later quality declaration.
 
 ## Libraries
 

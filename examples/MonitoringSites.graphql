@@ -1,0 +1,28 @@
+query MonitoringSites {
+  discover(search: "miljöövervakning", topic: "environment") {
+    edges {
+      node {
+        path
+        concept { key }
+        series(filters: [{ dimension: "Programme", value: "Air quality" }]) {
+          edges {
+            node {
+              selector
+              latest { year value unit }
+              source { publisher licence portalUri }
+              locations(
+                within: { west: 17.9, south: 59.25, east: 18.2, north: 59.4 }
+                first: 5
+              ) {
+                snapshot
+                totalCount
+                edges { node { id name longitude latitude } }
+                pageInfo { hasNextPage endCursor }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

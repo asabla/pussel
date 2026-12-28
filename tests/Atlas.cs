@@ -40,7 +40,11 @@ public sealed partial class Pilot
         Assert.Null(response["errors"]);
 
         var result = response["data"]!;
-        var match = result["discover"]!["edges"]!.AsArray().Single()!["node"]!;
+        // Ambulance crews also match the Swedish prefix. Response time remains the first result.
+        var matches = result["discover"]!["edges"]!.AsArray();
+        Assert.Contains(matches, edge => (string)edge!["node"]!["path"]! == "sweden.work.employeesBySector"
+            && (string)edge["node"]!["concept"]!["key"]! == "occupationalMix");
+        var match = matches[0]!["node"]!;
         Assert.Equal("sweden.publicSafety.emergencyResponse", (string)match["path"]!);
         Assert.Equal("emergencyServices", (string)match["concept"]!["key"]!);
 

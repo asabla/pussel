@@ -18,6 +18,7 @@ import annual_land
 import annual_libraries
 import annual_public
 import annual_services
+import monitoring
 
 TIME_AXES = {
     "SCB": "Tid",
@@ -99,6 +100,8 @@ def observation_years(provider, axis, codes, categories):
 def unit_for(key, dimensions, cats, plan):
     if plan.get("debt"):
         return debt_unit(dimensions, cats)
+    if "caseUnits" in plan:
+        return plan["caseUnits"][dimensions["Mått"]]
     if "measureUnits" in plan:
         return plan["measureUnits"][dimensions["ContentsCode"]]
     if plan["provider"] == "Courts":
@@ -195,7 +198,11 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "Use reported totals. A student can appear in several categories."
         )
-    if provider == "FOHM" and "measureUnits" not in plan:
+    if "caseUnits" in plan:
+        source["notes"].append(
+            "Reported cases only. The place of infection may be unknown. Official statistics from 2023."
+        )
+    elif provider == "FOHM" and "measureUnits" not in plan:
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
@@ -524,7 +531,11 @@ def precipitation(key, raw, source, records):
 
 
 def read_series(key, plan, raw, source, cache, records):
-    if key.startswith("SMHI-rain-"):
+    if plan["provider"] == "NV":
+        reader = monitoring.snapshot(
+            key, plan, raw, source, records[source["portalUri"]]
+        )
+    elif key.startswith("SMHI-rain-"):
         reader = precipitation(key, raw, source, records)
     elif "layout" in plan:
         verify_layout(key, plan, source, records)
@@ -553,7 +564,10 @@ def read_series(key, plan, raw, source, cache, records):
             uri in records and records[uri]["kind"] == "DATASET",
             key + " missing portal record",
         )
-        if plan["provider"] in ("SCB", "FOHM", "CSN", "SLU", "Courts") or "csv" in plan:
+        if (
+            plan["provider"] in ("SCB", "FOHM", "CSN", "SLU", "Courts", "NV")
+            or "csv" in plan
+        ):
             require(
                 any("publicdomain/zero/" in s for s in records[uri]["licences"]),
                 key + " licence",
@@ -643,6 +657,7 @@ def build(cache, plans, records):
                     "nationalCode",
                     "inventory",
                     "measureUnits",
+                    "caseUnits",
                     "statisticUnits",
                     "debt",
                     "publishedUnits",

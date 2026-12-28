@@ -16,6 +16,7 @@ import portal
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    NV="stationsregister.miljodatasamverkan.se",
     KB="bibstat.kb.se",
     CivicTech="raw.githubusercontent.com",
     SwedishPolls="raw.githubusercontent.com",

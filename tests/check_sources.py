@@ -591,6 +591,33 @@ def check_measurements(key, series, cells):
     return checked
 
 
+def check_sites(raw, series, host):
+    collection = json.loads(raw)
+    assert collection["numberMatched"] == len(collection["features"])
+    expected = {}
+    for feature in collection["features"]:
+        properties = feature["properties"]
+        assert properties["datahost_id"] == host and properties["classified"] is False
+        if feature["geometry"] is not None:
+            identity = properties["uuid"]
+            assert identity not in expected
+            expected[identity] = (
+                feature["geometry"]["coordinates"],
+                properties["name"],
+            )
+
+    (row,) = series
+    assert row["snapshot"] == collection["timeStamp"][:10]
+    assert row["points"] == [dict(year=int(row["snapshot"][:4]), value=len(expected))]
+    for site in row["locations"]:
+        assert expected.pop(site["id"]) == (
+            [site["longitude"], site["latitude"]],
+            site["name"],
+        )
+    assert not expected
+    return 1
+
+
 def check_averages(source, raw, series):
     samples = {}
     if source["provider"] == "SMHI":
@@ -705,7 +732,9 @@ def main():
         series = by_source[key]
         plan = plans[key]
 
-        if "layout" in plan:
+        if source["provider"] == "NV":
+            checked += check_sites(raw, series, plan["layout"]["host"])
+        elif "layout" in plan:
             cells = service_cells(plan, raw, source, cache, overrides)
             checked += check_measurements(key, series, cells)
         elif "csv" in plan:

@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **71 subjects**, **284,858 annual series** and **2,762,784 numeric observations** from 31 providers. The searchable catalogue contains 27,085 records. Of those, 1,767 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **71 subjects**, **388,176 annual series** and **3,399,215 numeric observations** from 32 providers. The searchable catalogue contains 27,085 records. Of those, 1,842 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,9 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Map environmental monitoring sites | [Search for air quality sites in a map window](docs/how-to/analysis.md#map-monitoring-sites) |
+| Compare household resources | [Check rent, margins and income after housing](examples/HouseholdResources.graphql) |
+| Explore career changes | [Find transition study grants and loans](examples/StudentSupport.graphql) |
 | Compare employment rates | [Interpret disability estimates and margins of error](docs/how-to/analysis.md#compare-employment-rates-by-disability) |
 | Check library use | [Find reported visits and response counts](examples/LibraryVisits.graphql) |
 | Explore government staffing | [Find an agency and compare staffing measures](docs/how-to/analysis.md#check-agency-staffing) |

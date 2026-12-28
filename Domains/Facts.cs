@@ -207,6 +207,14 @@ public sealed partial class Discovery
         BindCareNeeds();
         BindCourtDecisions();
         BindCourtPriorities();
+        BindMonitoringNetworks();
+        BindNotifications();
+        BindHousingResources();
+        BindChildCircumstances();
+        BindTradeCurrencies();
+        BindSoftwareJobs();
+        BindEnterpriseWeb();
+        BindStudentGrants();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -668,6 +676,82 @@ public sealed partial class Discovery
         Map("PendingCriminalCases.total", "courtPerformance.pendingCriminalCases", "cases");
         Map("PendingCriminalCases.overYear", "courtPerformance.pendingCriminalOverYear", "cases");
         Map("PendingCriminalCases.overTwoYears", "courtPerformance.pendingCriminalOverTwoYears", "cases");
+    }
+
+    private void BindMonitoringNetworks()
+    {
+        Map("MonitoringNetworks.air", "environment.airMonitoringSites", "sites");
+        Map("MonitoringNetworks.pollutants", "environment.contaminantSites", "sites");
+        Map("MonitoringNetworks.radiation", "environment.radiationSites", "sites");
+        Map("MonitoringNetworks.farmland", "environment.farmlandSites", "sites");
+    }
+
+    private void BindNotifications()
+    {
+        Map("IntestinalNotifications.salmonella", "health.salmonellaCases", "cases");
+        Map("IntestinalNotifications.rate", "health.salmonellaRate", "cases per 100,000 residents");
+        Map("IntestinalNotifications.campylobacter", "health.campylobacterCases", "cases");
+    }
+
+    private void BindHousingResources()
+    {
+        Map("HouseholdOccupancy.households", "housing.registeredHouseholds", "households");
+        Map("HouseholdOccupancy.meanSize", "housing.meanHouseholdSize", "persons per household");
+        Map("HouseholdOccupancy.coverage", "housing.householdLinkage", "%");
+
+        Map("HousingItems.rent", "housing.meanRentExpense", "SEK");
+        Map("HousingItems.rentMargin", "housing.rentExpenseMargin", "SEK");
+
+        Map("HousingResources.disposable", "housing.renterDisposableIncome", "SEK thousand");
+        Map("HousingResources.residual", "housing.renterResidualIncome", "SEK thousand");
+    }
+
+    private void BindChildCircumstances()
+    {
+        Map("ParentsAtWork.mother", "childhood.motherEmployed", "%");
+        Map("ParentsAtWork.father", "childhood.fatherEmployed", "%");
+
+        Map("ChildLivingSpace.children", "childhood.childrenAtHome", "children");
+        Map("ChildLivingSpace.space", "childhood.childLivingSpace", "m² per person");
+    }
+
+    private void BindTradeCurrencies()
+    {
+        Map("TradeCurrencies.imports", "commerce.euroImportShare", "%");
+        Map("TradeCurrencies.exports", "commerce.euroExportShare", "%");
+    }
+
+    private void BindSoftwareJobs()
+    {
+        Map("SoftwareEmployment.women", "work.womenDevelopers", "persons");
+        Map("SoftwareEmployment.men", "work.menDevelopers", "persons");
+    }
+
+    private void BindEnterpriseWeb()
+    {
+        Map("InternetCapacity.adequate", "digital.adequateBroadband", "%");
+        Map("InternetCapacity.margin", "digital.broadbandMargin", "percentage points");
+
+        Map("RemoteSystems.email", "digital.remoteEmail", "%");
+
+        Map("GreenPurchasing.share", "digital.greenPurchasingShare", "%");
+
+        Map("EnterpriseWeb.catalogue", "digital.onlineCatalogue", "%");
+    }
+
+    private void BindStudentGrants()
+    {
+        Map("BoardingSupport.students", "studentFinance.boardingRecipients", "persons");
+        Map("BoardingSupport.paid", "studentFinance.boardingPayments", "SEK million");
+
+        Map("StudyTransition.students", "studentFinance.retrainingRecipients", "persons");
+        Map("StudyTransition.paid", "studentFinance.retrainingPayments", "SEK million");
+
+        Map("InternationalStudents.students", "studentFinance.aidRecipientsAbroad", "persons");
+        Map("InternationalStudents.paid", "studentFinance.aidPaymentsAbroad", "SEK million");
+
+        Map("EntrySupport.students", "studentFinance.entryRecipients", "persons");
+        Map("EntrySupport.paid", "studentFinance.entryPayments", "SEK million");
     }
 
     private void BindEcosystems()

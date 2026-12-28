@@ -13,9 +13,20 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 
 ## Facts and readings
 
-Annual facts cover calendar years within 1950–2025. Actual coverage varies. Inspect `status`, `reason`, `ruleVersion` and `evidence` to understand how a value was chosen. Only AVAILABLE has a selected observation. NO_OBSERVATION has no numeric evidence. CONFLICT retains comparable observations and leaves the value, source and reason null. The Evidence example shows two publications of the same Swedish emissions inventory. They count once.
+Annual facts cover calendar years within 1950–2026. Actual coverage varies. Inspect `status`, `reason`, `ruleVersion` and `evidence` to understand how a value was chosen. Only AVAILABLE has a selected observation. NO_OBSERVATION has no numeric evidence. CONFLICT retains comparable observations and leaves the value, source and reason null. The Evidence example shows two publications of the same Swedish emissions inventory. They count once.
 
 Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integrated series. The existing `at`, `observations` and `sweden.compare` fields retain individual published series and flags. These can be useful for inspecting the original number.
+
+## Map locations
+
+`StatisticalSeries.locations(within, search, first, after)` returns a `SitePage` for a mapped series. A series without a spatial snapshot returns null. A valid filter with no matches returns a page with zero results. The `snapshot` field is the UTC register date. Each node has a stable site ID, a nullable name, longitude and latitude.
+
+| Argument | Meaning |
+| --- | --- |
+| `within` | Inclusive WGS 84 box in decimal degrees. West and east are longitudes within ±180°. South and north are latitudes within ±90°. Reversed bounds return `INVALID_BOUNDS`. |
+| `search` | Case-insensitive substring of the site name. Omit to include unnamed sites. |
+| `first` | Page size from 0 to 100. Defaults to 20. |
+| `after` | Previous end cursor from the same series, source revision and filters. |
 
 ## Annual facts by subject
 
@@ -23,6 +34,15 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `environment.networks` | `monitoringSites` | Registered site counts by programme in the 2026 snapshot |
+| `housing.occupancy` | `householdCoverage` | Households, mean size and population coverage |
+| `housing.expenseItems`, `housing.incomeAfterHousing` | `housingExpenseItems`, `residualByAge` | Rent in SEK, equalised income in thousands of SEK |
+| `childhood.parentsAtWork`, `childhood.livingSpace` | `parentsByAge`, `childHousing` | Parental employment and living space |
+| `studentFinance.boarding`, `studentFinance.retraining`, `studentFinance.studyAbroad`, `studentFinance.entrySupport` | `boardingAllowance`, `transitionPace`, `aidEducationAge`, `entrySchool` | Students and payments |
+| `work.workforce` | `employeesBySector` | Employees in software and systems development |
+| `digital.internetUse`, `digital.remoteSystems`, `digital.greenPurchasing`, `digital.webServices` | `sufficientSpeed`, `remoteTools`, `greenProcurement`, `websiteServices` | Shares of enterprises with at least ten employees |
+| `commerce.invoiceCurrencies` | `invoicingCurrency` | Share of goods trade invoiced in euros outside the EU |
+| `health.notifications` | `intestinalInfections` | Reported cases and population rates |
 | `culture.services` | `libraryActivity` | Physical visits and reporting organisations by library type |
 | `educationFinance.expenditure` | `educationCosts`, `schoolCosts` | Total expenditure, share of GDP and cost per student |
 | `disabilityAndWork.labourForce` | `labourStatus` | Employment rates and their margins of error at ages 16–65 |
@@ -89,7 +109,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,767 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 1,842 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

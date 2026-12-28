@@ -61,6 +61,14 @@ public record Indicator(AxisValue[] Axes, string Id, string SourceId, string Lab
 {
     [JsonIgnore]
     public AnnualSource Source { get; internal set; } = null!;
+
+    public DateOnly? Snapshot
+    {
+        get; init;
+    }
+
+    public MappedSite[] Locations { get; init; } = [];
+
     internal string Text { get; set; } = "";
     public int FirstYear { get; } = Points.First(p => p.Value.HasValue).Year;
     public int LastYear { get; } = Points.Last(p => p.Value.HasValue).Year;
@@ -175,7 +183,7 @@ public sealed class National
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "national.json.gz"));
         revision = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (revision != "9fda95b9642f119d698522a3c2abed0e6736c1fb336b6bb1fca8087cc05d68f0")
+        if (revision != "a10bb7eb69171079da9c3c44eb4fa172b72a8e05712ede828086dd34afd8016a")
         {
             throw new InvalidDataException("Unreviewed national snapshot.");
         }
@@ -318,9 +326,9 @@ public sealed class National
 
     public AnnualPanel Compare(string[] ids, int from, int to)
     {
-        if (from < 1950 || to > 2025 || from > to)
+        if (from < 1950 || to > 2026 || from > to)
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Use a year range from 1950 to 2025 in ascending order.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Use a year range from 1950 to 2026 in ascending order.");
         }
 
         if (ids.Length is < 1 or > 20 || ids.Distinct().Count() != ids.Length)

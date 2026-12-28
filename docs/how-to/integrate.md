@@ -17,6 +17,10 @@ Keep provider identifiers in the import plans and private bindings. Map inputs t
 
 Add a raw observation check in `tests/check_sources.py`, an example under `examples/` and an HTTP regression test under `tests/`. Check discovery in both English and Swedish.
 
+## Add a monitoring programme
+
+Confirm that the catalogue links both the feature service and the programme filter. Use the reviewed projection in `tools/monitoring.py`. Check the returned CRS, date, matched count, public status and unique site IDs. Omit records with no position from the mapped total and report the exclusion count. Keep the programme name in the canonical classification. The source binding owns the service filter.
+
 ## Build and verify the snapshot
 
 Use a **new** directory for an online import. This downloads the complete DIGG export and every reviewed request. The importer rejects redirects, oversized payloads, unexpected dimensions, missing linked records and major losses of coverage.
@@ -50,4 +54,6 @@ Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. T
 
 Use `participation.csv` to analyse living conditions and disability at work. Filter by `path` and inspect the population labels in `categories`. Pair `share_pct` with `margin_pp` and `people_thousands` with `margin_thousands`. Leave empty values missing.
 
-Start with `sweden.csv` for 440 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` that joins to `id` in `series.csv`. Use the `snapshot` property for the register date.
+
+Start with `sweden.csv` for 475 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

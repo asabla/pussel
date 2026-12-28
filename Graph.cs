@@ -31,6 +31,17 @@ public static class Graph
             .Select(e => new BreakdownFilter((string)e["dimension"]!, (string)e["value"]!)).ToArray();
     }
 
+    private static MapBounds? Bounds(IResolverContext c)
+    {
+        var box = (IReadOnlyDictionary<string, object?>?)c.ArgumentValue<object?>("within");
+        if (box == null)
+        {
+            return null;
+        }
+
+        return new((double)box["west"]!, (double)box["south"]!, (double)box["east"]!, (double)box["north"]!);
+    }
+
     private static string? Filter(IResolverContext c, string name) => c.ArgumentValue<string?>(name);
 
     public static WebApplication Build(string[] args, Store store, Action<IWebHostBuilder>? configure = null)
@@ -216,6 +227,16 @@ public static class Graph
                     return c.Parent<Measure>().Series(Filter(c, "search"), ReadFilters(c),
                         c.ArgumentValue<int?>("year"), First(c), After(c));
                 })
+                .AddResolver("StatisticalSeries", "locations", c =>
+                {
+                    var series = c.Parent<StatisticalSeries>().Data;
+                    if (series.Snapshot.HasValue)
+                    {
+                        c.Service<NationalBudget>().Reserve();
+                    }
+
+                    return Locations.Browse(series, Bounds(c), Filter(c, "search"), First(c), After(c));
+                })
                 .AddResolver("StatisticalSeries", "at", c => c.Parent<StatisticalSeries>().At(c.ArgumentValue<int>("year")))
                 .AddResolver("StatisticalSeries", "observations", c => c.Parent<StatisticalSeries>().Observations(
                     c.ArgumentValue<int?>("fromYear"), c.ArgumentValue<int?>("toYear")));
@@ -349,6 +370,14 @@ public static class Graph
             RegisterAnnualFields("SwedishHealthEquity", "unmetNeeds");
             RegisterAnnualFields("SwedishJustice", "judgments", "hearingWork");
             RegisterAnnualFields("SwedishCourtPerformance", "priority", "youthCases", "pendingCases");
+            RegisterAnnualFields("SwedishEnvironment", "networks");
+            RegisterAnnualFields("SwedishHealth", "notifications");
+            RegisterAnnualFields("SwedishHousing", "occupancy", "expenseItems", "incomeAfterHousing");
+            RegisterAnnualFields("SwedishChildhood", "parentsAtWork", "livingSpace");
+            RegisterAnnualFields("SwedishCommerce", "invoiceCurrencies");
+            RegisterAnnualFields("SwedishWork", "workforce");
+            RegisterAnnualFields("SwedishDigital", "internetUse", "remoteSystems", "greenPurchasing", "webServices");
+            RegisterAnnualFields("SwedishStudentFinance", "boarding", "retraining", "studyAbroad", "entrySupport");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");
@@ -481,6 +510,9 @@ public static class Graph
             Bind<Measure>("Measure", "name", "description", "topic", "path", "units", "firstYear", "lastYear", "seriesCount", "breakdowns");
             Bind<Breakdown>("Breakdown", "dimension", "options");
             Bind<Category>("Category", "dimension", "value");
+            Bind<MappedSite>("MappedSite", "id", "name", "longitude", "latitude");
+            Bind<SiteEdge>("SiteEdge", "cursor", "node");
+            Bind<SitePage>("SitePage", "snapshot", "totalCount", "edges", "pageInfo");
             Bind<StatisticalSeriesConnection>("StatisticalSeriesConnection", "totalCount", "edges", "pageInfo", "breakdowns");
             Bind<StatisticalSeriesEdge>("StatisticalSeriesEdge", "cursor", "node");
             Bind<StatisticalSeries>("StatisticalSeries", "topic", "measure", "selector", "name", "description", "unit", "categories", "path", "firstYear", "lastYear", "observationCount", "source", "latest");

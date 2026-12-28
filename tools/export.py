@@ -202,8 +202,36 @@ def wide_columns(topics):
     return columns
 
 
+def site_features(series, projections):
+    """Keep the original point order and the canonical series for joining counts."""
+    for key, row in series.items():
+        if "locations" not in row:
+            continue
+        metadata = projections[key]
+        for site in row["locations"]:
+            yield dict(
+                type="Feature",
+                id=site["id"],
+                geometry=dict(
+                    type="Point", coordinates=[site["longitude"], site["latitude"]]
+                ),
+                properties=dict(
+                    name=site["name"],
+                    snapshot=row["snapshot"],
+                    seriesId=key,
+                    path=metadata["path"],
+                    **json.loads(metadata["categories"]),
+                ),
+            )
+
+
 def write_examples(z):
     for example in (
+        "MonitoringSites",
+        "HouseholdResources",
+        "StudentSupport",
+        "EnterpriseTechnology",
+        "InfectionReports",
         "LibraryVisits",
         "EmploymentByDisability",
         "CourtActivity",
@@ -277,13 +305,20 @@ def main():
     }
 
     with zipfile.ZipFile(sys.argv[1], "w", compression=zipfile.ZIP_DEFLATED) as z:
+        features = list(site_features(series, projections))
+        z.writestr(
+            "sites.geojson",
+            json.dumps(
+                dict(type="FeatureCollection", features=features), ensure_ascii=False
+            ),
+        )
         table(
             z,
             "sweden",
             ["year", *columns],
             (
                 dict(year=y, **{k: v.get(y) for k, v in lookup.items()})
-                for y in range(1950, 2026)
+                for y in range(1950, 2027)
             ),
         )
         table(
@@ -452,6 +487,11 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Open sites.geojson in a GIS or use MonitoringSites.graphql to filter by map bounds.
+Coordinates are longitude then latitude in WGS 84 degrees. Join seriesId to series.csv.
+The 2026 counts describe mapped sites on the snapshot date. They do not measure sampling activity.
+Use HouseholdResources.graphql for rent and residual incomes, StudentSupport.graphql for grants and loans,
+EnterpriseTechnology.graphql for digital access and InfectionReports.graphql for reported cases and rates.
 Use LibraryVisits.graphql to check response coverage alongside reported visits.
 Use EmploymentByDisability.graphql to compare employment rates with their margins of error.
 Use CourtActivity.graphql to distinguish case counts, hearing hours and time to decision.

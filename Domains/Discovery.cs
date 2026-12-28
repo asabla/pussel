@@ -27,9 +27,9 @@ public record SwedenYear(int Year)
 {
     public static IEnumerable<int> Range(int from, int to)
     {
-        if (from < 1950 || to > 2025 || from > to)
+        if (from < 1950 || to > 2026 || from > to)
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2025.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2026.");
         }
 
         return Enumerable.Range(from, to - from + 1);
@@ -47,9 +47,9 @@ public record StatisticalSeries(string Topic, string Measure, string Name, strin
 
     public Reading At(int year)
     {
-        if (year is < 1950 or > 2025)
+        if (year is < 1950 or > 2026)
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2026.");
         }
 
         var point = Data.Points.FirstOrDefault(p => p.Year == year);
@@ -72,9 +72,9 @@ public record StatisticalSeries(string Topic, string Measure, string Name, strin
 
     public Reading[] Observations(int? from, int? to)
     {
-        if (from is < 1950 or > 2025 || to is < 1950 or > 2025 || (from.HasValue && to.HasValue && from > to))
+        if (from is < 1950 or > 2026 || to is < 1950 or > 2026 || (from.HasValue && to.HasValue && from > to))
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2025.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Use an ascending year range within 1950–2026.");
         }
 
         int start = from ?? FirstYear, end = to ?? LastYear;
@@ -107,9 +107,9 @@ public record Measure(string Name, string Description, string Topic, string Path
     {
         var words = Discovery.Words(search);
         filters ??= [];
-        if (year is < 1950 or > 2025)
+        if (year is < 1950 or > 2026)
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2026.");
         }
 
         ValidateFilters(filters);
@@ -219,7 +219,7 @@ public sealed partial class Discovery
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "semantics.json.gz"));
         version = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (version != "6c107b049e0b59c750b93cbc27844611c39b3eef0afcb7ddab9b867752ccbe66")
+        if (version != "5f3bbf8c39e6b9a82701d1dff04375d0899d870ab967d5e814bd2ef6c042d96d")
         {
             throw new InvalidDataException("Unreviewed semantic map.");
         }

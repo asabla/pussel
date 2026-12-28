@@ -233,9 +233,9 @@ public sealed partial class Discovery
 
     public StatisticalSeriesConnection FindSeries(string? search, Input? selection, int? year, int first, string? after)
     {
-        if (year is < 1950 or > 2025)
+        if (year is < 1950 or > 2026)
         {
-            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2025.");
+            throw Errors.Field("INVALID_YEAR_RANGE", "Select a year within 1950–2026.");
         }
 
         var words = Words(search);
