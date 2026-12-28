@@ -10,6 +10,7 @@ import annual_activity
 import annual_connectivity
 import annual_counts
 import annual_land
+import annual_libraries
 import annual_programmes
 import annual_public
 
@@ -124,6 +125,7 @@ def project(key, plan, raw, source, cache=None):
         source["parts"] = json.loads(raw)
         reader = {
             "Skatteverket": annual_public.assessments,
+            "KB": annual_libraries.activity,
             "Digg": annual_programmes.procurement,
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]

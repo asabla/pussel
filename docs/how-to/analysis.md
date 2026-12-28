@@ -13,6 +13,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Compare employment rates by disability
+
+Run [EmploymentByDisability](../../examples/EmploymentByDisability.graphql). Check the four column names and units before reading the rows. For 2025, the employment rate among people aged 16–65 with disabilities was **52.1%** with a margin of **2.4 percentage points**. For people without disabilities it was **80.5%** with a margin of **0.6 points**.
+
+Subtract the rates to get a gap of **28.4 percentage points**. Use the published margins for the individual rates. Estimating uncertainty for the gap requires additional information about the survey design.
+
+To change the breakdown, browse `sweden.disabilityAndWork.labourStatus.classifications`. Select the same population in all four columns. The [coverage reference](../reference/coverage.md#disability-work-and-living-conditions) explains which definitions you can compare.
+
+## Check the coverage of library visits
+
+Run [LibraryVisits](../../examples/LibraryVisits.graphql). The Swedish search finds library statistics. The series filter selects public libraries. In 2025, **247 reporting organisations** recorded **46,027,973 physical visits**. Change the library type to `University libraries` to see visits and coverage for that category. Keep integrated public and school libraries separate when comparing the results.
+
+## Interpret case counts and hearing hours
+
+Run [CourtActivity](../../examples/CourtActivity.graphql). The district courts decided **66,284 criminal cases with hearings** in 2025 and reported **129,670 hearing hours** in those cases. Divide hours by cases for about **1.96 hours per case**. The youth case median measures elapsed months to a decision. Pending cases describe the position at year-end.
+
+## Check spending and care measures
+
+Run [EducationAndCare](../../examples/EducationAndCare.graphql). Read the unit alongside each value. The total education cost is in millions of SEK and the per-student amounts are in SEK. For dental care, compare the two reported unmet need percentages with each other. The benefit register counts recipients and uses a different population.
+
 ## Check agency staffing
 
 Run [AgencyStaff](../../examples/AgencyStaff.graphql). The Swedish search finds the workforce measure. The English search within that measure selects the Police Authority. Read the unit and year beside each value. In 2025 the agency reported **39,200 employees** and **37,374 full-time equivalents**. These figures cover all occupations at the agency.

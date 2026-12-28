@@ -23,6 +23,19 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `culture.services` | `libraryActivity` | Physical visits and reporting organisations by library type |
+| `educationFinance.expenditure` | `educationCosts`, `schoolCosts` | Total expenditure, share of GDP and cost per student |
+| `disabilityAndWork.labourForce` | `labourStatus` | Employment rates and their margins of error at ages 16–65 |
+| `digitalInclusion.homeAccess` | `onlineAccess` | Home internet access by disability, ages 16 and over |
+| `healthEquity.unmetNeeds` | `unmetCare` | Self-reported medical and dental needs by disability |
+| `health.dentalProtection` | `dentalCostProtection` | Recipients and population share |
+| `incomeSupport.annuityOutcomes` | `injuryAnnuities` | Decisions, grants and grant share |
+| `incomeSupport.programmeBenefits` | `activitySupport` | Recipients and payments in thousands of SEK |
+| `justice.judgments` | `decisionTypes` | Criminal cases decided by judgment at two court levels |
+| `justice.hearingWork` | `hearingWorkload` | District court criminal cases with hearings and hearing hours |
+| `courtPerformance.priority` | `priorityCases` | Priority cases decided during the year |
+| `courtPerformance.youthCases` | `youthProceedings` | Cases and time to decision in months |
+| `courtPerformance.pendingCases` | `pendingAge` | Overlapping age thresholds for pending criminal cases |
 | `publicAdministration.staffing` | `agencyStaff` | Employees and full-time equivalents by agency |
 | `transport.passengerTraffic` | `airportTraffic` | Departing passengers and seats on scheduled and charter flights |
 | `transport.stopAccess` | `residentsNearTransit`, `homesNearTransit` | Residents and dwellings within 400 metres of a stop, percent |
@@ -76,7 +89,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,698 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 1,767 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

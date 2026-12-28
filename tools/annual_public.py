@@ -127,12 +127,18 @@ def sheet(raw, index):
 
         strings = [
             "".join(t.text or "" for t in entry.findall(".//{*}t"))
-            for entry in xml("xl/sharedStrings.xml")
+            for entry in (
+                xml("xl/sharedStrings.xml")
+                if "xl/sharedStrings.xml" in archive.namelist()
+                else []
+            )
         ]
         for r in xml(f"xl/worksheets/sheet{index}.xml").findall(".//{*}row"):
             values = {}
             for c in r.findall("{*}c"):
                 value = c.findtext("{*}v")
+                if c.get("t") == "inlineStr":
+                    value = "".join(t.text or "" for t in c.findall(".//{*}t"))
                 if value is None:
                     continue
                 col = c.attrib["r"].rstrip("0123456789")

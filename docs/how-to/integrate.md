@@ -48,4 +48,6 @@ The discovery check searches each measure by name and by an alias under its cano
 
 Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
 
-Start with `sweden.csv` for 400 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Use `participation.csv` to analyse living conditions and disability at work. Filter by `path` and inspect the population labels in `categories`. Pair `share_pct` with `margin_pp` and `people_thousands` with `margin_thousands`. Leave empty values missing.
+
+Start with `sweden.csv` for 440 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

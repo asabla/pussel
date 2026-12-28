@@ -1,0 +1,24 @@
+query EducationAndCare {
+  sweden {
+    educationFinance {
+      expenditure(year: 2025) {
+        total { value unit }
+        gdpShare { value unit }
+        compulsory { value unit }
+        upperSecondary { value unit }
+      }
+    }
+    health {
+      dentalProtection(year: 2025) {
+        recipients { value unit source { publisher } }
+        share { value unit }
+      }
+    }
+    healthEquity {
+      unmetNeeds(year: 2025) {
+        dental { value unit }
+        dentalComparison { value unit }
+      }
+    }
+  }
+}

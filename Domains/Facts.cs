@@ -198,6 +198,15 @@ public sealed partial class Discovery
         BindHousingExpenses();
         BindIncomeDistribution();
         BindResearchActivity();
+        BindLibraryServices();
+        BindDentalProtection();
+        BindProgrammeBenefits();
+        BindSchoolFinance();
+        BindEmploymentGaps();
+        BindInternetAccess();
+        BindCareNeeds();
+        BindCourtDecisions();
+        BindCourtPriorities();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -579,6 +588,86 @@ public sealed partial class Discovery
         Map("ResearchExpenditure.total", "researchAndDevelopment.intramuralResearch", "SEK million");
         Map("ResearchExpenditure.business", "researchAndDevelopment.businessIntramuralResearch", "SEK million");
         Map("ResearchExpenditure.higherEducation", "researchAndDevelopment.academicIntramuralResearch", "SEK million");
+    }
+
+    private void BindLibraryServices()
+    {
+        Map("LibraryServices.publicVisits", "culture.publicLibraryVisits", "visits");
+        Map("LibraryServices.publicReports", "culture.publicVisitReports", "organisations");
+        Map("LibraryServices.integratedVisits", "culture.integratedLibraryVisits", "visits");
+        Map("LibraryServices.integratedReports", "culture.integratedVisitReports", "organisations");
+        Map("LibraryServices.universityVisits", "culture.universityLibraryVisits", "visits");
+        Map("LibraryServices.universityReports", "culture.universityVisitReports", "organisations");
+    }
+
+    private void BindDentalProtection()
+    {
+        Map("DentalProtection.recipients", "health.dentalProtectionRecipients", "persons");
+        Map("DentalProtection.share", "health.dentalProtectionShare", "%");
+    }
+
+    private void BindProgrammeBenefits()
+    {
+        Map("AnnuityOutcomes.decisions", "incomeSupport.annuityDecisions", "decisions");
+        Map("AnnuityOutcomes.granted", "incomeSupport.annuityGrants", "decisions");
+        Map("AnnuityOutcomes.grantShare", "incomeSupport.annuityGrantShare", "%");
+
+        Map("ProgrammeBenefits.recipients", "incomeSupport.programmeRecipients", "persons");
+        Map("ProgrammeBenefits.payments", "incomeSupport.programmePayments", "SEK thousand");
+    }
+
+    private void BindSchoolFinance()
+    {
+        Map("EducationExpenditure.total", "educationFinance.educationExpenditure", "SEK million");
+        Map("EducationExpenditure.gdpShare", "educationFinance.educationGdpShare", "%");
+        Map("EducationExpenditure.compulsory", "educationFinance.compulsorySchoolCost", "SEK");
+        Map("EducationExpenditure.upperSecondary", "educationFinance.upperSecondaryCost", "SEK");
+    }
+
+    private void BindEmploymentGaps()
+    {
+        Map("WorkParticipation.withDisability", "disabilityAndWork.disabledEmploymentShare", "%");
+        Map("WorkParticipation.withDisabilityMargin", "disabilityAndWork.disabledEmploymentMargin", "percentage points");
+        Map("WorkParticipation.withoutDisability", "disabilityAndWork.otherEmploymentShare", "%");
+        Map("WorkParticipation.withoutDisabilityMargin", "disabilityAndWork.otherEmploymentMargin", "percentage points");
+    }
+
+    private void BindInternetAccess()
+    {
+        Map("HomeInternetAccess.withDisability", "digitalInclusion.internetWithDisability", "%");
+        Map("HomeInternetAccess.others", "digitalInclusion.internetComparisonGroup", "%");
+    }
+
+    private void BindCareNeeds()
+    {
+        Map("UnmetCareNeeds.medical", "healthEquity.unmetMedicalDisability", "%");
+        Map("UnmetCareNeeds.medicalComparison", "healthEquity.unmetMedicalComparison", "%");
+        Map("UnmetCareNeeds.dental", "healthEquity.unmetDentalDisability", "%");
+        Map("UnmetCareNeeds.dentalComparison", "healthEquity.unmetDentalComparison", "%");
+    }
+
+    private void BindCourtDecisions()
+    {
+        Map("CriminalJudgments.district", "justice.districtJudgments", "cases");
+        Map("CriminalJudgments.appeal", "justice.appealJudgments", "cases");
+
+        Map("DistrictHearingWork.cases", "justice.criminalHearingCases", "cases");
+        Map("DistrictHearingWork.hours", "justice.criminalHearingHours", "hours");
+    }
+
+    private void BindCourtPriorities()
+    {
+        Map("PriorityProceedings.district", "courtPerformance.districtPriorityCases", "cases");
+        Map("PriorityProceedings.appeal", "courtPerformance.appealPriorityCases", "cases");
+        Map("PriorityProceedings.administrative", "courtPerformance.administrativePriorityCases", "cases");
+
+        Map("YouthCaseDuration.cases", "courtPerformance.youthDecisions", "cases");
+        Map("YouthCaseDuration.medianMonths", "courtPerformance.youthMedianMonths", "months");
+        Map("YouthCaseDuration.upperQuartileMonths", "courtPerformance.youthUpperQuartileMonths", "months");
+
+        Map("PendingCriminalCases.total", "courtPerformance.pendingCriminalCases", "cases");
+        Map("PendingCriminalCases.overYear", "courtPerformance.pendingCriminalOverYear", "cases");
+        Map("PendingCriminalCases.overTwoYears", "courtPerformance.pendingCriminalOverTwoYears", "cases");
     }
 
     private void BindEcosystems()

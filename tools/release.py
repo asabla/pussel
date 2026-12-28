@@ -16,6 +16,7 @@ import portal
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    KB="bibstat.kb.se",
     CivicTech="raw.githubusercontent.com",
     SwedishPolls="raw.githubusercontent.com",
     Lansstyrelserna="catalog.lansstyrelsen.se",
@@ -81,7 +82,7 @@ def download(cache, plans):
         if files := plan.get("layout", {}).get("files"):
             for year, item in files.items():
                 annual.require(
-                    provider in ("Skatteverket", "Digg", "Transportstyrelsen")
+                    provider in ("Skatteverket", "Digg", "Transportstyrelsen", "KB")
                     and len(year) == 4
                     and year.isdigit(),
                     key,

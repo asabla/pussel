@@ -398,6 +398,36 @@ def staffing_cells(layout, raw):
                 yield (str(agency["id"]), metric), int(year), amount
 
 
+def library_cells(layout, raw, source, cache, key):
+    assert json.loads(raw) == source["parts"]
+    for part in source["parts"]:
+        year = int(part["year"])
+        report = (cache / f"{key}-{year}").read_bytes()
+        assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        rows = annual_public.sheet(report, 1)
+        header = next(rows)[1]
+        records = [
+            {header[col]: value for col, value in row.items() if col in header}
+            for _, row in rows
+        ]
+        for kind, library in layout["types"].items():
+            group = [r for r in records if r["Bibliotekstyp"] == kind]
+            assert group and len({r["Sigel"] for r in group}) == len(group)
+            for code, (indicator, _) in layout["measures"].items():
+                amounts = [Decimal(r[code]) for r in group if r.get(code)]
+                yield (
+                    (library, indicator, "Reporting organisations"),
+                    year,
+                    len(amounts),
+                )
+                if amounts:
+                    yield (
+                        (library, indicator, "Reported total"),
+                        year,
+                        float(sum(amounts)),
+                    )
+
+
 def airport_cells(layout, raw, source, cache, key):
     assert source["parts"] == json.loads(raw)
     for part in source["parts"]:
@@ -473,14 +503,16 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from research_cells(layout, raw)
     elif plan["provider"] == "Vinnova":
         yield from innovation_cells(raw)
-    elif plan["provider"] == "Digg":
-        yield from purchasing_cells(layout, raw, source, cache, key)
     elif plan["provider"] == "Svk":
         yield from electricity_prices_cells(layout, raw)
-    elif plan["provider"] == "Transportstyrelsen":
-        yield from airport_cells(layout, raw, source, cache, key)
     elif "files" in layout:
-        yield from tax_reports_cells(layout, raw, source, cache, key)
+        reports = {
+            "KB": library_cells,
+            "Transportstyrelsen": airport_cells,
+            "Skatteverket": tax_reports_cells,
+            "Digg": purchasing_cells,
+        }
+        yield from reports[plan["provider"]](layout, raw, source, cache, key)
     elif plan["provider"] == "Skatteverket":
         yield from tax_groups_cells(layout, raw)
     elif plan["provider"] == "Tillvaxtverket":

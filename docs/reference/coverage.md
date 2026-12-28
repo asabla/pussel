@@ -1,21 +1,21 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 61 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 69 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 426 | 140,927 | 1,607,479 |
+| SCB PxWeb v2 | 467 | 203,050 | 1,782,178 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and real estate | 1 | 45 | 675 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 4 | 491 | 8,424 |
-| Försäkringskassan, social insurance | 27 | 4,666 | 70,225 |
+| Försäkringskassan, social insurance | 30 | 4,948 | 74,779 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
-| Domstolsverket, Swedish courts | 33 | 4,493 | 81,998 |
+| Domstolsverket, Swedish courts | 57 | 13,448 | 244,344 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 204 | 50,502 | 472,095 |
 | CSN, student finance | 11 | 4,085 | 41,595 |
@@ -34,9 +34,30 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
 | Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
-| **Total** | **1,734** | **213,462** | **2,420,753** |
+| Kungliga biblioteket, library activity | 1 | 36 | 432 |
+| **Total** | **1,803** | **284,858** | **2,762,784** |
 
-The 69 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,734 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,698 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 71 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,803 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,767 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Libraries
+
+[Kungliga biblioteket](https://data.kb.se/dataset/r5zw3frhp30w5zpx) publishes [annual library workbooks](https://bibstat.kb.se/#opendata) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The 2014–2025 series cover three separate categories, public libraries, integrated public and school libraries, and university libraries. Each organisation can report for several branches. Library types outside these three categories are excluded.
+
+For each type and question, Pussel sums reported values and counts responding organisations. A reported zero counts as a response. An empty cell contributes to neither the sum nor the count. Physical visits can be estimates. Website visits refer to the home page. Active borrowers include institutions and people registered in more than one library system. These counts cannot establish how many distinct people used Swedish libraries.
+
+## Disability, work and living conditions
+
+The [living conditions survey](https://www.scb.se/ulf) provides national estimates by sex, age and disability for 2022–2025. The Washington Group definition covers people reporting great difficulty or inability in at least one of six functional domains. The extended definition also includes people who report a disability directly. The wording of that question changed in 2023. Each definition has its own comparison group. Choose one definition and its matching comparison group.
+
+Employment and working conditions questions cover the specified working-age population, sometimes only employees. Other questions generally cover people aged 16 and over. The separate labour market survey of disability and work covers ages 16–65. It distinguishes reduced work capacity and provides alternative breakdowns by age, educational attainment and birthplace. The workplace adjustment questions cover 2023 and 2025. Income poverty has one observation year, 2025.
+
+Share estimates use percent and their margins of error use percentage points. Estimated population counts and their margins use thousands of people. Missing estimates remain missing. Margins describe individual estimates. They do not measure uncertainty in the difference between two groups.
+
+## Education and social insurance
+
+Education costs distinguish current from constant prices. System totals use millions of SEK, while costs per student or teaching place use SEK. Spending by education level can include the components shown separately. Swedish language course data distinguish periods of residence, reasons for settlement and countries of birth. These are overlapping breakdowns. Disclosure protection can affect sums.
+
+Försäkringskassan reports recipients of high-cost dental support and their share of the published population. Eligibility can change over time. Work injury annuities count decisions. Activity support and development allowance statistics count recipients and report payments in thousands of SEK.
 
 ## Government agencies
 
@@ -120,6 +141,8 @@ The [Public Health Agency](https://www.folkhalsomyndigheten.se/) publishes break
 [CSN](https://www.csn.se/) reports opening balances on 1 January across loan schemes. Borrower totals count each person once. Certain fees enter the figures in 2019. Annual assessments exclude loans called for immediate repayment. Amount bands use SEK and monetary totals use million SEK.
 
 [Domstolsverket](https://www.domstol.se/) publishes court turnaround times in months. District courts report the 75th percentile. Migration courts and the two supreme courts report the 90th. Fast-track statistics use median weeks from either the offence or the indictment. They exclude cases involving minors. Check case exclusions before comparing courts.
+
+Cases with hearings count cases decided in the reporting year, while hearing time measures hours in those cases. A case may be counted at more than one court level. Youth case processing times use months and include the median and 75th percentile. Pending cases describe a year-end stock. A case older than 24 months is also included in the counts over 12 and six months.
 
 ## Forest, marine and environmental data
 

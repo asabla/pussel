@@ -1,0 +1,22 @@
+query CourtActivity {
+  sweden {
+    justice {
+      hearingWork(year: 2025) {
+        cases { value unit source { publisher } }
+        hours { value unit }
+      }
+    }
+    courtPerformance {
+      youthCases(year: 2025) {
+        cases { value unit }
+        medianMonths { value unit }
+        upperQuartileMonths { value unit }
+      }
+      pendingCases(year: 2025) {
+        total { value }
+        overYear { value }
+        overTwoYears { value }
+      }
+    }
+  }
+}

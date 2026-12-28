@@ -1,0 +1,21 @@
+query EmploymentByDisability {
+  sweden {
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { disabilityAndWork: { labourStatus: {
+          disability: "With disability", status: "Employed",
+          sex: "All", population: "16–65 years", statistic: "Share"
+        } } }
+        { named: DISABLED_EMPLOYMENT_MARGIN }
+        { named: OTHER_EMPLOYMENT_SHARE }
+        { named: OTHER_EMPLOYMENT_MARGIN }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

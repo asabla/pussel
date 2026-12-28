@@ -20,6 +20,19 @@ def run(query):
 
 
 cases = {
+    "culture.services": "publicVisits publicReports integratedVisits integratedReports universityVisits universityReports",
+    "health.dentalProtection": "recipients share",
+    "incomeSupport.annuityOutcomes": "decisions granted grantShare",
+    "incomeSupport.programmeBenefits": "recipients payments",
+    "educationFinance.expenditure": "total gdpShare compulsory upperSecondary",
+    "disabilityAndWork.labourForce": "withDisability withDisabilityMargin withoutDisability withoutDisabilityMargin",
+    "digitalInclusion.homeAccess": "withDisability others",
+    "healthEquity.unmetNeeds": "medical medicalComparison dental dentalComparison",
+    "justice.judgments": "district appeal",
+    "justice.hearingWork": "cases hours",
+    "courtPerformance.priority": "district appeal administrative",
+    "courtPerformance.youthCases": "cases medianMonths upperQuartileMonths",
+    "courtPerformance.pendingCases": "total overYear overTwoYears",
     "publicAdministration.staffing": "policeEmployees policeFullTimeEquivalents taxEmployees taxFullTimeEquivalents",
     "transport.passengerTraffic": "departures domestic international seats",
     "transport.stopAccess": "residents dwellings",

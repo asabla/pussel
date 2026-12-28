@@ -1,0 +1,21 @@
+query LibraryVisits {
+  discover(topic: "culture", search: "biblioteksstatistik") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(search: "fysiska besök", filters: [
+          { dimension: "Library type", value: "Public libraries" }
+        ]) {
+          edges {
+            node {
+              selector
+              latest { year value unit source { publisher licence } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

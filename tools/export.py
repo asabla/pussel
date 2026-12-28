@@ -89,8 +89,12 @@ def health_survey(topics, series):
         if topic["field"] not in ("healthEquity", "livingHabits", "socialConditions"):
             continue
         for group in topic["groups"]:
-            # Register-based rates share the subject but have no survey statistics.
-            if "Statistic" not in group["dimensions"]:
+            # Select the response-count survey by its breakdown. Other surveys
+            # in these subjects publish margins of error instead of limits.
+            if (
+                "Breakdown" not in group["dimensions"]
+                or "Statistic" not in group["dimensions"]
+            ):
                 continue
             assert group["dimensions"] == [
                 "Indicator",
@@ -137,6 +141,45 @@ def health_survey(topics, series):
             yield from (rows[k] for k in sorted(rows))
 
 
+def participation_estimates(topics, series):
+    """Align each estimate with its own margin at an identical population and year."""
+    statistics = {
+        "Share": ("share_pct", "%"),
+        "Share margin": ("margin_pp", "percentage points"),
+        "People": ("people_thousands", "thousand people"),
+        "Count margin": ("margin_thousands", "thousand people"),
+    }
+    for topic in topics:
+        for group in topic["groups"]:
+            dimensions = group["dimensions"]
+            if not {"Disability", "Adjustment"}.intersection(dimensions):
+                continue
+            assert dimensions[-1] == "Statistic"
+            path = "sweden." + topic["field"] + "." + group["field"]
+            rows = {}
+            for item in group["items"]:
+                *labels, statistic = item["values"]
+                column, unit = statistics[statistic]
+                assert item["unit"] == unit
+                source = series[item["id"]]
+                categories = dict(zip(dimensions[:-1], labels, strict=True))
+                for point in source["points"]:
+                    if point["value"] is None:
+                        continue
+                    key = (source["sourceId"], *labels, point["year"])
+                    if key not in rows:
+                        rows[key] = dict(
+                            path=path,
+                            categories=json.dumps(categories, ensure_ascii=False),
+                            year=point["year"],
+                            sourceId=source["sourceId"],
+                        )
+                    if column in rows[key]:
+                        raise ValueError("Repeated survey estimate")
+                    rows[key][column] = point["value"]
+            yield from (rows[k] for k in sorted(rows))
+
+
 def wide_columns(topics):
     headlines = {
         h["id"]: t["field"] + "_" + h["field"] for t in topics for h in t["headlines"]
@@ -161,6 +204,10 @@ def wide_columns(topics):
 
 def write_examples(z):
     for example in (
+        "LibraryVisits",
+        "EmploymentByDisability",
+        "CourtActivity",
+        "EducationAndCare",
         "AgencyStaff",
         "AirAndWeather",
         "ResearchSpending",
@@ -238,6 +285,21 @@ def main():
                 dict(year=y, **{k: v.get(y) for k, v in lookup.items()})
                 for y in range(1950, 2026)
             ),
+        )
+        table(
+            z,
+            "participation",
+            [
+                "path",
+                "categories",
+                "year",
+                "share_pct",
+                "margin_pp",
+                "people_thousands",
+                "margin_thousands",
+                "sourceId",
+            ],
+            participation_estimates(topics, series),
         )
         table(
             z,
@@ -390,6 +452,10 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use LibraryVisits.graphql to check response coverage alongside reported visits.
+Use EmploymentByDisability.graphql to compare employment rates with their margins of error.
+Use CourtActivity.graphql to distinguish case counts, hearing hours and time to decision.
+Use EducationAndCare.graphql to check spending units and the difference between benefits and survey estimates.
 Use AgencyStaff.graphql to distinguish employee headcounts from full-time equivalents.
 Use AirAndWeather.graphql to see how a missing month affects station coverage.
 Use ResearchSpending.graphql to compare in-house research by sector.
@@ -406,6 +472,9 @@ Student loan balances and annual assessments refer to 1 January. Amounts assesse
 CompareVaccination.graphql holds vaccine and sex fixed across household income quintiles.
 Vaccinations abroad and some local doses are missing from the register. Compare within each programme.
 Court percentiles use months. Fast-track medians use weeks and different starting events.
+Use participation.csv for living conditions and disability at work. Each row keeps the exact population,
+percentage share, margin in percentage points, estimated people and count margin in thousands. A blank
+means that no numeric value was published. Do not combine the different disability definitions.
 Use health-survey.csv for aligned survey percentages, published confidence limits and response counts.
 Compare within one breakdown, age range and sex. Groups can overlap. Response counts are not population weights.
 The income and birthplace breakdowns cover ages 16–84, education 25–84 and employment 16–64.

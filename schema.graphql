@@ -538,6 +538,10 @@ type Reading {
 }
 
 type Sweden {
+  """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
+  disabilityAndWork: SwedishDisabilityAndWork!
+  """Spending by education level, provider and cost item, including per-student costs."""
+  educationFinance: SwedishEducationFinance!
   """Research staff, spending and sources of funding across the economy."""
   researchAndDevelopment: SwedishResearchAndDevelopment!
   """Assets, liabilities and net worth by institutional sector at year-end."""
@@ -1013,6 +1017,14 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """High-cost dental protection across the published age range. Eligibility can change over time."""
+  dentalProtection(year: Int!): DentalProtection
+  """Recipients of high-cost dental support as a percentage of the published population."""
+  dentalProtectionShare: StatisticalSeries!
+  """People receiving high-cost dental support during the year."""
+  dentalProtectionRecipients: StatisticalSeries!
+  """Recipients of high-cost dental support and their share of the population by sex and age. Eligibility varies by year."""
+  dentalCostProtection: Measure!
   """Incidence and care rates per 100,000 in each population."""
   risks(year: Int!): HealthRisks
   """Rate of care for fall injuries per 100,000 residents aged 65 or older."""
@@ -1112,6 +1124,18 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """People aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  mainActivity: Measure!
+  """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  hoursAndPosition: Measure!
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  scheduleAndContract: Measure!
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  workAutonomy: Measure!
+  """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  workDemands: Measure!
+  """Expenditure by programme and cost item at current and constant prices in millions of SEK."""
+  labourProgrammes: Measure!
   """Mean agreed weekly hours of employed people aged 20–74."""
   weeklyHours(year: Int!): AgreedWeeklyHours
   """Median monthly pay in SEK across sectors."""
@@ -1439,6 +1463,10 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
+  disabilityAndWork: SwedishDisabilityAndWorkYear!
+  """Spending by education level, provider and cost item, including per-student costs."""
+  educationFinance: SwedishEducationFinanceYear!
   """Research staff, spending and sources of funding across the economy."""
   researchAndDevelopment: SwedishResearchAndDevelopmentYear!
   """Assets, liabilities and net worth by institutional sector at year-end."""
@@ -1708,6 +1736,10 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Recipients of high-cost dental support as a percentage of the published population."""
+  dentalProtectionShare: Reading!
+  """People receiving high-cost dental support during the year."""
+  dentalProtectionRecipients: Reading!
   """Rate of care for fall injuries per 100,000 residents aged 65 or older."""
   fallsInOlderPeople: Reading!
   """Age-standardised heart attack incidence per 100,000 residents aged 25 or older."""
@@ -1914,6 +1946,10 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
+  disabilityAndWork: SwedishDisabilityAndWorkSelection
+  """Spending by education level, provider and cost item, including per-student costs."""
+  educationFinance: SwedishEducationFinanceSelection
   """Research staff, spending and sources of funding across the economy."""
   researchAndDevelopment: SwedishResearchAndDevelopmentSelection
   """Assets, liabilities and net worth by institutional sector at year-end."""
@@ -2057,6 +2093,86 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Physical visits reported by public libraries excluding integrated public and school libraries."""
+  PUBLIC_LIBRARY_VISITS
+  """Public library organisations reporting physical visits, including explicit zeros."""
+  PUBLIC_VISIT_REPORTS
+  """Physical visits reported by integrated public and school libraries."""
+  INTEGRATED_LIBRARY_VISITS
+  """Integrated public and school library organisations reporting physical visits."""
+  INTEGRATED_VISIT_REPORTS
+  """Physical visits reported by university libraries."""
+  UNIVERSITY_LIBRARY_VISITS
+  """University library organisations reporting physical visits."""
+  UNIVERSITY_VISIT_REPORTS
+  """People receiving high-cost dental support during the year."""
+  DENTAL_PROTECTION_RECIPIENTS
+  """Recipients of high-cost dental support as a percentage of the published population."""
+  DENTAL_PROTECTION_SHARE
+  """Decisions on annuities for occupational injuries and diseases."""
+  ANNUITY_DECISIONS
+  """Favourable decisions on work injury annuities."""
+  ANNUITY_GRANTS
+  """Percent of work injury annuity decisions granted."""
+  ANNUITY_GRANT_SHARE
+  """People receiving activity support or development allowance."""
+  PROGRAMME_RECIPIENTS
+  """Activity support and development allowance payments in thousands of SEK."""
+  PROGRAMME_PAYMENTS
+  """Education expenditure across levels in millions of SEK at current prices."""
+  EDUCATION_EXPENDITURE
+  """Education expenditure as a percentage of gross domestic product."""
+  EDUCATION_GDP_SHARE
+  """Annual cost per compulsory school student in SEK at current prices."""
+  COMPULSORY_SCHOOL_COST
+  """Annual cost per upper secondary school student in SEK at current prices."""
+  UPPER_SECONDARY_COST
+  """Employment rate in percent among people aged 16–65 with disabilities."""
+  DISABLED_EMPLOYMENT_SHARE
+  """Margin of error in percentage points for employment among people with disabilities aged 16–65."""
+  DISABLED_EMPLOYMENT_MARGIN
+  """Employment rate in percent among people aged 16–65 without disabilities."""
+  OTHER_EMPLOYMENT_SHARE
+  """Margin of error in percentage points for employment among people without disabilities aged 16–65."""
+  OTHER_EMPLOYMENT_MARGIN
+  """Percent of people aged 16 and over with disabilities who have home internet access under the Washington Group definition."""
+  INTERNET_WITH_DISABILITY
+  """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
+  INTERNET_COMPARISON_GROUP
+  """Percent reporting an unmet medical need among people with disabilities under the Washington Group definition."""
+  UNMET_MEDICAL_DISABILITY
+  """Percent reporting an unmet medical need in the Washington Group comparison population."""
+  UNMET_MEDICAL_COMPARISON
+  """Percent reporting an unmet dental need among people with disabilities under the Washington Group definition."""
+  UNMET_DENTAL_DISABILITY
+  """Percent reporting an unmet dental need in the Washington Group comparison population."""
+  UNMET_DENTAL_COMPARISON
+  """Criminal cases decided by judgment in district courts."""
+  DISTRICT_JUDGMENTS
+  """Criminal cases decided by judgment in courts of appeal."""
+  APPEAL_JUDGMENTS
+  """Criminal cases decided after a hearing in district courts."""
+  CRIMINAL_HEARING_CASES
+  """Hearing hours in criminal cases decided by district courts during the year."""
+  CRIMINAL_HEARING_HOURS
+  """Priority cases decided in district courts."""
+  DISTRICT_PRIORITY_CASES
+  """Priority cases decided in courts of appeal."""
+  APPEAL_PRIORITY_CASES
+  """Priority cases decided in administrative courts."""
+  ADMINISTRATIVE_PRIORITY_CASES
+  """Youth cases decided in district courts."""
+  YOUTH_DECISIONS
+  """Median months to a district court decision in youth cases."""
+  YOUTH_MEDIAN_MONTHS
+  """75th percentile of time to a district court decision in youth cases in months."""
+  YOUTH_UPPER_QUARTILE_MONTHS
+  """Criminal cases awaiting a decision at year-end in district courts."""
+  PENDING_CRIMINAL_CASES
+  """Criminal cases pending for more than twelve months in district courts at year-end."""
+  PENDING_CRIMINAL_OVER_YEAR
+  """Criminal cases pending for more than two years in district courts at year-end."""
+  PENDING_CRIMINAL_OVER_TWO_YEARS
   """Employees of the Swedish Police Authority across all occupations."""
   POLICE_EMPLOYEES
   """Workforce of the Swedish Police Authority in full-time equivalents."""
@@ -6310,6 +6426,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Recipients of high-cost dental support and their share of the population by sex and age. Eligibility varies by year."""
+  dentalCostProtection: DentalCostProtectionChoices
   """Rates of care for fall injuries among older people, accidents among young people and violence-related injuries. Rates per 100,000 in each population. Keep crude and age-standardised rates separate."""
   injuryCare: InjuryCareChoices
   """New cases by age and sex. Rates per 100,000 in each population. Keep crude and age-standardised rates separate."""
@@ -6840,6 +6958,18 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """People aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  mainActivity: MainActivityChoices
+  """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  hoursAndPosition: HoursAndPositionChoices
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  scheduleAndContract: ScheduleAndContractChoices
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  workAutonomy: WorkAutonomyChoices
+  """People in work aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  workDemands: WorkDemandsChoices
+  """Expenditure by programme and cost item at current and constant prices in millions of SEK."""
+  labourProgrammes: LabourProgrammesChoices
   """Part-time employees who want and can take more hours, by age and sex. Counts in thousands and shares in percent. The upper age boundary changed in 2023."""
   underemploymentByAge: UnderemploymentByAgeChoices
   """Part-time employees who want and can take more hours, by education and duration. Counts in thousands and shares in percent."""
@@ -8158,6 +8288,8 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  livingArrangements: Measure!
   """Household housing costs and shares of disposable income."""
   householdCosts(year: Int!): HouseholdCosts
   """Median share of disposable income spent on housing by renters in percent."""
@@ -8252,6 +8384,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  livingArrangements: LivingArrangementsChoices
   """Median annual income before and after housing expenses per consumption unit in thousands of SEK and estimated population by tenure. Margins of error are separate."""
   equivalisedHousingIncome: EquivalisedHousingIncomeChoices
   """Median housing cost share in percent and median annual income before and after housing costs in thousands of SEK. Margins use percentage points or thousands of SEK."""
@@ -8293,6 +8427,34 @@ input SwedishHousingSelection {
 }
 
 type SwedishJustice {
+  """Cases decided after hearings and hours of hearing time in district courts."""
+  hearingWork(year: Int!): DistrictHearingWork
+  """Criminal cases decided by district courts and courts of appeal. One case can appear at both levels."""
+  judgments(year: Int!): CriminalJudgments
+  """Hearing hours in criminal cases decided by district courts during the year."""
+  criminalHearingHours: StatisticalSeries!
+  """Criminal cases decided after a hearing in district courts."""
+  criminalHearingCases: StatisticalSeries!
+  """Criminal cases decided by judgment in courts of appeal."""
+  appealJudgments: StatisticalSeries!
+  """Criminal cases decided by judgment in district courts."""
+  districtJudgments: StatisticalSeries!
+  """Decided criminal appeals and those where the outcome changed. A joint appeal is a separate category."""
+  criminalAppeals: Measure!
+  """Decided and amended cases by case category in courts of appeal. Amended cases are a subset."""
+  changedDecisions: Measure!
+  """Cases with oral proceedings in administrative courts and administrative courts of appeal. Hours are reported only at first instance."""
+  oralProceedings: Measure!
+  """District court decisions involving a detention hearing and the hours spent in those hearings."""
+  detentionHearings: Measure!
+  """Cases decided after a main hearing and hours spent in those hearings. Duration bands are available for district courts."""
+  mainHearings: Measure!
+  """Case counts and hours for cases with hearings. The district court thresholds above six and twelve hours overlap."""
+  hearingWorkload: Measure!
+  """Decided cases by panel composition. Select the same case type and court when comparing with all decisions."""
+  judicialPanels: Measure!
+  """Cases decided by judgment, final decision or another method. Available forms vary by court. Totals include the individual methods."""
+  decisionTypes: Measure!
   """Counts and sex distribution for offences against the person. Subcategories are included in broader totals."""
   principalOffences: Measure!
   """Decided cases by court level and leave to appeal status, excluding migration cases."""
@@ -8332,6 +8494,14 @@ type SwedishJustice {
 }
 
 type SwedishJusticeYear {
+  """Hearing hours in criminal cases decided by district courts during the year."""
+  criminalHearingHours: Reading!
+  """Criminal cases decided after a hearing in district courts."""
+  criminalHearingCases: Reading!
+  """Criminal cases decided by judgment in courts of appeal."""
+  appealJudgments: Reading!
+  """Criminal cases decided by judgment in district courts."""
+  districtJudgments: Reading!
   """Bankruptcy matters filed in all district courts. A filing need not result in bankruptcy."""
   bankruptcyFilings: Reading!
   """Cases received by Swedish district courts during the year."""
@@ -8339,6 +8509,22 @@ type SwedishJusticeYear {
 }
 
 input SwedishJusticeSelection {
+  """Decided criminal appeals and those where the outcome changed. A joint appeal is a separate category."""
+  criminalAppeals: CriminalAppealsChoices
+  """Decided and amended cases by case category in courts of appeal. Amended cases are a subset."""
+  changedDecisions: ChangedDecisionsChoices
+  """Cases with oral proceedings in administrative courts and administrative courts of appeal. Hours are reported only at first instance."""
+  oralProceedings: OralProceedingsChoices
+  """District court decisions involving a detention hearing and the hours spent in those hearings."""
+  detentionHearings: DetentionHearingsChoices
+  """Cases decided after a main hearing and hours spent in those hearings. Duration bands are available for district courts."""
+  mainHearings: MainHearingsChoices
+  """Case counts and hours for cases with hearings. The district court thresholds above six and twelve hours overlap."""
+  hearingWorkload: HearingWorkloadChoices
+  """Decided cases by panel composition. Select the same case type and court when comparing with all decisions."""
+  judicialPanels: JudicialPanelsChoices
+  """Cases decided by judgment, final decision or another method. Available forms vary by court. Totals include the individual methods."""
+  decisionTypes: DecisionTypesChoices
   """Counts and sex distribution for offences against the person. Subcategories are included in broader totals."""
   principalOffences: PrincipalOffencesChoices
   """Decided cases by court level and leave to appeal status, excluding migration cases."""
@@ -8857,6 +9043,24 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Activity support and development allowance across age groups."""
+  programmeBenefits(year: Int!): ProgrammeBenefits
+  """Work injury annuity decisions across injury types."""
+  annuityOutcomes(year: Int!): AnnuityOutcomes
+  """Activity support and development allowance payments in thousands of SEK."""
+  programmePayments: StatisticalSeries!
+  """People receiving activity support or development allowance."""
+  programmeRecipients: StatisticalSeries!
+  """Percent of work injury annuity decisions granted."""
+  annuityGrantShare: StatisticalSeries!
+  """Favourable decisions on work injury annuities."""
+  annuityGrants: StatisticalSeries!
+  """Decisions on annuities for occupational injuries and diseases."""
+  annuityDecisions: StatisticalSeries!
+  """Recipients and payments in thousands of SEK across activity support and development allowance. Use published totals across age bands."""
+  activitySupport: Measure!
+  """Numbers of decisions and percentage by outcome, injury type and sex. A decision is not a unique person."""
+  injuryAnnuities: Measure!
   """Annual decisions on applications for activity or sickness compensation."""
   compensation(year: Int!): WorkCapacityDecisions
   """Decisions refusing sickness compensation."""
@@ -8918,6 +9122,16 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Activity support and development allowance payments in thousands of SEK."""
+  programmePayments: Reading!
+  """People receiving activity support or development allowance."""
+  programmeRecipients: Reading!
+  """Percent of work injury annuity decisions granted."""
+  annuityGrantShare: Reading!
+  """Favourable decisions on work injury annuities."""
+  annuityGrants: Reading!
+  """Decisions on annuities for occupational injuries and diseases."""
+  annuityDecisions: Reading!
   """Decisions refusing sickness compensation."""
   sicknessRefusals: Reading!
   """Decisions granting sickness compensation."""
@@ -8939,6 +9153,10 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Recipients and payments in thousands of SEK across activity support and development allowance. Use published totals across age bands."""
+  activitySupport: ActivitySupportChoices
+  """Numbers of decisions and percentage by outcome, injury type and sex. A decision is not a unique person."""
+  injuryAnnuities: InjuryAnnuitiesChoices
   """Recipients and payments in thousands of SEK by benefit and sex. A person can receive multiple supplements."""
   introductionBenefits: IntroductionBenefitsChoices
   """Cases ending during the year and percentage by reason. One person can have several cases."""
@@ -9577,6 +9795,24 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Reported physical visits and the number of organisations reporting them. Integrated public and school libraries have their own category."""
+  services(year: Int!): LibraryServices
+  """University library organisations reporting physical visits."""
+  universityVisitReports: StatisticalSeries!
+  """Physical visits reported by university libraries."""
+  universityLibraryVisits: StatisticalSeries!
+  """Integrated public and school library organisations reporting physical visits."""
+  integratedVisitReports: StatisticalSeries!
+  """Physical visits reported by integrated public and school libraries."""
+  integratedLibraryVisits: StatisticalSeries!
+  """Public library organisations reporting physical visits, including explicit zeros."""
+  publicVisitReports: StatisticalSeries!
+  """Physical visits reported by public libraries excluding integrated public and school libraries."""
+  publicLibraryVisits: StatisticalSeries!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  leisureActivities: Measure!
+  """Reported sums and responding organisations for each indicator and library type. Public libraries exclude the separate integrated category. A borrower may hold several accounts."""
+  libraryActivity: Measure!
   """National library provision and activity."""
   libraries(year: Int!): PublicLibraries
   """Public libraries in Sweden."""
@@ -9598,6 +9834,18 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """University library organisations reporting physical visits."""
+  universityVisitReports: Reading!
+  """Physical visits reported by university libraries."""
+  universityLibraryVisits: Reading!
+  """Integrated public and school library organisations reporting physical visits."""
+  integratedVisitReports: Reading!
+  """Physical visits reported by integrated public and school libraries."""
+  integratedLibraryVisits: Reading!
+  """Public library organisations reporting physical visits, including explicit zeros."""
+  publicVisitReports: Reading!
+  """Physical visits reported by public libraries excluding integrated public and school libraries."""
+  publicLibraryVisits: Reading!
   """Public libraries in Sweden."""
   publicLibraries: Reading!
   """Active borrowers as a percentage of residents."""
@@ -9609,6 +9857,10 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  leisureActivities: LeisureActivitiesChoices
+  """Reported sums and responding organisations for each indicator and library type. Public libraries exclude the separate integrated category. A borrower may hold several accounts."""
+  libraryActivity: LibraryActivityChoices
   """Municipal costs, revenue and net costs per resident across Sweden. Sector totals include components."""
   cultureFinances: CultureFinancesChoices
   """Share of the population actively borrowing from public libraries by sex."""
@@ -10421,6 +10673,8 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  securityAndExposure: Measure!
   """Percentage feeling unsafe outside late at night in their own neighbourhood."""
   eveningSafety(year: Int!): EveningInsecurity
   """Percentage of men aged 16 to 84 feeling unsafe outside late at night."""
@@ -10485,6 +10739,8 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  securityAndExposure: SecurityAndExposureChoices
   """Reported counts by legal category. Legislation and offence definitions change over time."""
   reportedViolations: ReportedViolationsChoices
   """Offences against adults, by victim sex. Counts and percentage distribution describe reports, not the number of people affected."""
@@ -10689,6 +10945,10 @@ input SwedishBusinessSelection {
 }
 
 type SwedishCivilSociety {
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  unionActivity: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  politicalActivity: Measure!
   """Civil society organisations and their workforce."""
   organisations(year: Int!): CivilOrganisations
   """Employees of civil society organisations across all purposes."""
@@ -10713,6 +10973,10 @@ type SwedishCivilSocietyYear {
 }
 
 input SwedishCivilSocietySelection {
+  """Employees aged 16–74. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  unionActivity: UnionActivityChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  politicalActivity: PoliticalActivityChoices
   """Income and costs for non-profit financial organisations and benevolent societies, excluding occupational pension funds."""
   nonprofitFinance: NonprofitFinanceChoices
   """Income statement items for non-profit organisations and the Church of Sweden, shown separately."""
@@ -12218,6 +12482,14 @@ input SwedishConnectivitySelection {
 }
 
 type SwedishDigitalInclusion {
+  """Internet access at home among people aged 16 and over. Groups use the Washington Group definition."""
+  homeAccess(year: Int!): HomeInternetAccess
+  """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
+  internetComparisonGroup: StatisticalSeries!
+  """Percent of people aged 16 and over with disabilities who have home internet access under the Washington Group definition."""
+  internetWithDisability: StatisticalSeries!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  onlineAccess: Measure!
   """Counts in an online survey of older respondents by survey start year. Denominators differ by question."""
   participation(year: Int!): DigitalParticipation
   """Number answering yes about feeling included in digital society in the online survey."""
@@ -12231,6 +12503,10 @@ type SwedishDigitalInclusion {
 }
 
 type SwedishDigitalInclusionYear {
+  """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
+  internetComparisonGroup: Reading!
+  """Percent of people aged 16 and over with disabilities who have home internet access under the Washington Group definition."""
+  internetWithDisability: Reading!
   """Number answering yes about feeling included in digital society in the online survey."""
   feelsIncluded: Reading!
   """Responses to the question about asking for help online, including unsure responses."""
@@ -12240,11 +12516,33 @@ type SwedishDigitalInclusionYear {
 }
 
 input SwedishDigitalInclusionSelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  onlineAccess: OnlineAccessChoices
   """Answer counts by age in an online survey starting in 2022. Answered includes unsure and no opinion. All includes missing ages and those under 65. Results describe participants only."""
   onlineParticipation: OnlineParticipationChoices
 }
 
 type SwedishHealthEquity {
+  """Unmet medical and dental needs among people aged 16 and over using the Washington Group definition of disability."""
+  unmetNeeds(year: Int!): UnmetCareNeeds
+  """Percent reporting an unmet dental need in the Washington Group comparison population."""
+  unmetDentalComparison: StatisticalSeries!
+  """Percent reporting an unmet dental need among people with disabilities under the Washington Group definition."""
+  unmetDentalDisability: StatisticalSeries!
+  """Percent reporting an unmet medical need in the Washington Group comparison population."""
+  unmetMedicalComparison: StatisticalSeries!
+  """Percent reporting an unmet medical need among people with disabilities under the Washington Group definition."""
+  unmetMedicalDisability: StatisticalSeries!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  unmetCare: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  sleepProblems: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  painSeverity: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  generalWellbeing: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  bodyMassByDisability: Measure!
   """Age-standardised mortality at ages 25–64 per 100,000 in each household income quintile."""
   earlyDeaths(year: Int!): PrematureMortalityByIncome
   """Age-standardised rates per 100,000 aged 25 and older after seven years without the same event."""
@@ -12296,6 +12594,14 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Percent reporting an unmet dental need in the Washington Group comparison population."""
+  unmetDentalComparison: Reading!
+  """Percent reporting an unmet dental need among people with disabilities under the Washington Group definition."""
+  unmetDentalDisability: Reading!
+  """Percent reporting an unmet medical need in the Washington Group comparison population."""
+  unmetMedicalComparison: Reading!
+  """Percent reporting an unmet medical need among people with disabilities under the Washington Group definition."""
+  unmetMedicalDisability: Reading!
   """Age-standardised deaths per 100,000 aged 25–64 in the highest household income quintile."""
   highIncomeMortality: Reading!
   """Age-standardised deaths per 100,000 aged 25–64 in the lowest household income quintile."""
@@ -12315,6 +12621,16 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  unmetCare: UnmetCareChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  sleepProblems: SleepProblemsChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  painSeverity: PainSeverityChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  generalWellbeing: GeneralWellbeingChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  bodyMassByDisability: BodyMassByDisabilityChoices
   """Deaths per 100,000 by population. Youth series cover ages 15–24. The alcohol index and other causes can overlap. Suicide includes confirmed cases only."""
   externalMortality: ExternalMortalityChoices
   """Deaths per 100,000 at age 25 or older. Breast cancer rates use women as the denominator. The four sites cover only selected cancers."""
@@ -12342,6 +12658,8 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  dailyTobacco: Measure!
   """Reported smoking and vaping, ages 16–84."""
   nicotine(year: Int!): NicotineIndicators
   """At least 150 active minutes weekly in income quintiles 1 and 5, ages 16–84."""
@@ -12400,6 +12718,8 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  dailyTobacco: DailyTobaccoChoices
   """Participation in gambling and risky gambling. Questions changed in 2024. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
   gambling: GamblingChoices
   """Reported use of controlled medicines by recall period. See survey questions for scope. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
@@ -12429,6 +12749,12 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  trustAndLoneliness: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  friendships: Measure!
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  financialResilience: Measure!
   """Loneliness and emotional support among people aged 16–84."""
   support(year: Int!): SocialSupportIndicators
   """Self-reported economic difficulties. Check the different survey populations."""
@@ -12457,6 +12783,12 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  trustAndLoneliness: TrustAndLonelinessChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  friendships: FriendshipsChoices
+  """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
+  financialResilience: FinancialResilienceChoices
   """Social support, trust, participation and experiences of threats or violence. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
   socialSupport: SocialSupportChoices
   """Experience of a financial crisis or inability to meet unexpected costs. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate."""
@@ -13517,6 +13849,36 @@ input SwedishMaternalHealthSelection {
 }
 
 type SwedishCourtPerformance {
+  """Criminal cases pending in district courts at year-end. The thresholds overlap."""
+  pendingCases(year: Int!): PendingCriminalCases
+  """Youth cases decided by district courts with processing time percentiles in months."""
+  youthCases(year: Int!): YouthCaseDuration
+  """Priority cases decided during the year. A case may appear at several levels."""
+  priority(year: Int!): PriorityProceedings
+  """Criminal cases pending for more than two years in district courts at year-end."""
+  pendingCriminalOverTwoYears: StatisticalSeries!
+  """Criminal cases pending for more than twelve months in district courts at year-end."""
+  pendingCriminalOverYear: StatisticalSeries!
+  """Criminal cases awaiting a decision at year-end in district courts."""
+  pendingCriminalCases: StatisticalSeries!
+  """75th percentile of time to a district court decision in youth cases in months."""
+  youthUpperQuartileMonths: StatisticalSeries!
+  """Median months to a district court decision in youth cases."""
+  youthMedianMonths: StatisticalSeries!
+  """Youth cases decided in district courts."""
+  youthDecisions: StatisticalSeries!
+  """Priority cases decided in administrative courts."""
+  administrativePriorityCases: StatisticalSeries!
+  """Priority cases decided in courts of appeal."""
+  appealPriorityCases: StatisticalSeries!
+  """Priority cases decided in district courts."""
+  districtPriorityCases: StatisticalSeries!
+  """Year-end stocks. Cases pending over two years also count towards both shorter thresholds."""
+  pendingAge: Measure!
+  """Decided youth cases and the median and 75th percentile time to decision in months. Age groups are components of the total."""
+  youthProceedings: Measure!
+  """Decided priority cases by court. Detained defendants and defendants under 18 are overlapping subgroups where reported."""
+  priorityCases: Measure!
   """District court decisions under accelerated criminal proceedings and median times in weeks."""
   fastTrack(year: Int!): FastTrackJustice
   """Time to decision in months at the 75th percentile across district courts."""
@@ -13540,6 +13902,24 @@ type SwedishCourtPerformance {
 }
 
 type SwedishCourtPerformanceYear {
+  """Criminal cases pending for more than two years in district courts at year-end."""
+  pendingCriminalOverTwoYears: Reading!
+  """Criminal cases pending for more than twelve months in district courts at year-end."""
+  pendingCriminalOverYear: Reading!
+  """Criminal cases awaiting a decision at year-end in district courts."""
+  pendingCriminalCases: Reading!
+  """75th percentile of time to a district court decision in youth cases in months."""
+  youthUpperQuartileMonths: Reading!
+  """Median months to a district court decision in youth cases."""
+  youthMedianMonths: Reading!
+  """Youth cases decided in district courts."""
+  youthDecisions: Reading!
+  """Priority cases decided in administrative courts."""
+  administrativePriorityCases: Reading!
+  """Priority cases decided in courts of appeal."""
+  appealPriorityCases: Reading!
+  """Priority cases decided in district courts."""
+  districtPriorityCases: Reading!
   """Median weeks from the filing of the indictment to the fast-track decision."""
   indictmentToDecision: Reading!
   """Median weeks from the offence to the fast-track decision."""
@@ -13553,6 +13933,12 @@ type SwedishCourtPerformanceYear {
 }
 
 input SwedishCourtPerformanceSelection {
+  """Year-end stocks. Cases pending over two years also count towards both shorter thresholds."""
+  pendingAge: PendingAgeChoices
+  """Decided youth cases and the median and 75th percentile time to decision in months. Age groups are components of the total."""
+  youthProceedings: YouthProceedingsChoices
+  """Decided priority cases by court. Detained defendants and defendants under 18 are overlapping subgroups where reported."""
+  priorityCases: PriorityCasesChoices
   """Median weeks from the offence or the filing of the indictment to the district court decision."""
   fastTrackDuration: FastTrackDurationChoices
   """District court decisions. All criminal cases with indictment provide a comparison. Fast-track subgroups may overlap."""
@@ -14165,6 +14551,10 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Foreign-born students on courses C and D and those passing. The combined count can include students on both courses. Totals are disclosure protected."""
+  languagePasses: Measure!
+  """Foreign-born learners resident for up to 14 years. Settlement and birthplace are alternative breakdowns. Disclosure protection can affect totals."""
+  languageEnrolment: Measure!
   """Graduates of higher vocational education across all fields."""
   qualifications(year: Int!): VocationalQualifications
   """Participation in Swedish for immigrants across all tracks and results. One person can attend several courses."""
@@ -14205,6 +14595,10 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Foreign-born students on courses C and D and those passing. The combined count can include students on both courses. Totals are disclosure protected."""
+  languagePasses: LanguagePassesChoices
+  """Foreign-born learners resident for up to 14 years. Settlement and birthplace are alternative breakdowns. Disclosure protection can affect totals."""
+  languageEnrolment: LanguageEnrolmentChoices
   """Expenditure by institution and cost item in million SEK. Keep current and constant price series separate."""
   adultEducationCosts: AdultEducationCostsChoices
   """Autumn participation by subject, length and course type at folk high schools."""
@@ -16045,4 +16439,697 @@ type ResearchExpenditure {
   business: AnnualFact!
   """Higher education expenditure on intramural R&D in millions of SEK."""
   higherEducation: AnnualFact!
+}
+
+type SwedishEducationFinance {
+  """Costs across education levels and per-student costs at current prices."""
+  expenditure(year: Int!): EducationExpenditure
+  """Annual cost per upper secondary school student in SEK at current prices."""
+  upperSecondaryCost: StatisticalSeries!
+  """Annual cost per compulsory school student in SEK at current prices."""
+  compulsorySchoolCost: StatisticalSeries!
+  """Education expenditure as a percentage of gross domestic product."""
+  educationGdpShare: StatisticalSeries!
+  """Education expenditure across levels in millions of SEK at current prices."""
+  educationExpenditure: StatisticalSeries!
+  """Annual cost per student in SEK by cost item at current and constant prices."""
+  schoolsAbroad: Measure!
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  vocationalCosts: Measure!
+  """Expenditure in millions of SEK at current and constant prices."""
+  studyAidCosts: Measure!
+  """Expenditure in millions of SEK at current and constant prices."""
+  universityCosts: Measure!
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  municipalAdultCosts: Measure!
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  adaptedSchoolCosts: Measure!
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  schoolCosts: Measure!
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  earlyEducationCosts: Measure!
+  """Annual costs by level in millions of SEK and as a percentage of GDP. The combined total includes individual levels."""
+  educationCosts: Measure!
+}
+
+type SwedishEducationFinanceYear {
+  """Annual cost per upper secondary school student in SEK at current prices."""
+  upperSecondaryCost: Reading!
+  """Annual cost per compulsory school student in SEK at current prices."""
+  compulsorySchoolCost: Reading!
+  """Education expenditure as a percentage of gross domestic product."""
+  educationGdpShare: Reading!
+  """Education expenditure across levels in millions of SEK at current prices."""
+  educationExpenditure: Reading!
+}
+
+input SwedishEducationFinanceSelection {
+  """Annual cost per student in SEK by cost item at current and constant prices."""
+  schoolsAbroad: SchoolsAbroadChoices
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  vocationalCosts: VocationalCostsChoices
+  """Expenditure in millions of SEK at current and constant prices."""
+  studyAidCosts: StudyAidCostsChoices
+  """Expenditure in millions of SEK at current and constant prices."""
+  universityCosts: UniversityCostsChoices
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  municipalAdultCosts: MunicipalAdultCostsChoices
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  adaptedSchoolCosts: AdaptedSchoolCostsChoices
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  schoolCosts: SchoolCostsChoices
+  """Current and constant prices. Totals use millions of SEK. Per-student or per-place figures use SEK."""
+  earlyEducationCosts: EarlyEducationCostsChoices
+  """Annual costs by level in millions of SEK and as a percentage of GDP. The combined total includes individual levels."""
+  educationCosts: EducationCostsChoices
+}
+
+type SwedishDisabilityAndWork {
+  """Employment rates for people aged 16–65. Margins of error use percentage points."""
+  labourForce(year: Int!): WorkParticipation
+  """Margin of error in percentage points for employment among people without disabilities aged 16–65."""
+  otherEmploymentMargin: StatisticalSeries!
+  """Employment rate in percent among people aged 16–65 without disabilities."""
+  otherEmploymentShare: StatisticalSeries!
+  """Margin of error in percentage points for employment among people with disabilities aged 16–65."""
+  disabledEmploymentMargin: StatisticalSeries!
+  """Employment rate in percent among people aged 16–65 with disabilities."""
+  disabledEmploymentShare: StatisticalSeries!
+  """People outside employment with reduced work capacity. Several adjustments can apply to one respondent."""
+  adjustmentsForWork: Measure!
+  """Employed people with reduced work capacity. Needs and receipt have different bases. Select one type of adjustment."""
+  adjustmentProvision: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  incomePoverty: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentContract: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  jobGroups: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentPosition: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  workSchedule: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentSector: Measure!
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  labourStatus: Measure!
+}
+
+type SwedishDisabilityAndWorkYear {
+  """Margin of error in percentage points for employment among people without disabilities aged 16–65."""
+  otherEmploymentMargin: Reading!
+  """Employment rate in percent among people aged 16–65 without disabilities."""
+  otherEmploymentShare: Reading!
+  """Margin of error in percentage points for employment among people with disabilities aged 16–65."""
+  disabledEmploymentMargin: Reading!
+  """Employment rate in percent among people aged 16–65 with disabilities."""
+  disabledEmploymentShare: Reading!
+}
+
+input SwedishDisabilityAndWorkSelection {
+  """People outside employment with reduced work capacity. Several adjustments can apply to one respondent."""
+  adjustmentsForWork: AdjustmentsForWorkChoices
+  """Employed people with reduced work capacity. Needs and receipt have different bases. Select one type of adjustment."""
+  adjustmentProvision: AdjustmentProvisionChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  incomePoverty: IncomePovertyChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentContract: EmploymentContractChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  jobGroups: JobGroupsChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentPosition: EmploymentPositionChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  workSchedule: WorkScheduleChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  employmentSector: EmploymentSectorChoices
+  """People aged 16–65 by disability and work capacity. Select one population breakdown. Estimates and margins use thousands of people or percent and percentage points."""
+  labourStatus: LabourStatusChoices
+}
+
+"""Choose exact labels from libraryActivity.classifications. Omit a choice to browse."""
+input LibraryActivityChoices {
+  libraryType: String
+  indicator: String
+  statistic: String
+}
+
+"""Choose exact labels from leisureActivities.classifications. Omit a choice to browse."""
+input LeisureActivitiesChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from dentalCostProtection.classifications. Omit a choice to browse."""
+input DentalCostProtectionChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from injuryAnnuities.classifications. Omit a choice to browse."""
+input InjuryAnnuitiesChoices {
+  sex: String
+  injury: String
+  outcome: String
+  statistic: String
+}
+
+"""Choose exact labels from activitySupport.classifications. Omit a choice to browse."""
+input ActivitySupportChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from educationCosts.classifications. Omit a choice to browse."""
+input EducationCostsChoices {
+  educationLevel: String
+  statistic: String
+}
+
+"""Choose exact labels from earlyEducationCosts.classifications. Omit a choice to browse."""
+input EarlyEducationCostsChoices {
+  educationLevel: String
+  organiser: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolCosts.classifications. Omit a choice to browse."""
+input SchoolCostsChoices {
+  educationLevel: String
+  organiser: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from adaptedSchoolCosts.classifications. Omit a choice to browse."""
+input AdaptedSchoolCostsChoices {
+  educationLevel: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from municipalAdultCosts.classifications. Omit a choice to browse."""
+input MunicipalAdultCostsChoices {
+  educationLevel: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from universityCosts.classifications. Omit a choice to browse."""
+input UniversityCostsChoices {
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from studyAidCosts.classifications. Omit a choice to browse."""
+input StudyAidCostsChoices {
+  educationLevel: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalCosts.classifications. Omit a choice to browse."""
+input VocationalCostsChoices {
+  educationLevel: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolsAbroad.classifications. Omit a choice to browse."""
+input SchoolsAbroadChoices {
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from labourProgrammes.classifications. Omit a choice to browse."""
+input LabourProgrammesChoices {
+  programme: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from workDemands.classifications. Omit a choice to browse."""
+input WorkDemandsChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from workAutonomy.classifications. Omit a choice to browse."""
+input WorkAutonomyChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from scheduleAndContract.classifications. Omit a choice to browse."""
+input ScheduleAndContractChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from hoursAndPosition.classifications. Omit a choice to browse."""
+input HoursAndPositionChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from mainActivity.classifications. Omit a choice to browse."""
+input MainActivityChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from languageEnrolment.classifications. Omit a choice to browse."""
+input LanguageEnrolmentChoices {
+  sex: String
+  age: String
+  residence: String
+  background: String
+}
+
+"""Choose exact labels from languagePasses.classifications. Omit a choice to browse."""
+input LanguagePassesChoices {
+  sex: String
+  age: String
+  residence: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from labourStatus.classifications. Omit a choice to browse."""
+input LabourStatusChoices {
+  disability: String
+  status: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentSector.classifications. Omit a choice to browse."""
+input EmploymentSectorChoices {
+  disability: String
+  sector: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from workSchedule.classifications. Omit a choice to browse."""
+input WorkScheduleChoices {
+  disability: String
+  hours: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentPosition.classifications. Omit a choice to browse."""
+input EmploymentPositionChoices {
+  disability: String
+  position: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from jobGroups.classifications. Omit a choice to browse."""
+input JobGroupsChoices {
+  disability: String
+  occupation: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentContract.classifications. Omit a choice to browse."""
+input EmploymentContractChoices {
+  disability: String
+  contract: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from incomePoverty.classifications. Omit a choice to browse."""
+input IncomePovertyChoices {
+  disability: String
+  indicator: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from adjustmentProvision.classifications. Omit a choice to browse."""
+input AdjustmentProvisionChoices {
+  support: String
+  adjustment: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from adjustmentsForWork.classifications. Omit a choice to browse."""
+input AdjustmentsForWorkChoices {
+  adjustment: String
+  sex: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from financialResilience.classifications. Omit a choice to browse."""
+input FinancialResilienceChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from friendships.classifications. Omit a choice to browse."""
+input FriendshipsChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from trustAndLoneliness.classifications. Omit a choice to browse."""
+input TrustAndLonelinessChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from securityAndExposure.classifications. Omit a choice to browse."""
+input SecurityAndExposureChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from livingArrangements.classifications. Omit a choice to browse."""
+input LivingArrangementsChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineAccess.classifications. Omit a choice to browse."""
+input OnlineAccessChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from dailyTobacco.classifications. Omit a choice to browse."""
+input DailyTobaccoChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from bodyMassByDisability.classifications. Omit a choice to browse."""
+input BodyMassByDisabilityChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from generalWellbeing.classifications. Omit a choice to browse."""
+input GeneralWellbeingChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from painSeverity.classifications. Omit a choice to browse."""
+input PainSeverityChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from sleepProblems.classifications. Omit a choice to browse."""
+input SleepProblemsChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from unmetCare.classifications. Omit a choice to browse."""
+input UnmetCareChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from politicalActivity.classifications. Omit a choice to browse."""
+input PoliticalActivityChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from unionActivity.classifications. Omit a choice to browse."""
+input UnionActivityChoices {
+  indicator: String
+  disability: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from decisionTypes.classifications. Omit a choice to browse."""
+input DecisionTypesChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from judicialPanels.classifications. Omit a choice to browse."""
+input JudicialPanelsChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingWorkload.classifications. Omit a choice to browse."""
+input HearingWorkloadChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from mainHearings.classifications. Omit a choice to browse."""
+input MainHearingsChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from detentionHearings.classifications. Omit a choice to browse."""
+input DetentionHearingsChoices {
+  court: String
+  statistic: String
+}
+
+"""Choose exact labels from oralProceedings.classifications. Omit a choice to browse."""
+input OralProceedingsChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from changedDecisions.classifications. Omit a choice to browse."""
+input ChangedDecisionsChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+"""Choose exact labels from criminalAppeals.classifications. Omit a choice to browse."""
+input CriminalAppealsChoices {
+  court: String
+  appellant: String
+  statistic: String
+}
+
+"""Choose exact labels from priorityCases.classifications. Omit a choice to browse."""
+input PriorityCasesChoices {
+  court: String
+  statistic: String
+}
+
+"""Choose exact labels from youthProceedings.classifications. Omit a choice to browse."""
+input YouthProceedingsChoices {
+  court: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from pendingAge.classifications. Omit a choice to browse."""
+input PendingAgeChoices {
+  court: String
+  caseType: String
+  statistic: String
+}
+
+type LibraryServices {
+  """Physical visits reported by public libraries excluding integrated public and school libraries."""
+  publicVisits: AnnualFact!
+  """Public library organisations reporting physical visits, including explicit zeros."""
+  publicReports: AnnualFact!
+  """Physical visits reported by integrated public and school libraries."""
+  integratedVisits: AnnualFact!
+  """Integrated public and school library organisations reporting physical visits."""
+  integratedReports: AnnualFact!
+  """Physical visits reported by university libraries."""
+  universityVisits: AnnualFact!
+  """University library organisations reporting physical visits."""
+  universityReports: AnnualFact!
+}
+
+type DentalProtection {
+  """People receiving high-cost dental support during the year."""
+  recipients: AnnualFact!
+  """Recipients of high-cost dental support as a percentage of the published population."""
+  share: AnnualFact!
+}
+
+type AnnuityOutcomes {
+  """Decisions on annuities for occupational injuries and diseases."""
+  decisions: AnnualFact!
+  """Favourable decisions on work injury annuities."""
+  granted: AnnualFact!
+  """Percent of work injury annuity decisions granted."""
+  grantShare: AnnualFact!
+}
+
+type ProgrammeBenefits {
+  """People receiving activity support or development allowance."""
+  recipients: AnnualFact!
+  """Activity support and development allowance payments in thousands of SEK."""
+  payments: AnnualFact!
+}
+
+type EducationExpenditure {
+  """Education expenditure across levels in millions of SEK at current prices."""
+  total: AnnualFact!
+  """Education expenditure as a percentage of gross domestic product."""
+  gdpShare: AnnualFact!
+  """Annual cost per compulsory school student in SEK at current prices."""
+  compulsory: AnnualFact!
+  """Annual cost per upper secondary school student in SEK at current prices."""
+  upperSecondary: AnnualFact!
+}
+
+type WorkParticipation {
+  """Employment rate in percent among people aged 16–65 with disabilities."""
+  withDisability: AnnualFact!
+  """Margin of error in percentage points for employment among people with disabilities aged 16–65."""
+  withDisabilityMargin: AnnualFact!
+  """Employment rate in percent among people aged 16–65 without disabilities."""
+  withoutDisability: AnnualFact!
+  """Margin of error in percentage points for employment among people without disabilities aged 16–65."""
+  withoutDisabilityMargin: AnnualFact!
+}
+
+type HomeInternetAccess {
+  """Percent of people aged 16 and over with disabilities who have home internet access under the Washington Group definition."""
+  withDisability: AnnualFact!
+  """Percent of other people aged 16 and over with home internet access under the Washington Group definition."""
+  others: AnnualFact!
+}
+
+type UnmetCareNeeds {
+  """Percent reporting an unmet medical need among people with disabilities under the Washington Group definition."""
+  medical: AnnualFact!
+  """Percent reporting an unmet medical need in the Washington Group comparison population."""
+  medicalComparison: AnnualFact!
+  """Percent reporting an unmet dental need among people with disabilities under the Washington Group definition."""
+  dental: AnnualFact!
+  """Percent reporting an unmet dental need in the Washington Group comparison population."""
+  dentalComparison: AnnualFact!
+}
+
+type CriminalJudgments {
+  """Criminal cases decided by judgment in district courts."""
+  district: AnnualFact!
+  """Criminal cases decided by judgment in courts of appeal."""
+  appeal: AnnualFact!
+}
+
+type DistrictHearingWork {
+  """Criminal cases decided after a hearing in district courts."""
+  cases: AnnualFact!
+  """Hearing hours in criminal cases decided by district courts during the year."""
+  hours: AnnualFact!
+}
+
+type PriorityProceedings {
+  """Priority cases decided in district courts."""
+  district: AnnualFact!
+  """Priority cases decided in courts of appeal."""
+  appeal: AnnualFact!
+  """Priority cases decided in administrative courts."""
+  administrative: AnnualFact!
+}
+
+type YouthCaseDuration {
+  """Youth cases decided in district courts."""
+  cases: AnnualFact!
+  """Median months to a district court decision in youth cases."""
+  medianMonths: AnnualFact!
+  """75th percentile of time to a district court decision in youth cases in months."""
+  upperQuartileMonths: AnnualFact!
+}
+
+type PendingCriminalCases {
+  """Criminal cases awaiting a decision at year-end in district courts."""
+  total: AnnualFact!
+  """Criminal cases pending for more than twelve months in district courts at year-end."""
+  overYear: AnnualFact!
+  """Criminal cases pending for more than two years in district courts at year-end."""
+  overTwoYears: AnnualFact!
 }

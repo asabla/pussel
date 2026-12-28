@@ -14,6 +14,7 @@ import annual_csv
 import annual_programmes
 import annual_public
 import annual_services
+import export
 import portal
 
 
@@ -113,6 +114,52 @@ class ProjectionTests(unittest.TestCase):
                 url, [link.replace("live.com", "example.org")]
             )
         )
+
+    def test_survey_margins_stay_with_their_population_and_year(self):
+        group = dict(
+            field="unmetNeeds",
+            dimensions=["Disability", "Statistic"],
+            items=[
+                dict(id="share", values=["With", "Share"], unit="%"),
+                dict(
+                    id="margin",
+                    values=["With", "Share margin"],
+                    unit="percentage points",
+                ),
+                dict(id="comparison", values=["Without", "Share"], unit="%"),
+            ],
+        )
+        topics = [dict(field="healthEquity", groups=[group])]
+
+        def readings(first, second):
+            return dict(
+                sourceId="survey",
+                points=[dict(year=2024, value=first), dict(year=2025, value=second)],
+            )
+
+        series = dict(
+            share=readings(0, 10),
+            margin=readings(None, 2),
+            comparison=readings(None, 4),
+        )
+        rows = list(export.participation_estimates(topics, series))
+        self.assertEqual(
+            [
+                (
+                    json.loads(row["categories"])["Disability"],
+                    row["year"],
+                    row["share_pct"],
+                    row.get("margin_pp"),
+                )
+                for row in rows
+            ],
+            [
+                ("With", 2024, 0, None),
+                ("With", 2025, 10, 2),
+                ("Without", 2025, 4, None),
+            ],
+        )
+        self.assertEqual(list(export.health_survey(topics, series)), [])
 
     def test_online_survey_excludes_blanks_per_question(self):
         spec = dict(

@@ -15,6 +15,7 @@ import annual_activity
 import annual_connectivity
 import annual_csv
 import annual_land
+import annual_libraries
 import annual_public
 import annual_services
 
@@ -101,6 +102,8 @@ def unit_for(key, dimensions, cats, plan):
     if "measureUnits" in plan:
         return plan["measureUnits"][dimensions["ContentsCode"]]
     if plan["provider"] == "Courts":
+        if "statisticUnits" in plan:
+            return plan["statisticUnits"][dimensions["Variabel"]]
         return plan["unit"]
     if plan["provider"] == "SLU":
         return forest_unit(key, dimensions, cats, plan)
@@ -472,7 +475,14 @@ def verify_layout(key, plan, source, records):
         else:
             require(set(urls.values()) <= linked, key + " unlinked distribution")
 
-    for part in plan["layout"].get("files", {}).values():
+    for year, part in plan["layout"].get("files", {}).items():
+        if plan["provider"] == "KB":
+            require(
+                part["portalUri"] == source["portalUri"]
+                and annual_libraries.report_link(year, part),
+                key + " unverified library report",
+            )
+            continue
         entry = records[part["portalUri"]]
         require(
             entry["kind"] == "DATASET"
@@ -633,6 +643,7 @@ def build(cache, plans, records):
                     "nationalCode",
                     "inventory",
                     "measureUnits",
+                    "statisticUnits",
                     "debt",
                     "publishedUnits",
                     "csv",
