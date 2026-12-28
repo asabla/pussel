@@ -168,6 +168,15 @@ public sealed partial class Discovery
         BindLivingConditionsAndPrevention();
         BindHealthOutcomes();
         BindStudentLoansAndCourts();
+        BindProductTesting();
+        BindPrimaryCare();
+        BindCountyAdministration();
+        BindInternationalFinance();
+        BindLeadership();
+        BindBusinessFormation();
+        BindEducationAndTraining();
+        BindHouseholdSaving();
+        BindPayAndHours();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -284,6 +293,90 @@ public sealed partial class Discovery
         Map("FastTrackJustice.decisions", "courtPerformance.fastTrackDecisions", "cases");
         Map("FastTrackJustice.fromOffence", "courtPerformance.offenceToDecision", "weeks");
         Map("FastTrackJustice.fromIndictment", "courtPerformance.indictmentToDecision", "weeks");
+    }
+
+    private void BindProductTesting()
+    {
+        Map("ChildSeatTests.tested", "productSafety.seatsTested", "tests");
+        Map("ChildSeatTests.good", "productSafety.seatsGradedGood", "tests");
+        Map("ChildSeatTests.poor", "productSafety.seatsGradedPoor", "tests");
+    }
+
+    private void BindPrimaryCare()
+    {
+        Map("PrimaryCareParticipation.clinics", "primaryCare.surveyedClinics", "clinics");
+        Map("PrimaryCareParticipation.invitations", "primaryCare.patientInvitations", "invitations");
+        Map("PrimaryCareParticipation.responses", "primaryCare.patientResponses", "responses");
+    }
+
+    private void BindCountyAdministration()
+    {
+        Map("NatureProtectionCases.incoming", "publicAdministration.natureCasesReceived", "cases");
+        Map("NatureProtectionCases.decided", "publicAdministration.natureCasesDecided", "cases");
+        Map("NatureProtectionCases.pending", "publicAdministration.natureCasesPending", "cases");
+    }
+
+    private void BindInternationalFinance()
+    {
+        Map("InternationalBalances.current", "externalAccounts.currentAccountBalance", "SEK billion");
+        Map("InternationalBalances.trade", "externalAccounts.goodsAndServicesBalance", "SEK billion");
+        Map("InternationalBalances.financial", "externalAccounts.financialAccountBalance", "SEK billion");
+
+        Map("InternationalPosition.assets", "externalAccounts.externalAssets", "SEK billion");
+        Map("InternationalPosition.liabilities", "externalAccounts.externalLiabilities", "SEK billion");
+        Map("InternationalPosition.net", "externalAccounts.netExternalPosition", "SEK billion");
+
+        Map("DirectInvestmentStocks.outward", "directInvestment.outwardInvestment", "SEK billion");
+        Map("DirectInvestmentStocks.inward", "directInvestment.inwardInvestment", "SEK billion");
+    }
+
+    private void BindLeadership()
+    {
+        Map("ListedCompanyBoards.chairs", "leadership.womenChairingBoards", "%");
+        Map("ListedCompanyBoards.members", "leadership.womenOnBoards", "%");
+        Map("ListedCompanyBoards.executives", "leadership.womenChiefExecutives", "%");
+
+        Map("GovernmentAgencyHeads.women", "leadership.femaleAgencyHeads", "count");
+        Map("GovernmentAgencyHeads.men", "leadership.maleAgencyHeads", "count");
+    }
+
+    private void BindBusinessFormation()
+    {
+        Map("NewEnterprisesBySex.women", "business.womenLedStartups", "count");
+        Map("NewEnterprisesBySex.men", "business.menLedStartups", "count");
+    }
+
+    private void BindEducationAndTraining()
+    {
+        Map("DoctoralAwards.women", "higherEducation.doctoratesWomen", "count");
+        Map("DoctoralAwards.men", "higherEducation.doctoratesMen", "count");
+
+        Map("UniversityProfessors.women", "higherEducation.womenProfessors", "count");
+        Map("UniversityProfessors.men", "higherEducation.menProfessors", "count");
+
+        Map("LanguageCourseParticipation.women", "adultEducation.womenLearningSwedish", "count");
+        Map("LanguageCourseParticipation.men", "adultEducation.menLearningSwedish", "count");
+
+        Map("VocationalQualifications.women", "adultEducation.womenVocationalGraduates", "count");
+        Map("VocationalQualifications.men", "adultEducation.menVocationalGraduates", "count");
+
+        Map("PreschoolStaffing.women", "education.womenPreschoolStaff", "full-time equivalents");
+        Map("PreschoolStaffing.men", "education.menPreschoolStaff", "full-time equivalents");
+    }
+
+    private void BindHouseholdSaving()
+    {
+        Map("HouseholdSaving.net", "householdEconomy.netSavingRate", "%");
+        Map("HouseholdSaving.excludingPensions", "householdEconomy.savingExcludingPensions", "%");
+    }
+
+    private void BindPayAndHours()
+    {
+        Map("SectorMedianPay.women", "work.medianPayWomen", "SEK");
+        Map("SectorMedianPay.men", "work.medianPayMen", "SEK");
+
+        Map("AgreedWeeklyHours.women", "work.agreedHoursWomen", "hours");
+        Map("AgreedWeeklyHours.men", "work.agreedHoursMen", "hours");
     }
 
     private void BindEcosystems()

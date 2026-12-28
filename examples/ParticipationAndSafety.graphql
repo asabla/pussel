@@ -1,0 +1,28 @@
+query ParticipationAndSafety {
+  sweden {
+    primaryCare {
+      survey(year: 2025) {
+        clinics { value unit }
+        invitations { value unit }
+        responses { value unit source { publisher licence portalUri } }
+      }
+    }
+    productSafety {
+      childSeats(year: 2025) {
+        tested { value unit source { publisher licence } }
+        good { value }
+        poor { value }
+      }
+    }
+    publicAdministration {
+      environmentalCases(year: 2019) {
+        incoming { value }
+        decided { value }
+        pending { value unit source { publisher } }
+      }
+      later: environmentalCases(year: 2025) {
+        pending { value status }
+      }
+    }
+  }
+}

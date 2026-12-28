@@ -1,0 +1,20 @@
+query CompareInvestment {
+  sweden {
+    compare(
+      fromYear: 2021
+      toYear: 2025
+      series: [
+        { directInvestment: { investmentByCountry: {
+          statistic: "Position", direction: "Outward", country: "Germany"
+        } } }
+        { directInvestment: { investmentByCountry: {
+          statistic: "Position", direction: "Inward", country: "Germany"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

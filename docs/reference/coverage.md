@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2025. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 55 additional datasets retrieved on that date. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 276 | 116,698 | 1,231,827 |
+| SCB PxWeb v2 | 328 | 122,431 | 1,330,883 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -29,9 +29,33 @@ The snapshot covers 1950–2025. Each series has its own first and last observat
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
 | Statens veterinärmedicinska anstalt, marine mammals | 2 | 36 | 130 |
-| **Total** | **1,554** | **186,315** | **2,003,996** |
+| Länsstyrelserna gemensamt, administrative cases | 1 | 90 | 360 |
+| Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
+| Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
+| **Total** | **1,609** | **192,192** | **2,103,676** |
 
-The 54 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,554 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,531 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 61 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,609 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,586 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## External accounts and direct investment
+
+Sveriges Riksbank publishes these annual figures through SCB. The balance of payments covers transactions during the year. The international investment position records external assets and liabilities at year-end. Some portfolio and reserve sources changed in 2019. Select the same direct investment valuation basis when comparing positions.
+
+Direct investment positions and returns use billion SEK. Net transactions use million SEK. The partner economy and the country of the ultimate controlling owner can differ. The world total excludes Sweden. Regional aggregates include individual countries. Suppressed values remain missing.
+
+## Public services and product tests
+
+| Source | Population and period | Treatment |
+| --- | --- | --- |
+| [Länsstyrelserna gemensamt](https://catalog.lansstyrelsen.se/store/2/resource/39) · CC0 | 15 activities with complete returns across all 21 county administrative boards, 2016–2019 | Pussel sums each stage separately. Decisions may concern cases opened in earlier years. Cases older than two years are part of the closing backlog. |
+| [Vårdbetyg](https://vardbetyg.se/data/vardcentraler.csv) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Primary care clinics with a 2025 survey period | Pussel counts clinics and sums invitations and responses by operator, including unknown operators. Clinics with too few responses for scores still contribute reported counts. Later access metrics are excluded. |
+| [Barnsakert.se (Colombos AB)](https://www.barnsakert.se/data/adac-barnstolstest.json) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Published ADAC child seat tests, 2020–2025 | Pussel counts test records by year, age group and overall grade. ADAC conducted the tests and did not review the independent compilation. Procedures changed in 2025. Zero means no records with that grade among the tested group. |
+
+## Leadership, education and work
+
+- The company figures distinguish listed companies from those with full or partial state ownership. The populations can overlap. Board members can include the chair. Check the year of each publication.
+- Higher education staff can hold multiple roles. Doctoral students can have multiple funding sources. Use the published totals. Language course participation counts a student once per course. Staff counts for schools and preschools use full-time equivalents.
+- The working age boundary changed in 2023 for several labour series. Select a comparable age band and read the source notes. Survey estimates and margins of error have separate selectors. Uncertainty around a percentage uses percentage points.
+- Household saving and debt ratios distinguish households alone from households combined with non-profit institutions serving them.
 
 ## Registers, education and health
 

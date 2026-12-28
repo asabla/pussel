@@ -7,6 +7,7 @@ from decimal import Decimal
 from urllib.parse import quote
 
 import annual_connectivity
+import annual_counts
 import annual_land
 import annual_programmes
 import annual_public
@@ -78,9 +79,21 @@ def grid(raw, spec):
             yield axes, unit, int(year), float(value), None
 
 
-ATTRIBUTION_REQUIRED = {"FK", "Kolada", "Boverket", "Svk", "PTS", "SVA"}
+ATTRIBUTION_REQUIRED = {
+    "FK",
+    "Kolada",
+    "Boverket",
+    "Svk",
+    "PTS",
+    "SVA",
+    "Vardbetyg",
+    "Barnsakert",
+}
 
 READERS = {
+    "Lansstyrelserna": annual_counts.county_cases,
+    "Vardbetyg": annual_counts.patient_survey,
+    "Barnsakert": annual_counts.seat_tests,
     "SVA": annual_land.marine_examinations,
     "PTS": annual_connectivity.networks,
     "PRO": annual_connectivity.participation,

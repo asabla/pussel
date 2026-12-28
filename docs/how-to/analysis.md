@@ -4,10 +4,40 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much does Sweden invest abroad? | [Investment by country](#compare-investment-between-sweden-and-germany) |
+| What do these counts represent? | [Primary care, child seats and casework](#check-what-a-count-represents) · [Study and work](#compare-study-and-work) |
 | What pressures affect the environment? | [Household footprints](#compare-emissions-from-household-spending) · [Marine wildlife](#check-animal-monitoring-records) · [Industrial water](#compare-industrial-water-use-and-employment) |
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare investment between Sweden and Germany
+
+1. Run [DiscoverInvestment](../../examples/DiscoverInvestment.graphql). Search for `direktinvesteringar Tyskland` under `directInvestment`. The two matching positions have opposite directions.
+2. Copy the two selectors into `sweden.compare` or run [CompareInvestment](../../examples/CompareInvestment.graphql). Read the columns from Sweden’s perspective. Outward means Swedish direct investment in Germany. Inward means German direct investment in Sweden.
+3. To explore another partner, inspect `investmentByCountry.classifications(dimension: "Country")` and change the country in both selectors.
+
+| Year | Outward position, billion SEK | Inward position, billion SEK |
+| --- | ---: | ---: |
+| 2021 | 102 | 351 |
+| 2024 | 222 | 311 |
+| 2025 | 211 | 378 |
+
+To measure investment activity during a year, select `Net transactions` and check the new unit, million SEK. A change in the position can also reflect valuation and exchange rate movements. The [external accounts reference](../reference/coverage.md#external-accounts-and-direct-investment) explains the country and instrument totals.
+
+## Check what a count represents
+
+Run [ParticipationAndSafety](../../examples/ParticipationAndSafety.graphql) and inspect each source.
+
+- At 1,198 primary care clinics with 2025 survey data, 108,646 responses to 241,941 invitations give a combined response rate of **44.9%**. Divide the totals to give each invitation equal weight.
+- Of 37 child seat test records in 2025, 15 received the grade good and three received poor. Other grades are available under `productSafety.seatRatings`. The selection cannot establish the safety of seats on Swedish roads.
+- The county administrative boards decided 18,119 nature protection cases in 2019. They had 2,612 cases open at year-end. These counts refer to different parts of the workload. The same query for 2025 returns `NO_OBSERVATION`.
+
+## Compare study and work
+
+Run [StudyAndWork](../../examples/StudyAndWork.graphql) to compare doctoral awards, vocational qualifications, pay and leadership. In 2025 women received 1,549 doctorates and men received 1,489. The number of professors measures the current workforce. These totals cannot tell you what fraction of the graduates later became professors.
+
+Use `work.sectorSalaries` to compare medians within a sector. Choose `sectorPayRatios` for the published standardised and unadjusted ratios. The median for all women divided by the median for all men answers a different question.
 
 ## Compare vaccination coverage by household income
 

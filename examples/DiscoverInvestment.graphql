@@ -1,0 +1,22 @@
+query DiscoverInvestment {
+  discover(topic: "directInvestment", search: "direktinvesteringar Tyskland") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(filters: [
+          { dimension: "Country", value: "Germany" }
+          { dimension: "Statistic", value: "Position" }
+        ]) {
+          edges {
+            node {
+              selector
+              latest { year value unit source { publisher portalUri } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

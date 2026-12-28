@@ -538,6 +538,20 @@ type Reading {
 }
 
 type Sweden {
+  """Adult learning, language courses, vocational programmes and non-formal education."""
+  adultEducation: SwedishAdultEducation!
+  """Research degrees, doctoral funding and academic staff."""
+  higherEducation: SwedishHigherEducation!
+  """Representation in business, government agencies, parliament and the cabinet."""
+  leadership: SwedishLeadership!
+  """Cross-border ownership, investment flows and returns by country, industry and direction."""
+  directInvestment: SwedishDirectInvestment!
+  """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
+  externalAccounts: SwedishExternalAccounts!
+  """Participation in patient surveys at primary care clinics."""
+  primaryCare: SwedishPrimaryCare!
+  """Independent product tests by year, product group and overall grade."""
+  productSafety: SwedishProductSafety!
   """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
   courtPerformance: SwedishCourtPerformance!
   """Care during pregnancy, birth injuries and infant survival."""
@@ -1022,6 +1036,46 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Mean agreed weekly hours of employed people aged 20–74."""
+  weeklyHours(year: Int!): AgreedWeeklyHours
+  """Median monthly pay in SEK across sectors."""
+  payDistribution(year: Int!): SectorMedianPay
+  """Mean contracted weekly hours for employed men aged 20–74."""
+  agreedHoursMen: StatisticalSeries!
+  """Mean contracted weekly hours for employed women aged 20–74."""
+  agreedHoursWomen: StatisticalSeries!
+  """Median monthly pay for men in SEK across sectors."""
+  medianPayMen: StatisticalSeries!
+  """Median monthly pay for women in SEK across sectors."""
+  medianPayWomen: StatisticalSeries!
+  """Part-time employees who want and can take more hours, by age and sex. Counts in thousands and shares in percent. The upper age boundary changed in 2023."""
+  underemploymentByAge: Measure!
+  """Part-time employees who want and can take more hours, by education and duration. Counts in thousands and shares in percent."""
+  underemploymentDuration: Measure!
+  """Unemployed people in thousands by duration, education and sex. Margins of error are separate from estimates."""
+  joblessDuration: Measure!
+  """People working part time by reason and sex. Counts in thousands. Distinguish the distribution of reasons from the sex distribution within each reason."""
+  partTimeReasons: Measure!
+  """Mean actual and agreed weekly hours for employed people by household type, presence of children under seven and sex."""
+  householdWorkHours: Measure!
+  """Percent of employed parents reporting full-time or part-time work, by number of children at home and age of the youngest. The upper age limit changed in 2023."""
+  parentWorkPatterns: Measure!
+  """Employed people by agreed weekly hours and age. Counts in thousands and shares in percent. The upper age limit changed in 2023."""
+  weeklyHourBands: Measure!
+  """Mean agreed weekly working hours of employed people aged 20–74 by age and sex. The age boundary between older groups changed in 2023."""
+  contractedHours: Measure!
+  """Fixed-term employees by contract type and sex. Counts in thousands, shares in percent. Distribution by contract and sex distribution use different denominators."""
+  temporaryContracts: Measure!
+  """Employees and self-employed people by age and sex. Self-employment includes contributing family workers. Counts in thousands and distribution in percent."""
+  employmentStatus: Measure!
+  """Zero indicates identical occupational distributions for women and men. At 100 there is no overlap. The upper working age boundary changed in 2023."""
+  occupationalSegregation: Measure!
+  """Employment in thousands and percentage distribution by the proportion of women in an occupation. Classification changed in 2019 and 2022."""
+  occupationalBalance: Measure!
+  """Monthly pay in SEK by sex and sector. Percentile ratios are dimensionless. Margins of error accompany the estimated pay levels."""
+  sectorSalaries: Measure!
+  """Women’s pay as a percentage of men’s pay, before or after standardisation. Standardisation accounts for differences including occupation, age, education and hours."""
+  sectorPayRatios: Measure!
   """Employment and registered unemployment by age."""
   jobs(year: Int!): JobIndicators
   """Registered unemployed as a share of the labour force aged 18–24, percent."""
@@ -1116,6 +1170,18 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Preschool staff in full-time equivalents across all training categories."""
+  preschoolStaff(year: Int!): PreschoolStaffing
+  """Men employed in preschool in full-time equivalents."""
+  menPreschoolStaff: StatisticalSeries!
+  """Women employed in preschool in full-time equivalents."""
+  womenPreschoolStaff: StatisticalSeries!
+  """Population aged 25–64 by level of education, age, birthplace and sex. Counts are in thousands."""
+  educationByBirthRegion: Measure!
+  """Full-time equivalents and sex distribution by school stage and role. Staff with a teaching degree are a subset."""
+  schoolWorkforce: Measure!
+  """Full-time equivalents and sex distribution by staff education."""
+  preschoolWorkforce: Measure!
   """Shares in percent for three different cohorts. These figures cannot trace individual pupils."""
   progression(year: Int!): SchoolProgressionRates
   """Percent graduating from upper secondary school within four years."""
@@ -1263,6 +1329,20 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Adult learning, language courses, vocational programmes and non-formal education."""
+  adultEducation: SwedishAdultEducationYear!
+  """Research degrees, doctoral funding and academic staff."""
+  higherEducation: SwedishHigherEducationYear!
+  """Representation in business, government agencies, parliament and the cabinet."""
+  leadership: SwedishLeadershipYear!
+  """Cross-border ownership, investment flows and returns by country, industry and direction."""
+  directInvestment: SwedishDirectInvestmentYear!
+  """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
+  externalAccounts: SwedishExternalAccountsYear!
+  """Participation in patient surveys at primary care clinics."""
+  primaryCare: SwedishPrimaryCareYear!
+  """Independent product tests by year, product group and overall grade."""
+  productSafety: SwedishProductSafetyYear!
   """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
   courtPerformance: SwedishCourtPerformanceYear!
   """Care during pregnancy, birth injuries and infant survival."""
@@ -1509,6 +1589,14 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Mean contracted weekly hours for employed men aged 20–74."""
+  agreedHoursMen: Reading!
+  """Mean contracted weekly hours for employed women aged 20–74."""
+  agreedHoursWomen: Reading!
+  """Median monthly pay for men in SEK across sectors."""
+  medianPayMen: Reading!
+  """Median monthly pay for women in SEK across sectors."""
+  medianPayWomen: Reading!
   """Registered unemployed as a share of the labour force aged 18–24, percent."""
   registeredYouthUnemployment: Reading!
   """Share of residents aged 20–24 in employment, percent."""
@@ -1549,6 +1637,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Men employed in preschool in full-time equivalents."""
+  menPreschoolStaff: Reading!
+  """Women employed in preschool in full-time equivalents."""
+  womenPreschoolStaff: Reading!
   """Percent graduating from upper secondary school within four years."""
   fourYearGraduation: Reading!
   """Percent eligible for upper secondary school."""
@@ -1658,6 +1750,20 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Adult learning, language courses, vocational programmes and non-formal education."""
+  adultEducation: SwedishAdultEducationSelection
+  """Research degrees, doctoral funding and academic staff."""
+  higherEducation: SwedishHigherEducationSelection
+  """Representation in business, government agencies, parliament and the cabinet."""
+  leadership: SwedishLeadershipSelection
+  """Cross-border ownership, investment flows and returns by country, industry and direction."""
+  directInvestment: SwedishDirectInvestmentSelection
+  """Transactions between Sweden and the rest of the world and the value of external assets and liabilities."""
+  externalAccounts: SwedishExternalAccountsSelection
+  """Participation in patient surveys at primary care clinics."""
+  primaryCare: SwedishPrimaryCareSelection
+  """Independent product tests by year, product group and overall grade."""
+  productSafety: SwedishProductSafetySelection
   """Time to decisions in courts and tribunals and the use of fast-track proceedings."""
   courtPerformance: SwedishCourtPerformanceSelection
   """Care during pregnancy, birth injuries and infant survival."""
@@ -1771,6 +1877,86 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """All recorded child seat tests, including seats sold with different bases."""
+  SEATS_TESTED
+  """Tests with an overall grade of good. Excludes very good."""
+  SEATS_GRADED_GOOD
+  """Tests with an overall grade of poor."""
+  SEATS_GRADED_POOR
+  """Clinics with a reported patient survey period."""
+  SURVEYED_CLINICS
+  """Total invitations across clinics reporting a survey period."""
+  PATIENT_INVITATIONS
+  """Total responses across surveyed primary care clinics."""
+  PATIENT_RESPONSES
+  """Cases received for nature protection permits and supervision during the year."""
+  NATURE_CASES_RECEIVED
+  """Nature protection permit and supervision cases decided during the year."""
+  NATURE_CASES_DECIDED
+  """Nature protection permit and supervision cases still open at year-end."""
+  NATURE_CASES_PENDING
+  """Current account balance in billion SEK."""
+  CURRENT_ACCOUNT_BALANCE
+  """Net trade in goods and services in billion SEK."""
+  GOODS_AND_SERVICES_BALANCE
+  """Net financial transactions in billion SEK."""
+  FINANCIAL_ACCOUNT_BALANCE
+  """Swedish assets abroad at year-end in billion SEK."""
+  EXTERNAL_ASSETS
+  """Swedish liabilities to non-residents at year-end in billion SEK."""
+  EXTERNAL_LIABILITIES
+  """Net external position at year-end in billion SEK."""
+  NET_EXTERNAL_POSITION
+  """Total outward direct investment position in billion SEK."""
+  OUTWARD_INVESTMENT
+  """Total inward direct investment position in billion SEK."""
+  INWARD_INVESTMENT
+  """Women as a percentage of board chairs in listed companies."""
+  WOMEN_CHAIRING_BOARDS
+  """Women as a percentage of board members in listed companies."""
+  WOMEN_ON_BOARDS
+  """Women as a percentage of chief executives in listed companies."""
+  WOMEN_CHIEF_EXECUTIVES
+  """Number of women heading government agencies."""
+  FEMALE_AGENCY_HEADS
+  """Number of men heading government agencies."""
+  MALE_AGENCY_HEADS
+  """New enterprises classified as led by women across industries."""
+  WOMEN_LED_STARTUPS
+  """New enterprises classified as led by men across industries."""
+  MEN_LED_STARTUPS
+  """Doctorates awarded to women across research fields."""
+  DOCTORATES_WOMEN
+  """Doctorates awarded to men across research fields."""
+  DOCTORATES_MEN
+  """Women employed as professors at higher education institutions."""
+  WOMEN_PROFESSORS
+  """Men employed as professors at higher education institutions."""
+  MEN_PROFESSORS
+  """Women participating in Swedish for immigrants courses, counted by course."""
+  WOMEN_LEARNING_SWEDISH
+  """Men participating in Swedish for immigrants courses, counted by course."""
+  MEN_LEARNING_SWEDISH
+  """Women graduating from higher vocational education."""
+  WOMEN_VOCATIONAL_GRADUATES
+  """Men graduating from higher vocational education."""
+  MEN_VOCATIONAL_GRADUATES
+  """Women employed in preschool in full-time equivalents."""
+  WOMEN_PRESCHOOL_STAFF
+  """Men employed in preschool in full-time equivalents."""
+  MEN_PRESCHOOL_STAFF
+  """Household net saving rate in percent."""
+  NET_SAVING_RATE
+  """Household net saving rate excluding pension reserves in percent."""
+  SAVING_EXCLUDING_PENSIONS
+  """Median monthly pay for women in SEK across sectors."""
+  MEDIAN_PAY_WOMEN
+  """Median monthly pay for men in SEK across sectors."""
+  MEDIAN_PAY_MEN
+  """Mean contracted weekly hours for employed women aged 20–74."""
+  AGREED_HOURS_WOMEN
+  """Mean contracted weekly hours for employed men aged 20–74."""
+  AGREED_HOURS_MEN
   """Percent enrolled on 15 October in the year children turn three."""
   PRESCHOOL_ENTRY
   """Percent eligible for upper secondary school."""
@@ -6260,6 +6446,34 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Part-time employees who want and can take more hours, by age and sex. Counts in thousands and shares in percent. The upper age boundary changed in 2023."""
+  underemploymentByAge: UnderemploymentByAgeChoices
+  """Part-time employees who want and can take more hours, by education and duration. Counts in thousands and shares in percent."""
+  underemploymentDuration: UnderemploymentDurationChoices
+  """Unemployed people in thousands by duration, education and sex. Margins of error are separate from estimates."""
+  joblessDuration: JoblessDurationChoices
+  """People working part time by reason and sex. Counts in thousands. Distinguish the distribution of reasons from the sex distribution within each reason."""
+  partTimeReasons: PartTimeReasonsChoices
+  """Mean actual and agreed weekly hours for employed people by household type, presence of children under seven and sex."""
+  householdWorkHours: HouseholdWorkHoursChoices
+  """Percent of employed parents reporting full-time or part-time work, by number of children at home and age of the youngest. The upper age limit changed in 2023."""
+  parentWorkPatterns: ParentWorkPatternsChoices
+  """Employed people by agreed weekly hours and age. Counts in thousands and shares in percent. The upper age limit changed in 2023."""
+  weeklyHourBands: WeeklyHourBandsChoices
+  """Mean agreed weekly working hours of employed people aged 20–74 by age and sex. The age boundary between older groups changed in 2023."""
+  contractedHours: ContractedHoursChoices
+  """Fixed-term employees by contract type and sex. Counts in thousands, shares in percent. Distribution by contract and sex distribution use different denominators."""
+  temporaryContracts: TemporaryContractsChoices
+  """Employees and self-employed people by age and sex. Self-employment includes contributing family workers. Counts in thousands and distribution in percent."""
+  employmentStatus: EmploymentStatusChoices
+  """Zero indicates identical occupational distributions for women and men. At 100 there is no overlap. The upper working age boundary changed in 2023."""
+  occupationalSegregation: OccupationalSegregationChoices
+  """Employment in thousands and percentage distribution by the proportion of women in an occupation. Classification changed in 2019 and 2022."""
+  occupationalBalance: OccupationalBalanceChoices
+  """Monthly pay in SEK by sex and sector. Percentile ratios are dimensionless. Margins of error accompany the estimated pay levels."""
+  sectorSalaries: SectorSalariesChoices
+  """Women’s pay as a percentage of men’s pay, before or after standardisation. Standardisation accounts for differences including occupation, age, education and hours."""
+  sectorPayRatios: SectorPayRatiosChoices
   """Registered unemployed people relative to the labour force or the entire population in each age band. Long-term cases are a subset."""
   registeredUnemployment: RegisteredUnemploymentChoices
   """Share of residents in each age band who are employed. Bands overlap."""
@@ -6508,6 +6722,12 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Population aged 25–64 by level of education, age, birthplace and sex. Counts are in thousands."""
+  educationByBirthRegion: EducationByBirthRegionChoices
+  """Full-time equivalents and sex distribution by school stage and role. Staff with a teaching degree are a subset."""
+  schoolWorkforce: SchoolWorkforceChoices
+  """Full-time equivalents and sex distribution by staff education."""
+  preschoolWorkforce: PreschoolWorkforceChoices
   """Percent enrolled in preschool on 15 October in the year children turn three, eligible for upper secondary school or graduating within four years. Each stage has its own cohort."""
   schoolProgression: SchoolProgressionChoices
   """Mean grade points on national tests by year group, subject, school sector and sex. Missing test years remain blank."""
@@ -9820,6 +10040,16 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Published counts of new enterprises across all industries. Figures exclude unknown sex."""
+  startups(year: Int!): NewEnterprisesBySex
+  """New enterprises classified as led by men across industries."""
+  menLedStartups: StatisticalSeries!
+  """New enterprises classified as led by women across industries."""
+  womenLedStartups: StatisticalSeries!
+  """Counts and sex distribution by industry and national background of the entrepreneur. Unknown sex and background can affect coverage."""
+  founderBackground: Measure!
+  """Counts of new enterprises and sex distribution by industry. Some enterprises lack information on the sex of the entrepreneur."""
+  newEnterpriseLeadership: Measure!
   """Enterprise structure and performance across covered industries."""
   enterprises(year: Int!): EnterpriseActivity
   """Net turnover in covered industries, millions of kronor."""
@@ -9839,6 +10069,10 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """New enterprises classified as led by men across industries."""
+  menLedStartups: Reading!
+  """New enterprises classified as led by women across industries."""
+  womenLedStartups: Reading!
   """Net turnover in covered industries, millions of kronor."""
   businessTurnover: Reading!
   """Enterprises in the covered business economy, all size classes."""
@@ -9846,6 +10080,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Counts and sex distribution by industry and national background of the entrepreneur. Unknown sex and background can affect coverage."""
+  founderBackground: FounderBackgroundChoices
+  """Counts of new enterprises and sex distribution by industry. Some enterprises lack information on the sex of the entrepreneur."""
+  newEnterpriseLeadership: NewEnterpriseLeadershipChoices
   """Income and costs of activity units in millions of kronor. Industry totals exclude financial services, public administration, households and extraterritorial bodies. Industry levels overlap."""
   industryCosts: IndustryCostsChoices
   """Activity units, full-time equivalents, output, costs and margins by industry. Enterprises may have several activity units. Industry totals exclude financial services, public administration, households and extraterritorial bodies. Industry levels overlap."""
@@ -10562,6 +10800,14 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Households alone, in percent. Compare saving rates on the same pension basis."""
+  saving(year: Int!): HouseholdSaving
+  """Household net saving rate excluding pension reserves in percent."""
+  savingExcludingPensions: StatisticalSeries!
+  """Household net saving rate in percent."""
+  netSavingRate: StatisticalSeries!
+  """Annual rates and ratios in percent. Choose households alone or households together with non-profit institutions serving them. Pension reserve treatment differs by measure."""
+  householdRatios: Measure!
   """Household spending in current prices."""
   consumption(year: Int!): HouseholdConsumption
   """Disposable income and the distribution of economic resources."""
@@ -10593,6 +10839,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Household net saving rate excluding pension reserves in percent."""
+  savingExcludingPensions: Reading!
+  """Household net saving rate in percent."""
+  netSavingRate: Reading!
   """Household consumption of food and non-alcoholic drinks at current prices, millions of kronor."""
   foodSpending: Reading!
   """Total household consumption at current prices, millions of kronor."""
@@ -10606,6 +10856,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Annual rates and ratios in percent. Choose households alone or households together with non-profit institutions serving them. Pension reserve treatment differs by measure."""
+  householdRatios: HouseholdRatiosChoices
   """Expenditure, price changes and volume changes by purpose. Choose one level of detail. Chain-linked volumes may be non-additive."""
   householdSpending: HouseholdSpendingChoices
   """Income levels and shares by household type, age and housing tenure. Equivalised disposable income at constant prices. Income thresholds are relative to the median. Choose one treatment of capital gains."""
@@ -10795,6 +11047,16 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Nature protection permits and supervision across all 21 county administrative boards."""
+  environmentalCases(year: Int!): NatureProtectionCases
+  """Nature protection permit and supervision cases still open at year-end."""
+  natureCasesPending: StatisticalSeries!
+  """Nature protection permit and supervision cases decided during the year."""
+  natureCasesDecided: StatisticalSeries!
+  """Cases received for nature protection permits and supervision during the year."""
+  natureCasesReceived: StatisticalSeries!
+  """National sums for 15 activities with complete counts from all 21 boards in 2016–2019. Backlogs are stocks. Cases open over two years are part of the closing backlog."""
+  administrativeCases: Measure!
   """Agency survey totals for respondents supplying all three counts in the year."""
   purchasing(year: Int!): AgencyPurchasing
   """Electronic orders reported by the participating agencies."""
@@ -10808,6 +11070,12 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Nature protection permit and supervision cases still open at year-end."""
+  natureCasesPending: Reading!
+  """Nature protection permit and supervision cases decided during the year."""
+  natureCasesDecided: Reading!
+  """Cases received for nature protection permits and supervision during the year."""
+  natureCasesReceived: Reading!
   """Electronic orders reported by the participating agencies."""
   electronicOrders: Reading!
   """Electronic supplier invoices reported by the participating agencies."""
@@ -10817,6 +11085,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """National sums for 15 activities with complete counts from all 21 boards in 2016–2019. Backlogs are stocks. Cases open over two years are part of the closing backlog."""
+  administrativeCases: AdministrativeCasesChoices
   """Invoices and electronic orders among agencies supplying all three counts. Compare respondent counts before comparing years. One inconsistent invoice pair is retained in 2025."""
   electronicPurchasing: ElectronicPurchasingChoices
 }
@@ -12991,5 +13261,773 @@ type HomeHelpCoverage {
   """Women aged 65 and older receiving home help in ordinary housing in percent."""
   women: AnnualFact!
   """Men aged 65 and older receiving home help in ordinary housing in percent."""
+  men: AnnualFact!
+}
+
+type SwedishProductSafety {
+  """Published child seat tests by year. Procedures changed in 2025. Counts describe the tested selection."""
+  childSeats(year: Int!): ChildSeatTests
+  """Tests with an overall grade of poor."""
+  seatsGradedPoor: StatisticalSeries!
+  """Tests with an overall grade of good. Excludes very good."""
+  seatsGradedGood: StatisticalSeries!
+  """All recorded child seat tests, including seats sold with different bases."""
+  seatsTested: StatisticalSeries!
+  """Test records by test year, age group and overall grade. The tested selection does not represent sales or crash outcomes in Sweden. Procedures changed in 2025."""
+  seatRatings: Measure!
+}
+
+type SwedishProductSafetyYear {
+  """Tests with an overall grade of poor."""
+  seatsGradedPoor: Reading!
+  """Tests with an overall grade of good. Excludes very good."""
+  seatsGradedGood: Reading!
+  """All recorded child seat tests, including seats sold with different bases."""
+  seatsTested: Reading!
+}
+
+input SwedishProductSafetySelection {
+  """Test records by test year, age group and overall grade. The tested selection does not represent sales or crash outcomes in Sweden. Procedures changed in 2025."""
+  seatRatings: SeatRatingsChoices
+}
+
+type SwedishPrimaryCare {
+  """Clinic and participation counts from the primary care patient survey. Includes clinics with too few responses for scores."""
+  survey(year: Int!): PrimaryCareParticipation
+  """Total responses across surveyed primary care clinics."""
+  patientResponses: StatisticalSeries!
+  """Total invitations across clinics reporting a survey period."""
+  patientInvitations: StatisticalSeries!
+  """Clinics with a reported patient survey period."""
+  surveyedClinics: StatisticalSeries!
+  """Clinics with a reported survey period, invitations and responses by operator. Includes clinics with too few responses for scores. No clinic ratings are averaged."""
+  surveyParticipation: Measure!
+}
+
+type SwedishPrimaryCareYear {
+  """Total responses across surveyed primary care clinics."""
+  patientResponses: Reading!
+  """Total invitations across clinics reporting a survey period."""
+  patientInvitations: Reading!
+  """Clinics with a reported patient survey period."""
+  surveyedClinics: Reading!
+}
+
+input SwedishPrimaryCareSelection {
+  """Clinics with a reported survey period, invitations and responses by operator. Includes clinics with too few responses for scores. No clinic ratings are averaged."""
+  surveyParticipation: SurveyParticipationChoices
+}
+
+type SwedishExternalAccounts {
+  """Year-end stocks in billion SEK. Net is the published difference between assets and liabilities."""
+  position(year: Int!): InternationalPosition
+  """Net annual balances in billion SEK. Goods and services form part of the current account."""
+  balances(year: Int!): InternationalBalances
+  """Net external position at year-end in billion SEK."""
+  netExternalPosition: StatisticalSeries!
+  """Swedish liabilities to non-residents at year-end in billion SEK."""
+  externalLiabilities: StatisticalSeries!
+  """Swedish assets abroad at year-end in billion SEK."""
+  externalAssets: StatisticalSeries!
+  """Net financial transactions in billion SEK."""
+  financialAccountBalance: StatisticalSeries!
+  """Net trade in goods and services in billion SEK."""
+  goodsAndServicesBalance: StatisticalSeries!
+  """Current account balance in billion SEK."""
+  currentAccountBalance: StatisticalSeries!
+  """Year-end positions in billion SEK by currency and instrument. Select a consistent basis for direct investment valuation. Source coverage changed in 2019."""
+  positionsByCurrency: Measure!
+  """Year-end positions in billion SEK. Some portfolio and reserve data sources changed in 2019. Sectors and instruments include overlapping totals."""
+  externalPositions: Measure!
+  """Net transactions in billion SEK by currency of denomination and security. Swedish and foreign securities include nested issuer categories."""
+  portfolioFlows: Measure!
+  """Annual financial transactions in billion SEK by direction and instrument. Net and gross directions are separate series."""
+  financialFlows: Measure!
+  """Annual net balances in billion SEK. Each account contains its components. Errors and omissions record the statistical discrepancy."""
+  balanceOfPayments: Measure!
+}
+
+type SwedishExternalAccountsYear {
+  """Net external position at year-end in billion SEK."""
+  netExternalPosition: Reading!
+  """Swedish liabilities to non-residents at year-end in billion SEK."""
+  externalLiabilities: Reading!
+  """Swedish assets abroad at year-end in billion SEK."""
+  externalAssets: Reading!
+  """Net financial transactions in billion SEK."""
+  financialAccountBalance: Reading!
+  """Net trade in goods and services in billion SEK."""
+  goodsAndServicesBalance: Reading!
+  """Current account balance in billion SEK."""
+  currentAccountBalance: Reading!
+}
+
+input SwedishExternalAccountsSelection {
+  """Year-end positions in billion SEK by currency and instrument. Select a consistent basis for direct investment valuation. Source coverage changed in 2019."""
+  positionsByCurrency: PositionsByCurrencyChoices
+  """Year-end positions in billion SEK. Some portfolio and reserve data sources changed in 2019. Sectors and instruments include overlapping totals."""
+  externalPositions: ExternalPositionsChoices
+  """Net transactions in billion SEK by currency of denomination and security. Swedish and foreign securities include nested issuer categories."""
+  portfolioFlows: PortfolioFlowsChoices
+  """Annual financial transactions in billion SEK by direction and instrument. Net and gross directions are separate series."""
+  financialFlows: FinancialFlowsChoices
+  """Annual net balances in billion SEK. Each account contains its components. Errors and omissions record the statistical discrepancy."""
+  balanceOfPayments: BalanceOfPaymentsChoices
+}
+
+type SwedishDirectInvestment {
+  """Direct investment positions across partner economies in billion SEK."""
+  stocks(year: Int!): DirectInvestmentStocks
+  """Total inward direct investment position in billion SEK."""
+  inwardInvestment: StatisticalSeries!
+  """Total outward direct investment position in billion SEK."""
+  outwardInvestment: StatisticalSeries!
+  """Foreign direct investment in Sweden in billion SEK by country of the controlling owner. The immediate investor can be in a different country."""
+  controllingOwners: Measure!
+  """Positions by instrument and direction in billion SEK. Claims, liabilities and equity are distinct from the published total."""
+  investmentComponents: Measure!
+  """Positions and returns in billion SEK, net transactions in million SEK. Compare the same direction and statistic. Industry totals include their component industries."""
+  investmentByIndustry: Measure!
+  """Positions and returns in billion SEK, net transactions in million SEK. Compare the same direction and statistic. Countries and regional aggregates overlap. Confidential cells may be missing."""
+  investmentByCountry: Measure!
+}
+
+type SwedishDirectInvestmentYear {
+  """Total inward direct investment position in billion SEK."""
+  inwardInvestment: Reading!
+  """Total outward direct investment position in billion SEK."""
+  outwardInvestment: Reading!
+}
+
+input SwedishDirectInvestmentSelection {
+  """Foreign direct investment in Sweden in billion SEK by country of the controlling owner. The immediate investor can be in a different country."""
+  controllingOwners: ControllingOwnersChoices
+  """Positions by instrument and direction in billion SEK. Claims, liabilities and equity are distinct from the published total."""
+  investmentComponents: InvestmentComponentsChoices
+  """Positions and returns in billion SEK, net transactions in million SEK. Compare the same direction and statistic. Industry totals include their component industries."""
+  investmentByIndustry: InvestmentByIndustryChoices
+  """Positions and returns in billion SEK, net transactions in million SEK. Compare the same direction and statistic. Countries and regional aggregates overlap. Confidential cells may be missing."""
+  investmentByCountry: InvestmentByCountryChoices
+}
+
+type SwedishLeadership {
+  """Heads of government agencies across all titles."""
+  agencyHeads(year: Int!): GovernmentAgencyHeads
+  """Shares held by women in listed Swedish companies at year-end, in percent."""
+  listedBoards(year: Int!): ListedCompanyBoards
+  """Number of men heading government agencies."""
+  maleAgencyHeads: StatisticalSeries!
+  """Number of women heading government agencies."""
+  femaleAgencyHeads: StatisticalSeries!
+  """Women as a percentage of chief executives in listed companies."""
+  womenChiefExecutives: StatisticalSeries!
+  """Women as a percentage of board members in listed companies."""
+  womenOnBoards: StatisticalSeries!
+  """Women as a percentage of board chairs in listed companies."""
+  womenChairingBoards: StatisticalSeries!
+  """Swedish seats by sex in the published reference years. Changes in treaty rules can alter the number of seats between elections."""
+  europeanParliament: Measure!
+  """Sex distribution in percent by role. Ministers include the prime minister. Check source notes for reference dates."""
+  governmentOffices: Measure!
+  """Numbers and sex distribution of committee chairs by committee. Reference dates vary."""
+  committeeChairs: Measure!
+  """Sex distribution in percent by parliamentary committee in published years. Committee structure has changed over time."""
+  committeeMembers: Measure!
+  """Counts and sex distribution of agency heads by title, including county governors and heads of state higher education institutions."""
+  agencyDirectors: Measure!
+  """Counts and sex distribution by role. Listed companies and firms with full or partial state ownership may overlap. Board members can include the chair."""
+  companyLeaders: Measure!
+}
+
+type SwedishLeadershipYear {
+  """Number of men heading government agencies."""
+  maleAgencyHeads: Reading!
+  """Number of women heading government agencies."""
+  femaleAgencyHeads: Reading!
+  """Women as a percentage of chief executives in listed companies."""
+  womenChiefExecutives: Reading!
+  """Women as a percentage of board members in listed companies."""
+  womenOnBoards: Reading!
+  """Women as a percentage of board chairs in listed companies."""
+  womenChairingBoards: Reading!
+}
+
+input SwedishLeadershipSelection {
+  """Swedish seats by sex in the published reference years. Changes in treaty rules can alter the number of seats between elections."""
+  europeanParliament: EuropeanParliamentChoices
+  """Sex distribution in percent by role. Ministers include the prime minister. Check source notes for reference dates."""
+  governmentOffices: GovernmentOfficesChoices
+  """Numbers and sex distribution of committee chairs by committee. Reference dates vary."""
+  committeeChairs: CommitteeChairsChoices
+  """Sex distribution in percent by parliamentary committee in published years. Committee structure has changed over time."""
+  committeeMembers: CommitteeMembersChoices
+  """Counts and sex distribution of agency heads by title, including county governors and heads of state higher education institutions."""
+  agencyDirectors: AgencyDirectorsChoices
+  """Counts and sex distribution by role. Listed companies and firms with full or partial state ownership may overlap. Board members can include the chair."""
+  companyLeaders: CompanyLeadersChoices
+}
+
+type SwedishHigherEducation {
+  """Professors at universities and university colleges."""
+  professors(year: Int!): UniversityProfessors
+  """Doctorates awarded across research fields. Excludes licentiate degrees."""
+  doctorates(year: Int!): DoctoralAwards
+  """Men employed as professors at higher education institutions."""
+  menProfessors: StatisticalSeries!
+  """Women employed as professors at higher education institutions."""
+  womenProfessors: StatisticalSeries!
+  """Doctorates awarded to men across research fields."""
+  doctoratesMen: StatisticalSeries!
+  """Doctorates awarded to women across research fields."""
+  doctoratesWomen: StatisticalSeries!
+  """Counts of people by employment category and sex. People with multiple roles count once in the published overall total."""
+  academicStaff: Measure!
+  """Doctoral students by source of support and sex. Students can have several funding types. Reporting delays can affect recent years."""
+  doctoralFunding: Measure!
+  """Doctoral and licentiate degrees by field and sex. Field distribution and sex distribution have different denominators."""
+  researchGraduates: Measure!
+}
+
+type SwedishHigherEducationYear {
+  """Men employed as professors at higher education institutions."""
+  menProfessors: Reading!
+  """Women employed as professors at higher education institutions."""
+  womenProfessors: Reading!
+  """Doctorates awarded to men across research fields."""
+  doctoratesMen: Reading!
+  """Doctorates awarded to women across research fields."""
+  doctoratesWomen: Reading!
+}
+
+input SwedishHigherEducationSelection {
+  """Counts of people by employment category and sex. People with multiple roles count once in the published overall total."""
+  academicStaff: AcademicStaffChoices
+  """Doctoral students by source of support and sex. Students can have several funding types. Reporting delays can affect recent years."""
+  doctoralFunding: DoctoralFundingChoices
+  """Doctoral and licentiate degrees by field and sex. Field distribution and sex distribution have different denominators."""
+  researchGraduates: ResearchGraduatesChoices
+}
+
+type SwedishAdultEducation {
+  """Graduates of higher vocational education across all fields."""
+  qualifications(year: Int!): VocationalQualifications
+  """Participation in Swedish for immigrants across all tracks and results. One person can attend several courses."""
+  languageCourses(year: Int!): LanguageCourseParticipation
+  """Men graduating from higher vocational education."""
+  menVocationalGraduates: StatisticalSeries!
+  """Women graduating from higher vocational education."""
+  womenVocationalGraduates: StatisticalSeries!
+  """Men participating in Swedish for immigrants courses, counted by course."""
+  menLearningSwedish: StatisticalSeries!
+  """Women participating in Swedish for immigrants courses, counted by course."""
+  womenLearningSwedish: StatisticalSeries!
+  """Expenditure by institution and cost item in million SEK. Keep current and constant price series separate."""
+  adultEducationCosts: Measure!
+  """Autumn participation by subject, length and course type at folk high schools."""
+  folkCourses: Measure!
+  """Graduates by field and sex. Small counts are subject to stochastic rounding. Entrants and graduates in one year belong to different cohorts."""
+  vocationalGraduates: Measure!
+  """Admitted students who started their programme, by field, birthplace and sex. Privacy rounding can affect small counts."""
+  vocationalEntrants: Measure!
+  """Students in year three of upper secondary school who entered adult education the following autumn, by graduation status and sex."""
+  adultTransitions: Measure!
+  """Course participation in basic or upper secondary adult education by result and sex. Participants can appear in several courses."""
+  adultCourses: Measure!
+  """Course participants by study track, result and sex. A learner may attend more than one course."""
+  languageStudies: Measure!
+}
+
+type SwedishAdultEducationYear {
+  """Men graduating from higher vocational education."""
+  menVocationalGraduates: Reading!
+  """Women graduating from higher vocational education."""
+  womenVocationalGraduates: Reading!
+  """Men participating in Swedish for immigrants courses, counted by course."""
+  menLearningSwedish: Reading!
+  """Women participating in Swedish for immigrants courses, counted by course."""
+  womenLearningSwedish: Reading!
+}
+
+input SwedishAdultEducationSelection {
+  """Expenditure by institution and cost item in million SEK. Keep current and constant price series separate."""
+  adultEducationCosts: AdultEducationCostsChoices
+  """Autumn participation by subject, length and course type at folk high schools."""
+  folkCourses: FolkCoursesChoices
+  """Graduates by field and sex. Small counts are subject to stochastic rounding. Entrants and graduates in one year belong to different cohorts."""
+  vocationalGraduates: VocationalGraduatesChoices
+  """Admitted students who started their programme, by field, birthplace and sex. Privacy rounding can affect small counts."""
+  vocationalEntrants: VocationalEntrantsChoices
+  """Students in year three of upper secondary school who entered adult education the following autumn, by graduation status and sex."""
+  adultTransitions: AdultTransitionsChoices
+  """Course participation in basic or upper secondary adult education by result and sex. Participants can appear in several courses."""
+  adultCourses: AdultCoursesChoices
+  """Course participants by study track, result and sex. A learner may attend more than one course."""
+  languageStudies: LanguageStudiesChoices
+}
+
+"""Choose exact labels from seatRatings.classifications. Omit a choice to browse."""
+input SeatRatingsChoices {
+  group: String
+  grade: String
+}
+
+"""Choose exact labels from surveyParticipation.classifications. Omit a choice to browse."""
+input SurveyParticipationChoices {
+  operator: String
+  statistic: String
+}
+
+"""Choose exact labels from administrativeCases.classifications. Omit a choice to browse."""
+input AdministrativeCasesChoices {
+  activity: String
+  stage: String
+}
+
+"""Choose exact labels from balanceOfPayments.classifications. Omit a choice to browse."""
+input BalanceOfPaymentsChoices {
+  account: String
+}
+
+"""Choose exact labels from financialFlows.classifications. Omit a choice to browse."""
+input FinancialFlowsChoices {
+  direction: String
+  instrument: String
+}
+
+"""Choose exact labels from portfolioFlows.classifications. Omit a choice to browse."""
+input PortfolioFlowsChoices {
+  currency: String
+  security: String
+}
+
+"""Choose exact labels from externalPositions.classifications. Omit a choice to browse."""
+input ExternalPositionsChoices {
+  position: String
+  sector: String
+  instrument: String
+}
+
+"""Choose exact labels from positionsByCurrency.classifications. Omit a choice to browse."""
+input PositionsByCurrencyChoices {
+  valuation: String
+  position: String
+  currency: String
+  instrument: String
+}
+
+"""Choose exact labels from investmentByCountry.classifications. Omit a choice to browse."""
+input InvestmentByCountryChoices {
+  statistic: String
+  direction: String
+  country: String
+}
+
+"""Choose exact labels from investmentByIndustry.classifications. Omit a choice to browse."""
+input InvestmentByIndustryChoices {
+  statistic: String
+  direction: String
+  industry: String
+}
+
+"""Choose exact labels from investmentComponents.classifications. Omit a choice to browse."""
+input InvestmentComponentsChoices {
+  direction: String
+  component: String
+}
+
+"""Choose exact labels from controllingOwners.classifications. Omit a choice to browse."""
+input ControllingOwnersChoices {
+  country: String
+}
+
+"""Choose exact labels from companyLeaders.classifications. Omit a choice to browse."""
+input CompanyLeadersChoices {
+  ownership: String
+  role: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyDirectors.classifications. Omit a choice to browse."""
+input AgencyDirectorsChoices {
+  role: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from committeeMembers.classifications. Omit a choice to browse."""
+input CommitteeMembersChoices {
+  committee: String
+  sex: String
+}
+
+"""Choose exact labels from committeeChairs.classifications. Omit a choice to browse."""
+input CommitteeChairsChoices {
+  committee: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from governmentOffices.classifications. Omit a choice to browse."""
+input GovernmentOfficesChoices {
+  role: String
+  sex: String
+}
+
+"""Choose exact labels from europeanParliament.classifications. Omit a choice to browse."""
+input EuropeanParliamentChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from newEnterpriseLeadership.classifications. Omit a choice to browse."""
+input NewEnterpriseLeadershipChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from founderBackground.classifications. Omit a choice to browse."""
+input FounderBackgroundChoices {
+  industry: String
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from researchGraduates.classifications. Omit a choice to browse."""
+input ResearchGraduatesChoices {
+  degree: String
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from doctoralFunding.classifications. Omit a choice to browse."""
+input DoctoralFundingChoices {
+  funding: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicStaff.classifications. Omit a choice to browse."""
+input AcademicStaffChoices {
+  role: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from languageStudies.classifications. Omit a choice to browse."""
+input LanguageStudiesChoices {
+  course: String
+  outcome: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultCourses.classifications. Omit a choice to browse."""
+input AdultCoursesChoices {
+  courseOutcome: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultTransitions.classifications. Omit a choice to browse."""
+input AdultTransitionsChoices {
+  graduation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalEntrants.classifications. Omit a choice to browse."""
+input VocationalEntrantsChoices {
+  field: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalGraduates.classifications. Omit a choice to browse."""
+input VocationalGraduatesChoices {
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourses.classifications. Omit a choice to browse."""
+input FolkCoursesChoices {
+  subject: String
+  courseType: String
+  sex: String
+}
+
+"""Choose exact labels from adultEducationCosts.classifications. Omit a choice to browse."""
+input AdultEducationCostsChoices {
+  institution: String
+  cost: String
+  prices: String
+}
+
+"""Choose exact labels from preschoolWorkforce.classifications. Omit a choice to browse."""
+input PreschoolWorkforceChoices {
+  training: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolWorkforce.classifications. Omit a choice to browse."""
+input SchoolWorkforceChoices {
+  stage: String
+  role: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from educationByBirthRegion.classifications. Omit a choice to browse."""
+input EducationByBirthRegionChoices {
+  education: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from householdRatios.classifications. Omit a choice to browse."""
+input HouseholdRatiosChoices {
+  sector: String
+  indicator: String
+}
+
+"""Choose exact labels from sectorPayRatios.classifications. Omit a choice to browse."""
+input SectorPayRatiosChoices {
+  sector: String
+  weighting: String
+}
+
+"""Choose exact labels from sectorSalaries.classifications. Omit a choice to browse."""
+input SectorSalariesChoices {
+  sector: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from occupationalBalance.classifications. Omit a choice to browse."""
+input OccupationalBalanceChoices {
+  womenInOccupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from occupationalSegregation.classifications. Omit a choice to browse."""
+input OccupationalSegregationChoices {
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentStatus.classifications. Omit a choice to browse."""
+input EmploymentStatusChoices {
+  arrangement: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from temporaryContracts.classifications. Omit a choice to browse."""
+input TemporaryContractsChoices {
+  contract: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from contractedHours.classifications. Omit a choice to browse."""
+input ContractedHoursChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyHourBands.classifications. Omit a choice to browse."""
+input WeeklyHourBandsChoices {
+  hours: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from parentWorkPatterns.classifications. Omit a choice to browse."""
+input ParentWorkPatternsChoices {
+  pattern: String
+  children: String
+  youngestChild: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from householdWorkHours.classifications. Omit a choice to browse."""
+input HouseholdWorkHoursChoices {
+  sex: String
+  household: String
+  children: String
+  statistic: String
+}
+
+"""Choose exact labels from partTimeReasons.classifications. Omit a choice to browse."""
+input PartTimeReasonsChoices {
+  reason: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from joblessDuration.classifications. Omit a choice to browse."""
+input JoblessDurationChoices {
+  education: String
+  duration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from underemploymentDuration.classifications. Omit a choice to browse."""
+input UnderemploymentDurationChoices {
+  education: String
+  duration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from underemploymentByAge.classifications. Omit a choice to browse."""
+input UnderemploymentByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+type ChildSeatTests {
+  """All recorded child seat tests, including seats sold with different bases."""
+  tested: AnnualFact!
+  """Tests with an overall grade of good. Excludes very good."""
+  good: AnnualFact!
+  """Tests with an overall grade of poor."""
+  poor: AnnualFact!
+}
+
+type PrimaryCareParticipation {
+  """Clinics with a reported patient survey period."""
+  clinics: AnnualFact!
+  """Total invitations across clinics reporting a survey period."""
+  invitations: AnnualFact!
+  """Total responses across surveyed primary care clinics."""
+  responses: AnnualFact!
+}
+
+type NatureProtectionCases {
+  """Cases received for nature protection permits and supervision during the year."""
+  incoming: AnnualFact!
+  """Nature protection permit and supervision cases decided during the year."""
+  decided: AnnualFact!
+  """Nature protection permit and supervision cases still open at year-end."""
+  pending: AnnualFact!
+}
+
+type InternationalBalances {
+  """Current account balance in billion SEK."""
+  current: AnnualFact!
+  """Net trade in goods and services in billion SEK."""
+  trade: AnnualFact!
+  """Net financial transactions in billion SEK."""
+  financial: AnnualFact!
+}
+
+type InternationalPosition {
+  """Swedish assets abroad at year-end in billion SEK."""
+  assets: AnnualFact!
+  """Swedish liabilities to non-residents at year-end in billion SEK."""
+  liabilities: AnnualFact!
+  """Net external position at year-end in billion SEK."""
+  net: AnnualFact!
+}
+
+type DirectInvestmentStocks {
+  """Total outward direct investment position in billion SEK."""
+  outward: AnnualFact!
+  """Total inward direct investment position in billion SEK."""
+  inward: AnnualFact!
+}
+
+type ListedCompanyBoards {
+  """Women as a percentage of board chairs in listed companies."""
+  chairs: AnnualFact!
+  """Women as a percentage of board members in listed companies."""
+  members: AnnualFact!
+  """Women as a percentage of chief executives in listed companies."""
+  executives: AnnualFact!
+}
+
+type GovernmentAgencyHeads {
+  """Number of women heading government agencies."""
+  women: AnnualFact!
+  """Number of men heading government agencies."""
+  men: AnnualFact!
+}
+
+type NewEnterprisesBySex {
+  """New enterprises classified as led by women across industries."""
+  women: AnnualFact!
+  """New enterprises classified as led by men across industries."""
+  men: AnnualFact!
+}
+
+type DoctoralAwards {
+  """Doctorates awarded to women across research fields."""
+  women: AnnualFact!
+  """Doctorates awarded to men across research fields."""
+  men: AnnualFact!
+}
+
+type UniversityProfessors {
+  """Women employed as professors at higher education institutions."""
+  women: AnnualFact!
+  """Men employed as professors at higher education institutions."""
+  men: AnnualFact!
+}
+
+type LanguageCourseParticipation {
+  """Women participating in Swedish for immigrants courses, counted by course."""
+  women: AnnualFact!
+  """Men participating in Swedish for immigrants courses, counted by course."""
+  men: AnnualFact!
+}
+
+type VocationalQualifications {
+  """Women graduating from higher vocational education."""
+  women: AnnualFact!
+  """Men graduating from higher vocational education."""
+  men: AnnualFact!
+}
+
+type PreschoolStaffing {
+  """Women employed in preschool in full-time equivalents."""
+  women: AnnualFact!
+  """Men employed in preschool in full-time equivalents."""
+  men: AnnualFact!
+}
+
+type HouseholdSaving {
+  """Household net saving rate in percent."""
+  net: AnnualFact!
+  """Household net saving rate excluding pension reserves in percent."""
+  excludingPensions: AnnualFact!
+}
+
+type SectorMedianPay {
+  """Median monthly pay for women in SEK across sectors."""
+  women: AnnualFact!
+  """Median monthly pay for men in SEK across sectors."""
+  men: AnnualFact!
+}
+
+type AgreedWeeklyHours {
+  """Mean contracted weekly hours for employed women aged 20–74."""
+  women: AnnualFact!
+  """Mean contracted weekly hours for employed men aged 20–74."""
   men: AnnualFact!
 }

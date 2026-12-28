@@ -161,6 +161,10 @@ def wide_columns(topics):
 
 def write_examples(z):
     for example in (
+        "ParticipationAndSafety",
+        "DiscoverInvestment",
+        "CompareInvestment",
+        "StudyAndWork",
         "NationalOutcomes",
         "DiscoverVaccination",
         "CompareVaccination",
@@ -379,6 +383,13 @@ def main():
             f"""# Pussel • Sweden, retrieved {data["retrieved"]} UTC
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
+Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use CompareInvestment.graphql for a bilateral comparison. Country aggregates overlap individual countries.
+Primary care survey counts are based on clinics with a published 2025 survey period.
+Child seat grades describe the tested selection only. The test procedure changed in 2025.
+County administrative cases cover 15 activities with complete national data in 2016–2019.
+Counts derived by Pussel from Vårdbetyg and Barnsakert.se (Colombos AB), under
+https://creativecommons.org/licenses/by/4.0/ . ADAC conducted the tests. See sources.csv for attribution.
 Student loan balances and annual assessments refer to 1 January. Amounts assessed differ from payments.
 CompareVaccination.graphql holds vaccine and sex fixed across household income quintiles.
 Vaccinations abroad and some local doses are missing from the register. Compare within each programme.

@@ -327,11 +327,58 @@ def grid_cells(layout, raw):
                 )
 
 
+def county_cells(layout, raw):
+    rows = list(csv.reader(io.StringIO(raw.decode("latin1")), delimiter=";"))
+    header = rows.pop(0)
+    for area in layout["areas"]:
+        for year in layout["years"]:
+            activity = [r for r in rows if r[2] == area and int(r[1]) == year]
+            assert len(activity) == len({r[0] for r in activity}) == 21
+            for field in layout["stages"]:
+                col = header.index(field)
+                yield (area, field), year, sum(int(r[col]) for r in activity)
+
+
+def patient_cells(layout, raw):
+    clinics = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    year = layout["year"]
+    surveyed = [r for r in clinics if r["measurement_period"] == str(year)]
+    assert len({r["hsa_id"] for r in surveyed}) == len(surveyed)
+    for group in ["all", *layout["operators"]]:
+        rows = [r for r in surveyed if group == "all" or r["huvudman"] == group]
+        if rows:
+            yield (group, "clinics"), year, len(rows)
+            for column in ("invited", "answered"):
+                yield (group, column), year, sum(int(r[column]) for r in rows)
+
+
+def seat_cells(layout, raw):
+    products = json.loads(raw)["products"]
+    for year in {int(p["testDate"][:4]) for p in products}:
+        tests = [p for p in products if p["testDate"].startswith(str(year))]
+        for group in ["all", *layout["groups"]]:
+            rows = [p for p in tests if group == "all" or p["ageGroup"] == group]
+            if rows:
+                yield (group, "all"), year, len(rows)
+                for grade in layout["grades"]:
+                    yield (
+                        (group, grade),
+                        year,
+                        sum(p["descriptor"] == grade for p in rows),
+                    )
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
-    if plan["provider"] == "SVA":
-        yield from examination_counts(layout, raw)
+    counts = {
+        "Lansstyrelserna": county_cells,
+        "Vardbetyg": patient_cells,
+        "Barnsakert": seat_cells,
+        "SVA": examination_counts,
+    }
+    if plan["provider"] in counts:
+        yield from counts[plan["provider"]](layout, raw)
     elif plan["provider"] == "Kolada":
         yield from kolada_cells(layout, raw)
     elif plan["provider"] == "PTS":

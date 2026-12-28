@@ -372,10 +372,12 @@
     "owner": "work",
     "key": "earnings",
     "name": "Pay and occupations",
-    "description": "Pay comparisons by occupation and weighting.",
+    "description": "Pay comparisons by occupation, sector, percentile and weighting.",
     "measures": [
       "relativePay",
-      "salaryDistribution"
+      "salaryDistribution",
+      "sectorPayRatios",
+      "sectorSalaries"
     ],
     "related": [
       "skills",
@@ -383,7 +385,10 @@
     ],
     "paths": [
       "sweden.labourMarket.relativePay",
-      "sweden.labourMarket.salary"
+      "sweden.labourMarket.salary",
+      "sweden.work.payDistribution",
+      "sweden.work.sectorPayRatios",
+      "sweden.work.sectorSalaries"
     ]
   },
   {
@@ -412,14 +417,16 @@
     "name": "Educational attainment",
     "description": "Qualifications by population and age.",
     "measures": [
-      "attainment"
+      "attainment",
+      "educationByBirthRegion"
     ],
     "related": [
       "studySupport",
       "research"
     ],
     "paths": [
-      "sweden.education.learning.tertiaryEducationShare"
+      "sweden.education.learning.tertiaryEducationShare",
+      "sweden.education.educationByBirthRegion"
     ]
   },
   {
@@ -3321,6 +3328,406 @@
     "paths": [
       "sweden.socialAssistance.dependencyCare",
       "sweden.socialAssistance.disabilityServices"
+    ]
+  },
+  {
+    "owner": "productSafety",
+    "key": "childRestraints",
+    "name": "Child seat tests",
+    "description": "How many child car seats received each grade among the products tested.",
+    "measures": [
+      "seatRatings"
+    ],
+    "related": [
+      "trafficInjuries",
+      "injuryCare"
+    ],
+    "paths": [
+      "sweden.productSafety.childSeats",
+      "sweden.productSafety.seatRatings"
+    ]
+  },
+  {
+    "owner": "primaryCare",
+    "key": "clinicParticipation",
+    "name": "Primary care survey participation",
+    "description": "The number of clinics, invitations and responses behind patient surveys.",
+    "measures": [
+      "surveyParticipation"
+    ],
+    "related": [
+      "patientViews",
+      "careCapacity"
+    ],
+    "paths": [
+      "sweden.primaryCare.survey",
+      "sweden.primaryCare.surveyParticipation"
+    ]
+  },
+  {
+    "owner": "publicAdministration",
+    "key": "countyWorkload",
+    "name": "Administrative cases",
+    "description": "Incoming, initiated, decided and open cases across the county administrative boards.",
+    "measures": [
+      "administrativeCases"
+    ],
+    "related": [
+      "civilJustice",
+      "purchasing",
+      "environmentalPolicy"
+    ],
+    "paths": [
+      "sweden.publicAdministration.environmentalCases",
+      "sweden.publicAdministration.administrativeCases"
+    ]
+  },
+  {
+    "owner": "externalAccounts",
+    "key": "paymentsBalance",
+    "name": "Balance of payments",
+    "description": "Net transactions between Swedish residents and non-residents.",
+    "measures": [
+      "balanceOfPayments",
+      "financialFlows",
+      "portfolioFlows"
+    ],
+    "related": [
+      "trade",
+      "output",
+      "internationalPosition"
+    ],
+    "paths": [
+      "sweden.externalAccounts.balances",
+      "sweden.externalAccounts.balanceOfPayments",
+      "sweden.externalAccounts.financialFlows",
+      "sweden.externalAccounts.portfolioFlows"
+    ]
+  },
+  {
+    "owner": "externalAccounts",
+    "key": "internationalPosition",
+    "name": "International investment position",
+    "description": "Swedish assets abroad, liabilities to non-residents and their net position.",
+    "measures": [
+      "externalPositions",
+      "positionsByCurrency"
+    ],
+    "related": [
+      "directOwnership",
+      "money",
+      "paymentsBalance"
+    ],
+    "paths": [
+      "sweden.externalAccounts.position",
+      "sweden.externalAccounts.externalPositions",
+      "sweden.externalAccounts.positionsByCurrency"
+    ]
+  },
+  {
+    "owner": "directInvestment",
+    "key": "directOwnership",
+    "name": "Foreign direct investment",
+    "description": "Positions, net transactions and returns from inward and outward direct investment.",
+    "measures": [
+      "investmentByCountry",
+      "investmentByIndustry",
+      "investmentComponents",
+      "controllingOwners"
+    ],
+    "related": [
+      "paymentsBalance",
+      "internationalPosition",
+      "enterprisePerformance"
+    ],
+    "paths": [
+      "sweden.directInvestment.stocks",
+      "sweden.directInvestment.investmentByCountry",
+      "sweden.directInvestment.investmentByIndustry",
+      "sweden.directInvestment.investmentComponents",
+      "sweden.directInvestment.controllingOwners"
+    ]
+  },
+  {
+    "owner": "leadership",
+    "key": "corporateLeadership",
+    "name": "Company leadership",
+    "description": "Representation among board members, board chairs and chief executives.",
+    "measures": [
+      "companyLeaders"
+    ],
+    "related": [
+      "enterprisePerformance",
+      "representation",
+      "earnings"
+    ],
+    "paths": [
+      "sweden.leadership.listedBoards",
+      "sweden.leadership.companyLeaders"
+    ]
+  },
+  {
+    "owner": "leadership",
+    "key": "publicLeadership",
+    "name": "Public leadership",
+    "description": "Representation in public agencies, government and parliamentary bodies.",
+    "measures": [
+      "agencyDirectors",
+      "committeeMembers",
+      "committeeChairs",
+      "governmentOffices",
+      "europeanParliament"
+    ],
+    "related": [
+      "representation",
+      "voting",
+      "corporateLeadership"
+    ],
+    "paths": [
+      "sweden.leadership.agencyHeads",
+      "sweden.leadership.agencyDirectors",
+      "sweden.leadership.committeeMembers",
+      "sweden.leadership.committeeChairs",
+      "sweden.leadership.governmentOffices",
+      "sweden.leadership.europeanParliament"
+    ]
+  },
+  {
+    "owner": "business",
+    "key": "businessFormation",
+    "name": "New enterprises",
+    "description": "Newly established businesses by industry, leadership and founder background.",
+    "measures": [
+      "newEnterpriseLeadership",
+      "founderBackground"
+    ],
+    "related": [
+      "enterprisePerformance",
+      "corporateLeadership"
+    ],
+    "paths": [
+      "sweden.business.startups",
+      "sweden.business.newEnterpriseLeadership",
+      "sweden.business.founderBackground"
+    ]
+  },
+  {
+    "owner": "higherEducation",
+    "key": "researchDegrees",
+    "name": "Research training",
+    "description": "Research degrees awarded and sources of support during doctoral study.",
+    "measures": [
+      "researchGraduates",
+      "doctoralFunding"
+    ],
+    "related": [
+      "research",
+      "grantSelection",
+      "studySupport"
+    ],
+    "paths": [
+      "sweden.higherEducation.doctorates",
+      "sweden.higherEducation.researchGraduates",
+      "sweden.higherEducation.doctoralFunding"
+    ]
+  },
+  {
+    "owner": "higherEducation",
+    "key": "academicWorkforce",
+    "name": "Academic workforce",
+    "description": "Academic employment by role at universities and university colleges.",
+    "measures": [
+      "academicStaff"
+    ],
+    "related": [
+      "researchDegrees",
+      "earnings"
+    ],
+    "paths": [
+      "sweden.higherEducation.professors",
+      "sweden.higherEducation.academicStaff"
+    ]
+  },
+  {
+    "owner": "adultEducation",
+    "key": "adultLearning",
+    "name": "Adult learning",
+    "description": "Participation and course outcomes in adult and language education.",
+    "measures": [
+      "languageStudies",
+      "adultCourses",
+      "adultTransitions"
+    ],
+    "related": [
+      "schoolCompletion",
+      "skills",
+      "settlementHistory"
+    ],
+    "paths": [
+      "sweden.adultEducation.languageCourses",
+      "sweden.adultEducation.languageStudies",
+      "sweden.adultEducation.adultCourses",
+      "sweden.adultEducation.adultTransitions"
+    ]
+  },
+  {
+    "owner": "adultEducation",
+    "key": "vocationalTraining",
+    "name": "Higher vocational education",
+    "description": "Entrants and graduates by field of higher vocational education.",
+    "measures": [
+      "vocationalEntrants",
+      "vocationalGraduates"
+    ],
+    "related": [
+      "skills",
+      "adultLearning"
+    ],
+    "paths": [
+      "sweden.adultEducation.qualifications",
+      "sweden.adultEducation.vocationalEntrants",
+      "sweden.adultEducation.vocationalGraduates"
+    ]
+  },
+  {
+    "owner": "adultEducation",
+    "key": "popularEducation",
+    "name": "Folk high schools and study associations",
+    "description": "Non-formal adult learning participation and expenditure.",
+    "measures": [
+      "folkCourses",
+      "adultEducationCosts"
+    ],
+    "related": [
+      "adultLearning",
+      "livingCosts"
+    ],
+    "paths": [
+      "sweden.adultEducation.folkCourses",
+      "sweden.adultEducation.adultEducationCosts"
+    ]
+  },
+  {
+    "owner": "education",
+    "key": "teachingWorkforce",
+    "name": "Preschool and school staff",
+    "description": "Full-time equivalents by training, school stage and staff category.",
+    "measures": [
+      "preschoolWorkforce",
+      "schoolWorkforce"
+    ],
+    "related": [
+      "academicWorkforce",
+      "schoolAccess",
+      "skills"
+    ],
+    "paths": [
+      "sweden.education.preschoolStaff",
+      "sweden.education.preschoolWorkforce",
+      "sweden.education.schoolWorkforce"
+    ]
+  },
+  {
+    "owner": "householdEconomy",
+    "key": "householdSaving",
+    "name": "Saving and borrowing",
+    "description": "Household income growth, saving, borrowing and interest burdens.",
+    "measures": [
+      "householdRatios"
+    ],
+    "related": [
+      "householdIncome",
+      "personalLiabilities",
+      "money"
+    ],
+    "paths": [
+      "sweden.householdEconomy.saving",
+      "sweden.householdEconomy.householdRatios"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "occupationalMix",
+    "name": "Occupational segregation",
+    "description": "How women and men are distributed across occupations.",
+    "measures": [
+      "occupationalBalance",
+      "occupationalSegregation"
+    ],
+    "related": [
+      "earnings",
+      "labourParticipation",
+      "corporateLeadership"
+    ],
+    "paths": [
+      "sweden.work.occupationalBalance",
+      "sweden.work.occupationalSegregation"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "employmentTerms",
+    "name": "Employment arrangements",
+    "description": "Types of employment and temporary contracts.",
+    "measures": [
+      "employmentStatus",
+      "temporaryContracts"
+    ],
+    "related": [
+      "employment",
+      "earnings",
+      "workingHours"
+    ],
+    "paths": [
+      "sweden.work.employmentStatus",
+      "sweden.work.temporaryContracts"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "workingHours",
+    "name": "Working hours",
+    "description": "Actual and agreed hours by age, family circumstances and work pattern.",
+    "measures": [
+      "contractedHours",
+      "weeklyHourBands",
+      "parentWorkPatterns",
+      "householdWorkHours",
+      "partTimeReasons"
+    ],
+    "related": [
+      "employmentTerms",
+      "familyCare",
+      "earnings"
+    ],
+    "paths": [
+      "sweden.work.weeklyHours",
+      "sweden.work.contractedHours",
+      "sweden.work.weeklyHourBands",
+      "sweden.work.parentWorkPatterns",
+      "sweden.work.householdWorkHours",
+      "sweden.work.partTimeReasons"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "labourUnderuse",
+    "name": "Unemployment and underemployment",
+    "description": "How long people have lacked work or wanted more working hours.",
+    "measures": [
+      "joblessDuration",
+      "underemploymentDuration",
+      "underemploymentByAge"
+    ],
+    "related": [
+      "workingHours",
+      "unemploymentInsurance",
+      "employment"
+    ],
+    "paths": [
+      "sweden.work.joblessDuration",
+      "sweden.work.underemploymentDuration",
+      "sweden.work.underemploymentByAge"
     ]
   }
 ]

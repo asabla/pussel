@@ -20,6 +20,23 @@ def run(query):
 
 
 cases = {
+    "productSafety.childSeats": "tested good poor",
+    "primaryCare.survey": "clinics invitations responses",
+    "publicAdministration.environmentalCases": "incoming decided pending",
+    "externalAccounts.balances": "current trade financial",
+    "externalAccounts.position": "assets liabilities net",
+    "directInvestment.stocks": "outward inward",
+    "leadership.listedBoards": "chairs members executives",
+    "leadership.agencyHeads": "women men",
+    "business.startups": "women men",
+    "higherEducation.doctorates": "women men",
+    "higherEducation.professors": "women men",
+    "adultEducation.languageCourses": "women men",
+    "adultEducation.qualifications": "women men",
+    "education.preschoolStaff": "women men",
+    "householdEconomy.saving": "net excludingPensions",
+    "work.payDistribution": "women men",
+    "work.weeklyHours": "women men",
     "education.progression": "preschool eligible graduated",
     "immunisation.coverage": "hpv mmr",
     "injuryPrevention.treatment": "olderFalls youthAccidents",
