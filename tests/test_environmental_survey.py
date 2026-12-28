@@ -18,6 +18,33 @@ def publication(value):
 
 
 class EnvironmentalSurvey(unittest.TestCase):
+    def test_disability_breakdown_keeps_environmental_confidence_limits(self):
+        group = dict(
+            field="tattooArea",
+            dimensions=["Disability", "Area", "Statistic", "Sex"],
+            items=[
+                dict(
+                    id=statistic,
+                    values=["With disability", "Under one palm", statistic, "All"],
+                    unit="responses" if statistic == "Responses" else "%",
+                )
+                for statistic in ("Share", "Lower confidence limit", "Responses")
+            ],
+        )
+        topics = [dict(field="environmentalHealth", groups=[group])]
+        series = {
+            "Share": publication(24),
+            "Lower confidence limit": publication(20),
+            "Responses": publication(480),
+        }
+
+        self.assertEqual(list(export.participation_estimates(topics, series)), [])
+        (row,) = export.survey_intervals(topics, series)
+        self.assertEqual(row["estimate_pct"], 24)
+        self.assertEqual(row["lower_pct"], 20)
+        self.assertEqual(row["responses"], 480)
+        self.assertNotIn("upper_pct", row)
+
     def test_adult_breakdowns_keep_the_question_and_population_separate(self):
         group = dict(
             field="thermalComfortByGroup",

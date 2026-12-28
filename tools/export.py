@@ -10,6 +10,31 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+INTERVAL_MEASURES = {
+    "workplaceNoise",
+    "physicalWorkload",
+    "jobStrain",
+    "occupationalCareAccess",
+    "trafficSleepByOrigin",
+    "trafficSleepByBackground",
+    "trafficSleepByAge",
+    "otherDrugsByAge",
+    "cannabisByAge",
+    "drugUseByAge",
+    "medicineMisuseByAge",
+    "vapingByAge",
+    "gamblingByAge",
+    "foregoneServices",
+    "exhaustDisturbance",
+    "heatByGreenery",
+    "breathingTriggers",
+    "trafficSleep",
+    "tattooColoursByDisability",
+    "tattooArea",
+    "airQualitySensitivity",
+    "airQualityAsthma",
+    "outdoorSymptoms",
+}
 COLUMNS = {
     "passenger_cars_in_use": "TAB1278:10:TK1001AC",
     "domestic_transport_kt_co2e": "TAB1733:CO2-ekv.:8.0:0:000006UH",
@@ -222,24 +247,9 @@ def survey_statistics(path, group, series):
 
 def survey_intervals(topics, series):
     """Keep confidence limits and response counts beside their own estimate."""
-    measures = {
-        "workplaceNoise",
-        "physicalWorkload",
-        "jobStrain",
-        "occupationalCareAccess",
-        "trafficSleepByOrigin",
-        "trafficSleepByBackground",
-        "trafficSleepByAge",
-        "otherDrugsByAge",
-        "cannabisByAge",
-        "drugUseByAge",
-        "medicineMisuseByAge",
-        "vapingByAge",
-        "gamblingByAge",
-    }
     for topic in topics:
         for group in topic["groups"]:
-            if group["field"] not in measures:
+            if group["field"] not in INTERVAL_MEASURES:
                 continue
             path = f"sweden.{topic['field']}.{group['field']}"
             for row in survey_statistics(path, group, series):
@@ -332,6 +342,10 @@ def participation_estimates(topics, series):
             if "Destination" in dimensions:
                 continue
             if "Disability" not in dimensions and not workplace:
+                continue
+            # Some environmental health questions also break down by disability.
+            # Keep their confidence limits separate from margins of error.
+            if group["field"] in INTERVAL_MEASURES:
                 continue
             assert dimensions[-1] == "Statistic"
             path = "sweden." + topic["field"] + "." + group["field"]

@@ -74,6 +74,6 @@ Open `occupation-profiles.csv` to compare 400 occupational profiles with mean mo
 
 Open `child-environment.csv` to compare survey waves. Choose one `path`, `category`, `breakdown`, `group` and `sex`. Each row pairs the percentage with the published lower and upper confidence limits for that wave.
 
-Open `survey-intervals.csv` to compare work environment, traffic noise and living habits. Filter by `path` and the complete `categories` value before comparing years. The estimate and both confidence limits are percentages. The response count belongs to that same group. Keep blank cells missing.
+Open `survey-intervals.csv` to compare work environment, traffic noise, indoor heat, other environmental exposures and living habits. Filter by `path` and the complete `categories` value before comparing years. The estimate and both confidence limits are percentages. The response count belongs to that same group. Keep blank cells missing.
 
 Start with `sweden.csv` for 719 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
