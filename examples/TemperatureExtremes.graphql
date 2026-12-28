@@ -1,0 +1,14 @@
+query TemperatureExtremes {
+  sweden {
+    weather {
+      extremes(year: 2020) {
+        maximum { value unit evidence { observation { samples flag } } }
+        minimum { value unit }
+        frostDays { value unit }
+        iceDays { value unit }
+        summerDays { value unit }
+      }
+      temperatureThresholds { classifications(dimension: "Station") { edges { node { value } } } }
+    }
+  }
+}

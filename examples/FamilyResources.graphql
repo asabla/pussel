@@ -1,0 +1,22 @@
+# Keep each denominator and reference year with its own indicator.
+query FamilyResources {
+  sweden {
+    familySupport {
+      sharedDays(year: 2023) {
+        share { value unit source { publisher } }
+        children { value unit }
+        population { value unit }
+      }
+    }
+    childhood {
+      familyBenefits(year: 2024) {
+        shareOfIncome { value unit source { publisher } }
+        coverage { value unit }
+      }
+      lowIncome(year: 2024) {
+        current { value unit source { publisher } }
+        persistent { value unit }
+      }
+    }
+  }
+}

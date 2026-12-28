@@ -17,6 +17,18 @@ Annual facts cover calendar years within 1950–2026. Actual coverage varies. In
 
 Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integrated series. The existing `at`, `observations` and `sweden.compare` fields retain individual published series and flags. These can be useful for inspecting the original number.
 
+## Periods and classification choices
+
+| GraphQL field | Interpretation of `year` |
+| --- | --- |
+| `schoolLife.schoolwork`, `schoolLife.wellbeing`, `schoolLife.habits` | Ending year of the school health survey wave |
+| `education.gradeAverages` | Ending year of the academic year |
+| `familySupport.sharedDays` | Birth year of the children included |
+| `business.innovation` | Last year of the three-year survey period |
+| `weather.extremes` | Complete calendar year at Stockholm-Observatoriekullen |
+
+A shared year is an index. Check `source.method` and `source.notes` for the period and population. For school health measures, `breakdown` specifies the meaning of `group`. Select one breakdown even when requesting its total. For daily temperature extremes, the `station` and `statistic` choices on `weather.temperatureThresholds` select one station series.
+
 ## Map locations
 
 `StatisticalSeries.locations(within, search, first, after)` returns a `SitePage` for a mapped series. A series without a spatial snapshot returns null. A valid filter with no matches returns a page with zero results. The `snapshot` field is the UTC register date. Each node has a stable site ID, a nullable name, longitude and latitude.
@@ -119,7 +131,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,935 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 2,039 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

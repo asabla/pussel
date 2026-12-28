@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How does school stress vary with family finances? | [Compare pupils’ responses](#compare-school-stress-by-family-finances) |
+| How can I compare family support and income? | [Check the denominator](#compare-family-resources) |
+| How many days reached 25 °C? | [Check a station year](#count-hot-and-cold-days) |
 | How close is green space to home? | [Compare survey waves](#compare-survey-waves) |
 | What does the groundwater median represent? | [Check groundwater coverage](#check-groundwater-coverage) |
 | How much of the annual loan charge was paid? | [Separate loan payments from charges](#separate-loan-payments-from-charges) |
@@ -18,6 +21,29 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare school stress by family finances
+
+1. Run [SchoolLife](../../examples/SchoolLife.graphql). In 2021–22, 46% of surveyed pupils aged 11, 13 and 15 reported feeling fairly or very stressed by schoolwork. The published confidence interval runs from 44.9% to 47.9%, with 4,260 responses.
+2. Run [CompareSchoolPressure](../../examples/CompareSchoolPressure.graphql). Keep `breakdown` set to `Family finances` and compare the two columns in the order requested.
+3. Use `commonYears` to select the waves. Leave 2019–2021 blank.
+
+| School year | Very good finances | Average or worse | Difference |
+| --- | ---: | ---: | ---: |
+| 2017–18 | 34% | 52% | 18 percentage points |
+| 2021–22 | 42% | 56% | 14 percentage points |
+
+Pupils rated their own family finances. These groups can differ in other ways. The table alone cannot establish cause or whether the change in the gap is statistically significant. Select `Lower confidence limit`, `Upper confidence limit` or `Responses` with the same group to inspect the evidence behind each estimate.
+
+## Compare family resources
+
+Run [FamilyResources](../../examples/FamilyResources.graphql). In the 2023 birth cohort, 8,885 of 43,782 children in scope had parents who each took 40–60% of leave days. Use this denominator for the reported 20.3%. The 2024 family benefit figures cover children aged 0–17. The low income figures cover ages 0–24. These aggregates describe different populations and cannot identify the income of the families sharing leave.
+
+## Count hot and cold days
+
+Run [TemperatureExtremes](../../examples/TemperatureExtremes.graphql) for Stockholm. In 2020 the station recorded 30 days reaching 25 °C, 37 with a minimum below freezing and one with a maximum below freezing. That last day also qualifies as a frost day. Adding the two cold counts would double-count it.
+
+Inspect `evidence.observation.samples` for the 366 daily maxima and `flag` for quality codes. To compare other stations, select a station and statistic under `weather.temperatureThresholds` in `sweden.findSeries`. Choose years common to both stations.
 
 ## Compare survey waves
 

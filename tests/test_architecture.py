@@ -49,6 +49,7 @@ class Architecture(unittest.TestCase):
         sources = {s["id"]: s for s in release["sources"]}
         groups = {g["field"]: g for t in metadata["topics"] for g in t["groups"]}
         linked = set()
+        archives = set()
         for field, spec in semantics.MAPPINGS.items():
             group = groups[field]
             self.assertEqual(group["dimensions"], spec["dimensions"])
@@ -58,6 +59,7 @@ class Architecture(unittest.TestCase):
                 record = records[source["portalUri"]]
                 self.assertEqual(record["kind"], "DATASET")
                 by = source["provider"] in (
+                    "SMHI",
                     "Kolada",
                     "FK",
                     "Boverket",
@@ -76,9 +78,14 @@ class Architecture(unittest.TestCase):
                         "creativecommons.org/licenses/by/4.0/",
                         " ".join(source["notes"]),
                     )
-                self.assertNotIn(record["uri"], linked)
+                # Each temperature catalogue serves many station archives.
+                if source["provider"] == "SMHI":
+                    self.assertNotIn(source["url"], archives)
+                    archives.add(source["url"])
+                else:
+                    self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 1857)
+        self.assertEqual(len(linked), 1961)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

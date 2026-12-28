@@ -19,6 +19,7 @@ import annual_libraries
 import annual_public
 import annual_services
 import monitoring
+import temperature
 
 TIME_AXES = {
     "SCB": "Tid",
@@ -81,7 +82,7 @@ def debt_unit(dimensions, categories):
     return {"Antal personer": "persons", "Belopp (MSEK)": "SEK million"}[label]
 
 
-def observation_years(provider, axis, codes, categories):
+def observation_years(provider, axis, codes, categories, period=None):
     if axis == "Skuldberäkningsdatum":
         # The codes are ordinal. The observation is the opening balance on 1 January.
         dates = [date.fromisoformat(categories[axis]["label"][code]) for code in codes]
@@ -94,7 +95,26 @@ def observation_years(provider, axis, codes, categories):
     if provider in ("SLU", "Courts"):
         return [int(categories[axis]["label"][code]) for code in codes]
 
+    if period:
+        labels = categories[axis]["label"]
+        return [period_end(period, code, labels[code]) for code in codes]
     return [int(code) for code in codes]
+
+
+def period_end(period, code, label):
+    # Represent each wave only once. The publisher's period remains in the source notes.
+    require(code == label, "Unexpected reporting period label")
+    if period == "academic":
+        require(re.fullmatch(r"[0-9]{4}/[0-9]{2}", code), "Invalid academic year")
+        end = int(code[:4]) + 1
+        require(end % 100 == int(code[-2:]), "Nonconsecutive academic year")
+        return end
+
+    span = {"school": 1, "triennial": 2}[period]
+    require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid reporting period")
+    start, end = map(int, code.split("-"))
+    require(end == start + span, "Unexpected reporting period length")
+    return end
 
 
 def unit_for(key, dimensions, cats, plan):
@@ -217,6 +237,9 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
+    if plan.get("period"):
+        periods = ", ".join(cats[time_axis]["label"].values())
+        source["notes"].append("Published periods by ending year: " + periods + ".")
     if provider == "SCB":
         source["portalUri"] = "https://statistikdatabasen.scb.se/dataset/" + key
 
@@ -278,7 +301,7 @@ def jsonstat(key, plan, raw, source):
     # JSON-stat uses row-major order. CSN places year before sex and measure.
     strides = {k: prod(sizes[i + 1 :]) for i, k in enumerate(ids)}
     time_codes = codes.pop(time_axis)
-    years = observation_years(provider, time_axis, time_codes, cats)
+    years = observation_years(provider, time_axis, time_codes, cats, plan.get("period"))
 
     for axis, selection in plan.get("slice", {}).items():
         require(set(selection) <= set(codes[axis]), key + " unknown category")
@@ -552,6 +575,8 @@ def read_series(key, plan, raw, source, cache, records):
         reader = monitoring.snapshot(
             key, plan, raw, source, records[source["portalUri"]]
         )
+    elif key.startswith("SMHI-daily-"):
+        reader = temperature.extremes(key, raw, source, records[source["portalUri"]])
     elif key.startswith("SMHI-rain-"):
         reader = precipitation(key, raw, source, records)
     elif "layout" in plan:
@@ -678,6 +703,7 @@ def build(cache, plans, records):
                     "yearAxis",
                     "metric",
                     "surveyMethod",
+                    "period",
                     "statisticUnits",
                     "debt",
                     "publishedUnits",

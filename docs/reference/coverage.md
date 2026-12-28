@@ -1,26 +1,26 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 93 additional portal datasets. Only the environmental monitoring register has a 2026 observation. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 104 additional portal datasets. Only the environmental monitoring register has a 2026 observation. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 526 | 292,655 | 2,281,891 |
+| SCB PxWeb v2 | 562 | 353,254 | 2,512,204 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and real estate | 1 | 45 | 675 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 8 | 947 | 19,090 |
-| Försäkringskassan, social insurance | 30 | 4,948 | 74,779 |
+| Försäkringskassan, social insurance | 38 | 6,143 | 96,871 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
-| Domstolsverket, Swedish courts | 57 | 13,448 | 244,344 |
+| Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 272 | 96,628 | 601,755 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 319 | 98,697 | 613,855 |
 | CSN, student finance | 44 | 27,942 | 247,708 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature and precipitation | 28 | 28 | 1,436 |
+| SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -36,9 +36,32 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
-| **Total** | **1,971** | **444,906** | **3,608,940** |
+| **Total** | **2,101** | **510,589** | **3,914,323** |
 
-The 72 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,971 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,935 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 73 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,101 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,039 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## School, family and working life
+
+The Public Health Agency school health survey covers ages 11, 13 and 15. The 33 tables cover 11 questions or indicators by age, birthplace or self-rated family finances. Each breakdown includes overlapping populations. The agency also supplies 14 tables on poverty and crowding among people aged 0–24. Age-standardised and unadjusted estimates have separate selectors. Persistent poverty requires the latest year and at least two of the previous three.
+
+The 36 additional SCB tables cover children’s living conditions, family changes and income, parental employment and benefits, school attainment, migration and business practices. The 2023 living conditions survey for ages 12–18 uses margins of error. Counts and their margins are in thousands of children. School attainment uses the ending year of the academic year. Migration outcomes use the year of reception. The first work income series expands from ages 20–34 to 20–65 for the 2023 cohort.
+
+The 2022–2024 innovation survey appears in 2024. The selection covers all surveyed industries together and two sector aggregates, industry and services. The size total covers enterprises with ten or more employees. Counts and shares have separate margins. The 2025 survey of digital environmental tools also includes smaller firms. See [InnovationBenefits](../../examples/InnovationBenefits.graphql).
+
+Eight Försäkringskassan tables cover parental and child care leave, first awards, refusals, employer reimbursements and personal assistance payments. Shared leave uses year of birth. Joint leave counts days taken at the same time. Amounts are in thousand SEK. Eleven Domstolsverket tables distinguish leave to appeal, land and environmental proceedings, and the age of pending cases or matters. A case pending over 24 months also appears above the six and twelve month thresholds.
+
+## Daily temperature extremes
+
+Two SMHI catalogue entries supply 28 corrected archives for 14 stations under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel groups daily maxima and minima separately by the published reporting date. Each requires one valid value for every day of the calendar year. Station coverage varies within 1950–2025. Stockholm-Observatoriekullen ends in 2023. Station locations can change.
+
+| Statistic | Rule |
+| --- | --- |
+| Maximum and minimum | Highest daily maximum and lowest daily minimum, in °C |
+| Summer days | Daily maximum at least 25 °C |
+| Ice days | Daily maximum below 0 °C |
+| Frost days | Daily minimum below 0 °C |
+
+The evidence retains the sample count and distinct publisher quality codes. A complete calendar can contain readings flagged by the publisher. Monthly averages and precipitation use independent archives.
 
 ## Environmental health and groundwater
 

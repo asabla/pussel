@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **72 subjects**, **444,906 annual series** and **3,608,940 numeric observations** from 32 providers. The searchable catalogue contains 27,085 records. Of those, 1,935 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **73 subjects**, **510,589 annual series** and **3,914,323 numeric observations** from 32 providers. The searchable catalogue contains 27,085 records. Of those, 2,039 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Investigate school stress | [Compare schoolwork stress by family finances](docs/how-to/analysis.md#compare-school-stress-by-family-finances) |
+| Count frost days | [Check the station and daily sample count](examples/TemperatureExtremes.graphql) |
 | Compare adult survey results | [Find green space access, confidence limits and response counts](docs/how-to/analysis.md#compare-survey-waves) |
 | Check groundwater quality | [Compare a site with the annual median](examples/Groundwater.graphql) |
 | Understand student loan repayments | [Separate annual charges from cash received](examples/StudentPayments.graphql) |

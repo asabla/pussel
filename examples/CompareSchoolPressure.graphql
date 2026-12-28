@@ -1,0 +1,17 @@
+# Family finances are the pupil's assessment. Survey waves are several years apart.
+query CompareSchoolPressure {
+  sweden {
+    compare(
+      fromYear: 2018
+      toYear: 2022
+      series: [
+        { schoolLife: { schoolPressure: { breakdown: "Family finances", group: "Very good", sex: "All", statistic: "Share" } } }
+        { schoolLife: { schoolPressure: { breakdown: "Family finances", group: "Average or worse", sex: "All", statistic: "Share" } } }
+      ]
+    ) {
+      commonYears
+      columns { series { unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -92,6 +92,29 @@ def environmental_survey(topics, series):
 
 
 def survey_responses(path, group, series):
+    for row in survey_statistics(path, group, series):
+        categories = row.pop("categories")
+        row["age"] = categories.pop("Age")
+        row["sex"] = categories.pop("Sex")
+        row["categories"] = json.dumps(categories, ensure_ascii=False)
+        yield row
+
+
+def school_health(topics, series):
+    """Separate the school health waves from the living conditions survey."""
+    for topic in topics:
+        if topic["field"] != "schoolLife":
+            continue
+        for group in topic["groups"]:
+            if group["dimensions"][-4:] != ["Breakdown", "Group", "Sex", "Statistic"]:
+                continue
+            path = "sweden.schoolLife." + group["field"]
+            for row in survey_statistics(path, group, series):
+                categories = row.pop("categories")
+                yield {**row, **{k.lower(): v for k, v in categories.items()}}
+
+
+def survey_statistics(path, group, series):
     columns = {
         "Share": "estimate_pct",
         "Lower confidence limit": "lower_pct",
@@ -100,9 +123,8 @@ def survey_responses(path, group, series):
     }
     rows = {}
     for item in group["items"]:
-        *choices, age, sex, statistic = item["values"]
-        categories = dict(zip(group["dimensions"][:-3], choices, strict=True))
-        response = json.dumps(categories, ensure_ascii=False)
+        *choices, statistic = item["values"]
+        categories = dict(zip(group["dimensions"][:-1], choices, strict=True))
         column = columns[statistic]
         expected = "responses" if column == "responses" else "%"
         if item["unit"] != expected:
@@ -112,13 +134,12 @@ def survey_responses(path, group, series):
         for point in source["points"]:
             if point["value"] is None:
                 continue
-            key = response, age, sex, point["year"]
+            # "All" can refer to a different sample for every breakdown.
+            key = (*choices, point["year"])
             if key not in rows:
                 rows[key] = dict(
                     path=path,
-                    categories=response,
-                    age=age,
-                    sex=sex,
+                    categories=categories.copy(),
                     year=point["year"],
                     sourceId=source["sourceId"],
                 )
@@ -205,7 +226,12 @@ def participation_estimates(topics, series):
     for topic in topics:
         for group in topic["groups"]:
             dimensions = group["dimensions"]
-            if not {"Disability", "Adjustment"}.intersection(dimensions):
+            # Workplace adjustments describe support. Age adjustments in
+            # population statistics do not identify a disability survey.
+            workplace = (
+                topic["field"] == "disabilityAndWork" and "Adjustment" in dimensions
+            )
+            if "Disability" not in dimensions and not workplace:
                 continue
             assert dimensions[-1] == "Statistic"
             path = "sweden." + topic["field"] + "." + group["field"]
@@ -280,6 +306,11 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "SchoolLife",
+        "CompareSchoolPressure",
+        "TemperatureExtremes",
+        "FamilyResources",
+        "InnovationBenefits",
         "EnvironmentalHealth",
         "Groundwater",
         "StudentPayments",
@@ -393,6 +424,24 @@ def main():
                 "sourceId",
             ],
             participation_estimates(topics, series),
+        )
+        table(
+            z,
+            "school-health",
+            [
+                "path",
+                "category",
+                "breakdown",
+                "group",
+                "sex",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "responses",
+                "sourceId",
+            ],
+            school_health(topics, series),
         )
         table(
             z,
@@ -562,6 +611,12 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use school-health.csv for school health waves at ages 11, 13 and 15. Filter by one breakdown
+before selecting a group. The category column distinguishes overweight from obesity.
+Use SchoolLife.graphql and CompareSchoolPressure.graphql for school surveys by ending year.
+Use FamilyResources.graphql for birth cohorts and annual income measures.
+InnovationBenefits.graphql pairs a three-year estimate with its margin in percentage points.
+TemperatureExtremes.graphql shows the number of daily records behind a complete station year.
 Use EnvironmentalHealth.graphql for survey estimates and confidence limits, and CompareSurveyWaves.graphql for age groups.
 Use Groundwater.graphql for individual site readings and annual medians across reporting sites.
 Use StudentPayments.graphql for loan receipts, charges and vocational courses.

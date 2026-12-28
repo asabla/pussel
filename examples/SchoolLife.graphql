@@ -1,0 +1,18 @@
+# The 2021–2022 wave appears once, under 2022.
+query SchoolLife {
+  discover(search: "skolstress", first: 10) {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    schoolLife {
+      schoolwork(year: 2022) {
+        stress { value unit source { publisher notes } }
+        lower { value unit }
+        upper { value unit }
+        responses { value unit }
+      }
+      wellbeing(year: 2022) { symptoms { value unit } }
+      habits(year: 2022) { active { value unit } }
+    }
+  }
+}

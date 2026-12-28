@@ -1,0 +1,13 @@
+# The three-year survey is indexed by its last year.
+query InnovationBenefits {
+  sweden {
+    business {
+      innovation(year: 2024) {
+        enterprises { value unit }
+        share { value unit }
+        margin { value unit }
+      }
+      earlier: innovation(year: 2023) { share { value status } }
+    }
+  }
+}

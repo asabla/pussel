@@ -10,6 +10,8 @@ import hashlib
 import io
 import json
 import sys
+from bisect import bisect_left
+from calendar import monthrange
 from collections import defaultdict
 from decimal import Decimal
 from itertools import product
@@ -455,6 +457,51 @@ def airport_cells(layout, raw, source, cache, key):
             yield coords, int(year), amount
 
 
+def check_extremes(raw, series, key):
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    days = {}
+    for row in rows:
+        if len(row) < 5 or len(row[2]) != 10 or row[2][4] != "-":
+            continue
+        assert row[2] not in days
+        days[row[2]] = Decimal(row[3]), row[4]
+
+    # Walk the expected dates independently, including 29 February.
+    observed = {
+        (item["axes"][1]["label"], p["year"]): p
+        for item in series
+        for p in item["points"]
+    }
+    count = len(observed)
+    for year in range(1950, 2026):
+        dates = [
+            f"{year}-{month:02}-{day:02}"
+            for month in range(1, 13)
+            for day in range(1, monthrange(year, month)[1] + 1)
+        ]
+        if not days.keys() >= set(dates):
+            continue
+        values = sorted(days[day][0] for day in dates)
+        flags = sorted({days[day][1] for day in dates})
+        below_zero = bisect_left(values, 0)
+        if key.startswith("SMHI-daily-19-"):
+            expected = {"Minimum": float(values[0]), "Frost days": below_zero}
+        else:
+            expected = {
+                "Maximum": float(values[-1]),
+                "Ice days": below_zero,
+                "Summer days": len(values) - bisect_left(values, 25),
+            }
+
+        for label, value in expected.items():
+            point = observed.pop((label, year))
+            assert point["value"] == value
+            assert point["samples"] == len(dates)
+            assert point["flag"] == ",".join(flags)
+    assert not observed
+    return count
+
+
 def check_precipitation(raw, series):
     rows = csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";")
     months = {
@@ -671,6 +718,14 @@ def calendar_year(axis, labels, code, provider):
         assert (month, day) == ("01", "01")
         return int(year)
 
+    if provider == "SCB" and "/" in labels[code]:
+        start, end = labels[code].split("/")
+        assert (int(start) + 1) % 100 == int(end)
+        return int(start) + 1
+    if provider in ("FOHM", "SCB") and "-" in labels[code]:
+        start, end = labels[code].split("-")
+        assert int(end) == int(start) + (1 if provider == "FOHM" else 2)
+        return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])
     return int(code)
@@ -772,6 +827,8 @@ def main():
             checked += check_measurements(key, series, cells)
         elif "csv" in plan:
             checked += check_measurements(key, series, csv_cells(plan, raw))
+        elif key.startswith("SMHI-daily-"):
+            checked += check_extremes(raw, series, key)
         elif key.startswith("SMHI-rain-"):
             checked += check_precipitation(raw, series)
         elif source["provider"] in ("SMHI", "Riksbank"):

@@ -115,6 +115,28 @@ class ProjectionTests(unittest.TestCase):
             )
         )
 
+    def test_age_adjustment_is_distinct_from_workplace_adjustment(self):
+        population = dict(
+            field="crowdingByArea", dimensions=["Area", "Adjustment", "Sex"]
+        )
+        support = dict(
+            field="adjustmentProvision",
+            dimensions=["Adjustment", "Statistic"],
+            items=[dict(id="share", values=["Hours", "Share"], unit="%")],
+        )
+        topics = [
+            dict(field="housing", groups=[population]),
+            dict(field="disabilityAndWork", groups=[support]),
+        ]
+        series = dict(share=dict(sourceId="survey", points=[dict(year=2025, value=16)]))
+
+        rows = list(export.participation_estimates(topics, series))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(
+            rows[0]["path"], "sweden.disabilityAndWork.adjustmentProvision"
+        )
+        self.assertEqual(rows[0]["share_pct"], 16)
+
     def test_survey_margins_stay_with_their_population_and_year(self):
         group = dict(
             field="unmetNeeds",

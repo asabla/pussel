@@ -228,6 +228,26 @@ public sealed partial class Discovery
         BindTaxComponents();
         BindVocationalCourses();
         BindOccupationalHealth();
+        BindTemperatureExtremes();
+        BindCriminalAppealDecisions();
+        BindPendingCriminalAppeals();
+        BindParentalLeaveSharing();
+        BindFirstCompensationAwards();
+        BindEmployerSickPayRelief();
+        BindAssistancePaymentsByAge();
+        BindSchoolworkSurvey();
+        BindPupilWellbeingSurvey();
+        BindPupilHabitsSurvey();
+        BindHomeExperienceSurvey();
+        BindYouthLeisureSurvey();
+        BindAdoptionFigures();
+        BindChildFamilyBenefits();
+        BindYouthLowIncome();
+        BindYouthHousingConditions();
+        BindYearNineMerit();
+        BindLabourMigrationFamilies();
+        BindEnvironmentalInnovation();
+        BindDigitalEnvironmentalTools();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -868,6 +888,134 @@ public sealed partial class Discovery
     {
         Map("OccupationalHealthSurvey.share", "work.workRelatedProblems", "%");
         Map("OccupationalHealthSurvey.uncertainty", "work.workProblemsUncertainty", "percentage points");
+    }
+
+    private void BindTemperatureExtremes()
+    {
+        Map("TemperatureExtremes.maximum", "weather.stockholmMaximum", "°C");
+        Map("TemperatureExtremes.minimum", "weather.stockholmMinimum", "°C");
+        Map("TemperatureExtremes.summerDays", "weather.stockholmSummerDays", "days");
+        Map("TemperatureExtremes.iceDays", "weather.stockholmIceDays", "days");
+        Map("TemperatureExtremes.frostDays", "weather.stockholmFrostDays", "days");
+    }
+
+    private void BindCriminalAppealDecisions()
+    {
+        Map("CriminalAppealDecisions.granted", "justice.criminalLeaveGranted", "cases");
+        Map("CriminalAppealDecisions.refused", "justice.criminalLeaveRefused", "cases");
+    }
+
+    private void BindPendingCriminalAppeals()
+    {
+        Map("PendingCriminalAppeals.total", "courtPerformance.pendingCriminalAppeals", "cases");
+        Map("PendingCriminalAppeals.overSixMonths", "courtPerformance.olderCriminalAppeals", "cases");
+    }
+
+    private void BindParentalLeaveSharing()
+    {
+        Map("ParentalLeaveSharing.share", "familySupport.sharedLeaveShare", "%");
+        Map("ParentalLeaveSharing.children", "familySupport.childrenSharingLeave", "children");
+        Map("ParentalLeaveSharing.population", "familySupport.leaveCohort", "children");
+    }
+
+    private void BindFirstCompensationAwards()
+    {
+        Map("FirstCompensationAwards.activity", "incomeSupport.firstActivityAwards", "persons");
+        Map("FirstCompensationAwards.sickness", "incomeSupport.firstSicknessAwards", "persons");
+    }
+
+    private void BindEmployerSickPayRelief()
+    {
+        Map("EmployerSickPayRelief.employers", "incomeSupport.reimbursedEmployers", "employers");
+        Map("EmployerSickPayRelief.compensation", "incomeSupport.sickPayReimbursement", "SEK thousand");
+    }
+
+    private void BindAssistancePaymentsByAge()
+    {
+        Map("AssistancePaymentsByAge.recipients", "personalAssistance.paidAssistanceRecipients", "persons");
+        Map("AssistancePaymentsByAge.payments", "personalAssistance.annualAssistancePayments", "SEK thousand");
+    }
+
+    private void BindSchoolworkSurvey()
+    {
+        Map("SchoolworkSurvey.stress", "schoolLife.schoolworkStress", "%");
+        Map("SchoolworkSurvey.lower", "schoolLife.schoolworkStressLower", "%");
+        Map("SchoolworkSurvey.upper", "schoolLife.schoolworkStressUpper", "%");
+        Map("SchoolworkSurvey.responses", "schoolLife.schoolworkResponses", "responses");
+        Map("SchoolworkSurvey.bullied", "schoolLife.bulliedPupils", "%");
+        Map("SchoolworkSurvey.teachers", "schoolLife.positiveTeacherRelations", "%");
+    }
+
+    private void BindPupilWellbeingSurvey()
+    {
+        Map("PupilWellbeingSurvey.satisfied", "schoolLife.satisfiedPupils", "%");
+        Map("PupilWellbeingSurvey.symptoms", "schoolLife.recurringPupilSymptoms", "%");
+        Map("PupilWellbeingSurvey.health", "schoolLife.healthyPupils", "%");
+    }
+
+    private void BindPupilHabitsSurvey()
+    {
+        Map("PupilHabitsSurvey.active", "schoolLife.activePupils", "%");
+        Map("PupilHabitsSurvey.vegetables", "schoolLife.vegetableIntakePupils", "%");
+        Map("PupilHabitsSurvey.softDrinks", "schoolLife.softDrinksPupils", "%");
+    }
+
+    private void BindHomeExperienceSurvey()
+    {
+        Map("HomeExperienceSurvey.ownRoom", "childhood.ownRoom", "%");
+        Map("HomeExperienceSurvey.costBarrier", "childhood.missedActivities", "%");
+    }
+
+    private void BindYouthLeisureSurvey()
+    {
+        Map("YouthLeisureSurvey.cinema", "culture.youthCinema", "%");
+        Map("YouthLeisureSurvey.museum", "culture.youthMuseum", "%");
+    }
+
+    private void BindAdoptionFigures()
+    {
+        Map("AdoptionFigures.duringYear", "childhood.adoptionsDuringYear", "adoptions");
+        Map("AdoptionFigures.children", "childhood.adoptedChildren", "children");
+    }
+
+    private void BindChildFamilyBenefits()
+    {
+        Map("ChildFamilyBenefits.shareOfIncome", "childhood.familyBenefitIncomeShare", "%");
+        Map("ChildFamilyBenefits.coverage", "childhood.familyBenefitCoverage", "%");
+    }
+
+    private void BindYouthLowIncome()
+    {
+        Map("YouthLowIncome.current", "childhood.relativeYouthPoverty", "%");
+        Map("YouthLowIncome.persistent", "childhood.persistentYouthPoverty", "%");
+    }
+
+    private void BindYouthHousingConditions()
+    {
+        Map("YouthHousingConditions.crowding", "housing.youthCrowding", "%");
+    }
+
+    private void BindYearNineMerit()
+    {
+        Map("YearNineMerit.girls", "education.meritGirls", "points");
+        Map("YearNineMerit.boys", "education.meritBoys", "points");
+    }
+
+    private void BindLabourMigrationFamilies()
+    {
+        Map("LabourMigrationFamilies.children", "migration.labourMigrantChildren", "children");
+    }
+
+    private void BindEnvironmentalInnovation()
+    {
+        Map("EnvironmentalInnovation.enterprises", "business.greenInnovators", "enterprises");
+        Map("EnvironmentalInnovation.share", "business.greenInnovationShare", "%");
+        Map("EnvironmentalInnovation.margin", "business.greenInnovationMargin", "percentage points");
+    }
+
+    private void BindDigitalEnvironmentalTools()
+    {
+        Map("DigitalEnvironmentalTools.energy", "digital.digitalEnergySavings", "%");
     }
 
     private void BindEcosystems()

@@ -2,7 +2,7 @@
 
 ## Start with a question
 
-In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 72 subjects, 262 concepts, 772 statistical measures and 444,906 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
+In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 73 subjects, 270 concepts, 835 statistical measures and 510,589 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
 
 ```graphql
 query ExploreTransport {
@@ -17,6 +17,8 @@ query ExploreTransport {
   }
 }
 ```
+
+Run [SchoolLife](../../examples/SchoolLife.graphql) to search for `skolstress`. The English search `schoolwork stress` also leads to `sweden.schoolLife.schoolPressure`. Look up `classifications(dimension: "Breakdown")` on this measure to choose age, birthplace or family finances. Copy a returned series selector into [CompareSchoolPressure](../../examples/CompareSchoolPressure.graphql) to change a group.
 
 For a Swedish search, run [EnvironmentalHealth](../../examples/EnvironmentalHealth.graphql). Search for `grönområde` or `green space` to find access and visits. Choose `greenSpaceAccess` to ask about walking distance or `greenSpaceVisits` for frequency by season. Use [CompareSurveyWaves](../../examples/CompareSurveyWaves.graphql) to select age groups without a table ID.
 
@@ -70,7 +72,7 @@ Use the exact label returned by `classifications`. Search results support `first
 
 ## Find and compare any annual series
 
-Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 444,906 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
+Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 510,589 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
 
 ```graphql
 query FindRates {
@@ -124,7 +126,7 @@ From 2020 to 2024, net wind generation grew by 12,893 GWh and net solar generati
 
 ## Browse subjects and common measures
 
-Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 72 subjects, 772 statistical groups and 444,906 series. All 509 common measures have direct field names.
+Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 73 subjects, 835 statistical groups and 510,589 series. All 557 common measures have direct field names.
 
 ```graphql
 query Sweden {

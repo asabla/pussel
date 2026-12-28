@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
+  schoolLife: SwedishSchoolLife!
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealth!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
@@ -1166,6 +1168,8 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Employed parents by age of youngest child up to 16, employment status and sex. Counts in thousands and shares have separate uncertainty measures."""
+  parentContracts: Measure!
   """Employed people aged 16–74. Respondents can report more than one cause."""
   healthProblems(year: Int!): OccupationalHealthSurvey
   """Uncertainty of the reported share in percentage points."""
@@ -1374,6 +1378,18 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Mean year nine merit rating by school year end."""
+  gradeAverages(year: Int!): YearNineMerit
+  """Mean merit points for boys completing year nine."""
+  meritBoys: StatisticalSeries!
+  """Mean merit points for girls completing year nine."""
+  meritGirls: StatisticalSeries!
+  """Pupils and percentage distribution by programme, parental education and background. Indexed by school year end."""
+  programmeChoices: Measure!
+  """Mean final grade points by parental education, background and sex. Indexed by school year end."""
+  upperSecondaryGrades: Measure!
+  """Mean merit rating by background, parental education and sex. Indexed by school year end."""
+  ninthGradeMerit: Measure!
   """Preschool staff in full-time equivalents across all training categories."""
   preschoolStaff(year: Int!): PreschoolStaffing
   """Men employed in preschool in full-time equivalents."""
@@ -1497,6 +1513,20 @@ type SwedishTourism {
 }
 
 type SwedishWeather {
+  """Stockholm-Observatoriekullen. Each statistic requires a complete calendar of daily readings."""
+  extremes(year: Int!): TemperatureExtremes
+  """Days with minimum below freezing in Stockholm."""
+  stockholmFrostDays: StatisticalSeries!
+  """Days with maximum below freezing in Stockholm."""
+  stockholmIceDays: StatisticalSeries!
+  """Days reaching at least 25 °C in Stockholm."""
+  stockholmSummerDays: StatisticalSeries!
+  """Lowest daily minimum in Stockholm in °C."""
+  stockholmMinimum: StatisticalSeries!
+  """Highest daily maximum in Stockholm in °C."""
+  stockholmMaximum: StatisticalSeries!
+  """Complete station years only. A frost day has a minimum below 0 °C. An ice day has a maximum below 0 °C. Summer days reach at least 25 °C. Stations can move."""
+  temperatureThresholds: Measure!
   """Annual precipitation including snow, in millimetres. Each total requires twelve monthly readings."""
   rainfall(year: Int!): AnnualPrecipitation
   """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
@@ -1611,6 +1641,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
+  schoolLife: SwedishSchoolLifeYear!
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealthYear!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
@@ -2007,6 +2039,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Mean merit points for boys completing year nine."""
+  meritBoys: Reading!
+  """Mean merit points for girls completing year nine."""
+  meritGirls: Reading!
   """Men employed in preschool in full-time equivalents."""
   menPreschoolStaff: Reading!
   """Women employed in preschool in full-time equivalents."""
@@ -2064,6 +2100,16 @@ type SwedishTourismYear {
 }
 
 type SwedishWeatherYear {
+  """Days with minimum below freezing in Stockholm."""
+  stockholmFrostDays: Reading!
+  """Days with maximum below freezing in Stockholm."""
+  stockholmIceDays: Reading!
+  """Days reaching at least 25 °C in Stockholm."""
+  stockholmSummerDays: Reading!
+  """Lowest daily minimum in Stockholm in °C."""
+  stockholmMinimum: Reading!
+  """Highest daily maximum in Stockholm in °C."""
+  stockholmMaximum: Reading!
   """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
   stockholmPrecipitation: Reading!
   """Annual precipitation at Göteborg A in millimetres."""
@@ -2146,6 +2192,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
+  schoolLife: SwedishSchoolLifeSelection
   """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealthSelection
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
@@ -2295,6 +2343,102 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Highest daily maximum in Stockholm in °C."""
+  STOCKHOLM_MAXIMUM
+  """Lowest daily minimum in Stockholm in °C."""
+  STOCKHOLM_MINIMUM
+  """Days reaching at least 25 °C in Stockholm."""
+  STOCKHOLM_SUMMER_DAYS
+  """Days with maximum below freezing in Stockholm."""
+  STOCKHOLM_ICE_DAYS
+  """Days with minimum below freezing in Stockholm."""
+  STOCKHOLM_FROST_DAYS
+  """Supreme Court criminal cases granted leave to appeal."""
+  CRIMINAL_LEAVE_GRANTED
+  """Supreme Court criminal cases refused leave to appeal."""
+  CRIMINAL_LEAVE_REFUSED
+  """Criminal cases pending in the Supreme Court."""
+  PENDING_CRIMINAL_APPEALS
+  """Criminal cases pending over six months in the Supreme Court."""
+  OLDER_CRIMINAL_APPEALS
+  """Percentage of the birth cohort with leave split within 40–60%."""
+  SHARED_LEAVE_SHARE
+  """Children whose parents each used 40–60% of benefit days."""
+  CHILDREN_SHARING_LEAVE
+  """Children included in the parental leave comparison by birth year."""
+  LEAVE_COHORT
+  """People receiving activity compensation for the first time."""
+  FIRST_ACTIVITY_AWARDS
+  """People receiving sickness compensation for the first time."""
+  FIRST_SICKNESS_AWARDS
+  """Employers compensated for high sick pay costs."""
+  REIMBURSED_EMPLOYERS
+  """Payments for high sick pay costs in thousand SEK."""
+  SICK_PAY_REIMBURSEMENT
+  """People receiving assistance payments during the year."""
+  PAID_ASSISTANCE_RECIPIENTS
+  """Personal assistance payments in thousand SEK."""
+  ANNUAL_ASSISTANCE_PAYMENTS
+  """Percentage fairly or very stressed by schoolwork."""
+  SCHOOLWORK_STRESS
+  """Lower confidence limit for schoolwork stress in percent."""
+  SCHOOLWORK_STRESS_LOWER
+  """Upper confidence limit for schoolwork stress in percent."""
+  SCHOOLWORK_STRESS_UPPER
+  """Number answering the schoolwork stress question."""
+  SCHOOLWORK_RESPONSES
+  """Percentage bullied at school at least two or three times a month."""
+  BULLIED_PUPILS
+  """Percentage reporting good relationships with teachers."""
+  POSITIVE_TEACHER_RELATIONS
+  """Percentage reporting high life satisfaction."""
+  SATISFIED_PUPILS
+  """Percentage with at least two frequent physical or psychological complaints."""
+  RECURRING_PUPIL_SYMPTOMS
+  """Percentage rating their health good or very good."""
+  HEALTHY_PUPILS
+  """Percentage active for at least 60 minutes daily."""
+  ACTIVE_PUPILS
+  """Percentage eating vegetables at least twice daily."""
+  VEGETABLE_INTAKE_PUPILS
+  """Percentage drinking soft drinks at least once daily."""
+  SOFT_DRINKS_PUPILS
+  """Percentage aged 12–18 with a room of their own."""
+  OWN_ROOM
+  """Percentage aged 12–18 unable to join friends for an activity due to cost."""
+  MISSED_ACTIVITIES
+  """Percentage aged 12–18 visiting a cinema."""
+  YOUTH_CINEMA
+  """Percentage aged 12–18 visiting a museum."""
+  YOUTH_MUSEUM
+  """Adoptions of children aged 0–17 during the year."""
+  ADOPTIONS_DURING_YEAR
+  """Adopted children aged 0–17 across all birth countries."""
+  ADOPTED_CHILDREN
+  """Family benefits as a percentage of disposable income across all children aged 0–17."""
+  FAMILY_BENEFIT_INCOME_SHARE
+  """Percentage of children aged 0–17 in households receiving family benefits."""
+  FAMILY_BENEFIT_COVERAGE
+  """Percentage aged 0–24 below the relative income threshold this year."""
+  RELATIVE_YOUTH_POVERTY
+  """Percentage aged 0–24 below the threshold this year and in at least two of the previous three."""
+  PERSISTENT_YOUTH_POVERTY
+  """Unadjusted percentage aged 0–24 in crowded housing."""
+  YOUTH_CROWDING
+  """Mean merit points for girls completing year nine."""
+  MERIT_GIRLS
+  """Mean merit points for boys completing year nine."""
+  MERIT_BOYS
+  """Children aged 0–18 accompanying labour migrants."""
+  LABOUR_MIGRANT_CHILDREN
+  """Estimated enterprises with any environmental benefit from innovation in 2022–2024."""
+  GREEN_INNOVATORS
+  """Percentage of surveyed enterprises reporting environmental benefits from innovation."""
+  GREEN_INNOVATION_SHARE
+  """Margin of error for the share in percentage points."""
+  GREEN_INNOVATION_MARGIN
+  """Percentage using digital systems to reduce energy consumption."""
+  DIGITAL_ENERGY_SAVINGS
   """Percentage reporting visible damp damage at home."""
   VISIBLE_DAMP
   """Percentage reporting visible mould at home in the last year."""
@@ -7326,6 +7470,8 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Employed parents by age of youngest child up to 16, employment status and sex. Counts in thousands and shares have separate uncertainty measures."""
+  parentContracts: ParentContractsChoices
   """Share of employed people reporting problems by cause and age, with uncertainty in percentage points. Causes can overlap."""
   workSymptomsByAge: WorkSymptomsByAgeChoices
   """Share of employed people reporting problems by cause and education, with uncertainty in percentage points. Causes can overlap."""
@@ -7648,6 +7794,12 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Pupils and percentage distribution by programme, parental education and background. Indexed by school year end."""
+  programmeChoices: ProgrammeChoicesChoices
+  """Mean final grade points by parental education, background and sex. Indexed by school year end."""
+  upperSecondaryGrades: UpperSecondaryGradesChoices
+  """Mean merit rating by background, parental education and sex. Indexed by school year end."""
+  ninthGradeMerit: NinthGradeMeritChoices
   """Population aged 25–64 by level of education, age, birthplace and sex. Counts are in thousands."""
   educationByBirthRegion: EducationByBirthRegionChoices
   """Full-time equivalents and sex distribution by school stage and role. Staff with a teaching degree are a subset."""
@@ -7939,6 +8091,8 @@ input AirTemperatureFilter {
 }
 
 input SwedishWeatherSelection {
+  """Complete station years only. A frost day has a minimum below 0 °C. An ice day has a maximum below 0 °C. Summer days reach at least 25 °C. Stations can move."""
+  temperatureThresholds: TemperatureThresholdsChoices
   """Annual sum of twelve monthly precipitation totals in millimetres. A missing month excludes the year. Locations can change."""
   precipitation: PrecipitationChoices
   "Mean of twelve monthly mean temperatures at a single station. A missing month excludes the year. These are local observations."
@@ -8720,6 +8874,14 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Housing conditions for ages 0–24."""
+  youthHousing(year: Int!): YouthHousingConditions
+  """Unadjusted percentage aged 0–24 in crowded housing."""
+  youthCrowding: StatisticalSeries!
+  """Share aged 0–24 living in crowded housing by socioeconomic area type and age adjustment."""
+  crowdingByArea: Measure!
+  """Share aged 0–24 living in crowded housing. Age-standardised and unadjusted totals are distinct."""
+  crowdingByAge: Measure!
   """Tender prices including VAT, with 1968 equal to 100."""
   constructionPrices(year: Int!): ConstructionPriceIndices
   """Tender prices for apartment buildings, 1968 equals 100."""
@@ -8843,6 +9005,8 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Unadjusted percentage aged 0–24 in crowded housing."""
+  youthCrowding: Reading!
   """Tender prices for apartment buildings, 1968 equals 100."""
   apartmentTenderIndex: Reading!
   """Median equalised income after housing costs for renters."""
@@ -8882,6 +9046,10 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Share aged 0–24 living in crowded housing by socioeconomic area type and age adjustment."""
+  crowdingByArea: CrowdingByAreaChoices
+  """Share aged 0–24 living in crowded housing. Age-standardised and unadjusted totals are distinct."""
+  crowdingByAge: CrowdingByAgeChoices
   """Building prices including VAT by dwelling type and index, with 1968 equal to 100."""
   buildingPriceIndex: BuildingPriceIndexChoices
   """Median equalised disposable and residual incomes in thousands of SEK by tenure and dwelling layout, population counts and margins of error."""
@@ -8951,6 +9119,16 @@ input SwedishHousingSelection {
 }
 
 type SwedishJustice {
+  """Supreme Court criminal cases. Some decisions require no leave."""
+  appealDecisions(year: Int!): CriminalAppealDecisions
+  """Supreme Court criminal cases refused leave to appeal."""
+  criminalLeaveRefused: StatisticalSeries!
+  """Supreme Court criminal cases granted leave to appeal."""
+  criminalLeaveGranted: StatisticalSeries!
+  """Cases and matters filed, decided and pending on 31 December by detailed category and court."""
+  environmentProceedings: Measure!
+  """Decided cases requiring permission, cases outside the requirement and totals. Count decisions by court, case category and outcome."""
+  leaveByCategory: Measure!
   """Cases decided after hearings and hours of hearing time in district courts."""
   hearingWork(year: Int!): DistrictHearingWork
   """Criminal cases decided by district courts and courts of appeal. One case can appear at both levels."""
@@ -9018,6 +9196,10 @@ type SwedishJustice {
 }
 
 type SwedishJusticeYear {
+  """Supreme Court criminal cases refused leave to appeal."""
+  criminalLeaveRefused: Reading!
+  """Supreme Court criminal cases granted leave to appeal."""
+  criminalLeaveGranted: Reading!
   """Hearing hours in criminal cases decided by district courts during the year."""
   criminalHearingHours: Reading!
   """Criminal cases decided after a hearing in district courts."""
@@ -9033,6 +9215,10 @@ type SwedishJusticeYear {
 }
 
 input SwedishJusticeSelection {
+  """Cases and matters filed, decided and pending on 31 December by detailed category and court."""
+  environmentProceedings: EnvironmentProceedingsChoices
+  """Decided cases requiring permission, cases outside the requirement and totals. Count decisions by court, case category and outcome."""
+  leaveByCategory: LeaveByCategoryChoices
   """Decided criminal appeals and those where the outcome changed. A joint appeal is a separate category."""
   criminalAppeals: CriminalAppealsChoices
   """Decided and amended cases by case category in courts of appeal. Amended cases are a subset."""
@@ -9161,6 +9347,12 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Reported IT use in enterprises with at least ten employees."""
+  environmentalTools(year: Int!): DigitalEnvironmentalTools
+  """Percentage using digital systems to reduce energy consumption."""
+  digitalEnergySavings: StatisticalSeries!
+  """Enterprise use of IT systems for energy, materials and environmental monitoring. Shares and uncertainty by business group."""
+  environmentalSystems: Measure!
   """Use of online services by enterprises with at least ten employees."""
   webServices(year: Int!): EnterpriseWeb
   """Environmental considerations in IT purchases by businesses with ten or more employees."""
@@ -9254,6 +9446,8 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Percentage using digital systems to reduce energy consumption."""
+  digitalEnergySavings: Reading!
   """Businesses with a product catalogue or price list on their website."""
   onlineCatalogue: Reading!
   """Share considering environmental impact in IT purchases."""
@@ -9279,6 +9473,8 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Enterprise use of IT systems for energy, materials and environmental monitoring. Shares and uncertainty by business group."""
+  environmentalSystems: EnvironmentalSystemsChoices
   """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
   salesChannels: SalesChannelsChoices
   """Share of enterprises and margin of error. A business can use multiple options. These percentages describe businesses, not turnover."""
@@ -9643,6 +9839,24 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Relief for high sick pay costs across payroll sizes."""
+  employerRelief(year: Int!): EmployerSickPayRelief
+  """New recipients across all diagnostic groups."""
+  firstAwards(year: Int!): FirstCompensationAwards
+  """Payments for high sick pay costs in thousand SEK."""
+  sickPayReimbursement: StatisticalSeries!
+  """Employers compensated for high sick pay costs."""
+  reimbursedEmployers: StatisticalSeries!
+  """People receiving sickness compensation for the first time."""
+  firstSicknessAwards: StatisticalSeries!
+  """People receiving activity compensation for the first time."""
+  firstActivityAwards: StatisticalSeries!
+  """Employers reporting sick pay, employers compensated and amounts in thousand SEK by annual payroll."""
+  sickPayRelief: Measure!
+  """Refusal counts and rates by review interval, age and sex in the rehabilitation process."""
+  lateSicknessRefusals: Measure!
+  """People awarded compensation for the first time, all diagnoses combined."""
+  newCompensationRecipients: Measure!
   """Activity support and development allowance across age groups."""
   programmeBenefits(year: Int!): ProgrammeBenefits
   """Work injury annuity decisions across injury types."""
@@ -9722,6 +9936,14 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Payments for high sick pay costs in thousand SEK."""
+  sickPayReimbursement: Reading!
+  """Employers compensated for high sick pay costs."""
+  reimbursedEmployers: Reading!
+  """People receiving sickness compensation for the first time."""
+  firstSicknessAwards: Reading!
+  """People receiving activity compensation for the first time."""
+  firstActivityAwards: Reading!
   """Activity support and development allowance payments in thousands of SEK."""
   programmePayments: Reading!
   """People receiving activity support or development allowance."""
@@ -9753,6 +9975,12 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Employers reporting sick pay, employers compensated and amounts in thousand SEK by annual payroll."""
+  sickPayRelief: SickPayReliefChoices
+  """Refusal counts and rates by review interval, age and sex in the rehabilitation process."""
+  lateSicknessRefusals: LateSicknessRefusalsChoices
+  """People awarded compensation for the first time, all diagnoses combined."""
+  newCompensationRecipients: NewCompensationRecipientsChoices
   """Recipients and payments in thousands of SEK across activity support and development allowance. Use published totals across age bands."""
   activitySupport: ActivitySupportChoices
   """Numbers of decisions and percentage by outcome, injury type and sex. A decision is not a unique person."""
@@ -10409,6 +10637,14 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Visits in the last six months among children aged 12–18 in 2023."""
+  youthParticipation(year: Int!): YouthLeisureSurvey
+  """Percentage aged 12–18 visiting a museum."""
+  youthMuseum: StatisticalSeries!
+  """Percentage aged 12–18 visiting a cinema."""
+  youthCinema: StatisticalSeries!
+  """Visits to cultural venues and other leisure activities. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childLeisure: Measure!
   """Reported physical visits and the number of organisations reporting them. Integrated public and school libraries have their own category."""
   services(year: Int!): LibraryServices
   """University library organisations reporting physical visits."""
@@ -10448,6 +10684,10 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """Percentage aged 12–18 visiting a museum."""
+  youthMuseum: Reading!
+  """Percentage aged 12–18 visiting a cinema."""
+  youthCinema: Reading!
   """University library organisations reporting physical visits."""
   universityVisitReports: Reading!
   """Physical visits reported by university libraries."""
@@ -10471,6 +10711,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Visits to cultural venues and other leisure activities. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childLeisure: ChildLeisureChoices
   """People aged 16 and over. Compare each disability definition with its own comparison group. Margins use percentage points or thousands of people."""
   leisureActivities: LeisureActivitiesChoices
   """Reported sums and responding organisations for each indicator and library type. Public libraries exclude the separate integrated category. A borrower may hold several accounts."""
@@ -10486,6 +10728,26 @@ input SwedishCultureSelection {
 }
 
 type SwedishFamilySupport {
+  """Parental leave split by child birth cohort. Each parent used 40–60% of benefit days in the shared group."""
+  sharedDays(year: Int!): ParentalLeaveSharing
+  """Children included in the parental leave comparison by birth year."""
+  leaveCohort: StatisticalSeries!
+  """Children whose parents each used 40–60% of benefit days."""
+  childrenSharingLeave: StatisticalSeries!
+  """Percentage of the birth cohort with leave split within 40–60%."""
+  sharedLeaveShare: StatisticalSeries!
+  """Recipients of care allowance or additional cost compensation and the distribution by sex."""
+  childDisabilitySupport: Measure!
+  """Thousands of compensated days and their distribution by sex. Published years are unevenly spaced."""
+  paidLeaveHistory: Measure!
+  """Children covered by temporary parental benefit and net days. Per-child averages refer either to all children in the population or to children with leave."""
+  childCareDays: Measure!
+  """Children, benefit days used at the same time, days per child and payments in thousand SEK."""
+  simultaneousLeave: Measure!
+  """Parents by education and child birth year, including those splitting days within 40–60%."""
+  sharedLeaveParents: Measure!
+  """Children by birth year whose parents each used 40–60% of benefit days, and all children in scope."""
+  sharedLeaveChildren: Measure!
   """Support for children and seriously ill relatives."""
   care(year: Int!): FamilyCare
   """Parental benefits and paid leave in full-day equivalents."""
@@ -10521,6 +10783,12 @@ type SwedishFamilySupport {
 }
 
 type SwedishFamilySupportYear {
+  """Children included in the parental leave comparison by birth year."""
+  leaveCohort: Reading!
+  """Children whose parents each used 40–60% of benefit days."""
+  childrenSharingLeave: Reading!
+  """Percentage of the birth cohort with leave split within 40–60%."""
+  sharedLeaveShare: Reading!
   """Children covered by ordinary or extended maintenance support."""
   maintenanceChildren: Reading!
   """People receiving care allowance for children with disabilities."""
@@ -10536,6 +10804,18 @@ type SwedishFamilySupportYear {
 }
 
 input SwedishFamilySupportSelection {
+  """Recipients of care allowance or additional cost compensation and the distribution by sex."""
+  childDisabilitySupport: ChildDisabilitySupportChoices
+  """Thousands of compensated days and their distribution by sex. Published years are unevenly spaced."""
+  paidLeaveHistory: PaidLeaveHistoryChoices
+  """Children covered by temporary parental benefit and net days. Per-child averages refer either to all children in the population or to children with leave."""
+  childCareDays: ChildCareDaysChoices
+  """Children, benefit days used at the same time, days per child and payments in thousand SEK."""
+  simultaneousLeave: SimultaneousLeaveChoices
+  """Parents by education and child birth year, including those splitting days within 40–60%."""
+  sharedLeaveParents: SharedLeaveParentsChoices
+  """Children by birth year whose parents each used 40–60% of benefit days, and all children in scope."""
+  sharedLeaveChildren: SharedLeaveChildrenChoices
   """Children covered by maintenance support and amounts by child age, sex and type. Median payment is in SEK."""
   childMaintenance: ChildMaintenanceChoices
   """Care allowance for children with disabilities by recipient sex, age and allowance type."""
@@ -11538,6 +11818,22 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Enterprises with ten or more employees reporting environmental benefits from innovation during 2022–2024."""
+  innovation(year: Int!): EnvironmentalInnovation
+  """Margin of error for the share in percentage points."""
+  greenInnovationMargin: StatisticalSeries!
+  """Percentage of surveyed enterprises reporting environmental benefits from innovation."""
+  greenInnovationShare: StatisticalSeries!
+  """Estimated enterprises with any environmental benefit from innovation in 2022–2024."""
+  greenInnovators: StatisticalSeries!
+  """Environmental improvements reported by enterprises. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationBenefits: Measure!
+  """Obstacles by innovation status. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationBarriers: Measure!
+  """Financial support by source and use for innovation or other activities. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationFinance: Measure!
+  """Importance of factors encouraging innovation with environmental benefits. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationDrivers: Measure!
   """Published counts of new enterprises across all industries. Figures exclude unknown sex."""
   startups(year: Int!): NewEnterprisesBySex
   """New enterprises classified as led by men across industries."""
@@ -11567,6 +11863,12 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Margin of error for the share in percentage points."""
+  greenInnovationMargin: Reading!
+  """Percentage of surveyed enterprises reporting environmental benefits from innovation."""
+  greenInnovationShare: Reading!
+  """Estimated enterprises with any environmental benefit from innovation in 2022–2024."""
+  greenInnovators: Reading!
   """New enterprises classified as led by men across industries."""
   menLedStartups: Reading!
   """New enterprises classified as led by women across industries."""
@@ -11578,6 +11880,14 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Environmental improvements reported by enterprises. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationBenefits: InnovationBenefitsChoices
+  """Obstacles by innovation status. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationBarriers: InnovationBarriersChoices
+  """Financial support by source and use for innovation or other activities. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationFinance: InnovationFinanceChoices
+  """Importance of factors encouraging innovation with environmental benefits. Survey period 2022–2024, indexed by ending year. Counts and percentages have separate margins."""
+  innovationDrivers: InnovationDriversChoices
   """Counts and sex distribution by industry and national background of the entrepreneur. Unknown sex and background can affect coverage."""
   founderBackground: FounderBackgroundChoices
   """Counts of new enterprises and sex distribution by industry. Some enterprises lack information on the sex of the entrepreneur."""
@@ -12451,6 +12761,72 @@ input SwedishHouseholdEconomySelection {
 }
 
 type SwedishChildhood {
+  """Unadjusted shares aged 0–24 below 60% of median equivalised disposable income."""
+  lowIncome(year: Int!): YouthLowIncome
+  """Household benefits for children aged 0–17 across all family types and sibling counts."""
+  familyBenefits(year: Int!): ChildFamilyBenefits
+  """Distinguish adoption events from children already adopted."""
+  adoptions(year: Int!): AdoptionFigures
+  """Living conditions survey for ages 12–18 in 2023."""
+  homeExperience(year: Int!): HomeExperienceSurvey
+  """Percentage aged 0–24 below the threshold this year and in at least two of the previous three."""
+  persistentYouthPoverty: StatisticalSeries!
+  """Percentage aged 0–24 below the relative income threshold this year."""
+  relativeYouthPoverty: StatisticalSeries!
+  """Percentage of children aged 0–17 in households receiving family benefits."""
+  familyBenefitCoverage: StatisticalSeries!
+  """Family benefits as a percentage of disposable income across all children aged 0–17."""
+  familyBenefitIncomeShare: StatisticalSeries!
+  """Adopted children aged 0–17 across all birth countries."""
+  adoptedChildren: StatisticalSeries!
+  """Adoptions of children aged 0–17 during the year."""
+  adoptionsDuringYear: StatisticalSeries!
+  """Percentage aged 12–18 unable to join friends for an activity due to cost."""
+  missedActivities: StatisticalSeries!
+  """Percentage aged 12–18 with a room of their own."""
+  ownRoom: StatisticalSeries!
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByParentalEducation: Measure!
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByBirthplace: Measure!
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByAge: Measure!
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByAge: Measure!
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByBackground: Measure!
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByHousehold: Measure!
+  """Children living at home by type of family benefit. Distinguishes receipt from benefit shares in disposable income."""
+  benefitsByBackground: Measure!
+  """Children living at home by type of family benefit. Distinguishes receipt from benefit shares in disposable income."""
+  benefitsByHousehold: Measure!
+  """Children and young adults aged 0–21 by their own and their parents’ birthplaces."""
+  childBackground: Measure!
+  """Children aged 0–21 who lost a parent during the year or at any time in their lives. Parent categories overlap."""
+  parentalLoss: Measure!
+  """Annual separations among families with children living at home. Percentages, affected children and children in scope by family and income."""
+  parentalSeparation: Measure!
+  """Young people aged 16–21 by family type, including those still at home."""
+  leavingHome: Measure!
+  """Children aged 0–17 by guardianship and family circumstances."""
+  legalGuardians: Measure!
+  """Adoptions during the year of children aged 0–17."""
+  adoptionsByType: Measure!
+  """Adoptions during the year of children aged 0–17."""
+  adoptionsByBirthplace: Measure!
+  """Adopted children and young people aged 0–21 by sex and age. Age totals overlap."""
+  adoptedByType: Measure!
+  """Adopted children and young people aged 0–21 by sex and age. Age totals overlap."""
+  adoptedByBirthplace: Measure!
+  """Perceived safety near home. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childNeighbourhoodSafety: Measure!
+  """How children describe their relationships with parents. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  parentRelations: Measure!
+  """Participation in household tasks. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  householdChores: Measure!
+  """Personal resources and activities forgone because of cost. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  materialResources: Measure!
   """Children aged 0–17 living at home, all housing types."""
   livingSpace(year: Int!): ChildLivingSpace
   """Shares of children aged 0–17 at home with a working mother or father, counted separately."""
@@ -12498,6 +12874,22 @@ type SwedishChildhood {
 }
 
 type SwedishChildhoodYear {
+  """Percentage aged 0–24 below the threshold this year and in at least two of the previous three."""
+  persistentYouthPoverty: Reading!
+  """Percentage aged 0–24 below the relative income threshold this year."""
+  relativeYouthPoverty: Reading!
+  """Percentage of children aged 0–17 in households receiving family benefits."""
+  familyBenefitCoverage: Reading!
+  """Family benefits as a percentage of disposable income across all children aged 0–17."""
+  familyBenefitIncomeShare: Reading!
+  """Adopted children aged 0–17 across all birth countries."""
+  adoptedChildren: Reading!
+  """Adoptions of children aged 0–17 during the year."""
+  adoptionsDuringYear: Reading!
+  """Percentage aged 12–18 unable to join friends for an activity due to cost."""
+  missedActivities: Reading!
+  """Percentage aged 12–18 with a room of their own."""
+  ownRoom: Reading!
   """Average space per person for children aged 0–17 living at home."""
   childLivingSpace: Reading!
   """Children aged 0–17 living at home."""
@@ -12513,6 +12905,48 @@ type SwedishChildhoodYear {
 }
 
 input SwedishChildhoodSelection {
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByParentalEducation: YouthPovertyByParentalEducationChoices
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByBirthplace: YouthPovertyByBirthplaceChoices
+  """Share aged 0–24 below the relative income threshold or basic costs, in the current year or persistently. Check age adjustment."""
+  youthPovertyByAge: YouthPovertyByAgeChoices
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByAge: ChildIncomeBandsByAgeChoices
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByBackground: ChildIncomeBandsByBackgroundChoices
+  """Children living at home by family income relative to the median. Counts cover ages 0–21."""
+  childIncomeBandsByHousehold: ChildIncomeBandsByHouseholdChoices
+  """Children living at home by type of family benefit. Distinguishes receipt from benefit shares in disposable income."""
+  benefitsByBackground: BenefitsByBackgroundChoices
+  """Children living at home by type of family benefit. Distinguishes receipt from benefit shares in disposable income."""
+  benefitsByHousehold: BenefitsByHouseholdChoices
+  """Children and young adults aged 0–21 by their own and their parents’ birthplaces."""
+  childBackground: ChildBackgroundChoices
+  """Children aged 0–21 who lost a parent during the year or at any time in their lives. Parent categories overlap."""
+  parentalLoss: ParentalLossChoices
+  """Annual separations among families with children living at home. Percentages, affected children and children in scope by family and income."""
+  parentalSeparation: ParentalSeparationChoices
+  """Young people aged 16–21 by family type, including those still at home."""
+  leavingHome: LeavingHomeChoices
+  """Children aged 0–17 by guardianship and family circumstances."""
+  legalGuardians: LegalGuardiansChoices
+  """Adoptions during the year of children aged 0–17."""
+  adoptionsByType: AdoptionsByTypeChoices
+  """Adoptions during the year of children aged 0–17."""
+  adoptionsByBirthplace: AdoptionsByBirthplaceChoices
+  """Adopted children and young people aged 0–21 by sex and age. Age totals overlap."""
+  adoptedByType: AdoptedByTypeChoices
+  """Adopted children and young people aged 0–21 by sex and age. Age totals overlap."""
+  adoptedByBirthplace: AdoptedByBirthplaceChoices
+  """Perceived safety near home. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childNeighbourhoodSafety: ChildNeighbourhoodSafetyChoices
+  """How children describe their relationships with parents. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  parentRelations: ParentRelationsChoices
+  """Participation in household tasks. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  householdChores: HouseholdChoresChoices
+  """Personal resources and activities forgone because of cost. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  materialResources: MaterialResourcesChoices
   """Children and young people aged 0–21 by number of siblings in the home. Totals and individual ages overlap."""
   siblingsAtHome: SiblingsAtHomeChoices
   """Children and young people living at home and their average living space by housing type. The two age ranges overlap."""
@@ -13528,6 +13962,14 @@ input SwedishSocialConditionsSelection {
 }
 
 type SwedishMigration {
+  """Children aged 0–18 accompanying labour migrants at first registration."""
+  labourMigration(year: Int!): LabourMigrationFamilies
+  """Children aged 0–18 accompanying labour migrants."""
+  labourMigrantChildren: StatisticalSeries!
+  """Share of refugees and relatives with a first work income or self-employment registration. Year identifies the reception cohort. Age coverage expanded in 2023."""
+  firstWorkIncome: Measure!
+  """Children aged 0–18 accompanying labour migrants at first registration in Sweden. Small counts can be adjusted."""
+  accompanyingChildren: Measure!
   """Immigration of people with non-Nordic citizenship by reason for residence."""
   reasons(year: Int!): ResidenceReasons
   """Registered international moves and published balance, all ages and countries."""
@@ -13551,6 +13993,8 @@ type SwedishMigration {
 }
 
 type SwedishMigrationYear {
+  """Children aged 0–18 accompanying labour migrants."""
+  labourMigrantChildren: Reading!
   """Registered moves to Sweden for work by people with non-Nordic citizenship."""
   workMoves: Reading!
   """Registered immigration minus emigration across all countries. Published net moves may differ from subtraction due to disclosure protection."""
@@ -13558,6 +14002,10 @@ type SwedishMigrationYear {
 }
 
 input SwedishMigrationSelection {
+  """Share of refugees and relatives with a first work income or self-employment registration. Year identifies the reception cohort. Age coverage expanded in 2023."""
+  firstWorkIncome: FirstWorkIncomeChoices
+  """Children aged 0–18 accompanying labour migrants at first registration in Sweden. Small counts can be adjusted."""
+  accompanyingChildren: AccompanyingChildrenChoices
   """Detailed residence grounds for immigration by citizens of non-Nordic countries. These are moves, not counts of permit decisions."""
   residenceDetails: ResidenceDetailsChoices
   """Registered moves by citizens of countries outside the Nordic region by grouped reason, age and sex. Small disclosure adjustments can affect totals."""
@@ -14639,6 +15087,14 @@ input SwedishMaternalHealthSelection {
 }
 
 type SwedishCourtPerformance {
+  """Pending criminal cases in the Supreme Court. Duration thresholds overlap."""
+  pendingAppeals(year: Int!): PendingCriminalAppeals
+  """Criminal cases pending over six months in the Supreme Court."""
+  olderCriminalAppeals: StatisticalSeries!
+  """Criminal cases pending in the Supreme Court."""
+  pendingCriminalAppeals: StatisticalSeries!
+  """Pending cases in appellate and administrative courts and matters in rent and tenancy tribunals. Older cases also enter each shorter threshold."""
+  pendingByCourt: Measure!
   """Criminal cases pending in district courts at year-end. The thresholds overlap."""
   pendingCases(year: Int!): PendingCriminalCases
   """Youth cases decided by district courts with processing time percentiles in months."""
@@ -14692,6 +15148,10 @@ type SwedishCourtPerformance {
 }
 
 type SwedishCourtPerformanceYear {
+  """Criminal cases pending over six months in the Supreme Court."""
+  olderCriminalAppeals: Reading!
+  """Criminal cases pending in the Supreme Court."""
+  pendingCriminalAppeals: Reading!
   """Criminal cases pending for more than two years in district courts at year-end."""
   pendingCriminalOverTwoYears: Reading!
   """Criminal cases pending for more than twelve months in district courts at year-end."""
@@ -14723,6 +15183,8 @@ type SwedishCourtPerformanceYear {
 }
 
 input SwedishCourtPerformanceSelection {
+  """Pending cases in appellate and administrative courts and matters in rent and tenancy tribunals. Older cases also enter each shorter threshold."""
+  pendingByCourt: PendingByCourtChoices
   """Year-end stocks. Cases pending over two years also count towards both shorter thresholds."""
   pendingAge: PendingAgeChoices
   """Decided youth cases and the median and 75th percentile time to decision in months. Age groups are components of the total."""
@@ -16090,6 +16552,14 @@ input SwedishNonLifeInsuranceSelection {
 }
 
 type SwedishPersonalAssistance {
+  """Annual personal assistance payments for all ages combined."""
+  paymentsByAge(year: Int!): AssistancePaymentsByAge
+  """Personal assistance payments in thousand SEK."""
+  annualAssistancePayments: StatisticalSeries!
+  """People receiving assistance payments during the year."""
+  paidAssistanceRecipients: StatisticalSeries!
+  """Annual recipients and payments in thousand SEK by age and sex."""
+  assistanceByAgeAndSex: Measure!
   """New awards during the year across all needs and groups."""
   firstAwards(year: Int!): FirstAssistanceAwards
   """People entitled to state assistance allowance in December and their mean weekly hours."""
@@ -16111,6 +16581,10 @@ type SwedishPersonalAssistance {
 }
 
 type SwedishPersonalAssistanceYear {
+  """Personal assistance payments in thousand SEK."""
+  annualAssistancePayments: Reading!
+  """People receiving assistance payments during the year."""
+  paidAssistanceRecipients: Reading!
   """Mean weekly hours across all needs for first awards."""
   firstAwardHours: Reading!
   """First awards of personal assistance allowance during the year."""
@@ -16122,6 +16596,8 @@ type SwedishPersonalAssistanceYear {
 }
 
 input SwedishPersonalAssistanceSelection {
+  """Annual recipients and payments in thousand SEK by age and sex."""
+  assistanceByAgeAndSex: AssistanceByAgeAndSexChoices
   """First awards and mean weekly hours by personal need and statutory eligibility group. Basic needs are a subset of all needs. A person can have several needs."""
   assistanceNeeds: AssistanceNeedsChoices
   """December recipients and mean weekly hours by age, sex and type of organisation providing assistance. Use the published total across providers."""
@@ -19619,4 +20095,764 @@ type OccupationalHealthSurvey {
   share: AnnualFact!
   """Uncertainty of the reported share in percentage points."""
   uncertainty: AnnualFact!
+}
+
+type SwedishSchoolLife {
+  """Daily habits at ages 11, 13 and 15 by school year end."""
+  habits(year: Int!): PupilHabitsSurvey
+  """Self-reports at ages 11, 13 and 15 by school year end."""
+  wellbeing(year: Int!): PupilWellbeingSurvey
+  """School health survey at ages 11, 13 and 15 by school year end."""
+  schoolwork(year: Int!): SchoolworkSurvey
+  """Percentage drinking soft drinks at least once daily."""
+  softDrinksPupils: StatisticalSeries!
+  """Percentage eating vegetables at least twice daily."""
+  vegetableIntakePupils: StatisticalSeries!
+  """Percentage active for at least 60 minutes daily."""
+  activePupils: StatisticalSeries!
+  """Percentage rating their health good or very good."""
+  healthyPupils: StatisticalSeries!
+  """Percentage with at least two frequent physical or psychological complaints."""
+  recurringPupilSymptoms: StatisticalSeries!
+  """Percentage reporting high life satisfaction."""
+  satisfiedPupils: StatisticalSeries!
+  """Percentage reporting good relationships with teachers."""
+  positiveTeacherRelations: StatisticalSeries!
+  """Percentage bullied at school at least two or three times a month."""
+  bulliedPupils: StatisticalSeries!
+  """Number answering the schoolwork stress question."""
+  schoolworkResponses: StatisticalSeries!
+  """Upper confidence limit for schoolwork stress in percent."""
+  schoolworkStressUpper: StatisticalSeries!
+  """Lower confidence limit for schoolwork stress in percent."""
+  schoolworkStressLower: StatisticalSeries!
+  """Percentage fairly or very stressed by schoolwork."""
+  schoolworkStress: StatisticalSeries!
+  """Overweight and obesity by age and sex adjusted body mass index thresholds. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilWeight: Measure!
+  """Pupils drinking soft drinks daily. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  dailySoftDrinks: Measure!
+  """Pupils eating vegetables at least twice daily. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilVegetables: Measure!
+  """At least 60 minutes of physical activity on each of the past seven days. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  dailyActivity: Measure!
+  """Health, mood and symptoms in the living conditions survey. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childHealthExperience: Measure!
+  """Pupils who rate their health as good or very good. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilHealth: Measure!
+  """At least two physical or psychological complaints more than once a week over six months. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilSymptoms: Measure!
+  """Pupils reporting high life satisfaction. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilSatisfaction: Measure!
+  """Perceived safety in different school settings. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  schoolSafety: Measure!
+  """Learning conditions, support and how pupils feel about school. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  classExperience: Measure!
+  """Long-term illness or disability affecting school participation. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolLimitations: Measure!
+  """Pupils reporting good relationships with teachers. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  teacherRelations: Measure!
+  """Bullied at least two or three times per month in recent months. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolBullying: Measure!
+  """Pupils fairly or very stressed by schoolwork. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolPressure: Measure!
+}
+
+type SwedishSchoolLifeYear {
+  """Percentage drinking soft drinks at least once daily."""
+  softDrinksPupils: Reading!
+  """Percentage eating vegetables at least twice daily."""
+  vegetableIntakePupils: Reading!
+  """Percentage active for at least 60 minutes daily."""
+  activePupils: Reading!
+  """Percentage rating their health good or very good."""
+  healthyPupils: Reading!
+  """Percentage with at least two frequent physical or psychological complaints."""
+  recurringPupilSymptoms: Reading!
+  """Percentage reporting high life satisfaction."""
+  satisfiedPupils: Reading!
+  """Percentage reporting good relationships with teachers."""
+  positiveTeacherRelations: Reading!
+  """Percentage bullied at school at least two or three times a month."""
+  bulliedPupils: Reading!
+  """Number answering the schoolwork stress question."""
+  schoolworkResponses: Reading!
+  """Upper confidence limit for schoolwork stress in percent."""
+  schoolworkStressUpper: Reading!
+  """Lower confidence limit for schoolwork stress in percent."""
+  schoolworkStressLower: Reading!
+  """Percentage fairly or very stressed by schoolwork."""
+  schoolworkStress: Reading!
+}
+
+input SwedishSchoolLifeSelection {
+  """Overweight and obesity by age and sex adjusted body mass index thresholds. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilWeight: PupilWeightChoices
+  """Pupils drinking soft drinks daily. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  dailySoftDrinks: DailySoftDrinksChoices
+  """Pupils eating vegetables at least twice daily. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilVegetables: PupilVegetablesChoices
+  """At least 60 minutes of physical activity on each of the past seven days. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  dailyActivity: DailyActivityChoices
+  """Health, mood and symptoms in the living conditions survey. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  childHealthExperience: ChildHealthExperienceChoices
+  """Pupils who rate their health as good or very good. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilHealth: PupilHealthChoices
+  """At least two physical or psychological complaints more than once a week over six months. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilSymptoms: PupilSymptomsChoices
+  """Pupils reporting high life satisfaction. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  pupilSatisfaction: PupilSatisfactionChoices
+  """Perceived safety in different school settings. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  schoolSafety: SchoolSafetyChoices
+  """Learning conditions, support and how pupils feel about school. Ages 12–18 in 2023. Shares and estimated counts in thousands have separate margins of error."""
+  classExperience: ClassExperienceChoices
+  """Long-term illness or disability affecting school participation. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolLimitations: SchoolLimitationsChoices
+  """Pupils reporting good relationships with teachers. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  teacherRelations: TeacherRelationsChoices
+  """Bullied at least two or three times per month in recent months. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolBullying: SchoolBullyingChoices
+  """Pupils fairly or very stressed by schoolwork. Ages 11, 13 and 15 by school year end. Family finances are self-rated."""
+  schoolPressure: SchoolPressureChoices
+}
+
+"""Choose exact labels from temperatureThresholds.classifications. Omit a choice to browse."""
+input TemperatureThresholdsChoices {
+  station: String
+  statistic: String
+}
+
+"""Choose exact labels from leaveByCategory.classifications. Omit a choice to browse."""
+input LeaveByCategoryChoices {
+  court: String
+  category: String
+  outcome: String
+}
+
+"""Choose exact labels from environmentProceedings.classifications. Omit a choice to browse."""
+input EnvironmentProceedingsChoices {
+  court: String
+  category: String
+  stage: String
+}
+
+"""Choose exact labels from pendingByCourt.classifications. Omit a choice to browse."""
+input PendingByCourtChoices {
+  court: String
+  category: String
+  duration: String
+}
+
+"""Choose exact labels from sharedLeaveChildren.classifications. Omit a choice to browse."""
+input SharedLeaveChildrenChoices {
+  statistic: String
+}
+
+"""Choose exact labels from sharedLeaveParents.classifications. Omit a choice to browse."""
+input SharedLeaveParentsChoices {
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from simultaneousLeave.classifications. Omit a choice to browse."""
+input SimultaneousLeaveChoices {
+  statistic: String
+}
+
+"""Choose exact labels from childCareDays.classifications. Omit a choice to browse."""
+input ChildCareDaysChoices {
+  age: String
+  sex: String
+  reason: String
+  statistic: String
+}
+
+"""Choose exact labels from paidLeaveHistory.classifications. Omit a choice to browse."""
+input PaidLeaveHistoryChoices {
+  benefit: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childDisabilitySupport.classifications. Omit a choice to browse."""
+input ChildDisabilitySupportChoices {
+  benefit: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from newCompensationRecipients.classifications. Omit a choice to browse."""
+input NewCompensationRecipientsChoices {
+  benefit: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from lateSicknessRefusals.classifications. Omit a choice to browse."""
+input LateSicknessRefusalsChoices {
+  interval: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sickPayRelief.classifications. Omit a choice to browse."""
+input SickPayReliefChoices {
+  payroll: String
+  statistic: String
+}
+
+"""Choose exact labels from assistanceByAgeAndSex.classifications. Omit a choice to browse."""
+input AssistanceByAgeAndSexChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from parentContracts.classifications. Omit a choice to browse."""
+input ParentContractsChoices {
+  employment: String
+  childAge: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolPressure.classifications. Omit a choice to browse."""
+input SchoolPressureChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolBullying.classifications. Omit a choice to browse."""
+input SchoolBullyingChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from teacherRelations.classifications. Omit a choice to browse."""
+input TeacherRelationsChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolLimitations.classifications. Omit a choice to browse."""
+input SchoolLimitationsChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from classExperience.classifications. Omit a choice to browse."""
+input ClassExperienceChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolSafety.classifications. Omit a choice to browse."""
+input SchoolSafetyChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilSatisfaction.classifications. Omit a choice to browse."""
+input PupilSatisfactionChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilSymptoms.classifications. Omit a choice to browse."""
+input PupilSymptomsChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilHealth.classifications. Omit a choice to browse."""
+input PupilHealthChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHealthExperience.classifications. Omit a choice to browse."""
+input ChildHealthExperienceChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dailyActivity.classifications. Omit a choice to browse."""
+input DailyActivityChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilVegetables.classifications. Omit a choice to browse."""
+input PupilVegetablesChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dailySoftDrinks.classifications. Omit a choice to browse."""
+input DailySoftDrinksChoices {
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilWeight.classifications. Omit a choice to browse."""
+input PupilWeightChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from materialResources.classifications. Omit a choice to browse."""
+input MaterialResourcesChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from householdChores.classifications. Omit a choice to browse."""
+input HouseholdChoresChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from parentRelations.classifications. Omit a choice to browse."""
+input ParentRelationsChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childNeighbourhoodSafety.classifications. Omit a choice to browse."""
+input ChildNeighbourhoodSafetyChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adoptedByBirthplace.classifications. Omit a choice to browse."""
+input AdoptedByBirthplaceChoices {
+  sex: String
+  age: String
+  birthplace: String
+}
+
+"""Choose exact labels from adoptedByType.classifications. Omit a choice to browse."""
+input AdoptedByTypeChoices {
+  sex: String
+  age: String
+  type: String
+}
+
+"""Choose exact labels from adoptionsByBirthplace.classifications. Omit a choice to browse."""
+input AdoptionsByBirthplaceChoices {
+  sex: String
+  birthplace: String
+}
+
+"""Choose exact labels from adoptionsByType.classifications. Omit a choice to browse."""
+input AdoptionsByTypeChoices {
+  sex: String
+  type: String
+}
+
+"""Choose exact labels from legalGuardians.classifications. Omit a choice to browse."""
+input LegalGuardiansChoices {
+  sex: String
+  guardianship: String
+  family: String
+}
+
+"""Choose exact labels from leavingHome.classifications. Omit a choice to browse."""
+input LeavingHomeChoices {
+  sex: String
+  age: String
+  family: String
+}
+
+"""Choose exact labels from parentalSeparation.classifications. Omit a choice to browse."""
+input ParentalSeparationChoices {
+  sex: String
+  age: String
+  family: String
+  background: String
+  income: String
+  statistic: String
+}
+
+"""Choose exact labels from parentalLoss.classifications. Omit a choice to browse."""
+input ParentalLossChoices {
+  period: String
+  sex: String
+  age: String
+  parent: String
+  statistic: String
+}
+
+"""Choose exact labels from childBackground.classifications. Omit a choice to browse."""
+input ChildBackgroundChoices {
+  sex: String
+  age: String
+  background: String
+}
+
+"""Choose exact labels from benefitsByHousehold.classifications. Omit a choice to browse."""
+input BenefitsByHouseholdChoices {
+  sex: String
+  age: String
+  benefit: String
+  family: String
+  siblings: String
+  statistic: String
+}
+
+"""Choose exact labels from benefitsByBackground.classifications. Omit a choice to browse."""
+input BenefitsByBackgroundChoices {
+  sex: String
+  age: String
+  benefit: String
+  background: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from childIncomeBandsByHousehold.classifications. Omit a choice to browse."""
+input ChildIncomeBandsByHouseholdChoices {
+  sex: String
+  age: String
+  income: String
+  family: String
+  siblings: String
+}
+
+"""Choose exact labels from childIncomeBandsByBackground.classifications. Omit a choice to browse."""
+input ChildIncomeBandsByBackgroundChoices {
+  sex: String
+  age: String
+  income: String
+  background: String
+  education: String
+}
+
+"""Choose exact labels from childIncomeBandsByAge.classifications. Omit a choice to browse."""
+input ChildIncomeBandsByAgeChoices {
+  sex: String
+  age: String
+  income: String
+}
+
+"""Choose exact labels from youthPovertyByAge.classifications. Omit a choice to browse."""
+input YouthPovertyByAgeChoices {
+  threshold: String
+  duration: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from youthPovertyByBirthplace.classifications. Omit a choice to browse."""
+input YouthPovertyByBirthplaceChoices {
+  threshold: String
+  duration: String
+  birthplace: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from youthPovertyByParentalEducation.classifications. Omit a choice to browse."""
+input YouthPovertyByParentalEducationChoices {
+  threshold: String
+  duration: String
+  education: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from childLeisure.classifications. Omit a choice to browse."""
+input ChildLeisureChoices {
+  indicator: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from crowdingByAge.classifications. Omit a choice to browse."""
+input CrowdingByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from crowdingByArea.classifications. Omit a choice to browse."""
+input CrowdingByAreaChoices {
+  area: String
+  adjustment: String
+  sex: String
+}
+
+"""Choose exact labels from ninthGradeMerit.classifications. Omit a choice to browse."""
+input NinthGradeMeritChoices {
+  background: String
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from upperSecondaryGrades.classifications. Omit a choice to browse."""
+input UpperSecondaryGradesChoices {
+  education: String
+  background: String
+  sex: String
+}
+
+"""Choose exact labels from programmeChoices.classifications. Omit a choice to browse."""
+input ProgrammeChoicesChoices {
+  programme: String
+  education: String
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from accompanyingChildren.classifications. Omit a choice to browse."""
+input AccompanyingChildrenChoices {
+  age: String
+  sex: String
+  origin: String
+}
+
+"""Choose exact labels from firstWorkIncome.classifications. Omit a choice to browse."""
+input FirstWorkIncomeChoices {
+  age: String
+  yearsSinceReception: String
+  sex: String
+}
+
+"""Choose exact labels from innovationDrivers.classifications. Omit a choice to browse."""
+input InnovationDriversChoices {
+  driver: String
+  importance: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationFinance.classifications. Omit a choice to browse."""
+input InnovationFinanceChoices {
+  support: String
+  use: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationBarriers.classifications. Omit a choice to browse."""
+input InnovationBarriersChoices {
+  obstacle: String
+  status: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationBenefits.classifications. Omit a choice to browse."""
+input InnovationBenefitsChoices {
+  benefit: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from environmentalSystems.classifications. Omit a choice to browse."""
+input EnvironmentalSystemsChoices {
+  practice: String
+  population: String
+  statistic: String
+}
+
+type TemperatureExtremes {
+  """Highest daily maximum in Stockholm in °C."""
+  maximum: AnnualFact!
+  """Lowest daily minimum in Stockholm in °C."""
+  minimum: AnnualFact!
+  """Days reaching at least 25 °C in Stockholm."""
+  summerDays: AnnualFact!
+  """Days with maximum below freezing in Stockholm."""
+  iceDays: AnnualFact!
+  """Days with minimum below freezing in Stockholm."""
+  frostDays: AnnualFact!
+}
+
+type CriminalAppealDecisions {
+  """Supreme Court criminal cases granted leave to appeal."""
+  granted: AnnualFact!
+  """Supreme Court criminal cases refused leave to appeal."""
+  refused: AnnualFact!
+}
+
+type PendingCriminalAppeals {
+  """Criminal cases pending in the Supreme Court."""
+  total: AnnualFact!
+  """Criminal cases pending over six months in the Supreme Court."""
+  overSixMonths: AnnualFact!
+}
+
+type ParentalLeaveSharing {
+  """Percentage of the birth cohort with leave split within 40–60%."""
+  share: AnnualFact!
+  """Children whose parents each used 40–60% of benefit days."""
+  children: AnnualFact!
+  """Children included in the parental leave comparison by birth year."""
+  population: AnnualFact!
+}
+
+type FirstCompensationAwards {
+  """People receiving activity compensation for the first time."""
+  activity: AnnualFact!
+  """People receiving sickness compensation for the first time."""
+  sickness: AnnualFact!
+}
+
+type EmployerSickPayRelief {
+  """Employers compensated for high sick pay costs."""
+  employers: AnnualFact!
+  """Payments for high sick pay costs in thousand SEK."""
+  compensation: AnnualFact!
+}
+
+type AssistancePaymentsByAge {
+  """People receiving assistance payments during the year."""
+  recipients: AnnualFact!
+  """Personal assistance payments in thousand SEK."""
+  payments: AnnualFact!
+}
+
+type SchoolworkSurvey {
+  """Percentage fairly or very stressed by schoolwork."""
+  stress: AnnualFact!
+  """Lower confidence limit for schoolwork stress in percent."""
+  lower: AnnualFact!
+  """Upper confidence limit for schoolwork stress in percent."""
+  upper: AnnualFact!
+  """Number answering the schoolwork stress question."""
+  responses: AnnualFact!
+  """Percentage bullied at school at least two or three times a month."""
+  bullied: AnnualFact!
+  """Percentage reporting good relationships with teachers."""
+  teachers: AnnualFact!
+}
+
+type PupilWellbeingSurvey {
+  """Percentage reporting high life satisfaction."""
+  satisfied: AnnualFact!
+  """Percentage with at least two frequent physical or psychological complaints."""
+  symptoms: AnnualFact!
+  """Percentage rating their health good or very good."""
+  health: AnnualFact!
+}
+
+type PupilHabitsSurvey {
+  """Percentage active for at least 60 minutes daily."""
+  active: AnnualFact!
+  """Percentage eating vegetables at least twice daily."""
+  vegetables: AnnualFact!
+  """Percentage drinking soft drinks at least once daily."""
+  softDrinks: AnnualFact!
+}
+
+type HomeExperienceSurvey {
+  """Percentage aged 12–18 with a room of their own."""
+  ownRoom: AnnualFact!
+  """Percentage aged 12–18 unable to join friends for an activity due to cost."""
+  costBarrier: AnnualFact!
+}
+
+type YouthLeisureSurvey {
+  """Percentage aged 12–18 visiting a cinema."""
+  cinema: AnnualFact!
+  """Percentage aged 12–18 visiting a museum."""
+  museum: AnnualFact!
+}
+
+type AdoptionFigures {
+  """Adoptions of children aged 0–17 during the year."""
+  duringYear: AnnualFact!
+  """Adopted children aged 0–17 across all birth countries."""
+  children: AnnualFact!
+}
+
+type ChildFamilyBenefits {
+  """Family benefits as a percentage of disposable income across all children aged 0–17."""
+  shareOfIncome: AnnualFact!
+  """Percentage of children aged 0–17 in households receiving family benefits."""
+  coverage: AnnualFact!
+}
+
+type YouthLowIncome {
+  """Percentage aged 0–24 below the relative income threshold this year."""
+  current: AnnualFact!
+  """Percentage aged 0–24 below the threshold this year and in at least two of the previous three."""
+  persistent: AnnualFact!
+}
+
+type YouthHousingConditions {
+  """Unadjusted percentage aged 0–24 in crowded housing."""
+  crowding: AnnualFact!
+}
+
+type YearNineMerit {
+  """Mean merit points for girls completing year nine."""
+  girls: AnnualFact!
+  """Mean merit points for boys completing year nine."""
+  boys: AnnualFact!
+}
+
+type LabourMigrationFamilies {
+  """Children aged 0–18 accompanying labour migrants."""
+  children: AnnualFact!
+}
+
+type EnvironmentalInnovation {
+  """Estimated enterprises with any environmental benefit from innovation in 2022–2024."""
+  enterprises: AnnualFact!
+  """Percentage of surveyed enterprises reporting environmental benefits from innovation."""
+  share: AnnualFact!
+  """Margin of error for the share in percentage points."""
+  margin: AnnualFact!
+}
+
+type DigitalEnvironmentalTools {
+  """Percentage using digital systems to reduce energy consumption."""
+  energy: AnnualFact!
 }
