@@ -1,0 +1,26 @@
+query FamiliesAndWork {
+  sweden {
+    demography {
+      marriageCalendar(year: 2024) {
+        june { value unit }
+        july { value unit }
+        august { value unit }
+      }
+      adoptions(year: 2025) {
+        all { value unit source { notes } }
+        children { value unit }
+        adults { value unit }
+      }
+      mortality(year: 2025) {
+        infants { value unit }
+        allAges { value unit }
+      }
+    }
+    work {
+      familyHours(year: 2025) {
+        women { value unit }
+        men { value unit }
+      }
+    }
+  }
+}

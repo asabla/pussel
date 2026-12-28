@@ -544,7 +544,7 @@ type Sweden {
   consumerProducts: SwedishConsumerProducts!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLife!
-  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  """Environmental health surveys of children and adults. Choose the population, breakdown and statistic. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealth!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWork!
@@ -1244,6 +1244,54 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Employees aged 20–69 with enough information to classify education and occupation match."""
+  matching(year: Int!): EducationMatchFacts
+  """Weekly hours at the main job for people aged 15–74 with children at home aged 0–18."""
+  familyHours(year: Int!): FamilyWorkingHours
+  """National pay for software and system developers across all sectors and sexes."""
+  occupationPay(year: Int!): OccupationPayFacts
+  """Classification links for software and system developers at retrieval in 2026."""
+  developerProfile(year: Int!): SoftwareOccupationLinks
+  """Share whose education partly matches their occupation."""
+  partlyMatchedShare: StatisticalSeries!
+  """Share whose education fully matches their occupation."""
+  fullyMatchedShare: StatisticalSeries!
+  """Employees with enough information to assess the match."""
+  employeesWithMatchData: StatisticalSeries!
+  """Actual hours worked per week by men with children at home."""
+  fathersWeeklyHours: StatisticalSeries!
+  """Actual hours worked per week by women with children at home."""
+  mothersWeeklyHours: StatisticalSeries!
+  """Number of employees in the salary survey estimate."""
+  developerEmployees: StatisticalSeries!
+  """Average monthly pay for software and system developers in SEK."""
+  developerMonthlyPay: StatisticalSeries!
+  """Average basic pay in SEK per month."""
+  developerBasicPay: StatisticalSeries!
+  """International occupation groups linked to software and system developers."""
+  developerInternationalGroups: StatisticalSeries!
+  """Distinct job titles linked to software and system developers."""
+  developerTitles: StatisticalSeries!
+  """Distinct skills linked to software and system developers in the classification."""
+  developerSkills: StatisticalSeries!
+  """Employees aged 20–69 by occupation, using workplace geography. Shares exclude records with insufficient information. Choose one population at a time."""
+  educationMatch: Measure!
+  """Annual register counts by earnings band relative to the income base amount. Age groups overlap."""
+  activityByIncomeLevel: Measure!
+  """Annual register counts by main source of income. Definitions differ from the labour force survey. Age groups overlap."""
+  activityByIncomeSource: Measure!
+  """Weekly working time, absence, overtime and full-time shares at the main job, ages 15–74. Margins for shares are in percentage points."""
+  hoursByChildren: Measure!
+  """Actual weekly hours at the main job among people aged 15–74 with children at home. The margin is in hours."""
+  hoursByYoungestChild: Measure!
+  """National pay and employee counts for broader occupational groups. Sector totals overlap their components."""
+  payBySectorAndOccupation: Measure!
+  """National all-sector basic and monthly pay, relative pay and employees by sex. Compare the same occupation. Pay is in SEK per month."""
+  payByOccupation: Measure!
+  """Distinct occupations in each field at retrieval. Counts describe the classification, not open jobs."""
+  occupationsByField: Measure!
+  """Distinct skills, titles or international groups linked to an occupation at retrieval. Shared skills count once per occupation. Link counts measure classification detail, not labour demand."""
+  occupationLinks: Measure!
   """Employed parents by age of youngest child up to 16, employment status and sex. Counts in thousands and shares have separate uncertainty measures."""
   parentContracts: Measure!
   """Employed people aged 16–74. Respondents can report more than one cause."""
@@ -1379,6 +1427,14 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Aircraft register records at retrieval in 2026. Registration does not establish operational status."""
+  registrations(year: Int!): AircraftRegistrationFacts
+  """Register records with a removal date, across all removal years."""
+  removedAircraft: StatisticalSeries!
+  """Register records without a removal date."""
+  aircraftWithoutRemoval: StatisticalSeries!
+  """Register entries by removal status and maximum takeoff weight. No recorded removal does not establish airworthiness. Zero weights have their own category."""
+  aircraftRegister: Measure!
   """Private purchases from a transport company or an individual. Counts and percentages have separate margins. Check group ages and survey year."""
   onlineTransportPurchases: Measure!
   """County totals at retrieval in 2026. The listing period is unknown. Offers and requests do not establish completed trips."""
@@ -1664,6 +1720,92 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Education entry grant by ending year of the academic year."""
+  academicEntry(year: Int!): AcademicEntryFacts
+  """Student finance by ending year of the academic year. A student can study in Sweden and abroad."""
+  academicFunding(year: Int!): AcademicFinanceFacts
+  """School aid by ending year of the academic year."""
+  academicSchool(year: Int!): AcademicSchoolFacts
+  """Retraining support by ending year of the academic year."""
+  academicRetraining(year: Int!): AcademicRetrainingFacts
+  """School allowances by ending year of the academic year."""
+  schoolYearAid(year: Int!): SchoolYearSupplements
+  """Education entry support in million SEK."""
+  academicEntryPayments: StatisticalSeries!
+  """Recipients of education entry support."""
+  academicEntryStudents: StatisticalSeries!
+  """Recipients of student finance for exchange studies abroad."""
+  academicExchangeStudents: StatisticalSeries!
+  """Grants and loans paid in million SEK."""
+  academicFinancePaid: StatisticalSeries!
+  """Students receiving grants or loans for studies abroad."""
+  academicStudentsAbroad: StatisticalSeries!
+  """Students receiving grants or loans for studies in Sweden."""
+  academicDomesticStudents: StatisticalSeries!
+  """Students receiving grants or loans across study locations."""
+  academicFinanceStudents: StatisticalSeries!
+  """School aid in million SEK."""
+  academicSchoolPayments: StatisticalSeries!
+  """Recipients of school aid in Sweden and abroad."""
+  academicSchoolStudents: StatisticalSeries!
+  """Retraining payments in million SEK."""
+  academicTransitionPayments: StatisticalSeries!
+  """Students receiving retraining support."""
+  academicTransitionStudents: StatisticalSeries!
+  """Recipients in Sweden and abroad."""
+  academicBoardingRecipients: StatisticalSeries!
+  """Recipients of extra allowance in Sweden."""
+  academicExtraRecipients: StatisticalSeries!
+  """Education entry grant by level and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories. The publisher lists two full-time categories separately. Do not combine them."""
+  academicEntryLevel: Measure!
+  """Education entry grant by school, level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicEntryAge: Measure!
+  """Education entry grant by school and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories. The publisher lists two full-time categories separately. Do not combine them."""
+  academicEntryPace: Measure!
+  """Students abroad by world region and study type. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicStudyAbroad: Measure!
+  """Student finance by education level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelAge: Measure!
+  """Student finance by education level and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelPace: Measure!
+  """Student finance by education and grant levels. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelGrant: Measure!
+  """Student finance by pace and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinancePaceAge: Measure!
+  """Student finance by pace and grant level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinancePaceGrant: Measure!
+  """Student finance by school and education level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolLevel: Measure!
+  """Student finance by school and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolPace: Measure!
+  """Student finance by school and grant level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolGrant: Measure!
+  """Student finance by grant level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceGrantAge: Measure!
+  """School aid recipients by world region. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolAbroad: Measure!
+  """School aid by study location and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolAge: Measure!
+  """Domestic school aid by school and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolType: Measure!
+  """Retraining support by age and annual income. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionAgeIncome: Measure!
+  """Retraining support by education level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionLevelAge: Measure!
+  """Retraining support by school and annual income. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionIncome: Measure!
+  """Retraining support by school and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionAge: Measure!
+  """Retraining support by school and education level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionLevel: Measure!
+  """Retraining support by school and study pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionPace: Measure!
+  """Boarding allowance by distance. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicBoarding: Measure!
+  """Domestic boarding allowance by distance and school. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicBoardingSchool: Measure!
+  """Extra school allowance by financial means. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicExtraAllowance: Measure!
   """School aid in Sweden and abroad, including payments for studies abroad."""
   schoolPayments(year: Int!): SchoolAidPayments
   """School aid paid in million SEK."""
@@ -1759,7 +1901,7 @@ type SwedenYear {
   consumerProducts: SwedishConsumerProductsYear!
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLifeYear!
-  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  """Environmental health surveys of children and adults. Choose the population, breakdown and statistic. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealthYear!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWorkYear!
@@ -2123,6 +2265,28 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Share whose education partly matches their occupation."""
+  partlyMatchedShare: Reading!
+  """Share whose education fully matches their occupation."""
+  fullyMatchedShare: Reading!
+  """Employees with enough information to assess the match."""
+  employeesWithMatchData: Reading!
+  """Actual hours worked per week by men with children at home."""
+  fathersWeeklyHours: Reading!
+  """Actual hours worked per week by women with children at home."""
+  mothersWeeklyHours: Reading!
+  """Number of employees in the salary survey estimate."""
+  developerEmployees: Reading!
+  """Average monthly pay for software and system developers in SEK."""
+  developerMonthlyPay: Reading!
+  """Average basic pay in SEK per month."""
+  developerBasicPay: Reading!
+  """International occupation groups linked to software and system developers."""
+  developerInternationalGroups: Reading!
+  """Distinct job titles linked to software and system developers."""
+  developerTitles: Reading!
+  """Distinct skills linked to software and system developers in the classification."""
+  developerSkills: Reading!
   """Uncertainty of the reported share in percentage points."""
   workProblemsUncertainty: Reading!
   """Share of employed people reporting work-related health problems, percent."""
@@ -2154,6 +2318,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Register records with a removal date, across all removal years."""
+  removedAircraft: Reading!
+  """Register records without a removal date."""
+  aircraftWithoutRemoval: Reading!
   """Percent of dwellings within 400 metres of a stop."""
   dwellingsNearStop: Reading!
   """Percent of residents within 400 metres of a stop."""
@@ -2289,6 +2457,32 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Education entry support in million SEK."""
+  academicEntryPayments: Reading!
+  """Recipients of education entry support."""
+  academicEntryStudents: Reading!
+  """Recipients of student finance for exchange studies abroad."""
+  academicExchangeStudents: Reading!
+  """Grants and loans paid in million SEK."""
+  academicFinancePaid: Reading!
+  """Students receiving grants or loans for studies abroad."""
+  academicStudentsAbroad: Reading!
+  """Students receiving grants or loans for studies in Sweden."""
+  academicDomesticStudents: Reading!
+  """Students receiving grants or loans across study locations."""
+  academicFinanceStudents: Reading!
+  """School aid in million SEK."""
+  academicSchoolPayments: Reading!
+  """Recipients of school aid in Sweden and abroad."""
+  academicSchoolStudents: Reading!
+  """Retraining payments in million SEK."""
+  academicTransitionPayments: Reading!
+  """Students receiving retraining support."""
+  academicTransitionStudents: Reading!
+  """Recipients in Sweden and abroad."""
+  academicBoardingRecipients: Reading!
+  """Recipients of extra allowance in Sweden."""
+  academicExtraRecipients: Reading!
   """School aid paid in million SEK."""
   schoolAidPaid: Reading!
   """People receiving school aid in Sweden or abroad."""
@@ -2360,7 +2554,7 @@ input SeriesSelection {
   consumerProducts: SwedishConsumerProductsSelection
   """Pupil health, learning environment, safety and relationships. School health waves use the ending year. Check ages and question wording before comparing surveys."""
   schoolLife: SwedishSchoolLifeSelection
-  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  """Environmental health surveys of children and adults. Choose the population, breakdown and statistic. Survey waves and eligible respondents vary by question."""
   environmentalHealth: SwedishEnvironmentalHealthSelection
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWorkSelection
@@ -2509,6 +2703,94 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Distinct skills linked to software and system developers in the classification."""
+  DEVELOPER_SKILLS
+  """Distinct job titles linked to software and system developers."""
+  DEVELOPER_TITLES
+  """International occupation groups linked to software and system developers."""
+  DEVELOPER_INTERNATIONAL_GROUPS
+  """Average basic pay in SEK per month."""
+  DEVELOPER_BASIC_PAY
+  """Average monthly pay for software and system developers in SEK."""
+  DEVELOPER_MONTHLY_PAY
+  """Number of employees in the salary survey estimate."""
+  DEVELOPER_EMPLOYEES
+  """Actual hours worked per week by women with children at home."""
+  MOTHERS_WEEKLY_HOURS
+  """Actual hours worked per week by men with children at home."""
+  FATHERS_WEEKLY_HOURS
+  """Employees with enough information to assess the match."""
+  EMPLOYEES_WITH_MATCH_DATA
+  """Share whose education fully matches their occupation."""
+  FULLY_MATCHED_SHARE
+  """Share whose education partly matches their occupation."""
+  PARTLY_MATCHED_SHARE
+  """Register records without a removal date."""
+  AIRCRAFT_WITHOUT_REMOVAL
+  """Register records with a removal date, across all removal years."""
+  REMOVED_AIRCRAFT
+  """Marriages recorded in June."""
+  JUNE_MARRIAGES
+  """Marriages recorded in July."""
+  JULY_MARRIAGES
+  """Marriages recorded in August."""
+  AUGUST_MARRIAGES
+  """New adoptions in the population, including adults."""
+  NEWLY_ADOPTED_PEOPLE
+  """Newly adopted people under 18."""
+  NEWLY_ADOPTED_CHILDREN
+  """Newly adopted people aged 18 and over."""
+  NEWLY_ADOPTED_ADULTS
+  """Deaths before age one per 1,000 live births."""
+  INFANT_DEATHS_PER_THOUSAND
+  """Deaths per 1,000 mean population across ages."""
+  POPULATION_DEATH_RATE
+  """Percentage with good or very good general health."""
+  CHILDREN_GOOD_HEALTH
+  """Percentage with a reported medical diagnosis of asthma."""
+  CHILDREN_WITH_ASTHMA
+  """Percentage with reported symptoms from pollen."""
+  CHILDREN_POLLEN_SYMPTOMS
+  """Percentage with green space within walking distance."""
+  CHILD_GREEN_SPACE_ACCESS
+  """Percentage visiting green space at least weekly."""
+  CHILD_GREEN_SPACE_VISITS
+  """Percentage with signs of mould at home."""
+  CHILD_MOULD_SIGNS
+  """Percentage reporting that the home is often too warm in the warmer half of the year."""
+  CHILD_EXCESS_HEAT
+  """Percentage walking or cycling to school or activities."""
+  WALKING_OR_CYCLING_TO_SCHOOL
+  """Percentage travelling by car to school or activities."""
+  DRIVEN_TO_SCHOOL
+  """Percentage using other or multiple modes of travel."""
+  OTHER_SCHOOL_TRAVEL
+  """Recipients of extra allowance in Sweden."""
+  ACADEMIC_EXTRA_RECIPIENTS
+  """Recipients in Sweden and abroad."""
+  ACADEMIC_BOARDING_RECIPIENTS
+  """Students receiving retraining support."""
+  ACADEMIC_TRANSITION_STUDENTS
+  """Retraining payments in million SEK."""
+  ACADEMIC_TRANSITION_PAYMENTS
+  """Recipients of school aid in Sweden and abroad."""
+  ACADEMIC_SCHOOL_STUDENTS
+  """School aid in million SEK."""
+  ACADEMIC_SCHOOL_PAYMENTS
+  """Students receiving grants or loans across study locations."""
+  ACADEMIC_FINANCE_STUDENTS
+  """Students receiving grants or loans for studies in Sweden."""
+  ACADEMIC_DOMESTIC_STUDENTS
+  """Students receiving grants or loans for studies abroad."""
+  ACADEMIC_STUDENTS_ABROAD
+  """Grants and loans paid in million SEK."""
+  ACADEMIC_FINANCE_PAID
+  """Recipients of student finance for exchange studies abroad."""
+  ACADEMIC_EXCHANGE_STUDENTS
+  """Recipients of education entry support."""
+  ACADEMIC_ENTRY_STUDENTS
+  """Education entry support in million SEK."""
+  ACADEMIC_ENTRY_PAYMENTS
   """Distinct product listings across all formats including products reporting zero nicotine."""
   NICOTINE_POUCH_LISTINGS
   """Median milligrams per pouch across listings. Includes listings reporting zero nicotine."""
@@ -7756,6 +8038,24 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Employees aged 20–69 by occupation, using workplace geography. Shares exclude records with insufficient information. Choose one population at a time."""
+  educationMatch: EducationMatchChoices
+  """Annual register counts by earnings band relative to the income base amount. Age groups overlap."""
+  activityByIncomeLevel: ActivityByIncomeLevelChoices
+  """Annual register counts by main source of income. Definitions differ from the labour force survey. Age groups overlap."""
+  activityByIncomeSource: ActivityByIncomeSourceChoices
+  """Weekly working time, absence, overtime and full-time shares at the main job, ages 15–74. Margins for shares are in percentage points."""
+  hoursByChildren: HoursByChildrenChoices
+  """Actual weekly hours at the main job among people aged 15–74 with children at home. The margin is in hours."""
+  hoursByYoungestChild: HoursByYoungestChildChoices
+  """National pay and employee counts for broader occupational groups. Sector totals overlap their components."""
+  payBySectorAndOccupation: PayBySectorAndOccupationChoices
+  """National all-sector basic and monthly pay, relative pay and employees by sex. Compare the same occupation. Pay is in SEK per month."""
+  payByOccupation: PayByOccupationChoices
+  """Distinct occupations in each field at retrieval. Counts describe the classification, not open jobs."""
+  occupationsByField: OccupationsByFieldChoices
+  """Distinct skills, titles or international groups linked to an occupation at retrieval. Shared skills count once per occupation. Link counts measure classification detail, not labour demand."""
+  occupationLinks: OccupationLinksChoices
   """Employed parents by age of youngest child up to 16, employment status and sex. Counts in thousands and shares have separate uncertainty measures."""
   parentContracts: ParentContractsChoices
   """Share of employed people reporting problems by cause and age, with uncertainty in percentage points. Causes can overlap."""
@@ -7926,6 +8226,8 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Register entries by removal status and maximum takeoff weight. No recorded removal does not establish airworthiness. Zero weights have their own category."""
+  aircraftRegister: AircraftRegisterChoices
   """Private purchases from a transport company or an individual. Counts and percentages have separate margins. Check group ages and survey year."""
   onlineTransportPurchases: OnlineTransportPurchasesChoices
   """County totals at retrieval in 2026. The listing period is unknown. Offers and requests do not establish completed trips."""
@@ -8784,6 +9086,56 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Education entry grant by level and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories. The publisher lists two full-time categories separately. Do not combine them."""
+  academicEntryLevel: AcademicEntryLevelChoices
+  """Education entry grant by school, level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicEntryAge: AcademicEntryAgeChoices
+  """Education entry grant by school and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories. The publisher lists two full-time categories separately. Do not combine them."""
+  academicEntryPace: AcademicEntryPaceChoices
+  """Students abroad by world region and study type. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicStudyAbroad: AcademicStudyAbroadChoices
+  """Student finance by education level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelAge: AcademicFinanceLevelAgeChoices
+  """Student finance by education level and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelPace: AcademicFinanceLevelPaceChoices
+  """Student finance by education and grant levels. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceLevelGrant: AcademicFinanceLevelGrantChoices
+  """Student finance by pace and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinancePaceAge: AcademicFinancePaceAgeChoices
+  """Student finance by pace and grant level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinancePaceGrant: AcademicFinancePaceGrantChoices
+  """Student finance by school and education level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolLevel: AcademicFinanceSchoolLevelChoices
+  """Student finance by school and pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolPace: AcademicFinanceSchoolPaceChoices
+  """Student finance by school and grant level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceSchoolGrant: AcademicFinanceSchoolGrantChoices
+  """Student finance by grant level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicFinanceGrantAge: AcademicFinanceGrantAgeChoices
+  """School aid recipients by world region. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolAbroad: AcademicSchoolAbroadChoices
+  """School aid by study location and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolAge: AcademicSchoolAgeChoices
+  """Domestic school aid by school and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicSchoolType: AcademicSchoolTypeChoices
+  """Retraining support by age and annual income. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionAgeIncome: AcademicTransitionAgeIncomeChoices
+  """Retraining support by education level and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionLevelAge: AcademicTransitionLevelAgeChoices
+  """Retraining support by school and annual income. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionIncome: AcademicTransitionIncomeChoices
+  """Retraining support by school and age. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionAge: AcademicTransitionAgeChoices
+  """Retraining support by school and education level. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionLevel: AcademicTransitionLevelChoices
+  """Retraining support by school and study pace. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicTransitionPace: AcademicTransitionPaceChoices
+  """Boarding allowance by distance. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicBoarding: AcademicBoardingChoices
+  """Domestic boarding allowance by distance and school. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicBoardingSchool: AcademicBoardingSchoolChoices
+  """Extra school allowance by financial means. Academic year ending in the selected year. Use the published totals because students can appear in several categories."""
+  academicExtraAllowance: AcademicExtraAllowanceChoices
   """Recipients and payments in million SEK by benefit and age. The combined figure includes studies abroad."""
   schoolAidByAge: SchoolAidByAgeChoices
   """Entry grants and supplementary grants by level and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
@@ -10531,6 +10883,52 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Population death rates and infant mortality use different denominators."""
+  mortality(year: Int!): PopulationMortalityRates
+  """Newly adopted people by age, across birth regions."""
+  adoptions(year: Int!): AdoptionFacts
+  """Marriages by calendar month, counting events."""
+  marriageCalendar(year: Int!): SummerMarriages
+  """Deaths per 1,000 mean population across ages."""
+  populationDeathRate: StatisticalSeries!
+  """Deaths before age one per 1,000 live births."""
+  infantDeathsPerThousand: StatisticalSeries!
+  """Newly adopted people aged 18 and over."""
+  newlyAdoptedAdults: StatisticalSeries!
+  """Newly adopted people under 18."""
+  newlyAdoptedChildren: StatisticalSeries!
+  """New adoptions in the population, including adults."""
+  newlyAdoptedPeople: StatisticalSeries!
+  """Marriages recorded in August."""
+  augustMarriages: StatisticalSeries!
+  """Marriages recorded in July."""
+  julyMarriages: StatisticalSeries!
+  """Marriages recorded in June."""
+  juneMarriages: StatisticalSeries!
+  """Average population by marital status, sex and age during the year."""
+  meanPopulationByMaritalStatus: Measure!
+  """Average population by sex and age reached during the calendar year."""
+  meanPopulationByCohort: Measure!
+  """Deaths per 1,000 mean population by age at death. For infants the denominator is live births."""
+  mortalityByAge: Measure!
+  """Deaths before age one per 1,000 live births."""
+  infantMortalityBySex: Measure!
+  """People with adoptive parents by birthplace and number of adoptive parents. The year of birth differs from the observation year."""
+  adoptedPopulation: Measure!
+  """Newly adopted people by age, sex and region of birth. Totals include adult adoptions."""
+  newAdoptions: Measure!
+  """Live births and stillbirths by maternal age and multiplicity. Values count children. Age bands overlap."""
+  birthMultiplicity: Measure!
+  """Stillborn children by mother’s age and sex of child. The minimum gestational age changed from 28 to 22 completed weeks on 1 July 2008. Treat 2008 as a break in the series."""
+  stillbirthsByMaternalAge: Measure!
+  """People changing registered partnership status during the year."""
+  partnershipChanges: Measure!
+  """People by registered partnership status on 31 December."""
+  registeredPartnerships: Measure!
+  """People newly married, divorced or widowed by age, couple type and sex. Counts refer to people."""
+  newCivilStatus: Measure!
+  """Events by calendar month of each year. Unknown months are a separate category."""
+  marriagesByMonth: Measure!
   """Fertility, age at first birth, marriages, divorces and infant mortality."""
   families(year: Int!): FamilyFormation
   """Year-end population and demographic events in Sweden."""
@@ -10574,6 +10972,22 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Deaths per 1,000 mean population across ages."""
+  populationDeathRate: Reading!
+  """Deaths before age one per 1,000 live births."""
+  infantDeathsPerThousand: Reading!
+  """Newly adopted people aged 18 and over."""
+  newlyAdoptedAdults: Reading!
+  """Newly adopted people under 18."""
+  newlyAdoptedChildren: Reading!
+  """New adoptions in the population, including adults."""
+  newlyAdoptedPeople: Reading!
+  """Marriages recorded in August."""
+  augustMarriages: Reading!
+  """Marriages recorded in July."""
+  julyMarriages: Reading!
+  """Marriages recorded in June."""
+  juneMarriages: Reading!
   """Expected children per woman under current age-specific fertility rates."""
   totalFertility: Reading!
   """Registered moves out of Sweden during the year."""
@@ -10589,6 +11003,30 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Average population by marital status, sex and age during the year."""
+  meanPopulationByMaritalStatus: MeanPopulationByMaritalStatusChoices
+  """Average population by sex and age reached during the calendar year."""
+  meanPopulationByCohort: MeanPopulationByCohortChoices
+  """Deaths per 1,000 mean population by age at death. For infants the denominator is live births."""
+  mortalityByAge: MortalityByAgeChoices
+  """Deaths before age one per 1,000 live births."""
+  infantMortalityBySex: InfantMortalityBySexChoices
+  """People with adoptive parents by birthplace and number of adoptive parents. The year of birth differs from the observation year."""
+  adoptedPopulation: AdoptedPopulationChoices
+  """Newly adopted people by age, sex and region of birth. Totals include adult adoptions."""
+  newAdoptions: NewAdoptionsChoices
+  """Live births and stillbirths by maternal age and multiplicity. Values count children. Age bands overlap."""
+  birthMultiplicity: BirthMultiplicityChoices
+  """Stillborn children by mother’s age and sex of child. The minimum gestational age changed from 28 to 22 completed weeks on 1 July 2008. Treat 2008 as a break in the series."""
+  stillbirthsByMaternalAge: StillbirthsByMaternalAgeChoices
+  """People changing registered partnership status during the year."""
+  partnershipChanges: PartnershipChangesChoices
+  """People by registered partnership status on 31 December."""
+  registeredPartnerships: RegisteredPartnershipsChoices
+  """People newly married, divorced or widowed by age, couple type and sex. Counts refer to people."""
+  newCivilStatus: NewCivilStatusChoices
+  """Events by calendar month of each year. Unknown months are a separate category."""
+  marriagesByMonth: MarriagesByMonthChoices
   """Deaths by age reached during the year and sex. Single ages and grouped ages overlap."""
   deathsByAge: DeathsByAgeChoices
   """Internal moves by type, age and sex. Age groups overlap. A person may move multiple times."""
@@ -19565,6 +20003,100 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Travel to school and other activities among 12-year-olds."""
+  schoolTravel(year: Int!): SchoolTravelFacts
+  """Reported housing conditions for 12-year-olds."""
+  childHousing(year: Int!): ChildHousingConditions
+  """Access to and use of green space among 12-year-olds."""
+  childOutdoors(year: Int!): ChildGreenSpace
+  """Reported outcomes for 12-year-olds in the environmental health survey."""
+  childHealth(year: Int!): ChildSurveyHealth
+  """Percentage using other or multiple modes of travel."""
+  otherSchoolTravel: StatisticalSeries!
+  """Percentage travelling by car to school or activities."""
+  drivenToSchool: StatisticalSeries!
+  """Percentage walking or cycling to school or activities."""
+  walkingOrCyclingToSchool: StatisticalSeries!
+  """Percentage reporting that the home is often too warm in the warmer half of the year."""
+  childExcessHeat: StatisticalSeries!
+  """Percentage with signs of mould at home."""
+  childMouldSigns: StatisticalSeries!
+  """Percentage visiting green space at least weekly."""
+  childGreenSpaceVisits: StatisticalSeries!
+  """Percentage with green space within walking distance."""
+  childGreenSpaceAccess: StatisticalSeries!
+  """Percentage with reported symptoms from pollen."""
+  childrenPollenSymptoms: StatisticalSeries!
+  """Percentage with a reported medical diagnosis of asthma."""
+  childrenWithAsthma: StatisticalSeries!
+  """Percentage with good or very good general health."""
+  childrenGoodHealth: StatisticalSeries!
+  """At least weekly visits to green space. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGreenVisits: Measure!
+  """Drinking water from a private well. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childWellWater: Measure!
+  """Usual travel mode to and from school or other activities. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSchoolTravel: Measure!
+  """More than one hour a day spent travelling to and from activities. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childTravelTime: Measure!
+  """Difficulty controlling temperature or frequent heat or cold. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeTemperature: Measure!
+  """Reported signs of moisture or mould. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeDamp: Measure!
+  """Weekly difficulty opening windows due to odours during some or all of the year. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childVentilation: Measure!
+  """Weekly difficulty with the selected activity due to traffic noise. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childTrafficNoise: Measure!
+  """Protective clothing or sunscreen at least weekly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSunProtection: Measure!
+  """Caregiver smokes daily inside or outside the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  caregiverSmoking: Measure!
+  """Presence of furry pets at home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childPets: Measure!
+  """Children reporting concern about climate change. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childClimateConcern: Measure!
+  """Exposure to tobacco smoke more than once a week. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSmoke: Measure!
+  """Daily maternal nicotine use or tobacco smoke exposure during pregnancy. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  prenatalNicotine: Measure!
+  """Air quality rated acceptable, fairly good or very good. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAirQuality: Measure!
+  """Influence of chemicals on purchases by product type. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  chemicalPurchases: Measure!
+  """Park, green space or nature within walking distance. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGreenAccess: Measure!
+  """Windows facing traffic and quiet sides of the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childWindows: Measure!
+  """Child eats fish at least monthly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childFish: Measure!
+  """Regular use of wood or other solid fuel at home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  solidFuelAtHome: Measure!
+  """Noise measures taken at the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childNoiseProtection: Measure!
+  """At least one sunburn in the past twelve months. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSunburn: Measure!
+  """Neighbours burning wood within 200 metres of the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  nearbyWoodBurning: Measure!
+  """Reported problems several times a week over the past three months. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childOdours: Measure!
+  """Reported symptoms attributed to indoor conditions at home or school. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childIndoorSymptoms: Measure!
+  """High or very high disturbance at school by sound source. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSchoolNoise: Measure!
+  """High or very high disturbance at home by sound source. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeNoise: Measure!
+  """Mother eats fish at least monthly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  maternalFish: Measure!
+  """Reported doctor diagnosis of asthma. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAsthma: Measure!
+  """Occasional or near daily headphone use. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHeadphones: Measure!
+  """Good or very good health. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGeneralHealth: Measure!
+  """Reported allergic rhinitis. The publisher leaves the precise case definition open. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childRhinitis: Measure!
+  """Reported symptoms by allergen. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAllergies: Measure!
   """Survey estimates of access to nearby nature and uncertainty."""
   outdoors(year: Int!): NatureAccessSurvey
   """Smoking status among adults aged 18–84."""
@@ -19714,6 +20246,26 @@ type SwedishEnvironmentalHealth {
 }
 
 type SwedishEnvironmentalHealthYear {
+  """Percentage using other or multiple modes of travel."""
+  otherSchoolTravel: Reading!
+  """Percentage travelling by car to school or activities."""
+  drivenToSchool: Reading!
+  """Percentage walking or cycling to school or activities."""
+  walkingOrCyclingToSchool: Reading!
+  """Percentage reporting that the home is often too warm in the warmer half of the year."""
+  childExcessHeat: Reading!
+  """Percentage with signs of mould at home."""
+  childMouldSigns: Reading!
+  """Percentage visiting green space at least weekly."""
+  childGreenSpaceVisits: Reading!
+  """Percentage with green space within walking distance."""
+  childGreenSpaceAccess: Reading!
+  """Percentage with reported symptoms from pollen."""
+  childrenPollenSymptoms: Reading!
+  """Percentage with a reported medical diagnosis of asthma."""
+  childrenWithAsthma: Reading!
+  """Percentage with good or very good general health."""
+  childrenGoodHealth: Reading!
   """Published response count for the green space question."""
   natureResponses: Reading!
   """Upper confidence limit for access to nearby green space, percent."""
@@ -19747,6 +20299,72 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """At least weekly visits to green space. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGreenVisits: ChildGreenVisitsChoices
+  """Drinking water from a private well. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childWellWater: ChildWellWaterChoices
+  """Usual travel mode to and from school or other activities. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSchoolTravel: ChildSchoolTravelChoices
+  """More than one hour a day spent travelling to and from activities. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childTravelTime: ChildTravelTimeChoices
+  """Difficulty controlling temperature or frequent heat or cold. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeTemperature: ChildHomeTemperatureChoices
+  """Reported signs of moisture or mould. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeDamp: ChildHomeDampChoices
+  """Weekly difficulty opening windows due to odours during some or all of the year. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childVentilation: ChildVentilationChoices
+  """Weekly difficulty with the selected activity due to traffic noise. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childTrafficNoise: ChildTrafficNoiseChoices
+  """Protective clothing or sunscreen at least weekly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSunProtection: ChildSunProtectionChoices
+  """Caregiver smokes daily inside or outside the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  caregiverSmoking: CaregiverSmokingChoices
+  """Presence of furry pets at home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childPets: ChildPetsChoices
+  """Children reporting concern about climate change. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childClimateConcern: ChildClimateConcernChoices
+  """Exposure to tobacco smoke more than once a week. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSmoke: ChildSmokeChoices
+  """Daily maternal nicotine use or tobacco smoke exposure during pregnancy. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  prenatalNicotine: PrenatalNicotineChoices
+  """Air quality rated acceptable, fairly good or very good. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAirQuality: ChildAirQualityChoices
+  """Influence of chemicals on purchases by product type. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  chemicalPurchases: ChemicalPurchasesChoices
+  """Park, green space or nature within walking distance. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGreenAccess: ChildGreenAccessChoices
+  """Windows facing traffic and quiet sides of the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childWindows: ChildWindowsChoices
+  """Child eats fish at least monthly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childFish: ChildFishChoices
+  """Regular use of wood or other solid fuel at home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  solidFuelAtHome: SolidFuelAtHomeChoices
+  """Noise measures taken at the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childNoiseProtection: ChildNoiseProtectionChoices
+  """At least one sunburn in the past twelve months. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSunburn: ChildSunburnChoices
+  """Neighbours burning wood within 200 metres of the home. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  nearbyWoodBurning: NearbyWoodBurningChoices
+  """Reported problems several times a week over the past three months. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childOdours: ChildOdoursChoices
+  """Reported symptoms attributed to indoor conditions at home or school. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childIndoorSymptoms: ChildIndoorSymptomsChoices
+  """High or very high disturbance at school by sound source. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childSchoolNoise: ChildSchoolNoiseChoices
+  """High or very high disturbance at home by sound source. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHomeNoise: ChildHomeNoiseChoices
+  """Mother eats fish at least monthly. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  maternalFish: MaternalFishChoices
+  """Reported doctor diagnosis of asthma. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAsthma: ChildAsthmaChoices
+  """Occasional or near daily headphone use. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childHeadphones: ChildHeadphonesChoices
+  """Good or very good health. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childGeneralHealth: ChildGeneralHealthChoices
+  """Reported allergic rhinitis. The publisher leaves the precise case definition open. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childRhinitis: ChildRhinitisChoices
+  """Reported symptoms by allergen. Child survey percentages and confidence limits by survey wave. Compare the same breakdown and age coverage."""
+  childAllergies: ChildAllergiesChoices
   """Transport to work, school and other activities, including combined responses."""
   usualTransport: UsualTransportChoices
   """Travel time to and from daily activities."""
@@ -21993,4 +22611,822 @@ type RegisteredDiabetes {
   newCases: AnnualFact!
   """Four-year average prevalence of type 2 diabetes per 100,000 residents aged 25 and over."""
   prevalence: AnnualFact!
+}
+
+"""Choose exact labels from occupationLinks.classifications. Omit a choice to browse."""
+input OccupationLinksChoices {
+  occupation: String
+  link: String
+}
+
+"""Choose exact labels from occupationsByField.classifications. Omit a choice to browse."""
+input OccupationsByFieldChoices {
+  field: String
+}
+
+"""Choose exact labels from payByOccupation.classifications. Omit a choice to browse."""
+input PayByOccupationChoices {
+  sector: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from payBySectorAndOccupation.classifications. Omit a choice to browse."""
+input PayBySectorAndOccupationChoices {
+  sector: String
+  occupationGroup: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hoursByYoungestChild.classifications. Omit a choice to browse."""
+input HoursByYoungestChildChoices {
+  familyStatus: String
+  sex: String
+  youngestChild: String
+  statistic: String
+}
+
+"""Choose exact labels from hoursByChildren.classifications. Omit a choice to browse."""
+input HoursByChildrenChoices {
+  sex: String
+  familyStatus: String
+  children: String
+  statistic: String
+}
+
+"""Choose exact labels from activityByIncomeSource.classifications. Omit a choice to browse."""
+input ActivityByIncomeSourceChoices {
+  incomeSource: String
+  sex: String
+  age: String
+  birthplace: String
+  status: String
+}
+
+"""Choose exact labels from activityByIncomeLevel.classifications. Omit a choice to browse."""
+input ActivityByIncomeLevelChoices {
+  incomeLevel: String
+  sex: String
+  age: String
+  birthplace: String
+  status: String
+}
+
+"""Choose exact labels from educationMatch.classifications. Omit a choice to browse."""
+input EducationMatchChoices {
+  occupationGroup: String
+  population: String
+  statistic: String
+}
+
+"""Choose exact labels from aircraftRegister.classifications. Omit a choice to browse."""
+input AircraftRegisterChoices {
+  registration: String
+  weight: String
+}
+
+"""Choose exact labels from marriagesByMonth.classifications. Omit a choice to browse."""
+input MarriagesByMonthChoices {
+  month: String
+  event: String
+}
+
+"""Choose exact labels from newCivilStatus.classifications. Omit a choice to browse."""
+input NewCivilStatusChoices {
+  status: String
+  coupleType: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from registeredPartnerships.classifications. Omit a choice to browse."""
+input RegisteredPartnershipsChoices {
+  status: String
+  sex: String
+}
+
+"""Choose exact labels from partnershipChanges.classifications. Omit a choice to browse."""
+input PartnershipChangesChoices {
+  status: String
+  sex: String
+}
+
+"""Choose exact labels from stillbirthsByMaternalAge.classifications. Omit a choice to browse."""
+input StillbirthsByMaternalAgeChoices {
+  maternalAge: String
+  sex: String
+}
+
+"""Choose exact labels from birthMultiplicity.classifications. Omit a choice to browse."""
+input BirthMultiplicityChoices {
+  sex: String
+  maternalAge: String
+  multiplicity: String
+  outcome: String
+}
+
+"""Choose exact labels from newAdoptions.classifications. Omit a choice to browse."""
+input NewAdoptionsChoices {
+  sex: String
+  age: String
+  birthplace: String
+}
+
+"""Choose exact labels from adoptedPopulation.classifications. Omit a choice to browse."""
+input AdoptedPopulationChoices {
+  sex: String
+  birthYear: String
+  parentage: String
+}
+
+"""Choose exact labels from infantMortalityBySex.classifications. Omit a choice to browse."""
+input InfantMortalityBySexChoices {
+  sex: String
+}
+
+"""Choose exact labels from mortalityByAge.classifications. Omit a choice to browse."""
+input MortalityByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from meanPopulationByCohort.classifications. Omit a choice to browse."""
+input MeanPopulationByCohortChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from meanPopulationByMaritalStatus.classifications. Omit a choice to browse."""
+input MeanPopulationByMaritalStatusChoices {
+  status: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from childAllergies.classifications. Omit a choice to browse."""
+input ChildAllergiesChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childRhinitis.classifications. Omit a choice to browse."""
+input ChildRhinitisChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childGeneralHealth.classifications. Omit a choice to browse."""
+input ChildGeneralHealthChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHeadphones.classifications. Omit a choice to browse."""
+input ChildHeadphonesChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childAsthma.classifications. Omit a choice to browse."""
+input ChildAsthmaChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from maternalFish.classifications. Omit a choice to browse."""
+input MaternalFishChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHomeNoise.classifications. Omit a choice to browse."""
+input ChildHomeNoiseChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSchoolNoise.classifications. Omit a choice to browse."""
+input ChildSchoolNoiseChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childIndoorSymptoms.classifications. Omit a choice to browse."""
+input ChildIndoorSymptomsChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childOdours.classifications. Omit a choice to browse."""
+input ChildOdoursChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nearbyWoodBurning.classifications. Omit a choice to browse."""
+input NearbyWoodBurningChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSunburn.classifications. Omit a choice to browse."""
+input ChildSunburnChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childNoiseProtection.classifications. Omit a choice to browse."""
+input ChildNoiseProtectionChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelAtHome.classifications. Omit a choice to browse."""
+input SolidFuelAtHomeChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childFish.classifications. Omit a choice to browse."""
+input ChildFishChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childWindows.classifications. Omit a choice to browse."""
+input ChildWindowsChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childGreenAccess.classifications. Omit a choice to browse."""
+input ChildGreenAccessChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from chemicalPurchases.classifications. Omit a choice to browse."""
+input ChemicalPurchasesChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childAirQuality.classifications. Omit a choice to browse."""
+input ChildAirQualityChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from prenatalNicotine.classifications. Omit a choice to browse."""
+input PrenatalNicotineChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSmoke.classifications. Omit a choice to browse."""
+input ChildSmokeChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childClimateConcern.classifications. Omit a choice to browse."""
+input ChildClimateConcernChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childPets.classifications. Omit a choice to browse."""
+input ChildPetsChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from caregiverSmoking.classifications. Omit a choice to browse."""
+input CaregiverSmokingChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSunProtection.classifications. Omit a choice to browse."""
+input ChildSunProtectionChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childTrafficNoise.classifications. Omit a choice to browse."""
+input ChildTrafficNoiseChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childVentilation.classifications. Omit a choice to browse."""
+input ChildVentilationChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHomeDamp.classifications. Omit a choice to browse."""
+input ChildHomeDampChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHomeTemperature.classifications. Omit a choice to browse."""
+input ChildHomeTemperatureChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childTravelTime.classifications. Omit a choice to browse."""
+input ChildTravelTimeChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSchoolTravel.classifications. Omit a choice to browse."""
+input ChildSchoolTravelChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childWellWater.classifications. Omit a choice to browse."""
+input ChildWellWaterChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childGreenVisits.classifications. Omit a choice to browse."""
+input ChildGreenVisitsChoices {
+  category: String
+  breakdown: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicExtraAllowance.classifications. Omit a choice to browse."""
+input AcademicExtraAllowanceChoices {
+  means: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicBoardingSchool.classifications. Omit a choice to browse."""
+input AcademicBoardingSchoolChoices {
+  distance: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicBoarding.classifications. Omit a choice to browse."""
+input AcademicBoardingChoices {
+  location: String
+  distance: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionPace.classifications. Omit a choice to browse."""
+input AcademicTransitionPaceChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionLevel.classifications. Omit a choice to browse."""
+input AcademicTransitionLevelChoices {
+  support: String
+  school: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionAge.classifications. Omit a choice to browse."""
+input AcademicTransitionAgeChoices {
+  support: String
+  school: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionIncome.classifications. Omit a choice to browse."""
+input AcademicTransitionIncomeChoices {
+  support: String
+  school: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionLevelAge.classifications. Omit a choice to browse."""
+input AcademicTransitionLevelAgeChoices {
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTransitionAgeIncome.classifications. Omit a choice to browse."""
+input AcademicTransitionAgeIncomeChoices {
+  support: String
+  age: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicSchoolType.classifications. Omit a choice to browse."""
+input AcademicSchoolTypeChoices {
+  grant: String
+  school: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicSchoolAge.classifications. Omit a choice to browse."""
+input AcademicSchoolAgeChoices {
+  location: String
+  grant: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicSchoolAbroad.classifications. Omit a choice to browse."""
+input AcademicSchoolAbroadChoices {
+  worldRegion: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceGrantAge.classifications. Omit a choice to browse."""
+input AcademicFinanceGrantAgeChoices {
+  location: String
+  support: String
+  grantLevel: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceSchoolGrant.classifications. Omit a choice to browse."""
+input AcademicFinanceSchoolGrantChoices {
+  location: String
+  support: String
+  school: String
+  grantLevel: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceSchoolPace.classifications. Omit a choice to browse."""
+input AcademicFinanceSchoolPaceChoices {
+  location: String
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceSchoolLevel.classifications. Omit a choice to browse."""
+input AcademicFinanceSchoolLevelChoices {
+  location: String
+  support: String
+  school: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinancePaceGrant.classifications. Omit a choice to browse."""
+input AcademicFinancePaceGrantChoices {
+  location: String
+  support: String
+  pace: String
+  grantLevel: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinancePaceAge.classifications. Omit a choice to browse."""
+input AcademicFinancePaceAgeChoices {
+  location: String
+  support: String
+  pace: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceLevelGrant.classifications. Omit a choice to browse."""
+input AcademicFinanceLevelGrantChoices {
+  location: String
+  support: String
+  level: String
+  grantLevel: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceLevelPace.classifications. Omit a choice to browse."""
+input AcademicFinanceLevelPaceChoices {
+  location: String
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicFinanceLevelAge.classifications. Omit a choice to browse."""
+input AcademicFinanceLevelAgeChoices {
+  location: String
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicStudyAbroad.classifications. Omit a choice to browse."""
+input AcademicStudyAbroadChoices {
+  worldRegion: String
+  level: String
+  studyType: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicEntryPace.classifications. Omit a choice to browse."""
+input AcademicEntryPaceChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicEntryAge.classifications. Omit a choice to browse."""
+input AcademicEntryAgeChoices {
+  support: String
+  school: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicEntryLevel.classifications. Omit a choice to browse."""
+input AcademicEntryLevelChoices {
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+}
+
+type SoftwareOccupationLinks {
+  """Distinct skills linked to software and system developers in the classification."""
+  skills: AnnualFact!
+  """Distinct job titles linked to software and system developers."""
+  titles: AnnualFact!
+  """International occupation groups linked to software and system developers."""
+  groups: AnnualFact!
+}
+
+type OccupationPayFacts {
+  """Average basic pay in SEK per month."""
+  basic: AnnualFact!
+  """Average monthly pay for software and system developers in SEK."""
+  monthly: AnnualFact!
+  """Number of employees in the salary survey estimate."""
+  employees: AnnualFact!
+}
+
+type FamilyWorkingHours {
+  """Actual hours worked per week by women with children at home."""
+  women: AnnualFact!
+  """Actual hours worked per week by men with children at home."""
+  men: AnnualFact!
+}
+
+type EducationMatchFacts {
+  """Employees with enough information to assess the match."""
+  employees: AnnualFact!
+  """Share whose education fully matches their occupation."""
+  full: AnnualFact!
+  """Share whose education partly matches their occupation."""
+  partial: AnnualFact!
+}
+
+type AircraftRegistrationFacts {
+  """Register records without a removal date."""
+  listed: AnnualFact!
+  """Register records with a removal date, across all removal years."""
+  removed: AnnualFact!
+}
+
+type SummerMarriages {
+  """Marriages recorded in June."""
+  june: AnnualFact!
+  """Marriages recorded in July."""
+  july: AnnualFact!
+  """Marriages recorded in August."""
+  august: AnnualFact!
+}
+
+type AdoptionFacts {
+  """New adoptions in the population, including adults."""
+  all: AnnualFact!
+  """Newly adopted people under 18."""
+  children: AnnualFact!
+  """Newly adopted people aged 18 and over."""
+  adults: AnnualFact!
+}
+
+type PopulationMortalityRates {
+  """Deaths before age one per 1,000 live births."""
+  infants: AnnualFact!
+  """Deaths per 1,000 mean population across ages."""
+  allAges: AnnualFact!
+}
+
+type ChildSurveyHealth {
+  """Percentage with good or very good general health."""
+  good: AnnualFact!
+  """Percentage with a reported medical diagnosis of asthma."""
+  asthma: AnnualFact!
+  """Percentage with reported symptoms from pollen."""
+  pollen: AnnualFact!
+}
+
+type ChildGreenSpace {
+  """Percentage with green space within walking distance."""
+  access: AnnualFact!
+  """Percentage visiting green space at least weekly."""
+  visits: AnnualFact!
+}
+
+type ChildHousingConditions {
+  """Percentage with signs of mould at home."""
+  damp: AnnualFact!
+  """Percentage reporting that the home is often too warm in the warmer half of the year."""
+  heat: AnnualFact!
+}
+
+type SchoolTravelFacts {
+  """Percentage walking or cycling to school or activities."""
+  active: AnnualFact!
+  """Percentage travelling by car to school or activities."""
+  car: AnnualFact!
+  """Percentage using other or multiple modes of travel."""
+  other: AnnualFact!
+}
+
+type SchoolYearSupplements {
+  """Recipients of extra allowance in Sweden."""
+  extra: AnnualFact!
+  """Recipients in Sweden and abroad."""
+  boarding: AnnualFact!
+}
+
+type AcademicRetrainingFacts {
+  """Students receiving retraining support."""
+  recipients: AnnualFact!
+  """Retraining payments in million SEK."""
+  paid: AnnualFact!
+}
+
+type AcademicSchoolFacts {
+  """Recipients of school aid in Sweden and abroad."""
+  recipients: AnnualFact!
+  """School aid in million SEK."""
+  paid: AnnualFact!
+}
+
+type AcademicFinanceFacts {
+  """Students receiving grants or loans across study locations."""
+  recipients: AnnualFact!
+  """Students receiving grants or loans for studies in Sweden."""
+  domestic: AnnualFact!
+  """Students receiving grants or loans for studies abroad."""
+  abroad: AnnualFact!
+  """Grants and loans paid in million SEK."""
+  paid: AnnualFact!
+  """Recipients of student finance for exchange studies abroad."""
+  exchange: AnnualFact!
+}
+
+type AcademicEntryFacts {
+  """Recipients of education entry support."""
+  recipients: AnnualFact!
+  """Education entry support in million SEK."""
+  paid: AnnualFact!
 }

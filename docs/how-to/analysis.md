@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Which occupations have both pay and skill data? | [Compare two occupations](#compare-pay-and-occupation-profiles) |
+| How many students receive study finance? | [Check for overlapping locations](#count-student-finance-recipients) |
+| How do children travel to school? | [Compare survey waves and bounds](#compare-child-environment-surveys) |
 | How does self-rated health vary by income? | [Compare two income groups](#compare-health-by-income) |
 | Where are recycling stations listed? | [Map a register and check coverage](#map-recycling-stations) |
 | How can I compare sales, energy use and emissions? | [Check units and periods](#compare-resources-and-production) |
@@ -24,6 +27,29 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare pay and occupation profiles
+
+1. Run [OccupationPay](../../examples/OccupationPay.graphql). In 2025, the average monthly salary of software and system developers was **55,500 SEK**. Basic pay was 54,900 SEK. Check the statistic before comparing jobs.
+2. Run [CompareOccupations](../../examples/CompareOccupations.graphql). For preschool teachers the same salary measure was **37,600 SEK**. The difference in the two published means was 17,900 SEK per month.
+3. Inspect the 2026 row. Arbetsförmedlingen links 30 skills to preschool teachers and 407 to developers. These are counts of classification links. They cannot explain the pay difference or establish how many skills a worker needs.
+4. To chart salary changes, keep the first two selectors. With all four selectors, `commonYears` is empty because the snapshot and pay years differ. For all jobs, open `occupation-profiles.csv` in the [analysis export](integrate.md#export-for-analysis).
+
+## Count student finance recipients
+
+Run [AcademicFunding](../../examples/AcademicFunding.graphql). For 2024/25, select the ending year 2025. CSN reports **477,117** recipients of student finance and payments of **44,607.6 million SEK**. The domestic and abroad counts sum to 484,884. A student can appear in both groups. Use the published overall count.
+
+## Compare child environment surveys
+
+Run [ChildEnvironment](../../examples/ChildEnvironment.graphql). The 2019 estimate for twelve-year-olds walking or cycling to school or activities was **25.1%**. The published confidence limits were 24.3% and 25.9%. Read the other modes separately. The reported percentages do not sum to 100%. The query returns observations for 2011 and 2019, with gaps between the waves.
+
+To compare reported conditions at home, filter `child-environment.csv` to the same age and survey year. A breakdown by caregiver education describes a different population from the age breakdown.
+
+## Interpret published register totals
+
+Run [FamiliesAndWork](../../examples/FamiliesAndWork.graphql). SCB reports 785 new adoptions in 2025, including 312 children and 472 adults. The components sum to 784 because of disclosure protection. Retain the published total. The same query returns infant mortality per 1,000 live births and the overall death rate per 1,000 mean population.
+
+Run [AircraftRegister](../../examples/AircraftRegister.graphql) to separate 2,876 entries without a recorded removal from 5,002 removed entries. Use `aircraftRegister.classifications` to see the weight bands. The snapshot contains no earlier annual totals.
 
 ## Compare health by income
 

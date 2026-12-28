@@ -20,6 +20,23 @@ def run(query):
 
 
 cases = {
+    "work.developerProfile": "skills titles groups",
+    "work.occupationPay": "basic monthly employees",
+    "work.familyHours": "women men",
+    "work.matching": "employees full partial",
+    "transport.registrations": "listed removed",
+    "demography.marriageCalendar": "june july august",
+    "demography.adoptions": "all children adults",
+    "demography.mortality": "infants allAges",
+    "environmentalHealth.childHealth": "good asthma pollen",
+    "environmentalHealth.childOutdoors": "access visits",
+    "environmentalHealth.childHousing": "damp heat",
+    "environmentalHealth.schoolTravel": "active car other",
+    "studentFinance.schoolYearAid": "extra boarding",
+    "studentFinance.academicRetraining": "recipients paid",
+    "studentFinance.academicSchool": "recipients paid",
+    "studentFinance.academicFunding": "recipients domestic abroad paid exchange",
+    "studentFinance.academicEntry": "recipients paid",
     "consumerProducts.pouches": "listings median",
     "environment.collectionNetwork": "stations",
     "environment.packaging": "supply collected recycled rate",

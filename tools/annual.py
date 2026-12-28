@@ -93,6 +93,10 @@ def observation_years(provider, axis, codes, categories, period=None):
         )
         return [day.year for day in dates]
 
+    if provider == "CSN" and axis == "Läsår":
+        # The codes are ordinal and some academic years are absent.
+        return [academic_year(categories[axis]["label"][code]) for code in codes]
+
     if provider in ("SLU", "Courts"):
         return [int(categories[axis]["label"][code]) for code in codes]
 
@@ -100,6 +104,13 @@ def observation_years(provider, axis, codes, categories, period=None):
         labels = categories[axis]["label"]
         return [period_end(period, code, labels[code]) for code in codes]
     return [int(code) for code in codes]
+
+
+def academic_year(label):
+    require(re.fullmatch(r"[0-9]{4}/[0-9]{4}", label), "Invalid academic year")
+    start, end = map(int, label.split("/"))
+    require(end == start + 1, "Nonconsecutive academic year")
+    return end
 
 
 def period_end(period, code, label):
@@ -196,10 +207,14 @@ def validate_scope(key, plan, codes, cats):
     if "Region" in codes:
         national = plan.get("nationalCode", "00")
         require(
-            codes["Region"] == [national] and national in ("00", "00L", "VR00"),
+            codes["Region"] == [national] and national in ("00", "00L", "VR00", "SE"),
             key + " requires national coverage",
         )
-        if national != "00":
+        if national == "SE":
+            require(
+                cats["Region"]["label"][national] == "Riket", key + " national total"
+            )
+        elif national != "00":
             require(
                 cats["Region"]["label"][national] in ("Sweden", "All regions"),
                 key + " regional aggregate",
@@ -244,7 +259,7 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
-    if plan.get("period"):
+    if plan.get("period") or time_axis == "Läsår":
         periods = ", ".join(cats[time_axis]["label"].values())
         source["notes"].append("Published periods by ending year: " + periods + ".")
     if provider == "SCB":
@@ -275,7 +290,8 @@ def time_dimension(key, plan, ids):
         return annual_land.inventory_period(ids)
     if year_axis := plan.get("yearAxis"):
         require(
-            provider == "CSN" and year_axis in ("År", "Inbetalningsår", "Betalningsår"),
+            provider == "CSN"
+            and year_axis in ("År", "Inbetalningsår", "Betalningsår", "Läsår"),
             key + " unexpected annual period",
         )
         return year_axis

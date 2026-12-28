@@ -662,7 +662,52 @@ def check_measurements(key, series, cells):
     return checked
 
 
+def check_register_counts(raw, series, key, year):
+    actual = {}
+    for item in series:
+        (point,) = item["points"]
+        assert point["year"] == year
+        actual[tuple(a["label"] for a in item["axes"])] = point["value"]
+    assert len(actual) == len(series)
+
+    if key.startswith("JobTech-"):
+        relation = (
+            "related"
+            if key in ("JobTech-skills", "JobTech-international")
+            else "narrower"
+        )
+        for concept in json.loads(raw)["data"]["concepts"]:
+            assert actual.pop((concept["preferred_label"],)) == len(concept[relation])
+        assert not actual
+        return len(series)
+
+    records = json.loads(raw)
+    for (status, band), count in actual.items():
+        subset = [
+            row for row in records if ("Avregistrerad" in row) == (status == "Removed")
+        ]
+        weights = [
+            Decimal(row["Max startvikt (kg)"].replace(",", ".")) for row in subset
+        ]
+        assert (
+            count
+            == {
+                "All": len(weights),
+                "Reported zero": weights.count(0),
+                "Under 1 tonne": sum(0 < kg < 1000 for kg in weights),
+                "1 to under 5.7 tonnes": sum(1000 <= kg < 5700 for kg in weights),
+                "5.7 tonnes or more": sum(kg >= 5700 for kg in weights),
+            }[band]
+        )
+    assert sum(v for (_, band), v in actual.items() if band != "All") == len(records)
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
+    key = series[0]["sourceId"]
+    if provider == "JobTech" or key == "CivicTech-aircraft":
+        return check_register_counts(raw, series, key, int(captured[:4]))
+
     if provider == "CivicTech":
         (row,) = series
         sites = {
@@ -778,6 +823,11 @@ def calendar_year(axis, labels, code, provider):
         assert (month, day) == ("01", "01")
         return int(year)
 
+    if axis == "Läsår":
+        start, end = labels[code].split("/")
+        assert provider == "CSN" and int(end) == int(start) + 1
+        return int(end)
+
     if provider == "SCB" and "/" in labels[code]:
         start, end = labels[code].split("/")
         assert str(int(start) + 1)[-len(end) :] == end and len(end) in (2, 4)
@@ -803,6 +853,7 @@ def check_table(source, raw, series, plan, migration):
             "Tid",
             "time",
             "Kalenderår",
+            "Läsår",
             "Skuldberäkningsdatum",
             "År",
             "Betalningsår",
@@ -851,6 +902,29 @@ def check_table(source, raw, series, plan, migration):
     return checked
 
 
+def check_occupation_alignment(root, cache):
+    """Ensure every shared occupation label represents the same SSYK code."""
+    labels = json.loads((root / "tools/bindings/labels.json").read_text())
+    titles = labels["JobTech-titles"]["Occupation"]
+    assert titles == labels["JobTech-skills"]["Occupation"]
+    assert titles == labels["JobTech-international"]["Occupation"]
+
+    occupations = json.loads((cache / "JobTech-titles").read_bytes())["data"][
+        "concepts"
+    ]
+    codes = {
+        titles[row["preferred_label"]]: row["ssyk_code_2012"] for row in occupations
+    }
+    assert len(codes) == len(occupations)
+    pay = labels["TAB5696"]["Yrke2012"]
+    for title, code in codes.items():
+        # Management levels differ. Never infer a salary from a similar title.
+        if code in pay:
+            assert pay[code] == title
+        else:
+            assert title not in pay.values()
+
+
 def main():
     cache = Path(sys.argv[1])
     root = Path(__file__).resolve().parents[1]
@@ -871,6 +945,7 @@ def main():
     for row in data["series"]:
         by_source[row["sourceId"]].append(row)
     migration = migration_cells(by_source, overrides)
+    check_occupation_alignment(root, cache)
 
     checked = len(overrides)
     for source in data["sources"]:

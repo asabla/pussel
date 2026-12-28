@@ -2,7 +2,7 @@
 
 ## Start with a question
 
-In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 74 subjects, 277 concepts, 889 statistical measures and 529,577 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
+In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 74 subjects, 284 concepts, 969 statistical measures and 627,990 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
 
 ```graphql
 query ExploreTransport {
@@ -49,6 +49,12 @@ query AnnualFacts {
 
 For 2024, the labour force survey reports 23.6% unemployment for women aged 15–24, with a margin of error of 2 percentage points. The estimated count is 78,000 people. Use `ageGroups` to list published age ranges. Pussel converts reported thousands to people in the typed `persons` fields. The underlying series retains the published unit.
 
+## Find an occupation without a table number
+
+Run [OccupationPay](../../examples/OccupationPay.graphql). Search `discover` for `kompetenser` or `skills` and follow the `occupationProfiles` concept. Use `work.occupationLinks.classifications(dimension: "Occupation")` to browse occupations. The [comparison example](../../examples/CompareOccupations.graphql) uses the same occupation labels in two measures.
+
+For a specific job, try `sweden.findSeries(search: "systemutvecklare")`. Check the categories and units on each match. Select `Monthly salary` for mean pay or `Skills` for the number of links in the classification. The [coverage reference](../reference/coverage.md#occupations-employment-and-pay) explains why some occupations have no corresponding salary.
+
 ## Find listings by subject
 
 Run [ListingSnapshots](../../examples/ListingSnapshots.graphql). Search `discover` for `samåkning` or `ridesharing` to find `transport.rideSharing`. Read the county choices from `classifications` and select the same county in both columns. Blekinge has 78 offers and 43 requests. The source leaves the listing period unspecified.
@@ -78,7 +84,7 @@ Use the exact label returned by `classifications`. Search results support `first
 
 ## Find and compare any annual series
 
-Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 529,577 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
+Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 627,990 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
 
 ```graphql
 query FindRates {
@@ -132,7 +138,7 @@ From 2020 to 2024, net wind generation grew by 12,893 GWh and net solar generati
 
 ## Browse subjects and common measures
 
-Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 74 subjects, 889 statistical groups and 529,577 series. All 605 common measures have direct field names.
+Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 74 subjects, 969 statistical groups and 627,990 series. All 649 common measures have direct field names.
 
 ```graphql
 query Sweden {

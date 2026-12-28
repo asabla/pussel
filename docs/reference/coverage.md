@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 149 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing and nicotine pouch listings. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 151 additional portal datasets. The 2026 observations describe snapshots of environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 591 | 359,071 | 2,591,090 |
+| SCB PxWeb v2 | 610 | 418,968 | 2,905,311 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 436 | 111,723 | 721,544 |
-| CSN, student finance | 44 | 27,942 | 247,708 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 527 | 119,298 | 735,344 |
+| CSN, student finance | 80 | 57,652 | 753,929 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -33,26 +33,46 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
-| Civic Tech Sweden, agency workforce and recycling stations | 2 | 605 | 9,004 |
+| Civic Tech Sweden, agency workforce, recycling stations and aircraft | 3 | 615 | 9,014 |
+| Arbetsförmedlingen, occupational classification | 4 | 1,221 | 1,221 |
 | Skjutsgruppen, ridesharing | 1 | 126 | 126 |
 | Snusjakten, nicotine pouch contents | 1 | 18 | 18 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
-| **Total** | **2,250** | **529,577** | **4,101,043** |
+| **Total** | **2,401** | **627,990** | **4,936,516** |
 
-The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,250 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,188 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 74 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 2,401 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 2,339 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Occupations, employment and pay
+
+[Arbetsförmedlingen](https://data.jobtechdev.se/taxonomy/version/32/query/ssyk-level-4-groups-with-related-skills/ssyk-level-4-groups-with-related-skills.json) publishes occupation links under CC0 1.0. Version 32 covers 400 occupations and 21 career fields. Each linked skill counts once per occupation. The same skill can occur in many occupations. The snapshot describes how the classification is organised. It gives no estimate of vacancies or skill demand.
+
+[Medlingsinstitutet’s pay statistics via SCB](https://statistikdatabasen.scb.se/dataset/TAB5696) cover 2023–2025. Of the 400 occupational profiles, 375 have matching classification codes in the salary table. Of those, 357 have at least one published average monthly salary across all sectors and sexes. Twenty-five management categories lack a direct match because pay is broken down by management level. The broader occupational groups in the sector table have a separate classification.
+
+The education match table covers employees aged 20–69 by workplace. The denominator for the published shares excludes people with insufficient information. The labour force survey measures hours at the main job. Register counts by income source and earnings level use separate definitions of labour market status.
+
+## Child environmental health
+
+The 91 child survey tables from Folkhälsomyndigheten cover 33 measures. The survey was sent to caregivers of infants, four-year-olds and twelve-year-olds. Eligible ages and waves vary with the question. Keep caregiver education, caregiver birthplace and child age as separate breakdowns. The tables supply shares and confidence limits in percent. They do not supply response counts. The publisher leaves the precise allergic rhinitis definition unresolved.
+
+## Academic years and population events
+
+The 36 academic-year tables from CSN report recipients and, where available, payments in million SEK. A reading for 2025 represents 2024/25. The release excludes periods ending after 2025. Use published totals for overlapping study locations and support types. The entry grant tables contain two full-time categories with nearly identical labels. Pussel preserves them separately.
+
+The demographic tables include marriage events, people changing marital status, new adoptions, mean population, births and mortality. Swedish registered partnership law changed on 1 May 2009. The minimum gestational age for recording a stillbirth fell from 28 to 22 completed weeks on 1 July 2008. Treat 2008 as a break in that series. The 2025 population tables use disclosure protection that can make totals differ from the sum of components.
 
 ## Listings on 28 December 2026
 
 | Source | Unit of observation | Limits |
 | --- | --- | --- |
+| [Civic Tech Sweden](https://github.com/civictechsweden/oppna-luftfartygsregistret), CC0 1.0 | 7,878 aircraft records by removal status and maximum takeoff weight | The release contains aggregate counts. A missing removal date does not establish airworthiness. Zero weights are a separate category. |
 | [Skjutsgruppen ideell förening](https://resor.skjutsgruppen.se/api/statistik.csv), CC0 1.0 | Six published statistics for each of 21 counties | Local rows sit below the county totals and are excluded. The listing period is unknown. Offers and requests cannot establish completed trips, occupancy or distance saved. |
 | [Snusjakten](https://snusjakten.se/oppen-nikotindata.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Pussel groups 900 product listings by format and calculates the median nicotine content in mg per pouch | Each listing has equal weight, including reported zeroes. The figures describe listed products. Sales and exposure are unknown. |
 | [Civic Tech Sweden](https://github.com/civictechsweden/oppna-atervinningsdata), CC0 1.0 | 4,753 station listings across 256 local codes | Coverage is partial. Station numbers can recur in other areas. Some points share coordinates or appear misplaced. Pussel keeps the supplied positions. |
 
 ## Health by population group
 
-The release adds 102 National Public Health Survey tables, five living conditions survey tables on care and ten tables on registered type 2 diabetes via Folkhälsomyndigheten. The public health survey covered ages 16–84 through 2020 and expanded to ages 16 and above. Some series retain the narrower age range. Check the population and source notes for the age limits on education breakdowns. Compare income fifths within one survey and adjustment method.
+The release includes 102 National Public Health Survey tables, five living conditions survey tables on care and ten tables on registered type 2 diabetes via Folkhälsomyndigheten. The public health survey covered ages 16–84 through 2020 and expanded to ages 16 and above. Some series retain the narrower age range. Check the population and source notes for the age limits on education breakdowns. Compare income fifths within one survey and adjustment method.
 
 The diabetes rates cover people aged 25 and over per 100,000 residents of the selected population. The year identifies the end of a four-year average. The 2022 and 2023 observations share three years of data.
 

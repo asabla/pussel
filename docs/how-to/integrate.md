@@ -64,4 +64,8 @@ Open `school-health.csv` to compare survey waves for pupils aged 11, 13 and 15. 
 
 Open `environmental-health.csv` for the adult environmental health survey. Filter by `path`, then use `categories`, `age`, `sex` and `year` to select a population and response. Each row aligns the estimate and confidence limits in percent with the response count. Empty cells indicate missing values. Use `sourceId` to find the question wording and eligibility notes in `sources.csv`.
 
-Start with `sweden.csv` for 615 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Open `occupation-profiles.csv` to compare 400 occupational profiles with mean monthly salaries in SEK for 2023–2025. The `snapshotYear` applies only to counts of linked skills, titles and international groups. Use the four ID columns to join `series.csv` and follow each source separately. Keep blank pay cells missing.
+
+Open `child-environment.csv` to compare survey waves. Choose one `path`, `category`, `breakdown`, `group` and `sex`. Each row pairs the percentage with the published lower and upper confidence limits for that wave.
+
+Start with `sweden.csv` for 659 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

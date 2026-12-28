@@ -34,6 +34,40 @@ def listings(*rows):
 
 
 class RegisterTests(unittest.TestCase):
+    def test_academic_years_follow_labels_with_gaps_in_the_calendar(self):
+        categories = {"Läsår": {"label": {"0": "2007/2008", "1": "2010/2011"}}}
+        years = annual.observation_years("CSN", "Läsår", ["0", "1"], categories)
+        self.assertEqual(years, [2008, 2011])
+        with self.assertRaises(ValueError):
+            annual.academic_year("2023/2025")
+
+    def test_pay_requires_the_national_aggregate(self):
+        plan = dict(provider="SCB", nationalCode="SE")
+        codes = dict(Region=["SE"])
+        labels = dict(Region=dict(label={"SE": "Riket"}))
+        annual.validate_scope("pay", plan, codes, labels)
+        with self.assertRaises(ValueError):
+            annual.validate_scope("pay", plan, dict(Region=["SE11"]), labels)
+        with self.assertRaises(ValueError):
+            annual.validate_scope(
+                "pay", plan, codes, dict(Region=dict(label={"SE": "Stockholm"}))
+            )
+
+    def test_takeoff_weight_boundaries_preserve_reported_zeroes(self):
+        self.assertEqual(registers.weight_band(0), "Reported zero")
+        self.assertEqual(registers.weight_band(999.99), "Under 1 tonne")
+        self.assertEqual(registers.weight_band(1000), "1 to under 5.7 tonnes")
+        self.assertEqual(registers.weight_band(5700), "5.7 tonnes or more")
+
+    def test_aircraft_removal_cannot_precede_registration(self):
+        entry = {
+            "code": "test",
+            "Registreringsdatum": "2023-01-02",
+            "Avregistrerad": "2023-01-01",
+        }
+        with self.assertRaises(ValueError):
+            list(registers.aircraft("aircraft", json.dumps([entry]), CAPTURED))
+
     def test_counties_exclude_constituent_rows_and_keep_requests_separate(self):
         rows = list(registers.rides("rides", ride_table(range(21)), CAPTURED))
         self.assertEqual(len(rows), 126)

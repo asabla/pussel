@@ -1,0 +1,33 @@
+query ChildEnvironment {
+  discover(search: "skolväg") { edges { node { path concept { key } } } }
+  sweden {
+    environmentalHealth {
+      childHealth(year: 2019) {
+        good { value unit }
+        asthma { value unit source { publisher } }
+        pollen { value unit }
+      }
+      childOutdoors(year: 2019) {
+        access { value unit }
+        visits { value unit }
+      }
+      schoolTravel(year: 2019) {
+        active { value unit }
+        car { value unit }
+        other { value unit }
+      }
+    }
+    compare(
+      fromYear: 2011
+      toYear: 2019
+      series: [
+        { environmentalHealth: { childSchoolTravel: { category: "Walk or cycle", breakdown: "Child age", group: "12 years", sex: "All", statistic: "Share" } } }
+        { environmentalHealth: { childSchoolTravel: { category: "Walk or cycle", breakdown: "Child age", group: "12 years", sex: "All", statistic: "Lower confidence limit" } } }
+        { environmentalHealth: { childSchoolTravel: { category: "Walk or cycle", breakdown: "Child age", group: "12 years", sex: "All", statistic: "Upper confidence limit" } } }
+      ]
+    ) {
+      commonYears
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -267,6 +267,23 @@ public sealed partial class Discovery
         BindAdultTrust();
         BindForgoneMedicalCare();
         BindRegisteredDiabetes();
+        BindSoftwareOccupationLinks();
+        BindOccupationPayFacts();
+        BindFamilyWorkingHours();
+        BindEducationMatchFacts();
+        BindAircraftRegistrationFacts();
+        BindSummerMarriages();
+        BindAdoptionFacts();
+        BindPopulationMortalityRates();
+        BindChildSurveyHealth();
+        BindChildGreenSpace();
+        BindChildHousingConditions();
+        BindSchoolTravelFacts();
+        BindSchoolYearSupplements();
+        BindAcademicRetrainingFacts();
+        BindAcademicSchoolFacts();
+        BindAcademicFinanceFacts();
+        BindAcademicEntryFacts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1159,6 +1176,118 @@ public sealed partial class Discovery
     {
         Map("RegisteredDiabetes.newCases", "healthEquity.registeredDiabetesIncidence", "per 100,000 people");
         Map("RegisteredDiabetes.prevalence", "healthEquity.registeredDiabetesPrevalence", "per 100,000 people");
+    }
+
+    private void BindSoftwareOccupationLinks()
+    {
+        Map("SoftwareOccupationLinks.skills", "work.developerSkills", "skills");
+        Map("SoftwareOccupationLinks.titles", "work.developerTitles", "titles");
+        Map("SoftwareOccupationLinks.groups", "work.developerInternationalGroups", "groups");
+    }
+
+    private void BindOccupationPayFacts()
+    {
+        Map("OccupationPayFacts.basic", "work.developerBasicPay", "SEK/month");
+        Map("OccupationPayFacts.monthly", "work.developerMonthlyPay", "SEK/month");
+        Map("OccupationPayFacts.employees", "work.developerEmployees", "persons");
+    }
+
+    private void BindFamilyWorkingHours()
+    {
+        Map("FamilyWorkingHours.women", "work.mothersWeeklyHours", "hours/week");
+        Map("FamilyWorkingHours.men", "work.fathersWeeklyHours", "hours/week");
+    }
+
+    private void BindEducationMatchFacts()
+    {
+        Map("EducationMatchFacts.employees", "work.employeesWithMatchData", "persons");
+        Map("EducationMatchFacts.full", "work.fullyMatchedShare", "%");
+        Map("EducationMatchFacts.partial", "work.partlyMatchedShare", "%");
+    }
+
+    private void BindAircraftRegistrationFacts()
+    {
+        Map("AircraftRegistrationFacts.listed", "transport.aircraftWithoutRemoval", "records");
+        Map("AircraftRegistrationFacts.removed", "transport.removedAircraft", "records");
+    }
+
+    private void BindSummerMarriages()
+    {
+        Map("SummerMarriages.june", "demography.juneMarriages", "events");
+        Map("SummerMarriages.july", "demography.julyMarriages", "events");
+        Map("SummerMarriages.august", "demography.augustMarriages", "events");
+    }
+
+    private void BindAdoptionFacts()
+    {
+        Map("AdoptionFacts.all", "demography.newlyAdoptedPeople", "persons");
+        Map("AdoptionFacts.children", "demography.newlyAdoptedChildren", "persons");
+        Map("AdoptionFacts.adults", "demography.newlyAdoptedAdults", "persons");
+    }
+
+    private void BindPopulationMortalityRates()
+    {
+        Map("PopulationMortalityRates.infants", "demography.infantDeathsPerThousand", "per 1,000 live births");
+        Map("PopulationMortalityRates.allAges", "demography.populationDeathRate", "per 1,000");
+    }
+
+    private void BindChildSurveyHealth()
+    {
+        Map("ChildSurveyHealth.good", "environmentalHealth.childrenGoodHealth", "%");
+        Map("ChildSurveyHealth.asthma", "environmentalHealth.childrenWithAsthma", "%");
+        Map("ChildSurveyHealth.pollen", "environmentalHealth.childrenPollenSymptoms", "%");
+    }
+
+    private void BindChildGreenSpace()
+    {
+        Map("ChildGreenSpace.access", "environmentalHealth.childGreenSpaceAccess", "%");
+        Map("ChildGreenSpace.visits", "environmentalHealth.childGreenSpaceVisits", "%");
+    }
+
+    private void BindChildHousingConditions()
+    {
+        Map("ChildHousingConditions.damp", "environmentalHealth.childMouldSigns", "%");
+        Map("ChildHousingConditions.heat", "environmentalHealth.childExcessHeat", "%");
+    }
+
+    private void BindSchoolTravelFacts()
+    {
+        Map("SchoolTravelFacts.active", "environmentalHealth.walkingOrCyclingToSchool", "%");
+        Map("SchoolTravelFacts.car", "environmentalHealth.drivenToSchool", "%");
+        Map("SchoolTravelFacts.other", "environmentalHealth.otherSchoolTravel", "%");
+    }
+
+    private void BindSchoolYearSupplements()
+    {
+        Map("SchoolYearSupplements.extra", "studentFinance.academicExtraRecipients", "persons");
+        Map("SchoolYearSupplements.boarding", "studentFinance.academicBoardingRecipients", "persons");
+    }
+
+    private void BindAcademicRetrainingFacts()
+    {
+        Map("AcademicRetrainingFacts.recipients", "studentFinance.academicTransitionStudents", "persons");
+        Map("AcademicRetrainingFacts.paid", "studentFinance.academicTransitionPayments", "SEK million");
+    }
+
+    private void BindAcademicSchoolFacts()
+    {
+        Map("AcademicSchoolFacts.recipients", "studentFinance.academicSchoolStudents", "persons");
+        Map("AcademicSchoolFacts.paid", "studentFinance.academicSchoolPayments", "SEK million");
+    }
+
+    private void BindAcademicFinanceFacts()
+    {
+        Map("AcademicFinanceFacts.recipients", "studentFinance.academicFinanceStudents", "persons");
+        Map("AcademicFinanceFacts.domestic", "studentFinance.academicDomesticStudents", "persons");
+        Map("AcademicFinanceFacts.abroad", "studentFinance.academicStudentsAbroad", "persons");
+        Map("AcademicFinanceFacts.paid", "studentFinance.academicFinancePaid", "SEK million");
+        Map("AcademicFinanceFacts.exchange", "studentFinance.academicExchangeStudents", "persons");
+    }
+
+    private void BindAcademicEntryFacts()
+    {
+        Map("AcademicEntryFacts.recipients", "studentFinance.academicEntryStudents", "persons");
+        Map("AcademicEntryFacts.paid", "studentFinance.academicEntryPayments", "SEK million");
     }
 
     private void BindEcosystems()

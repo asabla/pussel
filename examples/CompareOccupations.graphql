@@ -1,0 +1,22 @@
+# Pick another occupation from the classifications and reuse its label in both measures.
+query CompareOccupations {
+  sweden {
+    work {
+      occupationLinks { classifications(dimension: "Occupation", first: 3) { totalCount edges { node { value } } } }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2026
+      series: [
+        { work: { payByOccupation: { sector: "All", occupation: "Preschool teachers", sex: "All", statistic: "Monthly salary" } } }
+        { work: { payByOccupation: { sector: "All", occupation: "Software and system developers", sex: "All", statistic: "Monthly salary" } } }
+        { work: { occupationLinks: { occupation: "Preschool teachers", link: "Skills" } } }
+        { work: { occupationLinks: { occupation: "Software and system developers", link: "Skills" } } }
+      ]
+    ) {
+      commonYears
+      columns { series { unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

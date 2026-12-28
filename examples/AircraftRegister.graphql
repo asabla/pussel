@@ -1,0 +1,16 @@
+query AircraftRegister {
+  sweden {
+    transport {
+      registrations(year: 2026) {
+        listed { value unit source { publisher method } }
+        removed { value unit }
+      }
+      previous: registrations(year: 2025) {
+        listed { value status }
+      }
+      aircraftRegister {
+        classifications(dimension: "Weight") { edges { node { value } } }
+      }
+    }
+  }
+}

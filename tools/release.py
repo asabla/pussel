@@ -16,6 +16,7 @@ import portal
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    JobTech="data.jobtechdev.se",
     Skjutsgruppen="resor.skjutsgruppen.se",
     Snusjakten="snusjakten.se",
     NV="stationsregister.miljodatasamverkan.se",

@@ -102,16 +102,64 @@ def survey_responses(path, group, series):
 
 def school_health(topics, series):
     """Separate the school health waves from the living conditions survey."""
+    yield from survey_breakdowns(topics, series, "schoolLife")
+
+
+def survey_breakdowns(topics, series, subject):
     for topic in topics:
-        if topic["field"] != "schoolLife":
+        if topic["field"] != subject:
             continue
         for group in topic["groups"]:
-            if group["dimensions"][-4:] != ["Breakdown", "Group", "Sex", "Statistic"]:
+            if group["dimensions"] != [
+                "Category",
+                "Breakdown",
+                "Group",
+                "Sex",
+                "Statistic",
+            ]:
                 continue
-            path = "sweden.schoolLife." + group["field"]
+            path = f"sweden.{subject}.{group['field']}"
             for row in survey_statistics(path, group, series):
                 categories = row.pop("categories")
                 yield {**row, **{k.lower(): v for k, v in categories.items()}}
+
+
+def occupation_profiles(topics, series):
+    """Keep the classification snapshot separate from the salary survey years."""
+    work = next(t for t in topics if t["field"] == "work")
+    groups = {g["field"]: g for g in work["groups"]}
+    profiles = {}
+    links = {
+        "Skills": "skills",
+        "Job titles": "titles",
+        "International groups": "groups",
+    }
+    for item in groups["occupationLinks"]["items"]:
+        occupation, link = item["values"]
+        row = profiles.setdefault(occupation, {"occupation": occupation})
+        (point,) = series[item["id"]]["points"]
+        if row.setdefault("snapshotYear", point["year"]) != point["year"]:
+            raise ValueError(f"Mixed classification years for {occupation}")
+        column = links[link]
+        row[column] = point["value"]
+        row[column + "Id"] = item["id"]
+
+    # Only an exact canonical occupation match can supply a salary.
+    for item in groups["payByOccupation"]["items"]:
+        sector, occupation, sex, metric = item["values"]
+        if occupation not in profiles or (sector, sex, metric) != (
+            "All",
+            "All",
+            "Monthly salary",
+        ):
+            continue
+        row = profiles[occupation]
+        if "payId" in row or item["unit"] != "SEK/month":
+            raise ValueError(f"Unexpected salary series for {occupation}")
+        row["payId"] = item["id"]
+        for point in series[item["id"]]["points"]:
+            row[f"monthlySEK{point['year']}"] = point["value"]
+    yield from (profiles[name] for name in sorted(profiles))
 
 
 def survey_statistics(path, group, series):
@@ -306,6 +354,12 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "OccupationPay",
+        "CompareOccupations",
+        "ChildEnvironment",
+        "AcademicFunding",
+        "FamiliesAndWork",
+        "AircraftRegister",
         "HealthByIncome",
         "CompareHealthByIncome",
         "RecyclingStations",
@@ -430,6 +484,42 @@ def main():
                 "sourceId",
             ],
             participation_estimates(topics, series),
+        )
+        table(
+            z,
+            "occupation-profiles",
+            [
+                "occupation",
+                "snapshotYear",
+                "skills",
+                "titles",
+                "groups",
+                "monthlySEK2023",
+                "monthlySEK2024",
+                "monthlySEK2025",
+                "skillsId",
+                "titlesId",
+                "groupsId",
+                "payId",
+            ],
+            occupation_profiles(topics, series),
+        )
+        table(
+            z,
+            "child-environment",
+            [
+                "path",
+                "category",
+                "breakdown",
+                "group",
+                "sex",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "sourceId",
+            ],
+            survey_breakdowns(topics, series, "environmentalHealth"),
         )
         table(
             z,
@@ -617,6 +707,13 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use occupation-profiles.csv for occupation links and published average monthly pay across all sectors and sexes.
+The links describe a single taxonomy snapshot. Empty salaries indicate absent matches or unpublished values.
+Join skillsId, titlesId, groupsId or payId to series.csv for sources. See OccupationPay.graphql and CompareOccupations.graphql.
+Use child-environment.csv for survey waves, with estimates and confidence limits by exact population.
+See ChildEnvironment.graphql. Keep child age separate from caregiver background.
+AcademicFunding.graphql indexes each academic year by its ending year. Students can study at home and abroad.
+FamiliesAndWork.graphql distinguishes published totals from components. AircraftRegister.graphql covers register records only.
 Use CompareHealthByIncome.graphql and health-survey.csv for income fifths. Keep the same population,
 sex, statistic and age adjustment. HealthByIncome.graphql includes overlapping four-year diabetes estimates.
 Use CropNutrition.graphql for ending crop years and AirAndIndustry.graphql for nitrogen oxide sources.

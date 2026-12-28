@@ -1,0 +1,21 @@
+# The ending year 2025 represents academic year 2024/25.
+query AcademicFunding {
+  sweden {
+    studentFinance {
+      academicFunding(year: 2025) {
+        recipients { value unit source { method } }
+        domestic { value unit }
+        abroad { value unit }
+        exchange { value unit }
+        paid { value unit }
+      }
+      academicRetraining(year: 2025) {
+        recipients { value unit }
+        paid { value unit }
+      }
+      academicSchool(year: 2025) { recipients { value unit } }
+      schoolYearAid(year: 2025) { boarding { value unit } }
+      academicEntry(year: 2025) { recipients { value unit } }
+    }
+  }
+}

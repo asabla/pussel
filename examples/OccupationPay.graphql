@@ -1,0 +1,25 @@
+# The classification snapshot and the salary survey have different dates.
+query OccupationPay {
+  discover(search: "kompetenser", topic: "work") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    work {
+      developerProfile(year: 2026) {
+        skills { value unit source { publisher method } }
+        titles { value unit }
+        groups { value unit }
+      }
+      occupationPay(year: 2025) {
+        basic { value unit }
+        monthly { value unit source { publisher } }
+        employees { value unit }
+      }
+      matching(year: 2024) {
+        employees { value unit }
+        full { value unit }
+        partial { value unit }
+      }
+    }
+  }
+}

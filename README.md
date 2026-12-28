@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **74 subjects**, **529,577 annual series** and **4,101,043 numeric observations** from 34 providers. The searchable catalogue contains 27,085 records. Of those, 2,188 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **74 subjects**, **627,990 annual series** and **4,936,516 numeric observations** from 35 providers. The searchable catalogue contains 27,085 records. Of those, 2,339 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Explore pay and skills | [Compare two occupations across publishers](docs/how-to/analysis.md#compare-pay-and-occupation-profiles) |
+| Track student finance | [Compare academic years and study locations](docs/how-to/analysis.md#count-student-finance-recipients) |
 | Compare health across income groups | [Find the gap in self-rated health](docs/how-to/analysis.md#compare-health-by-income) |
 | Locate recycling stations | [Filter by map bounds and check coverage](docs/how-to/analysis.md#map-recycling-stations) |
 | Investigate school stress | [Compare schoolwork stress by family finances](docs/how-to/analysis.md#compare-school-stress-by-family-finances) |

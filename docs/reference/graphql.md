@@ -46,6 +46,15 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `work.developerProfile`, `work.occupationPay` | `occupationLinks`, `payByOccupation` | Classification links and national average salary for software and system developers |
+| `work.matching`, `work.familyHours` | `educationMatch`, `hoursByYoungestChild` | Education match among employees and actual weekly hours at the main job |
+| `transport.registrations` | `aircraftRegister` | Aircraft records with and without a removal date |
+| `demography.marriageCalendar`, `demography.adoptions` | `marriagesByMonth`, `newAdoptions` | Summer marriage counts and newly adopted people by age |
+| `demography.mortality` | `infantMortalityBySex`, `mortalityByAge` | Deaths per 1,000 live births for infants and per 1,000 mean population overall |
+| `environmentalHealth.childHealth`, `environmentalHealth.childHousing` | `childAsthma`, `childAllergies`, `childHomeDamp`, `childHomeTemperature` | Reported health and housing at age twelve |
+| `environmentalHealth.childOutdoors`, `environmentalHealth.schoolTravel` | `childGreenAccess`, `childGreenVisits`, `childSchoolTravel` | Access to green space, visits and travel modes at age twelve |
+| `studentFinance.academicFunding`, `studentFinance.academicRetraining` | `academicFinanceLevelPace`, `academicStudyAbroad`, `academicTransitionPace` | Recipients and payments by academic year ending in the selected year |
+| `studentFinance.academicSchool`, `studentFinance.schoolYearAid`, `studentFinance.academicEntry` | `academicSchoolAge`, `academicExtraAllowance`, `academicBoarding`, `academicEntryPace` | School aid, supplements and entry grants by academic year |
 | `healthEquity.healthByIncome`, `healthEquity.mentalWellbeing` | `goodHealthByGroup`, `perceivedStress`, `seriousDistress`, `positiveMentalHealth` | Age-standardised income comparison and unadjusted adult mental health estimates |
 | `healthEquity.medicalAccess`, `healthEquity.diabetes` | `skippedMedicalCare`, `diabetesIncidence`, `diabetesPrevalence` | Survey estimates with limits and separate four-year register averages |
 | `livingHabits.activityLevels`, `socialConditions.trust` | `activityThresholds`, `sedentaryPatterns`, `interpersonalDistrust`, `institutionalDistrust` | Unadjusted estimates for ages 16–84 |
@@ -142,7 +151,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 2,188 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 2,339 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

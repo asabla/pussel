@@ -2,7 +2,7 @@
 
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from math import isfinite
 from statistics import median
@@ -119,9 +119,76 @@ def recycling(key, raw, captured):
     yield series
 
 
+def occupation_links(key, raw, captured):
+    relation, target, unit = {
+        "JobTech-skills": ("related", "skill", "skills"),
+        "JobTech-titles": ("narrower", "occupation-name", "titles"),
+        "JobTech-international": ("related", "isco-level-4", "groups"),
+        "JobTech-fields": ("narrower", "ssyk-level-4", "occupations"),
+    }[key]
+    by_field = key == "JobTech-fields"
+    expected = "occupation-field" if by_field else "ssyk-level-4"
+    seen = set()
+    for concept in json.loads(raw)["data"]["concepts"]:
+        if concept["type"] != expected or concept["id"] in seen:
+            raise ValueError("Invalid or repeated occupation category")
+        seen.add(concept["id"])
+
+        # Links are unique within a category. Different jobs can share skills.
+        links = concept[relation]
+        ids = {link["id"] for link in links if link["type"] == target}
+        if not ids or len(ids) != len(links):
+            raise ValueError("Missing, repeated or unexpected occupation link")
+        axis = "Field" if by_field else "Occupation"
+        yield reading(key, {axis: concept["preferred_label"]}, captured, unit, len(ids))
+
+
+def weight_band(kg):
+    if not isfinite(kg) or kg < 0:
+        raise ValueError("Invalid maximum takeoff weight")
+    if kg == 0:
+        return "Reported zero"
+    if kg < 1000:
+        return "Under 1 tonne"
+    if kg < 5700:
+        return "1 to under 5.7 tonnes"
+    return "5.7 tonnes or more"
+
+
+def aircraft(key, raw, captured):
+    # Count register records only. Ownership details stay outside the release.
+    counts = Counter()
+    seen = set()
+    for entry in json.loads(raw):
+        code = entry["code"]
+        registered = date.fromisoformat(entry["Registreringsdatum"])
+        if not code or code in seen or registered > captured:
+            raise ValueError("Invalid or repeated aircraft registration")
+        seen.add(code)
+
+        status = "No removal recorded"
+        if "Avregistrerad" in entry:
+            removed = date.fromisoformat(entry["Avregistrerad"])
+            if not registered <= removed <= captured:
+                raise ValueError("Inconsistent aircraft removal date")
+            status = "Removed"
+
+        kg = float(entry["Max startvikt (kg)"].replace(",", "."))
+        counts[status, weight_band(kg)] += 1
+        counts[status, "All"] += 1
+
+    for (status, weight), total in sorted(counts.items()):
+        categories = dict(Registration=status, Weight=weight)
+        yield reading(key, categories, captured, "records", total)
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
     source["licence"] = "CC BY 4.0" if source["provider"] == "Snusjakten" else "CC0 1.0"
+    if source["provider"] == "JobTech":
+        return occupation_links(key, raw, captured)
+    if key == "CivicTech-aircraft":
+        return aircraft(key, raw, captured)
     readers = {"Skjutsgruppen": rides, "Snusjakten": pouches, "CivicTech": recycling}
     return readers[source["provider"]](key, raw, captured)
