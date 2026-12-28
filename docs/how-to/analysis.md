@@ -4,6 +4,11 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Which ages attend sports clubs most often? | [Compare sports participation](#compare-sports-participation) |
+| How many patent documents were published? | [Count patent documents](#count-patent-documents) |
+| How much did timber growth exceed losses? | [Calculate net timber growth](#calculate-net-timber-growth) |
+| How many students had their aid withdrawn? | [Check aid withdrawals](#check-aid-withdrawals) |
+| How often do people report excessive heat indoors? | [Compare homes by access to greenery](#compare-indoor-heat) |
 | How quickly did generative AI use grow? | [Compare generative AI use](#compare-generative-ai-use) |
 | How many people could live in Sweden in 2035? | [Read a population forecast](#read-a-population-forecast) |
 | What do heritage and healthcare catalogues count? | [Count catalogue records](#count-catalogue-records) |
@@ -49,6 +54,34 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare sports participation
+
+Run [ClubParticipation](../../examples/ClubParticipation.graphql). Search for `idrottsföreningar` to find the participation measures under `sweden.sport`. The two columns of the comparison show attendance per resident. In 2025, the rate was 40.75 for ages 13–16 and 16.57 for ages 17–20. A person attending twice contributes two participations.
+
+To compare sports, open `sweden.sport.attendanceBySport.classifications` and choose a sport and sex. These rates use the population aged 6–20. Six-year-olds became eligible in 2025, so take care with comparisons across that boundary.
+
+## Count patent documents
+
+Run [PatentDocuments](../../examples/PatentDocuments.graphql). In 2025 the national series recorded 1,161 public applications and 1,340 patent specifications. The comparison also returns five corrected public applications. A correction is another publication associated with an application.
+
+Select `Translated European patent` in `patentPublications` to count the 5,887 translations separately. Applications and specifications published in the same year can relate to different inventions and filing years. Dividing one count by the other would give a misleading grant rate.
+
+## Calculate net timber growth
+
+Run [TimberFlows](../../examples/TimberFlows.graphql). For reference year 2022 the five-year estimates show annual growth of 122.4 million forest cubic metres and total losses of 94.9 million. Subtract the second from the first to get **27.5 million forest cubic metres** of net annual growth. The 13.2 million lost naturally is already included in total losses.
+
+Use `sweden.forestry.timberFlows.classifications` to find the separate felling component. Adjacent reference years share observations.
+
+## Check aid withdrawals
+
+Run [StudentAbsence](../../examples/StudentAbsence.graphql). The 2025 row covers the 2024/25 school year. Of 363,400 school aid recipients, 39,127 had aid withdrawn for unauthorised absence. The published share is 10.8%. To compare school sectors, select the same sex and statistic under `studentFinance.aidWithdrawals` for each sector.
+
+## Compare indoor heat
+
+Run [IndoorHeat](../../examples/IndoorHeat.graphql). In 2023, 30.9% of adults with a garden or nature nearby reported being bothered often by summer heat indoors. The corresponding figure without nearby greenery was 38.4%. This difference of 7.5 percentage points describes two groups of homes. The survey alone cannot identify its cause.
+
+The 2022 row returns `NO_OBSERVATION`. Use the 2015 wave for the previous estimate. Choose `Lower confidence limit` and `Upper confidence limit` under `heatByGreenery` to inspect uncertainty.
 
 ## Compare generative AI use
 

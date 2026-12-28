@@ -7,6 +7,7 @@ from datetime import date
 from annual_public import cell, table
 
 INVENTORY_PERIODS = {
+    "År (Medelvärde)": "Averages by published reference year.",
     "År": "Annual estimates.",
     "År (Treårsmedelvärde)": "Overlapping three-year estimates.",
     "År (Femårsmedelvärde)": "Overlapping five-year estimates.",
@@ -14,6 +15,17 @@ INVENTORY_PERIODS = {
 }
 
 INVENTORY_UNITS = {
+    "milj. stammar": "million stems",
+    "antal träd per ha": "trees/ha",
+    "milj. ton torrvikt": "million tonnes dry weight",
+    "Miljoner ton torrvikt": "million tonnes dry weight",
+    "Virkesförråd per hektar (m³sk/ha)": "m³sk/ha",
+    "Volym (milj. m³sk)": "million m³sk",
+    "milj. m³": "million m³",
+    "Genomsnittlig årlig avsatt tillväxt (10000 m³sk)": "10,000 m³sk/year",
+    "Avverkad volym (milj. m³sk)": "million m³sk",
+    "Avverkad areal (1000 ha)": "thousand hectares",
+    "Avverkad volym per ha (m³sk/ha)": "m³sk/ha",
     "milj. m³sk": "million m³sk",
     "Virkesförråd (milj. m³sk)": "million m³sk",
     "Antal per ha": "trees/ha",

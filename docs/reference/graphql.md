@@ -25,6 +25,11 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `researchAndDevelopment.patentDocuments` | Published document year, including public availability dates for applications. No partial 2026 data |
+| `sport.youthParticipation`, `clubSports` | Calendar year. Eligibility expanded to include six-year-olds in 2025 |
+| `studentFinance.absenceWithdrawals` | Ending year of the school year |
+| `health.unmetNeeds`, `injuryPrevention.fallAdmissionRates` | Ending year of rolling four-year and five-year periods respectively |
+| `forestry.timberBalance`, `forestBiomass` | Published reference year of five-year estimates |
 | `culture.collectionSizes`, `health.specificationCoverage` | Catalogue snapshot on 28 December 2026. Other years return `NO_OBSERVATION` |
 | `demography.populationForecast` | Projection base year. Add five or ten years to obtain the target year |
 | `digitalInclusion.generativeAdoption` | First quarter of the survey year, ages 16–74 |
@@ -75,6 +80,11 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `researchAndDevelopment.patentDocuments` | `patentPublications` | Count published documents by kind. One invention can generate several documents |
+| `sport.youthParticipation`, `clubSports` | `clubAttendance`, `attendanceBySport` | Attendance per resident of the selected age range |
+| `environmentalHealth.summerHeat` | `heatByGreenery` | Compare the same frequency, statistic and sex across greenery groups |
+| `forestry.timberBalance` | `timberFlows` | Total loss includes felling and natural loss |
+| `studentFinance.absenceWithdrawals` | `aidWithdrawals` | Withdrawals as a share of school aid recipients |
 | `culture.collectionSizes` | `collectionRecords` | One institution per selection. An object can have several records |
 | `health.specificationCoverage` | `careSpecifications` | Area tags overlap. Select All for distinct specifications |
 | `demography.populationForecast` | `populationOutlook` | Age at the projection horizon |
@@ -235,7 +245,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 5,409 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 5,689 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

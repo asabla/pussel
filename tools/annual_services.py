@@ -12,6 +12,7 @@ import annual_counts
 import annual_land
 import annual_libraries
 import annual_medicines
+import annual_patents
 import annual_programmes
 import annual_public
 import groundwater
@@ -28,6 +29,9 @@ def kolada(raw, spec):
             continue
         for obs in row["values"]:
             sex = obs["gender"]
+            # Some indicators define the population in the measure itself.
+            if spec.get("totalOnly") and sex != "T":
+                continue
             label = {"K": "Women", "M": "Men", "T": "All"}[sex]
             flag = "Deleted" if obs["isdeleted"] else obs["status"] or None
             yield (
@@ -106,6 +110,7 @@ READERS = {
     "SVA": annual_land.marine_examinations,
     "PTS": annual_connectivity.networks,
     "PRO": annual_connectivity.participation,
+    "PRV": annual_patents.publications,
     "Nobel": annual_programmes.prizes,
     "Vinnova": annual_programmes.calls,
     "Svk": annual_programmes.power_prices,

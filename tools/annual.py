@@ -16,6 +16,7 @@ import annual_connectivity
 import annual_csv
 import annual_land
 import annual_libraries
+import annual_patents
 import annual_public
 import annual_services
 import catalogue_counts
@@ -156,7 +157,7 @@ def period_end(period, code, label):
         require(end - start in (0, 1), "Unexpected survey wave")
         return end
 
-    span = {"school": 1, "triennial": 2, "fourYear": 3}[period]
+    span = {"school": 1, "triennial": 2, "fourYear": 3, "fiveYear": 4}[period]
     require(end == start + span, "Unexpected reporting period length")
     return end
 
@@ -587,6 +588,12 @@ def verify_layout(key, plan, source, records):
                     source["url"], linked, record["title"]
                 ),
                 key + " unlinked accreditation area",
+            )
+        elif plan["provider"] == "PRV":
+            require(
+                annual_patents.CATALOGUE in linked
+                and source["url"] == annual_patents.ARCHIVE,
+                key + " unlinked patent archive",
             )
         elif plan["provider"] == "Nobel":
             # The catalogue URL redirects to version 2.1. Pin that target explicitly.

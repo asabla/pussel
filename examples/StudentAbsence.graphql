@@ -1,0 +1,15 @@
+# The year identifies the end of the school year.
+query StudentAbsence {
+  discover(search: "ogiltig frånvaro") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    studentFinance {
+      absenceWithdrawals(year: 2025) {
+        recipients { value unit source { publisher licence } }
+        withdrawn { value unit }
+        share { value unit }
+      }
+    }
+  }
+}

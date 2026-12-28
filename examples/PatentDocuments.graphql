@@ -1,0 +1,25 @@
+# A patent can produce multiple documents. Translations are counted separately.
+query PatentDocuments {
+  discover(search: "patentdokument") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      patentDocuments(year: 2025) {
+        applications { value unit source { publisher licence } }
+        specifications { value unit }
+        translations { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { researchAndDevelopment: { patentPublications: { document: "Public application" } } }
+        { researchAndDevelopment: { patentPublications: { document: "Corrected public application" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

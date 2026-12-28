@@ -22,6 +22,7 @@ HOSTS = dict(
     EHealth="ngs.ehalsomyndigheten.se",
     Swedac="api2.swedac.se",
     Nobel="api.nobelprize.org",
+    PRV="www.prv.se",
     MYH="qdb-external-api.myh.se",
     Avropa="www.avropa.se",
     MPA="docetp.mpa.se",
@@ -134,6 +135,7 @@ def download(cache, plans):
                 url,
                 {
                     "Riksarkivet": 48,
+                    "PRV": 24,
                     "PRO": 24,
                     "Svk": 140,
                     "Formas": 112,

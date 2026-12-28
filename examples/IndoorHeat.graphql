@@ -1,0 +1,24 @@
+# The survey compares different homes. It cannot establish the effect of greenery.
+query IndoorHeat {
+  discover(search: "grönska") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    environmentalHealth {
+      summerHeat(year: 2023) {
+        nearGreenery { value unit source { publisher licence } }
+        withoutGreenery { value unit }
+      }
+    }
+    compare(
+      fromYear: 2022
+      toYear: 2023
+      series: [
+        { environmentalHealth: { heatByGreenery: { greenery: "Garden or nature nearby", frequency: "Often", statistic: "Share", sex: "All" } } }
+        { environmentalHealth: { heatByGreenery: { greenery: "No garden or nature nearby", frequency: "Often", statistic: "Share", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

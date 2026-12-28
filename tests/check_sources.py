@@ -17,6 +17,7 @@ from decimal import Decimal
 from itertools import product
 from pathlib import Path
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import annual_public
@@ -52,6 +53,8 @@ def kolada_cells(layout, raw):
         if row["kpi"] != layout["indicator"]:
             continue
         for v in row["values"]:
+            if layout.get("totalOnly") and v["gender"] != "T":
+                continue
             if not v["status"] and not v["isdeleted"]:
                 yield (v["gender"],), row["period"], v["value"]
 
@@ -187,6 +190,27 @@ def research_cells(layout, raw):
                 year,
                 float(sum(amount for _, amount in entries)),
             )
+
+
+def patent_cells(layout, raw):
+    counts = defaultdict(int)
+    with ZipFile(io.BytesIO(raw)) as archive:
+        for name in archive.namelist():
+            if "-documents_" not in name:
+                continue
+            with archive.open(name) as stream:
+                for line in stream:
+                    if b"<authority-file-entry>" not in line:
+                        continue
+                    entry = ElementTree.fromstring(line)
+                    if entry.findtext("exception-code") not in {"", "M"}:
+                        continue
+                    reference = entry.find("publication-reference/document-id")
+                    stamp = reference.findtext("date")
+                    if stamp:
+                        counts[reference.findtext("kind").strip(), int(stamp[:4])] += 1
+    for (kind, year), total in counts.items():
+        yield (kind,), year, total
 
 
 def prize_cells(layout, raw):
@@ -591,6 +615,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Vardbetyg": patient_cells,
         "Barnsakert": seat_cells,
         "Nobel": prize_cells,
+        "PRV": patent_cells,
         "SVA": examination_counts,
     }
     if plan["provider"] == "MPA":
@@ -1078,7 +1103,7 @@ def calendar_year(axis, labels, code, provider):
         return int(start) + 1
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
-        assert int(end) - int(start) in ((1, 3) if provider == "FOHM" else (0, 1, 2))
+        assert int(end) - int(start) in ((1, 3, 4) if provider == "FOHM" else (0, 1, 2))
         return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])

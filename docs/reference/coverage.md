@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 508 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 280 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 853 | 678,757 | 4,555,748 |
-| Kolada, national indicators | 2,944 | 5,531 | 71,076 |
+| SCB PxWeb v2 | 877 | 710,237 | 4,683,027 |
+| Kolada, national indicators | 3,151 | 5,924 | 76,774 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -16,9 +16,9 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
-| SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,076 | 317,748 | 1,255,288 |
-| CSN, student finance | 98 | 60,181 | 790,074 |
+| SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,094 | 320,341 | 1,263,440 |
+| CSN, student finance | 99 | 60,208 | 790,344 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -48,9 +48,36 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Swedac, accreditation register | 126 | 378 | 378 |
 | K-samsök, cultural heritage collections | 38 | 38 | 38 |
 | E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
-| **Total** | **5,471** | **1,104,630** | **7,253,941** |
+| Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
+| **Total** | **5,751** | **1,139,619** | **7,413,535** |
 
-The 86 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 5,471 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 5,409 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 5,751 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 5,689 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Patent documents, sport, forests and living conditions
+
+These 280 datasets add 103 measures in 48 concepts across 30 subjects. The [analysis guide](../how-to/analysis.md#compare-sports-participation) includes five runnable examples.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Kolada | 207 | 393 | 5,698 |
+| Swedish University of Agricultural Sciences | 29 | 473 | 17,651 |
+| Statistics Sweden | 24 | 31,480 | 127,279 |
+| Folkhälsomyndigheten | 18 | 2,593 | 8,152 |
+| CSN | 1 | 27 | 270 |
+| Patent- och registreringsverket | 1 | 23 | 544 |
+| **Total** | **280** | **34,989** | **159,594** |
+
+**Patent- och registreringsverket (CC0 1.0)** publishes [Swedish patent authority files](https://www.prv.se/sv/patent/databaser/dokumentlistor-authority-files/). The 17 September 2026 edition has 24 full document files. The incremental file overlaps them. Pussel counts 23 kinds with dated publications during 1950–2025. It retains published documents whose archive copies are missing. It excludes undated records, paper announcements without publication, unused numbers, deletions and unpublished entries. Gaps remain missing. Applications and abstracts use the date of public availability. Historical amended specifications can use the grant decision date when the publication date could not be verified.
+
+**Kolada (CC BY 4.0)** supplies national observations for sports clubs, public employment, income, migration, care, waste, housing and business services. Participation measures count attendance at eligible club activities. Waste collection uses an adjusted population. The pay indicators for each employer and sex use the national total within that indicator. For the 45–49 and 55–59 age bands the earned income titles say thousands of kronor, while the definitions and published values use kronor. Pussel retains the figures in SEK.
+
+**SLU (CC0 1.0)** supplies forest inventory observations on live trees, timber flows, dry biomass, dead wood, land cover and stand management. Read the reference years and protection categories together. Forest cubic metres (`m³sk`) and ordinary cubic metres (`m³`) have separate units. The management measures cover productive forest outside formally protected areas.
+
+**Statistics Sweden (CC0 1.0)** supplies child living conditions, rental housing, cars, peat concessions, livestock and agricultural assessments. Child survey periods overlap and reporting groups vary. The Swedish questionnaire labels distinguish two pairs of items that have duplicate English labels. They separate irritability from nervousness and safety in the classroom from safety during breaks.
+
+**Folkhälsomyndigheten (CC0 1.0)** reports adult environmental health, mortality, falls, access to care and childhood vaccination. The enrolled population through 2020 differs from the later vaccination register. Medical and dental access use four-year windows. Fall treatment uses five-year windows. Confidence bounds, estimates and response counts have separate selectors.
+
+**CSN (CC0 1.0)** reports recipients and withdrawals of school aid due to unauthorised absence for school years ending in 2016–2025. The published total covers all places of residence.
 
 ## Digital use, population, health and cultural heritage
 

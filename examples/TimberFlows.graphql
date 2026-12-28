@@ -1,0 +1,15 @@
+# Natural loss is already part of total loss. The reference years represent five-year estimates.
+query TimberFlows {
+  discover(search: "naturlig avgång") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    forestry {
+      timberBalance(year: 2022) {
+        growth { value unit source { publisher licence } }
+        loss { value unit }
+        natural { value unit }
+      }
+    }
+  }
+}

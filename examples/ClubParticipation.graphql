@@ -1,0 +1,26 @@
+# A child who attends ten sessions contributes ten participations.
+query ClubParticipation {
+  discover(search: "idrottsföreningar") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    sport {
+      clubAttendance { description }
+      clubSports(year: 2025) {
+        football { value unit source { publisher licence } }
+        aquatics { value unit }
+        equestrian { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { sport: { clubAttendance: { age: "13–16", sex: "All" } } }
+        { sport: { clubAttendance: { age: "17–20", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}
