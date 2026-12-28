@@ -18,6 +18,8 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    KSamsok="kulturarvsdata.se",
+    EHealth="ngs.ehalsomyndigheten.se",
     Swedac="api2.swedac.se",
     Nobel="api.nobelprize.org",
     MYH="qdb-external-api.myh.se",

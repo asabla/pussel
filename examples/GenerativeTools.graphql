@@ -1,0 +1,25 @@
+# First-quarter estimates for ages 16–74. The margin is in percentage points.
+query GenerativeTools {
+  discover(search: "generativ AI") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    digitalInclusion {
+      generativeAdoption(year: 2025) {
+        people { value unit source { publisher licence } }
+        share { value unit }
+        margin { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { digitalInclusion: { generativeUse: { usage: "Used any generative AI tool", sex: "All", group: "16–74 years", statistic: "Share" } } }
+        { digitalInclusion: { generativeUse: { usage: "Used any generative AI tool", sex: "All", group: "16–74 years", statistic: "Share margin of error" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

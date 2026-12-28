@@ -2,7 +2,7 @@
 
 ## Start with a question
 
-In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 86 subjects, 366 concepts, 1,655 statistical measures and 1,054,008 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
+In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 86 subjects, 374 concepts, 1,766 statistical measures and 1,104,630 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
 
 ```graphql
 query ExploreTransport {
@@ -84,7 +84,7 @@ Use the exact label returned by `classifications`. Search results support `first
 
 ## Find and compare any annual series
 
-Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 1,054,008 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
+Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 1,104,630 series with `sweden.findSeries`. Try everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
 
 ```graphql
 query FindRates {
@@ -138,7 +138,7 @@ From 2020 to 2024, net wind generation grew by 12,893 GWh and net solar generati
 
 ## Browse subjects and common measures
 
-Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 86 subjects, 1,655 statistical groups and 1,054,008 series. All 1,127 named series have direct field names.
+Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 86 subjects, 1,766 statistical groups and 1,104,630 series. All 1,205 named series have direct field names.
 
 ```graphql
 query Sweden {

@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **86 subjects**, **1,054,008 annual series** and **7,134,929 numeric observations** from 42 providers. The searchable catalogue contains 27,085 records. Of those, 4,901 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **86 subjects**, **1,104,630 annual series** and **7,253,941 numeric observations** from 44 providers. The searchable catalogue contains 27,085 records. Of those, 5,409 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,9 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Measure generative AI adoption | [Compare two years with margins of error](docs/how-to/analysis.md#compare-generative-ai-use) |
+| Explore population forecasts | [Choose a base year and horizon](docs/how-to/analysis.md#read-a-population-forecast) |
+| Count digitised museum records | [Check what the catalogue counts](docs/how-to/analysis.md#count-catalogue-records) |
 | Count accredited organisations | [Check for missing organisation numbers](docs/how-to/analysis.md#count-accredited-organisations) |
 | Follow young people in education and work | [Compare two survey publications](docs/how-to/analysis.md#compare-youth-participation) |
 | Compare food prices and hourly pay | [Read annual price links](docs/how-to/analysis.md#compare-prices-and-pay) |

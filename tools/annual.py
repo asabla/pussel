@@ -18,6 +18,7 @@ import annual_land
 import annual_libraries
 import annual_public
 import annual_services
+import catalogue_counts
 import monitoring
 import registers
 import temperature
@@ -569,6 +570,14 @@ def verify_layout(key, plan, source, records):
             require(
                 registers.listing_link(plan["provider"], source["url"], linked),
                 key + " unlinked register",
+            )
+        elif plan["provider"] == "KSamsok":
+            require(
+                record["title"] == source["title"] == record["publisher"]
+                and catalogue_counts.collection_link(
+                    source["url"], linked, record["title"]
+                ),
+                key + " unlinked heritage collection",
             )
         elif plan["provider"] == "Swedac":
             require(

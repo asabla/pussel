@@ -11,6 +11,7 @@ from statistics import median
 from urllib.parse import quote
 
 import annual_registers
+import catalogue_counts
 
 RIDE_COLUMNS = [
     "Län",
@@ -428,6 +429,17 @@ def snapshot(key, raw, source, captured):
     source["licence"] = (
         "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
     )
+    if source["provider"] == "KSamsok":
+        total = catalogue_counts.collection_size(raw, source["title"])
+        return [
+            reading(key, dict(Collection=source["title"]), captured, "records", total)
+        ]
+    if source["provider"] == "EHealth":
+        total, areas = catalogue_counts.care_specifications(raw)
+        return [
+            reading(key, dict(Area=area), captured, "specifications", count)
+            for area, count in [("All", total), *sorted(areas.items())]
+        ]
     if source["provider"] == "Swedac":
         return accreditations(key, raw, source["title"], captured)
     if key == "Riksarkivet-biographies":

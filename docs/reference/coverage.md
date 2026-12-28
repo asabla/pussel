@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 417 additional portal datasets. The 2026 observations describe snapshots of accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 508 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 815 | 630,153 | 4,460,781 |
-| Kolada, national indicators | 2,535 | 4,540 | 52,447 |
+| SCB PxWeb v2 | 853 | 678,757 | 4,555,748 |
+| Kolada, national indicators | 2,944 | 5,531 | 71,076 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,054 | 316,767 | 1,249,918 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,076 | 317,748 | 1,255,288 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -46,9 +46,36 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Myndigheten för yrkeshögskolan, qualifications | 1 | 108 | 108 |
 | Nobel Prize Outreach, international awards | 1 | 18 | 1,306 |
 | Swedac, accreditation register | 126 | 378 | 378 |
-| **Total** | **4,963** | **1,054,008** | **7,134,929** |
+| K-samsök, cultural heritage collections | 38 | 38 | 38 |
+| E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
+| **Total** | **5,471** | **1,104,630** | **7,253,941** |
 
-The 86 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,963 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,901 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 86 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 5,471 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 5,409 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Digital use, population, health and cultural heritage
+
+The 508 datasets contribute 111 measures across 52 concepts in 28 subjects. Each dataset links to its portal record. The [analysis guide](../how-to/analysis.md#compare-generative-ai-use) includes queries for survey estimates, forecasts and register counts.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Kolada | 409 | 991 | 18,629 |
+| Statistics Sweden | 38 | 48,604 | 94,967 |
+| K-samsök | 38 | 38 | 38 |
+| Folkhälsomyndigheten | 22 | 981 | 5,370 |
+| E-hälsomyndigheten | 1 | 8 | 8 |
+| **Total** | **508** | **50,622** | **119,012** |
+
+**K-samsök (CC0 1.0)** provides the indexed record count for each of 38 institutions on 28 December 2026. The institution is the publisher. Counts come from the total hits for that institution. No individual collection objects are included. Digitisation and cataloguing practices differ between institutions.
+
+**E-hälsomyndigheten (CC0 1.0)** lists 83 distinct specifications for sharing health and social care information on the same date. The seven care areas have 87 memberships. Supporting resources are excluded. All decision statuses are included. The counts measure publication, with no inference about implementation.
+
+**Statistics Sweden (CC0 1.0)** covers personal internet use, digital identification, online purchases, enterprise technology, business innovation and job match after higher vocational education. Survey breakdowns overlap. Counts, shares and margins have separate units. Business innovation figures for 2024 cover 2022–2024. The innovation views use enterprise counts because percentage bases vary by table.
+
+**Folkhälsomyndigheten (CC0 1.0)** covers school relationships, substance use, childhood weight, assaults and alcohol-related mortality. School relationship waves use the ending year of the school year. The assault proportions refer to reported events. The alcohol index can include deaths counted under more specific diagnoses.
+
+**Kolada (CC BY 4.0)** supplies national figures including year-end residents by age, population projections, internet speed tests, education, election turnout, public finances and care outcomes. Forecasts use the base year. Voluntary speed tests can include repeat measurements by the same person. Election results can recur in several reporting years.
+
+**Population consistency.** The published 2024 totals for ages 0–6 and 1–6 both equal 777,888. Single ages 1 through 6 sum to 678,816. For 2025, the published all-ages count is 10,605,529 and the single ages sum to 10,605,545. The API retains the published values.
 
 ## Accreditation, work, education and services
 

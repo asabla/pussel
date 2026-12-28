@@ -1,0 +1,25 @@
+# The index counts records. One object can have several records.
+query HeritageCollections {
+  discover(search: "kulturarv") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    culture {
+      collectionSizes(year: 2026) {
+        aeroseum { value unit source { publisher licence } }
+        flygvapenmuseum { value unit }
+        arsenalen { value unit }
+      }
+    }
+    compare(
+      fromYear: 2025
+      toYear: 2026
+      series: [
+        { culture: { collectionRecords: { institution: "Aeroseum" } } }
+        { culture: { collectionRecords: { institution: "Blekinge museum" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# The projections share a 2025 base year and have different target years.
+query PopulationOutlook {
+  discover(search: "befolkningsprognos") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    demography {
+      populationForecast(year: 2025) {
+        in2030: fiveYears { value unit source { publisher licence } }
+        in2035: tenYears { value unit }
+      }
+      populationBands { description }
+      ageProfile(year: 2025) {
+        centenarians { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# A specification may appear in several areas. Use total for the distinct count.
+query CareSpecifications {
+  discover(search: "specifikationer") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    health {
+      specificationCoverage(year: 2026) {
+        total { value unit source { publisher licence } }
+        medicines { value unit }
+        nursing { value unit }
+      }
+    }
+  }
+}

@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How quickly did generative AI use grow? | [Compare generative AI use](#compare-generative-ai-use) |
+| How many people could live in Sweden in 2035? | [Read a population forecast](#read-a-population-forecast) |
+| What do heritage and healthcare catalogues count? | [Count catalogue records](#count-catalogue-records) |
 | How many organisations hold accreditations? | [Count accredited organisations](#count-accredited-organisations) |
 | How many young people study and work? | [Compare youth participation](#compare-youth-participation) |
 | Which programmes can grade 9 pupils enter? | [Compare school pathways](#compare-school-pathways) |
@@ -46,6 +49,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare generative AI use
+
+Run [GenerativeTools](../../examples/GenerativeTools.graphql). The Swedish search term `generativ AI` leads to `digitalInclusion.generativeUse`. The example holds age and reference period constant and reads the share alongside its margin of error.
+
+Among people aged 16–74, estimated use rose from 28% in the first quarter of 2024 to 42% in the first quarter of 2025. That is a rise of **14 percentage points**. Each estimate has a margin of ±2 percentage points. Neither margin describes the uncertainty of the change itself.
+
+To compare age groups, open `sweden.digitalInclusion.generativeUse.classifications` and copy a group label into both selectors. For questions about why people use the tools, open `generativePurpose`. A person can report more than one purpose.
+
+## Read a population forecast
+
+Run [PopulationOutlook](../../examples/PopulationOutlook.graphql). With 2025 as the base year, the five-year projection gives 10,633,801 residents in 2030. The ten-year projection gives 10,776,368 in 2035. The same query returns an observed count of 2,988 residents aged 100 or older in 2025.
+
+To focus on an age group, choose an age, horizon and sex under `demography.populationOutlook` in `sweden.findSeries`. Add the horizon to the base year to get the target year. Some age groups overlap, so use the published all-ages figure for the total.
+
+Check the `populationBands.description` warning before using ages 1–6 in 2024. The published 777,888 matches the count for ages 0–6. The individual ages 1 through 6 sum to 678,816. Pussel preserves both series. For 2025, use published totals because the component counts can differ slightly from the total.
+
+## Count catalogue records
+
+Run [HeritageCollections](../../examples/HeritageCollections.graphql). The index returned 423 records for Aeroseum and 25,469 for Flygvapenmuseum on 28 December 2026. A collection can be partially digitised and several records can describe one object. Choose a different institution from `sweden.culture.collectionRecords.classifications`. The 2025 row has no observation.
+
+Run [CareSpecifications](../../examples/CareSpecifications.graphql) to see how overlapping categories affect totals. The catalogue lists 83 distinct specifications, including 72 tagged for medicines. Use `total` for the catalogue size. Adding the area counts would count some specifications twice.
 
 ## Count accredited organisations
 

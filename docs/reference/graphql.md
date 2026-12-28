@@ -25,6 +25,11 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `culture.collectionSizes`, `health.specificationCoverage` | Catalogue snapshot on 28 December 2026. Other years return `NO_OBSERVATION` |
+| `demography.populationForecast` | Projection base year. Add five or ten years to obtain the target year |
+| `digitalInclusion.generativeAdoption` | First quarter of the survey year, ages 16–74 |
+| `business.innovationActivity` | Three-year period ending in the selected year |
+| `schoolLife.teacherTrust`, `familyTrust` | Ending year of the school survey wave |
 | `accreditation.vehicleRepair`, `chemicalAnalysis`, `systemCertification` | Swedish register on 28 December 2026. Other years return `NO_OBSERVATION` |
 | `healthEquity.weightStatus` | First year of a two-year survey wave through 2018, single year from 2020 |
 | `healthEquity.pupilWeightStatus` | School year ending in the selected year. Keep IOTF and WHO classifications separate |
@@ -70,6 +75,11 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `culture.collectionSizes` | `collectionRecords` | One institution per selection. An object can have several records |
+| `health.specificationCoverage` | `careSpecifications` | Area tags overlap. Select All for distinct specifications |
+| `demography.populationForecast` | `populationOutlook` | Age at the projection horizon |
+| `digitalInclusion.generativeAdoption` | `generativeUse` | People, percentages and margins of error are separate statistics |
+| `business.innovationActivity` | `productNovelty`, `processChanges` | A business can innovate in both products and processes |
 | `accreditation.vehicleRepair`, `chemicalAnalysis`, `systemCertification` | `vehicleInspection`, `laboratoryFields`, `managementSystems` | One accreditation number can appear in several fields |
 | `work.olderParticipation`, `studyAndWork` | `labourStatusByAge`, `employedStudents`, `youthStatusByParentEducation` | Rates at ages 65–74 and counts in thousands at ages 15–24 |
 | `work.unionsByContract`, `unemploymentSpells`, `weeklyCommitment`, `remoteWork` | `unionAffiliation`, `averageUnemploymentSpell`, `averageAgreedHours`, `homeWorkByAge` | Labour Force Survey at ages 15–74 |
@@ -225,7 +235,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 4,901 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 5,409 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

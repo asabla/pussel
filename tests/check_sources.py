@@ -899,8 +899,39 @@ def check_accreditations(raw, series, captured):
     return len(series)
 
 
+def check_collection(raw, series, captured):
+    (row,) = series
+    result = ElementTree.fromstring(raw)
+    assert row["label"] == result.findtext(".//{*}serviceOrganizationFull")
+    assert row["unit"] == "records"
+    assert row["points"] == [
+        dict(year=int(captured[:4]), value=int(result.findtext("totalHits")))
+    ]
+    return 1
+
+
+def check_specifications(raw, series, captured):
+    rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+    areas = defaultdict(set)
+    for record in ElementTree.fromstring(raw):
+        if record.findtext("{*}dataSpecification") == "true":
+            uri = record.attrib[rdf + "about"]
+            areas["All"].add(uri)
+            for tag in record.findall("{*}hslomr"):
+                areas[tag.attrib[rdf + "resource"].split("/")[-1]].add(uri)
+    for row in series:
+        assert row["unit"] == "specifications"
+        assert row["points"] == [
+            dict(year=int(captured[:4]), value=len(areas.pop(row["label"])))
+        ]
+    assert not areas
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
     audits = {
+        "KSamsok": check_collection,
+        "EHealth": check_specifications,
         "Swedac": check_accreditations,
         "Avropa": check_agreements,
         "MYH": check_qualifications,
