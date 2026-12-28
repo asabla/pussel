@@ -189,6 +189,17 @@ def research_cells(layout, raw):
             )
 
 
+def prize_cells(layout, raw):
+    for prize in json.loads(raw)["nobelPrizes"]:
+        category = prize["category"]["en"]
+        year = int(prize["awardYear"])
+        recipients = prize.get("laureates", [])
+        yield (category, "Recipients"), year, len(recipients)
+        yield (category, "Awards"), year, int(bool(recipients))
+        if recipients:
+            yield (category, "Prize amount"), year, prize["prizeAmount"]
+
+
 def innovation_cells(raw):
     calls = defaultdict(set)
     for row in json.loads(raw):
@@ -579,6 +590,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Lansstyrelserna": county_cells,
         "Vardbetyg": patient_cells,
         "Barnsakert": seat_cells,
+        "Nobel": prize_cells,
         "SVA": examination_counts,
     }
     if plan["provider"] == "MPA":

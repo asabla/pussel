@@ -1,0 +1,27 @@
+# A link of 103 means prices increased 3 percent relative to the preceding year.
+query HouseholdPrices {
+  sweden {
+    economy {
+      priceMovements(year: 2024) {
+        headline { value unit }
+        fixed { value unit }
+      }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2024
+      series: [
+        { economy: { consumerBasket: {
+          index: "CPI", product: "Food (group)", statistic: "Annual index"
+        } } }
+        { economy: { consumerBasket: {
+          index: "CPIF", product: "Food (group)", statistic: "Annual index"
+        } } }
+        { named: MANUAL_HOURLY_EARNINGS }
+      ]
+    ) {
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -219,7 +219,7 @@ public sealed partial class Discovery
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "semantics.json.gz"));
         version = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (version != "121c4372baaf887280d7d28465fd4578bf1eaedd644492166a41ebbb7ecddbcb")
+        if (version != "16083a7b1abc051fb6ae8bff71fc01dd4793464fbf5817480797c64edb60a053")
         {
             throw new InvalidDataException("Unreviewed semantic map.");
         }

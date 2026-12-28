@@ -136,14 +136,19 @@
     "description": "Mass emitted by substance and sector. This is different from ambient concentration.",
     "measures": [
       "airPollution",
-      "peat"
+      "peat",
+      "volatileEmissions",
+      "volatileEmissionsPerResident"
     ],
     "related": [
       "mobility",
       "wellbeing"
     ],
     "paths": [
-      "sweden.environment.environmentalQuality.nitrogenOxides"
+      "sweden.environment.environmentalQuality.nitrogenOxides",
+      "sweden.environment.volatileCompounds",
+      "sweden.environment.volatileEmissions",
+      "sweden.environment.volatileEmissionsPerResident"
     ]
   },
   {
@@ -422,7 +427,9 @@
       "sectorPayRatios",
       "sectorSalaries",
       "payByOccupation",
-      "payBySectorAndOccupation"
+      "payBySectorAndOccupation",
+      "manualHourlyPay",
+      "occupationalPayRatio"
     ],
     "related": [
       "skills",
@@ -436,7 +443,11 @@
       "sweden.work.sectorSalaries",
       "sweden.work.occupationPay",
       "sweden.work.payByOccupation",
-      "sweden.work.payBySectorAndOccupation"
+      "sweden.work.payBySectorAndOccupation",
+      "sweden.work.manualPay",
+      "sweden.work.payParity",
+      "sweden.work.manualHourlyPay",
+      "sweden.work.occupationalPayRatio"
     ]
   },
   {
@@ -491,14 +502,17 @@
     "description": "Public budgets and research activity as a share of the economy.",
     "measures": [
       "researchBudgets",
-      "researchSpending"
+      "researchSpending",
+      "internationalResearchBudget"
     ],
     "related": [
       "industrialActivity"
     ],
     "paths": [
       "sweden.education.learning.researchBudget",
-      "sweden.education.learning.researchShareOfGdp"
+      "sweden.education.learning.researchShareOfGdp",
+      "sweden.education.coordinatedResearch",
+      "sweden.education.internationalResearchBudget"
     ]
   },
   {
@@ -512,7 +526,10 @@
       "farmEmissions",
       "cropArea",
       "cropYield",
-      "cropHarvest"
+      "cropHarvest",
+      "organicArea",
+      "organicProportion",
+      "grazingArea"
     ],
     "related": [
       "localClimate",
@@ -523,7 +540,11 @@
       "sweden.agriculture.historicalWinterWheat",
       "sweden.agriculture.cropArea",
       "sweden.agriculture.cropYield",
-      "sweden.agriculture.cropHarvest"
+      "sweden.agriculture.cropHarvest",
+      "sweden.agriculture.organicLand",
+      "sweden.agriculture.organicArea",
+      "sweden.agriculture.organicProportion",
+      "sweden.agriculture.grazingArea"
     ]
   },
   {
@@ -679,7 +700,9 @@
       "rentChanges",
       "rentSettingByDeveloper",
       "rentSetting",
-      "developerRents"
+      "developerRents",
+      "housingByBackground",
+      "rentalAvailability"
     ],
     "related": [
       "livingCosts",
@@ -708,7 +731,10 @@
       "sweden.housing.newRents",
       "sweden.housing.rentSettingByDeveloper",
       "sweden.housing.rentSetting",
-      "sweden.housing.developerRents"
+      "sweden.housing.developerRents",
+      "sweden.housing.rentalVacancy",
+      "sweden.housing.housingByBackground",
+      "sweden.housing.rentalAvailability"
     ]
   },
   {
@@ -1147,7 +1173,12 @@
       "meanPopulationByMaritalStatus",
       "olderResidents",
       "residentBands",
-      "ageGroupChange"
+      "ageGroupChange",
+      "populationAgeProfile",
+      "ageDependency",
+      "developmentAtOrigin",
+      "populationBackground",
+      "residenceBackground"
     ],
     "related": [
       "migration",
@@ -1166,7 +1197,14 @@
       "sweden.demography.ageingPopulation",
       "sweden.demography.olderResidents",
       "sweden.demography.residentBands",
-      "sweden.demography.ageGroupChange"
+      "sweden.demography.ageGroupChange",
+      "sweden.demography.populationAge",
+      "sweden.demography.dependency",
+      "sweden.demography.populationAgeProfile",
+      "sweden.demography.ageDependency",
+      "sweden.demography.developmentAtOrigin",
+      "sweden.demography.populationBackground",
+      "sweden.demography.residenceBackground"
     ]
   },
   {
@@ -1804,7 +1842,8 @@
     "measures": [
       "causeMortality",
       "prematureMortality",
-      "cancerDeathRates"
+      "cancerDeathRates",
+      "avoidableDeaths"
     ],
     "related": [
       "care",
@@ -1814,7 +1853,9 @@
       "sweden.health.risks",
       "sweden.health.causeMortality",
       "sweden.health.cancerDeaths",
-      "sweden.health.cancerDeathRates"
+      "sweden.health.cancerDeathRates",
+      "sweden.health.avoidableMortality",
+      "sweden.health.avoidableDeaths"
     ]
   },
   {
@@ -1850,7 +1891,8 @@
       "employmentByBackground",
       "employmentByEducation",
       "reportedMainActivity",
-      "pensionerRates"
+      "pensionerRates",
+      "statusByEducation"
     ],
     "related": [
       "employment",
@@ -1867,7 +1909,9 @@
       "sweden.work.employmentByEducation",
       "sweden.work.reportedMainActivity",
       "sweden.work.pensionerShares",
-      "sweden.work.pensionerRates"
+      "sweden.work.pensionerRates",
+      "sweden.work.labourBySchooling",
+      "sweden.work.statusByEducation"
     ]
   },
   {
@@ -2330,7 +2374,8 @@
       "persistentNeedsShortfallByBackground",
       "persistentNeedsShortfallByAge",
       "incomeByArea",
-      "povertyByArea"
+      "povertyByArea",
+      "persistentPoverty"
     ],
     "related": [
       "householdIncome",
@@ -2353,7 +2398,9 @@
       "sweden.householdEconomy.persistentNeedsShortfallByAge",
       "sweden.householdEconomy.neighbourhoodIncome",
       "sweden.householdEconomy.incomeByArea",
-      "sweden.householdEconomy.povertyByArea"
+      "sweden.householdEconomy.povertyByArea",
+      "sweden.householdEconomy.persistentLowIncome",
+      "sweden.householdEconomy.persistentPoverty"
     ]
   },
   {
@@ -3655,7 +3702,8 @@
     "name": "Preschool and school progression",
     "description": "How school entry, eligibility and completion vary with family circumstances.",
     "measures": [
-      "schoolProgression"
+      "schoolProgression",
+      "educationEligibility"
     ],
     "related": [
       "schoolCompletion",
@@ -3664,7 +3712,9 @@
     ],
     "paths": [
       "sweden.education.progression",
-      "sweden.education.schoolProgression"
+      "sweden.education.schoolProgression",
+      "sweden.education.educationEntry",
+      "sweden.education.educationEligibility"
     ]
   },
   {
@@ -3674,7 +3724,8 @@
     "description": "Registered coverage of routine childhood vaccinations by family circumstances.",
     "measures": [
       "vaccineUptake",
-      "mmrByArea"
+      "mmrByArea",
+      "childImmunisation"
     ],
     "related": [
       "schoolAccess",
@@ -3683,7 +3734,9 @@
     "paths": [
       "sweden.immunisation.coverage",
       "sweden.immunisation.vaccineUptake",
-      "sweden.immunisation.mmrByArea"
+      "sweden.immunisation.mmrByArea",
+      "sweden.immunisation.childCoverage",
+      "sweden.immunisation.childImmunisation"
     ]
   },
   {
@@ -3801,7 +3854,8 @@
       "longevityByBirthplace",
       "longevityByIncome",
       "longevityByEducation",
-      "lifespanByArea"
+      "lifespanByArea",
+      "longevityByHousehold"
     ],
     "related": [
       "mortality",
@@ -3815,7 +3869,9 @@
       "sweden.lifeExpectancy.longevityByIncome",
       "sweden.lifeExpectancy.longevityByEducation",
       "sweden.lifeExpectancy.areaLongevity",
-      "sweden.lifeExpectancy.lifespanByArea"
+      "sweden.lifeExpectancy.lifespanByArea",
+      "sweden.lifeExpectancy.lifeTable",
+      "sweden.lifeExpectancy.longevityByHousehold"
     ]
   },
   {
@@ -4239,7 +4295,10 @@
     "description": "Newly established businesses by industry, leadership and founder background.",
     "measures": [
       "newEnterpriseLeadership",
-      "founderBackground"
+      "founderBackground",
+      "businessStarts",
+      "workplaceStarts",
+      "startRates"
     ],
     "related": [
       "enterprisePerformance",
@@ -4248,7 +4307,11 @@
     "paths": [
       "sweden.business.startups",
       "sweden.business.newEnterpriseLeadership",
-      "sweden.business.founderBackground"
+      "sweden.business.founderBackground",
+      "sweden.business.enterpriseBirths",
+      "sweden.business.businessStarts",
+      "sweden.business.workplaceStarts",
+      "sweden.business.startRates"
     ]
   },
   {
@@ -4309,7 +4372,8 @@
       "adultTeacherLicences",
       "adultCourseOutcomes",
       "adultStudentsAbroad",
-      "adultNonResidents"
+      "adultNonResidents",
+      "languageApproval"
     ],
     "related": [
       "schoolCompletion",
@@ -4335,7 +4399,9 @@
       "sweden.adultEducation.adultTeacherLicences",
       "sweden.adultEducation.adultCourseOutcomes",
       "sweden.adultEducation.adultStudentsAbroad",
-      "sweden.adultEducation.adultNonResidents"
+      "sweden.adultEducation.adultNonResidents",
+      "sweden.adultEducation.languageStudy",
+      "sweden.adultEducation.languageApproval"
     ]
   },
   {
@@ -4501,7 +4567,9 @@
       "temporaryByBackground",
       "reportedEmploymentPosition",
       "jobArrangements",
-      "unionMembership"
+      "unionMembership",
+      "contractsByEducation",
+      "contractsByOccupation"
     ],
     "related": [
       "employment",
@@ -4517,7 +4585,10 @@
       "sweden.work.temporaryByBackground",
       "sweden.work.reportedEmploymentPosition",
       "sweden.work.jobArrangements",
-      "sweden.work.unionMembership"
+      "sweden.work.unionMembership",
+      "sweden.work.jobAttachment",
+      "sweden.work.contractsByEducation",
+      "sweden.work.contractsByOccupation"
     ]
   },
   {
@@ -4803,7 +4874,8 @@
       "newHousePrices",
       "newHouseTenure",
       "newHouseDevelopers",
-      "buildingPriceIndex"
+      "buildingPriceIndex",
+      "residentialCostComponents"
     ],
     "related": [
       "homes",
@@ -4816,7 +4888,9 @@
       "sweden.housing.newHouseTenure",
       "sweden.housing.newHouseDevelopers",
       "sweden.housing.constructionPrices",
-      "sweden.housing.buildingPriceIndex"
+      "sweden.housing.buildingPriceIndex",
+      "sweden.housing.constructionInputs",
+      "sweden.housing.residentialCostComponents"
     ]
   },
   {
@@ -5067,7 +5141,10 @@
       "universityResearchers",
       "businessDoctorates",
       "publicDoctorates",
-      "publicResearchers"
+      "publicResearchers",
+      "industrialResearchers",
+      "researcherEmployerSize",
+      "industryDoctorates"
     ],
     "related": [
       "research",
@@ -5081,7 +5158,11 @@
       "sweden.researchAndDevelopment.universityResearchers",
       "sweden.researchAndDevelopment.businessDoctorates",
       "sweden.researchAndDevelopment.publicDoctorates",
-      "sweden.researchAndDevelopment.publicResearchers"
+      "sweden.researchAndDevelopment.publicResearchers",
+      "sweden.researchAndDevelopment.industryResearchers",
+      "sweden.researchAndDevelopment.industrialResearchers",
+      "sweden.researchAndDevelopment.researcherEmployerSize",
+      "sweden.researchAndDevelopment.industryDoctorates"
     ]
   },
   {
@@ -5093,7 +5174,8 @@
       "researchFinancing",
       "researchActivities",
       "researchCosts",
-      "researchPerResident"
+      "researchPerResident",
+      "researchByPerformer"
     ],
     "related": [
       "researchLabour",
@@ -5108,7 +5190,9 @@
       "sweden.researchAndDevelopment.researchActivities",
       "sweden.researchAndDevelopment.researchCosts",
       "sweden.researchAndDevelopment.researchIntensity",
-      "sweden.researchAndDevelopment.researchPerResident"
+      "sweden.researchAndDevelopment.researchPerResident",
+      "sweden.researchAndDevelopment.inHouseResearch",
+      "sweden.researchAndDevelopment.researchByPerformer"
     ]
   },
   {
@@ -5121,7 +5205,14 @@
       "researchByCompanySize",
       "industryResearchActivities",
       "industryResearchCosts",
-      "outsourcedResearch"
+      "outsourcedResearch",
+      "researchIntensityRatios",
+      "researchOutlays",
+      "industryResearchSources",
+      "industryResearchTypes",
+      "researchSizeBands",
+      "outsourcedIndustryResearch",
+      "researchProducts"
     ],
     "related": [
       "researchExpenditure",
@@ -5133,7 +5224,16 @@
       "sweden.researchAndDevelopment.researchByCompanySize",
       "sweden.researchAndDevelopment.industryResearchActivities",
       "sweden.researchAndDevelopment.industryResearchCosts",
-      "sweden.researchAndDevelopment.outsourcedResearch"
+      "sweden.researchAndDevelopment.outsourcedResearch",
+      "sweden.researchAndDevelopment.researchIntensity",
+      "sweden.researchAndDevelopment.businessResearchActivity",
+      "sweden.researchAndDevelopment.researchIntensityRatios",
+      "sweden.researchAndDevelopment.researchOutlays",
+      "sweden.researchAndDevelopment.industryResearchSources",
+      "sweden.researchAndDevelopment.industryResearchTypes",
+      "sweden.researchAndDevelopment.researchSizeBands",
+      "sweden.researchAndDevelopment.outsourcedIndustryResearch",
+      "sweden.researchAndDevelopment.researchProducts"
     ]
   },
   {
@@ -5823,7 +5923,9 @@
       "woodSmokeVentilationByGroup",
       "solidFuelEquipmentByGroup",
       "perceivedAirByGroup",
-      "surveyCrowdingByGroup"
+      "surveyCrowdingByGroup",
+      "residentialIrritants",
+      "irritantsByRespiratoryHealth"
     ],
     "related": [
       "crowding",
@@ -5865,7 +5967,10 @@
       "sweden.environmentalHealth.woodSmokeVentilationByGroup",
       "sweden.environmentalHealth.solidFuelEquipmentByGroup",
       "sweden.environmentalHealth.perceivedAirByGroup",
-      "sweden.environmentalHealth.surveyCrowdingByGroup"
+      "sweden.environmentalHealth.surveyCrowdingByGroup",
+      "sweden.environmentalHealth.airDisturbance",
+      "sweden.environmentalHealth.residentialIrritants",
+      "sweden.environmentalHealth.irritantsByRespiratoryHealth"
     ]
   },
   {
@@ -5891,7 +5996,10 @@
       "closedWindowReasonsByGroup",
       "openWindowSleepByGroup",
       "trafficNoiseEffectsByGroup",
-      "sleepByArea"
+      "sleepByArea",
+      "windowNoise",
+      "nearbyNoise",
+      "acousticImprovements"
     ],
     "related": [
       "indoorExposure",
@@ -5918,7 +6026,11 @@
       "sweden.environmentalHealth.closedWindowReasonsByGroup",
       "sweden.environmentalHealth.openWindowSleepByGroup",
       "sweden.environmentalHealth.trafficNoiseEffectsByGroup",
-      "sweden.environmentalHealth.sleepByArea"
+      "sweden.environmentalHealth.sleepByArea",
+      "sweden.environmentalHealth.neighbourhoodNoise",
+      "sweden.environmentalHealth.windowNoise",
+      "sweden.environmentalHealth.nearbyNoise",
+      "sweden.environmentalHealth.acousticImprovements"
     ]
   },
   {
@@ -6433,7 +6545,8 @@
       "materialResources",
       "householdChores",
       "parentRelations",
-      "childNeighbourhoodSafety"
+      "childNeighbourhoodSafety",
+      "distanceToParent"
     ],
     "related": [
       "childResources",
@@ -6444,7 +6557,9 @@
       "sweden.childhood.materialResources",
       "sweden.childhood.householdChores",
       "sweden.childhood.parentRelations",
-      "sweden.childhood.childNeighbourhoodSafety"
+      "sweden.childhood.childNeighbourhoodSafety",
+      "sweden.childhood.parentDistance",
+      "sweden.childhood.distanceToParent"
     ]
   },
   {
@@ -7829,7 +7944,8 @@
     "name": "Refugee reception",
     "description": "People received or assigned to municipalities within the refugee reception system.",
     "measures": [
-      "refugeeReception"
+      "refugeeReception",
+      "settlementCohorts"
     ],
     "related": [
       "asylumAccommodation",
@@ -7837,7 +7953,9 @@
     ],
     "paths": [
       "sweden.migration.refugeeArrivals",
-      "sweden.migration.refugeeReception"
+      "sweden.migration.refugeeReception",
+      "sweden.migration.arrivalCohorts",
+      "sweden.migration.settlementCohorts"
     ]
   },
   {
@@ -7899,7 +8017,8 @@
     "measures": [
       "landClasses",
       "developedLand",
-      "assessedLandValue"
+      "assessedLandValue",
+      "railArea"
     ],
     "related": [
       "settlements",
@@ -7910,7 +8029,9 @@
       "sweden.landUse.landAreas",
       "sweden.landUse.landClasses",
       "sweden.landUse.developedLand",
-      "sweden.landUse.assessedLandValue"
+      "sweden.landUse.assessedLandValue",
+      "sweden.landUse.railFootprint",
+      "sweden.landUse.railArea"
     ]
   },
   {
@@ -8145,6 +8266,363 @@
       "sweden.culture.cultureContracts",
       "sweden.culture.cultureHours",
       "sweden.culture.cultureStaffAge"
+    ]
+  },
+  {
+    "owner": "internationalAwards",
+    "key": "prizeHistory",
+    "name": "Awards and recipients",
+    "description": "Awards can be shared. The number of recipients includes people and organisations worldwide.",
+    "measures": [
+      "prizeOutcomes"
+    ],
+    "related": [
+      "research",
+      "grantSelection"
+    ],
+    "paths": [
+      "sweden.internationalAwards.sciencePrizes",
+      "sweden.internationalAwards.prizeOutcomes"
+    ]
+  },
+  {
+    "owner": "qualityOfLife",
+    "key": "wellbeingIndices",
+    "name": "Wellbeing and sustainability indices",
+    "description": "Comparative scores on a zero to one hundred scale. Frameworks and population groups can use different components.",
+    "measures": [
+      "wellbeingScores",
+      "sustainabilityScores"
+    ],
+    "related": [
+      "wellbeing",
+      "materialSecurity",
+      "socialTies"
+    ],
+    "paths": [
+      "sweden.qualityOfLife.wellbeingProfile",
+      "sweden.qualityOfLife.wellbeingScores",
+      "sweden.qualityOfLife.sustainabilityScores"
+    ]
+  },
+  {
+    "owner": "publicOpinion",
+    "key": "residentExperience",
+    "name": "Residents’ experience of services",
+    "description": "National responses about local services. Perceptions can differ from administrative measures of access or performance.",
+    "measures": [
+      "residentResponse",
+      "perceivedServices",
+      "neighbourhoodPriorities",
+      "perceivedAccess",
+      "homeInternetSatisfaction",
+      "travelOpinions",
+      "leisureOpinions",
+      "maintenanceOpinions",
+      "emergencyOpinions",
+      "environmentOpinions",
+      "placeSatisfaction"
+    ],
+    "related": [
+      "wellbeingIndices",
+      "civicTrust"
+    ],
+    "paths": [
+      "sweden.publicOpinion.serviceOpinions",
+      "sweden.publicOpinion.residentResponse",
+      "sweden.publicOpinion.perceivedServices",
+      "sweden.publicOpinion.neighbourhoodPriorities",
+      "sweden.publicOpinion.perceivedAccess",
+      "sweden.publicOpinion.homeInternetSatisfaction",
+      "sweden.publicOpinion.travelOpinions",
+      "sweden.publicOpinion.leisureOpinions",
+      "sweden.publicOpinion.maintenanceOpinions",
+      "sweden.publicOpinion.emergencyOpinions",
+      "sweden.publicOpinion.environmentOpinions",
+      "sweden.publicOpinion.placeSatisfaction"
+    ]
+  },
+  {
+    "owner": "publicOpinion",
+    "key": "neighbourhoodSafety",
+    "name": "Perceived safety",
+    "description": "Residents’ experience of safety, concern and nearby problems.",
+    "measures": [
+      "perceivedSafety",
+      "lowConcern",
+      "fewLocalProblems"
+    ],
+    "related": [
+      "residentExperience",
+      "wellbeingIndices"
+    ],
+    "paths": [
+      "sweden.publicOpinion.safetyOpinions",
+      "sweden.publicOpinion.perceivedSafety",
+      "sweden.publicOpinion.lowConcern",
+      "sweden.publicOpinion.fewLocalProblems"
+    ]
+  },
+  {
+    "owner": "publicOpinion",
+    "key": "civicTrust",
+    "name": "Trust and participation",
+    "description": "National survey responses about trust, participation and local decision making.",
+    "measures": [
+      "civicContact",
+      "participationOpinions",
+      "governanceOpinions",
+      "surveyTrust"
+    ],
+    "related": [
+      "residentExperience",
+      "socialTies"
+    ],
+    "paths": [
+      "sweden.publicOpinion.publicTrust",
+      "sweden.publicOpinion.civicContact",
+      "sweden.publicOpinion.participationOpinions",
+      "sweden.publicOpinion.governanceOpinions",
+      "sweden.publicOpinion.surveyTrust"
+    ]
+  },
+  {
+    "owner": "incomeSupport",
+    "key": "supportVolume",
+    "name": "Income support volume",
+    "description": "Full-year equivalents of public transfers by benefit. A person can receive support for part of a year.",
+    "measures": [
+      "benefitEquivalents"
+    ],
+    "related": [
+      "sicknessInsurance",
+      "unemploymentInsurance"
+    ],
+    "paths": [
+      "sweden.incomeSupport.annualSupport",
+      "sweden.incomeSupport.benefitEquivalents"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "medicineUse",
+    "name": "Use of medicines",
+    "description": "Medicines dispensed to the population, measured in prescriptions.",
+    "measures": [
+      "antibioticSales"
+    ],
+    "related": [
+      "residentialPrescribing",
+      "care"
+    ],
+    "paths": [
+      "sweden.health.prescribingRates",
+      "sweden.health.antibioticSales"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "diagnosisRates",
+    "name": "Disease incidence",
+    "description": "Age-standardised rates of newly reported cases per population.",
+    "measures": [
+      "cancerIncidence",
+      "vascularIncidence"
+    ],
+    "related": [
+      "mortality",
+      "vascularRisk"
+    ],
+    "paths": [
+      "sweden.health.newDiagnoses",
+      "sweden.health.cancerIncidence",
+      "sweden.health.vascularIncidence"
+    ]
+  },
+  {
+    "owner": "health",
+    "key": "digitalHealthAccess",
+    "name": "Digital health services",
+    "description": "Attitudes to access, consultations and care at home.",
+    "measures": [
+      "digitalCareOpinions"
+    ],
+    "related": [
+      "care",
+      "residentExperience"
+    ],
+    "paths": [
+      "sweden.health.digitalCare",
+      "sweden.health.digitalCareOpinions"
+    ]
+  },
+  {
+    "owner": "elderCare",
+    "key": "residentialNeeds",
+    "name": "Residential care needs",
+    "description": "Participants and care needs on the survey date in participating residential units.",
+    "measures": [
+      "residentialSurvey",
+      "careDependency",
+      "residentRiskFactors"
+    ],
+    "related": [
+      "olderCareCoverage",
+      "residentialPrescribing"
+    ],
+    "paths": [
+      "sweden.elderCare.surveyParticipants",
+      "sweden.elderCare.residentialSurvey",
+      "sweden.elderCare.careDependency",
+      "sweden.elderCare.residentRiskFactors"
+    ]
+  },
+  {
+    "owner": "elderCare",
+    "key": "residentialPrescribing",
+    "name": "Antibiotic use in residential care",
+    "description": "Point prevalence in participating homes for older people. Resident counts, prescriptions and percentages have different denominators.",
+    "measures": [
+      "residentialAntibiotics",
+      "prescriptionPurpose",
+      "prescriptionGroups",
+      "prescriptionDiagnoses",
+      "prescribingByRisk",
+      "prescriptionComposition"
+    ],
+    "related": [
+      "residentialNeeds",
+      "care"
+    ],
+    "paths": [
+      "sweden.elderCare.antibioticSurvey",
+      "sweden.elderCare.residentialAntibiotics",
+      "sweden.elderCare.prescriptionPurpose",
+      "sweden.elderCare.prescriptionGroups",
+      "sweden.elderCare.prescriptionDiagnoses",
+      "sweden.elderCare.prescribingByRisk",
+      "sweden.elderCare.prescriptionComposition"
+    ]
+  },
+  {
+    "owner": "socialConditions",
+    "key": "neighbourhoodConditions",
+    "name": "Neighbourhood economic conditions",
+    "description": "Counts of regional statistical areas by socioeconomic classification.",
+    "measures": [
+      "areaClassification"
+    ],
+    "related": [
+      "materialSecurity",
+      "neighbourhoodSafety"
+    ],
+    "paths": [
+      "sweden.socialConditions.areaProfile",
+      "sweden.socialConditions.areaClassification"
+    ]
+  },
+  {
+    "owner": "housing",
+    "key": "constructionMethods",
+    "name": "Construction materials and methods",
+    "description": "Dwellings in newly built conventional housing by materials, production and procurement.",
+    "measures": [
+      "facadeMaterials",
+      "roofMaterials",
+      "prefabrication",
+      "structuralMaterial",
+      "housingProcurement"
+    ],
+    "related": [
+      "buildingProjects",
+      "homeConstructionCosts"
+    ],
+    "paths": [
+      "sweden.housing.frameMaterials",
+      "sweden.housing.facadeMaterials",
+      "sweden.housing.roofMaterials",
+      "sweden.housing.prefabrication",
+      "sweden.housing.structuralMaterial",
+      "sweden.housing.housingProcurement"
+    ]
+  },
+  {
+    "owner": "governmentAccounts",
+    "key": "governmentDebt",
+    "name": "Government debt",
+    "description": "Consolidated public liabilities by sector and instrument.",
+    "measures": [
+      "maastrichtDebt"
+    ],
+    "related": [
+      "governmentBalance",
+      "governmentExposure"
+    ],
+    "paths": [
+      "sweden.governmentAccounts.consolidatedDebt",
+      "sweden.governmentAccounts.maastrichtDebt"
+    ]
+  },
+  {
+    "owner": "economy",
+    "key": "priceStructure",
+    "name": "Consumer price components",
+    "description": "Price movements and expenditure weights under headline and fixed interest rate definitions.",
+    "measures": [
+      "consumerBasket",
+      "goodsAndServicesPrices",
+      "ownerHousingPrices",
+      "underlyingPrices"
+    ],
+    "related": [
+      "livingCosts",
+      "housingCosts"
+    ],
+    "paths": [
+      "sweden.economy.priceMovements",
+      "sweden.economy.consumerBasket",
+      "sweden.economy.goodsAndServicesPrices",
+      "sweden.economy.ownerHousingPrices",
+      "sweden.economy.underlyingPrices"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "staffDemand",
+    "name": "Unmet staffing needs",
+    "description": "Employers’ estimates of missing staff by occupation.",
+    "measures": [
+      "missingStaff"
+    ],
+    "related": [
+      "employment",
+      "labourUnderuse"
+    ],
+    "paths": [
+      "sweden.work.staffShortfall",
+      "sweden.work.missingStaff"
+    ]
+  },
+  {
+    "owner": "researchAndDevelopment",
+    "key": "commissionedResearch",
+    "name": "Commissioned research",
+    "description": "Spending on research performed by other organisations. Avoid adding expenditure by the funder and the performer.",
+    "measures": [
+      "researchByRecipient",
+      "publicResearchRecipients",
+      "publicResearchSources"
+    ],
+    "related": [
+      "researchExpenditure",
+      "publicResearch",
+      "businessResearch"
+    ],
+    "paths": [
+      "sweden.researchAndDevelopment.externalResearch",
+      "sweden.researchAndDevelopment.researchByRecipient",
+      "sweden.researchAndDevelopment.publicResearchRecipients",
+      "sweden.researchAndDevelopment.publicResearchSources"
     ]
   }
 ]

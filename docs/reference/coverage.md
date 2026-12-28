@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 396 additional portal datasets. The 2026 observations describe snapshots of framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 336 additional portal datasets. The 2026 observations describe snapshots of framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 749 | 601,619 | 4,182,279 |
-| Kolada, national indicators | 2,006 | 3,530 | 41,734 |
+| SCB PxWeb v2 | 798 | 624,210 | 4,403,637 |
+| Kolada, national indicators | 2,271 | 4,041 | 44,848 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,023 | 313,030 | 1,229,288 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,044 | 316,060 | 1,240,637 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -44,9 +44,30 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Läkemedelsverket, medicine supply notices | 1 | 32 | 160 |
 | Kammarkollegiet, Avropa framework agreements | 1 | 102 | 102 |
 | Myndigheten för yrkeshögskolan, qualifications | 1 | 108 | 108 |
-| **Total** | **4,210** | **1,020,331** | **6,823,400** |
+| Nobel Prize Outreach, international awards | 1 | 18 | 1,306 |
+| **Total** | **4,546** | **1,046,481** | **7,060,527** |
 
-The 83 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,210 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,148 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 85 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,546 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,484 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Awards, research, prices, health and living conditions
+
+This expansion adds 97 measures in 25 subjects. International awards and quality of life are new subjects. Each series has a canonical selection, unit and source. The [analysis guide](../how-to/analysis.md) covers comparisons and denominators.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Statistics Sweden | 49 | 22,591 | 221,358 |
+| Kolada | 265 | 511 | 3,114 |
+| Folkhälsomyndigheten | 21 | 3,030 | 11,349 |
+| Nobel Prize Outreach | 1 | 18 | 1,306 |
+| **Total** | **336** | **26,150** | **237,127** |
+
+**International awards.** [Nobel Prize Outreach](https://api.nobelprize.org/2.1/nobelPrizes?limit=1000) supplies award records under [CC0 and the publisher’s terms](https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/). The release covers worldwide recipients, including organisations, from 1950 through 2025. Economic sciences refers to the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel, first awarded in 1969. Counts use the award year and include each listed recipient once within the prize. The cash amount is omitted if the prize was withheld.
+
+**Research, prices and work.** Statistics Sweden (CC0 1.0) publishes research activity, demographic and economic statistics and distributes National Mediation Office pay tables. The business research classification changed in 2025. Consumer price classes use COICOP 2018, with partly modelled historical values. The same product name can occur at several classification levels. Weights are parts per thousand. Manual worker pay refers to total hourly earnings. Education, residence and housing breakdowns retain one copy of matching foreign-born totals where the same history appears under multiple codes.
+
+**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,363 statistical areas even for earlier years.
+
+**National indicators.** Kolada ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) supplies the published Sweden observations. Pussel translates the categories and selects annual values. The quality of life and sustainability indices describe national scores in the regional and municipal frameworks. Components differ by framework and population, so the published total should be used instead of averaging subgroup scores. Resident surveys measure perceptions. Coverage varies across questions and years.
 
 ## Procurement, qualifications, land use, work and social services
 

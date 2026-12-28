@@ -1,0 +1,23 @@
+# The award year can differ from the presentation year. Recipients are worldwide.
+query InternationalAwards {
+  discover(search: "pristagare") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    internationalAwards {
+      sciencePrizes(year: 2025) { physics { value unit source { publisher licence } } }
+    }
+    compare(
+      fromYear: 1972
+      toYear: 1973
+      series: [
+        { internationalAwards: { prizeOutcomes: { category: "Peace", metric: "Awards" } } }
+        { internationalAwards: { prizeOutcomes: { category: "Peace", metric: "Recipients" } } }
+        { internationalAwards: { prizeOutcomes: { category: "Peace", metric: "Prize amount" } } }
+      ]
+    ) {
+      columns { series { unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

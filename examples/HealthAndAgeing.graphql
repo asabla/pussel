@@ -1,0 +1,26 @@
+# Population, residential care survey and pharmacy figures have different denominators.
+query HealthAndAgeing {
+  discover(search: "vårdtyngd") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    elderCare {
+      antibioticSurvey(year: 2025) {
+        share { value unit }
+        residents { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: REMAINING_YEARS_AT_SIXTY_FIVE }
+        { named: CARE_ANTIBIOTIC_SHARE }
+        { named: ANTIBIOTICS_PER_THOUSAND }
+      ]
+    ) {
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

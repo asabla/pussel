@@ -25,6 +25,12 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `internationalAwards.prizeOutcomes` | Award year, worldwide. Economic sciences begins in 1969. No payment value for an unawarded category |
+| `researchAndDevelopment.inHouseResearch`, `externalResearch` | Reporting year of the research survey. Intervening years can be absent |
+| `economy.priceMovements` | Reporting year relative to the preceding year, which equals 100 |
+| `migration.arrivalCohorts` | Year of reception. The five-year observation belongs to that cohort |
+| `elderCare.antibioticSurvey` | Year of the point prevalence survey in participating residential units |
+| `housing.rentalVacancy` | Survey on 1 March through 2003 and 1 September from 2004 |
 | `publicAdministration.procurementCoverage`, `adultEducation.qualificationStatus` | Snapshot on 28 December 2026. Other years return `NO_OBSERVATION` |
 | `education.graduateFollowUp` | Observation year, two years after upper secondary graduation |
 | `adultEducation.languageStudy` | Current enrolment and progress of students who started two years earlier |
@@ -204,7 +210,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 4,148 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 4,484 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

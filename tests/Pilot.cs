@@ -309,6 +309,8 @@ public sealed partial class Pilot : IDisposable
     private static string UpdateCoverageDescription(string line)
     {
         // Only these descriptions have changed. A different field or return type still fails the contract check.
+        const string previousOpinion = "Reported party preferences and survey coverage by publication year.";
+        const string currentOpinion = "Party preferences, trust, perceived safety and residents’ views of local services.";
         const string previousDigitalInclusion = "Access to devices, assistance and use of online services in surveys of older people.";
         const string currentDigitalInclusion = "Internet access and use, digital skills, privacy, connected devices and support with digital services.";
         const string previousTransport = "Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate.";
@@ -322,6 +324,10 @@ public sealed partial class Pilot : IDisposable
 
         return line switch
         {
+            "Sweden.publicOpinion():SwedishPublicOpinion! " + previousOpinion =>
+                "Sweden.publicOpinion():SwedishPublicOpinion! " + currentOpinion,
+            "SwedenYear.publicOpinion():SwedishPublicOpinionYear! " + previousOpinion =>
+                "SwedenYear.publicOpinion():SwedishPublicOpinionYear! " + currentOpinion,
             "Sweden.digitalInclusion():SwedishDigitalInclusion! " + previousDigitalInclusion =>
                 "Sweden.digitalInclusion():SwedishDigitalInclusion! " + currentDigitalInclusion,
             "SwedenYear.digitalInclusion():SwedishDigitalInclusionYear! " + previousDigitalInclusion =>
@@ -352,7 +358,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "e75ae98a88fd03984464e30626d90dad60aef8f9d4aabccf4e2148368d2677ec");
+        var expected = ReadContract("schema.graphql", "78da6d21485850c2105eec548b5b3681ceb73560edb04e619d016d9dd857cff4");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -368,6 +374,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-registers.graphql", "e75ae98a88fd03984464e30626d90dad60aef8f9d4aabccf4e2148368d2677ec"),
             ("approved-supply.graphql", "abe0ced3da3d72f5187e3e108634796925b692058fd02c90ef1dc56b53a46bbc"),
             ("approved-services.graphql", "b63b39a4aadd0933aa9eb098313fdb9f5379819b4c7b14c77b08c723f7b1c4b0"),
             ("approved-access.graphql", "1a7666712e2258107fc55ede132dcf4e3fae9bd8b84a3d7aad7a351b68f1a7f4"),

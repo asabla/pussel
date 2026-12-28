@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How did food prices and hourly pay change? | [Compare prices and pay](#compare-prices-and-pay) |
+| How can I compare pharmacy and care survey data? | [Compare health and ageing](#compare-health-and-ageing) |
+| How much research takes place within each sector? | [Separate research spending](#separate-research-spending) |
+| How many recipients shared a prize? | [Count awards and recipients](#count-awards-and-recipients) |
 | How many school units are active? | [Count distinct units](#count-active-school-units) |
 | Which years have costs and waiting times? | [Compare health spending and access](#compare-health-spending-and-access) |
 | How do I read seasonal and survey periods? | [Match reporting periods](#match-reporting-periods) |
@@ -38,6 +42,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare prices and pay
+
+Run [HouseholdPrices](../../examples/HouseholdPrices.graphql). The first two columns show annual food price indices with the preceding year equal to 100. Subtract 100 to get each percentage change. The third column shows hourly pay in SEK for private sector manual workers. Divide pay by the preceding year's pay and subtract one, then multiply by 100 for a comparable growth rate.
+
+Use the same product level in both price series. In `consumerBasket`, a class and its only subclass can have the same title. Select the level in parentheses to keep them separate.
+
+## Compare health and ageing
+
+Run [HealthAndAgeing](../../examples/HealthAndAgeing.graphql). Follow `columns.series.source` to identify the publisher behind each column. The three readings cover remaining life expectancy at 65, antibiotic use on a residential care survey day and prescriptions sold per thousand residents over a year.
+
+In 2025 the survey recorded 966 older residents receiving antibiotics, or 3.4% of the surveyed group. Use the denominator in `elderCare.residentialAntibiotics` for the same site and year. The broader participation survey also includes disability support units.
+
+## Separate research spending
+
+Run [ResearchActivity](../../examples/ResearchActivity.graphql) and use `commonYears` to select 2023 and 2025. In 2025, Sweden recorded SEK 240,799 million spent on research performed in-house and SEK 102,020 million on research commissioned externally. A project can appear under both the commissioner and the performer. Adding the two totals would double count some work.
+
+To check the staffing behind these figures, compare headcount with full-time equivalents in `industryResearchers`. The 2025 industry breakdown uses NACE Rev. 2.1.
+
+## Count awards and recipients
+
+Run [InternationalAwards](../../examples/InternationalAwards.graphql). Search for `pristagare` to find the measure from Swedish terminology. Compare the Peace Prize in 1972 and 1973. In 1972 no prize was awarded, so the counts are zero and the amount has status `NO_OBSERVATION`. In 1973 two recipients shared one prize. The amount is the full prize in nominal SEK.
 
 ## Compare public sector pay
 

@@ -106,6 +106,7 @@ READERS = {
     "SVA": annual_land.marine_examinations,
     "PTS": annual_connectivity.networks,
     "PRO": annual_connectivity.participation,
+    "Nobel": annual_programmes.prizes,
     "Vinnova": annual_programmes.calls,
     "Svk": annual_programmes.power_prices,
     "Kolada": kolada,

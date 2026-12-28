@@ -82,6 +82,54 @@ def calls(raw, spec):
         yield cell(dict(Visibility=visibility), year, "calls", count)
 
 
+def prize_recipients(prize):
+    # The publisher lists a budget even in years when the prize was withheld.
+    if "laureates" not in prize:
+        if not prize["topMotivation"]["en"].startswith("No Nobel Prize was awarded"):
+            raise ValueError("Unconfirmed absence of an award")
+        return 0
+
+    recipients = prize["laureates"]
+    identities = {recipient["id"] for recipient in recipients}
+    if not recipients or not all(identities) or len(identities) != len(recipients):
+        raise ValueError("Invalid prize recipients")
+    return len(recipients)
+
+
+def prizes(raw, spec):
+    page = json.loads(raw)
+    records = page["nobelPrizes"]
+    if page["meta"]["offset"] != 0 or len(records) != page["meta"]["count"]:
+        raise ValueError("Incomplete prize history")
+
+    seen = set()
+    for prize in records:
+        year = int(prize["awardYear"])
+        category = prize["category"]["en"]
+        if year < 1950 or year > 2025:
+            continue
+        if category not in spec["categories"] or (year, category) in seen:
+            raise ValueError("Unexpected or duplicate prize category")
+        seen.add((year, category))
+        recipients = prize_recipients(prize)
+        axes = dict(Category=category)
+        yield cell(dict(**axes, Metric="Recipients"), year, "recipients", recipients)
+        yield cell(dict(**axes, Metric="Awards"), year, "awards", int(recipients > 0))
+        if recipients:
+            amount = prize["prizeAmount"]
+            if type(amount) is not int or amount <= 0:
+                raise ValueError("Invalid prize amount")
+            yield cell(dict(**axes, Metric="Prize amount"), year, "SEK", amount)
+
+    expected = {
+        (year, category)
+        for category, first in spec["categories"].items()
+        for year in range(first, 2026)
+    }
+    if seen != expected:
+        raise ValueError("Missing or unexpected prize years")
+
+
 def procurement(cache, key, spec):
     for year, part in spec["files"].items():
         seen = set()

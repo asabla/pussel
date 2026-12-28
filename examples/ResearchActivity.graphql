@@ -1,0 +1,27 @@
+# Commissioned research can also appear in the expenditure of the performer.
+query ResearchActivity {
+  discover(search: "utlagd forskning") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      industryResearchers(year: 2025) {
+        people { value unit }
+        equivalents { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: IN_HOUSE_OUTLAYS }
+        { named: COMMISSIONED_OUTLAYS }
+        { named: FOREIGN_RESEARCH_OUTLAYS }
+      ]
+    ) {
+      commonYears
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

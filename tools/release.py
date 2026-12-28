@@ -18,6 +18,7 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Nobel="api.nobelprize.org",
     MYH="qdb-external-api.myh.se",
     Avropa="www.avropa.se",
     MPA="docetp.mpa.se",

@@ -570,6 +570,14 @@ def verify_layout(key, plan, source, records):
                 registers.listing_link(plan["provider"], source["url"], linked),
                 key + " unlinked register",
             )
+        elif plan["provider"] == "Nobel":
+            # The catalogue URL redirects to version 2.1. Pin that target explicitly.
+            require(
+                "https://api.nobelprize.org/2/nobelPrizes" in linked
+                and source["url"]
+                == "https://api.nobelprize.org/2.1/nobelPrizes?limit=1000",
+                key + " unlinked prize history",
+            )
         elif plan["provider"] == "PTS":
             require(
                 annual_connectivity.workbook_link(source["url"], linked),

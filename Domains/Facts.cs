@@ -387,6 +387,31 @@ public sealed partial class Discovery
         BindBeerOutletFacts();
         BindPupilAlcoholFacts();
         BindTobaccoAndAlcohol();
+        BindSciencePrizeReadings();
+        BindWellbeingProfileReadings();
+        BindResidentSurvey();
+        BindVolatileCompoundReadings();
+        BindOrganicLandReadings();
+        BindEnterpriseBirthReadings();
+        BindSupportVolumeReadings();
+        BindChildCoverageReadings();
+        BindPersistentIncomeReadings();
+        BindPopulationHealth();
+        BindResidentialCare();
+        BindAreaProfileReadings();
+        BindNeighbourhoodExposure();
+        BindHouseholdLifeReadings();
+        BindPopulationStructure();
+        BindParentDistanceReadings();
+        BindReceptionCohortReadings();
+        BindEducationAndResearch();
+        BindLanguageOutcomeReadings();
+        BindHousingMaterials();
+        BindRailFootprintReadings();
+        BindConsolidatedDebtReadings();
+        BindBasketPriceReadings();
+        BindEmploymentAndEarnings();
+        BindResearchExpenditureAndStaff();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -2179,6 +2204,214 @@ public sealed partial class Discovery
 
         Map("DrinkingRiskFacts.women", "livingHabits.drinkingRiskWomen", "%");
         Map("DrinkingRiskFacts.men", "livingHabits.drinkingRiskMen", "%");
+    }
+
+    private void BindSciencePrizeReadings()
+    {
+        Map("SciencePrizeFacts.physics", "internationalAwards.physicsLaureates", "recipients");
+        Map("SciencePrizeFacts.chemistry", "internationalAwards.chemistryLaureates", "recipients");
+        Map("SciencePrizeFacts.medicine", "internationalAwards.medicineLaureates", "recipients");
+    }
+
+    private void BindWellbeingProfileReadings()
+    {
+        Map("WellbeingProfileFacts.quality", "qualityOfLife.regionalQualityScore", "index points");
+        Map("WellbeingProfileFacts.sustainability", "qualityOfLife.regionalSustainabilityScore", "index points");
+    }
+
+    private void BindResidentSurvey()
+    {
+        Map("ServiceOpinionFacts.response", "publicOpinion.residentSurveyResponse", "%");
+        Map("ServiceOpinionFacts.schools", "publicOpinion.schoolSatisfaction", "%");
+        Map("ServiceOpinionFacts.care", "publicOpinion.olderCareSatisfaction", "%");
+
+        Map("SafetyOpinionFacts.day", "publicOpinion.safeInDaylight", "%");
+        Map("SafetyOpinionFacts.night", "publicOpinion.safeAfterDark", "%");
+
+        Map("PublicTrustFacts.local", "publicOpinion.trustLocalPoliticians", "%");
+        Map("PublicTrustFacts.parliament", "publicOpinion.trustLegislators", "%");
+    }
+
+    private void BindVolatileCompoundReadings()
+    {
+        Map("VolatileCompoundFacts.total", "environment.volatileTonnes", "tonnes");
+        Map("VolatileCompoundFacts.perResident", "environment.volatilePerResident", "tonnes per resident");
+    }
+
+    private void BindOrganicLandReadings()
+    {
+        Map("OrganicLandFacts.total", "agriculture.organicHectares", "hectares");
+        Map("OrganicLandFacts.arable", "agriculture.organicArableHectares", "hectares");
+        Map("OrganicLandFacts.pasture", "agriculture.organicPastureHectares", "hectares");
+    }
+
+    private void BindEnterpriseBirthReadings()
+    {
+        Map("EnterpriseBirthFacts.enterprises", "business.newEnterpriseCount", "enterprises");
+        Map("EnterpriseBirthFacts.establishments", "business.newEstablishmentCount", "establishments");
+    }
+
+    private void BindSupportVolumeReadings()
+    {
+        Map("SupportVolumeFacts.total", "incomeSupport.supportEquivalents", "full-year equivalents");
+        Map("SupportVolumeFacts.sickness", "incomeSupport.sicknessEquivalents", "full-year equivalents");
+    }
+
+    private void BindChildCoverageReadings()
+    {
+        Map("ChildCoverageFacts.first", "immunisation.firstMeaslesDose", "%");
+        Map("ChildCoverageFacts.second", "immunisation.secondMeaslesDose", "%");
+    }
+
+    private void BindPersistentIncomeReadings()
+    {
+        Map("PersistentIncomeFacts.relative", "householdEconomy.persistentRelativePoverty", "%");
+        Map("PersistentIncomeFacts.absolute", "householdEconomy.persistentAbsolutePoverty", "%");
+    }
+
+    private void BindPopulationHealth()
+    {
+        Map("PrescribingRateFacts.unadjusted", "health.antibioticsPerThousand", "prescriptions per 1,000 residents");
+        Map("PrescribingRateFacts.standardised", "health.standardAntibioticRate", "prescriptions per 1,000 residents");
+
+        Map("DiagnosisRateFacts.women", "health.femaleLungCancerRate", "per 100,000 residents");
+        Map("DiagnosisRateFacts.men", "health.maleLungCancerRate", "per 100,000 residents");
+
+        Map("AvoidableMortalityFacts.treatable", "health.treatableDeathRate", "per 100,000 residents");
+        Map("AvoidableMortalityFacts.preventable", "health.preventableDeathRate", "per 100,000 residents");
+
+        Map("DigitalCareFacts.consultation", "health.positiveDigitalCare", "%");
+        Map("DigitalCareFacts.home", "health.positiveHomeVisits", "%");
+    }
+
+    private void BindResidentialCare()
+    {
+        Map("CareParticipantFacts.residents", "elderCare.careSurveyParticipants", "residents");
+        Map("CareParticipantFacts.older", "elderCare.careSurveyOlderResidents", "residents");
+
+        Map("CareAntibioticFacts.share", "elderCare.careAntibioticShare", "%");
+        Map("CareAntibioticFacts.residents", "elderCare.careAntibioticCount", "residents");
+    }
+
+    private void BindAreaProfileReadings()
+    {
+        Map("AreaProfileFacts.major", "socialConditions.majorAreaChallenges", "areas");
+        Map("AreaProfileFacts.other", "socialConditions.otherAreaChallenges", "areas");
+    }
+
+    private void BindNeighbourhoodExposure()
+    {
+        Map("AirDisturbanceFacts.indoors", "environmentalHealth.dailyIndoorExhaust", "%");
+        Map("AirDisturbanceFacts.outside", "environmentalHealth.dailyOutdoorExhaust", "%");
+
+        Map("LocalNoiseFacts.road", "environmentalHealth.roadNoiseAnnoyance", "%");
+        Map("LocalNoiseFacts.neighbours", "environmentalHealth.neighbourNoiseAnnoyance", "%");
+    }
+
+    private void BindHouseholdLifeReadings()
+    {
+        Map("HouseholdLifeFacts.atThirty", "lifeExpectancy.remainingYearsAtThirty", "years");
+        Map("HouseholdLifeFacts.atSixtyFive", "lifeExpectancy.remainingYearsAtSixtyFive", "years");
+    }
+
+    private void BindPopulationStructure()
+    {
+        Map("PopulationAgeFacts.mean", "demography.meanResidentAge", "years");
+        Map("PopulationAgeFacts.median", "demography.medianResidentAge", "years");
+
+        Map("DependencyRatioFacts.older", "demography.olderDependencyRatio", "per 100 residents aged 20–64");
+        Map("DependencyRatioFacts.younger", "demography.youngDependencyRatio", "per 100 residents aged 20–64");
+    }
+
+    private void BindParentDistanceReadings()
+    {
+        Map("ParentDistanceFacts.near", "childhood.parentWithinTwo", "persons");
+        Map("ParentDistanceFacts.far", "childhood.parentBeyondFifty", "persons");
+    }
+
+    private void BindReceptionCohortReadings()
+    {
+        Map("ReceptionCohortFacts.arrival", "migration.settlementAtReception", "persons");
+        Map("ReceptionCohortFacts.later", "migration.settlementAfterFive", "persons");
+    }
+
+    private void BindEducationAndResearch()
+    {
+        Map("EducationEntryFacts.secondary", "education.secondaryEligibilityRate", "%");
+        Map("EducationEntryFacts.higher", "education.higherEligibilityRate", "%");
+
+        Map("ResearchBudgetFacts.total", "education.coordinatedBudget", "SEK million");
+    }
+
+    private void BindLanguageOutcomeReadings()
+    {
+        Map("LanguageOutcomeFacts.share", "adultEducation.languageApprovalRate", "%");
+        Map("LanguageOutcomeFacts.days", "adultEducation.languageApprovalDays", "days");
+    }
+
+    private void BindHousingMaterials()
+    {
+        Map("RentalVacancyFacts.vacant", "housing.vacantRentalHomes", "%");
+        Map("RentalVacancyFacts.unlet", "housing.unletRentalHomes", "dwellings");
+
+        Map("ConstructionInputFacts.total", "housing.apartmentCostIndex", "index (1968 = 100)");
+        Map("ConstructionInputFacts.materials", "housing.apartmentMaterialIndex", "index (1968 = 100)");
+
+        Map("FrameMaterialFacts.wood", "housing.woodFrameHomes", "dwellings");
+        Map("FrameMaterialFacts.concrete", "housing.concreteFrameHomes", "dwellings");
+    }
+
+    private void BindRailFootprintReadings()
+    {
+        Map("RailFootprintFacts.land", "landUse.railwayLand", "hectares");
+        Map("RailFootprintFacts.tunnels", "landUse.railwayTunnels", "hectares");
+    }
+
+    private void BindConsolidatedDebtReadings()
+    {
+        Map("ConsolidatedDebtFacts.total", "governmentAccounts.maastrichtLiabilities", "SEK million");
+    }
+
+    private void BindBasketPriceReadings()
+    {
+        Map("BasketPriceFacts.headline", "economy.annualConsumerLink", "index");
+        Map("BasketPriceFacts.fixed", "economy.annualFixedLink", "index");
+    }
+
+    private void BindEmploymentAndEarnings()
+    {
+        Map("ManualPayFacts.workers", "work.privateManualWorkers", "employees");
+        Map("ManualPayFacts.hourly", "work.manualHourlyEarnings", "SEK/hour");
+
+        Map("PayParityFacts.weighted", "work.standardPayRatio", "%");
+        Map("PayParityFacts.unweighted", "work.unweightedPayRatio", "%");
+
+        Map("StaffShortfallFacts.estimate", "work.workerShortage", "persons");
+        Map("StaffShortfallFacts.margin", "work.workerShortageMargin", "persons");
+
+        Map("EducationLabourFacts.secondary", "work.secondaryEmploymentCount", "thousand persons");
+        Map("EducationLabourFacts.tertiary", "work.tertiaryEmploymentCount", "thousand persons");
+
+        Map("JobAttachmentFacts.permanent", "work.permanentEmployeeCount", "thousand persons");
+        Map("JobAttachmentFacts.temporary", "work.temporaryEmployeeCount", "thousand persons");
+    }
+
+    private void BindResearchExpenditureAndStaff()
+    {
+        Map("InternalResearchFacts.total", "researchAndDevelopment.inHouseOutlays", "SEK million");
+        Map("InternalResearchFacts.business", "researchAndDevelopment.companyResearchOutlays", "SEK million");
+
+        Map("ExternalResearchFacts.total", "researchAndDevelopment.commissionedOutlays", "SEK million");
+        Map("ExternalResearchFacts.abroad", "researchAndDevelopment.foreignResearchOutlays", "SEK million");
+
+        Map("BusinessIntensityFacts.sales", "researchAndDevelopment.researchToSales", "%");
+        Map("BusinessIntensityFacts.employment", "researchAndDevelopment.researchToEmployment", "%");
+
+        Map("BusinessResearchTypeFacts.basic", "researchAndDevelopment.basicResearchOutlays", "SEK million");
+        Map("BusinessResearchTypeFacts.applied", "researchAndDevelopment.appliedResearchOutlays", "SEK million");
+
+        Map("IndustrialResearchFacts.people", "researchAndDevelopment.industryResearchStaff", "persons");
+        Map("IndustrialResearchFacts.equivalents", "researchAndDevelopment.industryResearchEquivalents", "full-time equivalents");
     }
 
     private void BindEcosystems()
