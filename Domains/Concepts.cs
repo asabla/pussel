@@ -80,6 +80,15 @@ public sealed partial class Discovery
         foreach (var area in Areas)
         {
             var view = area.Groups.Values.ToDictionary(g => g.Path);
+
+            // A measure can keep its original query path in another subject.
+            // Its canonical owner still exposes every series, even without a shortcut.
+            var owned = concepts.Values.Where(c => c.Owner == area.Subject);
+            foreach (var measure in owned.SelectMany(c => c.Measures))
+            {
+                view.TryAdd(measure.Path, measure);
+            }
+
             foreach (var aliases in area.Headlines.Values.GroupBy(s => bySource[s.Data.SourceId].Path))
             {
                 if (view.ContainsKey(aliases.Key))

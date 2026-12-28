@@ -267,7 +267,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "c740074b5f9a06728641586b562121e0e0fefb40fc94bbfc0c3a9d1e8cbff27c");
+        var expected = ReadContract("schema.graphql", "b2a11a8f8720f0a80e1cfbac9c89d85120eac27f1e1b53eb85412850d402ac94");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -283,6 +283,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-fjord.graphql", "0723541feec44e3804af7c758b508eba06d9b94cff7289db98ad91132b63529c"),
             ("approved-boreal.graphql", "c5f6ca155441526b09ab9bd4c14e88fa0dc105f8cace737bbab304009b97a7b1"),
             ("approved-outcomes.graphql", "b048b510766dd90e2f9292866ba2907ab0434ce636380e75fc2ddcd7555a8c1d"),
+            ("approved-society-trade.graphql", "c740074b5f9a06728641586b562121e0e0fefb40fc94bbfc0c3a9d1e8cbff27c"),
             ("approved-markets.graphql", "ae23a093d7d79770a508222d834d6f9cc7f3096b640fd564d621242c3ffafcb0"),
             ("approved-land-and-sea.graphql", "9bd43fd105ee57c95f205b125a234113c018f2389d92c21164badc88d64d2c93"),
         ];

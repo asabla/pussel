@@ -22,10 +22,41 @@ def fetch(query, **variables):
     return result["data"]
 
 
+def check_vocabulary(topics):
+    model = json.loads((root / "Data" / "domain-model.json").read_text())
+    concepts = {field: c for c in model for field in c["measures"]}
+    query = """
+        query($subject: String!, $search: String!) {
+          discover(topic: $subject, search: $search, first: 100) {
+            edges { node { path concept { key owner { field } } } }
+          }
+        }
+    """
+    for topic in topics:
+        for group in topic["groups"]:
+            field = group["field"]
+            concept = concepts[field]
+            owner = concept["owner"]
+            path = f"sweden.{topic['field']}.{field}"
+            # Confirm both the public name and a search synonym lead to the
+            # canonical owner, even when other subjects also expose the concept.
+            title = " ".join(group["name"].split()[:5])
+            for term in (title, group["aliases"].split()[0]):
+                result = fetch(query, subject=owner, search=term)["discover"]
+                matches = [
+                    edge["node"]["concept"]
+                    for edge in result["edges"]
+                    if edge["node"]["path"] == path
+                ]
+                expected = dict(key=concept["key"], owner=dict(field=owner))
+                assert matches == [expected], (path, term, matches)
+
+
 with gzip.open(root / "Data" / "national.json.gz") as f:
     original = {s["id"]: s for s in json.load(f)["series"]}
 with gzip.open(root / "Data" / "semantics.json.gz") as f:
     topics = json.load(f)["topics"]
+check_vocabulary(topics)
 shortcuts = {
     h["id"]: "sweden." + t["field"] + "." + h["field"]
     for t in topics

@@ -13,6 +13,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Check agency staffing
+
+Run [AgencyStaff](../../examples/AgencyStaff.graphql). The Swedish search finds the workforce measure. The English search within that measure selects the Police Authority. Read the unit and year beside each value. In 2025 the agency reported **39,200 employees** and **37,374 full-time equivalents**. These figures cover all occupations at the agency.
+
+Change the series search to `Skatteverket` or `tax agency` to see the Swedish Tax Agency. Copy a returned `selector` into `sweden.compare` to compare the same unit across agencies. Check for changes in responsibilities before interpreting a trend.
+
+## Compare spending on research
+
+Run [ResearchSpending](../../examples/ResearchSpending.graphql) and check `commonYears`. For 2025, businesses reported **177,916 million SEK** of research and development performed in house. Higher education reported **51,154 million SEK**. To explore who financed the work, open `sweden.researchAndDevelopment.researchFinancing` and inspect its classifications.
+
+## Check for gaps in station data
+
+Run [AirAndWeather](../../examples/AirAndWeather.graphql). Departures count a domestic journey once. The weather fields describe individual stations. Abisko recorded **279.2 mm** of precipitation in 2025. Stockholm-Observatoriekullen has no complete year for 2025. Change the year to 2023 to see a complete reading there. Keep a missing total separate from zero when exporting.
+
 ## Compare prices and counts
 
 Run [PropertyAndCare](../../examples/PropertyAndCare.graphql). In 2025 the median price across 102,062 tenant-owned apartment sales was 2,295 thousand SEK. The mean was 2,888 thousand SEK. To track the typical transaction over time, change the year and compare the medians. A change in the mix of apartments sold can also move the median.

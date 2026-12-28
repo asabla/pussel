@@ -11,6 +11,7 @@ from math import isfinite, prod
 from statistics import mean
 from urllib.parse import quote
 
+import annual_activity
 import annual_connectivity
 import annual_csv
 import annual_land
@@ -487,8 +488,35 @@ def verify_layout(key, plan, source, records):
         )
 
 
+def precipitation(key, raw, source, records):
+    record = records[source["portalUri"]]
+    parameter = (
+        "https://opendata-download-metobs.smhi.se/api/version/latest/parameter/23.json"
+    )
+    station = key.removeprefix("SMHI-rain-")
+    expected = f"https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/23/station/{station}/period/corrected-archive/data.csv"
+    require(
+        station.isdecimal()
+        and source["provider"] == "SMHI"
+        and source["url"] == expected
+        and source["publisher"] == record["publisher"]
+        and "https://creativecommons.org/licenses/by/4.0/" in record["licences"]
+        and any(
+            parameter in d["downloads"] + d["accessUrls"]
+            for d in record["distributions"]
+        ),
+        key + " unverified monthly precipitation",
+    )
+    name, points = annual_activity.annual_precipitation(raw, station)
+    title = name + " · precipitation"
+    source.update(title=title, licence="CC BY 4.0")
+    yield dict(id=key, axes=[], label=title, unit="mm", points=points)
+
+
 def read_series(key, plan, raw, source, cache, records):
-    if "layout" in plan:
+    if key.startswith("SMHI-rain-"):
+        reader = precipitation(key, raw, source, records)
+    elif "layout" in plan:
         verify_layout(key, plan, source, records)
         reader = annual_services.project(key, plan, raw, source, cache)
     elif "csv" in plan:

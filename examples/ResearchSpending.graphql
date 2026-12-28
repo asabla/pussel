@@ -1,0 +1,20 @@
+query ResearchSpending {
+  sweden {
+    compare(
+      fromYear: 2021
+      toYear: 2025
+      series: [
+        { researchAndDevelopment: { researchCosts: {
+          sector: "Business enterprise sector", cost: "Total expenditure for intramural R&D"
+        } } }
+        { researchAndDevelopment: { researchCosts: {
+          sector: "Higher education sector", cost: "Total expenditure for intramural R&D"
+        } } }
+      ]
+    ) {
+      commonYears
+      columns { series { name unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

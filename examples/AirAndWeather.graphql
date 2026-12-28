@@ -1,0 +1,17 @@
+query AirAndWeather {
+  sweden {
+    transport {
+      passengerTraffic(year: 2025) {
+        domestic { value }
+        international { value }
+        departures { value unit source { publisher } }
+      }
+    }
+    weather {
+      rainfall(year: 2025) {
+        abisko { value unit status source { publisher licence } }
+        stockholm { value unit status }
+      }
+    }
+  }
+}

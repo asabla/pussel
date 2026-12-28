@@ -6,6 +6,8 @@ A client looking for emissions from transport can start in **Transport** or **Cl
 
 A **subject** groups questions. A **concept** has a single owning subject, a definition and links to related concepts. A **measure** describes what is measured and which choices are available. Choosing a value for every relevant dimension identifies a **series**. A year picks out one **reading** in that series.
 
+A measure can appear under more than one subject. For example, the mobility concept belongs to Transport, while the original query path for vehicle gas filling stations is `sweden.energy.vehicleGasStations`. Searching either subject finds that measure and all its series. An unrestricted search counts the measure once.
+
 For example, the forest ecology subject includes the forest plants concept. Wild berry production is one measure. Choosing bilberry and mass identifies a series. Selecting 2025 gives an estimate in thousand tonnes. The direct field `forestEcology.bilberryMass` and the matching selection use the same series.
 
 The public schema describes this vocabulary. Private bindings connect the vocabulary to data. Adding a newly reported plant species changes the available labels. It does not require adding a GraphQL enum member. A different quantity, such as the area covered by a plant, needs a separate measure.

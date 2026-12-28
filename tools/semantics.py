@@ -77,6 +77,21 @@ THEMES.update(
     }
 )
 EXTRA = {
+    "polismyndigheten": "swedish police authority",
+    "skatteverket": "swedish tax agency",
+    "trafikverket": "swedish transport administration",
+    "statistiska centralbyrån": "statistics sweden",
+    "försäkringskassan": "swedish social insurance agency",
+    "employees": "anställda",
+    "full-time equivalents": "årsarbetskrafter helårspersoner",
+    "all airports": "samtliga flygplatser",
+    "domestic": "inrikes",
+    "international": "utrikes",
+    "all routes": "alla flyglinjer",
+    "arrival": "ankomst ankomster",
+    "departure": "avgång avgångar",
+    "passengers": "passagerare",
+    "seats": "säten flygstolar",
     "moderates": "moderaterna",
     "liberals": "liberalerna folkpartiet",
     "centre party": "centerpartiet",
@@ -132,7 +147,7 @@ EXTRA = {
     "household income": "inkomst hushållsinkomst inkomstkvintil",
     "income quintile 1": "lowest lägsta",
     "income quintile 5": "highest högsta",
-    "education": "utbildningsnivå",
+    "education": "utbildning utbildningsnivå",
     "parental education": "föräldrarnas utbildningsnivå",
     "birthplace": "födelseland",
     "mmr": "mpr mässling påssjuka röda hund",
@@ -344,7 +359,11 @@ def group_dimensions(group, rows):
         ]
     )
     if not projection and len(group["inputs"]) > 1:
-        names = ["Station" if group["field"] == "airTemperature" else "Currency"]
+        names = [
+            "Station"
+            if group["field"] in ("airTemperature", "precipitation")
+            else "Currency"
+        ]
     if len(names) != len(set(names)):
         raise ValueError(names)
     return keys, parents, projection, names
@@ -467,6 +486,10 @@ def read_topics(inputs, headlines):
 
 def comparison_bindings(groups, release):
     bindings = mapping("legacy-choices.json")
+    # Each station has its own input. Use station names directly for new comparisons.
+    bindings["filters"]["precipitation"] = {
+        "station": dict(dimension="Station", options={})
+    }
     # New named comparisons reference canonical paths, independent of input identifiers.
     ids = mapping("headlines.json")
     for key, path in json.loads((TOOLS / "named.json").read_text()).items():

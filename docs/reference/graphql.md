@@ -23,6 +23,21 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `publicAdministration.staffing` | `agencyStaff` | Employees and full-time equivalents by agency |
+| `transport.passengerTraffic` | `airportTraffic` | Departing passengers and seats on scheduled and charter flights |
+| `transport.stopAccess` | `residentsNearTransit`, `homesNearTransit` | Residents and dwellings within 400 metres of a stop, percent |
+| `weather.rainfall` | `precipitation` | Precipitation including snow at selected stations, millimetres |
+| `energy.biofuelUse` | `ownBiofuels` | Industrial use of self-produced biofuels, GWh |
+| `energy.vehicleFuels` | `vehicleGasSupply` | Compressed biogas in thousand Nm³ and liquefied biogas in thousand kg |
+| `nationalWealth.balance` | `sectorBalances` | Closing stocks, millions of SEK |
+| `governmentAccounts.fiscalBalance` | `fiscalAccounts` | Consolidated general government flows, millions of SEK |
+| `governmentAccounts.spending` | `functionalSpending` | Consumption and fixed investment at current prices |
+| `finance.socialBenefits` | `protectionExpenditure` | Benefits in cash and in kind |
+| `economy.production` | `labourInput`, `labourCostComponents` | Employment, hours and labour costs in the national accounts |
+| `housing.householdCosts` | `expenditureByTenure`, `housingBurden` | Annual median cost and median cost share |
+| `householdEconomy.inequality` | `distributionIndicators` | Gini coefficients and P90/P10 for equivalised disposable income |
+| `researchAndDevelopment.workforce` | `researchPersonnel` | Internal personnel in people and full-time equivalents |
+| `researchAndDevelopment.expenditure` | `researchCosts` | Research performed in each sector, millions of SEK |
 | `publicOpinion.polling` | `partySupport` | Mean percentage and contributing reports for each party |
 | `personalAssistance.coverage` | `assistanceProviders` | December recipients and mean weekly hours |
 | `personalAssistance.firstAwards` | `assistanceNeeds` | First awards during the year |
@@ -61,7 +76,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,637 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 1,698 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

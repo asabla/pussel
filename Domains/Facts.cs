@@ -187,6 +187,17 @@ public sealed partial class Discovery
         BindHouseProduction();
         BindSafetyPerceptions();
         BindInformationSecurity();
+        BindStaffing();
+        BindAirAndTransit();
+        BindPrecipitation();
+        BindTransportFuels();
+        BindWealth();
+        BindGovernmentAccounts();
+        BindSocialProtection();
+        BindProductionInputs();
+        BindHousingExpenses();
+        BindIncomeDistribution();
+        BindResearchActivity();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -477,6 +488,97 @@ public sealed partial class Discovery
     {
         Map("EnterpriseSecurityPolicies.documented", "digital.documentedSecurity", "%");
         Map("EnterpriseSecurityPolicies.insured", "digital.cyberInsurance", "%");
+    }
+
+    private void BindStaffing()
+    {
+        Map("AgencyStaffing.policeEmployees", "publicAdministration.policeEmployees", "persons");
+        Map("AgencyStaffing.policeFullTimeEquivalents", "publicAdministration.policeFullTimeEquivalents", "full-time equivalents");
+        Map("AgencyStaffing.taxEmployees", "publicAdministration.taxAgencyEmployees", "persons");
+        Map("AgencyStaffing.taxFullTimeEquivalents", "publicAdministration.taxAgencyFullTimeEquivalents", "full-time equivalents");
+    }
+
+    private void BindAirAndTransit()
+    {
+        Map("AirportPassengers.departures", "transport.departingPassengers", "count");
+        Map("AirportPassengers.domestic", "transport.domesticDepartures", "count");
+        Map("AirportPassengers.international", "transport.internationalDepartures", "count");
+        Map("AirportPassengers.seats", "transport.departingSeats", "count");
+
+        Map("TransitProximity.residents", "transport.residentsNearStop", "%");
+        Map("TransitProximity.dwellings", "transport.dwellingsNearStop", "%");
+    }
+
+    private void BindPrecipitation()
+    {
+        Map("AnnualPrecipitation.abisko", "weather.abiskoPrecipitation", "mm");
+        Map("AnnualPrecipitation.gothenburg", "weather.gothenburgPrecipitation", "mm");
+        Map("AnnualPrecipitation.stockholm", "weather.stockholmPrecipitation", "mm");
+    }
+
+    private void BindTransportFuels()
+    {
+        Map("IndustrialBiofuels.industry", "energy.industrialBiofuelUse", "GWh");
+        Map("IndustrialBiofuels.pulp", "energy.pulpBiofuelUse", "GWh");
+
+        Map("VehicleFuels.compressed", "energy.compressedBiogas", "thousand Nm³");
+        Map("VehicleFuels.liquefied", "energy.liquefiedBiogas", "thousand kg");
+    }
+
+    private void BindWealth()
+    {
+        Map("SectorWealth.netWorth", "nationalWealth.nationalNetWorth", "SEK million");
+        Map("SectorWealth.assets", "nationalWealth.nationalAssets", "SEK million");
+        Map("SectorWealth.liabilities", "nationalWealth.nationalLiabilities", "SEK million");
+        Map("SectorWealth.householdNetWorth", "nationalWealth.householdNetWorth", "SEK million");
+    }
+
+    private void BindGovernmentAccounts()
+    {
+        Map("FiscalBalance.revenue", "governmentAccounts.governmentRevenue", "SEK million");
+        Map("FiscalBalance.expenditure", "governmentAccounts.governmentExpenditure", "SEK million");
+        Map("FiscalBalance.netLending", "governmentAccounts.governmentNetLending", "SEK million");
+
+        Map("PublicSpending.consumption", "governmentAccounts.governmentConsumption", "SEK million");
+        Map("PublicSpending.investment", "governmentAccounts.governmentInvestment", "SEK million");
+    }
+
+    private void BindSocialProtection()
+    {
+        Map("SocialBenefits.total", "finance.socialBenefitExpenditure", "SEK million");
+        Map("SocialBenefits.cash", "finance.cashBenefits", "SEK million");
+        Map("SocialBenefits.inKind", "finance.benefitsInKind", "SEK million");
+    }
+
+    private void BindProductionInputs()
+    {
+        Map("ProductionInputs.employment", "economy.productionEmployment", "thousand people");
+        Map("ProductionInputs.hours", "economy.productionHours", "ten thousand hours");
+        Map("ProductionInputs.labourCosts", "economy.productionLabourCosts", "SEK million");
+    }
+
+    private void BindHousingExpenses()
+    {
+        Map("HouseholdCosts.median", "housing.medianHousingCost", "SEK thousand");
+        Map("HouseholdCosts.share", "housing.medianHousingShare", "%");
+        Map("HouseholdCosts.renters", "housing.renterHousingShare", "%");
+    }
+
+    private void BindIncomeDistribution()
+    {
+        Map("IncomeInequality.gini", "householdEconomy.disposableIncomeGini", "coefficient");
+        Map("IncomeInequality.withoutGains", "householdEconomy.giniExcludingGains", "coefficient");
+        Map("IncomeInequality.percentileRatio", "householdEconomy.incomePercentileRatio", "ratio");
+    }
+
+    private void BindResearchActivity()
+    {
+        Map("ResearchWorkforce.people", "researchAndDevelopment.internalResearchStaff", "persons");
+        Map("ResearchWorkforce.fullTimeEquivalents", "researchAndDevelopment.researchStaffEquivalents", "full-time equivalents");
+
+        Map("ResearchExpenditure.total", "researchAndDevelopment.intramuralResearch", "SEK million");
+        Map("ResearchExpenditure.business", "researchAndDevelopment.businessIntramuralResearch", "SEK million");
+        Map("ResearchExpenditure.higherEducation", "researchAndDevelopment.academicIntramuralResearch", "SEK million");
     }
 
     private void BindEcosystems()

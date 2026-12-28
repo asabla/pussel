@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 51 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previously verified inputs with 61 additional portal datasets. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 368 | 126,708 | 1,378,837 |
+| SCB PxWeb v2 | 426 | 140,927 | 1,607,479 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -14,13 +14,13 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
-| Transportstyrelsen, transport | 5 | 31 | 803 |
+| Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 33 | 4,493 | 81,998 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 204 | 50,502 | 472,095 |
 | CSN, student finance | 11 | 4,085 | 41,595 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature stations | 14 | 14 | 804 |
+| SMHI, temperature and precipitation | 28 | 28 | 1,436 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -33,9 +33,32 @@ The snapshot covers 1950–2025. The 28 December 2026 UTC release combines previ
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
-| **Total** | **1,660** | **198,071** | **2,172,274** |
+| Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
+| **Total** | **1,734** | **213,462** | **2,420,753** |
 
-The 66 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,660 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,637 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 69 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,734 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,698 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Government agencies
+
+[Civic Tech Sweden](https://github.com/civictechsweden/myndighetsdata) compiles the agency directory under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Pussel uses the annual employee and full-time equivalent figures from the ESV register for 302 agencies with data during 2005–2025. Only agency names, identifiers and staffing statistics enter the series.
+
+Directory updates can lag register revisions. Agencies merge, change responsibilities and enter or leave the register. Compare a consistent agency over time and check for reorganisations. Adding up the reporting agencies can give a misleading national trend.
+
+## Air travel and access to public transport
+
+[Transportstyrelsen](https://transportstyrelsen.entryscape.net/store/7/resource/6) reports passengers and seats by airport. Annual figures for 2005–2025 combine scheduled and charter traffic and retain signed corrections. The national files cover twelve months each. An individual airport can operate for only part of the year. All routes include unclassified traffic. A passenger on a domestic flight can appear at departure and arrival. Choose one direction when counting journeys.
+
+The transit measures report residents and dwellings within a specified distance of a stop. The thresholds overlap. A resident within 400 metres also falls within 500 metres. The figures describe proximity and do not measure actual trips.
+
+## Government accounts, wealth and income
+
+Government revenue, expenditure and net lending use consolidated figures. Consumption and fixed investment cover selected components of spending. Each breakdown by purpose includes aggregates and narrower functions. Compare entries at the same level and price basis. The national balance sheet reports closing stocks at current prices. Changes in wealth can include revaluations as well as flows.
+
+Income distribution indicators distinguish primary and disposable income and the treatment of capital gains. Equivalised income adjusts for household composition. The housing survey publishes separate statistics for the median housing cost and the median share of income spent on housing. Dividing two medians generally gives a different result.
+
+## Research and development
+
+The performing sector incurs intramural expenditure on work it carries out itself. Funding sources describe who paid for that work. Commissioned research can appear in the performer’s expenditure, so adding outsourced and intramural spending can double count work. Compare personnel on the same employment basis. A person may work in more than one sector, and years with full-time equivalents may lack headcounts.
 
 ## Public opinion
 
@@ -118,9 +141,9 @@ The SCB environmental accounts cover 46 emission origins, including a rest-of-wo
 
 [Energimarknadsinspektionen](https://ei.se/) publishes national electricity interruption files under CC0. Pussel converts customer fractions to percentages. Duration is minutes per customer and frequency is interruptions per customer. The input hash covers the ordered JSON array of 16 UTF-8 CSV texts without byte order marks. The notes list each year and file. For material flows, repeated levels with identical observations are excluded. Protected areas can overlap, so use the published total without overlaps.
 
-The 35 inputs from IAF, Kronofogden and Transportstyrelsen are CSV files linked directly to CC0 datasets in the portal. The release builder validates their headers, licences, download links, categories and partition keys. Published totals remain distinct from breakdowns. National sums use documented partitions and exclude incomplete years. Source notes explain each calculation.
+The 36 inputs from IAF, Kronofogden and Transportstyrelsen are CSV files linked directly to CC0 datasets in the portal. The release builder validates their headers, licences, download links, categories and partition keys. Published totals remain distinct from breakdowns. National sums use documented partitions and exclude incomplete years. Source notes explain each calculation.
 
-SCB serves multiple producers, including the Energy Agency, Environmental Protection Agency, National Mediation Office, Transport Analysis, Board of Agriculture and Financial Supervisory Authority. SCB, FOHM, CSN, Domstolsverket and SLU tables were selected from CC0-labelled records. The survey is intermittent. CSN totals can count each person once across multiple groups. Compare aggregate estimates only after checking definitions. [Eurostat](https://ec.europa.eu/eurostat/about-us/policies/copyright) supplies annual Swedish indicators. Pussel averages reported daily policy and exchange rates from [Sveriges Riksbank](https://www.riksbank.se/en-gb/statistics/). All twelve months must be represented. Partial opening years are excluded. [SMHI](https://www.smhi.se/data) monthly observations are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station value is the unweighted average of twelve monthly means, with SMHI quality flags retained. Station temperatures do not represent national means.
+SCB serves multiple producers, including the Energy Agency, Environmental Protection Agency, National Mediation Office, Transport Analysis, Board of Agriculture and Financial Supervisory Authority. SCB, FOHM, CSN, Domstolsverket and SLU tables were selected from CC0-labelled records. The survey is intermittent. CSN totals can count each person once across multiple groups. Compare aggregate estimates only after checking definitions. [Eurostat](https://ec.europa.eu/eurostat/about-us/policies/copyright) supplies annual Swedish indicators. Pussel averages reported daily policy and exchange rates from [Sveriges Riksbank](https://www.riksbank.se/en-gb/statistics/). All twelve months must be represented. Partial opening years are excluded. [SMHI](https://www.smhi.se/data) monthly observations are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Station temperatures average twelve monthly means with equal weights. Precipitation sums twelve monthly totals in millimetres, including the water equivalent of snow. Both retain quality flags and omit years with missing months. Each reading describes one station. Locations and coverage can change.
 
 ## Population and local tax coverage
 

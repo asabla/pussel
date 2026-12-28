@@ -23,7 +23,7 @@ class Architecture(unittest.TestCase):
         for f in names:
             self.assertNotRegex(
                 f.read_text(),
-                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|SwedishPolls-|Lansstyrelserna-|https?://",
+                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|SwedishPolls-|Lansstyrelserna-|https?://",
             )
         with gzip.open(root / "Data/semantics.json.gz") as f:
             metadata = json.load(f)
@@ -73,7 +73,7 @@ class Architecture(unittest.TestCase):
                     )
                 self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 1560)
+        self.assertEqual(len(linked), 1620)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

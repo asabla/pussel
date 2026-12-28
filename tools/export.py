@@ -161,6 +161,9 @@ def wide_columns(topics):
 
 def write_examples(z):
     for example in (
+        "AgencyStaff",
+        "AirAndWeather",
+        "ResearchSpending",
         "PartyPreferences",
         "PropertyAndCare",
         "ServicePartners",
@@ -387,6 +390,9 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use AgencyStaff.graphql to distinguish employee headcounts from full-time equivalents.
+Use AirAndWeather.graphql to see how a missing month affects station coverage.
+Use ResearchSpending.graphql to compare in-house research by sector.
 Use PartyPreferences.graphql to check how many reports underlie a poll average. Missing party shares do not count as zero.
 Use PropertyAndCare.graphql to distinguish December recipients from first awards during the year.
 Use ServicePartners.graphql to compare service exports with imports for the same partner.

@@ -1,0 +1,19 @@
+query AgencyStaff {
+  discover(topic: "publicAdministration", search: "myndighetsregistret") {
+    edges {
+      node {
+        path
+        description
+        concept { key related { name } }
+        series(search: "police authority") {
+          edges {
+            node {
+              selector
+              latest { year value unit source { publisher licence } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

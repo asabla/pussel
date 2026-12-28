@@ -77,8 +77,8 @@ public sealed partial class Pilot
         Assert.Contains("sweden.transport.renewableShare", cross["data"]!["discover"]!.ToString());
 
         var concepts = cross["data"]!["sweden"]!["concepts"]!.AsArray();
-        Assert.Equal(212, concepts.Count);
-        Assert.Equal(522, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
+        Assert.Equal(224, concepts.Count);
+        Assert.Equal(581, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
         Assert.All(cross["data"]!["portal"]!["edges"]!.AsArray(), e => Assert.NotEmpty(e!["node"]!["concepts"]!.AsArray()));
 
         var sdl = Utf8GraphQLParser.Parse(await client.GetStringAsync("/graphql?sdl"));
@@ -110,6 +110,21 @@ public sealed partial class Pilot
             foreach (var h in area.Headlines.Values)
             {
                 Assert.Contains(groups, e => e.Node.Items.Contains(h));
+            }
+        }
+    }
+
+    [Fact]
+    public void CanonicalOwnersExposeEverySeriesRegardlessOfTheOriginalQueryPath()
+    {
+        var discovery = National.Current.Value.Discovery;
+        foreach (var subject in discovery.Topics)
+        {
+            var visible = discovery.Find(null, subject.Field, 100, null).Edges.ToDictionary(edge => edge.Node.Path);
+            var owned = discovery.Concepts(null, null).Where(concept => concept.Owner == subject);
+            foreach (var measure in owned.SelectMany(concept => concept.Measures))
+            {
+                Assert.Equal(measure.Items.Length, visible[measure.Path].Node.Items.Length);
             }
         }
     }

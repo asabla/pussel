@@ -1,0 +1,112 @@
+"""Annual airport operations, agency staffing and station measurements."""
+
+import csv
+import json
+import re
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal
+
+import annual_public
+
+
+def staffing(raw, spec):
+    # Other registers in the same directory have different populations and
+    # reporting dates. Only the agency register provides these annual figures.
+    seen = set()
+    for agency, entry in json.loads(raw).items():
+        register = entry.get("esv", {})
+        if not {"employees", "fte"}.intersection(register):
+            continue
+        identity = str(register["id"])
+        if identity in seen or not identity.isdecimal() or not agency.strip():
+            raise ValueError("Invalid or repeated agency")
+        seen.add(identity)
+
+        for column, (label, unit) in spec["measures"].items():
+            axes = (("Agency", identity, agency), ("Statistic", column, label))
+            for year, value in register[column].items():
+                if (
+                    not re.fullmatch(r"[0-9]{4}", year)
+                    or type(value) is not int
+                    or value < 0
+                ):
+                    raise ValueError("Invalid annual staffing figure")
+                yield axes, unit, int(year), value, None
+
+
+def airport_totals(raw, spec, year):
+    months = set()
+    totals = defaultdict(int)
+    for row in annual_public.table(raw, spec):
+        if row[0] != year or not 1 <= int(row[2]) <= 12:
+            raise ValueError("Unexpected airport reporting period")
+        if row[4] not in ("Linjefart", "Charter"):
+            continue
+
+        months.add(int(row[2]))
+        airport = spec["airports"][row[3]]
+        direction = {"Ankomst": "Arrival", "Avgång": "Departure"}[row[10]]
+        market = spec["markets"][row[6].lower()]
+        # Signed corrections apply before aggregation. An unclassified route
+        # contributes to the total without becoming a domestic flight.
+        for metric, column in spec["measures"].items():
+            value = int(row[column])
+            for location in (airport, "All airports"):
+                for scope in (market, "All routes"):
+                    totals[location, scope, direction, metric] += value
+
+    if len(months) != 12:
+        raise ValueError("Incomplete year of scheduled and charter traffic")
+    return totals
+
+
+def airport_traffic(cache, key, spec):
+    for year in spec["files"]:
+        raw = (cache / (key + "-" + year)).read_bytes()
+        totals = airport_totals(raw, spec, year)
+        for (airport, route, direction, metric), value in totals.items():
+            if value < 0:
+                raise ValueError("Negative annual airport total")
+            axes = dict(
+                Airport=airport, Route=route, Direction=direction, Statistic=metric
+            )
+            yield annual_public.cell(axes, year, "count", value)
+
+
+def annual_precipitation(raw, station):
+    rows = list(csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";"))
+    if rows[1][1] != station or rows[4][:3] != [
+        "Nederbördsmängd",
+        "summa, 1 gång per månad",
+        "millimeter",
+    ]:
+        raise ValueError("Unexpected precipitation station or parameter")
+
+    months = defaultdict(dict)
+    for row in rows:
+        if len(row) < 5 or not re.fullmatch(r"[0-9]{4}-[0-9]{2}", row[2]):
+            continue
+        period = date.fromisoformat(row[2] + "-01")
+        amount = Decimal(row[3])
+        if not amount.is_finite() or amount < 0:
+            raise ValueError("Invalid precipitation amount")
+        year = months[period.year]
+        if period.month in year:
+            raise ValueError("Repeated precipitation month")
+        year[period.month] = amount, row[4]
+
+    points = []
+    for year, readings in sorted(months.items()):
+        if not 1950 <= year <= 2025 or len(readings) != 12:
+            continue
+        total = sum(value for value, _ in readings.values())
+        flags = sorted({flag for _, flag in readings.values() if flag})
+        points.append(
+            dict(
+                year=year, value=float(total), flag=",".join(flags) or None, samples=12
+            )
+        )
+    if not points:
+        raise ValueError("No complete precipitation years")
+    return rows[1][0], points

@@ -157,12 +157,17 @@
     "owner": "economy",
     "key": "output",
     "name": "Economic output",
-    "description": "Production, expenditure and purchasing power per resident. Distinguish current and constant prices.",
+    "description": "Production, expenditure, labour inputs and purchasing power. Distinguish current and constant prices.",
     "measures": [
       "nationalAccounts",
       "economicOutput",
       "incomePerPerson",
-      "realOutputPerPerson"
+      "realOutputPerPerson",
+      "outputByIndustry",
+      "outputByProducer",
+      "valueAddedComponents",
+      "labourInput",
+      "labourCostComponents"
     ],
     "related": [
       "publicFinance",
@@ -170,7 +175,13 @@
       "research"
     ],
     "paths": [
-      "sweden.economy.output"
+      "sweden.economy.output",
+      "sweden.economy.production",
+      "sweden.economy.outputByIndustry",
+      "sweden.economy.outputByProducer",
+      "sweden.economy.valueAddedComponents",
+      "sweden.economy.labourInput",
+      "sweden.economy.labourCostComponents"
     ]
   },
   {
@@ -234,7 +245,10 @@
     "measures": [
       "taxation",
       "socialProtection",
-      "publicDebt"
+      "publicDebt",
+      "protectionExpenditure",
+      "protectionFinancing",
+      "benefitsByFunction"
     ],
     "related": [
       "care",
@@ -243,7 +257,11 @@
     ],
     "paths": [
       "sweden.finance.monetaryConditions.taxShareOfGdp",
-      "sweden.finance.monetaryConditions.debtShareOfGdp"
+      "sweden.finance.monetaryConditions.debtShareOfGdp",
+      "sweden.finance.socialBenefits",
+      "sweden.finance.protectionExpenditure",
+      "sweden.finance.protectionFinancing",
+      "sweden.finance.benefitsByFunction"
     ]
   },
   {
@@ -401,14 +419,16 @@
       "carOwnership",
       "roadSafety",
       "vehicleGasStations",
-      "vehicleGasDeliveries"
+      "vehicleGasDeliveries",
+      "privatelyRegisteredCars"
     ],
     "related": [
       "travel"
     ],
     "paths": [
       "sweden.transport.mobility",
-      "sweden.transport.passengerCars"
+      "sweden.transport.passengerCars",
+      "sweden.transport.privatelyRegisteredCars"
     ]
   },
   {
@@ -482,15 +502,18 @@
     "owner": "weather",
     "key": "localClimate",
     "name": "Local weather",
-    "description": "Annual temperature at a station describes its location only.",
+    "description": "Annual air temperature and precipitation at individual weather stations.",
     "measures": [
-      "airTemperature"
+      "airTemperature",
+      "precipitation"
     ],
     "related": [
       "heat"
     ],
     "paths": [
-      "sweden.weather.temperatures"
+      "sweden.weather.temperatures",
+      "sweden.weather.rainfall",
+      "sweden.weather.precipitation"
     ]
   },
   {
@@ -544,7 +567,14 @@
       "propertyPrices",
       "rentLevels",
       "vacancies",
-      "affordability"
+      "affordability",
+      "expenditureByTenure",
+      "expenditureByAge",
+      "expenditureByFamily",
+      "expenditureByDwelling",
+      "expenditureByIncome",
+      "housingBurden",
+      "equivalisedHousingIncome"
     ],
     "related": [
       "livingCosts",
@@ -555,7 +585,15 @@
     "paths": [
       "sweden.housing.market",
       "sweden.housing.affordability",
-      "sweden.housing.vacancies"
+      "sweden.housing.vacancies",
+      "sweden.housing.householdCosts",
+      "sweden.housing.expenditureByTenure",
+      "sweden.housing.expenditureByAge",
+      "sweden.housing.expenditureByFamily",
+      "sweden.housing.expenditureByDwelling",
+      "sweden.housing.expenditureByIncome",
+      "sweden.housing.housingBurden",
+      "sweden.housing.equivalisedHousingIncome"
     ]
   },
   {
@@ -828,16 +866,19 @@
     "owner": "transport",
     "key": "aviation",
     "name": "Aviation activity",
-    "description": "Flight hours by type of operation and aircraft.",
+    "description": "Flight hours, airport passenger traffic and seat capacity.",
     "measures": [
-      "flightActivity"
+      "flightActivity",
+      "airportTraffic"
     ],
     "related": [
       "transportEmissions",
       "travel"
     ],
     "paths": [
-      "sweden.transport.flightActivity"
+      "sweden.transport.flightActivity",
+      "sweden.transport.passengerTraffic",
+      "sweden.transport.airportTraffic"
     ]
   },
   {
@@ -1270,7 +1311,8 @@
     "description": "Extraction, trade, consumption, waste treatment and recovery.",
     "measures": [
       "materialFlows",
-      "wasteTreatment"
+      "wasteTreatment",
+      "materialUsePerPerson"
     ],
     "related": [
       "resources",
@@ -1279,7 +1321,8 @@
     ],
     "paths": [
       "sweden.environment.materialFlows",
-      "sweden.environment.wasteTreatment"
+      "sweden.environment.wasteTreatment",
+      "sweden.environment.materialUsePerPerson"
     ]
   },
   {
@@ -1288,14 +1331,16 @@
     "name": "Environmental taxation",
     "description": "Taxes on energy, transport, pollution and natural resources.",
     "measures": [
-      "environmentalTaxes"
+      "environmentalTaxes",
+      "taxRevenueShare"
     ],
     "related": [
       "publicFinance",
       "carbonBudget"
     ],
     "paths": [
-      "sweden.environment.environmentalTaxes"
+      "sweden.environment.environmentalTaxes",
+      "sweden.environment.taxRevenueShare"
     ]
   },
   {
@@ -1408,7 +1453,9 @@
     "description": "Proximity to stops, regional journeys and assisted travel.",
     "measures": [
       "transitAccess",
-      "transitJourneys"
+      "transitJourneys",
+      "residentsNearTransit",
+      "homesNearTransit"
     ],
     "related": [
       "mobility",
@@ -1416,7 +1463,10 @@
     ],
     "paths": [
       "sweden.transport.transit",
-      "sweden.transport.transitJourneys"
+      "sweden.transport.transitJourneys",
+      "sweden.transport.stopAccess",
+      "sweden.transport.residentsNearTransit",
+      "sweden.transport.homesNearTransit"
     ]
   },
   {
@@ -1925,7 +1975,8 @@
     "name": "Disposable household income",
     "description": "Income available for spending or saving after taxes and transfers.",
     "measures": [
-      "disposableIncome"
+      "disposableIncome",
+      "netIncomeSources"
     ],
     "related": [
       "incomeAssessment",
@@ -1933,7 +1984,8 @@
     ],
     "paths": [
       "sweden.householdEconomy.income",
-      "sweden.householdEconomy.disposableIncome"
+      "sweden.householdEconomy.disposableIncome",
+      "sweden.householdEconomy.netIncomeSources"
     ]
   },
   {
@@ -2749,7 +2801,8 @@
     "description": "Emissions attributed to Swedish demand by the country where emissions occur.",
     "measures": [
       "householdFootprint",
-      "productFootprint"
+      "productFootprint",
+      "consumptionPerPerson"
     ],
     "related": [
       "carbonBudget",
@@ -2759,7 +2812,8 @@
     "paths": [
       "sweden.climate.domesticFootprint",
       "sweden.climate.householdFootprint",
-      "sweden.climate.productFootprint"
+      "sweden.climate.productFootprint",
+      "sweden.climate.consumptionPerPerson"
     ]
   },
   {
@@ -2923,7 +2977,10 @@
       "industrialDemand",
       "industrialFuels",
       "industrialEnergyCosts",
-      "energyPerEmployee"
+      "energyPerEmployee",
+      "ownBiofuels",
+      "industrialHeatPumps",
+      "fuelCombustion"
     ],
     "related": [
       "industryActivity",
@@ -2933,7 +2990,11 @@
     "paths": [
       "sweden.energy.industry",
       "sweden.energy.industrialFuels",
-      "sweden.energy.industrialEnergyCosts"
+      "sweden.energy.industrialEnergyCosts",
+      "sweden.energy.biofuelUse",
+      "sweden.energy.ownBiofuels",
+      "sweden.energy.industrialHeatPumps",
+      "sweden.energy.fuelCombustion"
     ]
   },
   {
@@ -4045,6 +4106,255 @@
       "sweden.digital.securityProviders",
       "sweden.digital.securityMeasures",
       "sweden.digital.securityDisruptions"
+    ]
+  },
+  {
+    "owner": "publicAdministration",
+    "key": "agencyWorkforce",
+    "name": "Government agency workforce",
+    "description": "Headcount and full-time equivalents by reporting agency. Agency boundaries and coverage change over time.",
+    "measures": [
+      "agencyStaff"
+    ],
+    "related": [
+      "countyWorkload",
+      "employment"
+    ],
+    "paths": [
+      "sweden.publicAdministration.staffing",
+      "sweden.publicAdministration.agencyStaff"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "roadFuelSupply",
+    "name": "Vehicle gas supply",
+    "description": "Gas delivered for road vehicles by fuel and physical form. Compressed and liquefied gas use different units.",
+    "measures": [
+      "vehicleGasSupply"
+    ],
+    "related": [
+      "mobility",
+      "energyTransition"
+    ],
+    "paths": [
+      "sweden.energy.vehicleFuels",
+      "sweden.energy.vehicleGasSupply"
+    ]
+  },
+  {
+    "owner": "nationalWealth",
+    "key": "sectorWealth",
+    "name": "Sector balance sheets",
+    "description": "Closing stocks of assets and liabilities at current prices and the resulting net worth.",
+    "measures": [
+      "sectorBalances"
+    ],
+    "related": [
+      "output",
+      "householdSaving",
+      "publicFinance"
+    ],
+    "paths": [
+      "sweden.nationalWealth.balance",
+      "sweden.nationalWealth.sectorBalances"
+    ]
+  },
+  {
+    "owner": "governmentAccounts",
+    "key": "governmentBalance",
+    "name": "Government balance",
+    "description": "Revenue, expenditure and net lending or borrowing by government subsector.",
+    "measures": [
+      "fiscalAccounts"
+    ],
+    "related": [
+      "publicFinance",
+      "publicInvestment",
+      "governmentExposure"
+    ],
+    "paths": [
+      "sweden.governmentAccounts.fiscalBalance",
+      "sweden.governmentAccounts.fiscalAccounts"
+    ]
+  },
+  {
+    "owner": "governmentAccounts",
+    "key": "publicInvestment",
+    "name": "Government spending by purpose",
+    "description": "Public investment and final consumption by level of government and function.",
+    "measures": [
+      "functionalSpending"
+    ],
+    "related": [
+      "governmentBalance",
+      "output"
+    ],
+    "paths": [
+      "sweden.governmentAccounts.spending",
+      "sweden.governmentAccounts.functionalSpending"
+    ]
+  },
+  {
+    "owner": "governmentAccounts",
+    "key": "governmentExposure",
+    "name": "Government financial exposure",
+    "description": "Guarantees, equity holdings and liabilities of government-controlled companies relative to GDP.",
+    "measures": [
+      "publicCompanyDebt",
+      "governmentEquity",
+      "governmentGuarantees"
+    ],
+    "related": [
+      "governmentBalance",
+      "sectorWealth"
+    ],
+    "paths": [
+      "sweden.governmentAccounts.publicCompanyDebt",
+      "sweden.governmentAccounts.governmentEquity",
+      "sweden.governmentAccounts.governmentGuarantees"
+    ]
+  },
+  {
+    "owner": "householdEconomy",
+    "key": "incomeConcentration",
+    "name": "Income concentration",
+    "description": "Income thresholds, shares, dispersion and the composition of income across the distribution.",
+    "measures": [
+      "individualFractiles",
+      "householdFractiles",
+      "distributionIndicators",
+      "incomeByDecile"
+    ],
+    "related": [
+      "incomeAdequacy",
+      "householdIncome",
+      "livingCosts"
+    ],
+    "paths": [
+      "sweden.householdEconomy.inequality",
+      "sweden.householdEconomy.individualFractiles",
+      "sweden.householdEconomy.householdFractiles",
+      "sweden.householdEconomy.distributionIndicators",
+      "sweden.householdEconomy.incomeByDecile"
+    ]
+  },
+  {
+    "owner": "environment",
+    "key": "chemicalUse",
+    "name": "Use of hazardous products",
+    "description": "Use of chemical products classified by hazard and economic activity.",
+    "measures": [
+      "hazardousProductUse"
+    ],
+    "related": [
+      "industrialActivity",
+      "airQuality"
+    ],
+    "paths": [
+      "sweden.environment.hazardousProductUse"
+    ]
+  },
+  {
+    "owner": "researchAndDevelopment",
+    "key": "researchLabour",
+    "name": "Research workforce",
+    "description": "Headcount and full-time equivalents of people working in research and development.",
+    "measures": [
+      "researchPersonnel",
+      "internalPersonnel",
+      "universityResearchers",
+      "businessDoctorates",
+      "publicDoctorates",
+      "publicResearchers"
+    ],
+    "related": [
+      "research",
+      "teachingWorkforce",
+      "researchExpenditure"
+    ],
+    "paths": [
+      "sweden.researchAndDevelopment.workforce",
+      "sweden.researchAndDevelopment.researchPersonnel",
+      "sweden.researchAndDevelopment.internalPersonnel",
+      "sweden.researchAndDevelopment.universityResearchers",
+      "sweden.researchAndDevelopment.businessDoctorates",
+      "sweden.researchAndDevelopment.publicDoctorates",
+      "sweden.researchAndDevelopment.publicResearchers"
+    ]
+  },
+  {
+    "owner": "researchAndDevelopment",
+    "key": "researchExpenditure",
+    "name": "Research spending",
+    "description": "Research and development performed within each sector, by funding source, activity and cost.",
+    "measures": [
+      "researchFinancing",
+      "researchActivities",
+      "researchCosts"
+    ],
+    "related": [
+      "researchLabour",
+      "research",
+      "grantFinance",
+      "businessResearch",
+      "publicResearch"
+    ],
+    "paths": [
+      "sweden.researchAndDevelopment.expenditure",
+      "sweden.researchAndDevelopment.researchFinancing",
+      "sweden.researchAndDevelopment.researchActivities",
+      "sweden.researchAndDevelopment.researchCosts"
+    ]
+  },
+  {
+    "owner": "researchAndDevelopment",
+    "key": "businessResearch",
+    "name": "Business research",
+    "description": "Research performed by businesses and research they commission from others.",
+    "measures": [
+      "industryResearchFunding",
+      "researchByCompanySize",
+      "industryResearchActivities",
+      "industryResearchCosts",
+      "outsourcedResearch"
+    ],
+    "related": [
+      "researchExpenditure",
+      "researchLabour",
+      "innovationSupport"
+    ],
+    "paths": [
+      "sweden.researchAndDevelopment.industryResearchFunding",
+      "sweden.researchAndDevelopment.researchByCompanySize",
+      "sweden.researchAndDevelopment.industryResearchActivities",
+      "sweden.researchAndDevelopment.industryResearchCosts",
+      "sweden.researchAndDevelopment.outsourcedResearch"
+    ]
+  },
+  {
+    "owner": "researchAndDevelopment",
+    "key": "publicResearch",
+    "name": "Government research",
+    "description": "Research performed by government bodies by field, purpose and source of funding.",
+    "measures": [
+      "publicResearchFunding",
+      "publicResearchFields",
+      "researchObjectives",
+      "publicResearchActivities",
+      "publicResearchCosts"
+    ],
+    "related": [
+      "researchExpenditure",
+      "researchLabour",
+      "grantSelection"
+    ],
+    "paths": [
+      "sweden.researchAndDevelopment.publicResearchFunding",
+      "sweden.researchAndDevelopment.publicResearchFields",
+      "sweden.researchAndDevelopment.researchObjectives",
+      "sweden.researchAndDevelopment.publicResearchActivities",
+      "sweden.researchAndDevelopment.publicResearchCosts"
     ]
   }
 ]

@@ -390,10 +390,67 @@ def poll_cells(layout, raw):
                 yield (scope, party, "reports"), year, len(values)
 
 
+def staffing_cells(layout, raw):
+    for entry in json.loads(raw).values():
+        agency = entry.get("esv", {})
+        for metric in layout["measures"]:
+            for year, amount in agency.get(metric, {}).items():
+                yield (str(agency["id"]), metric), int(year), amount
+
+
+def airport_cells(layout, raw, source, cache, key):
+    assert source["parts"] == json.loads(raw)
+    for part in source["parts"]:
+        year = part["year"]
+        report = (cache / (key + "-" + year)).read_bytes()
+        assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        rows = csv.reader(io.StringIO(report.decode("latin1")), delimiter=";")
+        assert next(rows) == layout["header"]
+        totals = defaultdict(int)
+        for row in rows:
+            assert row[0] == year
+            if row[4] in {"Linjefart", "Charter"}:
+                airport = layout["airports"][row[3]]
+                route = layout["markets"][row[6].lower()]
+                movement = {"Ankomst": "Arrival", "Avgång": "Departure"}[row[10]]
+                for metric, value in [("Passengers", row[11]), ("Seats", row[15])]:
+                    totals[airport, route, movement, metric] += int(value)
+        # Reconstruct the aggregate series from the individual airport totals.
+        output = defaultdict(int)
+        for (airport, route, movement, metric), amount in totals.items():
+            for location in [airport, "All airports"]:
+                for market in [route, "All routes"]:
+                    output[location, market, movement, metric] += amount
+        for coords, amount in output.items():
+            yield coords, int(year), amount
+
+
+def check_precipitation(raw, series):
+    rows = csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";")
+    months = {
+        row[2]: (Decimal(row[3]), row[4])
+        for row in rows
+        if len(row) >= 5 and len(row[2]) == 7 and row[2][4] == "-"
+    }
+    (station,) = series
+    observed = {point["year"]: point for point in station["points"]}
+    for year in range(1950, 2026):
+        keys = [f"{year}-{month:02}" for month in range(1, 13)]
+        if all(key in months for key in keys):
+            point = observed.pop(year)
+            assert point["samples"] == 12
+            assert point["value"] == float(sum(months[k][0] for k in keys))
+            flags = {months[k][1] for k in keys if months[k][1]}
+            assert point["flag"] == (",".join(sorted(flags)) or None)
+    assert not observed
+    return len(station["points"])
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
     counts = {
+        "CivicTech": staffing_cells,
         "SwedishPolls": poll_cells,
         "Lansstyrelserna": county_cells,
         "Vardbetyg": patient_cells,
@@ -420,6 +477,8 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from purchasing_cells(layout, raw, source, cache, key)
     elif plan["provider"] == "Svk":
         yield from electricity_prices_cells(layout, raw)
+    elif plan["provider"] == "Transportstyrelsen":
+        yield from airport_cells(layout, raw, source, cache, key)
     elif "files" in layout:
         yield from tax_reports_cells(layout, raw, source, cache, key)
     elif plan["provider"] == "Skatteverket":
@@ -619,6 +678,8 @@ def main():
             checked += check_measurements(key, series, cells)
         elif "csv" in plan:
             checked += check_measurements(key, series, csv_cells(plan, raw))
+        elif key.startswith("SMHI-rain-"):
+            checked += check_precipitation(raw, series)
         elif source["provider"] in ("SMHI", "Riksbank"):
             checked += check_averages(source, raw, series)
         else:

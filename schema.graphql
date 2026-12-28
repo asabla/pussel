@@ -538,6 +538,12 @@ type Reading {
 }
 
 type Sweden {
+  """Research staff, spending and sources of funding across the economy."""
+  researchAndDevelopment: SwedishResearchAndDevelopment!
+  """Assets, liabilities and net worth by institutional sector at year-end."""
+  nationalWealth: SwedishNationalWealth!
+  """General government revenue, expenditure, investment and contingent liabilities."""
+  governmentAccounts: SwedishGovernmentAccounts!
   """Swedish reimbursements for planned medical and dental treatment abroad."""
   careAbroad: SwedishCareAbroad!
   """State assistance allowance, weekly hours and first awards for people with disabilities."""
@@ -691,6 +697,26 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Biogas delivered as vehicle fuel. Compressed gas uses volume and liquefied gas uses mass."""
+  vehicleFuels(year: Int!): VehicleFuels
+  """Use of self-produced biofuels in gigawatt-hours. Pulp is part of the industry total."""
+  biofuelUse(year: Int!): IndustrialBiofuels
+  """Liquefied biogas for vehicles in thousands of kilograms."""
+  liquefiedBiogas: StatisticalSeries!
+  """Compressed biogas for vehicles in thousands of normal cubic metres."""
+  compressedBiogas: StatisticalSeries!
+  """Self-produced biofuels used in pulp production in gigawatt-hours."""
+  pulpBiofuelUse: StatisticalSeries!
+  """Self-produced biofuels used in mining and manufacturing in gigawatt-hours."""
+  industrialBiofuelUse: StatisticalSeries!
+  """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use the reported total within each form."""
+  vehicleGasSupply: Measure!
+  """Energy from fossil fuels and biofuels burned by industry and households in terajoules. Activity groups include subtotals."""
+  fuelCombustion: Measure!
+  """Heat pumps used in mining and manufacturing by technology and industry. The combined industry includes individual industries."""
+  industrialHeatPumps: Measure!
+  """Use of self-produced biofuels by mining and manufacturing industry. Choose gigawatt-hours or terajoules for the same quantity."""
+  ownBiofuels: Measure!
   """Energy demand, electricity and intensity in mining and manufacturing. Check each unit."""
   industry(year: Int!): IndustrialEnergyDemand
   """Megawatt-hours per employee in mining and manufacturing."""
@@ -785,6 +811,8 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Greenhouse gas footprint of Swedish consumption in tonnes of carbon dioxide equivalent per person."""
+  consumptionPerPerson: Measure!
   """Household demand by spending division. Only emissions arising within Sweden are included."""
   domesticFootprint(year: Int!): DomesticConsumptionFootprint
   """Total greenhouse gases from off-road vehicles and other machinery in kilotonnes of CO₂ equivalent."""
@@ -838,6 +866,12 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Tonnes used by industry and hazard class. A chemical can fall into more than one class. Petroleum fuels are identified separately."""
+  hazardousProductUse: Measure!
+  """Environmental taxes as a percentage of total tax receipts."""
+  taxRevenueShare: Measure!
+  """Domestic material consumption in tonnes per resident."""
+  materialUsePerPerson: Measure!
   """Nitrogen oxides from heating houses and premises in tonnes."""
   heatingNitrogenOxides: StatisticalSeries!
   """Air pollutants from heating homes and other premises by fuel and building use. Units vary by pollutant. Building totals include fuel breakdowns."""
@@ -885,6 +919,24 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Employment, hours and labour costs for the total economy in the national accounts."""
+  production(year: Int!): ProductionInputs
+  """Labour costs across the total economy in millions of SEK."""
+  productionLabourCosts: StatisticalSeries!
+  """Hours worked across the total economy in units of ten thousand hours."""
+  productionHours: StatisticalSeries!
+  """Employment in thousands of people across the total economy."""
+  productionEmployment: StatisticalSeries!
+  """Wages, employer contributions and payroll taxes in millions of SEK. Cost categories include subtotals."""
+  labourCostComponents: Measure!
+  """Average employment in thousands of people and hours worked in units of ten thousand hours. Volume changes are percentages."""
+  labourInput: Measure!
+  """Income components of value added by industry at current prices in millions of SEK."""
+  valueAddedComponents: Measure!
+  """GDP and value added by producer and transaction in millions of SEK. Price and volume changes are percentages."""
+  outputByProducer: Measure!
+  """GDP, product taxes and value added by industry at current or constant 2020 prices in millions of SEK. Changes in price and volume are percentages."""
+  outputByIndustry: Measure!
   """GDP levels, volume change and real output per person."""
   output(year: Int!): EconomicOutput
   """Gross domestic product at market prices in current SEK millions. Unit — SEK million."""
@@ -916,6 +968,20 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Social protection benefits in cash and in kind in millions of SEK."""
+  socialBenefits(year: Int!): SocialBenefits
+  """Social benefits in kind in millions of SEK."""
+  benefitsInKind: StatisticalSeries!
+  """Cash social benefits in millions of SEK."""
+  cashBenefits: StatisticalSeries!
+  """Expenditure on social benefits in millions of SEK."""
+  socialBenefitExpenditure: StatisticalSeries!
+  """Benefit expenditure in millions of SEK by function and type. Means-tested and other benefits can contain several components."""
+  benefitsByFunction: Measure!
+  """Receipts financing social protection in millions of SEK by contributing sector. Use published totals."""
+  protectionFinancing: Measure!
+  """Annual expenditure in millions of SEK by cost category, means test and form of benefit. Cash and in-kind benefits are components."""
+  protectionExpenditure: Measure!
   """Annual policy and exchange rates in SEK per currency unit."""
   monetaryConditions(year: Int!): MonetaryConditions
   """Annual mean of observed daily Swedish policy rates. Unit — %."""
@@ -1129,6 +1195,30 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Residents and dwellings near a public transport stop."""
+  stopAccess(year: Int!): TransitProximity
+  """Scheduled and charter departures from Swedish airports. The total includes unclassified routes."""
+  passengerTraffic(year: Int!): AirportPassengers
+  """Percent of dwellings within 400 metres of a stop."""
+  dwellingsNearStop: StatisticalSeries!
+  """Percent of residents within 400 metres of a stop."""
+  residentsNearStop: StatisticalSeries!
+  """Reported seats on departing flights across all routes."""
+  departingSeats: StatisticalSeries!
+  """Passengers departing on international flights."""
+  internationalDepartures: StatisticalSeries!
+  """Passengers departing on domestic flights."""
+  domesticDepartures: StatisticalSeries!
+  """Passengers departing on all routes from Swedish airports."""
+  departingPassengers: StatisticalSeries!
+  """Passenger cars registered to residents on 31 December by road use status. Excludes vehicles registered to businesses."""
+  privatelyRegisteredCars: Measure!
+  """Dwellings and percentage within each distance of a public transport stop. Newly added dwellings form a subset."""
+  homesNearTransit: Measure!
+  """Residents and percentage of the population within each distance of a stop, by settlement type and sex. Distances are cumulative."""
+  residentsNearTransit: Measure!
+  """Reported passengers and seats on scheduled and charter flights. Select arrivals or departures. A domestic flight can be recorded at both ends. Individual airports may operate for part of a year."""
+  airportTraffic: Measure!
   """Access to public transport and use of regional services."""
   transit(year: Int!): PublicTransport
   """Regional public transport journeys per resident."""
@@ -1303,6 +1393,16 @@ type SwedishTourism {
 }
 
 type SwedishWeather {
+  """Annual precipitation including snow, in millimetres. Each total requires twelve monthly readings."""
+  rainfall(year: Int!): AnnualPrecipitation
+  """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
+  stockholmPrecipitation: StatisticalSeries!
+  """Annual precipitation at Göteborg A in millimetres."""
+  gothenburgPrecipitation: StatisticalSeries!
+  """Annual precipitation at Abisko Aut in millimetres."""
+  abiskoPrecipitation: StatisticalSeries!
+  """Annual sum of twelve monthly precipitation totals in millimetres. A missing month excludes the year. Locations can change."""
+  precipitation: Measure!
   """Air temperature at individual stations in degrees Celsius."""
   temperatures(year: Int!): Temperatures
   """Average of 12 monthly temperatures at Abisko Aut, a single station. Unit — °C."""
@@ -1339,6 +1439,12 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Research staff, spending and sources of funding across the economy."""
+  researchAndDevelopment: SwedishResearchAndDevelopmentYear!
+  """Assets, liabilities and net worth by institutional sector at year-end."""
+  nationalWealth: SwedishNationalWealthYear!
+  """General government revenue, expenditure, investment and contingent liabilities."""
+  governmentAccounts: SwedishGovernmentAccountsYear!
   """Swedish reimbursements for planned medical and dental treatment abroad."""
   careAbroad: SwedishCareAbroadYear!
   """State assistance allowance, weekly hours and first awards for people with disabilities."""
@@ -1475,6 +1581,14 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Liquefied biogas for vehicles in thousands of kilograms."""
+  liquefiedBiogas: Reading!
+  """Compressed biogas for vehicles in thousands of normal cubic metres."""
+  compressedBiogas: Reading!
+  """Self-produced biofuels used in pulp production in gigawatt-hours."""
+  pulpBiofuelUse: Reading!
+  """Self-produced biofuels used in mining and manufacturing in gigawatt-hours."""
+  industrialBiofuelUse: Reading!
   """Megawatt-hours per employee in mining and manufacturing."""
   industrialIntensity: Reading!
   """Electricity used in mining and manufacturing in gigawatt-hours."""
@@ -1554,6 +1668,12 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Labour costs across the total economy in millions of SEK."""
+  productionLabourCosts: Reading!
+  """Hours worked across the total economy in units of ten thousand hours."""
+  productionHours: Reading!
+  """Employment in thousands of people across the total economy."""
+  productionEmployment: Reading!
   """Gross domestic product at market prices in current SEK millions. Unit — SEK million."""
   gdp: Reading!
   """Annual percentage change in the volume of GDP at market prices. Unit — %."""
@@ -1567,6 +1687,12 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Social benefits in kind in millions of SEK."""
+  benefitsInKind: Reading!
+  """Cash social benefits in millions of SEK."""
+  cashBenefits: Reading!
+  """Expenditure on social benefits in millions of SEK."""
+  socialBenefitExpenditure: Reading!
   """Annual mean of observed daily Swedish policy rates. Unit — %."""
   policyRate: Reading!
   """Mean SEK price of one euro across reported days. Unit — SEK/EUR."""
@@ -1632,6 +1758,18 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Percent of dwellings within 400 metres of a stop."""
+  dwellingsNearStop: Reading!
+  """Percent of residents within 400 metres of a stop."""
+  residentsNearStop: Reading!
+  """Reported seats on departing flights across all routes."""
+  departingSeats: Reading!
+  """Passengers departing on international flights."""
+  internationalDepartures: Reading!
+  """Passengers departing on domestic flights."""
+  domesticDepartures: Reading!
+  """Passengers departing on all routes from Swedish airports."""
+  departingPassengers: Reading!
   """Regional public transport journeys per resident."""
   transitTrips: Reading!
   """Residents within 500 metres of a qualifying public transport stop, percent."""
@@ -1714,6 +1852,12 @@ type SwedishTourismYear {
 }
 
 type SwedishWeatherYear {
+  """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
+  stockholmPrecipitation: Reading!
+  """Annual precipitation at Göteborg A in millimetres."""
+  gothenburgPrecipitation: Reading!
+  """Annual precipitation at Abisko Aut in millimetres."""
+  abiskoPrecipitation: Reading!
   """Average of 12 monthly temperatures at Abisko Aut, a single station. Unit — °C."""
   abiskoTemperature: Reading!
   """Average of 12 monthly temperatures at Göteborg A, a single station. Unit — °C."""
@@ -1770,6 +1914,12 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Research staff, spending and sources of funding across the economy."""
+  researchAndDevelopment: SwedishResearchAndDevelopmentSelection
+  """Assets, liabilities and net worth by institutional sector at year-end."""
+  nationalWealth: SwedishNationalWealthSelection
+  """General government revenue, expenditure, investment and contingent liabilities."""
+  governmentAccounts: SwedishGovernmentAccountsSelection
   """Swedish reimbursements for planned medical and dental treatment abroad."""
   careAbroad: SwedishCareAbroadSelection
   """State assistance allowance, weekly hours and first awards for people with disabilities."""
@@ -1907,6 +2057,92 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Employees of the Swedish Police Authority across all occupations."""
+  POLICE_EMPLOYEES
+  """Workforce of the Swedish Police Authority in full-time equivalents."""
+  POLICE_FULL_TIME_EQUIVALENTS
+  """Employees of the Swedish Tax Agency."""
+  TAX_AGENCY_EMPLOYEES
+  """Workforce of the Swedish Tax Agency in full-time equivalents."""
+  TAX_AGENCY_FULL_TIME_EQUIVALENTS
+  """Passengers departing on all routes from Swedish airports."""
+  DEPARTING_PASSENGERS
+  """Passengers departing on domestic flights."""
+  DOMESTIC_DEPARTURES
+  """Passengers departing on international flights."""
+  INTERNATIONAL_DEPARTURES
+  """Reported seats on departing flights across all routes."""
+  DEPARTING_SEATS
+  """Percent of residents within 400 metres of a stop."""
+  RESIDENTS_NEAR_STOP
+  """Percent of dwellings within 400 metres of a stop."""
+  DWELLINGS_NEAR_STOP
+  """Annual precipitation at Abisko Aut in millimetres."""
+  ABISKO_PRECIPITATION
+  """Annual precipitation at Göteborg A in millimetres."""
+  GOTHENBURG_PRECIPITATION
+  """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
+  STOCKHOLM_PRECIPITATION
+  """Self-produced biofuels used in mining and manufacturing in gigawatt-hours."""
+  INDUSTRIAL_BIOFUEL_USE
+  """Self-produced biofuels used in pulp production in gigawatt-hours."""
+  PULP_BIOFUEL_USE
+  """Compressed biogas for vehicles in thousands of normal cubic metres."""
+  COMPRESSED_BIOGAS
+  """Liquefied biogas for vehicles in thousands of kilograms."""
+  LIQUEFIED_BIOGAS
+  """Net worth of the total economy in millions of SEK."""
+  NATIONAL_NET_WORTH
+  """Total assets of the economy in millions of SEK."""
+  NATIONAL_ASSETS
+  """Total liabilities of the economy in millions of SEK."""
+  NATIONAL_LIABILITIES
+  """Net worth of the household sector in millions of SEK."""
+  HOUSEHOLD_NET_WORTH
+  """Consolidated revenue in millions of SEK."""
+  GOVERNMENT_REVENUE
+  """Consolidated expenditure in millions of SEK."""
+  GOVERNMENT_EXPENDITURE
+  """Net lending in millions of SEK. Negative values indicate net borrowing."""
+  GOVERNMENT_NET_LENDING
+  """General government final consumption in millions of SEK."""
+  GOVERNMENT_CONSUMPTION
+  """General government gross fixed capital formation in millions of SEK."""
+  GOVERNMENT_INVESTMENT
+  """Expenditure on social benefits in millions of SEK."""
+  SOCIAL_BENEFIT_EXPENDITURE
+  """Cash social benefits in millions of SEK."""
+  CASH_BENEFITS
+  """Social benefits in kind in millions of SEK."""
+  BENEFITS_IN_KIND
+  """Employment in thousands of people across the total economy."""
+  PRODUCTION_EMPLOYMENT
+  """Hours worked across the total economy in units of ten thousand hours."""
+  PRODUCTION_HOURS
+  """Labour costs across the total economy in millions of SEK."""
+  PRODUCTION_LABOUR_COSTS
+  """Median annual housing cost across tenures in thousands of SEK."""
+  MEDIAN_HOUSING_COST
+  """Median share of disposable income spent on housing across tenures in percent."""
+  MEDIAN_HOUSING_SHARE
+  """Median share of disposable income spent on housing by renters in percent."""
+  RENTER_HOUSING_SHARE
+  """Gini coefficient for equivalised disposable income including capital gains."""
+  DISPOSABLE_INCOME_GINI
+  """Gini coefficient for equivalised disposable income excluding capital gains."""
+  GINI_EXCLUDING_GAINS
+  """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
+  INCOME_PERCENTILE_RATIO
+  """Reported internal R&D personnel in persons across all sectors."""
+  INTERNAL_RESEARCH_STAFF
+  """Internal R&D work across all sectors in full-time equivalents."""
+  RESEARCH_STAFF_EQUIVALENTS
+  """Total intramural R&D expenditure in millions of SEK."""
+  INTRAMURAL_RESEARCH
+  """Business expenditure on intramural R&D in millions of SEK."""
+  BUSINESS_INTRAMURAL_RESEARCH
+  """Higher education expenditure on intramural R&D in millions of SEK."""
+  ACADEMIC_INTRAMURAL_RESEARCH
   """Unweighted annual mean of reported Social Democrat shares in percent."""
   SOCIAL_DEMOCRAT_SUPPORT
   """Reports publishing a Social Democrat share during the year."""
@@ -2997,6 +3233,14 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use the reported total within each form."""
+  vehicleGasSupply: VehicleGasSupplyChoices
+  """Energy from fossil fuels and biofuels burned by industry and households in terajoules. Activity groups include subtotals."""
+  fuelCombustion: FuelCombustionChoices
+  """Heat pumps used in mining and manufacturing by technology and industry. The combined industry includes individual industries."""
+  industrialHeatPumps: IndustrialHeatPumpsChoices
+  """Use of self-produced biofuels by mining and manufacturing industry. Choose gigawatt-hours or terajoules for the same quantity."""
+  ownBiofuels: OwnBiofuelsChoices
   """Peat extracted for fuel or horticulture in thousand cubic metres."""
   peatHarvest: PeatHarvestChoices
   """Energy use per employee in megawatt-hours by industry."""
@@ -3734,6 +3978,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Greenhouse gas footprint of Swedish consumption in tonnes of carbon dioxide equivalent per person."""
+  consumptionPerPerson: ConsumptionPerPersonChoices
   """Emissions by gas and use of machinery. Greenhouse gas totals use CO₂ equivalents. Sector totals include the listed subgroups."""
   machineryEmissions: MachineryEmissionsChoices
   """Greenhouse gases from Swedish household consumption, in tonnes of CO₂ equivalent by country of emission. Summary, division and detail are overlapping classifications. Direct household emissions are separate."""
@@ -4323,6 +4569,12 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Tonnes used by industry and hazard class. A chemical can fall into more than one class. Petroleum fuels are identified separately."""
+  hazardousProductUse: HazardousProductUseChoices
+  """Environmental taxes as a percentage of total tax receipts."""
+  taxRevenueShare: TaxRevenueShareChoices
+  """Domestic material consumption in tonnes per resident."""
+  materialUsePerPerson: MaterialUsePerPersonChoices
   """Air pollutants from heating homes and other premises by fuel and building use. Units vary by pollutant. Building totals include fuel breakdowns."""
   buildingAirPollution: BuildingAirPollutionChoices
   """Emissions by pollutant and treatment activity. Units vary by pollutant. Components and totals overlap."""
@@ -4555,6 +4807,16 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Wages, employer contributions and payroll taxes in millions of SEK. Cost categories include subtotals."""
+  labourCostComponents: LabourCostComponentsChoices
+  """Average employment in thousands of people and hours worked in units of ten thousand hours. Volume changes are percentages."""
+  labourInput: LabourInputChoices
+  """Income components of value added by industry at current prices in millions of SEK."""
+  valueAddedComponents: ValueAddedComponentsChoices
+  """GDP and value added by producer and transaction in millions of SEK. Price and volume changes are percentages."""
+  outputByProducer: OutputByProducerChoices
+  """GDP, product taxes and value added by industry at current or constant 2020 prices in millions of SEK. Changes in price and volume are percentages."""
+  outputByIndustry: OutputByIndustryChoices
   "Detailed household, government, investment and trade components of gross domestic product. Select price basis or annual change."
   nationalAccounts: NationalAccountsFilter
   "Aggregate GDP and expenditure components at current or constant prices, with changes in price and volume."
@@ -4846,6 +5108,12 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Benefit expenditure in millions of SEK by function and type. Means-tested and other benefits can contain several components."""
+  benefitsByFunction: BenefitsByFunctionChoices
+  """Receipts financing social protection in millions of SEK by contributing sector. Use published totals."""
+  protectionFinancing: ProtectionFinancingChoices
+  """Annual expenditure in millions of SEK by cost category, means test and form of benefit. Cash and in-kind benefits are components."""
+  protectionExpenditure: ProtectionExpenditureChoices
   "Assets, liabilities and other balance sheet items by institution type, in millions of SEK."
   balanceSheets: BalanceSheetsFilter
   "Annual income and expenditure by institution type and accounting item, in millions of SEK."
@@ -6702,6 +6970,14 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Passenger cars registered to residents on 31 December by road use status. Excludes vehicles registered to businesses."""
+  privatelyRegisteredCars: PrivatelyRegisteredCarsChoices
+  """Dwellings and percentage within each distance of a public transport stop. Newly added dwellings form a subset."""
+  homesNearTransit: HomesNearTransitChoices
+  """Residents and percentage of the population within each distance of a stop, by settlement type and sex. Distances are cumulative."""
+  residentsNearTransit: ResidentsNearTransitChoices
+  """Reported passengers and seats on scheduled and charter flights. Select arrivals or departures. A domestic flight can be recorded at both ends. Individual airports may operate for part of a year."""
+  airportTraffic: AirportTrafficChoices
   """Regional public transport journeys per resident and one-way assisted trips. Assisted travel categories use different eligibility rules."""
   transitJourneys: TransitJourneysChoices
   """Share of residents within 500 metres of a qualifying public transport stop, by settlement type and sex."""
@@ -7139,6 +7415,8 @@ input AirTemperatureFilter {
 }
 
 input SwedishWeatherSelection {
+  """Annual sum of twelve monthly precipitation totals in millimetres. A missing month excludes the year. Locations can change."""
+  precipitation: PrecipitationChoices
   "Mean of twelve monthly mean temperatures at a single station. A missing month excludes the year. These are local observations."
   airTemperature: AirTemperatureFilter
 }
@@ -7880,6 +8158,28 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Household housing costs and shares of disposable income."""
+  householdCosts(year: Int!): HouseholdCosts
+  """Median share of disposable income spent on housing by renters in percent."""
+  renterHousingShare: StatisticalSeries!
+  """Median share of disposable income spent on housing across tenures in percent."""
+  medianHousingShare: StatisticalSeries!
+  """Median annual housing cost across tenures in thousands of SEK."""
+  medianHousingCost: StatisticalSeries!
+  """Median annual income before and after housing expenses per consumption unit in thousands of SEK and estimated population by tenure. Margins of error are separate."""
+  equivalisedHousingIncome: Measure!
+  """Median housing cost share in percent and median annual income before and after housing costs in thousands of SEK. Margins use percentage points or thousands of SEK."""
+  housingBurden: Measure!
+  """Mean annual housing expenditure in thousands of SEK and household count by tenure and equivalised income quartile. Margins of error are separate."""
+  expenditureByIncome: Measure!
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and dwelling type. Margins of error are separate."""
+  expenditureByDwelling: Measure!
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and household type. Margins of error are separate."""
+  expenditureByFamily: Measure!
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and age of the household reference person. Margins of error are separate."""
+  expenditureByAge: Measure!
+  """Annual median and mean expenses in thousands of SEK and estimated households. Margins of error are separate."""
+  expenditureByTenure: Measure!
   """Gross prices per square metre of living area for newly built group houses."""
   buildingPrices(year: Int!): GroupHousePrices
   """Gross production price in SEK per square metre of living area."""
@@ -7929,6 +8229,12 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Median share of disposable income spent on housing by renters in percent."""
+  renterHousingShare: Reading!
+  """Median share of disposable income spent on housing across tenures in percent."""
+  medianHousingShare: Reading!
+  """Median annual housing cost across tenures in thousands of SEK."""
+  medianHousingCost: Reading!
   """Gross production price in SEK per square metre of living area."""
   groupHouseTotalPrice: Reading!
   """Gross building price in SEK per square metre of living area."""
@@ -7946,6 +8252,20 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Median annual income before and after housing expenses per consumption unit in thousands of SEK and estimated population by tenure. Margins of error are separate."""
+  equivalisedHousingIncome: EquivalisedHousingIncomeChoices
+  """Median housing cost share in percent and median annual income before and after housing costs in thousands of SEK. Margins use percentage points or thousands of SEK."""
+  housingBurden: HousingBurdenChoices
+  """Mean annual housing expenditure in thousands of SEK and household count by tenure and equivalised income quartile. Margins of error are separate."""
+  expenditureByIncome: ExpenditureByIncomeChoices
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and dwelling type. Margins of error are separate."""
+  expenditureByDwelling: ExpenditureByDwellingChoices
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and household type. Margins of error are separate."""
+  expenditureByFamily: ExpenditureByFamilyChoices
+  """Annual median and mean expenses in thousands of SEK and household counts by tenure and age of the household reference person. Margins of error are separate."""
+  expenditureByAge: ExpenditureByAgeChoices
+  """Annual median and mean expenses in thousands of SEK and estimated households. Margins of error are separate."""
+  expenditureByTenure: ExpenditureByTenureChoices
   """Gross and net prices for new group-built houses by developer. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
   newHouseDevelopers: NewHouseDevelopersChoices
   """Gross and net prices for new group-built houses by tenure. Select SEK per square metre or per dwelling. Project counts, dwellings and floor area describe each sample."""
@@ -11072,6 +11392,24 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Income distribution across people using disposable income adjusted for household composition."""
+  inequality(year: Int!): IncomeInequality
+  """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
+  incomePercentileRatio: StatisticalSeries!
+  """Gini coefficient for equivalised disposable income excluding capital gains."""
+  giniExcludingGains: StatisticalSeries!
+  """Gini coefficient for equivalised disposable income including capital gains."""
+  disposableIncomeGini: StatisticalSeries!
+  """Mean amounts across the population in thousands of constant-price SEK, share with each component and total population by sex."""
+  netIncomeSources: Measure!
+  """Mean amounts per consumption unit in thousands of constant-price SEK and shares in percent by income decile."""
+  incomeByDecile: Measure!
+  """Distribution of equivalised income. Monetary values are thousands of constant-price SEK. Ratios and the Gini coefficient are dimensionless."""
+  distributionIndicators: Measure!
+  """Household income thresholds and means in thousands of constant-price SEK and percentage share of income. Household size affects comparability."""
+  householdFractiles: Measure!
+  """Equivalised annual income thresholds and means in thousands of constant-price SEK and share of total income in percent. Percentile and decile groups overlap."""
+  individualFractiles: Measure!
   """Household consumption by durability. Amounts in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Select the household total to exclude non-profit institutions."""
   spendingByDurability: Measure!
   """Households alone, in percent. Compare saving rates on the same pension basis."""
@@ -11113,6 +11451,12 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
+  incomePercentileRatio: Reading!
+  """Gini coefficient for equivalised disposable income excluding capital gains."""
+  giniExcludingGains: Reading!
+  """Gini coefficient for equivalised disposable income including capital gains."""
+  disposableIncomeGini: Reading!
   """Household net saving rate excluding pension reserves in percent."""
   savingExcludingPensions: Reading!
   """Household net saving rate in percent."""
@@ -11130,6 +11474,16 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Mean amounts across the population in thousands of constant-price SEK, share with each component and total population by sex."""
+  netIncomeSources: NetIncomeSourcesChoices
+  """Mean amounts per consumption unit in thousands of constant-price SEK and shares in percent by income decile."""
+  incomeByDecile: IncomeByDecileChoices
+  """Distribution of equivalised income. Monetary values are thousands of constant-price SEK. Ratios and the Gini coefficient are dimensionless."""
+  distributionIndicators: DistributionIndicatorsChoices
+  """Household income thresholds and means in thousands of constant-price SEK and percentage share of income. Household size affects comparability."""
+  householdFractiles: HouseholdFractilesChoices
+  """Equivalised annual income thresholds and means in thousands of constant-price SEK and share of total income in percent. Percentile and decile groups overlap."""
+  individualFractiles: IndividualFractilesChoices
   """Household consumption by durability. Amounts in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Select the household total to exclude non-profit institutions."""
   spendingByDurability: SpendingByDurabilityChoices
   """Annual rates and ratios in percent. Choose households alone or households together with non-profit institutions serving them. Pension reserve treatment differs by measure."""
@@ -11323,6 +11677,18 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Employees and full-time equivalents for selected agencies in the register. Agency boundaries can change."""
+  staffing(year: Int!): AgencyStaffing
+  """Workforce of the Swedish Tax Agency in full-time equivalents."""
+  taxAgencyFullTimeEquivalents: StatisticalSeries!
+  """Employees of the Swedish Tax Agency."""
+  taxAgencyEmployees: StatisticalSeries!
+  """Workforce of the Swedish Police Authority in full-time equivalents."""
+  policeFullTimeEquivalents: StatisticalSeries!
+  """Employees of the Swedish Police Authority across all occupations."""
+  policeEmployees: StatisticalSeries!
+  """Employees and full-time equivalents in the agency register. Compare the same agency over time and check for reorganisations. The register covers a changing set of agencies."""
+  agencyStaff: Measure!
   """Nature protection permits and supervision across all 21 county administrative boards."""
   environmentalCases(year: Int!): NatureProtectionCases
   """Nature protection permit and supervision cases still open at year-end."""
@@ -11346,6 +11712,14 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Workforce of the Swedish Tax Agency in full-time equivalents."""
+  taxAgencyFullTimeEquivalents: Reading!
+  """Employees of the Swedish Tax Agency."""
+  taxAgencyEmployees: Reading!
+  """Workforce of the Swedish Police Authority in full-time equivalents."""
+  policeFullTimeEquivalents: Reading!
+  """Employees of the Swedish Police Authority across all occupations."""
+  policeEmployees: Reading!
   """Nature protection permit and supervision cases still open at year-end."""
   natureCasesPending: Reading!
   """Nature protection permit and supervision cases decided during the year."""
@@ -11361,6 +11735,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Employees and full-time equivalents in the agency register. Compare the same agency over time and check for reorganisations. The register covers a changing set of agencies."""
+  agencyStaff: AgencyStaffChoices
   """National sums for 15 activities with complete counts from all 21 boards in 2016–2019. Backlogs are stocks. Cases open over two years are part of the closing backlog."""
   administrativeCases: AdministrativeCasesChoices
   """Invoices and electronic orders among agencies supplying all three counts. Compare respondent counts before comparing years. One inconsistent invoice pair is retained in 2025."""
@@ -14973,4 +15349,700 @@ type EnterpriseSecurityPolicies {
   documented: AnnualFact!
   """Percentage of enterprises insured against digital security incidents."""
   insured: AnnualFact!
+}
+
+type SwedishGovernmentAccounts {
+  """General government final consumption and fixed investment at current prices."""
+  spending(year: Int!): PublicSpending
+  """Consolidated general government accounts in millions of SEK."""
+  fiscalBalance(year: Int!): FiscalBalance
+  """General government gross fixed capital formation in millions of SEK."""
+  governmentInvestment: StatisticalSeries!
+  """General government final consumption in millions of SEK."""
+  governmentConsumption: StatisticalSeries!
+  """Net lending in millions of SEK. Negative values indicate net borrowing."""
+  governmentNetLending: StatisticalSeries!
+  """Consolidated expenditure in millions of SEK."""
+  governmentExpenditure: StatisticalSeries!
+  """Consolidated revenue in millions of SEK."""
+  governmentRevenue: StatisticalSeries!
+  """Outstanding guarantees by issuing level and type as a percentage of GDP. One-off guarantees include the listed components."""
+  governmentGuarantees: Measure!
+  """Value of share capital by public ownership category and company sector as a percentage of GDP."""
+  governmentEquity: Measure!
+  """Liabilities of government-controlled companies outside general government, as a percentage of GDP. Coverage uses a threshold of 0.01 percent of GDP."""
+  publicCompanyDebt: Measure!
+  """Spending by purpose in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Functions include subtotals."""
+  functionalSpending: Measure!
+  """Income, expenditure and net lending in millions of SEK. Choose consolidated general government to exclude transfers within government."""
+  fiscalAccounts: Measure!
+}
+
+type SwedishGovernmentAccountsYear {
+  """General government gross fixed capital formation in millions of SEK."""
+  governmentInvestment: Reading!
+  """General government final consumption in millions of SEK."""
+  governmentConsumption: Reading!
+  """Net lending in millions of SEK. Negative values indicate net borrowing."""
+  governmentNetLending: Reading!
+  """Consolidated expenditure in millions of SEK."""
+  governmentExpenditure: Reading!
+  """Consolidated revenue in millions of SEK."""
+  governmentRevenue: Reading!
+}
+
+input SwedishGovernmentAccountsSelection {
+  """Outstanding guarantees by issuing level and type as a percentage of GDP. One-off guarantees include the listed components."""
+  governmentGuarantees: GovernmentGuaranteesChoices
+  """Value of share capital by public ownership category and company sector as a percentage of GDP."""
+  governmentEquity: GovernmentEquityChoices
+  """Liabilities of government-controlled companies outside general government, as a percentage of GDP. Coverage uses a threshold of 0.01 percent of GDP."""
+  publicCompanyDebt: PublicCompanyDebtChoices
+  """Spending by purpose in millions of SEK at current or constant 2020 prices. Price and volume changes are percentages. Functions include subtotals."""
+  functionalSpending: FunctionalSpendingChoices
+  """Income, expenditure and net lending in millions of SEK. Choose consolidated general government to exclude transfers within government."""
+  fiscalAccounts: FiscalAccountsChoices
+}
+
+type SwedishNationalWealth {
+  """Closing stocks at current prices in millions of SEK."""
+  balance(year: Int!): SectorWealth
+  """Net worth of the household sector in millions of SEK."""
+  householdNetWorth: StatisticalSeries!
+  """Total liabilities of the economy in millions of SEK."""
+  nationalLiabilities: StatisticalSeries!
+  """Total assets of the economy in millions of SEK."""
+  nationalAssets: StatisticalSeries!
+  """Net worth of the total economy in millions of SEK."""
+  nationalNetWorth: StatisticalSeries!
+  """Year-end positions in millions of SEK at current prices. Asset and liability components are nested. Use net worth for the balance after liabilities."""
+  sectorBalances: Measure!
+}
+
+type SwedishNationalWealthYear {
+  """Net worth of the household sector in millions of SEK."""
+  householdNetWorth: Reading!
+  """Total liabilities of the economy in millions of SEK."""
+  nationalLiabilities: Reading!
+  """Total assets of the economy in millions of SEK."""
+  nationalAssets: Reading!
+  """Net worth of the total economy in millions of SEK."""
+  nationalNetWorth: Reading!
+}
+
+input SwedishNationalWealthSelection {
+  """Year-end positions in millions of SEK at current prices. Asset and liability components are nested. Use net worth for the balance after liabilities."""
+  sectorBalances: SectorBalancesChoices
+}
+
+type SwedishResearchAndDevelopment {
+  """Spending on research and development performed within each sector, in millions of SEK."""
+  expenditure(year: Int!): ResearchExpenditure
+  """Internal research and development personnel across occupations and sectors."""
+  workforce(year: Int!): ResearchWorkforce
+  """Higher education expenditure on intramural R&D in millions of SEK."""
+  academicIntramuralResearch: StatisticalSeries!
+  """Business expenditure on intramural R&D in millions of SEK."""
+  businessIntramuralResearch: StatisticalSeries!
+  """Total intramural R&D expenditure in millions of SEK."""
+  intramuralResearch: StatisticalSeries!
+  """Internal R&D work across all sectors in full-time equivalents."""
+  researchStaffEquivalents: StatisticalSeries!
+  """Reported internal R&D personnel in persons across all sectors."""
+  internalResearchStaff: StatisticalSeries!
+  """Intramural research expenditure in millions of SEK by public sector body type and cost. Use totals across categories."""
+  publicResearchCosts: Measure!
+  """Intramural research expenditure in millions of SEK by public sector body type and research type. Use totals across categories."""
+  publicResearchActivities: Measure!
+  """Intramural research expenditure in millions of SEK by public sector body type and objective. Use totals across categories."""
+  researchObjectives: Measure!
+  """Intramural research expenditure in millions of SEK by public sector body type and field. Use totals across categories."""
+  publicResearchFields: Measure!
+  """Intramural research expenditure in millions of SEK by public sector body type and funding source. Use totals across categories."""
+  publicResearchFunding: Measure!
+  """Business expenditure on commissioned research and development by industry and recipient. Estimates and margins of error are in millions of SEK."""
+  outsourcedResearch: Measure!
+  """Business expenditure on internally performed research and development by industry and cost. Estimates and margins of error are in millions of SEK."""
+  industryResearchCosts: Measure!
+  """Business expenditure on internally performed research and development by industry and research type. Estimates and margins of error are in millions of SEK."""
+  industryResearchActivities: Measure!
+  """Business expenditure on internally performed research and development by industry and size. Estimates and margins of error are in millions of SEK."""
+  researchByCompanySize: Measure!
+  """Business expenditure on internally performed research and development by industry and funding source. Estimates and margins of error are in millions of SEK."""
+  industryResearchFunding: Measure!
+  """Intramural research and development expenditure in millions of SEK by performing sector and cost. Totals include their components."""
+  researchCosts: Measure!
+  """Intramural research and development expenditure in millions of SEK by performing sector and research type. Totals include their components."""
+  researchActivities: Measure!
+  """Intramural research and development expenditure in millions of SEK by performing sector and funding source. Totals include their components."""
+  researchFinancing: Measure!
+  """Internal research staff by field, government subsector, sex and occupation. Use the published totals across subjects."""
+  publicResearchers: Measure!
+  """Internal public sector research personnel with research degrees by government subsector and sex."""
+  publicDoctorates: Measure!
+  """Internal business research personnel with research degrees, by industry and sex. Counts and margins of error are in people."""
+  businessDoctorates: Measure!
+  """Internal research and development staff across higher education institutions. Headcounts, full-time equivalents and their margins of error."""
+  universityResearchers: Measure!
+  """Internal personnel by sector and occupation. Headcount and full-time equivalents are separate."""
+  internalPersonnel: Measure!
+  """Headcount and full-time equivalents by sector, occupation, sex and internal or external employment. The same person can work in several sectors."""
+  researchPersonnel: Measure!
+}
+
+type SwedishResearchAndDevelopmentYear {
+  """Higher education expenditure on intramural R&D in millions of SEK."""
+  academicIntramuralResearch: Reading!
+  """Business expenditure on intramural R&D in millions of SEK."""
+  businessIntramuralResearch: Reading!
+  """Total intramural R&D expenditure in millions of SEK."""
+  intramuralResearch: Reading!
+  """Internal R&D work across all sectors in full-time equivalents."""
+  researchStaffEquivalents: Reading!
+  """Reported internal R&D personnel in persons across all sectors."""
+  internalResearchStaff: Reading!
+}
+
+input SwedishResearchAndDevelopmentSelection {
+  """Intramural research expenditure in millions of SEK by public sector body type and cost. Use totals across categories."""
+  publicResearchCosts: PublicResearchCostsChoices
+  """Intramural research expenditure in millions of SEK by public sector body type and research type. Use totals across categories."""
+  publicResearchActivities: PublicResearchActivitiesChoices
+  """Intramural research expenditure in millions of SEK by public sector body type and objective. Use totals across categories."""
+  researchObjectives: ResearchObjectivesChoices
+  """Intramural research expenditure in millions of SEK by public sector body type and field. Use totals across categories."""
+  publicResearchFields: PublicResearchFieldsChoices
+  """Intramural research expenditure in millions of SEK by public sector body type and funding source. Use totals across categories."""
+  publicResearchFunding: PublicResearchFundingChoices
+  """Business expenditure on commissioned research and development by industry and recipient. Estimates and margins of error are in millions of SEK."""
+  outsourcedResearch: OutsourcedResearchChoices
+  """Business expenditure on internally performed research and development by industry and cost. Estimates and margins of error are in millions of SEK."""
+  industryResearchCosts: IndustryResearchCostsChoices
+  """Business expenditure on internally performed research and development by industry and research type. Estimates and margins of error are in millions of SEK."""
+  industryResearchActivities: IndustryResearchActivitiesChoices
+  """Business expenditure on internally performed research and development by industry and size. Estimates and margins of error are in millions of SEK."""
+  researchByCompanySize: ResearchByCompanySizeChoices
+  """Business expenditure on internally performed research and development by industry and funding source. Estimates and margins of error are in millions of SEK."""
+  industryResearchFunding: IndustryResearchFundingChoices
+  """Intramural research and development expenditure in millions of SEK by performing sector and cost. Totals include their components."""
+  researchCosts: ResearchCostsChoices
+  """Intramural research and development expenditure in millions of SEK by performing sector and research type. Totals include their components."""
+  researchActivities: ResearchActivitiesChoices
+  """Intramural research and development expenditure in millions of SEK by performing sector and funding source. Totals include their components."""
+  researchFinancing: ResearchFinancingChoices
+  """Internal research staff by field, government subsector, sex and occupation. Use the published totals across subjects."""
+  publicResearchers: PublicResearchersChoices
+  """Internal public sector research personnel with research degrees by government subsector and sex."""
+  publicDoctorates: PublicDoctoratesChoices
+  """Internal business research personnel with research degrees, by industry and sex. Counts and margins of error are in people."""
+  businessDoctorates: BusinessDoctoratesChoices
+  """Internal research and development staff across higher education institutions. Headcounts, full-time equivalents and their margins of error."""
+  universityResearchers: UniversityResearchersChoices
+  """Internal personnel by sector and occupation. Headcount and full-time equivalents are separate."""
+  internalPersonnel: InternalPersonnelChoices
+  """Headcount and full-time equivalents by sector, occupation, sex and internal or external employment. The same person can work in several sectors."""
+  researchPersonnel: ResearchPersonnelChoices
+}
+
+"""Choose exact labels from agencyStaff.classifications. Omit a choice to browse."""
+input AgencyStaffChoices {
+  agency: String
+  statistic: String
+}
+
+"""Choose exact labels from airportTraffic.classifications. Omit a choice to browse."""
+input AirportTrafficChoices {
+  airport: String
+  route: String
+  direction: String
+  statistic: String
+}
+
+"""Choose exact labels from residentsNearTransit.classifications. Omit a choice to browse."""
+input ResidentsNearTransitChoices {
+  distance: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from homesNearTransit.classifications. Omit a choice to browse."""
+input HomesNearTransitChoices {
+  distance: String
+  housingStock: String
+  statistic: String
+}
+
+"""Choose exact labels from privatelyRegisteredCars.classifications. Omit a choice to browse."""
+input PrivatelyRegisteredCarsChoices {
+  status: String
+}
+
+"""Choose exact labels from precipitation.classifications. Omit a choice to browse."""
+input PrecipitationChoices {
+  station: String
+}
+
+"""Choose exact labels from ownBiofuels.classifications. Omit a choice to browse."""
+input OwnBiofuelsChoices {
+  industry: String
+  energyUnit: String
+}
+
+"""Choose exact labels from industrialHeatPumps.classifications. Omit a choice to browse."""
+input IndustrialHeatPumpsChoices {
+  technology: String
+  industry: String
+}
+
+"""Choose exact labels from fuelCombustion.classifications. Omit a choice to browse."""
+input FuelCombustionChoices {
+  activity: String
+  fuel: String
+}
+
+"""Choose exact labels from vehicleGasSupply.classifications. Omit a choice to browse."""
+input VehicleGasSupplyChoices {
+  form: String
+  fuel: String
+}
+
+"""Choose exact labels from sectorBalances.classifications. Omit a choice to browse."""
+input SectorBalancesChoices {
+  sector: String
+  item: String
+}
+
+"""Choose exact labels from fiscalAccounts.classifications. Omit a choice to browse."""
+input FiscalAccountsChoices {
+  subsector: String
+  statistic: String
+}
+
+"""Choose exact labels from functionalSpending.classifications. Omit a choice to browse."""
+input FunctionalSpendingChoices {
+  spending: String
+  government: String
+  function: String
+  statistic: String
+}
+
+"""Choose exact labels from publicCompanyDebt.classifications. Omit a choice to browse."""
+input PublicCompanyDebtChoices {
+  companyGroup: String
+  government: String
+}
+
+"""Choose exact labels from governmentEquity.classifications. Omit a choice to browse."""
+input GovernmentEquityChoices {
+  ownership: String
+  sector: String
+}
+
+"""Choose exact labels from governmentGuarantees.classifications. Omit a choice to browse."""
+input GovernmentGuaranteesChoices {
+  government: String
+  guarantee: String
+}
+
+"""Choose exact labels from protectionExpenditure.classifications. Omit a choice to browse."""
+input ProtectionExpenditureChoices {
+  category: String
+}
+
+"""Choose exact labels from protectionFinancing.classifications. Omit a choice to browse."""
+input ProtectionFinancingChoices {
+  contributor: String
+}
+
+"""Choose exact labels from benefitsByFunction.classifications. Omit a choice to browse."""
+input BenefitsByFunctionChoices {
+  benefit: String
+}
+
+"""Choose exact labels from outputByIndustry.classifications. Omit a choice to browse."""
+input OutputByIndustryChoices {
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from outputByProducer.classifications. Omit a choice to browse."""
+input OutputByProducerChoices {
+  component: String
+  statistic: String
+}
+
+"""Choose exact labels from valueAddedComponents.classifications. Omit a choice to browse."""
+input ValueAddedComponentsChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from labourInput.classifications. Omit a choice to browse."""
+input LabourInputChoices {
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from labourCostComponents.classifications. Omit a choice to browse."""
+input LabourCostComponentsChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from expenditureByTenure.classifications. Omit a choice to browse."""
+input ExpenditureByTenureChoices {
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from expenditureByAge.classifications. Omit a choice to browse."""
+input ExpenditureByAgeChoices {
+  tenure: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from expenditureByFamily.classifications. Omit a choice to browse."""
+input ExpenditureByFamilyChoices {
+  tenure: String
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from expenditureByDwelling.classifications. Omit a choice to browse."""
+input ExpenditureByDwellingChoices {
+  tenure: String
+  dwelling: String
+  statistic: String
+}
+
+"""Choose exact labels from expenditureByIncome.classifications. Omit a choice to browse."""
+input ExpenditureByIncomeChoices {
+  incomeGroup: String
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from housingBurden.classifications. Omit a choice to browse."""
+input HousingBurdenChoices {
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from equivalisedHousingIncome.classifications. Omit a choice to browse."""
+input EquivalisedHousingIncomeChoices {
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from individualFractiles.classifications. Omit a choice to browse."""
+input IndividualFractilesChoices {
+  income: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from householdFractiles.classifications. Omit a choice to browse."""
+input HouseholdFractilesChoices {
+  income: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from distributionIndicators.classifications. Omit a choice to browse."""
+input DistributionIndicatorsChoices {
+  income: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeByDecile.classifications. Omit a choice to browse."""
+input IncomeByDecileChoices {
+  component: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from netIncomeSources.classifications. Omit a choice to browse."""
+input NetIncomeSourcesChoices {
+  component: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from consumptionPerPerson.classifications. Omit a choice to browse."""
+input ConsumptionPerPersonChoices {
+  statistic: String
+}
+
+"""Choose exact labels from materialUsePerPerson.classifications. Omit a choice to browse."""
+input MaterialUsePerPersonChoices {
+  statistic: String
+}
+
+"""Choose exact labels from taxRevenueShare.classifications. Omit a choice to browse."""
+input TaxRevenueShareChoices {
+  statistic: String
+}
+
+"""Choose exact labels from hazardousProductUse.classifications. Omit a choice to browse."""
+input HazardousProductUseChoices {
+  industry: String
+  category: String
+}
+
+"""Choose exact labels from researchPersonnel.classifications. Omit a choice to browse."""
+input ResearchPersonnelChoices {
+  sector: String
+  sex: String
+  occupation: String
+  employment: String
+  statistic: String
+}
+
+"""Choose exact labels from internalPersonnel.classifications. Omit a choice to browse."""
+input InternalPersonnelChoices {
+  sector: String
+  occupation: String
+  statistic: String
+}
+
+"""Choose exact labels from universityResearchers.classifications. Omit a choice to browse."""
+input UniversityResearchersChoices {
+  statistic: String
+}
+
+"""Choose exact labels from businessDoctorates.classifications. Omit a choice to browse."""
+input BusinessDoctoratesChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from publicDoctorates.classifications. Omit a choice to browse."""
+input PublicDoctoratesChoices {
+  sector: String
+  sex: String
+}
+
+"""Choose exact labels from publicResearchers.classifications. Omit a choice to browse."""
+input PublicResearchersChoices {
+  sector: String
+  sex: String
+  occupation: String
+  field: String
+}
+
+"""Choose exact labels from researchFinancing.classifications. Omit a choice to browse."""
+input ResearchFinancingChoices {
+  sector: String
+  fundingSource: String
+}
+
+"""Choose exact labels from researchActivities.classifications. Omit a choice to browse."""
+input ResearchActivitiesChoices {
+  sector: String
+  researchType: String
+}
+
+"""Choose exact labels from researchCosts.classifications. Omit a choice to browse."""
+input ResearchCostsChoices {
+  sector: String
+  cost: String
+}
+
+"""Choose exact labels from industryResearchFunding.classifications. Omit a choice to browse."""
+input IndustryResearchFundingChoices {
+  industry: String
+  fundingSource: String
+  statistic: String
+}
+
+"""Choose exact labels from researchByCompanySize.classifications. Omit a choice to browse."""
+input ResearchByCompanySizeChoices {
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from industryResearchActivities.classifications. Omit a choice to browse."""
+input IndustryResearchActivitiesChoices {
+  industry: String
+  researchType: String
+  statistic: String
+}
+
+"""Choose exact labels from industryResearchCosts.classifications. Omit a choice to browse."""
+input IndustryResearchCostsChoices {
+  industry: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from outsourcedResearch.classifications. Omit a choice to browse."""
+input OutsourcedResearchChoices {
+  industry: String
+  recipient: String
+  statistic: String
+}
+
+"""Choose exact labels from publicResearchFunding.classifications. Omit a choice to browse."""
+input PublicResearchFundingChoices {
+  sector: String
+  fundingSource: String
+}
+
+"""Choose exact labels from publicResearchFields.classifications. Omit a choice to browse."""
+input PublicResearchFieldsChoices {
+  sector: String
+  field: String
+}
+
+"""Choose exact labels from researchObjectives.classifications. Omit a choice to browse."""
+input ResearchObjectivesChoices {
+  sector: String
+  objective: String
+}
+
+"""Choose exact labels from publicResearchActivities.classifications. Omit a choice to browse."""
+input PublicResearchActivitiesChoices {
+  sector: String
+  researchType: String
+}
+
+"""Choose exact labels from publicResearchCosts.classifications. Omit a choice to browse."""
+input PublicResearchCostsChoices {
+  sector: String
+  cost: String
+}
+
+type AgencyStaffing {
+  """Employees of the Swedish Police Authority across all occupations."""
+  policeEmployees: AnnualFact!
+  """Workforce of the Swedish Police Authority in full-time equivalents."""
+  policeFullTimeEquivalents: AnnualFact!
+  """Employees of the Swedish Tax Agency."""
+  taxEmployees: AnnualFact!
+  """Workforce of the Swedish Tax Agency in full-time equivalents."""
+  taxFullTimeEquivalents: AnnualFact!
+}
+
+type AirportPassengers {
+  """Passengers departing on all routes from Swedish airports."""
+  departures: AnnualFact!
+  """Passengers departing on domestic flights."""
+  domestic: AnnualFact!
+  """Passengers departing on international flights."""
+  international: AnnualFact!
+  """Reported seats on departing flights across all routes."""
+  seats: AnnualFact!
+}
+
+type TransitProximity {
+  """Percent of residents within 400 metres of a stop."""
+  residents: AnnualFact!
+  """Percent of dwellings within 400 metres of a stop."""
+  dwellings: AnnualFact!
+}
+
+type AnnualPrecipitation {
+  """Annual precipitation at Abisko Aut in millimetres."""
+  abisko: AnnualFact!
+  """Annual precipitation at Göteborg A in millimetres."""
+  gothenburg: AnnualFact!
+  """Annual precipitation at Stockholm-Observatoriekullen in millimetres."""
+  stockholm: AnnualFact!
+}
+
+type IndustrialBiofuels {
+  """Self-produced biofuels used in mining and manufacturing in gigawatt-hours."""
+  industry: AnnualFact!
+  """Self-produced biofuels used in pulp production in gigawatt-hours."""
+  pulp: AnnualFact!
+}
+
+type VehicleFuels {
+  """Compressed biogas for vehicles in thousands of normal cubic metres."""
+  compressed: AnnualFact!
+  """Liquefied biogas for vehicles in thousands of kilograms."""
+  liquefied: AnnualFact!
+}
+
+type SectorWealth {
+  """Net worth of the total economy in millions of SEK."""
+  netWorth: AnnualFact!
+  """Total assets of the economy in millions of SEK."""
+  assets: AnnualFact!
+  """Total liabilities of the economy in millions of SEK."""
+  liabilities: AnnualFact!
+  """Net worth of the household sector in millions of SEK."""
+  householdNetWorth: AnnualFact!
+}
+
+type FiscalBalance {
+  """Consolidated revenue in millions of SEK."""
+  revenue: AnnualFact!
+  """Consolidated expenditure in millions of SEK."""
+  expenditure: AnnualFact!
+  """Net lending in millions of SEK. Negative values indicate net borrowing."""
+  netLending: AnnualFact!
+}
+
+type PublicSpending {
+  """General government final consumption in millions of SEK."""
+  consumption: AnnualFact!
+  """General government gross fixed capital formation in millions of SEK."""
+  investment: AnnualFact!
+}
+
+type SocialBenefits {
+  """Expenditure on social benefits in millions of SEK."""
+  total: AnnualFact!
+  """Cash social benefits in millions of SEK."""
+  cash: AnnualFact!
+  """Social benefits in kind in millions of SEK."""
+  inKind: AnnualFact!
+}
+
+type ProductionInputs {
+  """Employment in thousands of people across the total economy."""
+  employment: AnnualFact!
+  """Hours worked across the total economy in units of ten thousand hours."""
+  hours: AnnualFact!
+  """Labour costs across the total economy in millions of SEK."""
+  labourCosts: AnnualFact!
+}
+
+type HouseholdCosts {
+  """Median annual housing cost across tenures in thousands of SEK."""
+  median: AnnualFact!
+  """Median share of disposable income spent on housing across tenures in percent."""
+  share: AnnualFact!
+  """Median share of disposable income spent on housing by renters in percent."""
+  renters: AnnualFact!
+}
+
+type IncomeInequality {
+  """Gini coefficient for equivalised disposable income including capital gains."""
+  gini: AnnualFact!
+  """Gini coefficient for equivalised disposable income excluding capital gains."""
+  withoutGains: AnnualFact!
+  """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
+  percentileRatio: AnnualFact!
+}
+
+type ResearchWorkforce {
+  """Reported internal R&D personnel in persons across all sectors."""
+  people: AnnualFact!
+  """Internal R&D work across all sectors in full-time equivalents."""
+  fullTimeEquivalents: AnnualFact!
+}
+
+type ResearchExpenditure {
+  """Total intramural R&D expenditure in millions of SEK."""
+  total: AnnualFact!
+  """Business expenditure on intramural R&D in millions of SEK."""
+  business: AnnualFact!
+  """Higher education expenditure on intramural R&D in millions of SEK."""
+  higherEducation: AnnualFact!
 }

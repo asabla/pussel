@@ -6,6 +6,7 @@ from collections import defaultdict
 from decimal import Decimal
 from urllib.parse import quote
 
+import annual_activity
 import annual_connectivity
 import annual_counts
 import annual_land
@@ -91,6 +92,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "CivicTech": annual_activity.staffing,
     "SwedishPolls": annual_counts.party_support,
     "Lansstyrelserna": annual_counts.county_cases,
     "Vardbetyg": annual_counts.patient_survey,
@@ -123,6 +125,7 @@ def project(key, plan, raw, source, cache=None):
         reader = {
             "Skatteverket": annual_public.assessments,
             "Digg": annual_programmes.procurement,
+            "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]
         cells = reader(cache, key, spec)
     elif provider == "Formas":

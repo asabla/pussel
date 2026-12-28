@@ -20,6 +20,21 @@ def run(query):
 
 
 cases = {
+    "publicAdministration.staffing": "policeEmployees policeFullTimeEquivalents taxEmployees taxFullTimeEquivalents",
+    "transport.passengerTraffic": "departures domestic international seats",
+    "transport.stopAccess": "residents dwellings",
+    "weather.rainfall": "abisko gothenburg stockholm",
+    "energy.biofuelUse": "industry pulp",
+    "energy.vehicleFuels": "compressed liquefied",
+    "nationalWealth.balance": "netWorth assets liabilities householdNetWorth",
+    "governmentAccounts.fiscalBalance": "revenue expenditure netLending",
+    "governmentAccounts.spending": "consumption investment",
+    "finance.socialBenefits": "total cash inKind",
+    "economy.production": "employment hours labourCosts",
+    "housing.householdCosts": "median share renters",
+    "householdEconomy.inequality": "gini withoutGains percentileRatio",
+    "researchAndDevelopment.workforce": "people fullTimeEquivalents",
+    "researchAndDevelopment.expenditure": "total business higherEducation",
     "publicOpinion.polling": "socialDemocrats socialDemocratReports moderates moderateReports liberals liberalReports centreParty centrePartyReports christianDemocrats christianDemocratReports leftParty leftPartyReports greenParty greenPartyReports swedenDemocrats swedenDemocratReports feministInitiative feministInitiativeReports",
     "personalAssistance.coverage": "recipients weeklyHours",
     "personalAssistance.firstAwards": "awards weeklyHours",
