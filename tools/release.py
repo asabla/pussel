@@ -18,6 +18,8 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    MYH="qdb-external-api.myh.se",
+    Avropa="www.avropa.se",
     MPA="docetp.mpa.se",
     Skolverket="api.skolverket.se",
     Riksarkivet="filer.riksarkivet.se",

@@ -39,6 +39,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Compare public sector pay
+
+Run [GovernmentPay](../../examples/GovernmentPay.graphql). In 2025, the median monthly salary across occupations was SEK 43,300 in central government, SEK 41,200 in regional government and SEK 35,700 in local government. The mix of occupations differs between sectors.
+
+To compare similar jobs, open `sweden.work.publicSalaryDistribution.classifications` and select an occupation. Keep the occupation, sex and statistic fixed while changing the sector. The example also shows how to distinguish systems managers from system administrators within central government. A missing cell has no published numeric value.
+
+## Count public framework agreements
+
+Run [PublicProcurement](../../examples/PublicProcurement.graphql). Searching for `ramavtal` finds the framework agreements concept. In the 2026 snapshot, conferences and meetings account for 1,337 distinct agreement numbers and 327 supplier organisations.
+
+To change the purchasing area, copy an area label from `sweden.publicAdministration.procurementRegister.classifications`. Use `All` to count each identifier once nationally. Adding area counts can double count an agreement or supplier. For spending questions, these counts provide no information about orders placed.
+
+## Find qualifications by level
+
+Run [QualificationLevels](../../examples/QualificationLevels.graphql). Of 2,265 active qualifications in the register, 1,936 are higher vocational qualifications at level 5. Try level 8 with all types. A zero in 2026 means the register contains no matches. The missing 2025 value means this release has no snapshot for that year.
+
+## Align settlement and housing data
+
+Run [SettlementPatterns](../../examples/SettlementPatterns.graphql) and inspect `commonYears`. For 2023–2025 the household, building and urban population series share 2023 and 2025. Leave the 2024 gap in the urban survey blank. For a separate land comparison, divide the accessible green space by total green space in the same year. In 2020, 267,372 of 428,370 hectares were publicly accessible, about 62%.
+
 ## Count medicine shortage notices
 
 Run [MedicineSupply](../../examples/MedicineSupply.graphql). The Swedish term `läkemedelsbrist` finds the supply disruption concept. In 2024 there were 2,443 new shortage notices, including 600 for nervous system medicines. The 76 cessation notices describe a separate event.

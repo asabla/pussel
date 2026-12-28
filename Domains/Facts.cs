@@ -369,6 +369,24 @@ public sealed partial class Discovery
         BindRegulatedSales();
         BindDrinkingAndGambling();
         BindTickBorneFacts();
+        BindProcurementCoverageFacts();
+        BindAdultSkills();
+        BindAdaptedEducationAndGraduation();
+        BindAdultSpendingFacts();
+        BindAgeAndMovement();
+        BindHousingAndConstruction();
+        BindParentAndYouthServices();
+        BindRefugeeReception();
+        BindEmploymentAndPay();
+        BindLandAndBuildings();
+        BindCareUserCostFacts();
+        BindDisabilitySupport();
+        BindSocialWork();
+        BindCultureBudgetFacts();
+        BindAssistanceHouseholds();
+        BindBeerOutletFacts();
+        BindPupilAlcoholFacts();
+        BindTobaccoAndAlcohol();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1989,6 +2007,178 @@ public sealed partial class Discovery
         Map("TickBorneFacts.breakthrough", "health.tbeBreakthrough", "cases");
         Map("TickBorneFacts.other", "health.tbeWithoutBreakthrough", "cases");
         Map("TickBorneFacts.unknown", "health.tbeUnknownStatus", "cases");
+    }
+
+    private void BindProcurementCoverageFacts()
+    {
+        Map("ProcurementCoverageFacts.agreements", "publicAdministration.validFrameworkAgreements", "agreements");
+        Map("ProcurementCoverageFacts.suppliers", "publicAdministration.frameworkSuppliers", "organisations");
+    }
+
+    private void BindAdultSkills()
+    {
+        Map("QualificationStatusFacts.active", "adultEducation.activeQualifications", "qualifications");
+        Map("QualificationStatusFacts.expired", "adultEducation.expiredQualifications", "qualifications");
+
+        Map("LanguageStudyFacts.students", "adultEducation.swedishLanguageStudents", "students");
+        Map("LanguageStudyFacts.passed", "adultEducation.languageCourseProgress", "%");
+
+        Map("AdultEnrolmentFacts.basic", "adultEducation.basicAdultStudents", "students");
+        Map("AdultEnrolmentFacts.secondary", "adultEducation.secondaryAdultStudents", "students");
+
+        Map("VocationalTrackFacts.care", "adultEducation.adultCareStudents", "students");
+        Map("VocationalTrackFacts.construction", "adultEducation.adultConstructionStudents", "students");
+    }
+
+    private void BindAdaptedEducationAndGraduation()
+    {
+        Map("GraduateFollowUpFacts.vocational", "education.vocationalGraduateEmployment", "%");
+        Map("GraduateFollowUpFacts.preparatory", "education.preparatoryGraduateEmployment", "%");
+
+        Map("AdaptedStudentFacts.compulsory", "education.adaptedCompulsoryPupils", "pupils");
+        Map("AdaptedStudentFacts.secondary", "education.adaptedSecondaryPupils", "pupils");
+    }
+
+    private void BindAdultSpendingFacts()
+    {
+        Map("AdultSpendingFacts.basic", "educationFinance.basicAdultCost", "SEK per full-time student");
+        Map("AdultSpendingFacts.secondary", "educationFinance.secondaryAdultCost", "SEK per full-time student");
+    }
+
+    private void BindAgeAndMovement()
+    {
+        Map("AgeingPopulationFacts.seventy", "demography.residentsFromSeventy", "%");
+        Map("AgeingPopulationFacts.eightyFive", "demography.residentsFromEightyFive", "%");
+
+        Map("MigrationByAgeFacts.inward", "demography.workingAgeArrivals", "persons");
+        Map("MigrationByAgeFacts.outward", "demography.workingAgeDepartures", "persons");
+    }
+
+    private void BindHousingAndConstruction()
+    {
+        Map("HouseholdCountFacts.total", "housing.allHouseholdCount", "households");
+        Map("HouseholdCountFacts.singleAdult", "housing.singleAdultHouseholds", "households");
+
+        Map("ResidentialBuildingFacts.total", "housing.residentialBuildingCount", "buildings");
+        Map("ResidentialBuildingFacts.detached", "housing.detachedBuildingCount", "buildings");
+
+        Map("ProjectScaleFacts.small", "housing.smallBuildingProjects", "projects");
+        Map("ProjectScaleFacts.large", "housing.largeBuildingProjects", "projects");
+
+        Map("NewRentFacts.twoRooms", "housing.newTwoRoomRent", "SEK per dwelling per month");
+        Map("NewRentFacts.threeRooms", "housing.newThreeRoomRent", "SEK per dwelling per month");
+    }
+
+    private void BindParentAndYouthServices()
+    {
+        Map("ParentCircumstanceFacts.education", "childhood.parentsCompulsoryEducation", "%");
+        Map("ParentCircumstanceFacts.unemployment", "childhood.parentsLongTermUnemployed", "%");
+
+        Map("YouthWelfareAccountFacts.revenue", "childhood.youthWelfareRevenue", "SEK per resident");
+        Map("YouthWelfareAccountFacts.netCost", "childhood.youthWelfareNetCost", "SEK per resident");
+    }
+
+    private void BindRefugeeReception()
+    {
+        Map("AsylumAgeFacts.children", "migration.asylumChildren", "persons");
+        Map("AsylumAgeFacts.adults", "migration.asylumAdults", "persons");
+
+        Map("RefugeeArrivalFacts.received", "migration.refugeesReceived", "persons");
+        Map("RefugeeArrivalFacts.assigned", "migration.unaccompaniedChildren", "persons");
+    }
+
+    private void BindEmploymentAndPay()
+    {
+        Map("EmploymentByOriginFacts.domestic", "work.domesticBornEmployment", "%");
+        Map("EmploymentByOriginFacts.foreignBorn", "work.foreignBornEmployment", "%");
+
+        Map("PensionerShareFacts.sixty", "work.pensionersFromSixty", "%");
+        Map("PensionerShareFacts.sixtyFive", "work.pensionersFromSixtyFive", "%");
+
+        Map("GovernmentPayFacts.central", "work.centralMedianSalary", "SEK/month");
+        Map("GovernmentPayFacts.regional", "work.regionalMedianSalary", "SEK/month");
+        Map("GovernmentPayFacts.local", "work.localMedianSalary", "SEK/month");
+    }
+
+    private void BindLandAndBuildings()
+    {
+        Map("UrbanPopulationFacts.localities", "landUse.urbanLocalities", "localities");
+        Map("UrbanPopulationFacts.share", "landUse.urbanPopulationShare", "%");
+
+        Map("LandAreaFacts.agricultural", "landUse.agriculturalLandArea", "hectares");
+        Map("LandAreaFacts.forest", "landUse.forestLandExtent", "hectares");
+
+        Map("UrbanGreenSpaceFacts.total", "landUse.urbanGreenArea", "hectares");
+        Map("UrbanGreenSpaceFacts.accessible", "landUse.publicGreenArea", "hectares");
+
+        Map("BuildingTotalFacts.buildings", "landUse.buildingCount", "buildings");
+        Map("BuildingTotalFacts.groundArea", "landUse.buildingGroundArea", "thousand square metres");
+
+        Map("IslandPopulationFacts.inhabited", "landUse.inhabitedIslands", "islands");
+        Map("IslandPopulationFacts.residents", "landUse.islandResidents", "persons");
+    }
+
+    private void BindCareUserCostFacts()
+    {
+        Map("CareUserCostFacts.homeHelp", "elderCare.homeHelpCostPerUser", "SEK per recipient");
+        Map("CareUserCostFacts.housing", "elderCare.specialHousingCostPerUser", "SEK per recipient");
+    }
+
+    private void BindDisabilitySupport()
+    {
+        Map("DisabilityAccountFacts.cost", "disabilitySupport.disabilityServiceCost", "SEK per resident");
+        Map("DisabilityAccountFacts.netCost", "disabilitySupport.disabilityServiceNetCost", "SEK per resident");
+
+        Map("ParticipatingServiceFacts.housing", "disabilitySupport.supportHousingUnits", "units");
+        Map("ParticipatingServiceFacts.dayActivities", "disabilitySupport.supportDayUnits", "units");
+
+        Map("AssistantStaffingFacts.staff", "disabilitySupport.personalAssistantStaff", "persons");
+        Map("AssistantStaffingFacts.equivalents", "disabilitySupport.personalAssistantEquivalents", "full-time equivalents");
+    }
+
+    private void BindSocialWork()
+    {
+        Map("FamilyServiceFinanceFacts.cost", "socialWork.familyServiceCost", "SEK per resident");
+        Map("FamilyServiceFinanceFacts.revenue", "socialWork.familyServiceRevenue", "SEK per resident");
+
+        Map("SocialStaffingFacts.staff", "socialWork.socialWorkerStaff", "persons");
+        Map("SocialStaffingFacts.equivalents", "socialWork.socialWorkerEquivalents", "full-time equivalents");
+    }
+
+    private void BindCultureBudgetFacts()
+    {
+        Map("CultureBudgetFacts.culture", "culture.cultureBudgetShare", "%");
+        Map("CultureBudgetFacts.recreation", "culture.recreationBudgetShare", "%");
+    }
+
+    private void BindAssistanceHouseholds()
+    {
+        Map("BenefitFamilyFacts.total", "socialAssistance.assistanceHouseholdCount", "households");
+        Map("BenefitFamilyFacts.couplesWithChildren", "socialAssistance.recipientCouplesWithChildren", "households");
+
+        Map("BenefitCostFacts.cost", "socialAssistance.workingAgeAssistanceCost", "SEK per resident aged 18–64");
+        Map("BenefitCostFacts.netCost", "socialAssistance.workingAgeAssistanceNetCost", "SEK per resident aged 18–64");
+    }
+
+    private void BindBeerOutletFacts()
+    {
+        Map("BeerOutletFacts.retail", "consumerProducts.beerRetailOutlets", "outlets");
+        Map("BeerOutletFacts.serving", "consumerProducts.beerServingOutlets", "outlets");
+    }
+
+    private void BindPupilAlcoholFacts()
+    {
+        Map("PupilAlcoholFacts.gradeNine", "schoolLife.gradeNineDrinking", "%");
+        Map("PupilAlcoholFacts.secondary", "schoolLife.secondaryDrinking", "%");
+    }
+
+    private void BindTobaccoAndAlcohol()
+    {
+        Map("TobaccoHabitFacts.smoking", "livingHabits.dailySmokingSurvey", "%");
+        Map("TobaccoHabitFacts.snus", "livingHabits.dailySnusSurvey", "%");
+
+        Map("DrinkingRiskFacts.women", "livingHabits.drinkingRiskWomen", "%");
+        Map("DrinkingRiskFacts.men", "livingHabits.drinkingRiskMen", "%");
     }
 
     private void BindEcosystems()

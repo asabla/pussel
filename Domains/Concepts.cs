@@ -21,6 +21,11 @@ public sealed partial class Discovery
     private readonly Dictionary<string, StatisticalSeries> shortcuts = [];
     private readonly Dictionary<string, Dictionary<string, Measure>> subjectViews = [];
 
+    internal int ModelLinkCount
+    {
+        get; private set;
+    }
+
     private void BuildModel()
     {
         var definitions = JsonSerializer.Deserialize<Definition[]>(File.ReadAllText(
@@ -28,6 +33,7 @@ public sealed partial class Discovery
 
         IndexMeasures();
         BindConcepts(definitions);
+        ModelLinkCount = concepts.Values.Sum(c => c.Related.Length + c.Measures.Length);
         BuildSubjectViews();
         BindFacts();
     }

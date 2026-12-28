@@ -101,12 +101,22 @@ public record IndicatorFilter(string? Search, string? Topic, string? Publisher, 
 
 public sealed class NationalBudget
 {
-    // A public graph can contain cycles. Bound collection expansion even at shallow query depths.
+    // Allow one complete concept map, the subject list and one page of portal links.
+    // Repeated visits through cycles still count against the same request.
+    private static int TraversalLimit
+    {
+        get
+        {
+            var model = National.Current.Value.Discovery;
+            return Math.Max(3000, model.ModelLinkCount + model.Topics.Length + 100);
+        }
+    }
+
     private int related;
 
     public T[] Traverse<T>(T[] items)
     {
-        if (Interlocked.Add(ref related, items.Length) > 3000)
+        if (Interlocked.Add(ref related, items.Length) > TraversalLimit)
         {
             throw Errors.Field("PAGE_BUDGET_EXCEEDED", "Narrow the subjects or relationships in this query.");
         }
@@ -183,7 +193,7 @@ public sealed class National
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "national.json.gz"));
         revision = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (revision != "d2ea3a37ea506e80e879318135dbddfbac04fe6636164c2ba5e5a72e91d07993")
+        if (revision != "b91a00c55f6e2d79a4900c0e707bb0bdb18e0c7d54ed45435077d76cd3ddc560")
         {
             throw new InvalidDataException("Unreviewed national snapshot.");
         }

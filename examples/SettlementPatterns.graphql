@@ -1,0 +1,28 @@
+# Settlement boundaries can change. Publicly accessible green space is part of the total.
+query SettlementPatterns {
+  sweden {
+    landUse {
+      urbanPopulation(year: 2025) {
+        localities { value unit }
+        share { value unit }
+      }
+      greenSpace(year: 2020) {
+        accessible { value unit }
+        total { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: BUILDING_COUNT }
+        { named: ALL_HOUSEHOLD_COUNT }
+        { named: URBAN_POPULATION_SHARE }
+      ]
+    ) {
+      commonYears
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

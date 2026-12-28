@@ -10,6 +10,8 @@ from math import isfinite
 from statistics import median
 from urllib.parse import quote
 
+import annual_registers
+
 RIDE_COLUMNS = [
     "Län",
     "Kommun",
@@ -330,13 +332,40 @@ def school_units(key, raw, captured):
             yield reading(key, choices, captured, "school units", counts[status])
 
 
+def listing_link(provider, url, linked):
+    # The portal lists the download page or the paged endpoint.
+    distributions = {
+        "Avropa": (
+            "https://www.avropa.se/psidata/",
+            "https://www.avropa.se/giltigaramavtal/csv",
+        ),
+        "MYH": (
+            "https://qdb-external-api.myh.se/api/v1/Kvalifikationer",
+            "https://qdb-external-api.myh.se/api/v1/Kvalifikationer?limit=10000",
+        ),
+    }
+    landing, download = distributions[provider]
+    return landing in linked and url == download
+
+
+def public_listings(key, raw, captured):
+    if key == "Avropa-agreements":
+        rows = annual_registers.agreements(raw, captured)
+    else:
+        rows = annual_registers.qualifications(raw)
+    for choices, unit, count in rows:
+        yield reading(key, choices, captured, unit, count)
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
     if key == "Boverket-winter":
         source["licence"] = "CC BY 4.0"
         return design_temperatures(key, raw, captured)
-    source["licence"] = "CC BY 4.0" if source["provider"] == "Snusjakten" else "CC0 1.0"
+    source["licence"] = (
+        "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
+    )
     if key == "Riksarkivet-biographies":
         return biographies(key, raw)
     if source["provider"] == "JobTech":
@@ -344,6 +373,8 @@ def snapshot(key, raw, source, captured):
     if key == "CivicTech-aircraft":
         return aircraft(key, raw, captured)
     readers = {
+        "MYH": public_listings,
+        "Avropa": public_listings,
         "Skolverket": school_units,
         "Skjutsgruppen": rides,
         "Snusjakten": pouches,

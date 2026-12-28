@@ -827,10 +827,55 @@ def check_school_units(raw, series, captured):
     return len(series)
 
 
-def check_register(raw, series, provider, captured):
-    if provider == "Skolverket":
-        return check_school_units(raw, series, captured)
+def check_agreements(raw, series, captured):
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig").split("\n", 1)[1]))
+    contracts = list(rows)
+    areas = {item["Ramavtalsområde"].strip() for item in contracts}
+    assert len(series) == 2 * (1 + len(areas))
+    for row in series:
+        area, statistic = (axis["label"] for axis in row["axes"])
+        subset = [
+            r
+            for r in contracts
+            if area == "All" or r["Ramavtalsområde"].strip() == area
+        ]
+        field, unit = {
+            "Agreement numbers": ("Avtalsnummer", "agreements"),
+            "Supplier organisations": ("Organisationsnummer", "organisations"),
+        }[statistic]
+        assert row["unit"] == unit
+        assert all(r["Giltig från"] <= captured <= r["Giltig till"] for r in subset)
+        count = len({r[field].strip() for r in subset})
+        assert row["points"] == [dict(year=int(captured[:4]), value=count)]
+    return len(series)
 
+
+def check_qualifications(raw, series, captured):
+    data = json.loads(raw)
+    qualifications = data["kvalifikationer"]
+    assert len({q["id"] for q in qualifications}) == data["total_items"]
+    for row in series:
+        status, level, kind = (axis["label"] for axis in row["axes"])
+        matches = {
+            item["id"]
+            for item in qualifications
+            if status in ("All", item["status"])
+            and level in ("All", str(item["niva_seqf"]))
+            and kind in ("All", item["kvalifikationstyp_namn"])
+        }
+        assert row["unit"] == "qualifications"
+        assert row["points"] == [dict(year=int(captured[:4]), value=len(matches))]
+    return len(series)
+
+
+def check_register(raw, series, provider, captured):
+    audits = {
+        "Avropa": check_agreements,
+        "MYH": check_qualifications,
+        "Skolverket": check_school_units,
+    }
+    if provider in audits:
+        return audits[provider](raw, series, captured)
     if provider == "Riksarkivet":
         return check_biographies(raw, series)
 

@@ -84,6 +84,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "MYH",
     "MPA",
     "Snusjakten",
     "FK",

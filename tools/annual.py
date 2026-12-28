@@ -565,7 +565,12 @@ def verify_layout(key, plan, source, records):
         linked = {
             u for d in record["distributions"] for u in d["accessUrls"] + d["downloads"]
         }
-        if plan["provider"] == "PTS":
+        if plan["provider"] in ("Avropa", "MYH"):
+            require(
+                registers.listing_link(plan["provider"], source["url"], linked),
+                key + " unlinked register",
+            )
+        elif plan["provider"] == "PTS":
             require(
                 annual_connectivity.workbook_link(source["url"], linked),
                 key + " unlinked workbook",

@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 425 additional portal datasets. The 2026 observations describe snapshots of school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 396 additional portal datasets. The 2026 observations describe snapshots of framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 714 | 585,675 | 4,017,209 |
-| Kolada, national indicators | 1,685 | 2,969 | 34,317 |
+| SCB PxWeb v2 | 749 | 601,619 | 4,182,279 |
+| Kolada, national indicators | 2,006 | 3,530 | 41,734 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 985 | 305,169 | 1,193,547 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,023 | 313,030 | 1,229,288 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -42,9 +42,34 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
 | Skolverket, national school register | 1 | 44 | 44 |
 | Läkemedelsverket, medicine supply notices | 1 | 32 | 160 |
-| **Total** | **3,814** | **995,755** | **6,614,962** |
+| Kammarkollegiet, Avropa framework agreements | 1 | 102 | 102 |
+| Myndigheten för yrkeshögskolan, qualifications | 1 | 108 | 108 |
+| **Total** | **4,210** | **1,020,331** | **6,823,400** |
 
-The 80 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,814 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,752 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 83 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 4,210 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 4,148 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Procurement, qualifications, land use, work and social services
+
+This expansion adds 127 measures under 37 concepts in 18 subjects. New subjects cover land use and settlements, disability support and social work. Framework agreements and qualifications belong to the existing public administration and adult education subjects.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Statistics Sweden | 35 | 15,944 | 165,070 |
+| Kolada | 321 | 561 | 7,417 |
+| Folkhälsomyndigheten | 38 | 7,861 | 35,741 |
+| Kammarkollegiet | 1 | 102 | 102 |
+| Myndigheten för yrkeshögskolan | 1 | 108 | 108 |
+| **Total** | **396** | **24,576** | **208,438** |
+
+**Framework agreements.** Kammarkollegiet publishes [valid framework agreements](https://www.avropa.se/psidata/) under CC0 1.0. The [CSV](https://www.avropa.se/giltigaramavtal/csv) for 28 December 2026 contains 4,493 rows across 50 purchasing areas. Pussel counts distinct agreement numbers and distinct supplier organisation numbers within each area and across the full register. Identifiers can appear in more than one area. The release contains aggregate counts only.
+
+**Qualifications.** Myndigheten för yrkeshögskolan publishes the [Swedish qualifications register](https://qdb-external-api.myh.se/api/v1/Kvalifikationer) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel groups the 4,691 published records on 28 December 2026 by status, type and level in the Swedish qualifications framework (SeQF). The importer verifies that the response is complete and reconciles each breakdown with the published totals. The counts cover qualifications, including expired entries. They cannot establish how many people qualified.
+
+**Pay, land and housing.** Statistics Sweden (CC0 1.0) distributes National Mediation Office pay statistics. In TAB4167 the English occupation labels for 2515 and 3513 coincide. The [Swedish definitions](https://statistikdatabasen.scb.se/api/v2/tables/TAB4167/metadata?lang=sv) distinguish *systemförvaltare m.fl.* from *systemadministratörer*. The public selections retain both occupations. Settlement boundaries can change between surveys. Urban green space includes the publicly accessible area. Shoreline buildings lie within 100 metres of water.
+
+**Education and services.** Kolada (CC BY 4.0) supplies published national indicators for labour market participation, migration, education, culture, household composition, social work, disability services and elder care. Staff counts and full-time equivalents differ. Cost per resident, per resident in a given age group and per recipient have different denominators. For school outcomes, use the follow-up year and the stated programme and operator.
+
+**Health surveys.** Folkhälsomyndigheten (CC0 1.0) provides tobacco, alcohol and other substance use surveys, along with outlet counts. Check the survey population, response, age range and confidence limits. Financial circumstances can overlap. Pupil purchase questions refer to specific groups of respondents, such as pupils who smoke.
 
 ## Medicine supply, childcare, arts education and public services
 

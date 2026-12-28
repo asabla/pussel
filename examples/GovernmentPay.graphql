@@ -1,0 +1,29 @@
+# Compare all occupations in three sectors, then two occupations in the same sector.
+query GovernmentPay {
+  sweden {
+    work {
+      governmentPay(year: 2025) {
+        central { value unit }
+        regional { value unit }
+        local { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { work: { publicSalaryDistribution: {
+          sector: "Central government", occupation: "Systems managers and related professionals",
+          sex: "All", statistic: "Median salary"
+        } } }
+        { work: { publicSalaryDistribution: {
+          sector: "Central government", occupation: "System administrators",
+          sex: "All", statistic: "Median salary"
+        } } }
+      ]
+    ) {
+      columns { series { selector unit } }
+      rows { year readings { value status } }
+    }
+  }
+}

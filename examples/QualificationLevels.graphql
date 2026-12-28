@@ -1,0 +1,29 @@
+# These are published qualifications, regardless of how many people obtained them.
+query QualificationLevels {
+  discover(search: "kvalifikationer", topic: "adultEducation") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      qualificationStatus(year: 2026) {
+        active { value unit source { publisher licence } }
+        expired { value }
+      }
+    }
+    compare(
+      fromYear: 2025
+      toYear: 2026
+      series: [
+        { named: ACTIVE_QUALIFICATIONS }
+        { adultEducation: { qualificationRecords: {
+          status: "Active", level: "5", type: "Higher vocational education"
+        } } }
+        { adultEducation: { qualificationRecords: {
+          status: "Active", level: "8", type: "All"
+        } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

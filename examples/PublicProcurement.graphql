@@ -1,0 +1,30 @@
+# The national total counts an agreement once across purchasing areas.
+query PublicProcurement {
+  discover(search: "ramavtal") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    publicAdministration {
+      procurementCoverage(year: 2026) {
+        agreements { value unit source { publisher licence } }
+        suppliers { value unit }
+      }
+      previous: procurementCoverage(year: 2025) { agreements { status } }
+    }
+    compare(
+      fromYear: 2026
+      toYear: 2026
+      series: [
+        { named: VALID_FRAMEWORK_AGREEMENTS }
+        { publicAdministration: { procurementRegister: {
+          area: "Conferences and meetings", statistic: "Agreement numbers"
+        } } }
+        { publicAdministration: { procurementRegister: {
+          area: "Conferences and meetings", statistic: "Supplier organisations"
+        } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

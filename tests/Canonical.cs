@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using HotChocolate;
 using HotChocolate.Language;
 using Microsoft.AspNetCore.TestHost;
 using Pussel.Domains;
@@ -55,6 +56,23 @@ public sealed partial class Pilot
     }
 
     [Fact]
+    public void DiscoveryAllowsOneMapAndBoundsRepeatedExpansion()
+    {
+        var discovery = National.Current.Value.Discovery;
+        var budget = new NationalBudget();
+        budget.Traverse(discovery.Topics);
+        foreach (var concept in discovery.Concepts(null, null))
+        {
+            budget.Traverse(concept.Measures);
+            budget.Traverse(concept.Related);
+        }
+
+        budget.Traverse(new int[100]);
+        var failure = Assert.Throws<GraphQLException>(() => budget.Traverse(discovery.Topics));
+        Assert.Equal("PAGE_BUDGET_EXCEEDED", Assert.Single(failure.Errors).Code);
+    }
+
+    [Fact]
     public async Task DiscoveryFollowsEveryShortcutAndCanonicalRelationship()
     {
         await using var app = Graph.Build([], store, b => b.UseTestServer());
@@ -73,12 +91,12 @@ public sealed partial class Pilot
            sweden{concepts{key paths related{key} measures{path}}}
            portal(hasData:true,first:5){edges{node{concepts{key}}}}}
           """);
-        Assert.Null(cross["errors"]);
+        Assert.True(cross["errors"] is null, cross["errors"]?.ToJsonString());
         Assert.Contains("sweden.transport.renewableShare", cross["data"]!["discover"]!.ToString());
 
         var concepts = cross["data"]!["sweden"]!["concepts"]!.AsArray();
-        Assert.Equal(324, concepts.Count);
-        Assert.Equal(1356, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
+        Assert.Equal(342, concepts.Count);
+        Assert.Equal(1483, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
         Assert.All(cross["data"]!["portal"]!["edges"]!.AsArray(), e => Assert.NotEmpty(e!["node"]!["concepts"]!.AsArray()));
 
         var sdl = Utf8GraphQLParser.Parse(await client.GetStringAsync("/graphql?sdl"));
