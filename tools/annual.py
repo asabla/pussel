@@ -115,6 +115,15 @@ def academic_year(label):
 
 def period_end(period, code, label):
     # Represent each wave only once. The publisher's period remains in the source notes.
+    if period == "gamblingSurvey":
+        if code == label == "2008-2009":
+            return 2009
+        require(
+            code == label and re.fullmatch(r"[0-9]{4}", code),
+            "Unexpected gambling survey wave",
+        )
+        return int(code)
+
     if period == "julyToJune":
         require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid season")
         start, end = code.split("-")
@@ -130,6 +139,9 @@ def period_end(period, code, label):
         end = int(code[:4]) + 1
         require(end % 100 == int(code[-2:]), "Nonconsecutive academic year")
         return end
+
+    if period == "academicCohort":
+        return academic_year(label)
 
     if period == "crop":
         require(re.fullmatch(r"[0-9]{4}/[0-9]{4}", code), "Invalid crop year")

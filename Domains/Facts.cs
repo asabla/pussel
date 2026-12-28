@@ -351,6 +351,24 @@ public sealed partial class Discovery
         BindPoliticalParticipationFacts();
         BindJobConditionsFacts();
         BindSafetySurveyFacts();
+        BindMedicineSupply();
+        BindDentalServices();
+        BindChildcare();
+        BindYouthPlacementFacts();
+        BindParticipationInElections();
+        BindUtilityInvestmentFacts();
+        BindVisitorPressureFacts();
+        BindTurnoverScaleFacts();
+        BindEnergyUse();
+        BindCulturalLandscapeFacts();
+        BindArtsProgrammes();
+        BindYouthActivityFacts();
+        BindBusinessRobotFacts();
+        BindSpecialistServices();
+        BindPrimarySpendingFacts();
+        BindRegulatedSales();
+        BindDrinkingAndGambling();
+        BindTickBorneFacts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -1825,6 +1843,152 @@ public sealed partial class Discovery
     {
         Map("SafetySurveyFacts.exposure", "publicSafety.surveyThreatsOrViolence", "%");
         Map("SafetySurveyFacts.stayedIn", "publicSafety.surveyStayedIn", "%");
+    }
+
+    private void BindMedicineSupply()
+    {
+        Map("MedicineSupplyFacts.shortages", "medicineSupply.medicineShortages", "notices");
+        Map("MedicineSupplyFacts.cessations", "medicineSupply.medicineCessations", "notices");
+
+        Map("DentalPrescribingFacts.antibacterials", "medicineSupply.dentalAntibacterials", "prescriptions per 1,000 residents");
+        Map("DentalPrescribingFacts.penicillinV", "medicineSupply.dentalPenicillin", "prescriptions per 1,000 residents");
+    }
+
+    private void BindDentalServices()
+    {
+        Map("DentalVisitFacts.visits", "dentalCare.visitsPerAdult", "visits per adult");
+        Map("DentalVisitFacts.examined", "dentalCare.adultsExamined", "%");
+
+        Map("ChildDentalFacts.ageThree", "dentalCare.cariesFreeAtThree", "%");
+        Map("ChildDentalFacts.ageSix", "dentalCare.cariesFreeAtSix", "%");
+        Map("ChildDentalFacts.ageTwelve", "dentalCare.cariesFreeAtTwelve", "%");
+    }
+
+    private void BindChildcare()
+    {
+        Map("PreschoolEnrolmentFacts.children", "childcare.enrolledPreschoolChildren", "children");
+        Map("PreschoolEnrolmentFacts.groupSize", "childcare.childrenPerPreschoolGroup", "children per group");
+
+        Map("AfterSchoolFacts.younger", "childcare.afterSchoolSixToNine", "%");
+        Map("AfterSchoolFacts.older", "childcare.afterSchoolTenToTwelve", "%");
+
+        Map("EnrolledChildCostFacts.preschool", "childcare.preschoolCostPerChild", "SEK per enrolled child");
+        Map("EnrolledChildCostFacts.afterSchool", "childcare.afterSchoolCostPerChild", "SEK per enrolled child");
+    }
+
+    private void BindYouthPlacementFacts()
+    {
+        Map("YouthPlacementFacts.foster", "childhood.fosterPlacements", "persons");
+        Map("YouthPlacementFacts.residential", "childhood.residentialPlacements", "persons");
+    }
+
+    private void BindParticipationInElections()
+    {
+        Map("TurnoutReferenceFacts.parliament", "elections.latestParliamentTurnout", "%");
+        Map("TurnoutReferenceFacts.europe", "elections.latestEuropeanTurnout", "%");
+
+        Map("CouncilMemberFacts.municipal", "elections.womenOnMunicipalCouncils", "%");
+        Map("CouncilMemberFacts.regional", "elections.womenOnRegionalCouncils", "%");
+    }
+
+    private void BindUtilityInvestmentFacts()
+    {
+        Map("UtilityInvestmentFacts.water", "publicAdministration.waterInvestment", "SEK per resident");
+        Map("UtilityInvestmentFacts.waste", "publicAdministration.wasteInvestment", "SEK per resident");
+    }
+
+    private void BindVisitorPressureFacts()
+    {
+        Map("VisitorPressureFacts.nights", "tourism.guestNightsPerResident", "per resident");
+        Map("VisitorPressureFacts.arrivals", "tourism.arrivalsPerResident", "per resident");
+    }
+
+    private void BindTurnoverScaleFacts()
+    {
+        Map("TurnoverScaleFacts.total", "business.totalBusinessTurnover", "SEK million");
+        Map("TurnoverScaleFacts.perResident", "business.turnoverPerResident", "SEK thousand per resident");
+    }
+
+    private void BindEnergyUse()
+    {
+        Map("RenewableCapacityFacts.solar", "energy.installedSolarCapacity", "MW");
+        Map("RenewableCapacityFacts.wind", "energy.installedWindCapacity", "MW");
+
+        Map("FinalEnergyFacts.total", "energy.totalFinalEnergy", "MWh");
+        Map("FinalEnergyFacts.transport", "energy.transportFinalEnergy", "MWh");
+    }
+
+    private void BindCulturalLandscapeFacts()
+    {
+        Map("CulturalLandscapeFacts.reserves", "nature.designatedCulturalReserves", "reserves");
+        Map("CulturalLandscapeFacts.area", "nature.culturalReserveArea", "hectares");
+    }
+
+    private void BindArtsProgrammes()
+    {
+        Map("ArtsStudentFacts.students", "artsEducation.artsStudentsEnrolled", "persons");
+        Map("ArtsStudentFacts.completions", "artsEducation.artsCompletions", "persons");
+
+        Map("ArtsProgressionFacts.oneYear", "artsEducation.artsEntryWithinOneYear", "persons");
+        Map("ArtsProgressionFacts.threeYears", "artsEducation.artsEntryWithinThreeYears", "persons");
+    }
+
+    private void BindYouthActivityFacts()
+    {
+        Map("YouthActivityFacts.cinema", "culture.teenCinemaAttendance", "%");
+        Map("YouthActivityFacts.margin", "culture.teenCinemaMargin", "percentage points");
+    }
+
+    private void BindBusinessRobotFacts()
+    {
+        Map("BusinessRobotFacts.industrial", "digital.industrialRobotUse", "%");
+        Map("BusinessRobotFacts.service", "digital.serviceRobotUse", "%");
+    }
+
+    private void BindSpecialistServices()
+    {
+        Map("ClinicalStaffingFacts.contracted", "hospitalCare.contractedFullTime", "%");
+        Map("ClinicalStaffingFacts.worked", "hospitalCare.workedFullTime", "%");
+
+        Map("SpecialistSpendingFacts.somatic", "hospitalCare.somaticNetCosts", "SEK per resident");
+        Map("SpecialistSpendingFacts.psychiatric", "hospitalCare.psychiatricNetCosts", "SEK per resident");
+
+        Map("SpecialistAdmissionFacts.somatic", "hospitalCare.somaticAdmissions", "admissions per 100,000 residents");
+        Map("SpecialistAdmissionFacts.psychiatric", "hospitalCare.psychiatricAdmissions", "admissions per 100,000 residents");
+
+        Map("JointReplacementFacts.knee", "hospitalCare.kneeReplacementStay", "days");
+        Map("JointReplacementFacts.hip", "hospitalCare.hipReplacementStay", "days");
+    }
+
+    private void BindPrimarySpendingFacts()
+    {
+        Map("PrimarySpendingFacts.total", "primaryCare.primaryCareNetCosts", "SEK per resident");
+        Map("PrimarySpendingFacts.generalPractice", "primaryCare.generalPracticeCosts", "SEK per resident");
+    }
+
+    private void BindRegulatedSales()
+    {
+        Map("AlcoholSalesFacts.includingBeer", "consumerProducts.alcoholIncludingMediumBeer", "litres of pure alcohol per resident aged 15 and over");
+        Map("AlcoholSalesFacts.excludingBeer", "consumerProducts.alcoholExcludingMediumBeer", "litres of pure alcohol per resident aged 15 and over");
+
+        Map("SalesPermissionFacts.alcohol", "consumerProducts.alcoholServingPermits", "permits");
+        Map("SalesPermissionFacts.tobacco", "consumerProducts.tobaccoRetailPermits", "permits");
+    }
+
+    private void BindDrinkingAndGambling()
+    {
+        Map("RecentDrinkingFacts.currentMethod", "livingHabits.recentDrinkingFromChange", "%");
+        Map("RecentDrinkingFacts.earlierMethod", "livingHabits.recentDrinkingBeforeChange", "%");
+
+        Map("GamblingProblemFacts.share", "livingHabits.problemGamblingShare", "%");
+        Map("GamblingProblemFacts.responses", "livingHabits.problemGamblingResponses", "responses");
+    }
+
+    private void BindTickBorneFacts()
+    {
+        Map("TickBorneFacts.breakthrough", "health.tbeBreakthrough", "cases");
+        Map("TickBorneFacts.other", "health.tbeWithoutBreakthrough", "cases");
+        Map("TickBorneFacts.unknown", "health.tbeUnknownStatus", "cases");
     }
 
     private void BindEcosystems()

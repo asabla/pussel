@@ -1,0 +1,28 @@
+# A notice can cover several packages. The all-groups total includes veterinary medicines.
+query MedicineSupply {
+  discover(search: "läkemedelsbrist") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    medicineSupply {
+      supplyNotices(year: 2025) {
+        shortages { value unit source { publisher licence } }
+        cessations { value unit }
+      }
+      earlier: supplyNotices(year: 2023) { cessations { status } }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: MEDICINE_SHORTAGES }
+        { medicineSupply: { medicineNotices: {
+          type: "Shortage", group: "Nervous system"
+        } } }
+        { named: MEDICINE_CESSATIONS }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

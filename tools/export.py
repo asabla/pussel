@@ -474,6 +474,10 @@ def write_examples(z):
     for example in (
         "SchoolProvision",
         "RegionalServices",
+        "MedicineSupply",
+        "ArtsCohorts",
+        "ChildcareAndCare",
+        "RenewablePower",
         "SeasonalHealth",
         "LivingConditionsHistory",
         "DigitalParticipation",

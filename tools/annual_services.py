@@ -11,6 +11,7 @@ import annual_connectivity
 import annual_counts
 import annual_land
 import annual_libraries
+import annual_medicines
 import annual_programmes
 import annual_public
 import groundwater
@@ -83,6 +84,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "MPA",
     "Snusjakten",
     "FK",
     "Kolada",
@@ -134,6 +136,8 @@ def project(key, plan, raw, source, cache=None):
         cells = reader(cache, key, spec)
     elif provider == "HaV" and "heading" in spec:
         cells = groundwater.observations(annual_public.sheet(raw, 1), spec)
+    elif provider == "MPA":
+        cells = annual_medicines.supply_notices(cache, key, raw)
     elif provider == "Formas":
         reader = {
             "decisions": annual_programmes.decisions,

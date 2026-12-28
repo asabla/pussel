@@ -1,0 +1,31 @@
+# The dental percentage refers to examined children. Preschool enrolment has its own population.
+query ChildcareAndCare {
+  sweden {
+    childcare {
+      preschoolEnrolment(year: 2025) {
+        children { value unit }
+        groupSize { value unit }
+      }
+    }
+    dentalCare {
+      childDentalHealth(year: 2025) {
+        ageThree { value unit }
+        ageSix { value unit }
+        ageTwelve { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { named: ENROLLED_PRESCHOOL_CHILDREN }
+        { named: CARIES_FREE_AT_SIX }
+        { named: DENTAL_ANTIBACTERIALS }
+      ]
+    ) {
+      commonYears
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

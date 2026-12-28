@@ -16,6 +16,7 @@ from collections import defaultdict
 from decimal import Decimal
 from itertools import product
 from pathlib import Path
+from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import annual_public
@@ -545,6 +546,30 @@ def groundwater_cells(raw):
             yield ("Reporting sites", "Site count"), year, len(values)
 
 
+def medicine_cells(cache, key, raw):
+    checksums = json.loads(raw)
+    assert set(checksums) == {"current", "historic"}
+    reports = defaultdict(set)
+    for name, digest in checksums.items():
+        path = cache / f"{key}-{name}"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        for _, record in ElementTree.iterparse(path):
+            if not record.tag.endswith("}MedicineShortage"):
+                continue
+            kind = record.findtext("{*}TypeOfShortage")
+            year = int(record.findtext("{*}DateOfFirstPublication")[:4])
+            notice = record.findtext("{*}MedicineShortageId")
+            reports[kind, year, "All"].add(notice)
+            for medicine in record.findall("{*}MedicinalProducts/{*}MedicinalProduct"):
+                code = medicine.findtext("{*}ATC")
+                reports[kind, year, code[0]].add(notice)
+            record.clear()
+
+    for kind, year in {(kind, year) for kind, year, _ in reports}:
+        for group in ["All", *"ABCDGHJLMNPQRSV"]:
+            yield (kind, group), year, len(reports[kind, year, group])
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -556,7 +581,9 @@ def service_cells(plan, raw, source, cache, overrides):
         "Barnsakert": seat_cells,
         "SVA": examination_counts,
     }
-    if plan["provider"] in counts:
+    if plan["provider"] == "MPA":
+        yield from medicine_cells(cache, key, raw)
+    elif plan["provider"] in counts:
         yield from counts[plan["provider"]](layout, raw)
     elif plan["provider"] == "Kolada":
         yield from kolada_cells(layout, raw)

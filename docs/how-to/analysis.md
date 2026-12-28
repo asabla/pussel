@@ -39,6 +39,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Count medicine shortage notices
+
+Run [MedicineSupply](../../examples/MedicineSupply.graphql). The Swedish term `läkemedelsbrist` finds the supply disruption concept. In 2024 there were 2,443 new shortage notices, including 600 for nervous system medicines. The 76 cessation notices describe a separate event.
+
+To change the medicine group, open `sweden.medicineSupply.medicineNotices.classifications` and copy a group label into the comparison. Use `All groups` for the overall count. Each notice counts once even if it covers several packages. The 2023 cessation status is `NO_OBSERVATION` because that series starts in 2024.
+
+## Compare arts education cohorts
+
+Run [ArtsCohorts](../../examples/ArtsCohorts.graphql). Select the row for 2014 to see 792 graduates who entered arts education within ten years. For 2024, only the one-year window has closed. Compare cohorts using the same follow-up period and leave missing counts blank. A graduate who entered in year one is also included in the longer windows.
+
+## Compare childcare and dental care
+
+Run [ChildcareAndCare](../../examples/ChildcareAndCare.graphql) and inspect the units in `columns` before plotting. The 2025 preschool count covers 468,070 enrolled children. The dental percentage uses examined six-year-olds, and the prescribing rate uses the whole population. Plot each measure separately against the shared years.
+
+## Compare installed power
+
+Run [RenewablePower](../../examples/RenewablePower.graphql) to compare installed solar and wind capacity in MW. Change the solar size category to focus on smaller installations. Use `energyUse` for annual consumption in MWh. The two measures have different units and latest years.
+
 ## Count active school units
 
 Run [SchoolProvision](../../examples/SchoolProvision.graphql). Search for `skolenheter` and follow the `schoolProvision` concept to `sweden.education.schoolUnits`. Select a form and status or use `schoolRegister(year: 2026)` for the whole register.

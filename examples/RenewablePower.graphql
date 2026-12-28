@@ -1,0 +1,25 @@
+# Capacity is measured in MW. The separate consumption figures are in MWh.
+query RenewablePower {
+  sweden {
+    energy {
+      renewableCapacity(year: 2025) {
+        solar { value unit }
+        wind { value unit }
+      }
+      energyUse(year: 2024) {
+        total { value unit }
+        transport { value unit }
+      }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2025
+      series: [
+        { energy: { solarInstallations: { size: "All sizes", statistic: "Capacity" } } }
+        { named: INSTALLED_WIND_CAPACITY }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

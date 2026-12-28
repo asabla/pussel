@@ -11,12 +11,14 @@ from pathlib import Path
 from urllib import parse, request
 
 import annual
+import annual_medicines
 import annual_public
 import portal
 import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    MPA="docetp.mpa.se",
     Skolverket="api.skolverket.se",
     Riksarkivet="filer.riksarkivet.se",
     JobTech="data.jobtechdev.se",
@@ -104,6 +106,13 @@ def download(cache, plans):
                 for u in plan["layout"]["urls"].values()
             ]
             data = json.dumps(files, ensure_ascii=False).encode()
+        elif provider == "MPA":
+            for name in annual_medicines.LISTS:
+                endpoint = plan["layout"]["urls"][name]
+                (cache / f"{key}-{name}").write_bytes(
+                    fetch(key, endpoint, 128, provider)
+                )
+            data = annual_medicines.index(cache, key)
         elif provider == "Skolverket":
             data = registers.school_register(
                 url, lambda endpoint: fetch(key, endpoint, 12, provider)

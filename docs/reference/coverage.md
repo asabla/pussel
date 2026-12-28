@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 238 additional portal datasets. The 2026 observations describe snapshots of school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 425 additional portal datasets. The 2026 observations describe snapshots of school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 696 | 548,987 | 3,718,163 |
-| Kolada, national indicators | 1,316 | 2,366 | 24,559 |
+| SCB PxWeb v2 | 714 | 585,675 | 4,017,209 |
+| Kolada, national indicators | 1,685 | 2,969 | 34,317 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 63 | 3,459 | 81,748 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 948 | 303,926 | 1,183,561 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 985 | 305,169 | 1,193,547 |
 | CSN, student finance | 98 | 60,181 | 790,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -41,9 +41,30 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
 | Skolverket, national school register | 1 | 44 | 44 |
-| **Total** | **3,389** | **957,189** | **6,296,012** |
+| Läkemedelsverket, medicine supply notices | 1 | 32 | 160 |
+| **Total** | **3,814** | **995,755** | **6,614,962** |
 
-The 76 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,389 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,327 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 80 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 3,814 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 3,752 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Medicine supply, childcare, arts education and public services
+
+This expansion adds 101 measures across 20 subjects. The four new subjects are `medicineSupply`, `dentalCare`, `childcare` and `artsEducation`.
+
+| Provider | Added datasets | Added series | Added values |
+| --- | ---: | ---: | ---: |
+| Statistics Sweden | 18 | 36,688 | 299,046 |
+| Kolada | 369 | 603 | 9,758 |
+| Folkhälsomyndigheten | 37 | 1,243 | 9,986 |
+| Läkemedelsverket | 1 | 32 | 160 |
+| **Total** | **425** | **38,566** | **318,950** |
+
+**Medicine supply.** Pussel aggregates Läkemedelsverket’s [current](https://docetp.mpa.se/LMF/Reports/opendata-medicine-shortages-current-3-0.xml) and [historic](https://docetp.mpa.se/LMF/Reports/opendata-medicine-shortages-historic-3-0.xml) notices under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Eight identifiers occur in both extracts. Each contributes once, in the year of first publication. Shortages cover 2018–2025 and cessations cover 2024–2025. All groups includes veterinary medicines. Zero means no notices for that group in a covered year. The figures cannot establish how long a shortage lasted or how many people it affected.
+
+**Education and technology.** Statistics Sweden (CC0 1.0) supplies arts programmes, leisure surveys, cultural reserves and enterprise technology. In table TAB6618, the English entry count label for code `0000082U` conflicts with the [Swedish definition](https://statistikdatabasen.scb.se/api/v2/tables/TAB6618/metadata?lang=sv). Pussel uses the Swedish ten-year follow-up window. The count and share are separate selections.
+
+**Care, energy and public services.** Kolada (CC BY 4.0) provides published national indicators, including dental care, preschool, after-school care, elected representatives, hospital stays, tourism and renewable capacity. Children can move between foster homes and residential care during the year. Use the combined placement rate for either setting.
+
+**Public health.** Folkhälsomyndigheten (CC0 1.0) supplies dental prescriptions, alcohol and tobacco sales, gambling surveys, body mass, pupil drinking and tick-borne encephalitis. The TBE figures count reported cases by breakthrough classification. Estimating vaccine effectiveness would require information on the population at risk.
 
 ## Regional services, school provision and living conditions
 

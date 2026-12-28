@@ -21,6 +21,12 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `medicineSupply.supplyNotices` | Year a notice was first published |
+| `artsEducation.artsProgression` | Ending year of the upper secondary graduation cohort |
+| `elections.turnoutReference` | Reporting year using the latest election, so values can repeat |
+| `livingHabits.gamblingProblems` | Survey year, with 2008–2009 indexed once under 2009 |
+| `healthEquity.weightSurveyByIncome`, `weightSurveyByOrigin`, `weightSurveyByUrbanisation` | Starting year of a two-year wave before 2020, then single years |
+| `culture.youthActivities` | Ending year of an overlapping two-year survey wave |
 | `schoolLife.schoolwork`, `schoolLife.wellbeing`, `schoolLife.habits` | Ending year of the school health survey wave |
 | `education.gradeAverages` | Ending year of the academic year |
 | `familySupport.sharedDays` | Birth year of the children included |
@@ -190,7 +196,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 3,327 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 3,752 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

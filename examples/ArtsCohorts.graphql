@@ -1,0 +1,29 @@
+# The cohort year is the ending year of secondary school. Follow-up windows overlap.
+query ArtsCohorts {
+  sweden {
+    artsEducation {
+      artsProgression(year: 2024) {
+        oneYear { value unit }
+        threeYears { status value }
+      }
+      artsStudents(year: 2025) {
+        students { value }
+        completions { value }
+      }
+    }
+    compare(
+      fromYear: 2014
+      toYear: 2024
+      series: [
+        { named: ARTS_ENTRY_WITHIN_ONE_YEAR }
+        { named: ARTS_ENTRY_WITHIN_THREE_YEARS }
+        { artsEducation: { artsEntry: {
+          programme: "All", sex: "All", eligibility: "All", grade: "All",
+          statistic: "Entrants within 10 years"
+        } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

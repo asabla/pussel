@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **76 subjects**, **957,189 annual series** and **6,296,012 numeric observations** from 37 providers. The searchable catalogue contains 27,085 records. Of those, 3,327 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **80 subjects**, **995,755 annual series** and **6,614,962 numeric observations** from 38 providers. The searchable catalogue contains 27,085 records. Of those, 3,752 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Track medicine shortages | [Compare new notices by medicine group](docs/how-to/analysis.md#count-medicine-shortage-notices) |
+| Follow graduates into arts education | [Check how long each cohort has been followed](docs/how-to/analysis.md#compare-arts-education-cohorts) |
 | Count schools by form and status | [Find active school units](docs/how-to/analysis.md#count-active-school-units) |
 | Compare spending and access to care | [Align regional costs and waiting times](docs/how-to/analysis.md#compare-health-spending-and-access) |
 | Compare internet access, digital skills and shopping | [Find shared survey years](docs/how-to/analysis.md#compare-online-participation) |
