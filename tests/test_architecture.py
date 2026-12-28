@@ -29,6 +29,11 @@ class Architecture(unittest.TestCase):
             metadata = json.load(f)
         groups = [g["field"] for t in metadata["topics"] for g in t["groups"]]
         concepts = json.loads(names[-1].read_text())
+        keys = {concept["key"] for concept in concepts}
+        self.assertEqual(len(keys), len(concepts))
+        for concept in concepts:
+            self.assertTrue(keys.issuperset(concept["related"]), concept["key"])
+
         self.assertCountEqual([k for c in concepts for k in c["measures"]], groups)
         self.assertEqual(len(set(groups)), len(groups))
         self.assertSetEqual(
@@ -73,7 +78,7 @@ class Architecture(unittest.TestCase):
                     )
                 self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 1764)
+        self.assertEqual(len(linked), 1857)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

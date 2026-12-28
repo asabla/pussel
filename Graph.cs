@@ -325,7 +325,7 @@ public static class Graph
             RegisterAnnualFields("SwedishHealthEquity", "incidence", "earlyDeaths");
             RegisterAnnualFields("SwedishLifeExpectancy", "atBirth");
             RegisterAnnualFields("SwedishMaternalHealth", "childbirth", "infancy");
-            RegisterAnnualFields("SwedishStudentDebt", "balances", "assessments");
+            RegisterAnnualFields("SwedishStudentDebt", "balances", "assessments", "collection");
             RegisterAnnualFields("SwedishCourtPerformance", "districtTimes", "fastTrack");
             RegisterAnnualFields("SwedishElderCare", "serviceCoverage");
             RegisterAnnualFields("SwedishProductSafety", "childSeats");
@@ -336,7 +336,7 @@ public static class Graph
             RegisterAnnualFields("SwedishLeadership", "listedBoards", "agencyHeads");
             RegisterAnnualFields("SwedishBusiness", "startups");
             RegisterAnnualFields("SwedishHigherEducation", "doctorates", "professors");
-            RegisterAnnualFields("SwedishAdultEducation", "languageCourses", "qualifications");
+            RegisterAnnualFields("SwedishAdultEducation", "languageCourses", "qualifications", "vocationalCourses");
             RegisterAnnualFields("SwedishEducation", "preschoolStaff");
             RegisterAnnualFields("SwedishHouseholdEconomy", "saving");
             RegisterAnnualFields("SwedishWork", "payDistribution", "weeklyHours");
@@ -347,7 +347,7 @@ public static class Graph
             RegisterAnnualFields("SwedishNonLifeInsurance", "operations");
             RegisterAnnualFields("SwedishCommerce", "partnerTrade");
             RegisterAnnualFields("SwedishPropertyMarket", "homeSales", "farmland");
-            RegisterAnnualFields("SwedishHousing", "buildingPrices");
+            RegisterAnnualFields("SwedishHousing", "buildingPrices", "constructionPrices");
             RegisterAnnualFields("SwedishPublicSafety", "eveningSafety");
             RegisterAnnualFields("SwedishDigital", "securityPolicies");
             RegisterAnnualFields("SwedishPublicAdministration", "staffing");
@@ -359,7 +359,7 @@ public static class Graph
             RegisterAnnualFields("SwedishFinance", "socialBenefits");
             RegisterAnnualFields("SwedishEconomy", "production");
             RegisterAnnualFields("SwedishHousing", "householdCosts");
-            RegisterAnnualFields("SwedishHouseholdEconomy", "inequality");
+            RegisterAnnualFields("SwedishHouseholdEconomy", "inequality", "personalIncomes");
             RegisterAnnualFields("SwedishResearchAndDevelopment", "workforce", "expenditure");
             RegisterAnnualFields("SwedishCulture", "services");
             RegisterAnnualFields("SwedishHealth", "dentalProtection");
@@ -375,9 +375,10 @@ public static class Graph
             RegisterAnnualFields("SwedishHousing", "occupancy", "expenseItems", "incomeAfterHousing");
             RegisterAnnualFields("SwedishChildhood", "parentsAtWork", "livingSpace");
             RegisterAnnualFields("SwedishCommerce", "invoiceCurrencies");
-            RegisterAnnualFields("SwedishWork", "workforce");
+            RegisterAnnualFields("SwedishWork", "workforce", "healthProblems");
             RegisterAnnualFields("SwedishDigital", "internetUse", "remoteSystems", "greenPurchasing", "webServices");
-            RegisterAnnualFields("SwedishStudentFinance", "boarding", "retraining", "studyAbroad", "entrySupport");
+            RegisterAnnualFields("SwedishStudentFinance", "boarding", "retraining", "studyAbroad", "entrySupport", "schoolPayments");
+            RegisterAnnualFields("SwedishEnvironmentalHealth", "homes", "noise", "hearing", "symptoms", "sun", "drinkingWater", "tobacco", "outdoors");
             RegisterAnnualFields("SwedishConnectivity", "broadband", "mobile");
             RegisterAnnualFields("SwedishDigitalInclusion", "participation");
             RegisterAnnualFields("SwedishHealthEquity", "incomeGradient", "wellbeing");
@@ -388,11 +389,11 @@ public static class Graph
             RegisterAnnualFields("SwedishMarineWildlife", "examinations");
             RegisterAnnualFields("SwedishForestEcology", "berries", "defoliation");
             RegisterAnnualFields("SwedishForestry", "ownership");
-            RegisterAnnualFields("SwedishClimate", "domesticFootprint");
-            RegisterAnnualFields("SwedishWater", "resources");
-            RegisterAnnualFields("SwedishEnvironmentalEconomy", "sector");
+            RegisterAnnualFields("SwedishClimate", "domesticFootprint", "attitudes");
+            RegisterAnnualFields("SwedishWater", "resources", "groundwater");
+            RegisterAnnualFields("SwedishEnvironmentalEconomy", "sector", "industryTotals");
             RegisterAnnualFields("SwedishEnergy", "industry");
-            RegisterAnnualFields("SwedishNature", "protectedShares");
+            RegisterAnnualFields("SwedishNature", "protectedShares", "management");
             RegisterAnnualFields("SwedishEducation", "assessment");
             RegisterAnnualFields("SwedishHospitalCare", "inpatient", "staffing", "experience", "treatment", "costs");
             RegisterAnnualFields("SwedishHouseholdEconomy", "income", "consumption");
@@ -402,7 +403,7 @@ public static class Graph
             RegisterAnnualFields("SwedishAgriculture", "resources", "pressures");
             RegisterAnnualFields("SwedishResearchFunding", "decisions", "allocations", "opportunities");
             RegisterAnnualFields("SwedishPublicAdministration", "purchasing");
-            RegisterAnnualFields("SwedishEnergy", "prices");
+            RegisterAnnualFields("SwedishEnergy", "prices", "gasSwitching");
             RegisterAnnualFields("SwedishPublicSafety", "safety", "response");
             RegisterAnnualFields("SwedishTransport", "transit");
             RegisterAnnualFields("SwedishElderCare", "support");
@@ -413,7 +414,7 @@ public static class Graph
             RegisterAnnualFields("SwedishBusiness", "enterprises");
             RegisterAnnualFields("SwedishCivilSociety", "organisations");
             RegisterAnnualFields("SwedishDigital", "workplace");
-            RegisterAnnualFields("SwedishTaxation", "income", "allowances", "vat");
+            RegisterAnnualFields("SwedishTaxation", "income", "allowances", "vat", "taxBases");
             RegisterAnnualFields("SwedishEnvironment", "buildings");
             RegisterAnnualFields("SwedishWater", "coast");
             RegisterAnnualFields("SwedishEducation", "schoolResults");

@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  environmentalHealth: SwedishEnvironmentalHealth!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWork!
   """Spending by education level, provider and cost item, including per-student costs."""
@@ -703,6 +705,14 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Household changes of natural gas supplier. Reporting changed in 2020–2022."""
+  gasSwitching(year: Int!): GasSupplierSwitches
+  """Household installations changing gas supplier."""
+  gasInstallationsSwitching: StatisticalSeries!
+  """Household customers switching natural gas supplier."""
+  gasCustomersSwitching: StatisticalSeries!
+  """Customers and installations switching suppliers. Reporting shifted from grid operators to gas retailers in 2020–2022."""
+  gasSupplierChanges: Measure!
   """Biogas delivered as vehicle fuel. Compressed gas uses volume and liquefied gas uses mass."""
   vehicleFuels(year: Int!): VehicleFuels
   """Use of self-produced biofuels in gigawatt-hours. Pulp is part of the industry total."""
@@ -817,6 +827,14 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Adult environmental health survey. These percentages describe reported attitudes and behaviour."""
+  attitudes(year: Int!): ClimateSurvey
+  """Adults who often act to reduce their climate footprint, percent."""
+  frequentAction: StatisticalSeries!
+  """Adults who often worry about climate change, percent."""
+  frequentConcern: StatisticalSeries!
+  """Frequency of attitudes and personal action among adults aged 18–84."""
+  climateResponses: Measure!
   """Greenhouse gas footprint of Swedish consumption in tonnes of carbon dioxide equivalent per person."""
   consumptionPerPerson: Measure!
   """Household demand by spending division. Only emissions arising within Sweden are included."""
@@ -1148,6 +1166,26 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Employed people aged 16–74. Respondents can report more than one cause."""
+  healthProblems(year: Int!): OccupationalHealthSurvey
+  """Uncertainty of the reported share in percentage points."""
+  workProblemsUncertainty: StatisticalSeries!
+  """Share of employed people reporting work-related health problems, percent."""
+  workRelatedProblems: StatisticalSeries!
+  """Share of employed people reporting problems by cause and age, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByAge: Measure!
+  """Share of employed people reporting problems by cause and education, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByEducation: Measure!
+  """Share of employed people reporting problems by cause and sector, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsBySector: Measure!
+  """Share of employed people reporting problems by cause and industry, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByIndustry: Measure!
+  """Share of employed people reporting problems by cause and income, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByIncome: Measure!
+  """Share of employed people reporting problems by cause and remote work, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByRemoteWork: Measure!
+  """Share of employed people reporting problems by cause and employment status, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByContract: Measure!
   """Employees working as software and systems developers across all sectors."""
   workforce(year: Int!): SoftwareEmployment
   """Men employed as software and systems developers."""
@@ -1482,6 +1520,14 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """School aid in Sweden and abroad, including payments for studies abroad."""
+  schoolPayments(year: Int!): SchoolAidPayments
+  """School aid paid in million SEK."""
+  schoolAidPaid: StatisticalSeries!
+  """People receiving school aid in Sweden or abroad."""
+  schoolAidRecipients: StatisticalSeries!
+  """Recipients and payments in million SEK by benefit and age. The combined figure includes studies abroad."""
+  schoolAidByAge: Measure!
   """Education entry grants across all schools and study paces."""
   entrySupport(year: Int!): EntrySupport
   """Swedish student aid for studies abroad across education levels and ages."""
@@ -1565,6 +1611,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  environmentalHealth: SwedishEnvironmentalHealthYear!
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWorkYear!
   """Spending by education level, provider and cost item, including per-student costs."""
@@ -1711,6 +1759,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Household installations changing gas supplier."""
+  gasInstallationsSwitching: Reading!
+  """Household customers switching natural gas supplier."""
+  gasCustomersSwitching: Reading!
   """Liquefied biogas for vehicles in thousands of kilograms."""
   liquefiedBiogas: Reading!
   """Compressed biogas for vehicles in thousands of normal cubic metres."""
@@ -1758,6 +1810,10 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Adults who often act to reduce their climate footprint, percent."""
+  frequentAction: Reading!
+  """Adults who often worry about climate change, percent."""
+  frequentConcern: Reading!
   """Total greenhouse gases from off-road vehicles and other machinery in kilotonnes of CO₂ equivalent."""
   machineryTotal: Reading!
   """Emissions in Sweden attributed to the transport spending division, tonnes of CO₂ equivalent. Direct household emissions are separate."""
@@ -1883,6 +1939,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Uncertainty of the reported share in percentage points."""
+  workProblemsUncertainty: Reading!
+  """Share of employed people reporting work-related health problems, percent."""
+  workRelatedProblems: Reading!
   """Men employed as software and systems developers."""
   menDevelopers: Reading!
   """Women employed as software and systems developers."""
@@ -2019,6 +2079,10 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """School aid paid in million SEK."""
+  schoolAidPaid: Reading!
+  """People receiving school aid in Sweden or abroad."""
+  schoolAidRecipients: Reading!
   """Total payments in millions of SEK."""
   entryPayments: Reading!
   """Students receiving education entry support."""
@@ -2082,6 +2146,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Environmental health survey of adults aged 18–84. Choose age, sex and statistic for percentages, confidence limits or response counts. Survey waves and eligible respondents vary by question."""
+  environmentalHealth: SwedishEnvironmentalHealthSelection
   """Labour market participation, working arrangements and access to adjustments for people aged 16–65."""
   disabilityAndWork: SwedishDisabilityAndWorkSelection
   """Spending by education level, provider and cost item, including per-student costs."""
@@ -2229,6 +2295,94 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Percentage reporting visible damp damage at home."""
+  VISIBLE_DAMP
+  """Percentage reporting visible mould at home in the last year."""
+  VISIBLE_MOULD
+  """Percentage very or extremely disturbed by road traffic noise."""
+  ROAD_NOISE
+  """Percentage very or extremely disturbed by rail traffic noise."""
+  RAIL_NOISE
+  """Percentage reporting reduced hearing."""
+  REPORTED_HEARING_LOSS
+  """Percentage using hearing aids among adults reporting hearing loss."""
+  HEARING_AIDS
+  """Percentage reporting nickel allergy or sensitivity."""
+  NICKEL_ALLERGY
+  """Percentage reporting no sunburn in the past year."""
+  NO_SUNBURN
+  """Percentage drinking water from a private dug or drilled well."""
+  WELL_USERS
+  """Percentage of private well users reporting a water test within three years."""
+  TESTED_WELLS
+  """Percentage reporting daily smoking."""
+  DAILY_SMOKERS
+  """Percentage reporting green space within walking distance of home."""
+  NEARBY_NATURE
+  """Lower confidence limit for access to nearby green space, percent."""
+  NEARBY_NATURE_LOWER
+  """Upper confidence limit for access to nearby green space, percent."""
+  NEARBY_NATURE_UPPER
+  """Published response count for the green space question."""
+  NATURE_RESPONSES
+  """Adults who often worry about climate change, percent."""
+  FREQUENT_CONCERN
+  """Adults who often act to reduce their climate footprint, percent."""
+  FREQUENT_ACTION
+  """Median groundwater nitrate in mg/L."""
+  MEDIAN_NITRATE
+  """Sites reporting nitrate in the selected year."""
+  REPORTING_NITRATE_SITES
+  """Median groundwater chloride in mg/L."""
+  MEDIAN_CHLORIDE
+  """Median groundwater alkalinity as mg bicarbonate per litre."""
+  MEDIAN_ALKALINITY
+  """People receiving school aid in Sweden or abroad."""
+  SCHOOL_AID_RECIPIENTS
+  """School aid paid in million SEK."""
+  SCHOOL_AID_PAID
+  """All payments received on student loans in million SEK."""
+  CASH_RECEIVED
+  """Annual amount charged in million SEK."""
+  AMOUNT_CHARGED
+  """Payments towards the current annual amount in million SEK."""
+  ANNUAL_AMOUNT_PAID
+  """Percentage of the annual charge paid."""
+  SHARE_COLLECTED
+  """Student debt written off in million SEK."""
+  AMOUNT_WRITTEN_OFF
+  """Household customers switching natural gas supplier."""
+  GAS_CUSTOMERS_SWITCHING
+  """Household installations changing gas supplier."""
+  GAS_INSTALLATIONS_SWITCHING
+  """Number of nature reserves managed by municipalities."""
+  MUNICIPAL_RESERVES
+  """Number of nature reserves managed by county administrative boards."""
+  COUNTY_RESERVES
+  """Environmental goods and services exports in million SEK."""
+  GREEN_EXPORTS
+  """Environmental goods and services production in million SEK."""
+  GREEN_PRODUCTION
+  """Tender prices for apartment buildings, 1968 equals 100."""
+  APARTMENT_TENDER_INDEX
+  """Median net income in thousand SEK."""
+  MEDIAN_NET_INCOME
+  """Mean net income in thousand SEK."""
+  MEAN_NET_INCOME
+  """Taxable earned income in million SEK."""
+  TAXABLE_INCOME_TOTAL
+  """Final tax in million SEK."""
+  FINAL_TAX_TOTAL
+  """Applicants for higher vocational courses."""
+  COURSE_APPLICANTS
+  """Eligible applicants for higher vocational courses."""
+  ELIGIBLE_COURSE_APPLICANTS
+  """Admitted students beginning higher vocational courses."""
+  COURSE_STARTS
+  """Share of employed people reporting work-related health problems, percent."""
+  WORK_RELATED_PROBLEMS
+  """Uncertainty of the reported share in percentage points."""
+  WORK_PROBLEMS_UNCERTAINTY
   """Public sites with coordinates in the air quality programme."""
   AIR_MONITORING_SITES
   """Mapped sites in the environmental contaminants programme."""
@@ -3555,6 +3709,8 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Customers and installations switching suppliers. Reporting shifted from grid operators to gas retailers in 2020–2022."""
+  gasSupplierChanges: GasSupplierChangesChoices
   """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use the reported total within each form."""
   vehicleGasSupply: VehicleGasSupplyChoices
   """Energy from fossil fuels and biofuels burned by industry and households in terajoules. Activity groups include subtotals."""
@@ -4300,6 +4456,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Frequency of attitudes and personal action among adults aged 18–84."""
+  climateResponses: ClimateResponsesChoices
   """Greenhouse gas footprint of Swedish consumption in tonnes of carbon dioxide equivalent per person."""
   consumptionPerPerson: ConsumptionPerPersonChoices
   """Emissions by gas and use of machinery. Greenhouse gas totals use CO₂ equivalents. Sector totals include the listed subgroups."""
@@ -7168,6 +7326,20 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Share of employed people reporting problems by cause and age, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByAge: WorkSymptomsByAgeChoices
+  """Share of employed people reporting problems by cause and education, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByEducation: WorkSymptomsByEducationChoices
+  """Share of employed people reporting problems by cause and sector, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsBySector: WorkSymptomsBySectorChoices
+  """Share of employed people reporting problems by cause and industry, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByIndustry: WorkSymptomsByIndustryChoices
+  """Share of employed people reporting problems by cause and income, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByIncome: WorkSymptomsByIncomeChoices
+  """Share of employed people reporting problems by cause and remote work, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByRemoteWork: WorkSymptomsByRemoteWorkChoices
+  """Share of employed people reporting problems by cause and employment status, with uncertainty in percentage points. Causes can overlap."""
+  workSymptomsByContract: WorkSymptomsByContractChoices
   """Employees by sex, education and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
   occupationGroupsByEducation: OccupationGroupsByEducationChoices
   """Employees by sex, sector and age and three-digit occupational group. Occupational totals can include people with no identified occupation."""
@@ -8150,6 +8322,8 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Recipients and payments in million SEK by benefit and age. The combined figure includes studies abroad."""
+  schoolAidByAge: SchoolAidByAgeChoices
   """Entry grants and supplementary grants by level and pace. Recipients can occur in multiple groups. Payments are in millions of SEK."""
   entryLevel: EntryLevelChoices
   """Entry grants and supplementary grants by school, level and age. Recipients can occur in multiple groups. Payments are in millions of SEK."""
@@ -8546,6 +8720,12 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Tender prices including VAT, with 1968 equal to 100."""
+  constructionPrices(year: Int!): ConstructionPriceIndices
+  """Tender prices for apartment buildings, 1968 equals 100."""
+  apartmentTenderIndex: StatisticalSeries!
+  """Building prices including VAT by dwelling type and index, with 1968 equal to 100."""
+  buildingPriceIndex: Measure!
   """Median equalised income of renters in thousands of SEK. Differences of medians do not estimate median spending."""
   incomeAfterHousing(year: Int!): HousingResources
   """Mean annual expenses of renting for all household types."""
@@ -8663,6 +8843,8 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Tender prices for apartment buildings, 1968 equals 100."""
+  apartmentTenderIndex: Reading!
   """Median equalised income after housing costs for renters."""
   renterResidualIncome: Reading!
   """Median equalised disposable income for renters."""
@@ -8700,6 +8882,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Building prices including VAT by dwelling type and index, with 1968 equal to 100."""
+  buildingPriceIndex: BuildingPriceIndexChoices
   """Median equalised disposable and residual incomes in thousands of SEK by tenure and dwelling layout, population counts and margins of error."""
   residualByRooms: ResidualByRoomsChoices
   """Median equalised disposable and residual incomes in thousands of SEK by tenure and household type, population counts and margins of error."""
@@ -10371,6 +10555,14 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Nature reserves by manager."""
+  management(year: Int!): ReserveManagers
+  """Number of nature reserves managed by county administrative boards."""
+  countyReserves: StatisticalSeries!
+  """Number of nature reserves managed by municipalities."""
+  municipalReserves: StatisticalSeries!
+  """Number of areas and total and land area in hectares by manager and protection type."""
+  protectedAreaManagers: Measure!
   """Shares covered by parks, reserves, nature management and habitat protection areas without double counting."""
   protectedShares(year: Int!): ProtectedAreaShares
   """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
@@ -10428,6 +10620,10 @@ type SwedishNature {
 }
 
 type SwedishNatureYear {
+  """Number of nature reserves managed by county administrative boards."""
+  countyReserves: Reading!
+  """Number of nature reserves managed by municipalities."""
+  municipalReserves: Reading!
   """Share of marine waters in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
   parkReserveHabitatSeaShare: Reading!
   """Share of land in parks, reserves, nature management and habitat protection areas after removing overlaps, percent."""
@@ -10441,6 +10637,8 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Number of areas and total and land area in hectares by manager and protection type."""
+  protectedAreaManagers: ProtectedAreaManagersChoices
   """Percentage by owner within each land area class of nature reserves."""
   reserveOwners: ReserveOwnersChoices
   """National parks, nature reserves and nature management areas in marine settings. Site count and sea area are separate."""
@@ -10484,6 +10682,18 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Unweighted annual medians among reporting monitoring sites. The sample changes across years and indicators."""
+  groundwater(year: Int!): GroundwaterChemistry
+  """Median groundwater alkalinity as mg bicarbonate per litre."""
+  medianAlkalinity: StatisticalSeries!
+  """Median groundwater chloride in mg/L."""
+  medianChloride: StatisticalSeries!
+  """Sites reporting nitrate in the selected year."""
+  reportingNitrateSites: StatisticalSeries!
+  """Median groundwater nitrate in mg/L."""
+  medianNitrate: StatisticalSeries!
+  """Site readings, unweighted medians and reporting site counts. The acidification indicator divides alkalinity by sulphate in equivalent units. Coverage changes with year and indicator."""
+  groundwaterReadings: Measure!
   """Water use and withdrawals in thousand cubic metres. The two totals have different accounting boundaries."""
   resources(year: Int!): NationalWaterResources
   """Total water withdrawals in Sweden in thousand cubic metres."""
@@ -10557,6 +10767,14 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Median groundwater alkalinity as mg bicarbonate per litre."""
+  medianAlkalinity: Reading!
+  """Median groundwater chloride in mg/L."""
+  medianChloride: Reading!
+  """Sites reporting nitrate in the selected year."""
+  reportingNitrateSites: Reading!
+  """Median groundwater nitrate in mg/L."""
+  medianNitrate: Reading!
   """Total water withdrawals in Sweden in thousand cubic metres."""
   waterWithdrawn: Reading!
   """Water used by industry in thousand cubic metres."""
@@ -10576,6 +10794,8 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Site readings, unweighted medians and reporting site counts. The acidification indicator divides alkalinity by sulphate in equivalent units. Coverage changes with year and indicator."""
+  groundwaterReadings: GroundwaterReadingsChoices
   """Tonnes of phosphorus, nitrogen or chemical oxygen demand from major industrial facilities by receiving waters. The total includes coastal and inland waters."""
   industrialLoads: IndustrialLoadsChoices
   """Volume of water discharged from industry in thousand cubic metres by recipient."""
@@ -11418,6 +11638,16 @@ input SwedishCivilSocietySelection {
 }
 
 type SwedishTaxation {
+  """Annual tax calculation totals including estates."""
+  taxBases(year: Int!): PersonalTaxComponents
+  """Final tax in million SEK."""
+  finalTaxTotal: StatisticalSeries!
+  """Taxable earned income in million SEK."""
+  taxableIncomeTotal: StatisticalSeries!
+  """Counts, means in thousand SEK and totals in million SEK by tax calculation item, following published column labels. Includes estates. Rounding can affect sums."""
+  taxComponents: Measure!
+  """Taxable earned income by age and national income tax threshold. Some bands overlap."""
+  incomeTaxBands: Measure!
   """Annual VAT filings and taxpayers."""
   vat(year: Int!): VatReporting
   """Standard domestic allowances and meal benefit values in kronor."""
@@ -11443,6 +11673,10 @@ type SwedishTaxation {
 }
 
 type SwedishTaxationYear {
+  """Final tax in million SEK."""
+  finalTaxTotal: Reading!
+  """Taxable earned income in million SEK."""
+  taxableIncomeTotal: Reading!
   """Standard full-day domestic business travel allowance in kronor."""
   dailyAllowance: Reading!
   """Number of VAT returns for the year."""
@@ -11452,6 +11686,10 @@ type SwedishTaxationYear {
 }
 
 input SwedishTaxationSelection {
+  """Counts, means in thousand SEK and totals in million SEK by tax calculation item, following published column labels. Includes estates. Rounding can affect sums."""
+  taxComponents: TaxComponentsChoices
+  """Taxable earned income by age and national income tax threshold. Some bands overlap."""
+  incomeTaxBands: IncomeTaxBandsChoices
   """Reported amounts and people by sex and item. Items overlap and include deductions. Counts apply to each item."""
   taxAssessments: TaxAssessmentsChoices
   """Annual declarations and distinct taxpayers by number of employees. A taxpayer can file several returns."""
@@ -12086,6 +12324,14 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Net income in thousand SEK at latest reporting year prices."""
+  personalIncomes(year: Int!): PersonalIncomeLevels
+  """Mean net income in thousand SEK."""
+  meanNetIncome: StatisticalSeries!
+  """Median net income in thousand SEK."""
+  medianNetIncome: StatisticalSeries!
+  """Population shares by income quartile, counts and income in thousands of SEK at latest reporting year prices."""
+  incomeQuartiles: Measure!
   """Income distribution across people using disposable income adjusted for household composition."""
   inequality(year: Int!): IncomeInequality
   """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
@@ -12145,6 +12391,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Mean net income in thousand SEK."""
+  meanNetIncome: Reading!
+  """Median net income in thousand SEK."""
+  medianNetIncome: Reading!
   """90th percentile divided by the 10th percentile of equivalised disposable income including capital gains."""
   incomePercentileRatio: Reading!
   """Gini coefficient for equivalised disposable income excluding capital gains."""
@@ -12168,6 +12418,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Population shares by income quartile, counts and income in thousands of SEK at latest reporting year prices."""
+  incomeQuartiles: IncomeQuartilesChoices
   """Mean amounts across the population in thousands of constant-price SEK, share with each component and total population by sex."""
   netIncomeSources: NetIncomeSourcesChoices
   """Mean amounts per consumption unit in thousands of constant-price SEK and shares in percent by income decile."""
@@ -13796,6 +14048,14 @@ input SwedishForestEcologySelection {
 }
 
 type SwedishEnvironmentalEconomy {
+  """Environmental goods and services across all industries."""
+  industryTotals(year: Int!): EnvironmentalSectorTotals
+  """Environmental goods and services production in million SEK."""
+  greenProduction: StatisticalSeries!
+  """Environmental goods and services exports in million SEK."""
+  greenExports: StatisticalSeries!
+  """Values in million SEK and employment by industry. Broad and detailed classifications overlap. Exports are available for broad groups."""
+  environmentalSector: Measure!
   """Environmental goods and services sector employment and value added."""
   sector(year: Int!): EnvironmentalSector
   """Industry spending on environmental protection across all areas in millions of kronor."""
@@ -13819,6 +14079,10 @@ type SwedishEnvironmentalEconomy {
 }
 
 type SwedishEnvironmentalEconomyYear {
+  """Environmental goods and services production in million SEK."""
+  greenProduction: Reading!
+  """Environmental goods and services exports in million SEK."""
+  greenExports: Reading!
   """Industry spending on environmental protection across all areas in millions of kronor."""
   protectionOutlay: Reading!
   """Environmental sector value added in millions of kronor."""
@@ -13828,6 +14092,8 @@ type SwedishEnvironmentalEconomyYear {
 }
 
 input SwedishEnvironmentalEconomySelection {
+  """Values in million SEK and employment by industry. Broad and detailed classifications overlap. Exports are available for broad groups."""
+  environmentalSector: EnvironmentalSectorChoices
   """Environmentally motivated transfers by industry and either sector or environmental area, in thousands of kronor. These views overlap."""
   greenTransfers: GreenTransfersChoices
   """Environmental protection costs by industry and expenditure type. Amounts in millions of kronor and coefficients of variation in percent."""
@@ -14202,6 +14468,30 @@ input SwedishImmunisationSelection {
 }
 
 type SwedishStudentDebt {
+  """Receipts include fees. Annual charges and the share collected refer to the current payment year."""
+  collection(year: Int!): StudentLoanCollection
+  """Student debt written off in million SEK."""
+  amountWrittenOff: StatisticalSeries!
+  """Percentage of the annual charge paid."""
+  shareCollected: StatisticalSeries!
+  """Payments towards the current annual amount in million SEK."""
+  annualAmountPaid: StatisticalSeries!
+  """Annual amount charged in million SEK."""
+  amountCharged: StatisticalSeries!
+  """All payments received on student loans in million SEK."""
+  cashReceived: StatisticalSeries!
+  """People and amounts referred for collection of aid overpayments."""
+  aidEnforcement: Measure!
+  """People and amounts referred for collection on ordinary student loans."""
+  loanEnforcement: Measure!
+  """Annual amounts charged and paid for the payment year and percentage collected by estimated residence."""
+  loanRecovery: Measure!
+  """Cash payments in million SEK by year received, including fees."""
+  loanPayments: Measure!
+  """People and amounts written off by reason and debt type."""
+  debtWriteOffs: Measure!
+  """Borrowers and opening balance on 1 January by combination of loan schemes and estimated residence."""
+  loanCombinations: Measure!
   """Annual assessments on 1 January exclude recalled loans. Actual payments may differ."""
   assessments(year: Int!): AnnualLoanAssessments
   """Opening position on 1 January. Each borrower counts once across schemes."""
@@ -14227,6 +14517,16 @@ type SwedishStudentDebt {
 }
 
 type SwedishStudentDebtYear {
+  """Student debt written off in million SEK."""
+  amountWrittenOff: Reading!
+  """Percentage of the annual charge paid."""
+  shareCollected: Reading!
+  """Payments towards the current annual amount in million SEK."""
+  annualAmountPaid: Reading!
+  """Annual amount charged in million SEK."""
+  amountCharged: Reading!
+  """All payments received on student loans in million SEK."""
+  cashReceived: Reading!
   """Assessed annual repayment on 1 January in million SEK."""
   assessedAmount: Reading!
   """Borrowers in the annual assessment table including the zero amount band."""
@@ -14238,6 +14538,18 @@ type SwedishStudentDebtYear {
 }
 
 input SwedishStudentDebtSelection {
+  """People and amounts referred for collection of aid overpayments."""
+  aidEnforcement: AidEnforcementChoices
+  """People and amounts referred for collection on ordinary student loans."""
+  loanEnforcement: LoanEnforcementChoices
+  """Annual amounts charged and paid for the payment year and percentage collected by estimated residence."""
+  loanRecovery: LoanRecoveryChoices
+  """Cash payments in million SEK by year received, including fees."""
+  loanPayments: LoanPaymentsChoices
+  """People and amounts written off by reason and debt type."""
+  debtWriteOffs: DebtWriteOffsChoices
+  """Borrowers and opening balance on 1 January by combination of loan schemes and estimated residence."""
+  loanCombinations: LoanCombinationsChoices
   """Borrowers and assessed annual amounts in million SEK on 1 January by amount band in SEK. Excludes recalled loans. Includes certain fees from 2019. Cash payments can differ."""
   repaymentBands: RepaymentBandsChoices
   """Borrowers by opening balance band in SEK for ordinary and recalled loans. Measured on 1 January. Certain fees enter the figures in 2019."""
@@ -15029,6 +15341,22 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Higher vocational courses across all fields. A person may start more than one course."""
+  vocationalCourses(year: Int!): VocationalCourseParticipation
+  """Admitted students beginning higher vocational courses."""
+  courseStarts: StatisticalSeries!
+  """Eligible applicants for higher vocational courses."""
+  eligibleCourseApplicants: StatisticalSeries!
+  """Applicants for higher vocational courses."""
+  courseApplicants: StatisticalSeries!
+  """Applicants, eligible applicants and admissions at course start. Counts can overlap across fields."""
+  vocationalApplicants: Measure!
+  """Starts, students, graduates and graduation rates in narrow vocational fields."""
+  specialistTraining: Measure!
+  """Starts by prior education, upper secondary programme and place of birth. Small counts are rounded."""
+  vocationalBackground: Measure!
+  """Admitted students beginning higher vocational courses. A person can start several courses."""
+  vocationalStarts: Measure!
   """Foreign-born students on courses C and D and those passing. The combined count can include students on both courses. Totals are disclosure protected."""
   languagePasses: Measure!
   """Foreign-born learners resident for up to 14 years. Settlement and birthplace are alternative breakdowns. Disclosure protection can affect totals."""
@@ -15062,6 +15390,12 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Admitted students beginning higher vocational courses."""
+  courseStarts: Reading!
+  """Eligible applicants for higher vocational courses."""
+  eligibleCourseApplicants: Reading!
+  """Applicants for higher vocational courses."""
+  courseApplicants: Reading!
   """Men graduating from higher vocational education."""
   menVocationalGraduates: Reading!
   """Women graduating from higher vocational education."""
@@ -15073,6 +15407,14 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Applicants, eligible applicants and admissions at course start. Counts can overlap across fields."""
+  vocationalApplicants: VocationalApplicantsChoices
+  """Starts, students, graduates and graduation rates in narrow vocational fields."""
+  specialistTraining: SpecialistTrainingChoices
+  """Starts by prior education, upper secondary programme and place of birth. Small counts are rounded."""
+  vocationalBackground: VocationalBackgroundChoices
+  """Admitted students beginning higher vocational courses. A person can start several courses."""
+  vocationalStarts: VocationalStartsChoices
   """Foreign-born students on courses C and D and those passing. The combined count can include students on both courses. Totals are disclosure protected."""
   languagePasses: LanguagePassesChoices
   """Foreign-born learners resident for up to 14 years. Settlement and birthplace are alternative breakdowns. Disclosure protection can affect totals."""
@@ -18210,4 +18552,1071 @@ type SitePage {
   totalCount: Int!
   edges: [SiteEdge!]!
   pageInfo: PageInfo!
+}
+
+type SwedishEnvironmentalHealth {
+  """Survey estimates of access to nearby nature and uncertainty."""
+  outdoors(year: Int!): NatureAccessSurvey
+  """Smoking status among adults aged 18–84."""
+  tobacco(year: Int!): SmokingSurvey
+  """Private well use and testing have different denominators."""
+  drinkingWater(year: Int!): PrivateWaterSurvey
+  """Sun exposure in the previous twelve months."""
+  sun(year: Int!): SunSurvey
+  """Self-reported sensitivity in the adult population."""
+  symptoms(year: Int!): AllergySurvey
+  """Adult survey estimates of hearing loss and hearing aid use."""
+  hearing(year: Int!): HearingSurvey
+  """Adult survey estimates of severe noise disturbance in the last year."""
+  noise(year: Int!): HomeNoiseSurvey
+  """Housing conditions reported by adults aged 18–84 in survey years."""
+  homes(year: Int!): HomeExposureSurvey
+  """Published response count for the green space question."""
+  natureResponses: StatisticalSeries!
+  """Upper confidence limit for access to nearby green space, percent."""
+  nearbyNatureUpper: StatisticalSeries!
+  """Lower confidence limit for access to nearby green space, percent."""
+  nearbyNatureLower: StatisticalSeries!
+  """Percentage reporting green space within walking distance of home."""
+  nearbyNature: StatisticalSeries!
+  """Percentage reporting daily smoking."""
+  dailySmokers: StatisticalSeries!
+  """Percentage of private well users reporting a water test within three years."""
+  testedWells: StatisticalSeries!
+  """Percentage drinking water from a private dug or drilled well."""
+  wellUsers: StatisticalSeries!
+  """Percentage reporting no sunburn in the past year."""
+  noSunburn: StatisticalSeries!
+  """Percentage reporting nickel allergy or sensitivity."""
+  nickelAllergy: StatisticalSeries!
+  """Percentage using hearing aids among adults reporting hearing loss."""
+  hearingAids: StatisticalSeries!
+  """Percentage reporting reduced hearing."""
+  reportedHearingLoss: StatisticalSeries!
+  """Percentage very or extremely disturbed by rail traffic noise."""
+  railNoise: StatisticalSeries!
+  """Percentage very or extremely disturbed by road traffic noise."""
+  roadNoise: StatisticalSeries!
+  """Percentage reporting visible mould at home in the last year."""
+  visibleMould: StatisticalSeries!
+  """Percentage reporting visible damp damage at home."""
+  visibleDamp: StatisticalSeries!
+  """Transport to work, school and other activities, including combined responses."""
+  usualTransport: Measure!
+  """Travel time to and from daily activities."""
+  travelDuration: Measure!
+  """Frequency of time spent on a plot or patio at home."""
+  gardenVisits: Measure!
+  """Frequency of visiting green spaces during summer and winter."""
+  greenSpaceVisits: Measure!
+  """Access to a park, green space or nature on foot from home."""
+  greenSpaceAccess: Measure!
+  """Frequency of tobacco smoke exposure by setting."""
+  passiveSmoking: Measure!
+  """Daily cigarette consumption among smokers."""
+  cigaretteUse: Measure!
+  """Daily smoking, occasional smoking and smoking history."""
+  smokingHabits: Measure!
+  """Deliberate choice of foods grown without chemical pesticides."""
+  pesticideChoices: Measure!
+  """Frequency of eating selected foods."""
+  foodFrequency: Measure!
+  """Reported laboratory results among private well users with tested water."""
+  wellTestResults: Measure!
+  """Testing within three years among adults drinking water from their own well."""
+  privateWellTesting: Measure!
+  """Reported drinking water supply at home, including private wells."""
+  tapWaterSources: Measure!
+  """Tanning bed sessions and burns in the last year."""
+  tanningBeds: Measure!
+  """Frequency of shade, sunscreen and other protective measures by setting."""
+  sunProtection: Measure!
+  """Number of times sunburnt in the last year."""
+  sunburnFrequency: Measure!
+  """Tattoo area in handprints and symptoms among people with tattoos."""
+  tattooSizes: Measure!
+  """Tattoo colours and skin symptoms among people with tattoos."""
+  tattooColours: Measure!
+  """Temporary and permanent tattoos and reports of skin problems."""
+  tattooReactions: Measure!
+  """Use of hair dye and reported skin reactions."""
+  hairDye: Measure!
+  """Childhood eczema and hand eczema in the last year."""
+  eczemaHistory: Measure!
+  """Degree of difficulty among respondents with a disability."""
+  impairmentEffects: Measure!
+  """Respondents reporting a disability."""
+  reportedImpairment: Measure!
+  """Overall health ratings including combined responses."""
+  surveyHealth: Measure!
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months."""
+  recentSymptoms: Measure!
+  """Current or previous conditions including asthma and chronic bronchitis."""
+  respiratoryHistory: Measure!
+  """Reported symptoms in the past year by provoking condition."""
+  airwayTriggers: Measure!
+  """Severity of reactions to pollen, animals, foods and other allergens."""
+  allergenReactions: Measure!
+  """Reported allergy or sensitivity to nickel."""
+  nickelSensitivity: Measure!
+  """Frequency of earplug or hearing protector use."""
+  hearingProtection: Measure!
+  """High volume listening in the last month."""
+  headphoneVolume: Measure!
+  """Temporary blocked ears or ringing after loud sounds in the last year."""
+  loudSoundEffects: Measure!
+  """Frequency of ringing in the ears and disturbance among those affected."""
+  earRinging: Measure!
+  """Reported hearing loss and, among those affected, use of hearing aids."""
+  hearingDifficulty: Measure!
+  """Reasons for sleeping without an open window."""
+  closedWindowReasons: Measure!
+  """Frequency of sleeping with the window open."""
+  openWindowSleep: Measure!
+  """Features facing windows, including major roads, railways and greenery."""
+  windowOutlook: Measure!
+  """Measures taken to reduce noise at home."""
+  noiseControl: Measure!
+  """Frequency of disruptions to sleep, conversation and other activities."""
+  trafficNoiseEffects: Measure!
+  """Extent of disturbance by noise source in the past year, including combined responses."""
+  noiseAnnoyance: Measure!
+  """Difficulty opening windows due to smell or soot from wood burning."""
+  woodSmokeVentilation: Measure!
+  """Neighbours who regularly burn wood or other solid fuels by reported distance."""
+  nearbyBurning: Measure!
+  """Type of equipment among those burning solid fuel regularly."""
+  solidFuelEquipment: Measure!
+  """Regular burning of wood or other solid fuel at home."""
+  solidFuelUse: Measure!
+  """Furred animals kept at home by species."""
+  furryPets: Measure!
+  """Housing register information for survey respondents under Swedish crowding standard 2."""
+  surveyCrowding: Measure!
+  """Visible damp damage and reports of mould growth or smell."""
+  dampAndMould: Measure!
+  """Ratings inside and outside the home, including combined responses."""
+  perceivedAir: Measure!
+  """Difficulty controlling temperature, excess summer heat and winter cold."""
+  thermalComfort: Measure!
+  """Frequency of discomfort from exhaust, smoke, odours and other environmental factors in the last three months."""
+  homeIrritants: Measure!
+}
+
+type SwedishEnvironmentalHealthYear {
+  """Published response count for the green space question."""
+  natureResponses: Reading!
+  """Upper confidence limit for access to nearby green space, percent."""
+  nearbyNatureUpper: Reading!
+  """Lower confidence limit for access to nearby green space, percent."""
+  nearbyNatureLower: Reading!
+  """Percentage reporting green space within walking distance of home."""
+  nearbyNature: Reading!
+  """Percentage reporting daily smoking."""
+  dailySmokers: Reading!
+  """Percentage of private well users reporting a water test within three years."""
+  testedWells: Reading!
+  """Percentage drinking water from a private dug or drilled well."""
+  wellUsers: Reading!
+  """Percentage reporting no sunburn in the past year."""
+  noSunburn: Reading!
+  """Percentage reporting nickel allergy or sensitivity."""
+  nickelAllergy: Reading!
+  """Percentage using hearing aids among adults reporting hearing loss."""
+  hearingAids: Reading!
+  """Percentage reporting reduced hearing."""
+  reportedHearingLoss: Reading!
+  """Percentage very or extremely disturbed by rail traffic noise."""
+  railNoise: Reading!
+  """Percentage very or extremely disturbed by road traffic noise."""
+  roadNoise: Reading!
+  """Percentage reporting visible mould at home in the last year."""
+  visibleMould: Reading!
+  """Percentage reporting visible damp damage at home."""
+  visibleDamp: Reading!
+}
+
+input SwedishEnvironmentalHealthSelection {
+  """Transport to work, school and other activities, including combined responses."""
+  usualTransport: UsualTransportChoices
+  """Travel time to and from daily activities."""
+  travelDuration: TravelDurationChoices
+  """Frequency of time spent on a plot or patio at home."""
+  gardenVisits: GardenVisitsChoices
+  """Frequency of visiting green spaces during summer and winter."""
+  greenSpaceVisits: GreenSpaceVisitsChoices
+  """Access to a park, green space or nature on foot from home."""
+  greenSpaceAccess: GreenSpaceAccessChoices
+  """Frequency of tobacco smoke exposure by setting."""
+  passiveSmoking: PassiveSmokingChoices
+  """Daily cigarette consumption among smokers."""
+  cigaretteUse: CigaretteUseChoices
+  """Daily smoking, occasional smoking and smoking history."""
+  smokingHabits: SmokingHabitsChoices
+  """Deliberate choice of foods grown without chemical pesticides."""
+  pesticideChoices: PesticideChoicesChoices
+  """Frequency of eating selected foods."""
+  foodFrequency: FoodFrequencyChoices
+  """Reported laboratory results among private well users with tested water."""
+  wellTestResults: WellTestResultsChoices
+  """Testing within three years among adults drinking water from their own well."""
+  privateWellTesting: PrivateWellTestingChoices
+  """Reported drinking water supply at home, including private wells."""
+  tapWaterSources: TapWaterSourcesChoices
+  """Tanning bed sessions and burns in the last year."""
+  tanningBeds: TanningBedsChoices
+  """Frequency of shade, sunscreen and other protective measures by setting."""
+  sunProtection: SunProtectionChoices
+  """Number of times sunburnt in the last year."""
+  sunburnFrequency: SunburnFrequencyChoices
+  """Tattoo area in handprints and symptoms among people with tattoos."""
+  tattooSizes: TattooSizesChoices
+  """Tattoo colours and skin symptoms among people with tattoos."""
+  tattooColours: TattooColoursChoices
+  """Temporary and permanent tattoos and reports of skin problems."""
+  tattooReactions: TattooReactionsChoices
+  """Use of hair dye and reported skin reactions."""
+  hairDye: HairDyeChoices
+  """Childhood eczema and hand eczema in the last year."""
+  eczemaHistory: EczemaHistoryChoices
+  """Degree of difficulty among respondents with a disability."""
+  impairmentEffects: ImpairmentEffectsChoices
+  """Respondents reporting a disability."""
+  reportedImpairment: ReportedImpairmentChoices
+  """Overall health ratings including combined responses."""
+  surveyHealth: SurveyHealthChoices
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months."""
+  recentSymptoms: RecentSymptomsChoices
+  """Current or previous conditions including asthma and chronic bronchitis."""
+  respiratoryHistory: RespiratoryHistoryChoices
+  """Reported symptoms in the past year by provoking condition."""
+  airwayTriggers: AirwayTriggersChoices
+  """Severity of reactions to pollen, animals, foods and other allergens."""
+  allergenReactions: AllergenReactionsChoices
+  """Reported allergy or sensitivity to nickel."""
+  nickelSensitivity: NickelSensitivityChoices
+  """Frequency of earplug or hearing protector use."""
+  hearingProtection: HearingProtectionChoices
+  """High volume listening in the last month."""
+  headphoneVolume: HeadphoneVolumeChoices
+  """Temporary blocked ears or ringing after loud sounds in the last year."""
+  loudSoundEffects: LoudSoundEffectsChoices
+  """Frequency of ringing in the ears and disturbance among those affected."""
+  earRinging: EarRingingChoices
+  """Reported hearing loss and, among those affected, use of hearing aids."""
+  hearingDifficulty: HearingDifficultyChoices
+  """Reasons for sleeping without an open window."""
+  closedWindowReasons: ClosedWindowReasonsChoices
+  """Frequency of sleeping with the window open."""
+  openWindowSleep: OpenWindowSleepChoices
+  """Features facing windows, including major roads, railways and greenery."""
+  windowOutlook: WindowOutlookChoices
+  """Measures taken to reduce noise at home."""
+  noiseControl: NoiseControlChoices
+  """Frequency of disruptions to sleep, conversation and other activities."""
+  trafficNoiseEffects: TrafficNoiseEffectsChoices
+  """Extent of disturbance by noise source in the past year, including combined responses."""
+  noiseAnnoyance: NoiseAnnoyanceChoices
+  """Difficulty opening windows due to smell or soot from wood burning."""
+  woodSmokeVentilation: WoodSmokeVentilationChoices
+  """Neighbours who regularly burn wood or other solid fuels by reported distance."""
+  nearbyBurning: NearbyBurningChoices
+  """Type of equipment among those burning solid fuel regularly."""
+  solidFuelEquipment: SolidFuelEquipmentChoices
+  """Regular burning of wood or other solid fuel at home."""
+  solidFuelUse: SolidFuelUseChoices
+  """Furred animals kept at home by species."""
+  furryPets: FurryPetsChoices
+  """Housing register information for survey respondents under Swedish crowding standard 2."""
+  surveyCrowding: SurveyCrowdingChoices
+  """Visible damp damage and reports of mould growth or smell."""
+  dampAndMould: DampAndMouldChoices
+  """Ratings inside and outside the home, including combined responses."""
+  perceivedAir: PerceivedAirChoices
+  """Difficulty controlling temperature, excess summer heat and winter cold."""
+  thermalComfort: ThermalComfortChoices
+  """Frequency of discomfort from exhaust, smoke, odours and other environmental factors in the last three months."""
+  homeIrritants: HomeIrritantsChoices
+}
+
+"""Choose exact labels from homeIrritants.classifications. Omit a choice to browse."""
+input HomeIrritantsChoices {
+  setting: String
+  source: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from thermalComfort.classifications. Omit a choice to browse."""
+input ThermalComfortChoices {
+  problem: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from perceivedAir.classifications. Omit a choice to browse."""
+input PerceivedAirChoices {
+  setting: String
+  rating: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dampAndMould.classifications. Omit a choice to browse."""
+input DampAndMouldChoices {
+  indicator: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyCrowding.classifications. Omit a choice to browse."""
+input SurveyCrowdingChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from furryPets.classifications. Omit a choice to browse."""
+input FurryPetsChoices {
+  animal: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelUse.classifications. Omit a choice to browse."""
+input SolidFuelUseChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelEquipment.classifications. Omit a choice to browse."""
+input SolidFuelEquipmentChoices {
+  equipment: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nearbyBurning.classifications. Omit a choice to browse."""
+input NearbyBurningChoices {
+  distance: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from woodSmokeVentilation.classifications. Omit a choice to browse."""
+input WoodSmokeVentilationChoices {
+  frequency: String
+  problem: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from noiseAnnoyance.classifications. Omit a choice to browse."""
+input NoiseAnnoyanceChoices {
+  source: String
+  severity: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from trafficNoiseEffects.classifications. Omit a choice to browse."""
+input TrafficNoiseEffectsChoices {
+  effect: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from noiseControl.classifications. Omit a choice to browse."""
+input NoiseControlChoices {
+  action: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from windowOutlook.classifications. Omit a choice to browse."""
+input WindowOutlookChoices {
+  setting: String
+  outlook: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from openWindowSleep.classifications. Omit a choice to browse."""
+input OpenWindowSleepChoices {
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from closedWindowReasons.classifications. Omit a choice to browse."""
+input ClosedWindowReasonsChoices {
+  reason: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingDifficulty.classifications. Omit a choice to browse."""
+input HearingDifficultyChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from earRinging.classifications. Omit a choice to browse."""
+input EarRingingChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loudSoundEffects.classifications. Omit a choice to browse."""
+input LoudSoundEffectsChoices {
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from headphoneVolume.classifications. Omit a choice to browse."""
+input HeadphoneVolumeChoices {
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingProtection.classifications. Omit a choice to browse."""
+input HearingProtectionChoices {
+  activity: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nickelSensitivity.classifications. Omit a choice to browse."""
+input NickelSensitivityChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from allergenReactions.classifications. Omit a choice to browse."""
+input AllergenReactionsChoices {
+  allergen: String
+  severity: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from airwayTriggers.classifications. Omit a choice to browse."""
+input AirwayTriggersChoices {
+  symptom: String
+  trigger: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from respiratoryHistory.classifications. Omit a choice to browse."""
+input RespiratoryHistoryChoices {
+  condition: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recentSymptoms.classifications. Omit a choice to browse."""
+input RecentSymptomsChoices {
+  symptom: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyHealth.classifications. Omit a choice to browse."""
+input SurveyHealthChoices {
+  rating: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedImpairment.classifications. Omit a choice to browse."""
+input ReportedImpairmentChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from impairmentEffects.classifications. Omit a choice to browse."""
+input ImpairmentEffectsChoices {
+  difficulty: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from eczemaHistory.classifications. Omit a choice to browse."""
+input EczemaHistoryChoices {
+  indicator: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hairDye.classifications. Omit a choice to browse."""
+input HairDyeChoices {
+  indicator: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooReactions.classifications. Omit a choice to browse."""
+input TattooReactionsChoices {
+  tattoo: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooColours.classifications. Omit a choice to browse."""
+input TattooColoursChoices {
+  colour: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooSizes.classifications. Omit a choice to browse."""
+input TattooSizesChoices {
+  size: String
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunburnFrequency.classifications. Omit a choice to browse."""
+input SunburnFrequencyChoices {
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunProtection.classifications. Omit a choice to browse."""
+input SunProtectionChoices {
+  setting: String
+  action: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tanningBeds.classifications. Omit a choice to browse."""
+input TanningBedsChoices {
+  indicator: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tapWaterSources.classifications. Omit a choice to browse."""
+input TapWaterSourcesChoices {
+  source: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateWellTesting.classifications. Omit a choice to browse."""
+input PrivateWellTestingChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from wellTestResults.classifications. Omit a choice to browse."""
+input WellTestResultsChoices {
+  result: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from foodFrequency.classifications. Omit a choice to browse."""
+input FoodFrequencyChoices {
+  food: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pesticideChoices.classifications. Omit a choice to browse."""
+input PesticideChoicesChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from smokingHabits.classifications. Omit a choice to browse."""
+input SmokingHabitsChoices {
+  status: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from cigaretteUse.classifications. Omit a choice to browse."""
+input CigaretteUseChoices {
+  quantity: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from passiveSmoking.classifications. Omit a choice to browse."""
+input PassiveSmokingChoices {
+  setting: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceAccess.classifications. Omit a choice to browse."""
+input GreenSpaceAccessChoices {
+  response: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceVisits.classifications. Omit a choice to browse."""
+input GreenSpaceVisitsChoices {
+  season: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gardenVisits.classifications. Omit a choice to browse."""
+input GardenVisitsChoices {
+  setting: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from travelDuration.classifications. Omit a choice to browse."""
+input TravelDurationChoices {
+  duration: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from usualTransport.classifications. Omit a choice to browse."""
+input UsualTransportChoices {
+  purpose: String
+  mode: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from climateResponses.classifications. Omit a choice to browse."""
+input ClimateResponsesChoices {
+  indicator: String
+  frequency: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from groundwaterReadings.classifications. Omit a choice to browse."""
+input GroundwaterReadingsChoices {
+  indicator: String
+  site: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolAidByAge.classifications. Omit a choice to browse."""
+input SchoolAidByAgeChoices {
+  location: String
+  benefit: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loanCombinations.classifications. Omit a choice to browse."""
+input LoanCombinationsChoices {
+  schemes: String
+  residence: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from debtWriteOffs.classifications. Omit a choice to browse."""
+input DebtWriteOffsChoices {
+  debt: String
+  reason: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loanPayments.classifications. Omit a choice to browse."""
+input LoanPaymentsChoices {
+  scheme: String
+  component: String
+  sex: String
+}
+
+"""Choose exact labels from loanRecovery.classifications. Omit a choice to browse."""
+input LoanRecoveryChoices {
+  scheme: String
+  residence: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loanEnforcement.classifications. Omit a choice to browse."""
+input LoanEnforcementChoices {
+  scheme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from aidEnforcement.classifications. Omit a choice to browse."""
+input AidEnforcementChoices {
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gasSupplierChanges.classifications. Omit a choice to browse."""
+input GasSupplierChangesChoices {
+  customer: String
+  statistic: String
+}
+
+"""Choose exact labels from protectedAreaManagers.classifications. Omit a choice to browse."""
+input ProtectedAreaManagersChoices {
+  manager: String
+  protection: String
+  statistic: String
+}
+
+"""Choose exact labels from environmentalSector.classifications. Omit a choice to browse."""
+input EnvironmentalSectorChoices {
+  detail: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from buildingPriceIndex.classifications. Omit a choice to browse."""
+input BuildingPriceIndexChoices {
+  housing: String
+  index: String
+}
+
+"""Choose exact labels from incomeQuartiles.classifications. Omit a choice to browse."""
+input IncomeQuartilesChoices {
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeTaxBands.classifications. Omit a choice to browse."""
+input IncomeTaxBandsChoices {
+  sex: String
+  age: String
+  band: String
+}
+
+"""Choose exact labels from taxComponents.classifications. Omit a choice to browse."""
+input TaxComponentsChoices {
+  component: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalStarts.classifications. Omit a choice to browse."""
+input VocationalStartsChoices {
+  sex: String
+  field: String
+  age: String
+}
+
+"""Choose exact labels from vocationalBackground.classifications. Omit a choice to browse."""
+input VocationalBackgroundChoices {
+  sex: String
+  field: String
+  education: String
+  programme: String
+  birthplace: String
+}
+
+"""Choose exact labels from specialistTraining.classifications. Omit a choice to browse."""
+input SpecialistTrainingChoices {
+  sex: String
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalApplicants.classifications. Omit a choice to browse."""
+input VocationalApplicantsChoices {
+  sex: String
+  field: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByContract.classifications. Omit a choice to browse."""
+input WorkSymptomsByContractChoices {
+  cause: String
+  sex: String
+  employment: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByRemoteWork.classifications. Omit a choice to browse."""
+input WorkSymptomsByRemoteWorkChoices {
+  cause: String
+  sex: String
+  remoteWork: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByIncome.classifications. Omit a choice to browse."""
+input WorkSymptomsByIncomeChoices {
+  cause: String
+  sex: String
+  income: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByIndustry.classifications. Omit a choice to browse."""
+input WorkSymptomsByIndustryChoices {
+  cause: String
+  sex: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsBySector.classifications. Omit a choice to browse."""
+input WorkSymptomsBySectorChoices {
+  cause: String
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByEducation.classifications. Omit a choice to browse."""
+input WorkSymptomsByEducationChoices {
+  cause: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from workSymptomsByAge.classifications. Omit a choice to browse."""
+input WorkSymptomsByAgeChoices {
+  cause: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+type HomeExposureSurvey {
+  """Percentage reporting visible damp damage at home."""
+  damp: AnnualFact!
+  """Percentage reporting visible mould at home in the last year."""
+  mould: AnnualFact!
+}
+
+type HomeNoiseSurvey {
+  """Percentage very or extremely disturbed by road traffic noise."""
+  road: AnnualFact!
+  """Percentage very or extremely disturbed by rail traffic noise."""
+  rail: AnnualFact!
+}
+
+type HearingSurvey {
+  """Percentage reporting reduced hearing."""
+  loss: AnnualFact!
+  """Percentage using hearing aids among adults reporting hearing loss."""
+  aids: AnnualFact!
+}
+
+type AllergySurvey {
+  """Percentage reporting nickel allergy or sensitivity."""
+  nickel: AnnualFact!
+}
+
+type SunSurvey {
+  """Percentage reporting no sunburn in the past year."""
+  noBurns: AnnualFact!
+}
+
+type PrivateWaterSurvey {
+  """Percentage drinking water from a private dug or drilled well."""
+  privateWells: AnnualFact!
+  """Percentage of private well users reporting a water test within three years."""
+  tested: AnnualFact!
+}
+
+type SmokingSurvey {
+  """Percentage reporting daily smoking."""
+  daily: AnnualFact!
+}
+
+type NatureAccessSurvey {
+  """Percentage reporting green space within walking distance of home."""
+  access: AnnualFact!
+  """Lower confidence limit for access to nearby green space, percent."""
+  lower: AnnualFact!
+  """Upper confidence limit for access to nearby green space, percent."""
+  upper: AnnualFact!
+  """Published response count for the green space question."""
+  responses: AnnualFact!
+}
+
+type ClimateSurvey {
+  """Adults who often worry about climate change, percent."""
+  concern: AnnualFact!
+  """Adults who often act to reduce their climate footprint, percent."""
+  action: AnnualFact!
+}
+
+type GroundwaterChemistry {
+  """Median groundwater nitrate in mg/L."""
+  nitrate: AnnualFact!
+  """Sites reporting nitrate in the selected year."""
+  nitrateSites: AnnualFact!
+  """Median groundwater chloride in mg/L."""
+  chloride: AnnualFact!
+  """Median groundwater alkalinity as mg bicarbonate per litre."""
+  alkalinity: AnnualFact!
+}
+
+type SchoolAidPayments {
+  """People receiving school aid in Sweden or abroad."""
+  recipients: AnnualFact!
+  """School aid paid in million SEK."""
+  payments: AnnualFact!
+}
+
+type StudentLoanCollection {
+  """All payments received on student loans in million SEK."""
+  receipts: AnnualFact!
+  """Annual amount charged in million SEK."""
+  charged: AnnualFact!
+  """Payments towards the current annual amount in million SEK."""
+  paid: AnnualFact!
+  """Percentage of the annual charge paid."""
+  share: AnnualFact!
+  """Student debt written off in million SEK."""
+  writtenOff: AnnualFact!
+}
+
+type GasSupplierSwitches {
+  """Household customers switching natural gas supplier."""
+  customers: AnnualFact!
+  """Household installations changing gas supplier."""
+  installations: AnnualFact!
+}
+
+type ReserveManagers {
+  """Number of nature reserves managed by municipalities."""
+  municipal: AnnualFact!
+  """Number of nature reserves managed by county administrative boards."""
+  county: AnnualFact!
+}
+
+type EnvironmentalSectorTotals {
+  """Environmental goods and services exports in million SEK."""
+  exports: AnnualFact!
+  """Environmental goods and services production in million SEK."""
+  production: AnnualFact!
+}
+
+type ConstructionPriceIndices {
+  """Tender prices for apartment buildings, 1968 equals 100."""
+  apartments: AnnualFact!
+}
+
+type PersonalIncomeLevels {
+  """Median net income in thousand SEK."""
+  median: AnnualFact!
+  """Mean net income in thousand SEK."""
+  mean: AnnualFact!
+}
+
+type PersonalTaxComponents {
+  """Taxable earned income in million SEK."""
+  taxableIncome: AnnualFact!
+  """Final tax in million SEK."""
+  finalTax: AnnualFact!
+}
+
+type VocationalCourseParticipation {
+  """Applicants for higher vocational courses."""
+  applicants: AnnualFact!
+  """Eligible applicants for higher vocational courses."""
+  eligible: AnnualFact!
+  """Admitted students beginning higher vocational courses."""
+  starts: AnnualFact!
+}
+
+type OccupationalHealthSurvey {
+  """Share of employed people reporting work-related health problems, percent."""
+  share: AnnualFact!
+  """Uncertainty of the reported share in percentage points."""
+  uncertainty: AnnualFact!
 }

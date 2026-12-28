@@ -1,0 +1,23 @@
+query Groundwater {
+  sweden {
+    water {
+      groundwater(year: 2021) {
+        nitrate { value unit source { publisher } }
+        nitrateSites { value unit }
+        chloride { value unit }
+        alkalinity { value unit }
+      }
+    }
+    compare(
+      fromYear: 2019
+      toYear: 2021
+      series: [
+        { water: { groundwaterReadings: { indicator: "Nitrate", site: "Site 10001_1", statistic: "Reading" } } }
+        { water: { groundwaterReadings: { indicator: "Nitrate", site: "Reporting sites", statistic: "Median" } } }
+      ]
+    ) {
+      columns { series { unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

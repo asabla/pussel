@@ -1,15 +1,15 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 75 additional portal datasets. Only the environmental monitoring register has a 2026 observation in this release. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 93 additional portal datasets. Only the environmental monitoring register has a 2026 observation. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 507 | 282,047 | 2,202,703 |
+| SCB PxWeb v2 | 526 | 292,655 | 2,281,891 |
 | Kolada, national indicators | 878 | 1,856 | 16,400 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and real estate | 1 | 45 | 675 |
-| Havs- och vattenmyndigheten, aquatic monitoring | 4 | 491 | 8,424 |
+| Havs- och vattenmyndigheten, aquatic monitoring | 8 | 947 | 19,090 |
 | Försäkringskassan, social insurance | 30 | 4,948 | 74,779 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 57 | 13,448 | 244,344 |
 | SLU, National Forest Inventory | 41 | 1,453 | 37,132 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 210 | 52,510 | 499,689 |
-| CSN, student finance | 36 | 26,394 | 229,903 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 272 | 96,628 | 601,755 |
+| CSN, student finance | 44 | 27,942 | 247,708 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 28 | 28 | 1,436 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -36,9 +36,29 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Civic Tech Sweden, agency workforce | 1 | 604 | 9,003 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
-| **Total** | **1,878** | **388,176** | **3,399,215** |
+| **Total** | **1,971** | **444,906** | **3,608,940** |
 
-The 71 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,878 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,842 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 72 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 1,971 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 1,935 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Environmental health and groundwater
+
+The [Public Health Agency](https://www.folkhalsomyndigheten.se/) publishes the environmental health survey under CC0. The 62 tables cover adults aged 18–84. Questions vary across the 1999, 2007, 2015 and 2023 waves. Some apply only to a subset of respondents. For example, hearing aid use is measured among people who report reduced hearing. Use the published combined responses and totals, since categories can overlap.
+
+The [Swedish Agency for Marine and Water Management](https://www.havochvatten.se/) publishes groundwater workbooks for alkalinity, chloride, nitrate and the alkalinity to sulphate ratio under CC0. Each workbook covers 112 sites across 1996–2021. Pussel retains 10,458 readings and calculates 104 annual medians and 104 reporting site counts. Each reporting site carries equal weight. Missing cells contribute neither a zero nor a site. The ratio uses milliequivalents per litre for both quantities.
+
+## Student payments, work and industry
+
+[CSN](https://www.csn.se/) publishes school aid by benefit and age, opening loan balances by scheme combination and residence, annual charges, receipts, write-offs and claims sent for enforcement under CC0. Claims refer to referrals during the year. Receipts follow the year of payment. Opening balances use 1 January.
+
+The following CC0 tables are available through [Statistics Sweden](https://www.statistikdatabasen.scb.se/). The table identifiers are included here for source verification.
+
+| Subject | Tables | Scope |
+| --- | --- | --- |
+| Work-related health | 3883, 3882, 1337, 5052, 4023, 1356, 5060 | Swedish Work Environment Authority survey. Accidents, other conditions and the published combined figure by seven breakdowns. Survey years vary from 2018 to 2024. |
+| Higher vocational education | 6462, 6464, 6466, 4382 | Courses from 2020 and specialist occupations from 2014. Course starts can count one individual more than once. The background view uses birthplace. |
+| Environmental sector | 5440, 6036 | Overlapping broad and detailed industries, 2003–2024. Exports are available for the broad groups. |
+| Income and taxation | 6679, 745, 3949 | Personal incomes in constant prices, income tax bands and tax components. For table 3949 the column label for the mean across everyone says thousand SEK while its unit metadata says million. Pussel uses thousand SEK, consistent with the total divided by the population. |
+| Housing, nature and gas | 870, 3767, 3979 | Construction price indices, protected areas by manager and natural gas supplier changes. The gas reporting organisation changed during 2020–2022. |
 
 ## Environmental monitoring sites
 

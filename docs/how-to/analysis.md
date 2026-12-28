@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How close is green space to home? | [Compare survey waves](#compare-survey-waves) |
+| What does the groundwater median represent? | [Check groundwater coverage](#check-groundwater-coverage) |
+| How much of the annual loan charge was paid? | [Separate loan payments from charges](#separate-loan-payments-from-charges) |
+| What share of workers reported health problems? | [Read work and income statistics](#read-work-and-income-statistics) |
 | Which sites fall in a map window? | [Map monitoring sites](#map-monitoring-sites) |
 | Which figures can I compare? | [Check populations and units](#check-populations-and-units) |
 | What does an average hide? | [Apartment prices](#compare-prices-and-counts) · [Polling coverage](#check-how-many-polls-reported-a-party-share) |
@@ -14,6 +18,30 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare survey waves
+
+Run [EnvironmentalHealth](../../examples/EnvironmentalHealth.graphql) and inspect the results for `grönområde`. Access measures whether a green space is within walking distance. Visits measure how often a person spends time there.
+
+For 2023, 96.1% of adults aged 18–84 reported access. The published confidence limits are 95.9% and 96.4%, with 85,879 responses. The count describes the survey sample. Use the published percentage for the population estimate.
+
+Open [CompareSurveyWaves](../../examples/CompareSurveyWaves.graphql) to compare ages 18–29 and 65–84. Use `commonYears` to select 2015 and 2023. Leave 2016–2022 missing. To add uncertainty, repeat each selection with `statistic` set to `Lower confidence limit` and `Upper confidence limit`.
+
+## Check groundwater coverage
+
+Run [Groundwater](../../examples/Groundwater.graphql). Compare the site reading with the median column for the same year. In 2021, 106 sites reported nitrate and the median was about 0.148 mg/L. Each site has equal weight. For a trend across a fixed group, use `groundwaterReadings` to select the same sites in both years and check their observation status. The reporting network changes over time.
+
+## Separate loan payments from charges
+
+Run [StudentPayments](../../examples/StudentPayments.graphql). Divide the 2025 amount credited against annual charges (14,765.5 million SEK) by the amount charged (15,973 million SEK). Rounded to one decimal place, the result matches the published 92.4%. Total receipts of 17,319.4 million SEK include payments outside the current annual charge and fees. Keep the 711.4 million SEK in write-offs separate.
+
+The same query returns vocational course applicants, eligible applicants and starts. A person can participate in multiple courses. Avoid treating the three counts as a cohort of unique students.
+
+## Read work and income statistics
+
+Run [WorkAndIncome](../../examples/WorkAndIncome.graphql). In 2024, 25% of employed people aged 16–74 reported work-related health problems. The margin is one percentage point. Switch to `workSymptomsByIndustry` for the industry breakdown. Use the published combined figure because one person can report more than one cause.
+
+The income fields describe individuals and use thousands of SEK at constant prices. Environmental sector production and exports use millions of SEK. These series share a calendar year but have different populations and units.
 
 ## Compare employment rates by disability
 

@@ -215,6 +215,19 @@ public sealed partial class Discovery
         BindSoftwareJobs();
         BindEnterpriseWeb();
         BindStudentGrants();
+        BindEnvironmentalHealth();
+        BindClimateAttitudes();
+        BindGroundwaterChemistry();
+        BindSchoolAid();
+        BindStudentLoanCollection();
+        BindGasSupplierChanges();
+        BindReserveManagement();
+        BindEnvironmentalSector();
+        BindConstructionPrices();
+        BindPersonalIncomes();
+        BindTaxComponents();
+        BindVocationalCourses();
+        BindOccupationalHealth();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -752,6 +765,109 @@ public sealed partial class Discovery
 
         Map("EntrySupport.students", "studentFinance.entryRecipients", "persons");
         Map("EntrySupport.paid", "studentFinance.entryPayments", "SEK million");
+    }
+
+    private void BindEnvironmentalHealth()
+    {
+        Map("HomeExposureSurvey.damp", "environmentalHealth.visibleDamp", "%");
+        Map("HomeExposureSurvey.mould", "environmentalHealth.visibleMould", "%");
+
+        Map("HomeNoiseSurvey.road", "environmentalHealth.roadNoise", "%");
+        Map("HomeNoiseSurvey.rail", "environmentalHealth.railNoise", "%");
+
+        Map("HearingSurvey.loss", "environmentalHealth.reportedHearingLoss", "%");
+        Map("HearingSurvey.aids", "environmentalHealth.hearingAids", "%");
+
+        Map("AllergySurvey.nickel", "environmentalHealth.nickelAllergy", "%");
+
+        Map("SunSurvey.noBurns", "environmentalHealth.noSunburn", "%");
+
+        Map("PrivateWaterSurvey.privateWells", "environmentalHealth.wellUsers", "%");
+        Map("PrivateWaterSurvey.tested", "environmentalHealth.testedWells", "%");
+
+        Map("SmokingSurvey.daily", "environmentalHealth.dailySmokers", "%");
+
+        Map("NatureAccessSurvey.access", "environmentalHealth.nearbyNature", "%");
+        Map("NatureAccessSurvey.lower", "environmentalHealth.nearbyNatureLower", "%");
+        Map("NatureAccessSurvey.upper", "environmentalHealth.nearbyNatureUpper", "%");
+        Map("NatureAccessSurvey.responses", "environmentalHealth.natureResponses", "responses");
+    }
+
+    private void BindClimateAttitudes()
+    {
+        Map("ClimateSurvey.concern", "climate.frequentConcern", "%");
+        Map("ClimateSurvey.action", "climate.frequentAction", "%");
+    }
+
+    private void BindGroundwaterChemistry()
+    {
+        Map("GroundwaterChemistry.nitrate", "water.medianNitrate", "mg/L");
+        Map("GroundwaterChemistry.nitrateSites", "water.reportingNitrateSites", "sites");
+        Map("GroundwaterChemistry.chloride", "water.medianChloride", "mg/L");
+        Map("GroundwaterChemistry.alkalinity", "water.medianAlkalinity", "mg HCO₃/L");
+    }
+
+    private void BindSchoolAid()
+    {
+        Map("SchoolAidPayments.recipients", "studentFinance.schoolAidRecipients", "persons");
+        Map("SchoolAidPayments.payments", "studentFinance.schoolAidPaid", "SEK million");
+    }
+
+    private void BindStudentLoanCollection()
+    {
+        Map("StudentLoanCollection.receipts", "studentDebt.cashReceived", "SEK million");
+        Map("StudentLoanCollection.charged", "studentDebt.amountCharged", "SEK million");
+        Map("StudentLoanCollection.paid", "studentDebt.annualAmountPaid", "SEK million");
+        Map("StudentLoanCollection.share", "studentDebt.shareCollected", "%");
+        Map("StudentLoanCollection.writtenOff", "studentDebt.amountWrittenOff", "SEK million");
+    }
+
+    private void BindGasSupplierChanges()
+    {
+        Map("GasSupplierSwitches.customers", "energy.gasCustomersSwitching", "customers");
+        Map("GasSupplierSwitches.installations", "energy.gasInstallationsSwitching", "installations");
+    }
+
+    private void BindReserveManagement()
+    {
+        Map("ReserveManagers.municipal", "nature.municipalReserves", "areas");
+        Map("ReserveManagers.county", "nature.countyReserves", "areas");
+    }
+
+    private void BindEnvironmentalSector()
+    {
+        Map("EnvironmentalSectorTotals.exports", "environmentalEconomy.greenExports", "SEK million");
+        Map("EnvironmentalSectorTotals.production", "environmentalEconomy.greenProduction", "SEK million");
+    }
+
+    private void BindConstructionPrices()
+    {
+        Map("ConstructionPriceIndices.apartments", "housing.apartmentTenderIndex", "index");
+    }
+
+    private void BindPersonalIncomes()
+    {
+        Map("PersonalIncomeLevels.median", "householdEconomy.medianNetIncome", "SEK thousand");
+        Map("PersonalIncomeLevels.mean", "householdEconomy.meanNetIncome", "SEK thousand");
+    }
+
+    private void BindTaxComponents()
+    {
+        Map("PersonalTaxComponents.taxableIncome", "taxation.taxableIncomeTotal", "SEK million");
+        Map("PersonalTaxComponents.finalTax", "taxation.finalTaxTotal", "SEK million");
+    }
+
+    private void BindVocationalCourses()
+    {
+        Map("VocationalCourseParticipation.applicants", "adultEducation.courseApplicants", "persons");
+        Map("VocationalCourseParticipation.eligible", "adultEducation.eligibleCourseApplicants", "persons");
+        Map("VocationalCourseParticipation.starts", "adultEducation.courseStarts", "persons");
+    }
+
+    private void BindOccupationalHealth()
+    {
+        Map("OccupationalHealthSurvey.share", "work.workRelatedProblems", "%");
+        Map("OccupationalHealthSurvey.uncertainty", "work.workProblemsUncertainty", "percentage points");
     }
 
     private void BindEcosystems()

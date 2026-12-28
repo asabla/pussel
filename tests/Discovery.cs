@@ -17,9 +17,9 @@ public sealed partial class Pilot
         Assert.Null(data["errors"]);
 
         var topics = data["data"]!["sweden"]!["topics"]!.AsArray();
-        Assert.Equal(71, topics.Count);
-        Assert.Equal(695, topics.Sum(t => (int)t!["measureCount"]!));
-        Assert.Equal(388176, topics.Sum(t => (int)t!["seriesCount"]!));
+        Assert.Equal(72, topics.Count);
+        Assert.Equal(772, topics.Sum(t => (int)t!["measureCount"]!));
+        Assert.Equal(444906, topics.Sum(t => (int)t!["seriesCount"]!));
 
         var wind = data["data"]!["discover"]!["edges"]![0]!["node"]!["series"]!["edges"]![0]!["node"]!;
         Assert.Equal("sweden.energy.windPower", (string)wind["path"]!);
@@ -59,8 +59,8 @@ public sealed partial class Pilot
 
         var all = measures.ToArray();
         Assert.Equal((int)result["all"]!["totalCount"]!, all.Length);
-        Assert.Equal(695, all.Select(e => (string)e!["node"]!["path"]!).Distinct().Count());
-        Assert.Equal(388176, all.Sum(e => (int)e!["node"]!["seriesCount"]!));
+        Assert.Equal(772, all.Select(e => (string)e!["node"]!["path"]!).Distinct().Count());
+        Assert.Equal(444906, all.Sum(e => (int)e!["node"]!["seriesCount"]!));
 
         var linked = result["portal"]!["edges"]![0]!["node"]!;
         Assert.True((bool)linked["hasData"]!);

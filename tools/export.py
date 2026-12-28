@@ -77,6 +77,59 @@ def hotel_demand(lookup):
         )
 
 
+def environmental_survey(topics, series):
+    """Align the same response across estimates, limits and sample size."""
+    for topic in topics:
+        for group in topic["groups"]:
+            if group["dimensions"][-3:] != ["Age", "Sex", "Statistic"]:
+                continue
+            if (
+                topic["field"] == "environmentalHealth"
+                or group["field"] == "climateResponses"
+            ):
+                path = "sweden." + topic["field"] + "." + group["field"]
+                yield from survey_responses(path, group, series)
+
+
+def survey_responses(path, group, series):
+    columns = {
+        "Share": "estimate_pct",
+        "Lower confidence limit": "lower_pct",
+        "Upper confidence limit": "upper_pct",
+        "Responses": "responses",
+    }
+    rows = {}
+    for item in group["items"]:
+        *choices, age, sex, statistic = item["values"]
+        categories = dict(zip(group["dimensions"][:-3], choices, strict=True))
+        response = json.dumps(categories, ensure_ascii=False)
+        column = columns[statistic]
+        expected = "responses" if column == "responses" else "%"
+        if item["unit"] != expected:
+            raise ValueError(f"Unexpected {statistic} unit in {path}")
+
+        source = series[item["id"]]
+        for point in source["points"]:
+            if point["value"] is None:
+                continue
+            key = response, age, sex, point["year"]
+            if key not in rows:
+                rows[key] = dict(
+                    path=path,
+                    categories=response,
+                    age=age,
+                    sex=sex,
+                    year=point["year"],
+                    sourceId=source["sourceId"],
+                )
+
+            row = rows[key]
+            if column in row or source["sourceId"] != row["sourceId"]:
+                raise ValueError(f"Ambiguous {statistic} in {path}")
+            row[column] = point["value"]
+    yield from (rows[key] for key in sorted(rows))
+
+
 def health_survey(topics, series):
     """Align the published statistics by question, exact population and year."""
     statistics = {
@@ -227,6 +280,11 @@ def site_features(series, projections):
 
 def write_examples(z):
     for example in (
+        "EnvironmentalHealth",
+        "Groundwater",
+        "StudentPayments",
+        "WorkAndIncome",
+        "CompareSurveyWaves",
         "MonitoringSites",
         "HouseholdResources",
         "StudentSupport",
@@ -335,6 +393,23 @@ def main():
                 "sourceId",
             ],
             participation_estimates(topics, series),
+        )
+        table(
+            z,
+            "environmental-health",
+            [
+                "path",
+                "categories",
+                "age",
+                "sex",
+                "year",
+                "estimate_pct",
+                "lower_pct",
+                "upper_pct",
+                "responses",
+                "sourceId",
+            ],
+            environmental_survey(topics, series),
         )
         table(
             z,
@@ -487,6 +562,10 @@ def main():
 
 Start with sweden.csv. It aligns {len(columns)} selected series by calendar year. Use columns.csv to look up IDs.
 Direct investment positions and returns are in billion SEK. Net transactions are in million SEK.
+Use EnvironmentalHealth.graphql for survey estimates and confidence limits, and CompareSurveyWaves.graphql for age groups.
+Use Groundwater.graphql for individual site readings and annual medians across reporting sites.
+Use StudentPayments.graphql for loan receipts, charges and vocational courses.
+Use WorkAndIncome.graphql for work-related health problems and income measures.
 Open sites.geojson in a GIS or use MonitoringSites.graphql to filter by map bounds.
 Coordinates are longitude then latitude in WGS 84 degrees. Join seriesId to series.csv.
 The 2026 counts describe mapped sites on the snapshot date. They do not measure sampling activity.
@@ -515,6 +594,7 @@ Court percentiles use months. Fast-track medians use weeks and different startin
 Use participation.csv for living conditions and disability at work. Each row keeps the exact population,
 percentage share, margin in percentage points, estimated people and count margin in thousands. A blank
 means that no numeric value was published. Do not combine the different disability definitions.
+Use environmental-health.csv for adult environmental survey responses by age, sex and survey year.
 Use health-survey.csv for aligned survey percentages, published confidence limits and response counts.
 Compare within one breakdown, age range and sex. Groups can overlap. Response counts are not population weights.
 The income and birthplace breakdowns cover ages 16–84, education 25–84 and employment 16–64.

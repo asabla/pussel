@@ -1,0 +1,17 @@
+# The intervening years have no survey results. Keep their status when plotting.
+query CompareSurveyWaves {
+  sweden {
+    compare(
+      fromYear: 2015
+      toYear: 2023
+      series: [
+        { environmentalHealth: { greenSpaceAccess: { response: "Yes", age: "18–29 years", sex: "All", statistic: "Share" } } }
+        { environmentalHealth: { greenSpaceAccess: { response: "Yes", age: "65–84 years", sex: "All", statistic: "Share" } } }
+      ]
+    ) {
+      commonYears
+      columns { series { unit categories { dimension value } } }
+      rows { year readings { value status } }
+    }
+  }
+}

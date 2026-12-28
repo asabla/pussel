@@ -1,0 +1,28 @@
+query WorkAndIncome {
+  sweden {
+    work {
+      healthProblems(year: 2024) {
+        share { value unit source { publisher } }
+        uncertainty { value unit }
+      }
+    }
+    householdEconomy {
+      personalIncomes(year: 2024) {
+        median { value unit }
+        mean { value unit }
+      }
+    }
+    environmentalEconomy {
+      industryTotals(year: 2024) {
+        exports { value unit }
+        production { value unit }
+      }
+    }
+    taxation {
+      taxBases(year: 2024) {
+        taxableIncome { value unit }
+        finalTax { value unit }
+      }
+    }
+  }
+}

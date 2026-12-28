@@ -536,7 +536,8 @@
       "aidEducationAge",
       "aidGrantAge",
       "aidPaceGrant",
-      "aidEducationPace"
+      "aidEducationPace",
+      "schoolAidByAge"
     ],
     "related": [
       "financialSecurity"
@@ -551,7 +552,9 @@
       "sweden.studentFinance.aidEducationAge",
       "sweden.studentFinance.aidGrantAge",
       "sweden.studentFinance.aidPaceGrant",
-      "sweden.studentFinance.aidEducationPace"
+      "sweden.studentFinance.aidEducationPace",
+      "sweden.studentFinance.schoolPayments",
+      "sweden.studentFinance.schoolAidByAge"
     ]
   },
   {
@@ -1780,7 +1783,9 @@
     "name": "Personal taxation",
     "description": "Taxable incomes, deductions and assessed capital outcomes.",
     "measures": [
-      "taxAssessments"
+      "taxAssessments",
+      "incomeTaxBands",
+      "taxComponents"
     ],
     "related": [
       "earnings",
@@ -1788,7 +1793,10 @@
     ],
     "paths": [
       "sweden.taxation.income",
-      "sweden.taxation.taxAssessments"
+      "sweden.taxation.taxAssessments",
+      "sweden.taxation.taxBases",
+      "sweden.taxation.incomeTaxBands",
+      "sweden.taxation.taxComponents"
     ]
   },
   {
@@ -2981,10 +2989,11 @@
     "owner": "environmentalEconomy",
     "key": "greenEconomy",
     "name": "Environmental goods and services",
-    "description": "Employment and economic output associated with environmental activities.",
+    "description": "Employment, value added, production, exports and sales associated with environmental activities.",
     "measures": [
       "environmentalActivities",
-      "environmentalTurnover"
+      "environmentalTurnover",
+      "environmentalSector"
     ],
     "related": [
       "enterprisePerformance",
@@ -2992,7 +3001,9 @@
     ],
     "paths": [
       "sweden.environmentalEconomy.sector",
-      "sweden.environmentalEconomy.environmentalTurnover"
+      "sweden.environmentalEconomy.environmentalTurnover",
+      "sweden.environmentalEconomy.industryTotals",
+      "sweden.environmentalEconomy.environmentalSector"
     ]
   },
   {
@@ -3086,7 +3097,8 @@
       "designatedArea",
       "siteSizes",
       "marineSites",
-      "reserveOwners"
+      "reserveOwners",
+      "protectedAreaManagers"
     ],
     "related": [
       "conservation",
@@ -3097,7 +3109,9 @@
       "sweden.nature.protectedShares",
       "sweden.nature.siteSizes",
       "sweden.nature.marineSites",
-      "sweden.nature.reserveOwners"
+      "sweden.nature.reserveOwners",
+      "sweden.nature.management",
+      "sweden.nature.protectedAreaManagers"
     ]
   },
   {
@@ -3329,7 +3343,8 @@
       "debtByAge",
       "debtBands",
       "loanBalances",
-      "loanBands"
+      "loanBands",
+      "loanCombinations"
     ],
     "related": [
       "studySupport",
@@ -3340,7 +3355,8 @@
       "sweden.studentDebt.debtByAge",
       "sweden.studentDebt.debtBands",
       "sweden.studentDebt.loanBalances",
-      "sweden.studentDebt.loanBands"
+      "sweden.studentDebt.loanBands",
+      "sweden.studentDebt.loanCombinations"
     ]
   },
   {
@@ -3721,10 +3737,14 @@
     "owner": "adultEducation",
     "key": "vocationalTraining",
     "name": "Higher vocational education",
-    "description": "Entrants and graduates by field of higher vocational education.",
+    "description": "Applications, starts and graduates in higher vocational education, including short courses and specialist occupations.",
     "measures": [
       "vocationalEntrants",
-      "vocationalGraduates"
+      "vocationalGraduates",
+      "vocationalStarts",
+      "vocationalBackground",
+      "specialistTraining",
+      "vocationalApplicants"
     ],
     "related": [
       "skills",
@@ -3733,7 +3753,12 @@
     "paths": [
       "sweden.adultEducation.qualifications",
       "sweden.adultEducation.vocationalEntrants",
-      "sweden.adultEducation.vocationalGraduates"
+      "sweden.adultEducation.vocationalGraduates",
+      "sweden.adultEducation.vocationalCourses",
+      "sweden.adultEducation.vocationalStarts",
+      "sweden.adultEducation.vocationalBackground",
+      "sweden.adultEducation.specialistTraining",
+      "sweden.adultEducation.vocationalApplicants"
     ]
   },
   {
@@ -4104,7 +4129,8 @@
     "measures": [
       "newHousePrices",
       "newHouseTenure",
-      "newHouseDevelopers"
+      "newHouseDevelopers",
+      "buildingPriceIndex"
     ],
     "related": [
       "homes",
@@ -4115,7 +4141,9 @@
       "sweden.housing.buildingPrices",
       "sweden.housing.newHousePrices",
       "sweden.housing.newHouseTenure",
-      "sweden.housing.newHouseDevelopers"
+      "sweden.housing.newHouseDevelopers",
+      "sweden.housing.constructionPrices",
+      "sweden.housing.buildingPriceIndex"
     ]
   },
   {
@@ -4318,7 +4346,8 @@
       "individualFractiles",
       "householdFractiles",
       "distributionIndicators",
-      "incomeByDecile"
+      "incomeByDecile",
+      "incomeQuartiles"
     ],
     "related": [
       "incomeAdequacy",
@@ -4330,7 +4359,9 @@
       "sweden.householdEconomy.individualFractiles",
       "sweden.householdEconomy.householdFractiles",
       "sweden.householdEconomy.distributionIndicators",
-      "sweden.householdEconomy.incomeByDecile"
+      "sweden.householdEconomy.incomeByDecile",
+      "sweden.householdEconomy.personalIncomes",
+      "sweden.householdEconomy.incomeQuartiles"
     ]
   },
   {
@@ -4991,6 +5022,321 @@
       "sweden.studentFinance.entrySchool",
       "sweden.studentFinance.entryAge",
       "sweden.studentFinance.entryLevel"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "indoorExposure",
+    "name": "Indoor environment",
+    "description": "Housing conditions and exposure to damp, combustion products and other irritants.",
+    "measures": [
+      "homeIrritants",
+      "thermalComfort",
+      "perceivedAir",
+      "dampAndMould",
+      "surveyCrowding",
+      "furryPets",
+      "solidFuelUse",
+      "solidFuelEquipment",
+      "nearbyBurning",
+      "woodSmokeVentilation"
+    ],
+    "related": [
+      "crowding",
+      "airQuality",
+      "heatingPollution"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.homes",
+      "sweden.environmentalHealth.homeIrritants",
+      "sweden.environmentalHealth.thermalComfort",
+      "sweden.environmentalHealth.perceivedAir",
+      "sweden.environmentalHealth.dampAndMould",
+      "sweden.environmentalHealth.surveyCrowding",
+      "sweden.environmentalHealth.furryPets",
+      "sweden.environmentalHealth.solidFuelUse",
+      "sweden.environmentalHealth.solidFuelEquipment",
+      "sweden.environmentalHealth.nearbyBurning",
+      "sweden.environmentalHealth.woodSmokeVentilation"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "residentialNoise",
+    "name": "Noise and sleep",
+    "description": "Noise sources, mitigation and disruption to sleep and daily activities.",
+    "measures": [
+      "noiseAnnoyance",
+      "trafficNoiseEffects",
+      "noiseControl",
+      "windowOutlook",
+      "openWindowSleep",
+      "closedWindowReasons"
+    ],
+    "related": [
+      "indoorExposure",
+      "mobility",
+      "hearingHealth",
+      "noiseExposure"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.noise",
+      "sweden.environmentalHealth.noiseAnnoyance",
+      "sweden.environmentalHealth.trafficNoiseEffects",
+      "sweden.environmentalHealth.noiseControl",
+      "sweden.environmentalHealth.windowOutlook",
+      "sweden.environmentalHealth.openWindowSleep",
+      "sweden.environmentalHealth.closedWindowReasons"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "hearingHealth",
+    "name": "Hearing and sound exposure",
+    "description": "Hearing difficulty, sound levels, protective behaviour and ringing in the ears.",
+    "measures": [
+      "hearingDifficulty",
+      "earRinging",
+      "loudSoundEffects",
+      "headphoneVolume",
+      "hearingProtection"
+    ],
+    "related": [
+      "residentialNoise",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.hearing",
+      "sweden.environmentalHealth.hearingDifficulty",
+      "sweden.environmentalHealth.earRinging",
+      "sweden.environmentalHealth.loudSoundEffects",
+      "sweden.environmentalHealth.headphoneVolume",
+      "sweden.environmentalHealth.hearingProtection"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "allergicSymptoms",
+    "name": "Allergies and respiratory symptoms",
+    "description": "Allergens, respiratory triggers and self-reported symptoms.",
+    "measures": [
+      "nickelSensitivity",
+      "allergenReactions",
+      "airwayTriggers",
+      "respiratoryHistory",
+      "recentSymptoms",
+      "surveyHealth",
+      "reportedImpairment",
+      "impairmentEffects"
+    ],
+    "related": [
+      "indoorExposure",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.symptoms",
+      "sweden.environmentalHealth.nickelSensitivity",
+      "sweden.environmentalHealth.allergenReactions",
+      "sweden.environmentalHealth.airwayTriggers",
+      "sweden.environmentalHealth.respiratoryHistory",
+      "sweden.environmentalHealth.recentSymptoms",
+      "sweden.environmentalHealth.surveyHealth",
+      "sweden.environmentalHealth.reportedImpairment",
+      "sweden.environmentalHealth.impairmentEffects"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "skinExposure",
+    "name": "Skin and sun exposure",
+    "description": "Sun protection, sunburn, eczema and reactions to hair colour and tattoos.",
+    "measures": [
+      "eczemaHistory",
+      "hairDye",
+      "tattooReactions",
+      "tattooColours",
+      "tattooSizes",
+      "sunburnFrequency",
+      "sunProtection",
+      "tanningBeds"
+    ],
+    "related": [
+      "allergicSymptoms",
+      "behaviour"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.sun",
+      "sweden.environmentalHealth.eczemaHistory",
+      "sweden.environmentalHealth.hairDye",
+      "sweden.environmentalHealth.tattooReactions",
+      "sweden.environmentalHealth.tattooColours",
+      "sweden.environmentalHealth.tattooSizes",
+      "sweden.environmentalHealth.sunburnFrequency",
+      "sweden.environmentalHealth.sunProtection",
+      "sweden.environmentalHealth.tanningBeds"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "everydayExposure",
+    "name": "Food, water and tobacco",
+    "description": "Household drinking water, food habits, smoking and exposure to other people’s smoke.",
+    "measures": [
+      "tapWaterSources",
+      "privateWellTesting",
+      "wellTestResults",
+      "foodFrequency",
+      "pesticideChoices",
+      "smokingHabits",
+      "cigaretteUse",
+      "passiveSmoking"
+    ],
+    "related": [
+      "waterAccess",
+      "groundwaterChemistry",
+      "behaviour"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.drinkingWater",
+      "sweden.environmentalHealth.tobacco",
+      "sweden.environmentalHealth.tapWaterSources",
+      "sweden.environmentalHealth.privateWellTesting",
+      "sweden.environmentalHealth.wellTestResults",
+      "sweden.environmentalHealth.foodFrequency",
+      "sweden.environmentalHealth.pesticideChoices",
+      "sweden.environmentalHealth.smokingHabits",
+      "sweden.environmentalHealth.cigaretteUse",
+      "sweden.environmentalHealth.passiveSmoking"
+    ]
+  },
+  {
+    "owner": "environmentalHealth",
+    "key": "outdoorLife",
+    "name": "Outdoor life and travel",
+    "description": "Access to nature, time outdoors and everyday travel.",
+    "measures": [
+      "greenSpaceAccess",
+      "greenSpaceVisits",
+      "gardenVisits",
+      "travelDuration",
+      "usualTransport"
+    ],
+    "related": [
+      "mobility",
+      "indoorExposure"
+    ],
+    "paths": [
+      "sweden.environmentalHealth.outdoors",
+      "sweden.environmentalHealth.greenSpaceAccess",
+      "sweden.environmentalHealth.greenSpaceVisits",
+      "sweden.environmentalHealth.gardenVisits",
+      "sweden.environmentalHealth.travelDuration",
+      "sweden.environmentalHealth.usualTransport"
+    ]
+  },
+  {
+    "owner": "climate",
+    "key": "climateAttitudes",
+    "name": "Climate concerns and actions",
+    "description": "How often adults feel concern or hope and act to reduce their climate footprint.",
+    "measures": [
+      "climateResponses"
+    ],
+    "related": [
+      "consumptionFootprint",
+      "outdoorLife"
+    ],
+    "paths": [
+      "sweden.climate.attitudes",
+      "sweden.climate.climateResponses"
+    ]
+  },
+  {
+    "owner": "water",
+    "key": "groundwaterChemistry",
+    "name": "Groundwater chemistry",
+    "description": "Readings at monitoring sites and annual medians across the sites reporting each indicator.",
+    "measures": [
+      "groundwaterReadings"
+    ],
+    "related": [
+      "waterQuality",
+      "freshwaterEcosystems",
+      "everydayExposure"
+    ],
+    "paths": [
+      "sweden.water.groundwater",
+      "sweden.water.groundwaterReadings"
+    ]
+  },
+  {
+    "owner": "studentDebt",
+    "key": "loanCollection",
+    "name": "Collection and write-offs",
+    "description": "Cash received, annual charges paid, enforcement referrals and debt written off.",
+    "measures": [
+      "debtWriteOffs",
+      "loanPayments",
+      "loanRecovery",
+      "loanEnforcement",
+      "aidEnforcement"
+    ],
+    "related": [
+      "loanBalances",
+      "repaymentAssessment"
+    ],
+    "paths": [
+      "sweden.studentDebt.collection",
+      "sweden.studentDebt.debtWriteOffs",
+      "sweden.studentDebt.loanPayments",
+      "sweden.studentDebt.loanRecovery",
+      "sweden.studentDebt.loanEnforcement",
+      "sweden.studentDebt.aidEnforcement"
+    ]
+  },
+  {
+    "owner": "energy",
+    "key": "gasMarket",
+    "name": "Natural gas market",
+    "description": "Supplier changes by type of customer and delivery point.",
+    "measures": [
+      "gasSupplierChanges"
+    ],
+    "related": [
+      "powerMarket"
+    ],
+    "paths": [
+      "sweden.energy.gasSwitching",
+      "sweden.energy.gasSupplierChanges"
+    ]
+  },
+  {
+    "owner": "work",
+    "key": "occupationalHealth",
+    "name": "Work-related health problems",
+    "description": "Survey estimates of health problems caused by accidents and other working conditions.",
+    "measures": [
+      "workSymptomsByContract",
+      "workSymptomsByRemoteWork",
+      "workSymptomsByIncome",
+      "workSymptomsByIndustry",
+      "workSymptomsBySector",
+      "workSymptomsByEducation",
+      "workSymptomsByAge"
+    ],
+    "related": [
+      "workEnvironment",
+      "wellbeing"
+    ],
+    "paths": [
+      "sweden.work.healthProblems",
+      "sweden.work.workSymptomsByContract",
+      "sweden.work.workSymptomsByRemoteWork",
+      "sweden.work.workSymptomsByIncome",
+      "sweden.work.workSymptomsByIndustry",
+      "sweden.work.workSymptomsBySector",
+      "sweden.work.workSymptomsByEducation",
+      "sweden.work.workSymptomsByAge"
     ]
   }
 ]

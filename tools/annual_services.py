@@ -13,6 +13,7 @@ import annual_land
 import annual_libraries
 import annual_programmes
 import annual_public
+import groundwater
 
 
 def kolada(raw, spec):
@@ -130,6 +131,8 @@ def project(key, plan, raw, source, cache=None):
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]
         cells = reader(cache, key, spec)
+    elif provider == "HaV" and "heading" in spec:
+        cells = groundwater.observations(annual_public.sheet(raw, 1), spec)
     elif provider == "Formas":
         reader = {
             "decisions": annual_programmes.decisions,

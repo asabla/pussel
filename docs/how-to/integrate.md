@@ -56,4 +56,6 @@ Use `participation.csv` to analyse living conditions and disability at work. Fil
 
 Open `sites.geojson` in a GIS. Each feature has a WGS 84 point and a `seriesId` that joins to `id` in `series.csv`. Use the `snapshot` property for the register date.
 
-Start with `sweden.csv` for 475 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.
+Open `environmental-health.csv` for the adult environmental health survey. Filter by `path`, then use `categories`, `age`, `sex` and `year` to select a population and response. Each row aligns the estimate and confidence limits in percent with the response count. Empty cells indicate missing values. Use `sourceId` to find the question wording and eligibility notes in `sources.csv`.
+
+Start with `sweden.csv` for 519 selected series aligned by year. The file `health-survey.csv` places estimates, bounds and response counts alongside each other for each survey population. Use `series.csv` to look up subjects, concepts, measures, GraphQL paths and labels for every series. Join `observations.csv` by series ID. Use the observation’s publication when present, otherwise the series’ source ID, to look up credits in `sources.csv`.

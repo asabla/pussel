@@ -34,6 +34,16 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `environmentalHealth.outdoors`, `environmentalHealth.drinkingWater` | `greenSpaceAccess`, `privateWellTesting` | Adult survey estimates, limits and response counts by survey wave |
+| `environmentalHealth.homes`, `environmentalHealth.noise`, `environmentalHealth.hearing` | `dampAndMould`, `noiseAnnoyance`, `hearingDifficulty` | Indoor conditions, disturbance, hearing loss and aid use |
+| `environmentalHealth.symptoms`, `environmentalHealth.sun`, `environmentalHealth.tobacco` | `nickelSensitivity`, `sunburnFrequency`, `smokingHabits` | Self-reported health and exposures |
+| `climate.attitudes` | `climateResponses` | Concern, hope and personal action |
+| `water.groundwater` | `groundwaterReadings` | Annual site medians and nitrate reporting coverage |
+| `studentDebt.collection`, `studentFinance.schoolPayments` | `loanRecovery`, `loanPayments`, `schoolAidByAge` | Current charges, receipts and aid payments |
+| `adultEducation.vocationalCourses`, `work.healthProblems` | `vocationalApplicants`, `workSymptomsByAge` | Course applicants and work-related symptoms in different populations |
+| `environmentalEconomy.industryTotals`, `nature.management` | `environmentalSector`, `protectedAreaManagers` | Production and exports, nature reserves by manager |
+| `housing.constructionPrices`, `energy.gasSwitching` | `buildingPriceIndex`, `gasSupplierChanges` | Tender prices, gas customers and installations |
+| `taxation.taxBases`, `householdEconomy.personalIncomes` | `taxComponents`, `incomeQuartiles` | Tax totals in millions and personal net income in thousands of SEK |
 | `environment.networks` | `monitoringSites` | Registered site counts by programme in the 2026 snapshot |
 | `housing.occupancy` | `householdCoverage` | Households, mean size and population coverage |
 | `housing.expenseItems`, `housing.incomeAfterHousing` | `housingExpenseItems`, `residualByAge` | Rent in SEK, equalised income in thousands of SEK |
@@ -109,7 +119,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 1,842 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 1,935 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

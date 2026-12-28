@@ -476,6 +476,28 @@ def check_precipitation(raw, series):
     return len(station["points"])
 
 
+def groundwater_cells(raw):
+    rows = dict(annual_public.sheet(raw, 1))
+    for column, label in rows[4].items():
+        if column == "A":
+            continue
+        values = []
+        year = int(label)
+        for index, row in rows.items():
+            if index < 5 or not row.get(column):
+                continue
+            value = float(row[column])
+            yield ("Site " + row["A"], "Reading"), year, value
+            values.append(value)
+
+        if values:
+            values.sort()
+            middle = len(values) // 2
+            center = (values[middle] + values[(len(values) - 1) // 2]) / 2
+            yield ("Reporting sites", "Median"), year, center
+            yield ("Reporting sites", "Site count"), year, len(values)
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -497,6 +519,8 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from senior_survey_cells(layout, raw)
     elif plan["provider"] == "FK":
         yield from insurance_cells(layout, raw)
+    elif plan["provider"] == "HaV" and "heading" in layout:
+        yield from groundwater_cells(raw)
     elif plan["provider"] in ("HaV", "Boverket"):
         yield from worksheet_cells(layout, raw)
     elif plan["provider"] == "Formas":
@@ -659,7 +683,16 @@ def check_table(source, raw, series, plan, migration):
     time = next(
         k
         for k in dims
-        if k in ("Tid", "time", "Kalenderår", "Skuldberäkningsdatum", "År")
+        if k
+        in (
+            "Tid",
+            "time",
+            "Kalenderår",
+            "Skuldberäkningsdatum",
+            "År",
+            "Betalningsår",
+            "Inbetalningsår",
+        )
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]

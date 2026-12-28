@@ -1,0 +1,26 @@
+query StudentPayments {
+  sweden {
+    studentDebt {
+      collection(year: 2025) {
+        receipts { value unit source { publisher } }
+        charged { value unit }
+        paid { value unit }
+        share { value unit }
+        writtenOff { value unit }
+      }
+    }
+    studentFinance {
+      schoolPayments(year: 2025) {
+        recipients { value unit }
+        payments { value unit }
+      }
+    }
+    adultEducation {
+      vocationalCourses(year: 2025) {
+        applicants { value unit }
+        eligible { value unit }
+        starts { value unit }
+      }
+    }
+  }
+}

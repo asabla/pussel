@@ -1,0 +1,19 @@
+query EnvironmentalHealth {
+  discover(search: "grönområde", first: 10) {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    environmentalHealth {
+      outdoors(year: 2023) {
+        access { value unit source { publisher } }
+        lower { value unit }
+        upper { value unit }
+        responses { value unit }
+      }
+      drinkingWater(year: 2023) {
+        privateWells { value unit }
+        tested { value unit }
+      }
+    }
+  }
+}

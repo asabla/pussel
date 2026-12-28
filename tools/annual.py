@@ -100,6 +100,8 @@ def observation_years(provider, axis, codes, categories):
 def unit_for(key, dimensions, cats, plan):
     if plan.get("debt"):
         return debt_unit(dimensions, cats)
+    if metric := plan.get("metric"):
+        return metric["units"][dimensions[metric["axis"]]]
     if "caseUnits" in plan:
         return plan["caseUnits"][dimensions["Mått"]]
     if "measureUnits" in plan:
@@ -144,6 +146,13 @@ def unit_for(key, dimensions, cats, plan):
 
 
 def validate_scope(key, plan, codes, cats):
+    if metric := plan.get("metric"):
+        labels = cats[metric["axis"]]["label"]
+        require(
+            labels == metric["labels"] and labels.keys() == metric["units"].keys(),
+            key + " unexpected statistical measures",
+        )
+
     if "publishedUnits" in plan:
         units = cats["ContentsCode"]["unit"]
         bases = {code: units[code]["base"] for code in codes["ContentsCode"]}
@@ -198,7 +207,9 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "Use reported totals. A student can appear in several categories."
         )
-    if "caseUnits" in plan:
+    if method := plan.get("surveyMethod"):
+        source["method"] = method
+    elif "caseUnits" in plan:
         source["notes"].append(
             "Reported cases only. The place of infection may be unknown. Official statistics from 2023."
         )
@@ -232,6 +243,12 @@ def time_dimension(key, plan, ids):
         return "Skuldberäkningsdatum"
     if provider == "SLU":
         return annual_land.inventory_period(ids)
+    if year_axis := plan.get("yearAxis"):
+        require(
+            provider == "CSN" and year_axis in ("År", "Inbetalningsår", "Betalningsår"),
+            key + " unexpected annual period",
+        )
+        return year_axis
     return TIME_AXES[provider]
 
 
@@ -658,6 +675,9 @@ def build(cache, plans, records):
                     "inventory",
                     "measureUnits",
                     "caseUnits",
+                    "yearAxis",
+                    "metric",
+                    "surveyMethod",
                     "statisticUnits",
                     "debt",
                     "publishedUnits",
