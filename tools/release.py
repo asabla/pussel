@@ -18,6 +18,10 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Habo="www.habo.se",
+    Varberg="varberg.se",
+    Helsingborg="oppnadata.helsingborg.se",
+    UmeaEnergi="opendata.umea.se",
     OpenKnowledge="free.entryscape.com",
     Umea="opendata.umea.se",
     Skovde="karta.skovde.se",
@@ -79,6 +83,15 @@ HOSTS = dict(
 
 class FixedHost(request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # The portal still links to the previous publication timestamp for this ledger.
+        if (
+            req.full_url
+            == "https://varberg.se/download/18.64b3f6e618e0c092f3c82b18/1712569357891/Leverant%C3%B6rsreskontra2024.csv"
+            and newurl
+            == "https://varberg.se/download/18.64b3f6e618e0c092f3c82b18/1731319035567/Leverant%C3%B6rsreskontra2024.csv"
+        ):
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
         # Malmö signs a temporary download URL for this single GeoJSON resource.
         target = parse.urlsplit(newurl)
         resource = "cffa4c12-4fda-4b63-babc-5892d3c57b9b"
@@ -124,7 +137,8 @@ def download(cache, plans):
         if files := plan.get("layout", {}).get("files"):
             for year, item in files.items():
                 annual.require(
-                    provider in ("Skatteverket", "Digg", "Transportstyrelsen", "KB")
+                    provider
+                    in ("Skatteverket", "Digg", "Transportstyrelsen", "KB", "Varberg")
                     and len(year) == 4
                     and year.isdigit(),
                     key,

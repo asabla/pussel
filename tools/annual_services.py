@@ -12,6 +12,7 @@ import annual_counts
 import annual_flow
 import annual_land
 import annual_libraries
+import annual_local
 import annual_marine
 import annual_medicines
 import annual_ocean
@@ -93,6 +94,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "Helsingborg",
     "OpenKnowledge",
     "RegionSkane",
     "HydroObs",
@@ -113,6 +115,8 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "Habo": annual_local.local_history,
+    "UmeaEnergi": annual_local.utility_months,
     "OpenKnowledge": annual_regions.data_scores,
     "Umea": annual_regions.branch_activity,
     "Vakin": annual_regions.waste_services,
@@ -156,6 +160,7 @@ def project(key, plan, raw, source, cache=None):
         source["parts"] = json.loads(raw)
         reader = {
             "Skatteverket": annual_public.assessments,
+            "Varberg": annual_local.supplier_activity,
             "KB": annual_libraries.activity,
             "Digg": annual_programmes.procurement,
             "Transportstyrelsen": annual_activity.airport_traffic,

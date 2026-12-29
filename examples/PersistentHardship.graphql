@@ -1,0 +1,25 @@
+query PersistentHardship {
+  discover(topic: "householdEconomy", search: "inkomstfattigdom") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      hardshipTrends(year: 2024) {
+        adults { value unit }
+        young { value unit source { publisher portalUri } }
+      }
+      incomeHardship {
+        classifications(dimension: "Threshold") { edges { node { value } } }
+      }
+    }
+    compare(fromYear: 2023, toYear: 2024, series: [
+      { named: HARDSHIP_TRENDS_ADULTS }
+      { householdEconomy: { incomeHardship: {
+        threshold: "Absolute", age: "25 and older", duration: "Persistent",
+        adjustment: "Unadjusted", sex: "All"
+      } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

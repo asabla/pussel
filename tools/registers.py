@@ -461,6 +461,9 @@ def snapshot(key, raw, source, captured, layout=None):
     source["licence"] = (
         "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
     )
+    if source["provider"] == "Helsingborg":
+        source["licence"] = "CC BY 4.0"
+        return service_listings(key, raw, captured, layout)
     if layout and "feature" in layout:
         return mapped_locations(key, raw, captured, layout)
     if source["provider"] == "KSamsok":
@@ -534,3 +537,36 @@ def mapped_locations(key, raw, captured, layout):
         locations=[sites[k] for k in sorted(sites)],
         snapshot=captured.isoformat(),
     )
+
+
+def service_listings(key, raw, captured, layout):
+    """Count identified facilities once. A parking record can contain multiple bays."""
+    ids = set()
+    counts = Counter()
+    for row in csv.DictReader(StringIO(raw.decode("utf-8-sig")), delimiter=";"):
+        identity = row["OBJECTID"]
+        if (
+            not identity
+            or identity in ids
+            or row[layout["column"]] != layout["category"]
+        ):
+            raise ValueError("Invalid service listing")
+        ids.add(identity)
+        if layout["column"] == "skoltyp":
+            group = {
+                "Helsingborgs stads skolor": "Municipal",
+                "Fristående": "Independent",
+            }[row["huvudman"]]
+        else:
+            group = {"oppen": "Open", "": "Unspecified"}[row["Status"]]
+        counts[group] += 1
+    if not counts:
+        raise ValueError("Empty service register")
+    for group, count in [("All", len(ids)), *sorted(counts.items())]:
+        yield reading(
+            key,
+            dict(Area="Helsingborg", Service=layout["service"], Group=group),
+            captured,
+            "listings",
+            count,
+        )

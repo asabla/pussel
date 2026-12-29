@@ -1,0 +1,20 @@
+query LocalRegisters {
+  discover(topic: "transport", search: "parkering") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    educationFinance {
+      schoolFunding(year: 2025) {
+        compulsory { value unit source { publisher licence } }
+        upperSecondary { value unit }
+      }
+    }
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { transport: { parkingListings: { area: "Helsingborg", use: "Accessible", status: "All" } } }
+      { transport: { parkingListings: { area: "Helsingborg", use: "Accessible", status: "Unspecified" } } }
+      { education: { educationListings: { area: "Helsingborg", service: "Preschool", operator: "Municipal" } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

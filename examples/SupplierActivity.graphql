@@ -1,0 +1,14 @@
+query SupplierActivity {
+  discover(topic: "publicAdministration", search: "verifikationer") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    compare(fromYear: 2022, toYear: 2025, series: [
+      { publicAdministration: { invoiceActivity: { area: "Varberg", statistic: "All lines", month: "12" } } }
+      { publicAdministration: { invoiceActivity: { area: "Varberg", statistic: "Distinct vouchers", month: "12" } } }
+      { publicAdministration: { invoiceActivity: { area: "Varberg", statistic: "Negative lines", month: "12" } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

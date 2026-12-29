@@ -778,6 +778,85 @@ def check_mapped_listings(layout, raw, series, captured):
     return 1
 
 
+def utility_cells(layout, raw):
+    totals = defaultdict(Decimal)
+    dates = defaultdict(set)
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"):
+        y, m, d = map(int, row["Tidpunkt"][:10].split("-"))
+        fuel = "Electricity" if row["Förbrukningstyp"] == "EL" else "District heating"
+        index = y, m, fuel
+        dates[index].add(d)
+        totals[index] += Decimal(row["Värde"])
+    for (year, month, fuel), days in dates.items():
+        if days == set(range(1, monthrange(year, month)[1] + 1)):
+            yield (
+                (layout["district"], fuel, f"{month:02}"),
+                year,
+                float(totals[year, month, fuel]),
+            )
+
+
+def local_cells(layout, raw):
+    if layout["report"] == "population":
+        rows = csv.reader(io.StringIO(raw.decode("latin-1")), delimiter=";")
+        for row in rows:
+            if row[0][:4].isdecimal():
+                yield ("Håbo",), int(row[0][:4]), int(row[1])
+    else:
+        rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"))
+        for index, material in enumerate(
+            ("All", "Glass", "Paper", "Plastic", "Metal"), 1
+        ):
+            for row in rows[3:8]:
+                yield ("Håbo", material), int(row[0]), int(row[index])
+
+
+def ledger_cells(layout, raw, source, cache, key):
+    assert json.loads(raw) == source["parts"]
+    for part in source["parts"]:
+        year = part["year"]
+        report = (cache / f"{key}-{year}").read_bytes()
+        assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        months = defaultdict(list)
+        for row in csv.DictReader(io.StringIO(report.decode("latin-1")), delimiter=";"):
+            assert row["datum"].startswith(year + "-")
+            months[row["datum"][5:7]].append(
+                (row["verifikationsnummer"], Decimal(row["belopp"].replace(",", ".")))
+            )
+        for month, entries in months.items():
+            yield ("Varberg", "All lines", month), int(year), len(entries)
+            yield (
+                ("Varberg", "Negative lines", month),
+                int(year),
+                sum(v < 0 for _, v in entries),
+            )
+            yield (
+                ("Varberg", "Distinct vouchers", month),
+                int(year),
+                len({n for n, _ in entries}),
+            )
+
+
+def check_local_services(raw, series, layout, captured):
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"))
+    expected = {"All": len(rows)}
+    assert len({r["OBJECTID"] for r in rows}) == len(rows)
+    for row in rows:
+        if "skoltyp" in row:
+            group = "Independent" if row["huvudman"] == "Fristående" else "Municipal"
+        else:
+            group = "Open" if row["Status"] == "oppen" else "Unspecified"
+        expected[group] = expected.get(group, 0) + 1
+    for item in series:
+        area, service, group = [a["code"] for a in item["axes"]]
+        assert area == "Helsingborg" and service == layout["service"]
+        assert item["points"] == [
+            dict(year=int(captured[:4]), value=expected.pop(group))
+        ]
+    assert not expected
+    return len(series)
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -791,6 +870,8 @@ def service_cells(plan, raw, source, cache, overrides):
         "HydroObs": discharge_cells,
         "OceanObs": ocean_cells,
         "SMHI": weather_cells,
+        "UmeaEnergi": utility_cells,
+        "Habo": local_cells,
         "Umea": branch_cells,
         "OpenKnowledge": score_cells,
         "Vakin": waste_cells,
@@ -824,6 +905,7 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from electricity_prices_cells(layout, raw)
     elif "files" in layout:
         reports = {
+            "Varberg": ledger_cells,
             "KB": library_cells,
             "Transportstyrelsen": airport_cells,
             "Skatteverket": tax_reports_cells,
@@ -1152,7 +1234,31 @@ def check_transit(raw, series, captured):
     return len(series)
 
 
+def check_recycling(raw, series, captured):
+    (row,) = series
+    sites = {
+        site["municipalityCode"] + ":" + site["id"]: (
+            site["name"] or None,
+            site["longitude"],
+            site["latitude"],
+        )
+        for site in json.loads(raw)
+    }
+    assert row["snapshot"] == captured
+    assert len(row["locations"]) == len(sites)
+    for site in row["locations"]:
+        assert sites.pop(site["id"]) == (
+            site["name"],
+            site["longitude"],
+            site["latitude"],
+        )
+    assert row["points"] == [dict(year=int(captured[:4]), value=len(row["locations"]))]
+    return 1
+
+
 def check_register(raw, series, plan, captured):
+    if plan["provider"] == "Helsingborg":
+        return check_local_services(raw, series, plan["layout"], captured)
     if "feature" in plan["layout"]:
         return check_mapped_listings(plan["layout"], raw, series, captured)
     provider = plan["provider"]
@@ -1163,39 +1269,21 @@ def check_register(raw, series, plan, captured):
         "Avropa": check_agreements,
         "MYH": check_qualifications,
         "Skolverket": check_school_units,
+        "CivicTech": check_recycling,
         "Malmo": check_transit,
     }
+    if series[0]["sourceId"] == "CivicTech-aircraft":
+        return check_register_counts(
+            raw, series, "CivicTech-aircraft", int(captured[:4])
+        )
     if provider in audits:
         return audits[provider](raw, series, captured)
     if provider == "Riksarkivet":
         return check_biographies(raw, series)
 
     key = series[0]["sourceId"]
-    if provider == "JobTech" or key == "CivicTech-aircraft":
+    if provider == "JobTech":
         return check_register_counts(raw, series, key, int(captured[:4]))
-
-    if provider == "CivicTech":
-        (row,) = series
-        sites = {
-            site["municipalityCode"] + ":" + site["id"]: (
-                site["name"] or None,
-                site["longitude"],
-                site["latitude"],
-            )
-            for site in json.loads(raw)
-        }
-        assert row["snapshot"] == captured
-        assert len(row["locations"]) == len(sites)
-        for site in row["locations"]:
-            assert sites.pop(site["id"]) == (
-                site["name"],
-                site["longitude"],
-                site["latitude"],
-            )
-        assert row["points"] == [
-            dict(year=int(captured[:4]), value=len(row["locations"]))
-        ]
-        return 1
 
     actual = {}
     for item in series:

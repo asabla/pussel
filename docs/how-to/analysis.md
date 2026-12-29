@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Did Sweden import more services than it exported? | [Compare trade in services](#compare-trade-in-services) |
+| How does the poverty threshold affect the answer? | [Compare poverty thresholds](#compare-poverty-thresholds) |
+| Which winter does a respiratory rate describe? | [Compare respiratory seasons](#compare-respiratory-seasons) |
+| Does a missing month mean zero activity? | [Check local coverage](#check-local-coverage) |
 | Did student aid payments and recipient counts move together? | [Compare student finance by half year](#compare-student-finance-by-half-year) |
 | How can I separate survey waves from annual case counts? | [Check health reporting windows](#check-health-reporting-windows) |
 | Where are local playgrounds? | [Find mapped facilities](#find-mapped-facilities) |
@@ -81,6 +85,31 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare trade in services
+
+1. Run [TradeInServices](../../examples/TradeInServices.graphql). The Swedish search term `tjänsteslag` finds the service categories. The annual view selects the fourth quarter for each year.
+2. Subtract imports from exports. In Q4 2025, exports of 355,095 million SEK and imports of 377,717 million SEK give a balance of **−22,622 million SEK**. The Q4 2024 balance was −8,619 million SEK. The deficit widened by 14,003 million SEK.
+3. To focus on one partner, choose a label from `servicesByPartner.classifications` and replace `"All"` in the first selector. Keep `quarter: "Q4"` for both years. The second selector still gives the overall balance. Country groups can include individually listed countries.
+
+[EnterpriseMargins](../../examples/EnterpriseMargins.graphql) uses the same quarter for business performance. Read the corporate balance as holdings at year end and transactions as flows during the quarter.
+
+## Compare poverty thresholds
+
+Run [PersistentHardship](../../examples/PersistentHardship.graphql). Keep age, duration, sex and age adjustment fixed. For people aged 25 and older in 2024, **7.1%** were persistently below 60% of national median equivalised disposable income. **1.3%** persistently lacked enough income for essential expenses. The two groups may overlap.
+
+Both measures require a shortfall in the selected year and at least two of the previous three. To examine one year alone, use the full selector for each column with `duration: "Single year"`. Choose `age: "0 to 24"` in both columns to focus on younger people.
+
+## Compare respiratory seasons
+
+Run [SeasonalMortality](../../examples/SeasonalMortality.graphql). The 2024 row covers July 2023 through June 2024. The example uses unadjusted rates per 100,000 residents aged 45 or older. Read COVID-19 intensive care and deaths separately because one person can appear in both. To compare infection types, keep the same outcome, population and sex.
+
+## Check local coverage
+
+- Run [DistrictEnergy](../../examples/DistrictEnergy.graphql) to compare January electricity and district heating in Västerhiske. Each total requires a reading every day for that energy type. The other district covers only part of Ersboda and Ersmark.
+- Run [SupplierActivity](../../examples/SupplierActivity.graphql) to compare December ledger entries. The gaps in 2022 and 2024 mean the files end before December. In December 2025, 12,068 lines refer to 10,401 distinct vouchers. The 167 negative lines are already included.
+- Use [LocalRegisters](../../examples/LocalRegisters.graphql) to see how many accessible parking listings have an unspecified status. Read the school funding figures separately. They cover Sweden and use different denominators for the two school levels.
+- Run [PackagingRecovery](../../examples/PackagingRecovery.graphql) to compare paper and all packaging collected in Håbo. Preserve the published total when calculating a share.
 
 ## Compare student finance by half year
 

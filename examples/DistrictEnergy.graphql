@@ -1,0 +1,22 @@
+query DistrictEnergy {
+  discover(topic: "energy", search: "Västerhiske") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      januaryDemand(year: 2023) {
+        electricity { value unit source { publisher portalUri } }
+        heat { value unit }
+      }
+      districtConsumption {
+        classifications(dimension: "District") { edges { node { value } } }
+      }
+    }
+    compare(fromYear: 2022, toYear: 2023, series: [
+      { energy: { districtConsumption: { district: "Västerhiske", energy: "Electricity", month: "01" } } }
+      { named: JANUARY_DEMAND_HEAT }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

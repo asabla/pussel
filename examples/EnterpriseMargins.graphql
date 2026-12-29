@@ -1,0 +1,23 @@
+query EnterpriseMargins {
+  discover(topic: "business", search: "rörelsemarginal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      fourthQuarterMargins(year: 2025) {
+        income { value unit }
+        margin { value unit source { publisher portalUri } }
+      }
+      yearEndCorporateAssets(year: 2025) {
+        balance { value unit }
+        transactions { value unit }
+      }
+    }
+    work {
+      quarterlyMatching(year: 2025) {
+        openings { value unit }
+        immediate { value unit }
+      }
+    }
+  }
+}

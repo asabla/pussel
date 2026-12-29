@@ -578,6 +578,20 @@ public sealed partial class Discovery
         BindEmployeeTraining();
         BindOpenData();
         BindCommunityFacilities();
+        BindConstructionApprovals();
+        BindLabourMatching();
+        BindTradeInServices();
+        BindTrafficInsurance();
+        BindCorporateAccounts();
+        BindIncomeComparisons();
+        BindDispensingAndMortality();
+        BindLifeExpectancyByAge();
+        BindEarlyPregnancy();
+        BindGeneralElections();
+        BindJanuaryDemand();
+        BindMigrationBalance();
+        BindGrossRegionalProduct();
+        BindSchoolFunding();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -3988,6 +4002,113 @@ public sealed partial class Discovery
 
         Map("CulturePlaygroundMapsFacts.skovde", "culture.playgroundMapsSkovde", "listings");
         Map("CulturePlaygroundMapsFacts.sodertalje", "culture.playgroundMapsSodertalje", "listings");
+    }
+
+    private void BindConstructionApprovals()
+    {
+        Map("HousingYearEndBuildingCostsFacts.apartments", "housing.yearEndBuildingCostsApartments", "index");
+        Map("HousingYearEndBuildingCostsFacts.houses", "housing.yearEndBuildingCostsHouses", "index");
+
+        Map("HousingFourthQuarterApprovalsFacts.residential", "housing.fourthQuarterApprovalsResidential", "permits");
+        Map("HousingFourthQuarterApprovalsFacts.houses", "housing.fourthQuarterApprovalsHouses", "dwellings");
+        Map("HousingFourthQuarterApprovalsFacts.apartments", "housing.fourthQuarterApprovalsApartments", "dwellings");
+    }
+
+    private void BindLabourMatching()
+    {
+        Map("WorkFourthQuarterYouthFacts.people", "work.fourthQuarterYouthPeople", "thousand persons");
+        Map("WorkFourthQuarterYouthFacts.share", "work.fourthQuarterYouthShare", "%");
+
+        Map("WorkQuarterlyMatchingFacts.unemployed", "work.quarterlyMatchingUnemployed", "persons");
+        Map("WorkQuarterlyMatchingFacts.openings", "work.quarterlyMatchingOpenings", "jobs");
+        Map("WorkQuarterlyMatchingFacts.immediate", "work.quarterlyMatchingImmediate", "jobs");
+
+        Map("WorkSurveyWorkFacts.employed", "work.surveyWorkEmployed", "thousand persons");
+        Map("WorkSurveyWorkFacts.unemployed", "work.surveyWorkUnemployed", "thousand persons");
+    }
+
+    private void BindTradeInServices()
+    {
+        Map("CommerceFourthQuarterServicesFacts.exports", "commerce.fourthQuarterServicesExports", "million SEK");
+        Map("CommerceFourthQuarterServicesFacts.imports", "commerce.fourthQuarterServicesImports", "million SEK");
+        Map("CommerceFourthQuarterServicesFacts.balance", "commerce.fourthQuarterServicesBalance", "million SEK");
+    }
+
+    private void BindTrafficInsurance()
+    {
+        Map("NonLifeInsuranceQuarterlyInsuranceFacts.premiums", "nonLifeInsurance.quarterlyInsurancePremiums", "million SEK");
+        Map("NonLifeInsuranceQuarterlyInsuranceFacts.claims", "nonLifeInsurance.quarterlyInsuranceClaims", "million SEK");
+    }
+
+    private void BindCorporateAccounts()
+    {
+        Map("BusinessYearEndCorporateAssetsFacts.balance", "business.yearEndCorporateAssetsBalance", "million SEK");
+        Map("BusinessYearEndCorporateAssetsFacts.transactions", "business.yearEndCorporateAssetsTransactions", "million SEK");
+
+        Map("BusinessFourthQuarterMarginsFacts.income", "business.fourthQuarterMarginsIncome", "million SEK");
+        Map("BusinessFourthQuarterMarginsFacts.margin", "business.fourthQuarterMarginsMargin", "%");
+    }
+
+    private void BindIncomeComparisons()
+    {
+        Map("HouseholdEconomyIncomeComparisonsFacts.gini", "householdEconomy.incomeComparisonsGini", "coefficient");
+        Map("HouseholdEconomyIncomeComparisonsFacts.parity", "householdEconomy.incomeComparisonsParity", "%");
+
+        Map("HouseholdEconomyHardshipTrendsFacts.adults", "householdEconomy.hardshipTrendsAdults", "%");
+        Map("HouseholdEconomyHardshipTrendsFacts.young", "householdEconomy.hardshipTrendsYoung", "%");
+    }
+
+    private void BindDispensingAndMortality()
+    {
+        Map("HealthDispensingTrendsFacts.antibiotics", "health.dispensingTrendsAntibiotics", "prescriptions per 1,000 residents");
+        Map("HealthDispensingTrendsFacts.penicillin", "health.dispensingTrendsPenicillin", "prescriptions per 1,000 residents");
+
+        Map("HealthSeasonalMortalityFacts.covid", "health.seasonalMortalityCovid", "persons per 100,000 residents");
+        Map("HealthSeasonalMortalityFacts.influenza", "health.seasonalMortalityInfluenza", "persons per 100,000 residents");
+    }
+
+    private void BindLifeExpectancyByAge()
+    {
+        Map("LifeExpectancyRemainingLifeFacts.atBirth", "lifeExpectancy.remainingLifeAtBirth", "years");
+        Map("LifeExpectancyRemainingLifeFacts.atAgeSixtyFive", "lifeExpectancy.remainingLifeAtAgeSixtyFive", "years");
+    }
+
+    private void BindEarlyPregnancy()
+    {
+        Map("MaternalHealthEarlyPregnancyFacts.registration", "maternalHealth.earlyPregnancyRegistration", "%");
+        Map("MaternalHealthEarlyPregnancyFacts.tobacco", "maternalHealth.earlyPregnancyTobacco", "%");
+    }
+
+    private void BindGeneralElections()
+    {
+        Map("ElectionsGeneralElectionsFacts.parliament", "elections.generalElectionsParliament", "%");
+        Map("ElectionsGeneralElectionsFacts.regional", "elections.generalElectionsRegional", "%");
+        Map("ElectionsGeneralElectionsFacts.municipal", "elections.generalElectionsMunicipal", "%");
+    }
+
+    private void BindJanuaryDemand()
+    {
+        Map("EnergyJanuaryDemandFacts.electricity", "energy.januaryDemandElectricity", "kWh");
+        Map("EnergyJanuaryDemandFacts.heat", "energy.januaryDemandHeat", "kWh");
+    }
+
+    private void BindMigrationBalance()
+    {
+        Map("DemographyMigrationBalanceFacts.arrivals", "demography.migrationBalanceArrivals", "persons");
+        Map("DemographyMigrationBalanceFacts.departures", "demography.migrationBalanceDepartures", "persons");
+        Map("DemographyMigrationBalanceFacts.net", "demography.migrationBalanceNet", "persons");
+    }
+
+    private void BindGrossRegionalProduct()
+    {
+        Map("EconomyProductionPerResidentFacts.regional", "economy.productionPerResidentRegional", "thousand SEK per resident");
+        Map("EconomyProductionPerResidentFacts.municipal", "economy.productionPerResidentMunicipal", "thousand SEK per resident");
+    }
+
+    private void BindSchoolFunding()
+    {
+        Map("EducationFinanceSchoolFundingFacts.compulsory", "educationFinance.schoolFundingCompulsory", "SEK per pupil");
+        Map("EducationFinanceSchoolFundingFacts.upperSecondary", "educationFinance.schoolFundingUpperSecondary", "SEK per resident");
     }
 
     private void BindEcosystems()

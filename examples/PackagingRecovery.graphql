@@ -1,0 +1,18 @@
+query PackagingRecovery {
+  discover(topic: "environment", search: "återvinningsstationer") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environment {
+      packagingCollection {
+        classifications(dimension: "Material") { edges { node { value } } }
+      }
+    }
+    compare(fromYear: 2018, toYear: 2022, series: [
+      { environment: { packagingCollection: { area: "Håbo", material: "All" } } }
+      { environment: { packagingCollection: { area: "Håbo", material: "Paper" } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

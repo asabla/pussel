@@ -1,0 +1,23 @@
+query TradeInServices {
+  discover(topic: "commerce", search: "tjänsteslag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      fourthQuarterServices(year: 2025) {
+        exports { value unit }
+        imports { value unit }
+        balance { value unit source { publisher portalUri } }
+      }
+      servicesByPartner {
+        classifications(dimension: "Partner") { edges { node { value } } }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { commerce: { servicesByPartner: { flow: "Exports", partner: "All", quarter: "Q4" } } }
+      { named: FOURTH_QUARTER_SERVICES_BALANCE }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

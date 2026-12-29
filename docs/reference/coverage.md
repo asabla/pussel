@@ -4,8 +4,8 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,167 | 795,233 | 5,699,934 |
-| Kolada, national indicators | 4,316 | 8,053 | 98,698 |
+| SCB PxWeb v2 | 1,195 | 806,622 | 5,793,689 |
+| Kolada, national indicators | 4,394 | 8,173 | 100,350 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,243 | 330,411 | 1,362,191 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,290 | 331,277 | 1,375,285 |
 | CSN, student finance | 177 | 130,899 | 1,411,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
@@ -60,9 +60,33 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Umeå kommun, libraries and recreation | 5 | 26 | 380 |
 | Skövde kommun, playgrounds and charging stations | 2 | 2 | 2 |
 | Södertälje kommun, playgrounds, bicycle pumps and art | 3 | 3 | 3 |
-| **Total** | **7,565** | **1,309,560** | **9,192,608** |
+| Umeå Energi, consumption | 2 | 48 | 286 |
+| Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
+| Helsingborgs stad, school and parking registers | 10 | 26 | 26 |
+| Håbo kommun, population and packaging | 2 | 6 | 37 |
+| **Total** | **7,733** | **1,322,051** | **9,301,665** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,565 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,409 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,733 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,582 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Quarterly accounts, income, health and local services
+
+This addition links 173 portal datasets to 113 measures under 73 concepts in 37 subjects. It adds 12,491 series and 109,057 numeric observations. The ranges below cover the available years across each feed. Some series end earlier or have gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| Statistics Sweden, quarterly tables | 28 | 11,389 | 93,755 | 1975–2025 | CC0 |
+| Folkhälsomyndigheten, health and living conditions | 47 | 866 | 13,094 | 1991–2025 | CC0 |
+| Rådet för främjande av kommunala analyser, Kolada | 78 | 120 | 1,652 | 1970–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Umeå Energi | 2 | 48 | 286 | 2017–2025 | CC0 |
+| Varbergs kommun | 6 | 36 | 207 | 2020–2025 | CC0 |
+| Helsingborgs stad | 10 | 26 | 26 | 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Håbo kommun | 2 | 6 | 37 | 1970–2023 | CC0 |
+
+Pussel selects national observations and translates categories for the first three feeds. The Kolada measures describe Sweden as a whole even when the underlying accounts use local reporting units. Four ice rink indicators whose national values were uniformly zero are excluded. Labour force survey estimates and registered unemployment use different populations. Keep the source definition and reporting period with each comparison.
+
+The new local series describe only the published areas. Pussel aggregates daily energy use, counts invoice lines and distinct vouchers, and groups directory listings by service, operator or recorded status. The Helsingborg counts are adapted from Helsingborgs stad. One listing can cover multiple parking spaces. The Håbo population series ends with a reading on 5 December 2023. Packaging data cover 2018–2022 and preserve the reported total even where the material breakdown differs.
+
+Varberg publishes six annual files. They form one input with separate portal links, URLs and checksums for each file. The 2022 file ends in November and the 2024 file in October. See [check local coverage](../how-to/analysis.md#check-local-coverage) for examples.
 
 ## Student support, health, share ownership, training and public data
 
