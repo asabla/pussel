@@ -9,8 +9,6 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000/graphql"
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-with gzip.open(root / "Data" / "national.json.gz") as f:
-    data = json.load(f)
 
 
 def pages(field, fields):
@@ -43,6 +41,7 @@ def pages(field, fields):
     print(field, count, flush=True)
 
 
+# Retain only the field lookup before loading the much larger observation panel.
 with gzip.open(root / "Data" / "semantics.json.gz") as f:
     groups = {
         key: ("sweden." + topic["field"] + "." + group["field"], group["field"])
@@ -55,6 +54,9 @@ concepts = {
     for c in json.loads((root / "Data" / "domain-model.json").read_text())
     for m in c["measures"]
 }
+with gzip.open(root / "Data" / "national.json.gz") as f:
+    data = json.load(f)
+
 linked = {}
 for source in data["sources"]:
     if uri := source.get("portalUri"):
