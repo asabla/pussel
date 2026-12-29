@@ -43,7 +43,8 @@ public sealed partial class Pilot
         var old = ExampleSeries(original);
 
         await installer.Install(["water"], true, default);
-        var missing = Assert.Throws<HotChocolate.GraphQLException>(() => old.Points);
+        var property = typeof(Indicator).GetProperty(nameof(Indicator.Points))!;
+        var missing = Assert.Throws<HotChocolate.GraphQLException>(() => Graph.ReadProperty(property, old));
         Assert.Equal("SUBJECT_NOT_INSTALLED", Assert.Single(missing.Errors).Code);
         var active = ExampleSeries(new PostgresStatistics(manifest, database));
         Assert.Equal(7, Assert.Single(active.Points).Value);

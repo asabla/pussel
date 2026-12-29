@@ -1,3 +1,4 @@
+using System.Reflection;
 using HotChocolate.Execution.Configuration;
 using HotChocolate.Resolvers;
 using HotChocolate.Types;
@@ -105,6 +106,11 @@ public static class Graph
         });
     }
 
+    // Keep field errors from lazy getters visible to Hot Chocolate. Reflection
+    // otherwise hides their GraphQL codes inside TargetInvocationException.
+    internal static object? ReadProperty(PropertyInfo property, object parent) =>
+        property.GetValue(parent, BindingFlags.DoNotWrapExceptions, null, null, null);
+
     private sealed class ResolverBindings(IRequestExecutorBuilder graph, National national, Geography geo, string sdl)
     {
         private readonly Discovery discovery = national.Discovery;
@@ -140,7 +146,7 @@ public static class Graph
                     throw new InvalidOperationException($"Unapproved binding: {name}.{field}");
                 }
 
-                graph.AddResolver(name, field, c => property.GetValue(c.Parent<T>()));
+                graph.AddResolver(name, field, c => ReadProperty(property, c.Parent<T>()!));
             }
         }
 
