@@ -61,7 +61,7 @@ public sealed partial class Pilot
         Assert.Equal(4753, (int)stations["latest"]!["value"]!);
         Assert.Equal("NO_OBSERVATION", (string)stations["at"]!["status"]!);
         var map = stations["locations"]!;
-        Assert.Equal("2026-12-28", (string)map["snapshot"]!);
+        Assert.Equal("2026-12-29", (string)map["snapshot"]!);
         Assert.Equal(288, (int)map["totalCount"]!);
         Assert.Equal("0126:94255", (string)map["edges"]![0]!["node"]!["id"]!);
         var packaging = environment["packaging"]!;

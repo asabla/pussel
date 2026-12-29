@@ -925,6 +925,8 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Emissions to air across sectors in tonnes of carbon dioxide equivalent per resident."""
+  emissionsPerResident: Measure!
   """Greenhouse gas emissions in tonnes of carbon dioxide equivalent per resident."""
   sectorFootprint(year: Int!): SectorFootprintFacts
   """Industrial emissions in tonnes of CO₂ equivalent per resident."""
@@ -1391,6 +1393,30 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOrigins(year: Int!): HealthSalmonellaOriginsFacts
+  """Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfections(year: Int!): HealthSummerInfectionsFacts
+  """August infections of unknown origin. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsUnknown: StatisticalSeries!
+  """August infections acquired abroad. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsAbroad: StatisticalSeries!
+  """August infections acquired in Sweden. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsDomestic: StatisticalSeries!
+  """Previous five years of July reports on average. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsBaseline: StatisticalSeries!
+  """July cases per 100,000 residents. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsRate: StatisticalSeries!
+  """Cases of tick-borne encephalitis in July. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsCases: StatisticalSeries!
+  """Deaths within 28 days after heart attack among adults aged 20+ and a population rate within three months after stroke. Latest heart attack figures are preliminary."""
+  cardiovascularDeaths: Measure!
+  """Prescription rates include some pet prescriptions. Multiple medication use is a share. Childhood obesity treatment rates are age standardised."""
+  medicationExposure: Measure!
+  """Place refers to exposure. Compare the same calendar month across years. All months is the published annual total. Historical means use earlier case counts where available. Rates are per 100,000 residents. Missing reports need not mean zero."""
+  infectionMonthsByOrigin: Measure!
+  """Compare the same calendar month across years. All months is the published annual total. Historical means use earlier case counts where available. Rates are per 100,000 residents. Missing reports need not mean zero."""
+  infectionMonths: Measure!
   """Multiple sclerosis care in percent. Treatment refers to relapsing disease."""
   msMonitoring(year: Int!): HealthMsMonitoringFacts
   """Reported hepatitis cases including domestic, foreign and unknown places of infection."""
@@ -1718,6 +1744,54 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  wageGeography(year: Int!): WorkWageGeographyFacts
+  """Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWork(year: Int!): WorkPartTimeWorkFacts
+  """Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfile(year: Int!): WorkLabourForceProfileFacts
+  """Wages of resident men. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  wageGeographyMen: StatisticalSeries!
+  """Wages of resident women. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  wageGeographyWomen: StatisticalSeries!
+  """Margin for men aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkMenMargin: StatisticalSeries!
+  """Men working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkMen: StatisticalSeries!
+  """Margin for women aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkWomenMargin: StatisticalSeries!
+  """Women working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkWomen: StatisticalSeries!
+  """Employed men. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileMenEmployed: StatisticalSeries!
+  """Employed women. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileWomenEmployed: StatisticalSeries!
+  """Men in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileMen: StatisticalSeries!
+  """Women in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileWomen: StatisticalSeries!
+  """Total wages in millions of SEK. Workplace and residence allocate the same earnings on different geographic bases."""
+  wageBillGeography: Measure!
+  """Employees in the annual selection of the thirty largest occupations. The list can change each year."""
+  largestOccupations: Measure!
+  """Survey shares and margins for contracted hours groups and people outside employment."""
+  agreedWorkingTime: Measure!
+  """Counts in thousands and percentages with margins for employed people aged 20–64."""
+  workScheduleByAge: Measure!
+  """Thousands employed in each hours band and part-time and full-time percentages with margins."""
+  weeklyHoursProfile: Measure!
+  """Percentage employed in each age group and margin in percentage points. Retirement age boundaries change over time."""
+  employmentByAgeAndSex: Measure!
+  """Main activity among people outside the labour force. Counts in thousands, shares by activity and sex and corresponding margins."""
+  inactiveByActivity: Measure!
+  """Counts in thousands and percentage estimates with margins. Unemployment uses the labour force as denominator. Subgroups overlap."""
+  labourForceGroups: Measure!
+  """Percentage of the population in the labour force with a margin in percentage points. The upper age limit changes over time."""
+  participationByAge: Measure!
+  """Population in thousands and participation as a percentage of that population. Compare the same age group."""
+  participationByBirthRegion: Measure!
+  """Permanent and fixed-term employment in thousands. Contract distributions and sex distributions use different denominators. Margins accompany estimates."""
+  employeeAttachment: Measure!
   """Percent of residents aged 18–65, previously 18–64 through 2022. The long-term category overlaps the others."""
   registeredJobseekers(year: Int!): WorkRegisteredJobseekersFacts
   """Active union involvement among people aged 16–64 as a percentage of the age group."""
@@ -2157,6 +2231,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  carFuelOptions(year: Int!): TransportCarFuelOptionsFacts
+  """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  carFuelOptionsRenewableDiesel: StatisticalSeries!
+  """Cars capable of using alternatives to fossil fuel. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  carFuelOptionsAlternatives: StatisticalSeries!
+  """Manufacturer approval for HVO100 at year end as a percentage of all cars or per 1,000 residents."""
+  renewableDieselApproval: Measure!
+  """Share meeting the published fuel capability definition. The municipal fleet and all passenger cars have different denominators."""
+  vehicleFuelCapability: Measure!
   """Earlier passenger car travel model through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model. The denominators differ."""
   earlierCarTravel(year: Int!): TransportEarlierCarTravelFacts
   """Car travel per resident. Earlier passenger car travel model through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model. The denominators differ."""
@@ -2300,6 +2384,16 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Graduates, eligible pupils and percentages by school year ending in the selected year."""
+  higherStudyEligibility: Measure!
+  """Leavers and sex distribution by school year ending in the selected year."""
+  programmeLeavers: Measure!
+  """Entry cohort and percentage without completion within four years of starting upper secondary school."""
+  unfinishedSecondaryStudies: Measure!
+  """Enrolment and sex distribution by school year ending in the selected year. Programme groups include subtotals."""
+  programmeEnrolment: Measure!
+  """Eligible school leavers and percentage of leavers by school year ending in the selected year. Programmes overlap."""
+  secondaryEntryEligibility: Measure!
   """Educational attainment among residents aged 25–64. Research qualifications overlap with higher education."""
   adultEducationLevels(year: Int!): EducationAdultEducationLevelsFacts
   """University professors in Sweden by sex. The share uses the full professorial workforce."""
@@ -3572,6 +3666,18 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """August infections of unknown origin. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsUnknown: Reading!
+  """August infections acquired abroad. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsAbroad: Reading!
+  """August infections acquired in Sweden. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  salmonellaOriginsDomestic: Reading!
+  """Previous five years of July reports on average. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsBaseline: Reading!
+  """July cases per 100,000 residents. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsRate: Reading!
+  """Cases of tick-borne encephalitis in July. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  summerInfectionsCases: Reading!
   """Disease-modifying therapy in multiple sclerosis. Multiple sclerosis care in percent. Treatment refers to relapsing disease."""
   msMonitoringTherapy: Reading!
   """Regular MRI for multiple sclerosis. Multiple sclerosis care in percent. Treatment refers to relapsing disease."""
@@ -3703,6 +3809,26 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Wages of resident men. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  wageGeographyMen: Reading!
+  """Wages of resident women. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  wageGeographyWomen: Reading!
+  """Margin for men aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkMenMargin: Reading!
+  """Men working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkMen: Reading!
+  """Margin for women aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkWomenMargin: Reading!
+  """Women working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  partTimeWorkWomen: Reading!
+  """Employed men. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileMenEmployed: Reading!
+  """Employed women. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileWomenEmployed: Reading!
+  """Men in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileMen: Reading!
+  """Women in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  labourForceProfileWomen: Reading!
   """Long-term unemployment among residents. Percent of residents aged 18–65, previously 18–64 through 2022. The long-term category overlaps the others."""
   registeredJobseekersLongTerm: Reading!
   """Residents in activity support programmes. Percent of residents aged 18–65, previously 18–64 through 2022. The long-term category overlaps the others."""
@@ -3852,6 +3978,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  carFuelOptionsRenewableDiesel: Reading!
+  """Cars capable of using alternatives to fossil fuel. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  carFuelOptionsAlternatives: Reading!
   """Car travel per resident. Earlier passenger car travel model through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model. The denominators differ."""
   earlierCarTravelPerResident: Reading!
   """Travel per passenger car. Earlier passenger car travel model through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model. The denominators differ."""
@@ -4451,6 +4581,136 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Mean significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  FINNGRUNDET_WAVES_MEAN
+  """Highest significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  FINNGRUNDET_WAVES_HIGHEST
+  """Days with approved wave measurements. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  FINNGRUNDET_WAVES_DAYS
+  """Mean practical salinity. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  NORRBYN_WATER_SALINITY
+  """Days of salinity readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  NORRBYN_WATER_SALINITY_DAYS
+  """Mean water temperature. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  NORRBYN_WATER_TEMPERATURE
+  """Days of temperature readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  NORRBYN_WATER_TEMPERATURE_DAYS
+  """Cases of tick-borne encephalitis in July. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  SUMMER_INFECTIONS_CASES
+  """July cases per 100,000 residents. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  SUMMER_INFECTIONS_RATE
+  """Previous five years of July reports on average. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  SUMMER_INFECTIONS_BASELINE
+  """August infections acquired in Sweden. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  SALMONELLA_ORIGINS_DOMESTIC
+  """August infections acquired abroad. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  SALMONELLA_ORIGINS_ABROAD
+  """August infections of unknown origin. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  SALMONELLA_ORIGINS_UNKNOWN
+  """Women in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  LABOUR_FORCE_PROFILE_WOMEN
+  """Men in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  LABOUR_FORCE_PROFILE_MEN
+  """Employed women. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  LABOUR_FORCE_PROFILE_WOMEN_EMPLOYED
+  """Employed men. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  LABOUR_FORCE_PROFILE_MEN_EMPLOYED
+  """Women working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  PART_TIME_WORK_WOMEN
+  """Margin for women aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  PART_TIME_WORK_WOMEN_MARGIN
+  """Men working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  PART_TIME_WORK_MEN
+  """Margin for men aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  PART_TIME_WORK_MEN_MARGIN
+  """Parental benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  PAID_LEAVE_WOMEN
+  """Parental benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  PAID_LEAVE_MEN
+  """Temporary benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  PAID_LEAVE_WOMEN_TEMPORARY
+  """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  PAID_LEAVE_MEN_TEMPORARY
+  """Women running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  OWNERS_BY_INDUSTRY_WOMEN
+  """Men running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  OWNERS_BY_INDUSTRY_MEN
+  """Women studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  UNIVERSITY_TOTALS_WOMEN
+  """Men studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  UNIVERSITY_TOTALS_MEN
+  """Degrees awarded to women. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  UNIVERSITY_TOTALS_WOMEN_DEGREES
+  """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  UNIVERSITY_TOTALS_MEN_DEGREES
+  """Girls visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  YOUTH_CULTURE_GIRLS
+  """Boys visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  YOUTH_CULTURE_BOYS
+  """Survey margin for girls. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  YOUTH_CULTURE_GIRLS_MARGIN
+  """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  YOUTH_CULTURE_BOYS_MARGIN
+  """Wages of resident women. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  WAGE_GEOGRAPHY_WOMEN
+  """Wages of resident men. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  WAGE_GEOGRAPHY_MEN
+  """Remaining life expectancy for women at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  LIFE_AFTER_RETIREMENT_WOMEN
+  """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  LIFE_AFTER_RETIREMENT_MEN
+  """Median net income of women. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  ADULT_INCOME_WOMEN
+  """Median net income of men. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  ADULT_INCOME_MEN
+  """Ratio of women’s to men’s median income. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  ADULT_INCOME_RATIO
+  """Licensed staff in municipal preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  TEACHER_LICENSING_MUNICIPAL
+  """Licensed staff in independent preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  TEACHER_LICENSING_INDEPENDENT
+  """Preschool spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  CARE_COSTS_PER_CHILD_PRESCHOOL
+  """After-school spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  CARE_COSTS_PER_CHILD_AFTER_SCHOOL
+  """Residential care at ages 65–79. Share living in special housing within each older age group. The reference method changed in 2021."""
+  RESIDENTIAL_COVERAGE_YOUNGER
+  """Residential care at ages 80+. Share living in special housing within each older age group. The reference method changed in 2021."""
+  RESIDENTIAL_COVERAGE_OLDER
+  """Home nursing rate below age 65. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  NURSING_AT_HOME_YOUNGER
+  """Home nursing rate at ages 65+. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  NURSING_AT_HOME_OLDER
+  """Experience of home care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  CARE_FEEDBACK_HOME
+  """Experience of residential care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  CARE_FEEDBACK_RESIDENTIAL
+  """Coverage of standard cancer pathways. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  CANCER_PATHWAYS_COVERAGE
+  """Pathways completed within target time. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  CANCER_PATHWAYS_TIMELINESS
+  """Assault injuries among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  YOUTH_ADMISSIONS_ASSAULT
+  """Self-harm among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  YOUTH_ADMISSIONS_SELF_HARM
+  """Inpatient psychiatric diagnoses among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  YOUTH_ADMISSIONS_PSYCHIATRIC
+  """General dental costs per adult. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  DENTAL_COSTS_ADULT
+  """General dental costs per young resident. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  DENTAL_COSTS_YOUTH
+  """Cars capable of using alternatives to fossil fuel. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  CAR_FUEL_OPTIONS_ALTERNATIVES
+  """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  CAR_FUEL_OPTIONS_RENEWABLE_DIESEL
+  """Evictions per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  EVICTION_IMPACT_EVICTIONS
+  """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  EVICTION_IMPACT_CHILDREN
+  """Supported housing units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  INDIVIDUAL_SUPPORT_HOUSING
+  """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  INDIVIDUAL_SUPPORT_DAY_SERVICES
   """Annual mean at Mörrum. Daily mean discharge at Mörrum in cubic metres per second. Years require approved readings on every day."""
   MORRUM_FLOW_MEAN
   """Lowest daily mean at Mörrum. Daily mean discharge at Mörrum in cubic metres per second. Years require approved readings on every day."""
@@ -8568,6 +8828,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Emissions to air across sectors in tonnes of carbon dioxide equivalent per resident."""
+  emissionsPerResident: EmissionsPerResidentChoices
   """Reported emissions in tonnes of carbon dioxide equivalent or tonnes per resident. Coverage differs by sector and time. Use the published total for overall emissions."""
   sectorCarbonEmissions: SectorCarbonEmissionsChoices
   """Frequency of attitudes and personal action among adults aged 18–84. Choose one breakdown among area conditions, birthplace, disability, education. Ages 18–84."""
@@ -10996,6 +11258,14 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Deaths within 28 days after heart attack among adults aged 20+ and a population rate within three months after stroke. Latest heart attack figures are preliminary."""
+  cardiovascularDeaths: CardiovascularDeathsChoices
+  """Prescription rates include some pet prescriptions. Multiple medication use is a share. Childhood obesity treatment rates are age standardised."""
+  medicationExposure: MedicationExposureChoices
+  """Place refers to exposure. Compare the same calendar month across years. All months is the published annual total. Historical means use earlier case counts where available. Rates are per 100,000 residents. Missing reports need not mean zero."""
+  infectionMonthsByOrigin: InfectionMonthsByOriginChoices
+  """Compare the same calendar month across years. All months is the published annual total. Historical means use earlier case counts where available. Rates are per 100,000 residents. Missing reports need not mean zero."""
+  infectionMonths: InfectionMonthsChoices
   """Percent receiving regular MRI monitoring or disease-modifying treatment. The treatment indicator concerns relapsing disease."""
   multipleSclerosisCare: MultipleSclerosisCareChoices
   """Share with a documented transition discussion or without grade 2–4 pressure ulcers. Each indicator has its own eligible group."""
@@ -11602,6 +11872,28 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Total wages in millions of SEK. Workplace and residence allocate the same earnings on different geographic bases."""
+  wageBillGeography: WageBillGeographyChoices
+  """Employees in the annual selection of the thirty largest occupations. The list can change each year."""
+  largestOccupations: LargestOccupationsChoices
+  """Survey shares and margins for contracted hours groups and people outside employment."""
+  agreedWorkingTime: AgreedWorkingTimeChoices
+  """Counts in thousands and percentages with margins for employed people aged 20–64."""
+  workScheduleByAge: WorkScheduleByAgeChoices
+  """Thousands employed in each hours band and part-time and full-time percentages with margins."""
+  weeklyHoursProfile: WeeklyHoursProfileChoices
+  """Percentage employed in each age group and margin in percentage points. Retirement age boundaries change over time."""
+  employmentByAgeAndSex: EmploymentByAgeAndSexChoices
+  """Main activity among people outside the labour force. Counts in thousands, shares by activity and sex and corresponding margins."""
+  inactiveByActivity: InactiveByActivityChoices
+  """Counts in thousands and percentage estimates with margins. Unemployment uses the labour force as denominator. Subgroups overlap."""
+  labourForceGroups: LabourForceGroupsChoices
+  """Percentage of the population in the labour force with a margin in percentage points. The upper age limit changes over time."""
+  participationByAge: ParticipationByAgeChoices
+  """Population in thousands and participation as a percentage of that population. Compare the same age group."""
+  participationByBirthRegion: ParticipationByBirthRegionChoices
+  """Permanent and fixed-term employment in thousands. Contract distributions and sex distributions use different denominators. Margins accompany estimates."""
+  employeeAttachment: EmployeeAttachmentChoices
   """Share of unemployed people in each age group through 2024."""
   earlierJobseekers: EarlierJobseekersChoices
   """Annual average percentages of the population through 2024. The newer age series starts at 18."""
@@ -11906,6 +12198,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Manufacturer approval for HVO100 at year end as a percentage of all cars or per 1,000 residents."""
+  renewableDieselApproval: RenewableDieselApprovalChoices
+  """Share meeting the published fuel capability definition. The municipal fleet and all passenger cars have different denominators."""
+  vehicleFuelCapability: VehicleFuelCapabilityChoices
   """Swedish miles per resident through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model."""
   distancePerPerson: DistancePerPersonChoices
   """Swedish miles per passenger car through 2024. One Swedish mile is 10 kilometres. The calculation changed for the replacement series. Compare within one model."""
@@ -12090,6 +12386,16 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Graduates, eligible pupils and percentages by school year ending in the selected year."""
+  higherStudyEligibility: HigherStudyEligibilityChoices
+  """Leavers and sex distribution by school year ending in the selected year."""
+  programmeLeavers: ProgrammeLeaversChoices
+  """Entry cohort and percentage without completion within four years of starting upper secondary school."""
+  unfinishedSecondaryStudies: UnfinishedSecondaryStudiesChoices
+  """Enrolment and sex distribution by school year ending in the selected year. Programme groups include subtotals."""
+  programmeEnrolment: ProgrammeEnrolmentChoices
+  """Eligible school leavers and percentage of leavers by school year ending in the selected year. Programmes overlap."""
+  secondaryEntryEligibility: SecondaryEntryEligibilityChoices
   """Shares by level of education. Research qualifications overlap with higher education."""
   adultQualifications: AdultQualificationsChoices
   """Number of professors and their distribution by sex at universities and university colleges."""
@@ -13430,6 +13736,14 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictionImpact(year: Int!): HousingEvictionImpactFacts
+  """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictionImpactChildren: StatisticalSeries!
+  """Evictions per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictionImpactEvictions: StatisticalSeries!
+  """Enforced evictions and affected children per 100,000 residents. One eviction can affect several children."""
+  enforcedEvictionRates: Measure!
   """Dwellings granted building permits in the last two years per 1,000 residents. Adjacent periods overlap."""
   buildingPermitRate: Measure!
   """Newly built rental housing across all developers and dwelling sizes."""
@@ -13739,6 +14053,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictionImpactChildren: Reading!
+  """Evictions per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictionImpactEvictions: Reading!
   """Floor area per dwelling. Newly built rental housing across all developers and dwelling sizes."""
   firstRentsArea: Reading!
   """Monthly rent per dwelling. Newly built rental housing across all developers and dwelling sizes."""
@@ -13854,6 +14172,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Enforced evictions and affected children per 100,000 residents. One eviction can affect several children."""
+  enforcedEvictionRates: EnforcedEvictionRatesChoices
   """Dwellings granted building permits in the last two years per 1,000 residents. Adjacent periods overlap."""
   buildingPermitRate: BuildingPermitRateChoices
   """Projects, dwelling counts, floor area and rents by developer and dwelling size. Monthly rent equals annual rent divided by twelve."""
@@ -15115,6 +15435,14 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Annual average share with ongoing stress-related sickness and compensated days per insured person or labour force member. Compare like denominators."""
+  sicknessDaysAndStress: Measure!
+  """Recipients and distribution by sex at the December reference point. Eligibility ages change over time."""
+  decemberCompensation: Measure!
+  """Survey estimates and margins in thousands for absence during all or part of the week."""
+  weekSicknessAbsence: Measure!
+  """Ongoing cases lasting at least 60 days in thousands."""
+  longSicknessCases: Measure!
   """Days of ill health compensation per insured person."""
   compensatedDays(year: Int!): CompensatedDaysFacts
   """Ages 50–59. Days of ill health compensation per insured person."""
@@ -15287,6 +15615,14 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Annual average share with ongoing stress-related sickness and compensated days per insured person or labour force member. Compare like denominators."""
+  sicknessDaysAndStress: SicknessDaysAndStressChoices
+  """Recipients and distribution by sex at the December reference point. Eligibility ages change over time."""
+  decemberCompensation: DecemberCompensationChoices
+  """Survey estimates and margins in thousands for absence during all or part of the week."""
+  weekSicknessAbsence: WeekSicknessAbsenceChoices
+  """Ongoing cases lasting at least 60 days in thousands."""
+  longSicknessCases: LongSicknessCasesChoices
   """Days of sickness, rehabilitation and related compensation per insured person by age."""
   illHealthDays: IllHealthDaysChoices
   """Equivalent full years of income support by benefit. Use the published overall figure. These counts do not identify distinct people."""
@@ -15805,6 +16141,10 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Dependency divides residents aged 0–19 and 65+ by those aged 20–64. Mean age is in years."""
+  demographicBalance: Measure!
+  """Shares with different denominators. Compare the same indicator across years. Urban residence uses the latest available measurement."""
+  populationStructure: Measure!
   """People aged 65+ living alone as percentages of two different populations."""
   singleLiving(year: Int!): DemographySingleLivingFacts
   """Living alone among people aged 65+. People aged 65+ living alone as percentages of two different populations."""
@@ -16087,6 +16427,10 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Dependency divides residents aged 0–19 and 65+ by those aged 20–64. Mean age is in years."""
+  demographicBalance: DemographicBalanceChoices
+  """Shares with different denominators. Compare the same indicator across years. Urban residence uses the latest available measurement."""
+  populationStructure: PopulationStructureChoices
   """Foreign-born people as a share of residents aged 20–64."""
   residentsByOrigin: ResidentsByOriginChoices
   """People aged 65+ living alone as a percentage of all residents or residents aged 65+. Select the denominator before comparing years."""
@@ -16551,6 +16895,20 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCulture(year: Int!): CultureYouthCultureFacts
+  """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureBoysMargin: StatisticalSeries!
+  """Survey margin for girls. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureGirlsMargin: StatisticalSeries!
+  """Boys visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureBoys: StatisticalSeries!
+  """Girls visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureGirls: StatisticalSeries!
+  """Children aged 12–18 reporting leisure activities. Reading and news refer to at least one day each week. Margins accompany percentages."""
+  childLeisureActivities: Measure!
+  """Children aged 12–18 visiting cultural venues during the past six months. Activities overlap. Margins accompany percentages."""
+  childCultureVisits: Measure!
   """Total weekly opening hours of municipal libraries."""
   libraryOperations(year: Int!): LibraryOperationsFacts
   """Indexed heritage records by institution on the capture date."""
@@ -16672,6 +17030,14 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureBoysMargin: Reading!
+  """Survey margin for girls. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureGirlsMargin: Reading!
+  """Boys visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureBoys: Reading!
+  """Girls visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  youthCultureGirls: Reading!
   """Weekly hours summed across other service points."""
   libraryOperationsOther: Reading!
   """Weekly hours summed across the longest-opening library in each municipality."""
@@ -16731,6 +17097,10 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Children aged 12–18 reporting leisure activities. Reading and news refer to at least one day each week. Margins accompany percentages."""
+  childLeisureActivities: ChildLeisureActivitiesChoices
+  """Children aged 12–18 visiting cultural venues during the past six months. Activities overlap. Margins accompany percentages."""
+  childCultureVisits: ChildCultureVisitsChoices
   """Study association participant hours in culture per resident."""
   culturalParticipation: CulturalParticipationChoices
   """Municipal library employees per 10,000 residents."""
@@ -16778,6 +17148,20 @@ input SwedishCultureSelection {
 }
 
 type SwedishFamilySupport {
+  """Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeave(year: Int!): FamilySupportPaidLeaveFacts
+  """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveMenTemporary: StatisticalSeries!
+  """Temporary benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveWomenTemporary: StatisticalSeries!
+  """Parental benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveMen: StatisticalSeries!
+  """Parental benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveWomen: StatisticalSeries!
+  """Recipients of benefit for caring for a seriously ill relative and their distribution by sex."""
+  closeRelativeBenefit: Measure!
+  """Compensated days in thousands and sex distribution within each benefit. Temporary benefit covers care of a child."""
+  parentalBenefitDays: Measure!
   """Average days per recipient."""
   benefitDays(year: Int!): BenefitDaysFacts
   """Temporary care of a sick child. Average days per recipient."""
@@ -16843,6 +17227,14 @@ type SwedishFamilySupport {
 }
 
 type SwedishFamilySupportYear {
+  """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveMenTemporary: Reading!
+  """Temporary benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveWomenTemporary: Reading!
+  """Parental benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveMen: Reading!
+  """Parental benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  paidLeaveWomen: Reading!
   """Temporary care of a sick child. Average days per recipient."""
   benefitDaysSickChild: Reading!
   """Parental benefit. Average days per recipient."""
@@ -16868,6 +17260,10 @@ type SwedishFamilySupportYear {
 }
 
 input SwedishFamilySupportSelection {
+  """Recipients of benefit for caring for a seriously ill relative and their distribution by sex."""
+  closeRelativeBenefit: CloseRelativeBenefitChoices
+  """Compensated days in thousands and sex distribution within each benefit. Temporary benefit covers care of a child."""
+  parentalBenefitDays: ParentalBenefitDaysChoices
   """Share of days taken by women and men for each benefit."""
   parentBenefitDivision: ParentBenefitDivisionChoices
   """Mean benefit days used per recipient. Temporary care concerns staying home with a sick child."""
@@ -17098,6 +17494,38 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWater(year: Int!): WaterNorrbynWaterFacts
+  """Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWaves(year: Int!): WaterFinngrundetWavesFacts
+  """Days of temperature readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterTemperatureDays: StatisticalSeries!
+  """Mean water temperature. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterTemperature: StatisticalSeries!
+  """Days of salinity readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterSalinityDays: StatisticalSeries!
+  """Mean practical salinity. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterSalinity: StatisticalSeries!
+  """Days with approved wave measurements. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesDays: StatisticalSeries!
+  """Highest significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesHighest: StatisticalSeries!
+  """Mean significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesMean: StatisticalSeries!
+  """Oxygen concentration in millilitres per litre. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterOxygen: Measure!
+  """Practical salinity in PSU. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterSalinity: Measure!
+  """Water temperature in degrees Celsius. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterTemperature: Measure!
+  """Period at the spectral peak in seconds for each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  peakWavePeriod: Measure!
+  """Mean period in seconds within each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  meanWavePeriod: Measure!
+  """Largest wave height in metres within each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  maximumWaveHeight: Measure!
+  """Significant height in metres for 30-minute intervals. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  significantWaveHeight: Measure!
   """Daily mean discharge at Niemisel in cubic metres per second. Years require approved readings on every day."""
   niemiselFlow(year: Int!): WaterNiemiselFlowFacts
   """Daily mean discharge at Mörrum in cubic metres per second. Years require approved readings on every day."""
@@ -17211,6 +17639,20 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Days of temperature readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterTemperatureDays: Reading!
+  """Mean water temperature. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterTemperature: Reading!
+  """Days of salinity readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterSalinityDays: Reading!
+  """Mean practical salinity. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  norrbynWaterSalinity: Reading!
+  """Days with approved wave measurements. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesDays: Reading!
+  """Highest significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesHighest: Reading!
+  """Mean significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  finngrundetWavesMean: Reading!
   """Highest daily mean at Niemisel. Daily mean discharge at Niemisel in cubic metres per second. Years require approved readings on every day."""
   niemiselFlowHigh: Reading!
   """Lowest daily mean at Niemisel. Daily mean discharge at Niemisel in cubic metres per second. Years require approved readings on every day."""
@@ -17254,6 +17696,20 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Oxygen concentration in millilitres per litre. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterOxygen: SeawaterOxygenChoices
+  """Practical salinity in PSU. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterSalinity: SeawaterSalinityChoices
+  """Water temperature in degrees Celsius. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  seawaterTemperature: SeawaterTemperatureChoices
+  """Period at the spectral peak in seconds for each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  peakWavePeriod: PeakWavePeriodChoices
+  """Mean period in seconds within each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  meanWavePeriod: MeanWavePeriodChoices
+  """Largest wave height in metres within each 30-minute interval. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  maximumWaveHeight: MaximumWaveHeightChoices
+  """Significant height in metres for 30-minute intervals. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
+  significantWaveHeight: SignificantWaveHeightChoices
   """Annual mean and extremes of daily mean discharge in cubic metres per second. Only years with approved values on every day qualify. Flows can reverse direction. Stations can share a catchment."""
   riverDischarge: RiverDischargeChoices
   """Share with good ecological status for surface waters or good chemical and quantitative status for groundwater. Combined figures exclude coastal waters."""
@@ -17964,6 +18420,56 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  careFeedback(year: Int!): ElderCareCareFeedbackFacts
+  """Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  nursingAtHome(year: Int!): ElderCareNursingAtHomeFacts
+  """Share living in special housing within each older age group. The reference method changed in 2021."""
+  residentialCoverage(year: Int!): ElderCareResidentialCoverageFacts
+  """Experience of residential care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  careFeedbackResidential: StatisticalSeries!
+  """Experience of home care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  careFeedbackHome: StatisticalSeries!
+  """Home nursing rate at ages 65+. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  nursingAtHomeOlder: StatisticalSeries!
+  """Home nursing rate below age 65. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  nursingAtHomeYounger: StatisticalSeries!
+  """Residential care at ages 80+. Share living in special housing within each older age group. The reference method changed in 2021."""
+  residentialCoverageOlder: StatisticalSeries!
+  """Residential care at ages 65–79. Share living in special housing within each older age group. The reference method changed in 2021."""
+  residentialCoverageYounger: StatisticalSeries!
+  """Share of units reporting current procedures for meals, safety, medication or shared planning."""
+  careHomeProcedures: Measure!
+  """Share of surveyed units reporting conditions or procedures that enable time outdoors."""
+  outdoorAccess: Measure!
+  """Percentages of surveyed units reporting access to facilities, meetings or supportive environments."""
+  careHomeEnvironment: Measure!
+  """Percentages of units operated by local government or able to offer care in Finnish."""
+  careUnitProfile: Measure!
+  """Mean percentages across survey questions on living conditions, staff contact, meals or social activities."""
+  residentialSurveyScores: Measure!
+  """Mean percentages across survey questions for people aged 65+ receiving home or residential care."""
+  careExperienceScores: Measure!
+  """Percentage of scheduled care staff who are nursing assistants by day type."""
+  nursingAssistantShare: Measure!
+  """Surveyed care homes report staffing for weekdays and non-working days separately."""
+  careHomeWorkload: Measure!
+  """Share of home care units reporting current routines for safety, medication review or coordination."""
+  homeCareProcedures: Measure!
+  """Percentages of recipients with a current plan, named staff contact or documented involvement."""
+  homeCarePlans: Measure!
+  """Enrolled people and rates per 1,000 residents by age. Nursing and home help are separate services."""
+  homeNursingEnrolment: Measure!
+  """Mean resident age and home care hours in the month before moving among recipients aged 65+ with recorded hours."""
+  residentialEntry: Measure!
+  """Mean and median duration in days. Compare like statistics and reporting periods."""
+  residentialStay: Measure!
+  """Share of care home residents aged 65+ by operator. Coverage years differ."""
+  careHomeProviders: Measure!
+  """Share of the population in each age group living in special housing for older people."""
+  careHomePrevalence: Measure!
+  """Recipients by age. The reference method changed in 2021. The group aged 65+ includes both age bands."""
+  careHomeOccupancy: Measure!
   """Home help recipients per care worker in surveyed units, by day type."""
   homeHelpStaffing(year: Int!): ElderCareHomeHelpStaffingFacts
   """Monthly paid employees in municipal elder and disability care by contract duration."""
@@ -18163,6 +18669,18 @@ type SwedishElderCare {
 }
 
 type SwedishElderCareYear {
+  """Experience of residential care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  careFeedbackResidential: Reading!
+  """Experience of home care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  careFeedbackHome: Reading!
+  """Home nursing rate at ages 65+. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  nursingAtHomeOlder: Reading!
+  """Home nursing rate below age 65. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  nursingAtHomeYounger: Reading!
+  """Residential care at ages 80+. Share living in special housing within each older age group. The reference method changed in 2021."""
+  residentialCoverageOlder: Reading!
+  """Residential care at ages 65–79. Share living in special housing within each older age group. The reference method changed in 2021."""
+  residentialCoverageYounger: Reading!
   """Weekend recipients per worker. Home help recipients per care worker in surveyed units, by day type."""
   homeHelpStaffingWeekends: Reading!
   """Weekday recipients per worker. Home help recipients per care worker in surveyed units, by day type."""
@@ -18224,6 +18742,38 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Share of units reporting current procedures for meals, safety, medication or shared planning."""
+  careHomeProcedures: CareHomeProceduresChoices
+  """Share of surveyed units reporting conditions or procedures that enable time outdoors."""
+  outdoorAccess: OutdoorAccessChoices
+  """Percentages of surveyed units reporting access to facilities, meetings or supportive environments."""
+  careHomeEnvironment: CareHomeEnvironmentChoices
+  """Percentages of units operated by local government or able to offer care in Finnish."""
+  careUnitProfile: CareUnitProfileChoices
+  """Mean percentages across survey questions on living conditions, staff contact, meals or social activities."""
+  residentialSurveyScores: ResidentialSurveyScoresChoices
+  """Mean percentages across survey questions for people aged 65+ receiving home or residential care."""
+  careExperienceScores: CareExperienceScoresChoices
+  """Percentage of scheduled care staff who are nursing assistants by day type."""
+  nursingAssistantShare: NursingAssistantShareChoices
+  """Surveyed care homes report staffing for weekdays and non-working days separately."""
+  careHomeWorkload: CareHomeWorkloadChoices
+  """Share of home care units reporting current routines for safety, medication review or coordination."""
+  homeCareProcedures: HomeCareProceduresChoices
+  """Percentages of recipients with a current plan, named staff contact or documented involvement."""
+  homeCarePlans: HomeCarePlansChoices
+  """Enrolled people and rates per 1,000 residents by age. Nursing and home help are separate services."""
+  homeNursingEnrolment: HomeNursingEnrolmentChoices
+  """Mean resident age and home care hours in the month before moving among recipients aged 65+ with recorded hours."""
+  residentialEntry: ResidentialEntryChoices
+  """Mean and median duration in days. Compare like statistics and reporting periods."""
+  residentialStay: ResidentialStayChoices
+  """Share of care home residents aged 65+ by operator. Coverage years differ."""
+  careHomeProviders: CareHomeProvidersChoices
+  """Share of the population in each age group living in special housing for older people."""
+  careHomePrevalence: CareHomePrevalenceChoices
+  """Recipients by age. The reference method changed in 2021. The group aged 65+ includes both age bands."""
+  careHomeOccupancy: CareHomeOccupancyChoices
   """Purchased services as a share of expenditure in each type of older care."""
   olderCarePurchases: OlderCarePurchasesChoices
   """Recipients per member of care staff on weekdays and weekends in the unit survey."""
@@ -18337,6 +18887,10 @@ input SwedishElderCareSelection {
 }
 
 type SwedishSocialAssistance {
+  """Percentage of adult social assistance recipients in each group by reported obstacle to earning a living."""
+  barriersToIncome: Measure!
+  """Counts, recipient percentages within household groups and distribution across groups."""
+  assistanceByHousehold: Measure!
   """Social assistance costs in SEK per resident aged 18–64."""
   benefitCosts(year: Int!): BenefitCostFacts
   """Households receiving social assistance during the year."""
@@ -18397,6 +18951,10 @@ type SwedishSocialAssistanceYear {
 }
 
 input SwedishSocialAssistanceSelection {
+  """Percentage of adult social assistance recipients in each group by reported obstacle to earning a living."""
+  barriersToIncome: BarriersToIncomeChoices
+  """Counts, recipient percentages within household groups and distribution across groups."""
+  assistanceByHousehold: AssistanceByHouseholdChoices
   """Costs in SEK per resident aged 18–64."""
   benefitSpending: BenefitSpendingChoices
   """Households receiving assistance during the year by composition. Use All for the published total."""
@@ -18424,6 +18982,16 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Business owners aged 20+ across all industries under the register used from 2022."""
+  ownersByIndustry(year: Int!): BusinessOwnersByIndustryFacts
+  """Men running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  ownersByIndustryMen: StatisticalSeries!
+  """Women running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  ownersByIndustryWomen: StatisticalSeries!
+  """Owners aged 20 and over, with counts and distributions. Methods changed in 2019 and a new register starts in 2022."""
+  ownersBySize: Measure!
+  """Owners aged 20 and over, with counts and distributions. Methods changed in 2019 and a new register starts in 2022."""
+  ownersBySector: Measure!
   """In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
   innovationSpending(year: Int!): BusinessInnovationSpendingFacts
   """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
@@ -18521,6 +19089,10 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Men running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  ownersByIndustryMen: Reading!
+  """Women running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  ownersByIndustryWomen: Reading!
   """In-house research in the 2022–2024 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
   innovationSpendingLater: Reading!
   """In-house research in the 2020–2022 survey. In-house R&D spending at surveyed enterprises with at least ten employees. Select the corresponding final survey year."""
@@ -18558,6 +19130,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Owners aged 20 and over, with counts and distributions. Methods changed in 2019 and a new register starts in 2022."""
+  ownersBySize: OwnersBySizeChoices
+  """Owners aged 20 and over, with counts and distributions. Methods changed in 2019 and a new register starts in 2022."""
+  ownersBySector: OwnersBySectorChoices
   """Expenditure by cost, industry and enterprise size in millions of SEK with published uncertainty. Each three-year survey is indexed by its last year. Industry coverage changes between surveys."""
   innovationCosts: InnovationCostsChoices
   """Business satisfaction index by aspect of service delivery."""
@@ -19279,6 +19855,34 @@ type ElectricityMarketPrices {
 }
 
 type SwedishHospitalCare {
+  """Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissions(year: Int!): HospitalCareYouthAdmissionsFacts
+  """Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  cancerPathways(year: Int!): HospitalCareCancerPathwaysFacts
+  """Inpatient psychiatric diagnoses among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsPsychiatric: StatisticalSeries!
+  """Self-harm among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsSelfHarm: StatisticalSeries!
+  """Assault injuries among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsAssault: StatisticalSeries!
+  """Pathways completed within target time. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  cancerPathwaysTimeliness: StatisticalSeries!
+  """Coverage of standard cancer pathways. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  cancerPathwaysCoverage: StatisticalSeries!
+  """Visits per 1,000 residents by profession. Physician visits exclude maternity and child health clinics."""
+  dayTreatmentVisits: Measure!
+  """Resident use of specialist doctors and provider counts of admissions per 100,000 residents. These perspectives differ."""
+  regionalActivity: Measure!
+  """People treated per 100,000 residents in the specified age range. Diagnoses can overlap."""
+  youthHospitalCare: Measure!
+  """Overall positive impression index from emergency visits or cancer pathway investigations."""
+  clinicalExperience: Measure!
+  """Separate percentages for cervical screening, standard pathways and relative five-year survival for selected cancers at ages 30–89. Coverage, timeliness and survival refer to different populations."""
+  cancerIndicators: Measure!
+  """Patients with recorded lung tests or high symptom burden. The high symptom threshold is a CAT score above 20."""
+  copdCare: Measure!
+  """Percentages for distinct clinical populations. Compare a single indicator over time. Smoking covers antenatal registration at weeks 8–12."""
+  clinicalPractice: Measure!
   """Selected clinical quality indicators. The patient groups differ across cancers."""
   cancerInterventions(year: Int!): HospitalCareCancerInterventionsFacts
   """Reperfusion for major heart attacks and timely treatment among treated patients. The shares have different denominators."""
@@ -19458,6 +20062,16 @@ type SwedishHospitalCare {
 }
 
 type SwedishHospitalCareYear {
+  """Inpatient psychiatric diagnoses among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsPsychiatric: Reading!
+  """Self-harm among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsSelfHarm: Reading!
+  """Assault injuries among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  youthAdmissionsAssault: Reading!
+  """Pathways completed within target time. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  cancerPathwaysTimeliness: Reading!
+  """Coverage of standard cancer pathways. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  cancerPathwaysCoverage: Reading!
   """Rectal cancer survival after surgery. Selected clinical quality indicators. The patient groups differ across cancers."""
   cancerInterventionsRectal: Reading!
   """Breast cancer diagnosis before surgery. Selected clinical quality indicators. The patient groups differ across cancers."""
@@ -19525,6 +20139,20 @@ type SwedishHospitalCareYear {
 }
 
 input SwedishHospitalCareSelection {
+  """Visits per 1,000 residents by profession. Physician visits exclude maternity and child health clinics."""
+  dayTreatmentVisits: DayTreatmentVisitsChoices
+  """Resident use of specialist doctors and provider counts of admissions per 100,000 residents. These perspectives differ."""
+  regionalActivity: RegionalActivityChoices
+  """People treated per 100,000 residents in the specified age range. Diagnoses can overlap."""
+  youthHospitalCare: YouthHospitalCareChoices
+  """Overall positive impression index from emergency visits or cancer pathway investigations."""
+  clinicalExperience: ClinicalExperienceChoices
+  """Separate percentages for cervical screening, standard pathways and relative five-year survival for selected cancers at ages 30–89. Coverage, timeliness and survival refer to different populations."""
+  cancerIndicators: CancerIndicatorsChoices
+  """Patients with recorded lung tests or high symptom burden. The high symptom threshold is a CAT score above 20."""
+  copdCare: CopdCareChoices
+  """Percentages for distinct clinical populations. Compare a single indicator over time. Smoking covers antenatal registration at weeks 8–12."""
+  clinicalPractice: ClinicalPracticeChoices
   """Selected percentages for breast cancer without distant metastases, high-risk localised prostate cancer, rectal surgery and lung cancer. Compare within one indicator."""
   cancerTreatment: CancerTreatmentChoices
   """Shares reaching the cholesterol target or receiving reperfusion after a major heart attack. Treatment and timeliness have different denominators."""
@@ -19604,6 +20232,22 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncome(year: Int!): HouseholdEconomyAdultIncomeFacts
+  """Ratio of women’s to men’s median income. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeRatio: StatisticalSeries!
+  """Median net income of men. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeMen: StatisticalSeries!
+  """Median net income of women. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeWomen: StatisticalSeries!
+  """Median income in SEK and the ratio of women’s to men’s medians in percent."""
+  adultNetIncome: Measure!
+  """Compare components of income for recipients or the entire population. Amounts in SEK, recipient shares and ratios of women’s to men’s incomes are separate statistics. Components include subtotals."""
+  incomeComponents: Measure!
+  """Median net income in thousands of SEK and population in thousands. Child counts describe overlapping household groups."""
+  netIncomeByFamily: Measure!
+  """Working-age median disposable income in thousands of SEK at the latest reference prices."""
+  householdLivingStandard: Measure!
   """Mean capital gains less losses in SEK per person including people without a transaction."""
   capitalGains(year: Int!): HouseholdEconomyCapitalGainsFacts
   """Average property gains. Mean capital gains less losses in SEK per person including people without a transaction."""
@@ -19747,6 +20391,12 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Ratio of women’s to men’s median income. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeRatio: Reading!
+  """Median net income of men. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeMen: Reading!
+  """Median net income of women. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  adultIncomeWomen: Reading!
   """Average property gains. Mean capital gains less losses in SEK per person including people without a transaction."""
   capitalGainsProperty: Reading!
   """Average financial gains. Mean capital gains less losses in SEK per person including people without a transaction."""
@@ -19804,6 +20454,14 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Median income in SEK and the ratio of women’s to men’s medians in percent."""
+  adultNetIncome: AdultNetIncomeChoices
+  """Compare components of income for recipients or the entire population. Amounts in SEK, recipient shares and ratios of women’s to men’s incomes are separate statistics. Components include subtotals."""
+  incomeComponents: IncomeComponentsChoices
+  """Median net income in thousands of SEK and population in thousands. Child counts describe overlapping household groups."""
+  netIncomeByFamily: NetIncomeByFamilyChoices
+  """Working-age median disposable income in thousands of SEK at the latest reference prices."""
+  householdLivingStandard: HouseholdLivingStandardChoices
   """Share reporting a capital gain or loss. The figure includes losses."""
   peopleWithGains: PeopleWithGainsChoices
   """Average realised gains less losses per person in SEK by asset category. The denominator includes people with no gain or loss."""
@@ -19871,6 +20529,10 @@ input SwedishHouseholdEconomySelection {
 }
 
 type SwedishChildhood {
+  """Separate percentages of residents aged 0–19 with a mental health indicator or living in a socioeconomically disadvantaged area."""
+  youthVulnerability: Measure!
+  """Shares for distinct groups. Completion covers 20-year-olds placed throughout grade nine. Compulsory care covers full-time placements aged 0–20."""
+  youngPeopleInCare: Measure!
   """Share of children in two-year survey periods ending in 2015–2019."""
   childResourcesSurvey(year: Int!): ChildResourcesSurveyFacts
   """Own computer. Share of children in two-year survey periods ending in 2015–2019."""
@@ -20093,6 +20755,10 @@ type SwedishChildhoodYear {
 }
 
 input SwedishChildhoodSelection {
+  """Separate percentages of residents aged 0–19 with a mental health indicator or living in a socioeconomically disadvantaged area."""
+  youthVulnerability: YouthVulnerabilityChoices
+  """Shares for distinct groups. Completion covers 20-year-olds placed throughout grade nine. Compulsory care covers full-time placements aged 0–20."""
+  youngPeopleInCare: YoungPeopleInCareChoices
   """Children reporting on relationships with parents and friends. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
   childRelationships: ChildRelationshipsChoices
   """Children reporting on safety at school and near home. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
@@ -20321,6 +20987,12 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Share of monthly paid staff employed part time and average employment fraction in percent."""
+  localHours: Measure!
+  """Staff covered by collective agreements, employees on leave and monthly paid permanent staff. New hires are a subset."""
+  localEmploymentGroups: Measure!
+  """Monthly paid employees by contracted schedule, actual working time and leave. Part-time totals include subgroups."""
+  contractAndAttendance: Measure!
   """Municipal engineers across Sweden. Compare headcount with the equivalent full-time workforce."""
   technicalWorkforce(year: Int!): PublicAdministrationTechnicalWorkforceFacts
   """Numbers of regional employees by age, across Sweden."""
@@ -20545,6 +21217,12 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Share of monthly paid staff employed part time and average employment fraction in percent."""
+  localHours: LocalHoursChoices
+  """Staff covered by collective agreements, employees on leave and monthly paid permanent staff. New hires are a subset."""
+  localEmploymentGroups: LocalEmploymentGroupsChoices
+  """Monthly paid employees by contracted schedule, actual working time and leave. Part-time totals include subgroups."""
+  contractAndAttendance: ContractAndAttendanceChoices
   """Municipal technical staff expressed as equivalent full-time posts across Sweden."""
   technicalVolume: TechnicalVolumeChoices
   """Monthly paid staff employed by municipalities across Sweden. Counted as people."""
@@ -23386,6 +24064,14 @@ input ReserveOwnersChoices {
 }
 
 type SwedishLifeExpectancy {
+  """Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  lifeAfterRetirement(year: Int!): LifeExpectancyLifeAfterRetirementFacts
+  """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  lifeAfterRetirementMen: StatisticalSeries!
+  """Remaining life expectancy for women at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  lifeAfterRetirementWomen: StatisticalSeries!
+  """Expected remaining years of life from multi-year estimates ending in the selected year. Consecutive estimates overlap."""
+  rollingLifeExpectancy: Measure!
   """Remaining life expectancy in years across household and education groups."""
   lifeTable(year: Int!): HouseholdLifeFacts
   """Expected remaining years at age sixty-five."""
@@ -23423,6 +24109,10 @@ type SwedishLifeExpectancy {
 }
 
 type SwedishLifeExpectancyYear {
+  """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  lifeAfterRetirementMen: Reading!
+  """Remaining life expectancy for women at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  lifeAfterRetirementWomen: Reading!
   """Expected remaining years at age sixty-five."""
   remainingYearsAtSixtyFive: Reading!
   """Expected remaining years at age thirty."""
@@ -23438,6 +24128,8 @@ type SwedishLifeExpectancyYear {
 }
 
 input SwedishLifeExpectancySelection {
+  """Expected remaining years of life from multi-year estimates ending in the selected year. Consecutive estimates overlap."""
+  rollingLifeExpectancy: RollingLifeExpectancyChoices
   """Years remaining at the selected age under the mortality conditions of the reporting year, from age thirty. Household groups can differ in age and education."""
   longevityByHousehold: LongevityByHouseholdChoices
   """Remaining years of life at a given age by socioeconomic area type, birthplace and sex. Compare the same starting age."""
@@ -24338,6 +25030,8 @@ input SwedishProductSafetySelection {
 }
 
 type SwedishPrimaryCare {
+  """Share of working hours supplied by fixed-term employees by form of pay."""
+  primaryCareHours: Measure!
   """Mean patient ratings at health centres."""
   healthCentreRatings(year: Int!): HealthCentreRatingsFacts
   """Mean score for care and treatment from men."""
@@ -24398,6 +25092,8 @@ type SwedishPrimaryCareYear {
 }
 
 input SwedishPrimaryCareSelection {
+  """Share of working hours supplied by fixed-term employees by form of pay."""
+  primaryCareHours: PrimaryCareHoursChoices
   """Mean patient scores by aspect of care. Response rate is a percentage."""
   centreExperience: CentreExperienceChoices
   """Net costs excluding medicines, per child aged 0–6 or woman aged 15–54."""
@@ -24614,6 +25310,20 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotals(year: Int!): HigherEducationUniversityTotalsFacts
+  """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsMenDegrees: StatisticalSeries!
+  """Degrees awarded to women. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsWomenDegrees: StatisticalSeries!
+  """Men studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsMen: StatisticalSeries!
+  """Women studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsWomen: StatisticalSeries!
+  """First and second cycle degrees and distributions by academic year ending in the selected year. A person can earn several degrees."""
+  degreesByStudyArea: Measure!
+  """First and second cycle students and distributions by academic year ending in the selected year. A person can study several fields."""
+  studentsByStudyArea: Measure!
   """Professors at universities and university colleges."""
   professors(year: Int!): UniversityProfessors
   """Doctorates awarded across research fields. Excludes licentiate degrees."""
@@ -24635,6 +25345,14 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsMenDegrees: Reading!
+  """Degrees awarded to women. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsWomenDegrees: Reading!
+  """Men studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsMen: Reading!
+  """Women studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  universityTotalsWomen: Reading!
   """Men employed as professors at higher education institutions."""
   menProfessors: Reading!
   """Women employed as professors at higher education institutions."""
@@ -24646,6 +25364,10 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """First and second cycle degrees and distributions by academic year ending in the selected year. A person can earn several degrees."""
+  degreesByStudyArea: DegreesByStudyAreaChoices
+  """First and second cycle students and distributions by academic year ending in the selected year. A person can study several fields."""
+  studentsByStudyArea: StudentsByStudyAreaChoices
   """Counts of people by employment category and sex. People with multiple roles count once in the published overall total."""
   academicStaff: AcademicStaffChoices
   """Doctoral students by source of support and sex. Students can have several funding types. Reporting delays can affect recent years."""
@@ -24655,6 +25377,8 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Participation over twelve months at ages 25–64 by education or birthplace. Learning methods overlap. Margins accompany survey estimates."""
+  informalLearning: Measure!
   """Adult education pass rates including withdrawals."""
   coursePassRates(year: Int!): CoursePassRatesFacts
   """Upper secondary courses passed as a share of completions and withdrawals."""
@@ -24899,6 +25623,8 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Participation over twelve months at ages 25–64 by education or birthplace. Learning methods overlap. Margins accompany survey estimates."""
+  informalLearning: InformalLearningChoices
   """Course participants in Swedish for immigrants and the percentage learning at a distance."""
   immigrantLanguageCourses: ImmigrantLanguageCoursesChoices
   """Share studying or working in the year after leaving adult education. The activities may overlap."""
@@ -30114,6 +30840,10 @@ type OccupationalHealthSurvey {
 }
 
 type SwedishSchoolLife {
+  """Children aged 12–18 report friendships, treatment and enjoyment at school. Monthly truancy covers ages 13–18. Margins accompany percentages."""
+  pupilClassroomSurvey: Measure!
+  """Children aged 12–18 often stressed by homework or tests. Includes population estimates and survey margins."""
+  examStress: Measure!
   """Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
   schoolSymptoms(year: Int!): SchoolLifeSchoolSymptomsFacts
   """Fifteen-year-olds reporting no bullying at school in recent months by school year ending."""
@@ -30374,6 +31104,10 @@ type SwedishSchoolLifeYear {
 }
 
 input SwedishSchoolLifeSelection {
+  """Children aged 12–18 report friendships, treatment and enjoyment at school. Monthly truancy covers ages 13–18. Margins accompany percentages."""
+  pupilClassroomSurvey: PupilClassroomSurveyChoices
+  """Children aged 12–18 often stressed by homework or tests. Includes population estimates and survey margins."""
+  examStress: ExamStressChoices
   """Share by product and number of days used. Distinguish lifetime use from the previous 30 days. Survey waves indexed by final school year."""
   pupilTobacco: PupilTobaccoChoices
   """Self-reported symptoms in the last six months by age and sex. Survey percentages by ending school year."""
@@ -35607,6 +36341,16 @@ input SwedishMedicineSupplySelection {
 }
 
 type SwedishDentalCare {
+  """Net general dental care costs excluding medicines in SEK per member of each age group."""
+  dentalCosts(year: Int!): DentalCareDentalCostsFacts
+  """General dental costs per young resident. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  dentalCostsYouth: StatisticalSeries!
+  """General dental costs per adult. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  dentalCostsAdult: StatisticalSeries!
+  """Patients per resident in the relevant population. Registration of children and young people is a percentage. Age limits and operator coverage can vary."""
+  dentalReach: Measure!
+  """Regional costs per resident in the relevant age group excluding medicines."""
+  dentalCostsByAgeGroup: Measure!
   """Regional dental staffing and spending."""
   dentalResources(year: Int!): DentalResourceFacts
   """Tooth condition in examined young people and adults."""
@@ -35660,6 +36404,10 @@ type SwedishDentalCare {
 }
 
 type SwedishDentalCareYear {
+  """General dental costs per young resident. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  dentalCostsYouth: Reading!
+  """General dental costs per adult. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  dentalCostsAdult: Reading!
   """Cost of dental care including medicines per resident."""
   dentalCostPerResident: Reading!
   """Regional dental staff in full-time equivalents."""
@@ -35681,6 +36429,10 @@ type SwedishDentalCareYear {
 }
 
 input SwedishDentalCareSelection {
+  """Patients per resident in the relevant population. Registration of children and young people is a percentage. Age limits and operator coverage can vary."""
+  dentalReach: DentalReachChoices
+  """Regional costs per resident in the relevant age group excluding medicines."""
+  dentalCostsByAgeGroup: DentalCostsByAgeGroupChoices
   """Share of time worked by regional dental staff by employment arrangement."""
   dentalHours: DentalHoursChoices
   """Regionally employed dental staff on monthly pay and full-time equivalents."""
@@ -35708,6 +36460,38 @@ input SwedishDentalCareSelection {
 }
 
 type SwedishChildcare {
+  """Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  careCostsPerChild(year: Int!): ChildcareCareCostsPerChildFacts
+  """Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  teacherLicensing(year: Int!): ChildcareTeacherLicensingFacts
+  """After-school spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  careCostsPerChildAfterSchool: StatisticalSeries!
+  """Preschool spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  careCostsPerChildPreschool: StatisticalSeries!
+  """Licensed staff in independent preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  teacherLicensingIndependent: StatisticalSeries!
+  """Licensed staff in municipal preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  teacherLicensingMunicipal: StatisticalSeries!
+  """Staff spending as a percentage of municipal service costs. Coverage differs by service."""
+  childcareCostShares: Measure!
+  """SEK per resident. Open leisure activities also appear within the after-school total."""
+  childcareFunding: Measure!
+  """Total and selected component costs in SEK per child. Premises use net costs."""
+  afterSchoolSpending: Measure!
+  """SEK per child. Municipal cost components and overall net costs use different accounting bases."""
+  preschoolSpending: Measure!
+  """Number of enrolled pupils per employee by type of operator."""
+  afterSchoolRatio: Measure!
+  """Monthly paid people and full-time equivalents by role. Other school staff work in both school and preschool settings."""
+  childcareEmployees: Measure!
+  """Percentage of full-time equivalents with the specified qualification. A teaching degree and a preschool licence can overlap."""
+  preschoolCredentials: Measure!
+  """Participation among children aged 1–5 and shares within care settings. Preschool alone excludes pedagogical care."""
+  childcareShares: Measure!
+  """Children enrolled by care arrangement. Residence and municipal operation describe overlapping populations."""
+  childcarePlaces: Measure!
+  """Population in thousands and share enrolled. Before 2000 the two younger groups cover ages 1–6 and 7–9."""
+  historicalChildcare: Measure!
   """Open preschools by location."""
   openProvision(year: Int!): OpenProvisionFacts
   """Open preschools at family centres."""
@@ -35783,6 +36567,14 @@ type SwedishChildcare {
 }
 
 type SwedishChildcareYear {
+  """After-school spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  careCostsPerChildAfterSchool: Reading!
+  """Preschool spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  careCostsPerChildPreschool: Reading!
+  """Licensed staff in independent preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  teacherLicensingIndependent: Reading!
+  """Licensed staff in municipal preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  teacherLicensingMunicipal: Reading!
   """Open preschools at family centres."""
   openProvisionFamilyCentres: Reading!
   """All open preschools."""
@@ -35806,6 +36598,26 @@ type SwedishChildcareYear {
 }
 
 input SwedishChildcareSelection {
+  """Staff spending as a percentage of municipal service costs. Coverage differs by service."""
+  childcareCostShares: ChildcareCostSharesChoices
+  """SEK per resident. Open leisure activities also appear within the after-school total."""
+  childcareFunding: ChildcareFundingChoices
+  """Total and selected component costs in SEK per child. Premises use net costs."""
+  afterSchoolSpending: AfterSchoolSpendingChoices
+  """SEK per child. Municipal cost components and overall net costs use different accounting bases."""
+  preschoolSpending: PreschoolSpendingChoices
+  """Number of enrolled pupils per employee by type of operator."""
+  afterSchoolRatio: AfterSchoolRatioChoices
+  """Monthly paid people and full-time equivalents by role. Other school staff work in both school and preschool settings."""
+  childcareEmployees: ChildcareEmployeesChoices
+  """Percentage of full-time equivalents with the specified qualification. A teaching degree and a preschool licence can overlap."""
+  preschoolCredentials: PreschoolCredentialsChoices
+  """Participation among children aged 1–5 and shares within care settings. Preschool alone excludes pedagogical care."""
+  childcareShares: ChildcareSharesChoices
+  """Children enrolled by care arrangement. Residence and municipal operation describe overlapping populations."""
+  childcarePlaces: ChildcarePlacesChoices
+  """Population in thousands and share enrolled. Before 2000 the two younger groups cover ages 1–6 and 7–9."""
+  historicalChildcare: HistoricalChildcareChoices
   """Share of children in preschool and school-age childcare or educational care."""
   childcareParticipation: ChildcareParticipationChoices
   """Full-time equivalents and share with higher education teaching qualifications."""
@@ -36948,6 +37760,20 @@ input SwedishLandUseSelection {
 }
 
 type SwedishDisabilitySupport {
+  """Percentage of disability service units reporting individual goals in implementation plans."""
+  individualSupport(year: Int!): DisabilitySupportIndividualSupportFacts
+  """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  individualSupportDayServices: StatisticalSeries!
+  """Supported housing units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  individualSupportHousing: StatisticalSeries!
+  """Share of units reporting staff development plans, communication training or ongoing supervision."""
+  supportedHousingTraining: Measure!
+  """Share of units with procedures for health care, aids or suspected harm, or using resident feedback."""
+  supportedHousingProcedures: Measure!
+  """Share of service users in supported housing with current plans and associated documentation."""
+  supportedHousingPlans: Measure!
+  """Percentage of units reporting plans, participation, goals or meetings in supported housing and daily activities."""
+  disabilityServicePlans: Measure!
   """Transfers between municipalities and social insurance for personal assistance in SEK per resident."""
   assistanceFlows(year: Int!): DisabilitySupportAssistanceFlowsFacts
   """Personal assistance payments to social insurance. Transfers between municipalities and social insurance for personal assistance in SEK per resident."""
@@ -37019,6 +37845,10 @@ type SwedishDisabilitySupport {
 }
 
 type SwedishDisabilitySupportYear {
+  """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  individualSupportDayServices: Reading!
+  """Supported housing units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  individualSupportHousing: Reading!
   """Personal assistance payments to social insurance. Transfers between municipalities and social insurance for personal assistance in SEK per resident."""
   assistanceFlowsPaid: Reading!
   """Personal assistance reimbursements. Transfers between municipalities and social insurance for personal assistance in SEK per resident."""
@@ -37046,6 +37876,14 @@ type SwedishDisabilitySupportYear {
 }
 
 input SwedishDisabilitySupportSelection {
+  """Share of units reporting staff development plans, communication training or ongoing supervision."""
+  supportedHousingTraining: SupportedHousingTrainingChoices
+  """Share of units with procedures for health care, aids or suspected harm, or using resident feedback."""
+  supportedHousingProcedures: SupportedHousingProceduresChoices
+  """Share of service users in supported housing with current plans and associated documentation."""
+  supportedHousingPlans: SupportedHousingPlansChoices
+  """Percentage of units reporting plans, participation, goals or meetings in supported housing and daily activities."""
+  disabilityServicePlans: DisabilityServicePlansChoices
   """Net costs for disability support and selected premises and fee items in SEK per resident. Components do not form a complete account."""
   disabilityCostItems: DisabilityCostItemsChoices
   """Municipal costs and transfers for personal assistance in SEK per resident. The net cost already deducts reimbursements."""
@@ -43869,4 +44707,831 @@ type HealthMsMonitoringFacts {
   imaging: AnnualFact!
   """Disease-modifying therapy in multiple sclerosis. Multiple sclerosis care in percent. Treatment refers to relapsing disease."""
   therapy: AnnualFact!
+}
+
+"""Choose exact labels from significantWaveHeight.classifications. Omit a choice to browse."""
+input SignificantWaveHeightChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from maximumWaveHeight.classifications. Omit a choice to browse."""
+input MaximumWaveHeightChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from meanWavePeriod.classifications. Omit a choice to browse."""
+input MeanWavePeriodChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from peakWavePeriod.classifications. Omit a choice to browse."""
+input PeakWavePeriodChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from seawaterTemperature.classifications. Omit a choice to browse."""
+input SeawaterTemperatureChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from seawaterSalinity.classifications. Omit a choice to browse."""
+input SeawaterSalinityChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from seawaterOxygen.classifications. Omit a choice to browse."""
+input SeawaterOxygenChoices {
+  station: String
+  depth: String
+  statistic: String
+}
+
+"""Choose exact labels from infectionMonths.classifications. Omit a choice to browse."""
+input InfectionMonthsChoices {
+  disease: String
+  month: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from infectionMonthsByOrigin.classifications. Omit a choice to browse."""
+input InfectionMonthsByOriginChoices {
+  disease: String
+  month: String
+  exposure: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from medicationExposure.classifications. Omit a choice to browse."""
+input MedicationExposureChoices {
+  indicator: String
+}
+
+"""Choose exact labels from cardiovascularDeaths.classifications. Omit a choice to browse."""
+input CardiovascularDeathsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from employeeAttachment.classifications. Omit a choice to browse."""
+input EmployeeAttachmentChoices {
+  sector: String
+  contract: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from participationByBirthRegion.classifications. Omit a choice to browse."""
+input ParticipationByBirthRegionChoices {
+  sex: String
+  age: String
+  birthRegion: String
+  statistic: String
+}
+
+"""Choose exact labels from participationByAge.classifications. Omit a choice to browse."""
+input ParticipationByAgeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from labourForceGroups.classifications. Omit a choice to browse."""
+input LabourForceGroupsChoices {
+  status: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from inactiveByActivity.classifications. Omit a choice to browse."""
+input InactiveByActivityChoices {
+  activity: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentByAgeAndSex.classifications. Omit a choice to browse."""
+input EmploymentByAgeAndSexChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyHoursProfile.classifications. Omit a choice to browse."""
+input WeeklyHoursProfileChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from workScheduleByAge.classifications. Omit a choice to browse."""
+input WorkScheduleByAgeChoices {
+  schedule: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from agreedWorkingTime.classifications. Omit a choice to browse."""
+input AgreedWorkingTimeChoices {
+  status: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from largestOccupations.classifications. Omit a choice to browse."""
+input LargestOccupationsChoices {
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from wageBillGeography.classifications. Omit a choice to browse."""
+input WageBillGeographyChoices {
+  basis: String
+  sex: String
+}
+
+"""Choose exact labels from householdLivingStandard.classifications. Omit a choice to browse."""
+input HouseholdLivingStandardChoices {
+  household: String
+}
+
+"""Choose exact labels from netIncomeByFamily.classifications. Omit a choice to browse."""
+input NetIncomeByFamilyChoices {
+  household: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeComponents.classifications. Omit a choice to browse."""
+input IncomeComponentsChoices {
+  age: String
+  component: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultNetIncome.classifications. Omit a choice to browse."""
+input AdultNetIncomeChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from assistanceByHousehold.classifications. Omit a choice to browse."""
+input AssistanceByHouseholdChoices {
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from barriersToIncome.classifications. Omit a choice to browse."""
+input BarriersToIncomeChoices {
+  barrier: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from parentalBenefitDays.classifications. Omit a choice to browse."""
+input ParentalBenefitDaysChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from closeRelativeBenefit.classifications. Omit a choice to browse."""
+input CloseRelativeBenefitChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from longSicknessCases.classifications. Omit a choice to browse."""
+input LongSicknessCasesChoices {
+  duration: String
+  sex: String
+}
+
+"""Choose exact labels from weekSicknessAbsence.classifications. Omit a choice to browse."""
+input WeekSicknessAbsenceChoices {
+  absence: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from decemberCompensation.classifications. Omit a choice to browse."""
+input DecemberCompensationChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sicknessDaysAndStress.classifications. Omit a choice to browse."""
+input SicknessDaysAndStressChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from ownersBySector.classifications. Omit a choice to browse."""
+input OwnersBySectorChoices {
+  period: String
+  industry: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from ownersBySize.classifications. Omit a choice to browse."""
+input OwnersBySizeChoices {
+  period: String
+  sex: String
+  workforce: String
+  form: String
+  statistic: String
+}
+
+"""Choose exact labels from informalLearning.classifications. Omit a choice to browse."""
+input InformalLearningChoices {
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from secondaryEntryEligibility.classifications. Omit a choice to browse."""
+input SecondaryEntryEligibilityChoices {
+  programme: String
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from programmeEnrolment.classifications. Omit a choice to browse."""
+input ProgrammeEnrolmentChoices {
+  programme: String
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unfinishedSecondaryStudies.classifications. Omit a choice to browse."""
+input UnfinishedSecondaryStudiesChoices {
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from programmeLeavers.classifications. Omit a choice to browse."""
+input ProgrammeLeaversChoices {
+  programme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from higherStudyEligibility.classifications. Omit a choice to browse."""
+input HigherStudyEligibilityChoices {
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentsByStudyArea.classifications. Omit a choice to browse."""
+input StudentsByStudyAreaChoices {
+  area: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from degreesByStudyArea.classifications. Omit a choice to browse."""
+input DegreesByStudyAreaChoices {
+  area: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalChildcare.classifications. Omit a choice to browse."""
+input HistoricalChildcareChoices {
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from childcarePlaces.classifications. Omit a choice to browse."""
+input ChildcarePlacesChoices {
+  setting: String
+}
+
+"""Choose exact labels from childcareShares.classifications. Omit a choice to browse."""
+input ChildcareSharesChoices {
+  indicator: String
+}
+
+"""Choose exact labels from preschoolCredentials.classifications. Omit a choice to browse."""
+input PreschoolCredentialsChoices {
+  qualification: String
+  operator: String
+}
+
+"""Choose exact labels from childcareEmployees.classifications. Omit a choice to browse."""
+input ChildcareEmployeesChoices {
+  role: String
+  statistic: String
+}
+
+"""Choose exact labels from afterSchoolRatio.classifications. Omit a choice to browse."""
+input AfterSchoolRatioChoices {
+  operator: String
+}
+
+"""Choose exact labels from preschoolSpending.classifications. Omit a choice to browse."""
+input PreschoolSpendingChoices {
+  component: String
+}
+
+"""Choose exact labels from afterSchoolSpending.classifications. Omit a choice to browse."""
+input AfterSchoolSpendingChoices {
+  component: String
+}
+
+"""Choose exact labels from childcareFunding.classifications. Omit a choice to browse."""
+input ChildcareFundingChoices {
+  service: String
+}
+
+"""Choose exact labels from childcareCostShares.classifications. Omit a choice to browse."""
+input ChildcareCostSharesChoices {
+  service: String
+}
+
+"""Choose exact labels from examStress.classifications. Omit a choice to browse."""
+input ExamStressChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilClassroomSurvey.classifications. Omit a choice to browse."""
+input PupilClassroomSurveyChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childCultureVisits.classifications. Omit a choice to browse."""
+input ChildCultureVisitsChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childLeisureActivities.classifications. Omit a choice to browse."""
+input ChildLeisureActivitiesChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from contractAndAttendance.classifications. Omit a choice to browse."""
+input ContractAndAttendanceChoices {
+  arrangement: String
+  sex: String
+}
+
+"""Choose exact labels from localEmploymentGroups.classifications. Omit a choice to browse."""
+input LocalEmploymentGroupsChoices {
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from localHours.classifications. Omit a choice to browse."""
+input LocalHoursChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from rollingLifeExpectancy.classifications. Omit a choice to browse."""
+input RollingLifeExpectancyChoices {
+  startingAge: String
+  population: String
+}
+
+"""Choose exact labels from populationStructure.classifications. Omit a choice to browse."""
+input PopulationStructureChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from demographicBalance.classifications. Omit a choice to browse."""
+input DemographicBalanceChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from careHomeOccupancy.classifications. Omit a choice to browse."""
+input CareHomeOccupancyChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from careHomePrevalence.classifications. Omit a choice to browse."""
+input CareHomePrevalenceChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from careHomeProviders.classifications. Omit a choice to browse."""
+input CareHomeProvidersChoices {
+  operator: String
+}
+
+"""Choose exact labels from residentialStay.classifications. Omit a choice to browse."""
+input ResidentialStayChoices {
+  statistic: String
+}
+
+"""Choose exact labels from residentialEntry.classifications. Omit a choice to browse."""
+input ResidentialEntryChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from homeNursingEnrolment.classifications. Omit a choice to browse."""
+input HomeNursingEnrolmentChoices {
+  age: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from homeCarePlans.classifications. Omit a choice to browse."""
+input HomeCarePlansChoices {
+  indicator: String
+}
+
+"""Choose exact labels from homeCareProcedures.classifications. Omit a choice to browse."""
+input HomeCareProceduresChoices {
+  procedure: String
+}
+
+"""Choose exact labels from careHomeWorkload.classifications. Omit a choice to browse."""
+input CareHomeWorkloadChoices {
+  schedule: String
+}
+
+"""Choose exact labels from nursingAssistantShare.classifications. Omit a choice to browse."""
+input NursingAssistantShareChoices {
+  schedule: String
+}
+
+"""Choose exact labels from careExperienceScores.classifications. Omit a choice to browse."""
+input CareExperienceScoresChoices {
+  setting: String
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from residentialSurveyScores.classifications. Omit a choice to browse."""
+input ResidentialSurveyScoresChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from careUnitProfile.classifications. Omit a choice to browse."""
+input CareUnitProfileChoices {
+  setting: String
+  indicator: String
+}
+
+"""Choose exact labels from careHomeEnvironment.classifications. Omit a choice to browse."""
+input CareHomeEnvironmentChoices {
+  indicator: String
+}
+
+"""Choose exact labels from outdoorAccess.classifications. Omit a choice to browse."""
+input OutdoorAccessChoices {
+  condition: String
+}
+
+"""Choose exact labels from careHomeProcedures.classifications. Omit a choice to browse."""
+input CareHomeProceduresChoices {
+  procedure: String
+}
+
+"""Choose exact labels from youngPeopleInCare.classifications. Omit a choice to browse."""
+input YoungPeopleInCareChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from youthVulnerability.classifications. Omit a choice to browse."""
+input YouthVulnerabilityChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from clinicalPractice.classifications. Omit a choice to browse."""
+input ClinicalPracticeChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from copdCare.classifications. Omit a choice to browse."""
+input CopdCareChoices {
+  indicator: String
+}
+
+"""Choose exact labels from cancerIndicators.classifications. Omit a choice to browse."""
+input CancerIndicatorsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from clinicalExperience.classifications. Omit a choice to browse."""
+input ClinicalExperienceChoices {
+  setting: String
+  sex: String
+}
+
+"""Choose exact labels from youthHospitalCare.classifications. Omit a choice to browse."""
+input YouthHospitalCareChoices {
+  reason: String
+  sex: String
+}
+
+"""Choose exact labels from regionalActivity.classifications. Omit a choice to browse."""
+input RegionalActivityChoices {
+  activity: String
+  sex: String
+}
+
+"""Choose exact labels from dayTreatmentVisits.classifications. Omit a choice to browse."""
+input DayTreatmentVisitsChoices {
+  visit: String
+}
+
+"""Choose exact labels from primaryCareHours.classifications. Omit a choice to browse."""
+input PrimaryCareHoursChoices {
+  pay: String
+  sex: String
+}
+
+"""Choose exact labels from dentalCostsByAgeGroup.classifications. Omit a choice to browse."""
+input DentalCostsByAgeGroupChoices {
+  service: String
+}
+
+"""Choose exact labels from dentalReach.classifications. Omit a choice to browse."""
+input DentalReachChoices {
+  service: String
+}
+
+"""Choose exact labels from emissionsPerResident.classifications. Omit a choice to browse."""
+input EmissionsPerResidentChoices {
+  indicator: String
+}
+
+"""Choose exact labels from vehicleFuelCapability.classifications. Omit a choice to browse."""
+input VehicleFuelCapabilityChoices {
+  fleet: String
+}
+
+"""Choose exact labels from renewableDieselApproval.classifications. Omit a choice to browse."""
+input RenewableDieselApprovalChoices {
+  statistic: String
+}
+
+"""Choose exact labels from enforcedEvictionRates.classifications. Omit a choice to browse."""
+input EnforcedEvictionRatesChoices {
+  indicator: String
+}
+
+"""Choose exact labels from disabilityServicePlans.classifications. Omit a choice to browse."""
+input DisabilityServicePlansChoices {
+  setting: String
+  indicator: String
+}
+
+"""Choose exact labels from supportedHousingPlans.classifications. Omit a choice to browse."""
+input SupportedHousingPlansChoices {
+  indicator: String
+}
+
+"""Choose exact labels from supportedHousingProcedures.classifications. Omit a choice to browse."""
+input SupportedHousingProceduresChoices {
+  procedure: String
+}
+
+"""Choose exact labels from supportedHousingTraining.classifications. Omit a choice to browse."""
+input SupportedHousingTrainingChoices {
+  indicator: String
+}
+
+type WaterFinngrundetWavesFacts {
+  """Mean significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  mean: AnnualFact!
+  """Highest significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  highest: AnnualFact!
+  """Days with approved wave measurements. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
+  days: AnnualFact!
+}
+
+type WaterNorrbynWaterFacts {
+  """Mean practical salinity. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  salinity: AnnualFact!
+  """Days of salinity readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  salinityDays: AnnualFact!
+  """Mean water temperature. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  temperature: AnnualFact!
+  """Days of temperature readings. Seawater at one metre in Norrbyn. Each mean weights observed days equally. Sampling dates can differ between sensors."""
+  temperatureDays: AnnualFact!
+}
+
+type HealthSummerInfectionsFacts {
+  """Cases of tick-borne encephalitis in July. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  cases: AnnualFact!
+  """July cases per 100,000 residents. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  rate: AnnualFact!
+  """Previous five years of July reports on average. Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
+  baseline: AnnualFact!
+}
+
+type HealthSalmonellaOriginsFacts {
+  """August infections acquired in Sweden. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  domestic: AnnualFact!
+  """August infections acquired abroad. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  abroad: AnnualFact!
+  """August infections of unknown origin. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
+  unknown: AnnualFact!
+}
+
+type WorkLabourForceProfileFacts {
+  """Women in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  women: AnnualFact!
+  """Men in the labour force. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  men: AnnualFact!
+  """Employed women. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  womenEmployed: AnnualFact!
+  """Employed men. Labour force survey estimates in thousands of people. Employed people form part of the labour force."""
+  menEmployed: AnnualFact!
+}
+
+type WorkPartTimeWorkFacts {
+  """Women working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  women: AnnualFact!
+  """Margin for women aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  womenMargin: AnnualFact!
+  """Men working part time aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  men: AnnualFact!
+  """Margin for men aged 25–34. Part-time employment share at ages 25–34 with survey margins in percentage points."""
+  menMargin: AnnualFact!
+}
+
+type FamilySupportPaidLeaveFacts {
+  """Parental benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  women: AnnualFact!
+  """Parental benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  men: AnnualFact!
+  """Temporary benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  womenTemporary: AnnualFact!
+  """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
+  menTemporary: AnnualFact!
+}
+
+type BusinessOwnersByIndustryFacts {
+  """Women running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  women: AnnualFact!
+  """Men running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
+  men: AnnualFact!
+}
+
+type HigherEducationUniversityTotalsFacts {
+  """Women studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  women: AnnualFact!
+  """Men studying at university. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  men: AnnualFact!
+  """Degrees awarded to women. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  womenDegrees: AnnualFact!
+  """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
+  menDegrees: AnnualFact!
+}
+
+type CultureYouthCultureFacts {
+  """Girls visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  girls: AnnualFact!
+  """Boys visiting a library. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  boys: AnnualFact!
+  """Survey margin for girls. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  girlsMargin: AnnualFact!
+  """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
+  boysMargin: AnnualFact!
+}
+
+type WorkWageGeographyFacts {
+  """Wages of resident women. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  women: AnnualFact!
+  """Wages of resident men. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
+  men: AnnualFact!
+}
+
+type LifeExpectancyLifeAfterRetirementFacts {
+  """Remaining life expectancy for women at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  women: AnnualFact!
+  """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
+  men: AnnualFact!
+}
+
+type HouseholdEconomyAdultIncomeFacts {
+  """Median net income of women. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  women: AnnualFact!
+  """Median net income of men. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  men: AnnualFact!
+  """Ratio of women’s to men’s median income. Median net income in SEK among residents aged 20+ and the percentage ratio of the two medians."""
+  ratio: AnnualFact!
+}
+
+type ChildcareTeacherLicensingFacts {
+  """Licensed staff in municipal preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  municipal: AnnualFact!
+  """Licensed staff in independent preschools. Percentage of preschool full-time equivalents with a preschool teacher licence by operator."""
+  independent: AnnualFact!
+}
+
+type ChildcareCareCostsPerChildFacts {
+  """Preschool spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  preschool: AnnualFact!
+  """After-school spending per child. Municipal provision in SEK per enrolled child. Age ranges and services differ."""
+  afterSchool: AnnualFact!
+}
+
+type ElderCareResidentialCoverageFacts {
+  """Residential care at ages 65–79. Share living in special housing within each older age group. The reference method changed in 2021."""
+  younger: AnnualFact!
+  """Residential care at ages 80+. Share living in special housing within each older age group. The reference method changed in 2021."""
+  older: AnnualFact!
+}
+
+type ElderCareNursingAtHomeFacts {
+  """Home nursing rate below age 65. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  younger: AnnualFact!
+  """Home nursing rate at ages 65+. Home nursing enrolment per 1,000 residents by age in ordinary housing."""
+  older: AnnualFact!
+}
+
+type ElderCareCareFeedbackFacts {
+  """Experience of home care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  home: AnnualFact!
+  """Experience of residential care. Mean percentages across questions on respect, trust and safety among care recipients aged 65+."""
+  residential: AnnualFact!
+}
+
+type HospitalCareCancerPathwaysFacts {
+  """Coverage of standard cancer pathways. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  coverage: AnnualFact!
+  """Pathways completed within target time. Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
+  timeliness: AnnualFact!
+}
+
+type HospitalCareYouthAdmissionsFacts {
+  """Assault injuries among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  assault: AnnualFact!
+  """Self-harm among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  selfHarm: AnnualFact!
+  """Inpatient psychiatric diagnoses among young people. Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
+  psychiatric: AnnualFact!
+}
+
+type DentalCareDentalCostsFacts {
+  """General dental costs per adult. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  adult: AnnualFact!
+  """General dental costs per young resident. Net general dental care costs excluding medicines in SEK per member of each age group."""
+  youth: AnnualFact!
+}
+
+type TransportCarFuelOptionsFacts {
+  """Cars capable of using alternatives to fossil fuel. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  alternatives: AnnualFact!
+  """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
+  renewableDiesel: AnnualFact!
+}
+
+type HousingEvictionImpactFacts {
+  """Evictions per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  evictions: AnnualFact!
+  """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
+  children: AnnualFact!
+}
+
+type DisabilitySupportIndividualSupportFacts {
+  """Supported housing units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  housing: AnnualFact!
+  """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
+  dayServices: AnnualFact!
 }

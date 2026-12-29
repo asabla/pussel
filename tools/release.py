@@ -23,6 +23,7 @@ HOSTS = dict(
     Swedac="api2.swedac.se",
     Nobel="api.nobelprize.org",
     HydroObs="opendata-download-hydroobs.smhi.se",
+    OceanObs="opendata-download-ocobs.smhi.se",
     SHARK="www.gbif.se",
     PRV="www.prv.se",
     MYH="qdb-external-api.myh.se",

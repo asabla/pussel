@@ -1,0 +1,30 @@
+# Compare July with previous Julys. The five-year baseline is a published case count average.
+query InfectionSeason {
+  discover(search: "TBE", topic: "health") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    health {
+      summerInfections(year: 2025) {
+        cases { value unit source { publisher licence } }
+        rate { value unit }
+        baseline { value unit }
+      }
+      salmonellaOrigins(year: 2025) {
+        domestic { value }
+        abroad { value }
+        unknown { value }
+      }
+    }
+    compare(
+      fromYear: 2021
+      toYear: 2025
+      series: [
+        { health: { infectionMonths: { disease: "Tick-borne encephalitis", month: "July", statistic: "Reported cases", sex: "All" } } }
+        { named: SUMMER_INFECTIONS_BASELINE }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

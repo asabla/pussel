@@ -192,6 +192,25 @@ def research_cells(layout, raw):
             )
 
 
+def ocean_cells(layout, raw):
+    samples = defaultdict(lambda: defaultdict(list))
+    for line in raw.decode("utf-8-sig").splitlines()[7:]:
+        if not line:
+            continue
+        stamp, amount, quality, depth, *_ = line.split(";")
+        if quality == "G":
+            samples[int(stamp[:4]), depth][stamp[:10]].append(Decimal(amount))
+
+    for (year, depth), dates in samples.items():
+        key = layout["station"], depth
+        values = [value for readings in dates.values() for value in readings]
+        daily = [sum(group) / len(group) for group in dates.values()]
+        yield (*key, "days"), year, len(dates)
+        yield (*key, "min"), year, float(min(values))
+        yield (*key, "max"), year, float(max(values))
+        yield (*key, "mean"), year, float(sum(daily) / len(dates))
+
+
 def discharge_cells(layout, raw):
     by_year = defaultdict(dict)
     rows = raw.decode("utf-8-sig").splitlines()
@@ -662,6 +681,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Barnsakert": seat_cells,
         "Nobel": prize_cells,
         "HydroObs": discharge_cells,
+        "OceanObs": ocean_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
         "SVA": examination_counts,

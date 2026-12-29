@@ -1,0 +1,19 @@
+# The 2025 endpoint refers to the academic year 2024/25.
+query UniversityParticipation {
+  discover(search: "grundnivå", topic: "higherEducation") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      universityTotals(year: 2025) {
+        women { value unit }
+        men { value unit }
+        womenDegrees { value unit }
+        menDegrees { value unit }
+      }
+      degreesByStudyArea {
+        classifications(dimension: "Area") { edges { node { value } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Population percentages and rates per thousand have different scales.
+query CareSettings {
+  discover(search: "hemsjukvård", topic: "elderCare") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    elderCare {
+      residentialCoverage(year: 2024) {
+        younger { value unit }
+        older { value unit }
+      }
+      nursingAtHome(year: 2024) {
+        younger { value unit }
+        older { value unit source { publisher } }
+      }
+    }
+    disabilitySupport {
+      individualSupport(year: 2024) {
+        housing { value unit }
+        dayServices { value unit }
+      }
+    }
+  }
+}

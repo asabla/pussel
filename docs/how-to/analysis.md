@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How high were the waves when the buoy was recording? | [Check coverage and depth](#compare-buoy-observations) |
+| How did July TBE cases compare with previous Julys? | [Use the published baseline](#compare-the-same-month-across-years) |
+| How do I interpret pay, education and care figures? | [Check who is counted](#check-populations-and-units) |
 | How did discharge change at two stations? | [Compare river flow](#compare-river-flow) |
 | How many cows did large dairy farms keep? | [Read a farm estimate](#read-a-farm-estimate) |
 | How did the share of women managers differ by sector? | [Compare management shares](#compare-management-shares) |
@@ -65,6 +68,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare buoy observations
+
+1. Run [SeaConditions](../../examples/SeaConditions.graphql). Search for `våghöjd` or `wave height` to see the two measures. Use `classifications` to list stations.
+2. Read `finngrundetWaves` for 2025. The buoy reported approved significant wave heights on **299 days**. The highest significant height was **5.18 m**. The second comparison column gives the highest individual wave recorded in a 30-minute window.
+3. Run [SalinityProfile](../../examples/SalinityProfile.graphql) to see the available depths at Norrbyn. Copy a returned `selector` into `sweden.compare` to compare observed days at different depths.
+
+At one metre, Norrbyn has salinity readings on 83 days in 2024 and 181 in 2025. The observations may cover different seasons. Avoid treating the change in sampled means as a change in full-year salinity.
+
+## Compare the same month across years
+
+Run [InfectionSeason](../../examples/InfectionSeason.graphql). The first column gives reported tick-borne encephalitis cases for July. The second gives the published average for the preceding five Julys. In July 2025 Sweden recorded **99 cases**, compared with **74.4** on average. The difference is 24.6 cases. These figures describe reports and cannot establish why they changed.
+
+To repeat the comparison for another month, use `infectionMonths` in both columns with the same disease, month and sex. Set the second statistic to `Previous five year mean`. The named shortcut always refers to July. Check the reading status because some infections lack historical means.
+
+## Check populations and units
+
+- [IncomeAndHours](../../examples/IncomeAndHours.graphql) compares median wages among wage recipients aged 20–64. The net income view covers residents aged 20 and over. The part-time work view covers ages 25–34 and reports survey margins in percentage points.
+- [UniversityParticipation](../../examples/UniversityParticipation.graphql) counts students and degrees for the academic year ending in 2025. A student can earn more than one degree. Dividing degrees by students would give a misleading completion rate.
+- [CareSettings](../../examples/CareSettings.graphql) gives home nursing enrolment per 1,000 residents alongside residential care percentages. Select the same age range and denominator before making a direct comparison. The disability support figures count service units.
 
 ## Compare river flow
 

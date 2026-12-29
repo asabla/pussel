@@ -1,0 +1,33 @@
+# The wage median covers wage recipients aged 20–64. The net income median covers all adults aged 20+.
+query IncomeAndHours {
+  discover(search: "löneinkomst") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    work {
+      partTimeWork(year: 2024) {
+        women { value unit }
+        womenMargin { value unit }
+        men { value unit }
+        menMargin { value unit }
+      }
+    }
+    householdEconomy {
+      adultIncome(year: 2024) {
+        women { value unit }
+        men { value unit }
+        ratio { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2024
+      series: [
+        { householdEconomy: { incomeComponents: { age: "20–64", component: "Wages", sex: "Women", statistic: "Recipient median" } } }
+        { householdEconomy: { incomeComponents: { age: "20–64", component: "Wages", sex: "Men", statistic: "Recipient median" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Inspect the measurement depth and sampling coverage before comparing years.
+query SalinityProfile {
+  discover(search: "salthalt", topic: "water") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    water {
+      norrbynWater(year: 2025) {
+        salinity { value unit }
+        salinityDays { value unit }
+        temperature { value unit }
+        temperatureDays { value unit }
+      }
+      seawaterSalinity {
+        series(filters: [{ dimension: "Station", value: "Norrbyn Boj" }, { dimension: "Statistic", value: "Observed days" }]) {
+          edges { node { selector categories { dimension value } latest { year value } } }
+        }
+      }
+    }
+  }
+}

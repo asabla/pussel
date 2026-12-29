@@ -27,6 +27,11 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 | --- | --- |
 | `water.riverDischarge` | Calendar year with approved daily means on every day. Values are in m³/s |
 | `studentFinance.studyDestinations`, `abroadStudyAge` | Year of study abroad |
+| `water.significantWaveHeight`, `maximumWaveHeight`, `meanWavePeriod`, `peakWavePeriod` | UTC year of approved 30-minute wave measurements. Select `Observed days` to check coverage |
+| `water.seawaterTemperature`, `seawaterSalinity`, `seawaterOxygen` | UTC year of observations at a fixed depth. The mean gives each sampled day equal weight |
+| `health.infectionMonths`, `infectionMonthsByOrigin` | Notification year. Select a calendar month or `All months`. Published historical means refer to the preceding five or ten years |
+| `higherEducation.studentsByStudyArea`, `degreesByStudyArea` | Ending year of the academic year |
+| `lifeExpectancy.rollingLifeExpectancy` | Ending year of overlapping multi-year estimates |
 | `health.infectionOrigins` | Notification year. Place refers to likely place of infection |
 | `work.employeeUnionActivity` | Final year of the survey period |
 | `marineWildlife.marineMammalRecords`, `seabedRecords`, `planktonRecords` | Year of the sample event. Select `All` for programme totals or an exact scientific name for detections |
@@ -54,7 +59,7 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 | `migration.arrivalCohorts` | Year of reception. The five-year observation belongs to that cohort |
 | `elderCare.antibioticSurvey` | Year of the point prevalence survey in participating residential units |
 | `housing.rentalVacancy` | Survey on 1 March through 2003 and 1 September from 2004 |
-| `publicAdministration.procurementCoverage`, `adultEducation.qualificationStatus` | Snapshot on 28 December 2026. Other years return `NO_OBSERVATION` |
+| `publicAdministration.procurementCoverage`, `adultEducation.qualificationStatus` | Framework agreements on 29 December 2026 and qualifications on 28 December 2026. Other years return `NO_OBSERVATION` |
 | `education.graduateFollowUp` | Observation year, two years after upper secondary graduation |
 | `adultEducation.languageStudy` | Current enrolment and progress of students who started two years earlier |
 | `landUse.urbanPopulation`, `landUse.greenSpace` | Survey year. Each measure has its own survey schedule |
@@ -264,7 +269,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 6,289 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 6,550 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

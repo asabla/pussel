@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 250 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 261 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 923 | 729,714 | 4,815,983 |
-| Kolada, national indicators | 3,654 | 6,779 | 87,872 |
+| SCB PxWeb v2 | 961 | 733,051 | 4,846,952 |
+| Kolada, national indicators | 3,847 | 7,087 | 91,371 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,117 | 322,010 | 1,271,968 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,140 | 328,140 | 1,338,709 |
 | CSN, student finance | 117 | 70,774 | 889,153 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
@@ -51,13 +51,33 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
 | SMHI HydroObs, daily discharge | 31 | 93 | 6,516 |
-| **Total** | **6,381** | **1,173,186** | **7,678,056** |
+| SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
+| **Total** | **6,668** | **1,183,173** | **7,780,949** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,381 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,289 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,668 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,550 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Sea conditions, infectious diseases and living conditions
+
+The 261 additional portal datasets supply 287 inputs across 26 subjects and 47 concepts. They add 100 measures, 9,987 series and 102,893 numeric observations. Coverage differs within each feed. The years below are the earliest and latest numeric observations in this addition.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SMHI, ocean observations | 7 | 212 | 1,684 | 2001–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Folkhälsomyndigheten, disease notifications | 23 | 6,130 | 66,741 | 2010–2025 | CC0 |
+| Statistics Sweden, gender equality tables | 38 | 3,337 | 30,969 | 1972–2025 | CC0 |
+| Kolada, national indicators | 193 | 308 | 3,499 | 1990–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Sea conditions.** Pussel adapts 33 corrected [SMHI ocean observation archives](https://opendata-download-ocobs.smhi.se/api/version/latest/parameter.json) at nine stations. Four wave measures describe 30-minute intervals. The other three describe seawater temperature, salinity and dissolved oxygen. Only approved readings (G) contribute. Within each station, sensor depth and UTC year, Pussel averages each sampled day and then averages the daily means with equal weights. Minimum and maximum refer to individual readings. Observed days count dates with at least one approved reading. Missing days and seasons can affect all three summaries. See [Compare buoy observations](../how-to/analysis.md#compare-buoy-observations).
+
+**Notifications.** The month dimension groups observations across years for 23 infections. Seven tables include place of exposure. Rates, counts and published trailing averages are distinct statistics. Five- and ten-year averages are available for selected infections. The annual total can overlap the individual months. The statistics are official from reference year 2023.
+
+**Income, work and education.** The headings for median amounts in TAB6623 and TAB6624 specify kronor despite a percent code in the unit metadata. Pussel reports these medians in SEK and the corresponding ratios in percent. Survey margins for shares use percentage points. School and academic years use their ending year. Owner counts retain the change of register in 2022 and the earlier series has a methodological break in 2019.
+
+**National indicators.** Pussel adapts the published Sweden figures from [Kolada](https://www.kolada.se/) with English categories and annual selections. Subjects include disability services, hospital care, childcare, housing, employment and vehicle fuels. The original indicator definitions and credits accompany each series. Figures may refer to a service, a survey population or an age group. Check denominators before comparing them.
 
 ## River discharge, farm accounts and participation
 
-The release adds 250 portal datasets across 25 subjects and 44 concepts. Their 280 inputs supply 100 measures, 18,048 series and 168,571 numeric values. The [analysis guide](../how-to/analysis.md#compare-river-flow) includes six example queries.
+This group covers 250 portal datasets across 25 subjects and 44 concepts. Their 280 inputs supply 100 measures, 18,048 series and 168,571 numeric values. The [analysis guide](../how-to/analysis.md#compare-river-flow) includes six example queries.
 
 | Feed | Portal datasets | Series | Numeric values | Licence |
 | --- | ---: | ---: | ---: | --- |
@@ -197,7 +217,7 @@ This expansion adds 127 measures under 37 concepts in 18 subjects. New subjects 
 | Myndigheten för yrkeshögskolan | 1 | 108 | 108 |
 | **Total** | **396** | **24,576** | **208,438** |
 
-**Framework agreements.** Kammarkollegiet publishes [valid framework agreements](https://www.avropa.se/psidata/) under CC0 1.0. The [CSV](https://www.avropa.se/giltigaramavtal/csv) for 28 December 2026 contains 4,493 rows across 50 purchasing areas. Pussel counts distinct agreement numbers and distinct supplier organisation numbers within each area and across the full register. Identifiers can appear in more than one area. The release contains aggregate counts only.
+**Framework agreements.** Kammarkollegiet publishes [valid framework agreements](https://www.avropa.se/psidata/) under CC0 1.0. The [CSV](https://www.avropa.se/giltigaramavtal/csv) for 29 December 2026 contains 4,493 rows across 50 purchasing areas. Pussel counts distinct agreement numbers and distinct supplier organisation numbers within each area and across the full register. Identifiers can appear in more than one area. The release contains aggregate counts only.
 
 **Qualifications.** Myndigheten för yrkeshögskolan publishes the [Swedish qualifications register](https://qdb-external-api.myh.se/api/v1/Kvalifikationer) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel groups the 4,691 published records on 28 December 2026 by status, type and level in the Swedish qualifications framework (SeQF). The importer verifies that the response is complete and reconciles each breakdown with the published totals. The counts cover qualifications, including expired entries. They cannot establish how many people qualified.
 
@@ -238,7 +258,7 @@ These additions cover 16 subjects, with 21,847 series and 334,337 numeric observ
 | Public Health Agency of Sweden | 15 | 525 | 3,928 |
 | Skolverket | 1 | 44 | 44 |
 
-**School provision.** The [school register](https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html) from Skolverket (CC0 1.0) contains 12,066 unit codes on 28 December 2026. Each of the ten school form extracts uses the same date and agrees with national statuses. Forms overlap. Closed and planned are register statuses on that date. They cannot establish how many units opened or closed during the year. Only aggregate counts enter the bundle.
+**School provision.** The [school register](https://api.skolverket.se/skolenhetsregistret/swagger-ui/index.html) from Skolverket (CC0 1.0) contains 12,066 unit codes on 29 December 2026. Each of the ten school form extracts uses the same date and agrees with national statuses. Forms overlap. Closed and planned are register statuses on that date. They cannot establish how many units opened or closed during the year. Only aggregate counts enter the bundle.
 
 **Regional services.** Kolada (CC BY 4.0) supplies national figures for regional governments. The consolidated scope includes group companies. The regional government scope excludes them. Headcounts of monthly paid staff and full-time equivalents differ in both coverage and unit. Specialist waiting times distinguish patients still waiting from completed contacts or procedures. Changes in regional reporting systems affect 2024 comparisons.
 

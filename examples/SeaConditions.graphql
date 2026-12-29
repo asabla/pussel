@@ -1,0 +1,28 @@
+# The highest significant wave height differs from the largest single wave.
+query SeaConditions {
+  discover(search: "våghöjd") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    water {
+      finngrundetWaves(year: 2025) {
+        mean { value unit source { publisher licence portalUri } }
+        highest { value unit }
+        days { value unit }
+      }
+      significantWaveHeight {
+        classifications(dimension: "Station") { edges { node { value } } }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { water: { significantWaveHeight: { station: "Finngrundet Vågboj", depth: "0 m", statistic: "Highest observation" } } }
+        { water: { maximumWaveHeight: { station: "Finngrundet Vågboj", depth: "0 m", statistic: "Highest observation" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

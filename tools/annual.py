@@ -18,6 +18,7 @@ import annual_flow
 import annual_land
 import annual_libraries
 import annual_marine
+import annual_ocean
 import annual_patents
 import annual_public
 import annual_services
@@ -532,8 +533,7 @@ def link_migration(series, sources):
     return keep
 
 
-def verify_layout(key, plan, source, records):
-    record = records[source["portalUri"]]
+def verify_attribution(key, plan, source, record):
     if plan["provider"] in annual_services.ATTRIBUTION_REQUIRED:
         licence = "licenses/by/4.0/"
     else:
@@ -561,6 +561,11 @@ def verify_layout(key, plan, source, records):
             key + " unrecognised polling archive",
         )
         source["publisher"] = "SwedishPolls (MansMeg/SwedishPolls)"
+
+
+def verify_layout(key, plan, source, records):
+    record = records[source["portalUri"]]
+    verify_attribution(key, plan, source, record)
 
     if plan["provider"] == "Kolada":
         kpi = plan["layout"]["indicator"]
@@ -596,6 +601,11 @@ def verify_layout(key, plan, source, records):
                     source["url"], linked, record["title"]
                 ),
                 key + " unlinked accreditation area",
+            )
+        elif plan["provider"] == "OceanObs":
+            require(
+                annual_ocean.archive_link(plan["layout"], source["url"], linked),
+                key + " unlinked ocean archive",
             )
         elif plan["provider"] == "HydroObs":
             require(
