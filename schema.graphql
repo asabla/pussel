@@ -735,6 +735,16 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  fourthQuarterGas(year: Int!): EnergyFourthQuarterGasFacts
+  """Natural gas deliveries in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  fourthQuarterGasDeliveries: StatisticalSeries!
+  """Natural gas imports in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  fourthQuarterGasImports: StatisticalSeries!
+  """Million cubic metres including LNG. Deliveries include several nested industry groups. The statistical difference is a balancing item."""
+  quarterlyGasFlows: Measure!
+  """Electricity used in electric boilers in MWh per quarter. The total includes the listed industries."""
+  industrialBoilers: Measure!
   """Low-blend diesel in January. Deliveries and stock changes have different units."""
   dieselSupply(year: Int!): EnergyDieselSupplyFacts
   """Gross electricity transfers between Sweden and other countries during January."""
@@ -1086,6 +1096,18 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollection(year: Int!): EnvironmentUmeaCollectionFacts
+  """Food and residual waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionFoodAndResidual: StatisticalSeries!
+  """Hazardous waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionHazardous: StatisticalSeries!
+  """Bulky waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionBulky: StatisticalSeries!
+  """Material recycling, biological treatment of food waste and correct sorting of food waste are separate shares. Reporting years differ across areas."""
+  localWasteTreatment: Measure!
+  """Kilograms per person in six reporting areas in the Umeå region. Hazardous waste includes electronics and batteries."""
+  localWasteWeights: Measure!
   """Tonnes per resident of crushed rock, gravel and till delivered from reported extraction sites."""
   materialDeliveries: Measure!
   """National shares in regional services. Each measure uses its own denominator."""
@@ -1281,6 +1303,24 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowth(year: Int!): EconomyFourthQuarterGrowthFacts
+  """Initial estimate of fourth-quarter GDP growth over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthFirstEstimate: StatisticalSeries!
+  """Fourth-quarter GDP change since the preceding quarter. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthQuarterly: StatisticalSeries!
+  """Fourth-quarter GDP change over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthAnnual: StatisticalSeries!
+  """Investment by asset in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Groups overlap."""
+  quarterlyCapitalFormation: Measure!
+  """Current and constant prices in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Chained components need not add to the total."""
+  quarterlyExpenditure: Measure!
+  """GDP indicator at first publication. Select a comparison basis before comparing with later national accounts."""
+  earlyOutputGrowth: Measure!
+  """Kronor per person at current prices or constant prices with reference year 2025."""
+  quarterlyOutputPerPerson: Measure!
+  """Compare with the same quarter a year earlier or use seasonally adjusted growth from the preceding quarter. Components overlap."""
+  quarterlyGrowth: Measure!
   """Twelve-month change in the harmonised consumer price index in January."""
   januaryInflation(year: Int!): EconomyJanuaryInflationFacts
   """Harmonised January inflation at constant taxes. Twelve-month change in the harmonised consumer price index in January."""
@@ -1388,6 +1428,44 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  fourthQuarterLoanQuality(year: Int!): FinanceFourthQuarterLoanQualityFacts
+  """Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalance(year: Int!): FinanceFourthQuarterExternalBalanceFacts
+  """Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFunds(year: Int!): FinanceFourthQuarterFundsFacts
+  """Business non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  fourthQuarterLoanQualityCompanies: StatisticalSeries!
+  """Household non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  fourthQuarterLoanQualityHouseholds: StatisticalSeries!
+  """Fourth-quarter services balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceServices: StatisticalSeries!
+  """Fourth-quarter goods balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceGoods: StatisticalSeries!
+  """Fourth-quarter current account balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceCurrent: StatisticalSeries!
+  """Active fixed income funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsFixedIncome: StatisticalSeries!
+  """Active equity funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsEquity: StatisticalSeries!
+  """Active funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsTotal: StatisticalSeries!
+  """Cross-border trade credit in million SEK. Distinguish transactions during the quarter from closing balances."""
+  corporateTradeCredits: Measure!
+  """Outstanding and non-performing loan balances in million SEK. The share uses outstanding loans to the same borrower group."""
+  loanPerformance: Measure!
+  """Net direct investment transactions by direction in million SEK. Reinvested earnings are a component."""
+  directInvestmentFlows: Measure!
+  """Secondary income and capital transactions in billion SEK. Compare the same direction of flow."""
+  internationalTransfers: Measure!
+  """Wages and returns on capital by direction in billion SEK. Net transactions are already included."""
+  internationalPrimaryIncome: Measure!
+  """Net transactions in billion SEK. The current account includes goods, services and primary and secondary income."""
+  externalAccounts: Measure!
+  """Quarterly balances in million SEK. Holdings, subtotals and fund value overlap."""
+  fundHoldings: Measure!
+  """The total includes all fund types. Short fixed income funds also count within fixed income funds."""
+  activeInvestmentFunds: Measure!
   """Nominal balance of central government securities in all currencies at the end of December."""
   greenDebt(year: Int!): FinanceGreenDebtFacts
   """New and renegotiated household mortgages across all reporting lenders in January."""
@@ -1541,6 +1619,8 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Published uncertainty in percentage points for mental health in the adult population. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  wellbeingSurveyMargins: Measure!
   """Positive assessments of overall or oral health. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveyRatings: Measure!
   """Daily smoking, risky drinking and frequent fruit and vegetable intake. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
@@ -1908,6 +1988,24 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacancies(year: Int!): WorkSecondQuarterVacanciesFacts
+  """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesMargin: StatisticalSeries!
+  """Unadvertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesUnadvertised: StatisticalSeries!
+  """Advertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesAdvertised: StatisticalSeries!
+  """Job openings in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesTotal: StatisticalSeries!
+  """Openings as a percentage of employment. Margins are in percentage points."""
+  openingsPerEmployment: Measure!
+  """Number of open positions and survey margin for businesses by employee count."""
+  businessOpeningsBySize: Measure!
+  """Counts and annual changes across the economy. The smallest size classes overlap. Margins use jobs or percentage points."""
+  openingsBySize: Measure!
+  """Counts and annual percentage changes with their margins. Advertised and immediately available jobs can overlap."""
+  openingsBySector: Measure!
   """Published preliminary salaries in January."""
   januaryPublicPay(year: Int!): WorkJanuaryPublicPayFacts
   """January regional salaries before back pay. Published preliminary salaries in January."""
@@ -2425,6 +2523,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Mapped bus services in Malmö by direction. Count both directions separately."""
+  malmoNetwork(year: Int!): TransportMalmoNetworkFacts
+  """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  malmoNetworkRegional: StatisticalSeries!
+  """Directional city bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  malmoNetworkCity: StatisticalSeries!
+  """Count of directional services by type on the Malmö network map. Each direction counts separately. Routes can extend outside the city."""
+  mappedTransitServices: Measure!
+  """Published share for waste collection and transport using fossil-free fuels in the Umeå region."""
+  wasteFleetFuels: Measure!
   """Public transport satisfaction by population surveyed."""
   transportOpinions(year: Int!): TransportTransportOpinionsFacts
   """Public transport satisfaction among passengers. Public transport satisfaction by population surveyed."""
@@ -3665,6 +3773,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Natural gas deliveries in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  fourthQuarterGasDeliveries: Reading!
+  """Natural gas imports in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  fourthQuarterGasImports: Reading!
   """Diesel inventory change in January. Low-blend diesel in January. Deliveries and stock changes have different units."""
   dieselSupplyStockChange: Reading!
   """Domestic diesel deliveries in January. Low-blend diesel in January. Deliveries and stock changes have different units."""
@@ -3813,6 +3925,12 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Food and residual waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionFoodAndResidual: Reading!
+  """Hazardous waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionHazardous: Reading!
+  """Bulky waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  umeaCollectionBulky: Reading!
   """Recycled share of hospital waste by weight. National shares in regional services. Each measure uses its own denominator."""
   regionalPurchasesWaste: Reading!
   """Renewable share of public transport energy. National shares in regional services. Each measure uses its own denominator."""
@@ -3900,6 +4018,12 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Initial estimate of fourth-quarter GDP growth over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthFirstEstimate: Reading!
+  """Fourth-quarter GDP change since the preceding quarter. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthQuarterly: Reading!
+  """Fourth-quarter GDP change over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  fourthQuarterGrowthAnnual: Reading!
   """Harmonised January inflation at constant taxes. Twelve-month change in the harmonised consumer price index in January."""
   januaryInflationConstant: Reading!
   """Harmonised January inflation at actual taxes. Twelve-month change in the harmonised consumer price index in January."""
@@ -3945,6 +4069,22 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Business non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  fourthQuarterLoanQualityCompanies: Reading!
+  """Household non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  fourthQuarterLoanQualityHouseholds: Reading!
+  """Fourth-quarter services balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceServices: Reading!
+  """Fourth-quarter goods balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceGoods: Reading!
+  """Fourth-quarter current account balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  fourthQuarterExternalBalanceCurrent: Reading!
+  """Active fixed income funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsFixedIncome: Reading!
+  """Active equity funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsEquity: Reading!
+  """Active funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fourthQuarterFundsTotal: Reading!
   """All government securities in December. Nominal balance of central government securities in all currencies at the end of December."""
   greenDebtAll: Reading!
   """Green government securities in December. Nominal balance of central government securities in all currencies at the end of December."""
@@ -4137,6 +4277,14 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesMargin: Reading!
+  """Unadvertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesUnadvertised: Reading!
+  """Advertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesAdvertised: Reading!
+  """Job openings in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  secondQuarterVacanciesTotal: Reading!
   """January regional salaries before back pay. Published preliminary salaries in January."""
   januaryPublicPayRegions: Reading!
   """January municipal salaries before back pay. Published preliminary salaries in January."""
@@ -4314,6 +4462,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  malmoNetworkRegional: Reading!
+  """Directional city bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  malmoNetworkCity: Reading!
   """Public transport satisfaction among passengers. Public transport satisfaction by population surveyed."""
   transportOpinionsPassengers: Reading!
   """Public transport satisfaction among the public. Public transport satisfaction by population surveyed."""
@@ -4947,6 +5099,76 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Bulky waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  UMEA_COLLECTION_BULKY
+  """Hazardous waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  UMEA_COLLECTION_HAZARDOUS
+  """Food and residual waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  UMEA_COLLECTION_FOOD_AND_RESIDUAL
+  """Directional city bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  MALMO_NETWORK_CITY
+  """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  MALMO_NETWORK_REGIONAL
+  """Fourth-quarter GDP change over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  FOURTH_QUARTER_GROWTH_ANNUAL
+  """Fourth-quarter GDP change since the preceding quarter. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  FOURTH_QUARTER_GROWTH_QUARTERLY
+  """Initial estimate of fourth-quarter GDP growth over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  FOURTH_QUARTER_GROWTH_FIRST_ESTIMATE
+  """Household net saving rate in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  FOURTH_QUARTER_SAVING_SAVING
+  """Household debt to income in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  FOURTH_QUARTER_SAVING_DEBT
+  """Unadjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  FOURTH_QUARTER_CAPACITY_ACTUAL
+  """Adjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  FOURTH_QUARTER_CAPACITY_ADJUSTED
+  """Permitted house area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  FOURTH_QUARTER_PERMITS_HOUSES
+  """Permitted apartment building area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  FOURTH_QUARTER_PERMITS_APARTMENTS
+  """Rental building sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  FOURTH_QUARTER_PURCHASES_RENTAL
+  """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  FOURTH_QUARTER_PURCHASES_INDUSTRIAL
+  """Job openings in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  SECOND_QUARTER_VACANCIES_TOTAL
+  """Advertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  SECOND_QUARTER_VACANCIES_ADVERTISED
+  """Unadvertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  SECOND_QUARTER_VACANCIES_UNADVERTISED
+  """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  SECOND_QUARTER_VACANCIES_MARGIN
+  """Natural gas imports in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  FOURTH_QUARTER_GAS_IMPORTS
+  """Natural gas deliveries in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  FOURTH_QUARTER_GAS_DELIVERIES
+  """Active funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  FOURTH_QUARTER_FUNDS_TOTAL
+  """Active equity funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  FOURTH_QUARTER_FUNDS_EQUITY
+  """Active fixed income funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  FOURTH_QUARTER_FUNDS_FIXED_INCOME
+  """Fourth-quarter current account balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  FOURTH_QUARTER_EXTERNAL_BALANCE_CURRENT
+  """Fourth-quarter goods balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  FOURTH_QUARTER_EXTERNAL_BALANCE_GOODS
+  """Fourth-quarter services balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  FOURTH_QUARTER_EXTERNAL_BALANCE_SERVICES
+  """Household non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  FOURTH_QUARTER_LOAN_QUALITY_HOUSEHOLDS
+  """Business non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  FOURTH_QUARTER_LOAN_QUALITY_COMPANIES
+  """Fourth-quarter Maastricht debt. Consolidated general government debt at year end under the Maastricht definition."""
+  FOURTH_QUARTER_DEBT_TOTAL
+  """Fourth-quarter government loans outstanding. Consolidated general government debt at year end under the Maastricht definition."""
+  FOURTH_QUARTER_DEBT_LOANS
+  """Fourth-quarter government revenue. Consolidated general government accounts for the fourth quarter in million SEK."""
+  FOURTH_QUARTER_BUDGET_REVENUE
+  """Fourth-quarter government expenditure. Consolidated general government accounts for the fourth quarter in million SEK."""
+  FOURTH_QUARTER_BUDGET_SPENDING
+  """Fourth-quarter government net lending. Consolidated general government accounts for the fourth quarter in million SEK."""
+  FOURTH_QUARTER_BUDGET_BALANCE
   """Western longitude of Skåne. Map frame for Skåne on the 2014 boundary layer in decimal degrees."""
   COUNTY_FRAME_WEST
   """Eastern longitude of Skåne. Map frame for Skåne on the 2014 boundary layer in decimal degrees."""
@@ -8607,6 +8829,10 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Million cubic metres including LNG. Deliveries include several nested industry groups. The statistical difference is a balancing item."""
+  quarterlyGasFlows: QuarterlyGasFlowsChoices
+  """Electricity used in electric boilers in MWh per quarter. The total includes the listed industries."""
+  industrialBoilers: IndustrialBoilersChoices
   """Fuel flows in tonnes or cubic metres. A negative change in stocks means a drawdown. Components can overlap."""
   monthlyFuelFlows: MonthlyFuelFlowsChoices
   """Gross transfers of electricity in GWh by country and direction. Imports and exports are separate."""
@@ -10011,6 +10237,10 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Material recycling, biological treatment of food waste and correct sorting of food waste are separate shares. Reporting years differ across areas."""
+  localWasteTreatment: LocalWasteTreatmentChoices
+  """Kilograms per person in six reporting areas in the Umeå region. Hazardous waste includes electronics and batteries."""
+  localWasteWeights: LocalWasteWeightsChoices
   """Tonnes per resident of crushed rock, gravel and till delivered from reported extraction sites."""
   materialDeliveries: MaterialDeliveriesChoices
   """Organic food by purchase value, renewable public transport fuels by energy content and hospital waste recycling by weight. Each share uses a separate denominator."""
@@ -10295,6 +10525,16 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Investment by asset in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Groups overlap."""
+  quarterlyCapitalFormation: QuarterlyCapitalFormationChoices
+  """Current and constant prices in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Chained components need not add to the total."""
+  quarterlyExpenditure: QuarterlyExpenditureChoices
+  """GDP indicator at first publication. Select a comparison basis before comparing with later national accounts."""
+  earlyOutputGrowth: EarlyOutputGrowthChoices
+  """Kronor per person at current prices or constant prices with reference year 2025."""
+  quarterlyOutputPerPerson: QuarterlyOutputPerPersonChoices
+  """Compare with the same quarter a year earlier or use seasonally adjusted growth from the preceding quarter. Components overlap."""
+  quarterlyGrowth: QuarterlyGrowthChoices
   """Alternative consumer price measures and components indexed to 1987. Select the same definition across months."""
   monthlyUnderlyingPrices: MonthlyUnderlyingPricesChoices
   """Flash estimates of monthly and annual changes by index and published precision. Revisions can follow."""
@@ -10616,6 +10856,22 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Cross-border trade credit in million SEK. Distinguish transactions during the quarter from closing balances."""
+  corporateTradeCredits: CorporateTradeCreditsChoices
+  """Outstanding and non-performing loan balances in million SEK. The share uses outstanding loans to the same borrower group."""
+  loanPerformance: LoanPerformanceChoices
+  """Net direct investment transactions by direction in million SEK. Reinvested earnings are a component."""
+  directInvestmentFlows: DirectInvestmentFlowsChoices
+  """Secondary income and capital transactions in billion SEK. Compare the same direction of flow."""
+  internationalTransfers: InternationalTransfersChoices
+  """Wages and returns on capital by direction in billion SEK. Net transactions are already included."""
+  internationalPrimaryIncome: InternationalPrimaryIncomeChoices
+  """Net transactions in billion SEK. The current account includes goods, services and primary and secondary income."""
+  externalAccounts: ExternalAccountsChoices
+  """Quarterly balances in million SEK. Holdings, subtotals and fund value overlap."""
+  fundHoldings: FundHoldingsChoices
+  """The total includes all fund types. Short fixed income funds also count within fixed income funds."""
+  activeInvestmentFunds: ActiveInvestmentFundsChoices
   """Taxable base per resident in the regional tax system."""
   regionalTaxBase: RegionalTaxBaseChoices
   """Financing, equity and operating ratios. Consolidated equity includes pension obligations."""
@@ -11884,6 +12140,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Published uncertainty in percentage points for mental health in the adult population. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  wellbeingSurveyMargins: WellbeingSurveyMarginsChoices
   """Positive assessments of overall or oral health. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveyRatings: HealthSurveyRatingsChoices
   """Daily smoking, risky drinking and frequent fruit and vegetable intake. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
@@ -12514,6 +12772,14 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Openings as a percentage of employment. Margins are in percentage points."""
+  openingsPerEmployment: OpeningsPerEmploymentChoices
+  """Number of open positions and survey margin for businesses by employee count."""
+  businessOpeningsBySize: BusinessOpeningsBySizeChoices
+  """Counts and annual changes across the economy. The smallest size classes overlap. Margins use jobs or percentage points."""
+  openingsBySize: OpeningsBySizeChoices
+  """Counts and annual percentage changes with their margins. Advertised and immediately available jobs can overlap."""
+  openingsBySector: OpeningsBySectorChoices
   """Total payroll for women as a percentage of total payroll for men by workplace. Employment levels and hours affect the ratio."""
   payrollRatio: PayrollRatioChoices
   """Share of residents aged 16 to 84 worried about losing their job. Multi-year survey windows can overlap."""
@@ -12858,6 +13124,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Count of directional services by type on the Malmö network map. Each direction counts separately. Routes can extend outside the city."""
+  mappedTransitServices: MappedTransitServicesChoices
+  """Published share for waste collection and transport using fossil-free fuels in the Umeå region."""
+  wasteFleetFuels: WasteFleetFuelsChoices
   """Regional net transport expenditure per resident."""
   regionalTransportCosts: RegionalTransportCostsChoices
   """Satisfaction among passengers or the general public. Compare the same reporting population."""
@@ -14438,6 +14708,16 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  fourthQuarterPermits(year: Int!): HousingFourthQuarterPermitsFacts
+  """Permitted apartment building area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  fourthQuarterPermitsApartments: StatisticalSeries!
+  """Permitted house area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  fourthQuarterPermitsHouses: StatisticalSeries!
+  """Tender and ongoing prices including VAT. The base is 1968 = 100."""
+  quarterlyBuildingPrices: Measure!
+  """Gross area covered by new construction permits in square metres. This measures planned construction."""
+  quarterlyPermitArea: Measure!
   """Building material indices for apartment buildings excluding VAT with 1968 as base."""
   materialPriceIndices: Measure!
   """Monthly construction inputs for housing indexed to 2015. Excludes wage drift and VAT."""
@@ -14759,6 +15039,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Permitted apartment building area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  fourthQuarterPermitsApartments: Reading!
+  """Permitted house area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  fourthQuarterPermitsHouses: Reading!
   """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
   evictionImpactChildren: Reading!
   """Evictions per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
@@ -14878,6 +15162,10 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Tender and ongoing prices including VAT. The base is 1968 = 100."""
+  quarterlyBuildingPrices: QuarterlyBuildingPricesChoices
+  """Gross area covered by new construction permits in square metres. This measures planned construction."""
+  quarterlyPermitArea: QuarterlyPermitAreaChoices
   """Building material indices for apartment buildings excluding VAT with 1968 as base."""
   materialPriceIndices: MaterialPriceIndicesChoices
   """Monthly construction inputs for housing indexed to 2015. Excludes wage drift and VAT."""
@@ -16145,6 +16433,8 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Ongoing sickness cases by sex at the quarterly observation. Cases can continue across quarters."""
+  depressionCases: Measure!
   """Ongoing sickness cases involving adjustment disorders and reactions to severe stress by sex and month."""
   stressRelatedCases: Measure!
   """Monthly benefit volumes in full-year equivalents, population and share. Age limits change and some benefit days lack an area code."""
@@ -16351,6 +16641,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Ongoing sickness cases by sex at the quarterly observation. Cases can continue across quarters."""
+  depressionCases: DepressionCasesChoices
   """Ongoing sickness cases involving adjustment disorders and reactions to severe stress by sex and month."""
   stressRelatedCases: StressRelatedCasesChoices
   """Monthly benefit volumes in full-year equivalents, population and share. Age limits change and some benefit days lack an area code."""
@@ -19123,6 +19415,18 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Published uncertainty in percentage points for self-reported property crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  propertyVictimisationMargins: Measure!
+  """Published uncertainty in percentage points for self-reported personal victimisation. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  personalVictimisationMargins: Measure!
+  """Published uncertainty in percentage points for neighbourhood problems. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  neighbourhoodSafetyMargins: Measure!
+  """Published uncertainty in percentage points for concerns about crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  crimeConcernMargins: Measure!
+  """Published uncertainty in percentage points for confidence in justice. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  justiceConfidenceMargins: Measure!
+  """Published uncertainty in percentage points for offensive treatment and threats. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  experienceOfHarmMargins: Measure!
   """Reported offences and victim sex distribution by legal category, location and age. Reports do not measure prevalence."""
   rapeReports: Measure!
   """Offences and victim sex distribution by relationship for adults aged 18 or over. Some rows subdivide locations."""
@@ -19249,6 +19553,18 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Published uncertainty in percentage points for self-reported property crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  propertyVictimisationMargins: PropertyVictimisationMarginsChoices
+  """Published uncertainty in percentage points for self-reported personal victimisation. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  personalVictimisationMargins: PersonalVictimisationMarginsChoices
+  """Published uncertainty in percentage points for neighbourhood problems. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  neighbourhoodSafetyMargins: NeighbourhoodSafetyMarginsChoices
+  """Published uncertainty in percentage points for concerns about crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  crimeConcernMargins: CrimeConcernMarginsChoices
+  """Published uncertainty in percentage points for confidence in justice. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  justiceConfidenceMargins: JusticeConfidenceMarginsChoices
+  """Published uncertainty in percentage points for offensive treatment and threats. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  experienceOfHarmMargins: ExperienceOfHarmMarginsChoices
   """Reported offences and victim sex distribution by legal category, location and age. Reports do not measure prevalence."""
   rapeReports: RapeReportsChoices
   """Offences and victim sex distribution by relationship for adults aged 18 or over. Some rows subdivide locations."""
@@ -19306,6 +19622,10 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Published uncertainty in percentage points for home care experience and prevention. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  homeHelpExperienceMargins: Measure!
+  """Published uncertainty in percentage points for experience of care. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  careExperienceMargins: Measure!
   """Approved home help for recipients aged 65 or older in ordinary housing."""
   homeCareIntensity(year: Int!): ElderCareHomeCareIntensityFacts
   """Share granted at least 120 monthly hours. Approved home help for recipients aged 65 or older in ordinary housing."""
@@ -19654,6 +19974,10 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Published uncertainty in percentage points for home care experience and prevention. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  homeHelpExperienceMargins: HomeHelpExperienceMarginsChoices
+  """Published uncertainty in percentage points for experience of care. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  careExperienceMargins: CareExperienceMarginsChoices
   """Separate percentages for risk prevention, resident experience and caseworker qualifications."""
   olderCareStandards: OlderCareStandardsChoices
   """Municipal care employees on hourly pay or covered by the main collective agreement. Categories may overlap."""
@@ -19922,6 +20246,16 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Mining and manufacturing capacity in use in the fourth quarter."""
+  fourthQuarterCapacity(year: Int!): BusinessFourthQuarterCapacityFacts
+  """Adjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  fourthQuarterCapacityAdjusted: StatisticalSeries!
+  """Unadjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  fourthQuarterCapacityActual: StatisticalSeries!
+  """Weighted and unweighted survey shares for reasons for lower capacity use in mining and manufacturing. Compare one weighting basis at a time."""
+  capacityConstraints: Measure!
+  """Share of capacity in use in mining and manufacturing, plus adjusted changes. Select the same seasonal treatment when comparing levels."""
+  quarterlyCapacity: Measure!
   """Service industry output indices with 2021 as base by price basis and adjustment."""
   serviceOutputMonths: Measure!
   """Business owners aged 20+ across all industries under the register used from 2022."""
@@ -20031,6 +20365,10 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Adjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  fourthQuarterCapacityAdjusted: Reading!
+  """Unadjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  fourthQuarterCapacityActual: Reading!
   """Men running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
   ownersByIndustryMen: Reading!
   """Women running businesses. Business owners aged 20+ across all industries under the register used from 2022."""
@@ -20072,6 +20410,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Weighted and unweighted survey shares for reasons for lower capacity use in mining and manufacturing. Compare one weighting basis at a time."""
+  capacityConstraints: CapacityConstraintsChoices
+  """Share of capacity in use in mining and manufacturing, plus adjusted changes. Select the same seasonal treatment when comparing levels."""
+  quarterlyCapacity: QuarterlyCapacityChoices
   """Service industry output indices with 2021 as base by price basis and adjustment."""
   serviceOutputMonths: ServiceOutputMonthsChoices
   """Owners aged 20 and over, with counts and distributions. Methods changed in 2019 and a new register starts in 2022."""
@@ -21236,6 +21578,16 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  fourthQuarterSaving(year: Int!): HouseholdEconomyFourthQuarterSavingFacts
+  """Household debt to income in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  fourthQuarterSavingDebt: StatisticalSeries!
+  """Household net saving rate in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  fourthQuarterSavingSaving: StatisticalSeries!
+  """Expenditure in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Goods groups overlap."""
+  quarterlyConsumption: Measure!
+  """Income growth and saving, debt and interest ratios in percent. Debt uses four quarters of net disposable income. The broader sector includes non-profit institutions serving households."""
+  quarterlyHouseholdRatios: Measure!
   """Household consumption in January with 2021 as the index base."""
   januaryConsumption(year: Int!): HouseholdEconomyJanuaryConsumptionFacts
   """January consumption at constant prices. Household consumption in January with 2021 as the index base."""
@@ -21407,6 +21759,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Household debt to income in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  fourthQuarterSavingDebt: Reading!
+  """Household net saving rate in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  fourthQuarterSavingSaving: Reading!
   """January consumption at constant prices. Household consumption in January with 2021 as the index base."""
   januaryConsumptionConstant: Reading!
   """January consumption at current prices. Household consumption in January with 2021 as the index base."""
@@ -21474,6 +21830,10 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Expenditure in million SEK or annual volume change in percent. Constant prices use 2025 as reference. Goods groups overlap."""
+  quarterlyConsumption: QuarterlyConsumptionChoices
+  """Income growth and saving, debt and interest ratios in percent. Debt uses four quarters of net disposable income. The broader sector includes non-profit institutions serving households."""
+  quarterlyHouseholdRatios: QuarterlyHouseholdRatiosChoices
   """Current and constant price measures indexed to 2021. Select the same adjustment across months."""
   monthlyConsumptionIndex: MonthlyConsumptionIndexChoices
   """Household consumption by purpose in million SEK and seasonally adjusted volume changes in percent. Constant prices use 2025 as reference."""
@@ -23089,6 +23449,12 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Published uncertainty in percentage points for medical and dental care forgone. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  avoidedTreatmentMargins: Measure!
+  """Published uncertainty in percentage points for sleep disturbed by traffic. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  noiseSleepSurveyMargins: Measure!
+  """Published uncertainty in percentage points for severe distress among residents. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  distressSurveyMargins: Measure!
   """Overweight including obesity and obesity alone overlap. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveyWeight: Measure!
   """Survey share of residents aged 16 to 84 with severe worry or anxiety."""
@@ -23371,6 +23737,12 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Published uncertainty in percentage points for medical and dental care forgone. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  avoidedTreatmentMargins: AvoidedTreatmentMarginsChoices
+  """Published uncertainty in percentage points for sleep disturbed by traffic. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  noiseSleepSurveyMargins: NoiseSleepSurveyMarginsChoices
+  """Published uncertainty in percentage points for severe distress among residents. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  distressSurveyMargins: DistressSurveyMarginsChoices
   """Overweight including obesity and obesity alone overlap. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveyWeight: HealthSurveyWeightChoices
   """Survey share of residents aged 16 to 84 with severe worry or anxiety."""
@@ -23490,6 +23862,8 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Published uncertainty in percentage points for activity and sitting time. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  weeklyMovementMargins: Measure!
   """Four-year survey estimates by frequency of vaping, ending in the selected year."""
   vapingFrequency: Measure!
   """Four-year estimates of risky drinking and abstinence by sex, ending in the selected year."""
@@ -23794,6 +24168,8 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Published uncertainty in percentage points for activity and sitting time. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  weeklyMovementMargins: WeeklyMovementMarginsChoices
   """Four-year survey estimates by frequency of vaping, ending in the selected year."""
   vapingFrequency: VapingFrequencyChoices
   """Four-year estimates of risky drinking and abstinence by sex, ending in the selected year."""
@@ -27405,6 +27781,40 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Published uncertainty in percentage points for overall views of the local area. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  placeSatisfactionMargins: Measure!
+  """Published uncertainty in percentage points for trust in people and politicians. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  surveyTrustMargins: Measure!
+  """Published uncertainty in percentage points for decision making. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  governanceOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for participation and inclusion. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  participationOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for contact and integrity. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  civicContactMargins: Measure!
+  """Published uncertainty in percentage points for environmental services. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  environmentOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for emergency response and information. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  emergencyOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for limited local problems. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  fewLocalProblemsMargins: Measure!
+  """Published uncertainty in percentage points for low concern about threats. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  lowConcernMargins: Measure!
+  """Published uncertainty in percentage points for feeling safe outdoors. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedSafetyMargins: Measure!
+  """Published uncertainty in percentage points for maintenance of public places. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  maintenanceOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for leisure and cultural amenities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  leisureOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for travel options and infrastructure. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  travelOpinionsMargins: Measure!
+  """Published uncertainty in percentage points for household internet needs. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  homeInternetSatisfactionMargins: Measure!
+  """Published uncertainty in percentage points for perceived access to services and opportunities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedAccessMargins: Measure!
+  """Published uncertainty in percentage points for housing environment priorities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  neighbourhoodPrioritiesMargins: Measure!
+  """Published uncertainty in percentage points for satisfaction with education and care. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedServicesMargins: Measure!
   """May survey shares in favour among people aged 18 or older. Each question is separate."""
   mayOpinions(year: Int!): PublicOpinionMayOpinionsFacts
   """NATO membership support in May. May survey shares in favour among people aged 18 or older. Each question is separate."""
@@ -27633,6 +28043,40 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Published uncertainty in percentage points for overall views of the local area. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  placeSatisfactionMargins: PlaceSatisfactionMarginsChoices
+  """Published uncertainty in percentage points for trust in people and politicians. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  surveyTrustMargins: SurveyTrustMarginsChoices
+  """Published uncertainty in percentage points for decision making. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  governanceOpinionsMargins: GovernanceOpinionsMarginsChoices
+  """Published uncertainty in percentage points for participation and inclusion. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  participationOpinionsMargins: ParticipationOpinionsMarginsChoices
+  """Published uncertainty in percentage points for contact and integrity. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  civicContactMargins: CivicContactMarginsChoices
+  """Published uncertainty in percentage points for environmental services. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  environmentOpinionsMargins: EnvironmentOpinionsMarginsChoices
+  """Published uncertainty in percentage points for emergency response and information. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  emergencyOpinionsMargins: EmergencyOpinionsMarginsChoices
+  """Published uncertainty in percentage points for limited local problems. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  fewLocalProblemsMargins: FewLocalProblemsMarginsChoices
+  """Published uncertainty in percentage points for low concern about threats. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  lowConcernMargins: LowConcernMarginsChoices
+  """Published uncertainty in percentage points for feeling safe outdoors. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedSafetyMargins: PerceivedSafetyMarginsChoices
+  """Published uncertainty in percentage points for maintenance of public places. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  maintenanceOpinionsMargins: MaintenanceOpinionsMarginsChoices
+  """Published uncertainty in percentage points for leisure and cultural amenities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  leisureOpinionsMargins: LeisureOpinionsMarginsChoices
+  """Published uncertainty in percentage points for travel options and infrastructure. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  travelOpinionsMargins: TravelOpinionsMarginsChoices
+  """Published uncertainty in percentage points for household internet needs. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  homeInternetSatisfactionMargins: HomeInternetSatisfactionMarginsChoices
+  """Published uncertainty in percentage points for perceived access to services and opportunities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedAccessMargins: PerceivedAccessMarginsChoices
+  """Published uncertainty in percentage points for housing environment priorities. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  neighbourhoodPrioritiesMargins: NeighbourhoodPrioritiesMarginsChoices
+  """Published uncertainty in percentage points for satisfaction with education and care. Match the estimate by year and all categories. Only questions with a published margin appear here."""
+  perceivedServicesMargins: PerceivedServicesMarginsChoices
   """Voting intention estimate and margin of error by sex and survey month."""
   votingIntentBySex: VotingIntentBySexChoices
   """Estimated result if a parliamentary election were held at the time of the survey. Changes and margins of error use percentage points."""
@@ -27736,6 +28180,22 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  fourthQuarterPurchases(year: Int!): PropertyMarketFourthQuarterPurchasesFacts
+  """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  fourthQuarterPurchasesIndustrial: StatisticalSeries!
+  """Rental building sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  fourthQuarterPurchasesRental: StatisticalSeries!
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  farmPropertyTransactions: Measure!
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  industrialPropertyTransactions: Measure!
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  rentalBuildingTransactions: Measure!
+  """Index level and percentage changes from the preceding quarter or the same quarter one year earlier. Recent data can be preliminary."""
+  quarterlyPropertyIndex: Measure!
+  """Quarterly price index for holiday homes with 1981 = 100."""
+  holidayHomePrices: Measure!
   """Recorded transactions for houses in January."""
   januaryHouseSales(year: Int!): PropertyMarketJanuaryHouseSalesFacts
   """Mean house price in January. Recorded transactions for houses in January."""
@@ -27819,6 +28279,10 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  fourthQuarterPurchasesIndustrial: Reading!
+  """Rental building sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  fourthQuarterPurchasesRental: Reading!
   """Mean house price in January. Recorded transactions for houses in January."""
   januaryHouseSalesPrice: Reading!
   """House purchases in January. Recorded transactions for houses in January."""
@@ -27856,6 +28320,16 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  farmPropertyTransactions: FarmPropertyTransactionsChoices
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  industrialPropertyTransactions: IndustrialPropertyTransactionsChoices
+  """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
+  rentalBuildingTransactions: RentalBuildingTransactionsChoices
+  """Index level and percentage changes from the preceding quarter or the same quarter one year earlier. Recent data can be preliminary."""
+  quarterlyPropertyIndex: QuarterlyPropertyIndexChoices
+  """Quarterly price index for holiday homes with 1981 = 100."""
+  holidayHomePrices: HolidayHomePricesChoices
   """Number of houses purchased, mean price in thousand SEK and purchase price relative to assessed value. Recent months can lag."""
   monthlyHouseSales: MonthlyHouseSalesChoices
   """Mean purchase price in thousands of SEK for small houses used as permanent homes. Check the classification changes in the source notes."""
@@ -28414,6 +28888,30 @@ type EnterpriseSecurityPolicies {
 }
 
 type SwedishGovernmentAccounts {
+  """Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudget(year: Int!): GovernmentAccountsFourthQuarterBudgetFacts
+  """Consolidated general government debt at year end under the Maastricht definition."""
+  fourthQuarterDebt(year: Int!): GovernmentAccountsFourthQuarterDebtFacts
+  """Fourth-quarter government net lending. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetBalance: StatisticalSeries!
+  """Fourth-quarter government expenditure. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetSpending: StatisticalSeries!
+  """Fourth-quarter government revenue. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetRevenue: StatisticalSeries!
+  """Fourth-quarter government loans outstanding. Consolidated general government debt at year end under the Maastricht definition."""
+  fourthQuarterDebtLoans: StatisticalSeries!
+  """Fourth-quarter Maastricht debt. Consolidated general government debt at year end under the Maastricht definition."""
+  fourthQuarterDebtTotal: StatisticalSeries!
+  """National amounts in million SEK for regional operations, financing and investment. Subtotals overlap."""
+  regionalOperatingAccounts: Measure!
+  """National amounts in million SEK for municipal operations, financing and investment. Subtotals overlap."""
+  municipalOperatingAccounts: Measure!
+  """General government income, expenditure and net lending by subsector in million SEK. Use the consolidated total across levels."""
+  quarterlyPublicBalance: Measure!
+  """Gross debt in million SEK under the international public sector definition. Instrument, currency, creditor and maturity breakdowns overlap."""
+  publicSectorDebt: Measure!
+  """Quarter-end debt under the Maastricht definition in million SEK. Internal claims are removed on consolidation."""
+  quarterlyMaastrichtDebt: Measure!
   """Central government gross debt at the end of December in million SEK."""
   decemberDebt(year: Int!): GovernmentAccountsDecemberDebtFacts
   """December treasury bills. Central government gross debt at the end of December in million SEK."""
@@ -28455,6 +28953,16 @@ type SwedishGovernmentAccounts {
 }
 
 type SwedishGovernmentAccountsYear {
+  """Fourth-quarter government net lending. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetBalance: Reading!
+  """Fourth-quarter government expenditure. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetSpending: Reading!
+  """Fourth-quarter government revenue. Consolidated general government accounts for the fourth quarter in million SEK."""
+  fourthQuarterBudgetRevenue: Reading!
+  """Fourth-quarter government loans outstanding. Consolidated general government debt at year end under the Maastricht definition."""
+  fourthQuarterDebtLoans: Reading!
+  """Fourth-quarter Maastricht debt. Consolidated general government debt at year end under the Maastricht definition."""
+  fourthQuarterDebtTotal: Reading!
   """December treasury bills. Central government gross debt at the end of December in million SEK."""
   decemberDebtBills: Reading!
   """December central government debt. Central government gross debt at the end of December in million SEK."""
@@ -28474,6 +28982,16 @@ type SwedishGovernmentAccountsYear {
 }
 
 input SwedishGovernmentAccountsSelection {
+  """National amounts in million SEK for regional operations, financing and investment. Subtotals overlap."""
+  regionalOperatingAccounts: RegionalOperatingAccountsChoices
+  """National amounts in million SEK for municipal operations, financing and investment. Subtotals overlap."""
+  municipalOperatingAccounts: MunicipalOperatingAccountsChoices
+  """General government income, expenditure and net lending by subsector in million SEK. Use the consolidated total across levels."""
+  quarterlyPublicBalance: QuarterlyPublicBalanceChoices
+  """Gross debt in million SEK under the international public sector definition. Instrument, currency, creditor and maturity breakdowns overlap."""
+  publicSectorDebt: PublicSectorDebtChoices
+  """Quarter-end debt under the Maastricht definition in million SEK. Internal claims are removed on consolidation."""
+  quarterlyMaastrichtDebt: QuarterlyMaastrichtDebtChoices
   """Official debt measure in million SEK by market and instrument. Subtotals overlap with their components."""
   monthlyCentralDebt: MonthlyCentralDebtChoices
   """Maastricht debt by government sector and instrument in millions of SEK. Components include consolidation adjustments. Use the published total."""
@@ -49077,4 +49595,554 @@ type TransportTransportOpinionsFacts {
   public: AnnualFact!
   """Public transport satisfaction among passengers. Public transport satisfaction by population surveyed."""
   passengers: AnnualFact!
+}
+
+"""Choose exact labels from distressSurveyMargins.classifications. Omit a choice to browse."""
+input DistressSurveyMarginsChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from noiseSleepSurveyMargins.classifications. Omit a choice to browse."""
+input NoiseSleepSurveyMarginsChoices {
+  disturbance: String
+  sex: String
+}
+
+"""Choose exact labels from avoidedTreatmentMargins.classifications. Omit a choice to browse."""
+input AvoidedTreatmentMarginsChoices {
+  care: String
+  sex: String
+}
+
+"""Choose exact labels from experienceOfHarmMargins.classifications. Omit a choice to browse."""
+input ExperienceOfHarmMarginsChoices {
+  experience: String
+  sex: String
+}
+
+"""Choose exact labels from justiceConfidenceMargins.classifications. Omit a choice to browse."""
+input JusticeConfidenceMarginsChoices {
+  institution: String
+  sex: String
+}
+
+"""Choose exact labels from crimeConcernMargins.classifications. Omit a choice to browse."""
+input CrimeConcernMarginsChoices {
+  concern: String
+  sex: String
+}
+
+"""Choose exact labels from neighbourhoodSafetyMargins.classifications. Omit a choice to browse."""
+input NeighbourhoodSafetyMarginsChoices {
+  problem: String
+}
+
+"""Choose exact labels from personalVictimisationMargins.classifications. Omit a choice to browse."""
+input PersonalVictimisationMarginsChoices {
+  offence: String
+  sex: String
+}
+
+"""Choose exact labels from propertyVictimisationMargins.classifications. Omit a choice to browse."""
+input PropertyVictimisationMarginsChoices {
+  offence: String
+}
+
+"""Choose exact labels from careExperienceMargins.classifications. Omit a choice to browse."""
+input CareExperienceMarginsChoices {
+  setting: String
+  experience: String
+  sex: String
+}
+
+"""Choose exact labels from homeHelpExperienceMargins.classifications. Omit a choice to browse."""
+input HomeHelpExperienceMarginsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from weeklyMovementMargins.classifications. Omit a choice to browse."""
+input WeeklyMovementMarginsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from perceivedServicesMargins.classifications. Omit a choice to browse."""
+input PerceivedServicesMarginsChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from neighbourhoodPrioritiesMargins.classifications. Omit a choice to browse."""
+input NeighbourhoodPrioritiesMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from perceivedAccessMargins.classifications. Omit a choice to browse."""
+input PerceivedAccessMarginsChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from homeInternetSatisfactionMargins.classifications. Omit a choice to browse."""
+input HomeInternetSatisfactionMarginsChoices {
+  needsMet: String
+  sex: String
+}
+
+"""Choose exact labels from travelOpinionsMargins.classifications. Omit a choice to browse."""
+input TravelOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from leisureOpinionsMargins.classifications. Omit a choice to browse."""
+input LeisureOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from maintenanceOpinionsMargins.classifications. Omit a choice to browse."""
+input MaintenanceOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from perceivedSafetyMargins.classifications. Omit a choice to browse."""
+input PerceivedSafetyMarginsChoices {
+  conditions: String
+  sex: String
+}
+
+"""Choose exact labels from lowConcernMargins.classifications. Omit a choice to browse."""
+input LowConcernMarginsChoices {
+  risk: String
+  sex: String
+}
+
+"""Choose exact labels from fewLocalProblemsMargins.classifications. Omit a choice to browse."""
+input FewLocalProblemsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from emergencyOpinionsMargins.classifications. Omit a choice to browse."""
+input EmergencyOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from environmentOpinionsMargins.classifications. Omit a choice to browse."""
+input EnvironmentOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from civicContactMargins.classifications. Omit a choice to browse."""
+input CivicContactMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from participationOpinionsMargins.classifications. Omit a choice to browse."""
+input ParticipationOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from governanceOpinionsMargins.classifications. Omit a choice to browse."""
+input GovernanceOpinionsMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from surveyTrustMargins.classifications. Omit a choice to browse."""
+input SurveyTrustMarginsChoices {
+  target: String
+  sex: String
+}
+
+"""Choose exact labels from placeSatisfactionMargins.classifications. Omit a choice to browse."""
+input PlaceSatisfactionMarginsChoices {
+  aspect: String
+  sex: String
+}
+
+"""Choose exact labels from wellbeingSurveyMargins.classifications. Omit a choice to browse."""
+input WellbeingSurveyMarginsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from localWasteWeights.classifications. Omit a choice to browse."""
+input LocalWasteWeightsChoices {
+  area: String
+  material: String
+}
+
+"""Choose exact labels from localWasteTreatment.classifications. Omit a choice to browse."""
+input LocalWasteTreatmentChoices {
+  area: String
+  indicator: String
+}
+
+"""Choose exact labels from wasteFleetFuels.classifications. Omit a choice to browse."""
+input WasteFleetFuelsChoices {
+  area: String
+}
+
+"""Choose exact labels from mappedTransitServices.classifications. Omit a choice to browse."""
+input MappedTransitServicesChoices {
+  area: String
+  service: String
+}
+
+"""Choose exact labels from quarterlyGrowth.classifications. Omit a choice to browse."""
+input QuarterlyGrowthChoices {
+  component: String
+  comparison: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyOutputPerPerson.classifications. Omit a choice to browse."""
+input QuarterlyOutputPerPersonChoices {
+  prices: String
+  quarter: String
+}
+
+"""Choose exact labels from earlyOutputGrowth.classifications. Omit a choice to browse."""
+input EarlyOutputGrowthChoices {
+  comparison: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyExpenditure.classifications. Omit a choice to browse."""
+input QuarterlyExpenditureChoices {
+  component: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyCapitalFormation.classifications. Omit a choice to browse."""
+input QuarterlyCapitalFormationChoices {
+  asset: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyHouseholdRatios.classifications. Omit a choice to browse."""
+input QuarterlyHouseholdRatiosChoices {
+  sector: String
+  indicator: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyConsumption.classifications. Omit a choice to browse."""
+input QuarterlyConsumptionChoices {
+  category: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyCapacity.classifications. Omit a choice to browse."""
+input QuarterlyCapacityChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from capacityConstraints.classifications. Omit a choice to browse."""
+input CapacityConstraintsChoices {
+  reason: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyPermitArea.classifications. Omit a choice to browse."""
+input QuarterlyPermitAreaChoices {
+  building: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyBuildingPrices.classifications. Omit a choice to browse."""
+input QuarterlyBuildingPricesChoices {
+  building: String
+  stage: String
+  quarter: String
+}
+
+"""Choose exact labels from holidayHomePrices.classifications. Omit a choice to browse."""
+input HolidayHomePricesChoices {
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyPropertyIndex.classifications. Omit a choice to browse."""
+input QuarterlyPropertyIndexChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from rentalBuildingTransactions.classifications. Omit a choice to browse."""
+input RentalBuildingTransactionsChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from industrialPropertyTransactions.classifications. Omit a choice to browse."""
+input IndustrialPropertyTransactionsChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from farmPropertyTransactions.classifications. Omit a choice to browse."""
+input FarmPropertyTransactionsChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from openingsBySector.classifications. Omit a choice to browse."""
+input OpeningsBySectorChoices {
+  opening: String
+  sector: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from openingsBySize.classifications. Omit a choice to browse."""
+input OpeningsBySizeChoices {
+  opening: String
+  employees: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from businessOpeningsBySize.classifications. Omit a choice to browse."""
+input BusinessOpeningsBySizeChoices {
+  opening: String
+  employees: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from openingsPerEmployment.classifications. Omit a choice to browse."""
+input OpeningsPerEmploymentChoices {
+  opening: String
+  sector: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from depressionCases.classifications. Omit a choice to browse."""
+input DepressionCasesChoices {
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from industrialBoilers.classifications. Omit a choice to browse."""
+input IndustrialBoilersChoices {
+  industry: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyGasFlows.classifications. Omit a choice to browse."""
+input QuarterlyGasFlowsChoices {
+  flow: String
+  quarter: String
+}
+
+"""Choose exact labels from activeInvestmentFunds.classifications. Omit a choice to browse."""
+input ActiveInvestmentFundsChoices {
+  fund: String
+  quarter: String
+}
+
+"""Choose exact labels from fundHoldings.classifications. Omit a choice to browse."""
+input FundHoldingsChoices {
+  asset: String
+  quarter: String
+}
+
+"""Choose exact labels from externalAccounts.classifications. Omit a choice to browse."""
+input ExternalAccountsChoices {
+  account: String
+  quarter: String
+}
+
+"""Choose exact labels from internationalPrimaryIncome.classifications. Omit a choice to browse."""
+input InternationalPrimaryIncomeChoices {
+  flow: String
+  account: String
+  quarter: String
+}
+
+"""Choose exact labels from internationalTransfers.classifications. Omit a choice to browse."""
+input InternationalTransfersChoices {
+  flow: String
+  account: String
+  quarter: String
+}
+
+"""Choose exact labels from directInvestmentFlows.classifications. Omit a choice to browse."""
+input DirectInvestmentFlowsChoices {
+  component: String
+  direction: String
+  quarter: String
+}
+
+"""Choose exact labels from loanPerformance.classifications. Omit a choice to browse."""
+input LoanPerformanceChoices {
+  borrower: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from corporateTradeCredits.classifications. Omit a choice to browse."""
+input CorporateTradeCreditsChoices {
+  counterparty: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyMaastrichtDebt.classifications. Omit a choice to browse."""
+input QuarterlyMaastrichtDebtChoices {
+  sector: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from publicSectorDebt.classifications. Omit a choice to browse."""
+input PublicSectorDebtChoices {
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyPublicBalance.classifications. Omit a choice to browse."""
+input QuarterlyPublicBalanceChoices {
+  sector: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from municipalOperatingAccounts.classifications. Omit a choice to browse."""
+input MunicipalOperatingAccountsChoices {
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from regionalOperatingAccounts.classifications. Omit a choice to browse."""
+input RegionalOperatingAccountsChoices {
+  item: String
+  quarter: String
+}
+
+type EnvironmentUmeaCollectionFacts {
+  """Bulky waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  bulky: AnnualFact!
+  """Hazardous waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  hazardous: AnnualFact!
+  """Food and residual waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
+  foodAndResidual: AnnualFact!
+}
+
+type TransportMalmoNetworkFacts {
+  """Directional city bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  city: AnnualFact!
+  """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
+  regional: AnnualFact!
+}
+
+type EconomyFourthQuarterGrowthFacts {
+  """Fourth-quarter GDP change over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  annual: AnnualFact!
+  """Fourth-quarter GDP change since the preceding quarter. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  quarterly: AnnualFact!
+  """Initial estimate of fourth-quarter GDP growth over one year. Fourth-quarter GDP volume change. The quarterly comparison is seasonally adjusted."""
+  firstEstimate: AnnualFact!
+}
+
+type HouseholdEconomyFourthQuarterSavingFacts {
+  """Household net saving rate in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  saving: AnnualFact!
+  """Household debt to income in the fourth quarter. Households excluding non-profits in the fourth quarter. Debt uses four quarters of net disposable income."""
+  debt: AnnualFact!
+}
+
+type BusinessFourthQuarterCapacityFacts {
+  """Unadjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  actual: AnnualFact!
+  """Adjusted capacity use in the fourth quarter. Mining and manufacturing capacity in use in the fourth quarter."""
+  adjusted: AnnualFact!
+}
+
+type HousingFourthQuarterPermitsFacts {
+  """Permitted house area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  houses: AnnualFact!
+  """Permitted apartment building area in the fourth quarter. Gross area covered by new building permits in the fourth quarter. Apartment buildings exclude special housing."""
+  apartments: AnnualFact!
+}
+
+type PropertyMarketFourthQuarterPurchasesFacts {
+  """Rental building sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  rental: AnnualFact!
+  """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
+  industrial: AnnualFact!
+}
+
+type WorkSecondQuarterVacanciesFacts {
+  """Job openings in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  total: AnnualFact!
+  """Advertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  advertised: AnnualFact!
+  """Unadvertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  unadvertised: AnnualFact!
+  """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
+  margin: AnnualFact!
+}
+
+type EnergyFourthQuarterGasFacts {
+  """Natural gas imports in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  imports: AnnualFact!
+  """Natural gas deliveries in the fourth quarter. Fourth-quarter natural gas flows including LNG in million cubic metres."""
+  deliveries: AnnualFact!
+}
+
+type FinanceFourthQuarterFundsFacts {
+  """Active funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  total: AnnualFact!
+  """Active equity funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  equity: AnnualFact!
+  """Active fixed income funds in the fourth quarter. Active investment funds in the fourth quarter. Equity and fixed income funds are part of the total."""
+  fixedIncome: AnnualFact!
+}
+
+type FinanceFourthQuarterExternalBalanceFacts {
+  """Fourth-quarter current account balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  current: AnnualFact!
+  """Fourth-quarter goods balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  goods: AnnualFact!
+  """Fourth-quarter services balance. Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
+  services: AnnualFact!
+}
+
+type FinanceFourthQuarterLoanQualityFacts {
+  """Household non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  households: AnnualFact!
+  """Business non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
+  companies: AnnualFact!
+}
+
+type GovernmentAccountsFourthQuarterDebtFacts {
+  """Fourth-quarter Maastricht debt. Consolidated general government debt at year end under the Maastricht definition."""
+  total: AnnualFact!
+  """Fourth-quarter government loans outstanding. Consolidated general government debt at year end under the Maastricht definition."""
+  loans: AnnualFact!
+}
+
+type GovernmentAccountsFourthQuarterBudgetFacts {
+  """Fourth-quarter government revenue. Consolidated general government accounts for the fourth quarter in million SEK."""
+  revenue: AnnualFact!
+  """Fourth-quarter government expenditure. Consolidated general government accounts for the fourth quarter in million SEK."""
+  spending: AnnualFact!
+  """Fourth-quarter government net lending. Consolidated general government accounts for the fourth quarter in million SEK."""
+  balance: AnnualFact!
 }

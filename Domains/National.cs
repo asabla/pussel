@@ -193,7 +193,7 @@ public sealed class National
     {
         using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "national.json.gz"));
         revision = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (revision != "e4716a6da906348c5b84d98f8c55ab5f09a361050f916fd010671a41c46696d6")
+        if (revision != "b5bca82bd99fe61031a4ed739e05a53e6df22437bb345d340a73d05b2a695294")
         {
             throw new InvalidDataException("Unreviewed national snapshot.");
         }

@@ -1,0 +1,24 @@
+# The two providers cover different places, years and units.
+query LocalServices {
+  discover(search: "matavfall", topic: "environment") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environment {
+      umeaCollection(year: 2023) {
+        bulky { value unit source { publisher portalUri } }
+        hazardous { value unit }
+        foodAndResidual { value unit }
+      }
+      localWasteWeights {
+        classifications(dimension: "Area") { edges { node { value } } }
+      }
+    }
+    transport {
+      malmoNetwork(year: 2026) {
+        city { value unit source { publisher portalUri } }
+        regional { value unit }
+      }
+    }
+  }
+}

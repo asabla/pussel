@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 248 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 218 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,106 | 786,570 | 5,578,085 |
-| Kolada, national indicators | 4,140 | 7,581 | 96,660 |
+| SCB PxWeb v2 | 1,142 | 790,120 | 5,651,811 |
+| Kolada, national indicators | 4,316 | 8,053 | 98,698 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -54,9 +54,30 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
 | Region Skåne, population outlook | 1 | 418 | 418 |
 | Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
-| **Total** | **7,174** | **1,238,976** | **8,532,245** |
+| Vakin, waste collection and treatment | 5 | 48 | 367 |
+| Malmö stad, mapped transit services | 1 | 6 | 6 |
+| **Total** | **7,392** | **1,243,052** | **8,608,382** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,174 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,018 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,392 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,236 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Quarterly indicators, survey uncertainty and local services
+
+These 218 datasets add 70 measures, 4,076 series and 76,137 numeric values across 34 concepts in 18 subjects. The ranges below span the published observations in this addition. Individual series can have gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| Statistics Sweden, quarterly tables | 36 | 3,550 | 73,726 | 1968–2025 | CC0 |
+| Kolada, national survey margins | 176 | 472 | 2,038 | 2007–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Vatten- och avfallskompetens i norr AB (Vakin) | 5 | 48 | 367 | 2015–2023 | CC0 |
+| Malmö stad | 1 | 6 | 6 | 2026 | CC0 |
+
+**Quarterly series.** The [Statistical Database](https://www.statistikdatabasen.scb.se/) hosts national accounts, job openings, property sales, gas supply, financial markets and government accounts. Publishers include Statistics Sweden, Sveriges Riksbank, Finansinspektionen and the Swedish Energy Agency. Each series follows one calendar quarter across years. Compare like periods, price bases and seasonal adjustments. The GDP indicator preserves the first published estimate. Later national accounts can include revisions.
+
+**Survey uncertainty.** Pussel links national uncertainty margins from [Kolada](https://www.kolada.se/) to the same concepts and categories as the corresponding survey estimates. It translates labels and selects reported national values under CC BY 4.0. Published precision varies, and a rounded zero margin can occur. A missing margin leaves the estimate available. Check the original source notes for the survey period, respondent population and estimation method.
+
+**Waste services.** [Vakin’s collection data](https://opendata.umea.se/explore/dataset/insamling-av-avfall-umea-regionen/) cover Bjurholm, Nordmaling, Robertsfors, Umeå, Vindeln and Vännäs. Collection weights use kilograms per person. Material recycling, biological treatment, correct sorting and fossil-free transport use separate percentage bases. Blank cells remain missing.
+
+**Transit.** The [Malmö network map](https://opendata-api.malmo.se/dataset/198f6c06-9ff9-4a81-8efe-edc9ded7c2cc) processed on 28 December 2026 contains 113 directional service identifiers across six service types. Routes can extend outside the city and the layer includes planned replacement services. These figures describe map coverage. They cannot establish ridership, departure counts or frequency.
 
 ## Regional projections, opinion, markets and services
 

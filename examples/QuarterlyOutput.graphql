@@ -1,0 +1,29 @@
+# The first GDP estimate and later accounts use the same year-on-year basis.
+query QuarterlyOutput {
+  discover(search: "BNP", topic: "economy") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      fourthQuarterGrowth(year: 2025) {
+        annual { value unit source { publisher portalUri } }
+        firstEstimate { value unit }
+        quarterly { value unit }
+      }
+      quarterlyGrowth {
+        classifications(dimension: "Quarter") { edges { node { value } } }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { economy: { quarterlyGrowth: { component: "GDP", comparison: "Year on year", quarter: "Q1" } } }
+        { economy: { quarterlyGrowth: { component: "GDP", comparison: "Year on year", quarter: "Q4" } } }
+        { named: FOURTH_QUARTER_GROWTH_FIRST_ESTIMATE }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

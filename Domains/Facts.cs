@@ -560,6 +560,17 @@ public sealed partial class Discovery
         BindClinicExperience();
         BindHospitalAccess();
         BindPassengerExperience();
+        BindRegionalWaste();
+        BindTransitNetwork();
+        BindQuarterlyGrowth();
+        BindQuarterlySaving();
+        BindIndustryCapacity();
+        BindQuarterlyPermits();
+        BindQuarterlyPurchases();
+        BindQuarterlyVacancies();
+        BindQuarterlyGas();
+        BindQuarterlyMarkets();
+        BindQuarterlyAccounts();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -3817,6 +3828,88 @@ public sealed partial class Discovery
     {
         Map("TransportTransportOpinionsFacts.public", "transport.transportOpinionsPublic", "%");
         Map("TransportTransportOpinionsFacts.passengers", "transport.transportOpinionsPassengers", "%");
+    }
+
+    private void BindRegionalWaste()
+    {
+        Map("EnvironmentUmeaCollectionFacts.bulky", "environment.umeaCollectionBulky", "kg per person");
+        Map("EnvironmentUmeaCollectionFacts.hazardous", "environment.umeaCollectionHazardous", "kg per person");
+        Map("EnvironmentUmeaCollectionFacts.foodAndResidual", "environment.umeaCollectionFoodAndResidual", "kg per person");
+    }
+
+    private void BindTransitNetwork()
+    {
+        Map("TransportMalmoNetworkFacts.city", "transport.malmoNetworkCity", "directional services");
+        Map("TransportMalmoNetworkFacts.regional", "transport.malmoNetworkRegional", "directional services");
+    }
+
+    private void BindQuarterlyGrowth()
+    {
+        Map("EconomyFourthQuarterGrowthFacts.annual", "economy.fourthQuarterGrowthAnnual", "%");
+        Map("EconomyFourthQuarterGrowthFacts.quarterly", "economy.fourthQuarterGrowthQuarterly", "%");
+        Map("EconomyFourthQuarterGrowthFacts.firstEstimate", "economy.fourthQuarterGrowthFirstEstimate", "%");
+    }
+
+    private void BindQuarterlySaving()
+    {
+        Map("HouseholdEconomyFourthQuarterSavingFacts.saving", "householdEconomy.fourthQuarterSavingSaving", "%");
+        Map("HouseholdEconomyFourthQuarterSavingFacts.debt", "householdEconomy.fourthQuarterSavingDebt", "%");
+    }
+
+    private void BindIndustryCapacity()
+    {
+        Map("BusinessFourthQuarterCapacityFacts.actual", "business.fourthQuarterCapacityActual", "%");
+        Map("BusinessFourthQuarterCapacityFacts.adjusted", "business.fourthQuarterCapacityAdjusted", "%");
+    }
+
+    private void BindQuarterlyPermits()
+    {
+        Map("HousingFourthQuarterPermitsFacts.houses", "housing.fourthQuarterPermitsHouses", "m²");
+        Map("HousingFourthQuarterPermitsFacts.apartments", "housing.fourthQuarterPermitsApartments", "m²");
+    }
+
+    private void BindQuarterlyPurchases()
+    {
+        Map("PropertyMarketFourthQuarterPurchasesFacts.rental", "propertyMarket.fourthQuarterPurchasesRental", "purchases");
+        Map("PropertyMarketFourthQuarterPurchasesFacts.industrial", "propertyMarket.fourthQuarterPurchasesIndustrial", "purchases");
+    }
+
+    private void BindQuarterlyVacancies()
+    {
+        Map("WorkSecondQuarterVacanciesFacts.total", "work.secondQuarterVacanciesTotal", "jobs");
+        Map("WorkSecondQuarterVacanciesFacts.advertised", "work.secondQuarterVacanciesAdvertised", "jobs");
+        Map("WorkSecondQuarterVacanciesFacts.unadvertised", "work.secondQuarterVacanciesUnadvertised", "jobs");
+        Map("WorkSecondQuarterVacanciesFacts.margin", "work.secondQuarterVacanciesMargin", "jobs");
+    }
+
+    private void BindQuarterlyGas()
+    {
+        Map("EnergyFourthQuarterGasFacts.imports", "energy.fourthQuarterGasImports", "million m³");
+        Map("EnergyFourthQuarterGasFacts.deliveries", "energy.fourthQuarterGasDeliveries", "million m³");
+    }
+
+    private void BindQuarterlyMarkets()
+    {
+        Map("FinanceFourthQuarterFundsFacts.total", "finance.fourthQuarterFundsTotal", "funds");
+        Map("FinanceFourthQuarterFundsFacts.equity", "finance.fourthQuarterFundsEquity", "funds");
+        Map("FinanceFourthQuarterFundsFacts.fixedIncome", "finance.fourthQuarterFundsFixedIncome", "funds");
+
+        Map("FinanceFourthQuarterExternalBalanceFacts.current", "finance.fourthQuarterExternalBalanceCurrent", "billion SEK");
+        Map("FinanceFourthQuarterExternalBalanceFacts.goods", "finance.fourthQuarterExternalBalanceGoods", "billion SEK");
+        Map("FinanceFourthQuarterExternalBalanceFacts.services", "finance.fourthQuarterExternalBalanceServices", "billion SEK");
+
+        Map("FinanceFourthQuarterLoanQualityFacts.households", "finance.fourthQuarterLoanQualityHouseholds", "%");
+        Map("FinanceFourthQuarterLoanQualityFacts.companies", "finance.fourthQuarterLoanQualityCompanies", "%");
+    }
+
+    private void BindQuarterlyAccounts()
+    {
+        Map("GovernmentAccountsFourthQuarterDebtFacts.total", "governmentAccounts.fourthQuarterDebtTotal", "million SEK");
+        Map("GovernmentAccountsFourthQuarterDebtFacts.loans", "governmentAccounts.fourthQuarterDebtLoans", "million SEK");
+
+        Map("GovernmentAccountsFourthQuarterBudgetFacts.revenue", "governmentAccounts.fourthQuarterBudgetRevenue", "million SEK");
+        Map("GovernmentAccountsFourthQuarterBudgetFacts.spending", "governmentAccounts.fourthQuarterBudgetSpending", "million SEK");
+        Map("GovernmentAccountsFourthQuarterBudgetFacts.balance", "governmentAccounts.fourthQuarterBudgetBalance", "million SEK");
     }
 
     private void BindEcosystems()

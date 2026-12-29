@@ -300,6 +300,10 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["method"] = (
             "Published monthly observations. Each series follows one calendar month across years."
         )
+    elif plan.get("period") == "quarterly":
+        source["method"] = (
+            "Published quarterly observations. Each series follows one calendar quarter across years."
+        )
     elif plan.get("period") or time_axis == "Läsår":
         periods = ", ".join(cats[time_axis]["label"].values())
         source["notes"].append("Published periods by ending year: " + periods + ".")
@@ -343,28 +347,34 @@ def time_dimension(key, plan, ids):
 
 
 def time_columns(key, plan, axis, codes, categories):
-    """Keep the original cell offsets when comparing a month across years."""
+    """Keep the original cell offsets when comparing a month or quarter across years."""
     provider = plan["provider"]
     period = plan.get("period")
-    if period != "monthly":
+    if period not in ("monthly", "quarterly"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
             len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
         )
         return {None: list(enumerate(years))}
 
-    require(provider == "SCB" and axis == "Tid" and "Month" not in categories, key)
-    months = defaultdict(list)
+    quarterly = period == "quarterly"
+    dimension = "Quarter" if quarterly else "Month"
+    pattern = r"([0-9]{4})[Kk]([1-4])" if quarterly else r"([0-9]{4})M(0[1-9]|1[0-2])"
+    require(provider == "SCB" and axis == "Tid" and dimension not in categories, key)
+    columns = defaultdict(list)
+    require(
+        len({code.upper() for code in codes}) == len(codes), key + " duplicate period"
+    )
     for offset, code in enumerate(codes):
+        match = re.fullmatch(pattern, code)
         require(
-            re.fullmatch(r"[0-9]{4}M(0[1-9]|1[0-2])", code)
-            and categories[axis]["label"][code] == code,
-            key + " invalid monthly period",
+            match and categories[axis]["label"][code] == code,
+            key + f" invalid {period} period",
         )
-        year = int(code[:4])
+        year = int(match[1])
         require(1749 <= year <= 2100, key)
-        months[code[-2:]].append((offset, year))
-    return months
+        columns[match[2]].append((offset, year))
+    return columns
 
 
 def published_points(values, flags, start, stride, columns):
@@ -442,15 +452,18 @@ def jsonstat(key, plan, raw, source):
             ]
         )
 
-        for month, columns in periods.items():
+        quarterly = plan.get("period") == "quarterly"
+        dimension, prefix = ("Quarter", "Q") if quarterly else ("Month", "M")
+        for slot, columns in periods.items():
             points = published_points(vals, flags, start, strides[time_axis], columns)
             if not any(point["value"] is not None for point in points):
                 continue
-            extra = [dict(dimension="Month", code=month, label=month)] if month else []
+            label = f"Q{slot}" if quarterly else slot
+            extra = [dict(dimension=dimension, code=slot, label=label)] if slot else []
             yield dict(
-                id=f"{series_id}:M{month}" if month else series_id,
+                id=f"{series_id}:{prefix}{slot}" if slot else series_id,
                 axes=axes + extra,
-                label=" · ".join(labels + ([month] if month else [])),
+                label=" · ".join(labels + ([label] if slot else [])),
                 unit=unit_for(key, dims, cats, plan),
                 points=points,
             )
@@ -575,7 +588,7 @@ def verify_attribution(key, plan, source, record):
 
     require(
         any(
-            s.rstrip("/") == prefix + licence[:-1]
+            s.removesuffix("/deed.sv").rstrip("/") == prefix + licence[:-1]
             for prefix in (
                 "https://creativecommons.org/",
                 "http://creativecommons.org/",

@@ -18,6 +18,10 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    VGR="raw.githubusercontent.com",
+    RegionSkane="geodata.skane.se",
+    Vakin="opendata.umea.se",
+    Malmo="opendata-api.malmo.se",
     KSamsok="kulturarvsdata.se",
     EHealth="ngs.ehalsomyndigheten.se",
     Swedac="api2.swedac.se",
@@ -70,7 +74,22 @@ HOSTS = dict(
 
 
 class FixedHost(request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Malmö signs a temporary download URL for this single GeoJSON resource.
+        target = parse.urlsplit(newurl)
+        resource = "cffa4c12-4fda-4b63-babc-5892d3c57b9b"
+        if (
+            parse.urlsplit(req.full_url).netloc == HOSTS["Malmo"]
+            and req.full_url.endswith(
+                f"/resource/{resource}/download/malmolinjer.geojson"
+            )
+            and target.scheme == "https"
+            and target.netloc
+            == "83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com"
+            and target.path
+            == f"/ckan-city-of-malmo-prod/resources/{resource}/malmolinjer.geojson"
+        ):
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
         return None
 
 

@@ -1,0 +1,20 @@
+# Keep the institution, sex and survey year identical for each pair.
+query SurveyPrecision {
+  discover(search: "förtroende", topic: "publicSafety") {
+    edges { node { path concept { key } description } }
+  }
+  sweden {
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { publicSafety: { justiceConfidence: { institution: "Police", sex: "All" } } }
+        { publicSafety: { justiceConfidenceMargins: { institution: "Police", sex: "All" } } }
+        { publicSafety: { justiceConfidence: { institution: "Justice system", sex: "All" } } }
+        { publicSafety: { justiceConfidenceMargins: { institution: "Justice system", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

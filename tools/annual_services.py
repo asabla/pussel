@@ -112,6 +112,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "Vakin": annual_regions.waste_services,
     "VGR": annual_regions.county_bounds,
     "RegionSkane": annual_regions.population_projection,
     "HydroObs": annual_flow.discharge,

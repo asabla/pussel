@@ -1,0 +1,26 @@
+# Keep raw and seasonally adjusted capacity utilisation separate.
+query IndustryAndConstruction {
+  discover(search: "kapacitetsutnyttjande", topic: "business") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      fourthQuarterCapacity(year: 2025) {
+        actual { value unit source { publisher portalUri } }
+        adjusted { value unit }
+      }
+    }
+    housing {
+      fourthQuarterPermits(year: 2025) {
+        houses { value unit }
+        apartments { value unit }
+      }
+    }
+    energy {
+      fourthQuarterGas(year: 2025) {
+        imports { value unit source { publisher portalUri } }
+        deliveries { value unit }
+      }
+    }
+  }
+}

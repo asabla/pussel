@@ -83,3 +83,23 @@ def population_projection(raw, layout):
             ("Sex", sex, layout["sexes"][sex]),
         )
         yield axes, "persons", layout["baseYear"], float(total), None
+
+
+def waste_services(raw, layout):
+    """Keep local collection weights separate from percentages and missing cells."""
+    rows = csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";")
+    if next(rows) != layout["columns"]:
+        raise ValueError("Unexpected waste columns")
+    for row in rows:
+        if len(row) != len(layout["columns"]) or row[0] not in layout["areas"]:
+            raise ValueError("Unexpected waste reporting area or row")
+        area, year, *categories, amount = row
+        indicator = layout["indicators"]["".join(categories)]
+        if amount == "":
+            continue
+        value = Decimal(amount)
+        unit = layout["unit"]
+        if not value.is_finite() or value < 0 or (unit == "percent" and value > 100):
+            raise ValueError("Invalid waste statistic")
+        axes = (("Area", area, area), ("Indicator", indicator, indicator))
+        yield axes, unit, int(year), float(value), None

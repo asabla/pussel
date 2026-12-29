@@ -20,6 +20,20 @@ def run(query):
 
 
 cases = {
+    "environment.umeaCollection": "bulky hazardous foodAndResidual",
+    "transport.malmoNetwork": "city regional",
+    "economy.fourthQuarterGrowth": "annual quarterly firstEstimate",
+    "householdEconomy.fourthQuarterSaving": "saving debt",
+    "business.fourthQuarterCapacity": "actual adjusted",
+    "housing.fourthQuarterPermits": "houses apartments",
+    "propertyMarket.fourthQuarterPurchases": "rental industrial",
+    "work.secondQuarterVacancies": "total advertised unadvertised margin",
+    "energy.fourthQuarterGas": "imports deliveries",
+    "finance.fourthQuarterFunds": "total equity fixedIncome",
+    "finance.fourthQuarterExternalBalance": "current goods services",
+    "finance.fourthQuarterLoanQuality": "households companies",
+    "governmentAccounts.fourthQuarterDebt": "total loans",
+    "governmentAccounts.fourthQuarterBudget": "revenue spending balance",
     "landUse.countyFrame": "west east south north",
     "demography.skaneOutlook": "womenBase womenProjected menBase menProjected",
     "demography.januaryPopulation": "births deaths",

@@ -7,7 +7,7 @@ import annual
 import annual_weather
 
 
-def monthly_table(periods, values):
+def calendar_table(periods, values, period="monthly"):
     def dimension(codes):
         return {
             "category": {
@@ -21,7 +21,7 @@ def monthly_table(periods, values):
     plan = {
         "provider": "SCB",
         "publisher": "Example",
-        "period": "monthly",
+        "period": period,
         "dimensions": list(dimensions),
         "measureUnits": {"A": "cars", "B": "cars"},
     }
@@ -38,9 +38,40 @@ def monthly_table(periods, values):
     return list(annual.jsonstat("cars", plan, json.dumps(table), {}))
 
 
+class CalendarQuarters(unittest.TestCase):
+    def test_quarter_follows_source_offsets_across_years(self):
+        rows = calendar_table(
+            ["2025K1", "2024K1", "2024k4", "2026K1"],
+            {"0": 0, "4": 12, "6": 50},
+            "quarterly",
+        )
+        first, fourth = sorted(rows, key=lambda row: row["id"])
+        self.assertEqual(first["id"], "cars:A:Q1")
+        self.assertEqual(
+            first["axes"][-1], dict(dimension="Quarter", code="1", label="Q1")
+        )
+        self.assertEqual(
+            first["points"],
+            [
+                dict(year=2024, value=None, flag=".."),
+                dict(year=2025, value=0, flag=None),
+            ],
+        )
+        self.assertEqual(fourth["points"], [dict(year=2024, value=12, flag=None)])
+
+    def test_case_variants_cannot_double_count_a_quarter(self):
+        with self.assertRaisesRegex(ValueError, "duplicate period"):
+            calendar_table(["2024k1", "2024K1"], [1, 2, 3, 4], "quarterly")
+
+    def test_rejects_mixed_calendars_and_invalid_quarters(self):
+        for code in ("2024K0", "2024K5", "2025", "2025M02", "2025K01"):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                calendar_table([code], [1, 2], "quarterly")
+
+
 class CalendarMonths(unittest.TestCase):
     def test_calendar_month_keeps_sparse_offsets_and_flagged_gaps(self):
-        rows = monthly_table(
+        rows = calendar_table(
             ["2025M02", "2024M02", "2025M01", "2026M02"],
             {"0": 0, "1": 6, "3": 2, "4": 12, "6": 50},
         )
@@ -63,11 +94,11 @@ class CalendarMonths(unittest.TestCase):
     def test_month_codes_must_identify_a_single_calendar_month(self):
         for code in ("2024M00", "2024M13", "2025", "2025M2", "2025Q02"):
             with self.subTest(code=code), self.assertRaises(ValueError):
-                monthly_table([code], [1, 2])
+                calendar_table([code], [1, 2])
 
     def test_duplicate_periods_cannot_merge_two_cells(self):
         with self.assertRaises(ValueError):
-            monthly_table(["2024M03", "2024M03"], [1, 2, 3, 4])
+            calendar_table(["2024M03", "2024M03"], [1, 2, 3, 4])
 
 
 SNOW = """Stationsnamn;Stationsnummer

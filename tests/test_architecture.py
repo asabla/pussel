@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import release
 import semantics
 
 root = Path(__file__).resolve().parents[1]
@@ -27,6 +28,12 @@ class Architecture(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "conflicts.*housing.rent"):
                 semantics.read_topics({"rent": "survey"}, {"housing.rent": "mean"})
 
+    def test_all_planned_providers_have_an_approved_download_host(self):
+        plans = json.loads((root / "tools/sources.json").read_text())
+        self.assertLessEqual(
+            {plan["provider"] for plan in plans.values()}, release.HOSTS.keys()
+        )
+
     def test_domain_files_do_not_name_inputs(self):
         names = [
             root / "tools" / f for f in ("concepts.txt", "headlines.txt", "named.json")
@@ -34,7 +41,7 @@ class Architecture(unittest.TestCase):
         for f in names:
             self.assertNotRegex(
                 f.read_text(),
-                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
+                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|Vakin-|Malmo-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
             )
         with gzip.open(root / "Data/semantics.json.gz") as f:
             metadata = json.load(f)
@@ -50,6 +57,26 @@ class Architecture(unittest.TestCase):
         self.assertSetEqual(
             {t["field"] for t in metadata["topics"]}, {c["owner"] for c in concepts}
         )
+
+        # A published margin must be selectable beside its estimate with the
+        # same categories. Some estimates have no published uncertainty.
+        for topic in metadata["topics"]:
+            self.assert_survey_pairs(topic["groups"], concepts)
+
+    def assert_survey_pairs(self, groups, concepts):
+        measures = {group["field"]: group for group in groups}
+        owners = {field: c["key"] for c in concepts for field in c["measures"]}
+        for name, margin in measures.items():
+            if not name.endswith("Margins"):
+                continue
+            field = name.removesuffix("Margins")
+            estimate = measures[field]
+            self.assertEqual(owners[name], owners[field])
+            self.assertEqual(margin["dimensions"], estimate["dimensions"])
+            choices = {tuple(row["values"]) for row in estimate["items"]}
+            for row in margin["items"]:
+                self.assertIn(tuple(row["values"]), choices, name)
+                self.assertEqual(row["unit"], "percentage points")
 
     def test_classified_inputs_have_one_group_and_a_licensed_portal_dataset(self):
         with gzip.open(root / "Data/national.json.gz") as f:
@@ -103,7 +130,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 6940)
+        self.assertEqual(len(linked), 7158)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much did the initial GDP estimate change? | [Compare quarterly growth estimates](#compare-quarterly-growth-estimates) |
+| How many job openings were unadvertised? | [Interpret a vacancy estimate](#interpret-a-vacancy-estimate) |
+| Where can I find margins for survey results? | [Match a margin to its survey](#match-a-margin-to-its-survey) |
 | How many people aged 90 or older might live in Skåne in 2035? | [Compare a projection with its baseline](#compare-a-projection-with-its-baseline) |
 | How precise is a survey result? | [Read a survey estimate](#read-a-survey-estimate) |
 | What share of government securities is green? | [Choose a denominator](#calculate-the-green-share-of-securities) |
@@ -75,6 +78,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare quarterly growth estimates
+
+1. Run [QuarterlyOutput](../../examples/QuarterlyOutput.graphql). Search for `BNP` to find measures under the output concept.
+2. Select `quarter: "Q4"` and `comparison: "Year on year"`. The first estimate put GDP growth in the fourth quarter of 2025 at 1.8%. The later national accounts put it at 2.3%, an upward difference of 0.5 percentage points.
+3. For growth from the preceding quarter, use the seasonally adjusted comparison. That figure was 1.0%. Keep this basis separate from the year-on-year change.
+
+To explore the same period, run [IndustryAndConstruction](../../examples/IndustryAndConstruction.graphql) for capacity use, building permits and natural gas. [FourthQuarterFinance](../../examples/FourthQuarterFinance.graphql) reports a current account surplus of 72.7 billion SEK and government net borrowing of 88,970 million SEK. These flows cover different sectors. The debt balance describes the end of the quarter.
+
+## Interpret a vacancy estimate
+
+Run [JobOpenings](../../examples/JobOpenings.graphql). In the second quarter of 2025, an estimated 33,700 of 147,500 job openings were unadvertised, about 22.8%. The published margin of 8,900 jobs applies to the total count. Use the margin for the selected category when reporting a subgroup.
+
+## Match a margin to its survey
+
+Run [SurveyPrecision](../../examples/SurveyPrecision.graphql). Select the same institution and sex in `justiceConfidence` and `justiceConfidenceMargins`. For 2025, about 62.04% reported confidence in the police. The published margin of 0.47 percentage points gives a range of about 61.57% to 62.51%. For 2024 the estimate exists but the margin is missing. Keep that cell blank.
+
+## Check the coverage of local services
+
+Use [LocalServices](../../examples/LocalServices.graphql) to inspect the areas in the waste collection data. In 2023, Umeå collected 159 kg per person of food and residual waste combined. The Malmö transport example counts mapped service directions in 2026. A bus route with two directions can contribute two records.
 
 ## Compare a projection with its baseline
 

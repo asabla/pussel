@@ -25,6 +25,8 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `economy.quarterlyGrowth`, `earlyOutputGrowth`, `quarterlyExpenditure`, `quarterlyCapitalFormation` | Select `quarter` from `Q1` through `Q4`. Each series returns the chosen quarter for each calendar year |
+| `publicSafety.justiceConfidenceMargins`, `elderCare.careExperienceMargins` | Survey year of the corresponding estimate. Match classifications in the measure without the `Margins` suffix |
 | `energy.monthlyGeneration`, `monthlyPowerUse`, `biddingZonePower` | Calendar year of the selected month. Zone consumption includes modelled values |
 | `transport.monthlyVehicleRegister`, `monthlyCarRegistrations` | Calendar year of the selected month. Registrations and deregistrations count flows |
 | `economy.monthlyConsumerPrices` | Month within the year. Annual change uses the same month a year earlier |
@@ -101,6 +103,17 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `economy.fourthQuarterGrowth` | `quarterlyGrowth`, `earlyOutputGrowth` | GDP growth by comparison basis and publication |
+| `householdEconomy.fourthQuarterSaving` | `quarterlyHouseholdRatios` | Net household saving rate and debt relative to income |
+| `work.secondQuarterVacancies` | `openingsBySector`, `openingsPerEmployment` | Job openings, count margin and advertised status |
+| `business.fourthQuarterCapacity` | `quarterlyCapacity`, `capacityConstraints` | Mining and manufacturing capacity use |
+| `housing.fourthQuarterPermits`, `propertyMarket.fourthQuarterPurchases` | `quarterlyPermitArea`, `rentalBuildingTransactions`, `industrialPropertyTransactions` | Permitted area and purchases by building type |
+| `energy.fourthQuarterGas` | `quarterlyGasFlows` | Imports and deliveries including LNG |
+| `finance.fourthQuarterFunds`, `finance.fourthQuarterLoanQuality` | `activeInvestmentFunds`, `loanPerformance` | Active funds and non-performing loan shares |
+| `finance.fourthQuarterExternalBalance` | `externalAccounts` | Current account, goods and services balances in billion SEK |
+| `governmentAccounts.fourthQuarterDebt`, `governmentAccounts.fourthQuarterBudget` | `quarterlyMaastrichtDebt`, `quarterlyPublicBalance` | Consolidated debt at quarter end and quarterly budget flows |
+| `environment.umeaCollection` | `localWasteWeights` | Kilograms collected per person by material in Umeå |
+| `transport.malmoNetwork` | `mappedTransitServices` | Mapped bus services by direction, 2026 snapshot |
 | `demography.skaneOutlook` | `regionalPopulationOutlook` | Skåne residents aged 90+ by sex, 2025 baseline and 2035 projection, both at year 2025 |
 | `landUse.countyFrame` | `countyMapBounds` | Skåne limits in decimal degrees, map year 2014 |
 | `demography.januaryPopulation` | `monthlyPopulationChanges` | Births and deaths under the disclosure rules introduced in 2025 |
@@ -302,7 +315,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 7,018 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 7,236 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

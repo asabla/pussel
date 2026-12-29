@@ -1,0 +1,31 @@
+# Net lending is a flow during the quarter. Debt is a balance at quarter end.
+query FourthQuarterFinance {
+  discover(search: "bytesbalans", topic: "finance") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      fourthQuarterExternalBalance(year: 2025) {
+        current { value unit source { publisher portalUri } }
+        goods { value }
+        services { value }
+      }
+      fourthQuarterFunds(year: 2025) {
+        total { value unit source { publisher portalUri } }
+        equity { value }
+        fixedIncome { value }
+      }
+    }
+    governmentAccounts {
+      fourthQuarterBudget(year: 2025) {
+        revenue { value unit }
+        spending { value unit }
+        balance { value unit }
+      }
+      fourthQuarterDebt(year: 2025) {
+        total { value unit }
+        loans { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# The margin applies to the total count across all sectors in the second quarter.
+query JobOpenings {
+  discover(search: "lediga jobb", topic: "work") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      secondQuarterVacancies(year: 2025) {
+        total { value unit source { publisher portalUri } }
+        margin { value unit }
+        advertised { value }
+        unadvertised { value }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: SECOND_QUARTER_VACANCIES_TOTAL }
+        { work: { openingsPerEmployment: { opening: "All", sector: "All", statistic: "Share", quarter: "Q2" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

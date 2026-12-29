@@ -420,6 +420,38 @@ def public_listings(key, raw, captured):
         yield reading(key, choices, captured, unit, count)
 
 
+def transit_services(key, raw, captured):
+    """A service identifier describes one mapped direction, not a departure."""
+    layer = json.loads(raw)
+    if layer["type"] != "FeatureCollection" or layer["boundary"] != "Malmö stad":
+        raise ValueError("Unexpected transit layer")
+    seen = set()
+    counts = Counter()
+    dates = set()
+    for feature in layer["features"]:
+        service = feature["properties"]
+        identity = service["service_id"]
+        if not identity or identity in seen or service["direction"] not in (0, 1):
+            raise ValueError("Invalid or duplicate directional service")
+        seen.add(identity)
+        dates.add(date.fromisoformat(service["date_processed"]))
+        counts[service["service_type"]] += 1
+    if len(dates) != 1:
+        raise ValueError("Expected one transit map date")
+    processed = dates.pop()
+    if processed > captured or processed.year != captured.year:
+        raise ValueError("Transit map outside the snapshot year")
+    for mode, count in sorted(counts.items()):
+        row = reading(
+            key,
+            dict(Area="Malmö", Service=mode),
+            captured,
+            "directional services",
+            count,
+        )
+        yield dict(row, snapshot=processed.isoformat())
+
+
 def snapshot(key, raw, source, captured):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
@@ -452,6 +484,7 @@ def snapshot(key, raw, source, captured):
         "MYH": public_listings,
         "Avropa": public_listings,
         "Skolverket": school_units,
+        "Malmo": transit_services,
         "Skjutsgruppen": rides,
         "Snusjakten": pouches,
         "CivicTech": recycling,

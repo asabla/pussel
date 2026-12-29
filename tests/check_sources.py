@@ -690,6 +690,19 @@ def medicine_cells(cache, key, raw):
             yield (kind, group), year, len(reports[kind, year, group])
 
 
+def waste_cells(layout, raw):
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    columns = layout["columns"]
+    for row in rows:
+        if value := row[columns[-1]]:
+            category = row[columns[2]] if len(columns) == 4 else ""
+            yield (
+                (row[columns[0]], layout["indicators"][category]),
+                int(row["År"]),
+                float(value),
+            )
+
+
 def boundary_cells(layout, raw):
     for feature in json.loads(raw)["features"]:
         county = feature["properties"]["name"]
@@ -732,6 +745,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "HydroObs": discharge_cells,
         "OceanObs": ocean_cells,
         "SMHI": weather_cells,
+        "Vakin": waste_cells,
         "VGR": boundary_cells,
         "RegionSkane": projection_cells,
         "SHARK": marine_cells,
@@ -1073,6 +1087,23 @@ def check_specifications(raw, series, captured):
     return len(series)
 
 
+def check_transit(raw, series, captured):
+    identifiers = defaultdict(set)
+    dates = set()
+    for feature in json.loads(raw)["features"]:
+        record = feature["properties"]
+        identifiers[record["service_type"]].add(record["service_id"])
+        dates.add(record["date_processed"])
+    for row in series:
+        area, mode = row["axes"]
+        assert area["code"] == "Malmö" and dates == {row["snapshot"]}
+        assert row["points"] == [
+            dict(year=int(captured[:4]), value=len(identifiers.pop(mode["code"])))
+        ]
+    assert not identifiers
+    return len(series)
+
+
 def check_register(raw, series, provider, captured):
     audits = {
         "KSamsok": check_collection,
@@ -1081,6 +1112,7 @@ def check_register(raw, series, provider, captured):
         "Avropa": check_agreements,
         "MYH": check_qualifications,
         "Skolverket": check_school_units,
+        "Malmo": check_transit,
     }
     if provider in audits:
         return audits[provider](raw, series, captured)
@@ -1253,10 +1285,11 @@ def check_table(source, raw, series, plan, migration):
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
-    monthly = plan.get("period") == "monthly"
+    subannual = plan.get("period") in ("monthly", "quarterly")
+    periods = {code.upper(): code for code in time_labels}
     years = (
         {}
-        if monthly
+        if subannual
         else {
             calendar_year(time, time_labels, code, source["provider"]): code
             for code in time_labels
@@ -1270,7 +1303,9 @@ def check_table(source, raw, series, plan, migration):
         for p in item["points"]:
             if "publication" in p:
                 continue
-            if monthly:
+            if plan.get("period") == "quarterly":
+                coords[time] = periods[f"{p['year']}K{coords['Quarter']}"]
+            elif plan.get("period") == "monthly":
                 coords[time] = f"{p['year']}M{coords['Month']}"
             else:
                 coords[time] = years[p["year"]]
@@ -1285,8 +1320,8 @@ def check_table(source, raw, series, plan, migration):
     ):
         code = coords[dims.index(time)]
         year = (
-            int(code.split("M")[0])
-            if monthly
+            int(code[:4])
+            if subannual
             else calendar_year(time, time_labels, code, source["provider"])
         )
         if not 1950 <= year <= 2025 or any(
