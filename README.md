@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **87 subjects**, **1,155,138 annual series** and **7,509,485 numeric observations** from 46 provider feeds. The searchable catalogue contains 27,085 records. Of those, 6,039 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **87 subjects**, **1,173,186 annual series** and **7,678,056 numeric observations** from 47 provider feeds. The searchable catalogue contains 27,085 records. Of those, 6,289 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare river discharge | [Find a flow station and check missing years](docs/how-to/analysis.md#compare-river-flow) |
+| Compare managers across sectors | [Check who counts in each percentage](docs/how-to/analysis.md#compare-management-shares) |
 | Count marine detections | [Follow a species from discovery to a time series](docs/how-to/analysis.md#count-harbour-porpoise-detections) |
 | Track batteries and electronic waste | [Compare sales and collections](docs/how-to/analysis.md#compare-sales-and-collections) |
 | Compare youth sports participation | [Count attendance by age and sport](docs/how-to/analysis.md#compare-sports-participation) |

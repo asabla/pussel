@@ -1,0 +1,24 @@
+# Aid follows the year of study. Grant and loan recipients can overlap.
+query StudyAbroad {
+  discover(search: "utlandsstudier") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      overseasStudy(year: 2025) {
+        recipients { value unit source { publisher licence } }
+        payments { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { studentFinance: { studyDestinations: { destination: "Germany", level: "All", studyType: "Exchange", sex: "All" } } }
+        { studentFinance: { studyDestinations: { destination: "France", level: "All", studyType: "Exchange", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

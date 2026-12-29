@@ -4,6 +4,12 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How did discharge change at two stations? | [Compare river flow](#compare-river-flow) |
+| How many cows did large dairy farms keep? | [Read a farm estimate](#read-a-farm-estimate) |
+| How did the share of women managers differ by sector? | [Compare management shares](#compare-management-shares) |
+| Where did students go on exchange? | [Compare destinations](#compare-exchange-destinations) |
+| Where were TBE infections acquired? | [Reconcile notifications](#reconcile-notification-totals) |
+| How did stroke care change? | [Track treatment indicators](#track-stroke-care) |
 | How often were porpoises detected? | [Count detections](#count-harbour-porpoise-detections) |
 | How much electrical waste was collected? | [Compare sales and collections](#compare-sales-and-collections) |
 | How were parliamentary seats awarded? | [Check election years](#check-election-years) |
@@ -59,6 +65,40 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare river flow
+
+Run [RiverFlow](../../examples/RiverFlow.graphql). Search for `vattenföring` and open `water.riverDischarge`. Choose a station and `Mean` to compare discharge in cubic metres per second.
+
+| Station | 2024 | 2025 |
+| --- | ---: | ---: |
+| Mörrum | 27.67 | 13.58 |
+| Niemisel | 55.84 | 38.04 |
+| Kukkolankoski Övre | 449.32 | No observation |
+
+The first two stations both recorded lower mean discharge in 2025. Leave the third station out of a year-on-year comparison. It lacks a complete set of approved readings for 2025. Stations may share a catchment, so adding their values can count the same water twice.
+
+## Read a farm estimate
+
+Run [DairyFarms](../../examples/DairyFarms.graphql). In 2017, Swedish dairy farms with at least EUR 500,000 in standard output averaged 170 dairy cows per farm. The reported margin was 27 cows. Keep this size class when comparing revenue and costs. Debt is a balance, so leave it out of annual expenditure.
+
+## Compare management shares
+
+Run [ManagementShares](../../examples/ManagementShares.graphql). Read the `womenShare` fields for 2025. Women held 66% of public management roles and 36% of private management roles, a difference of 30 percentage points. Use the published shares because the headcounts are rounded. The third series in the comparison covers professors and has its own denominator.
+
+If you narrow `publicManagers` to `Region`, read both published shares. In 2023, women and men accounted for 33% and 63% of senior officials and executives, and 61% and 36% of education managers. The source leaves these totals short of 100%. Pussel preserves both reported values.
+
+## Compare exchange destinations
+
+Run [StudyAbroad](../../examples/StudyAbroad.graphql). The 2025 data show 380 exchange students receiving the basic grant in Germany and 806 in France. Change `destination` to compare other countries. Use the total under `overseasStudy` for all study types. A student can appear under multiple destinations.
+
+## Reconcile notification totals
+
+Run [ReportedTbe](../../examples/ReportedTbe.graphql). In 2024, 372 notifications involved infections acquired in Sweden and 10 abroad. The remaining two had an unknown place of infection, bringing the total to 384. For the rate per 100,000 residents use `tbeByOrigin.rate`. The time axis follows the reporting year.
+
+## Track stroke care
+
+Run [StrokeCare](../../examples/StrokeCare.graphql). From 2024 to 2025, the share receiving stroke unit care rose from 94% to 96%. The share assessed for swallowing difficulties rose from 86% to 88%. Compare each indicator over time. One patient may receive both interventions.
 
 ## Count harbour porpoise detections
 

@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 350 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previously verified inputs with 250 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 897 | 721,307 | 4,744,461 |
-| Kolada, national indicators | 3,454 | 6,457 | 83,703 |
+| SCB PxWeb v2 | 923 | 729,714 | 4,815,983 |
+| Kolada, national indicators | 3,654 | 6,779 | 87,872 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,101 | 321,628 | 1,267,691 |
-| CSN, student finance | 110 | 61,930 | 807,066 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,117 | 322,010 | 1,271,968 |
+| CSN, student finance | 117 | 70,774 | 889,153 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature and precipitation | 56 | 98 | 5,294 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -50,13 +50,34 @@ The snapshot covers 1950–2026. The 28 December 2026 UTC release combines previ
 | E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
 | Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
-| **Total** | **6,101** | **1,155,138** | **7,509,485** |
+| SMHI HydroObs, daily discharge | 31 | 93 | 6,516 |
+| **Total** | **6,381** | **1,173,186** | **7,678,056** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,101 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,039 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,381 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,289 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## River discharge, farm accounts and participation
+
+The release adds 250 portal datasets across 25 subjects and 44 concepts. Their 280 inputs supply 100 measures, 18,048 series and 168,571 numeric values. The [analysis guide](../how-to/analysis.md#compare-river-flow) includes six example queries.
+
+| Feed | Portal datasets | Series | Numeric values | Licence |
+| --- | ---: | ---: | ---: | --- |
+| Statistics Sweden, including Swedish Board of Agriculture tables | 26 | 8,407 | 71,522 | CC0 |
+| CSN | 7 | 8,844 | 82,087 | CC0 |
+| Public Health Agency of Sweden | 16 | 382 | 4,277 | CC0 |
+| Kolada | 200 | 322 | 4,169 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| SMHI HydroObs | 1 | 93 | 6,516 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Water.** The [SMHI discharge catalogue](https://opendata-download-hydroobs.smhi.se/api/version/latest/parameter/1.json) links to 31 selected long-running station archives. The stations share one catalogue record. Pussel calculates annual statistics from the corrected daily series for 1950–2025. A station year qualifies only with a unique, approved reading (quality code `G`) for every calendar day, including 29 February. The extremes describe daily means. Signed flows retain the reported direction.
+
+**Farm accounts and trade.** The Board of Agriculture reports estimates and margins per farm within each production and size class. Classes based on hours, European size units and standard output have different definitions. Valuation changed in 2014. The trade tables use separate commodity lists for 1958–1994 and 1996–2007.
+
+**Education and health.** CSN records student finance abroad by study year and domestic aid by payment year. Exchange and destination counts cover basic grant recipients. Notification rates use residents as the denominator, even when infection occurred abroad. Clinical indicators have different eligible patient groups.
+
+**Work, leadership and public accounts.** Sex shares in management use the selected role and sector. The figures for people holding office can differ from counts of positions. Kolada supplies published national aggregates. The historical passenger car series use an earlier calculation model through 2024. Keep them separate from the replacement series.
 
 ## Marine monitoring, product flows and public services
 
-This update links 350 additional portal datasets to 104 measures across 41 canonical concepts and 17 subjects. It adds 15,519 series and 95,950 numeric observations. The [examples](../how-to/analysis.md#count-harbour-porpoise-detections) show how to query the figures and inspect missing years.
+The preceding release linked 350 additional portal datasets to 104 measures across 41 canonical concepts and 17 subjects. It added 15,519 series and 95,950 numeric observations. The [examples](../how-to/analysis.md#count-harbour-porpoise-detections) show how to query the figures and inspect missing years.
 
 | Feed | Datasets | Series | Numeric values | Licence |
 | --- | ---: | ---: | ---: | --- |

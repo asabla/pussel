@@ -1,0 +1,19 @@
+# Keep the size class fixed. The margin is in cows per farm.
+query DairyFarms {
+  discover(search: "mjölkkor") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    agriculture {
+      dairyHerd(year: 2017) {
+        cows { value unit source { publisher licence } }
+        margin { value unit }
+      }
+      dairyFinances(year: 2017) {
+        revenue { value unit }
+        costs { value unit }
+        debt { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# The total includes cases where the place of infection is unknown.
+query ReportedTbe {
+  discover(search: "smittland") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    health {
+      tbeByOrigin(year: 2025) {
+        cases { value unit source { publisher licence } }
+        domestic { value unit }
+        rate { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { health: { infectionOrigins: { disease: "Tick-borne encephalitis", place: "Sweden", statistic: "Reported cases", sex: "All" } } }
+        { health: { infectionOrigins: { disease: "Tick-borne encephalitis", place: "Abroad", statistic: "Reported cases", sex: "All" } } }
+        { health: { infectionOrigins: { disease: "Tick-borne encephalitis", place: "Unknown", statistic: "Reported cases", sex: "All" } } }
+        { named: TBE_BY_ORIGIN_CASES }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+query StrokeCare {
+  discover(search: "strokeenhet") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    hospitalCare {
+      strokeInterventions(year: 2025) {
+        unit { value unit source { publisher licence } }
+        swallowing { value unit }
+      }
+    }
+    compare(
+      fromYear: 2020
+      toYear: 2025
+      series: [
+        { named: STROKE_INTERVENTIONS_UNIT }
+        { named: STROKE_INTERVENTIONS_SWALLOWING }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -9,6 +9,7 @@ from urllib.parse import quote
 import annual_activity
 import annual_connectivity
 import annual_counts
+import annual_flow
 import annual_land
 import annual_libraries
 import annual_marine
@@ -89,6 +90,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "HydroObs",
     "SHARK",
     "MYH",
     "MPA",
@@ -104,6 +106,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "HydroObs": annual_flow.discharge,
     "SHARK": annual_marine.monitoring,
     "CivicTech": annual_activity.staffing,
     "SwedishPolls": annual_counts.party_support,

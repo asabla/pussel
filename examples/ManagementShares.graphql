@@ -1,0 +1,30 @@
+query ManagementShares {
+  discover(search: "chefer") {
+    edges { node { path concept { key owner { field } } } }
+  }
+  sweden {
+    leadership {
+      privateManagement(year: 2025) {
+        women { value unit }
+        men { value unit }
+        womenShare { value unit }
+      }
+      publicManagement(year: 2025) {
+        women { value unit }
+        men { value unit }
+        womenShare { value unit }
+      }
+    }
+    compare(
+      fromYear: 2017
+      toYear: 2025
+      series: [
+        { named: PRIVATE_MANAGEMENT_WOMEN_SHARE }
+        { named: PUBLIC_MANAGEMENT_WOMEN_SHARE }
+        { named: PROFESSORSHIPS_WOMEN_SHARE }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

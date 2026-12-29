@@ -14,6 +14,7 @@ from urllib.parse import quote
 import annual_activity
 import annual_connectivity
 import annual_csv
+import annual_flow
 import annual_land
 import annual_libraries
 import annual_marine
@@ -95,6 +96,11 @@ def observation_years(provider, axis, codes, categories, period=None):
             "Unexpected debt reference date",
         )
         return [day.year for day in dates]
+
+    if provider == "CSN" and axis == "Studieår":
+        # Study abroad is dated by attendance. Do not substitute a payment year.
+        labels = categories[axis]["label"]
+        require(all(labels[code] == code for code in codes), "Unexpected study year")
 
     if provider == "CSN" and axis == "Läsår":
         # The codes are ordinal and some academic years are absent.
@@ -322,7 +328,8 @@ def time_dimension(key, plan, ids):
     if year_axis := plan.get("yearAxis"):
         require(
             provider == "CSN"
-            and year_axis in ("År", "Inbetalningsår", "Betalningsår", "Läsår"),
+            and year_axis
+            in ("År", "Inbetalningsår", "Betalningsår", "Läsår", "Studieår"),
             key + " unexpected annual period",
         )
         return year_axis
@@ -589,6 +596,13 @@ def verify_layout(key, plan, source, records):
                     source["url"], linked, record["title"]
                 ),
                 key + " unlinked accreditation area",
+            )
+        elif plan["provider"] == "HydroObs":
+            require(
+                annual_flow.archive_link(
+                    plan["layout"]["station"], source["url"], linked
+                ),
+                key + " unlinked discharge archive",
             )
         elif plan["provider"] == "SHARK":
             require(

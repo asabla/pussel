@@ -1,0 +1,26 @@
+# A flow station can be downstream of another. Compare trends without adding flows.
+query RiverFlow {
+  discover(search: "vattenföring") {
+    edges { node { path description concept { key owner { field } } } }
+  }
+  sweden {
+    water {
+      morrumFlow(year: 2025) {
+        mean { value unit source { publisher licence portalUri } }
+        low { value unit }
+        high { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { water: { riverDischarge: { station: "Mörrum", statistic: "Mean" } } }
+        { water: { riverDischarge: { station: "Niemisel", statistic: "Mean" } } }
+        { water: { riverDischarge: { station: "Kukkolankoski Övre", statistic: "Mean" } } }
+      ]
+    ) {
+      rows { year readings { value status } }
+    }
+  }
+}

@@ -72,6 +72,14 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unrecognised polling archive"):
             annual.verify_layout("polls", plan, source, {uri: record})
 
+    def test_overseas_study_year_must_match_the_published_label(self):
+        periods = {"Studieår": {"label": {"2024": "2024", "2025": "2024"}}}
+        self.assertEqual(
+            [2024], annual.observation_years("CSN", "Studieår", ["2024"], periods)
+        )
+        with self.assertRaisesRegex(ValueError, "Unexpected study year"):
+            annual.observation_years("CSN", "Studieår", ["2025"], periods)
+
     def test_student_debt_uses_january_labels_instead_of_position_codes(self):
         axis = "Skuldberäkningsdatum"
         labels = {"1": "2010-01-01", "2": "2011-01-01"}

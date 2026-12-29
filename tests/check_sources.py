@@ -192,6 +192,26 @@ def research_cells(layout, raw):
             )
 
 
+def discharge_cells(layout, raw):
+    by_year = defaultdict(dict)
+    rows = raw.decode("utf-8-sig").splitlines()
+    for row in rows[7:]:
+        if not row:
+            continue
+        day, amount, quality, *_ = row.split(";")
+        if quality == "G":
+            by_year[int(day[:4])][day] = Decimal(amount)
+
+    for year, calendar in by_year.items():
+        if len(calendar) != 337 + monthrange(year, 2)[1]:
+            continue
+        station = layout["station"]
+        daily = calendar.values()
+        yield (station, "min"), year, float(min(daily))
+        yield (station, "max"), year, float(max(daily))
+        yield (station, "mean"), year, float(sum(daily) / len(daily))
+
+
 def marine_cells(layout, raw):
     with ZipFile(io.BytesIO(raw)) as archive:
 
@@ -641,6 +661,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Vardbetyg": patient_cells,
         "Barnsakert": seat_cells,
         "Nobel": prize_cells,
+        "HydroObs": discharge_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
         "SVA": examination_counts,
@@ -1149,6 +1170,7 @@ def check_table(source, raw, series, plan, migration):
             "Tid",
             "time",
             "Kalenderår",
+            "Studieår",
             "Läsår",
             "Period",
             "Skuldberäkningsdatum",
