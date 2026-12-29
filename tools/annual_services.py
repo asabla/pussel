@@ -22,6 +22,7 @@ import annual_public
 import annual_regions
 import annual_weather
 import groundwater
+import lake_fish
 
 
 def kolada(raw, spec):
@@ -94,6 +95,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "FoodAgency",
     "Landskrona",
     "Helsingborg",
     "OpenKnowledge",
@@ -168,6 +170,8 @@ def project(key, plan, raw, source, cache=None):
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]
         cells = reader(cache, key, spec)
+    elif provider == "HaV" and spec.get("survey") == "lakeFish":
+        cells = lake_fish.assessments(raw, spec)
     elif provider == "HaV" and "heading" in spec:
         cells = groundwater.observations(annual_public.sheet(raw, 1), spec)
     elif provider == "MPA":

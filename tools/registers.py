@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 import annual_registers
 import catalogue_counts
+import food
 import work_registers
 
 RIDE_COLUMNS = [
@@ -456,6 +457,12 @@ def transit_services(key, raw, captured):
 def snapshot(key, raw, source, captured, layout=None):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
+    if source["provider"] == "FoodAgency":
+        source["licence"] = "CC BY 4.0"
+        return (
+            reading(key, dict(Food=name, Nutrient=nutrient), captured, unit, value)
+            for name, nutrient, unit, value in food.observations(raw, layout)
+        )
     if key == "Boverket-winter":
         source["licence"] = "CC BY 4.0"
         return design_temperatures(key, raw, captured)

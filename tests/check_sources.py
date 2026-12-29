@@ -4,6 +4,7 @@ Run with an import directory created by tools/release.py. Independent traversal
 uses flat cell order instead of the release builder's category strides.
 """
 
+import argparse
 import csv
 import gzip
 import hashlib
@@ -21,6 +22,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import annual_public
+import packages
 
 
 def examination_counts(layout, raw):
@@ -644,6 +646,22 @@ def check_precipitation(raw, series):
     return len(station["points"])
 
 
+def lake_status_cells(raw):
+    rows = dict(annual_public.sheet(raw, 1))
+    grades = dict(H="High", G="Good", M="Moderate", O="Poor", D="Bad")
+    for start in (7, 27, 47):
+        index = rows[start - 2]["D"].split("-")[0]
+        for col, year in rows[start - 1].items():
+            if not year.isdigit():
+                continue
+            values = [rows[n].get(col, "").upper() for n in range(start, start + 15)]
+            assessed = sum(bool(v) for v in values)
+            if assessed:
+                yield (index, "Assessed"), int(year), assessed
+                for code, label in grades.items():
+                    yield (index, label), int(year), values.count(code)
+
+
 def groundwater_cells(raw):
     rows = dict(annual_public.sheet(raw, 1))
     for column, label in rows[4].items():
@@ -960,20 +978,18 @@ def service_cells(plan, raw, source, cache, overrides):
         "RegionSkane": projection_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
+        "Kolada": kolada_cells,
+        "PTS": broadband_cells,
+        "PRO": senior_survey_cells,
+        "FK": insurance_cells,
         "SVA": examination_counts,
     }
     if plan["provider"] == "MPA":
         yield from medicine_cells(cache, key, raw)
     elif plan["provider"] in counts:
         yield from counts[plan["provider"]](layout, raw)
-    elif plan["provider"] == "Kolada":
-        yield from kolada_cells(layout, raw)
-    elif plan["provider"] == "PTS":
-        yield from broadband_cells(layout, raw)
-    elif plan["provider"] == "PRO":
-        yield from senior_survey_cells(layout, raw)
-    elif plan["provider"] == "FK":
-        yield from insurance_cells(layout, raw)
+    elif plan["provider"] == "HaV" and layout.get("survey") == "lakeFish":
+        yield from lake_status_cells(raw)
     elif plan["provider"] == "HaV" and "heading" in layout:
         yield from groundwater_cells(raw)
     elif plan["provider"] in ("HaV", "Boverket"):
@@ -1338,6 +1354,33 @@ def check_recycling(raw, series, captured):
     return 1
 
 
+def check_food(raw, series, captured):
+    codes = set(
+        "PROT FAT CHO FIBT NACL WATER SUGAD SUGFR FAPU FE CA K MG NA ZN P VITC VITE VITB6 VITB12 VITD FOL SE ID ENERC".split()
+    )
+    expected = {}
+    for entry in json.loads(raw):
+        for row in entry["nutrients"]:
+            if (
+                row["euroFIRkod"] in codes
+                and row["enhet"] != "kJ"
+                and row.get("matrisenhet") == "100 g ätlig del"
+                and row.get("vardetypkod") in {"LZ", "BE", "AV", "MN", "W", "MD"}
+                and row.get("varde") is not None
+            ):
+                expected[entry["food"]["namn"], row["namn"]] = (
+                    row["enhet"],
+                    row["varde"],
+                )
+    for item in series:
+        pair = tuple(axis["label"] for axis in item["axes"])
+        unit, value = expected.pop(pair)
+        assert item["unit"] == unit
+        assert item["points"] == [dict(year=int(captured[:4]), value=value)]
+    assert not expected
+    return len(series)
+
+
 def check_register(raw, series, plan, captured):
     if plan["provider"] == "Arbetsformedlingen":
         return check_work_register(raw, series, plan["layout"], captured)
@@ -1353,6 +1396,7 @@ def check_register(raw, series, plan, captured):
         "Avropa": check_agreements,
         "MYH": check_qualifications,
         "Skolverket": check_school_units,
+        "FoodAgency": check_food,
         "CivicTech": check_recycling,
         "Malmo": check_transit,
     }
@@ -1596,16 +1640,49 @@ def check_occupation_alignment(root, cache):
             assert title not in pay.values()
 
 
-def main():
-    cache = Path(sys.argv[1])
-    root = Path(__file__).resolve().parents[1]
-    with gzip.open(root / "Data" / "national.json.gz") as f:
-        data = json.load(f)
-    assert (
-        hashlib.sha256((cache / "all.rdf").read_bytes()).hexdigest() == data["sha256"]
-    )
-    plans = json.loads((root / "tools" / "sources.json").read_text())
+def read_additions(path, previous, plans):
+    # Skip historical rows in a streaming pass. A missing input must fail
+    # reconciliation even when the candidate contains no rows for it.
+    rows = packages.read_panel(path)
+    header = next(rows)
+    assert all(plans.get(key) == plan for key, plan in previous.items())
+    assert {source["id"] for source in header["sources"]} == plans.keys()
+    keys = plans.keys() - previous.keys()
+    assert keys
+    sources = [s for s in header["sources"] if s["id"] in keys]
+    series = [row for row in rows if row["sourceId"] in keys]
+    assert {row["sourceId"] for row in series} == keys
+    return dict(retrieved=header["retrieved"], sources=sources, series=series)
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument(
+        "--since",
+        type=Path,
+        help="Reconcile independent additions since this previous sources.json",
+    )
+    args = parser.parse_args()
+    cache = args.cache
+    root = Path(__file__).resolve().parents[1]
+    plans = json.loads((root / "tools" / "sources.json").read_text())
+    path = root / "Data" / "national.json.gz"
+    if args.since:
+        data = read_additions(path, json.loads(args.since.read_text()), plans)
+    else:
+        with gzip.open(path) as f:
+            data = json.load(f)
+        assert (
+            hashlib.sha256((cache / "all.rdf").read_bytes()).hexdigest()
+            == data["sha256"]
+        )
+        check_occupation_alignment(root, cache)
+
+    reconcile(data, plans, cache, additions_only=bool(args.since))
+
+
+def reconcile(data, plans, cache, *, additions_only):
     overrides = {
         (s["id"], p["year"]): (p["publication"], p["value"])
         for s in data["series"]
@@ -1615,8 +1692,7 @@ def main():
     by_source = defaultdict(list)
     for row in data["series"]:
         by_source[row["sourceId"]].append(row)
-    migration = migration_cells(by_source, overrides)
-    check_occupation_alignment(root, cache)
+    migration = {} if additions_only else migration_cells(by_source, overrides)
 
     checked = len(overrides)
     for source in data["sources"]:

@@ -13,6 +13,7 @@ from urllib import parse, request
 import annual
 import annual_medicines
 import annual_public
+import food
 import portal
 import registers
 
@@ -46,6 +47,7 @@ HOSTS = dict(
     MYH="qdb-external-api.myh.se",
     Avropa="www.avropa.se",
     MPA="docetp.mpa.se",
+    FoodAgency="dataportal.livsmedelsverket.se",
     Skolverket="api.skolverket.se",
     Riksarkivet="filer.riksarkivet.se",
     JobTech="data.jobtechdev.se",
@@ -141,6 +143,11 @@ def download(cache, plans):
             return data
 
     (cache / "all.rdf").write_bytes(fetch("all.rdf", portal.URL, 192))
+    download_sources(cache, plans, fetch)
+    return datetime.now(timezone.utc).date()
+
+
+def download_sources(cache, plans, fetch):
     batches = {}
     for key, plan in plans.items():
         annual.require(Path(key).name == key, key)
@@ -178,6 +185,10 @@ def download(cache, plans):
                     fetch(key, endpoint, 128, provider)
                 )
             data = annual_medicines.index(cache, key)
+        elif provider == "FoodAgency":
+            data = food.collect(
+                plan["layout"], lambda endpoint: fetch(key, endpoint, 12, provider)
+            )
         elif provider == "Skolverket":
             data = registers.school_register(
                 url, lambda endpoint: fetch(key, endpoint, 12, provider)
@@ -205,7 +216,6 @@ def download(cache, plans):
                 plan.get("body"),
             )
         (cache / key).write_bytes(data)
-    return datetime.now(timezone.utc).date()
 
 
 def main():

@@ -20,6 +20,16 @@ def run(query):
 
 
 cases = {
+    "food.oatComposition": "protein fibre energy",
+    "water.lakeFish": "assessed high good",
+    "childhood.familiesWithChildren": "one two",
+    "leadership.agencyBoards": "members chairs",
+    "governmentAccounts.securityFunds": "inflows outflows balance",
+    "governmentAccounts.protectionBudget": "receipts spending",
+    "educationFinance.schoolBudget": "compulsory secondary",
+    "socialWork.treatmentCosts": "housing institution",
+    "regionalFinance.regionalMargins": "region group",
+    "publicOpinion.contactExperience": "phone email",
     "digital.workplaceAi": "small medium large",
     "digital.workplaceCloud": "small medium large",
     "education.gradeNineLanguages": "frenchGirls spanishGirls germanGirls",

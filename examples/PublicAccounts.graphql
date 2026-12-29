@@ -1,0 +1,24 @@
+query PublicAccounts {
+  discover(topic: "governmentAccounts", search: "trygghetsfonder") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    governmentAccounts {
+      securityFunds(year: 2024) {
+        inflows { value unit }
+        outflows { value unit }
+        balance { value unit }
+      }
+      protectionBudget(year: 2024) {
+        receipts { value unit }
+        spending { value unit }
+      }
+    }
+    regionalFinance {
+      regionalMargins(year: 2024) {
+        region { value unit source { publisher } }
+        group { value unit }
+      }
+    }
+  }
+}

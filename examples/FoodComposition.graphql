@@ -1,0 +1,24 @@
+query FoodComposition {
+  discover(topic: "food", search: "näringsvärde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    food {
+      oatComposition(year: 2026) {
+        energy { value unit }
+        protein { value unit source { publisher licence } }
+        fibre { value unit }
+      }
+      nutrientContent {
+        classifications(dimension: "Food", search: "oat") {
+          edges { node { value } }
+        }
+      }
+    }
+    findSeries(selection: {
+      food: { nutrientContent: { food: "Wholegrain oat porridge", nutrient: "Protein" } }
+    }) {
+      edges { node { selector latest { year value unit } } }
+    }
+  }
+}

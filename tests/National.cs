@@ -38,11 +38,11 @@ public sealed partial class Pilot
         Assert.Equal(566, (int)c["serviceEndpoints"]!);
         Assert.Equal(8334, (int)c["serviceAccessUrls"]!);
         Assert.Equal(0, (int)c["missingDistributions"]!);
-        Assert.Equal(8021, (int)c["linkedRecords"]!);
-        Assert.Equal(1530684, (int)c["series"]!);
-        Assert.Equal(10602762, (int)c["observations"]!);
-        Assert.Equal(8172, c["sources"]!.AsArray().Count);
-        Assert.Equal(65, c["sources"]!.AsArray().Select(s => (string)s!["provider"]!).Distinct().Count());
+        Assert.Equal(8113, (int)c["linkedRecords"]!);
+        Assert.Equal(1537306, (int)c["series"]!);
+        Assert.Equal(10668088, (int)c["observations"]!);
+        Assert.Equal(8264, c["sources"]!.AsArray().Count);
+        Assert.Equal(66, c["sources"]!.AsArray().Select(s => (string)s!["provider"]!).Distinct().Count());
         Assert.Null(data["unknown"]);
         Assert.Equal("TAB1010", (string)data["portal"]!["edges"]![0]!["node"]!["sourceIds"]![0]!);
         Assert.Equal(1, (int)data["wind"]!["totalCount"]!);

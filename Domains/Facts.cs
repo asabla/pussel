@@ -640,6 +640,16 @@ public sealed partial class Discovery
         BindHistoricPriceLevels();
         BindCountyReadmissions();
         BindLocalAudit();
+        BindOatComposition();
+        BindLakeFish();
+        BindFamiliesWithChildren();
+        BindAgencyBoards();
+        BindSecurityFunds();
+        BindProtectionBudget();
+        BindSchoolBudget();
+        BindTreatmentCosts();
+        BindRegionalMargins();
+        BindContactExperience();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4477,6 +4487,69 @@ public sealed partial class Discovery
     private void BindLocalAudit()
     {
         Map("PublicAdministrationLocalAuditFacts.cost", "publicAdministration.localAuditCost", "per mille");
+    }
+
+    private void BindOatComposition()
+    {
+        Map("OatCompositionFacts.protein", "food.oatProtein", "g");
+        Map("OatCompositionFacts.fibre", "food.oatFibre", "g");
+        Map("OatCompositionFacts.energy", "food.oatEnergy", "kcal");
+    }
+
+    private void BindLakeFish()
+    {
+        Map("LakeFishFacts.assessed", "water.surveyedFishLakes", "lakes");
+        Map("LakeFishFacts.high", "water.highFishStatus", "lakes");
+        Map("LakeFishFacts.good", "water.goodFishStatus", "lakes");
+    }
+
+    private void BindFamiliesWithChildren()
+    {
+        Map("FamiliesWithChildrenFacts.one", "childhood.oneChildFamilies", "families");
+        Map("FamiliesWithChildrenFacts.two", "childhood.twoChildFamilies", "families");
+    }
+
+    private void BindAgencyBoards()
+    {
+        Map("AgencyBoardFacts.members", "leadership.womenAgencyMembers", "%");
+        Map("AgencyBoardFacts.chairs", "leadership.womenAgencyChairs", "%");
+    }
+
+    private void BindSecurityFunds()
+    {
+        Map("SecurityFundFacts.inflows", "governmentAccounts.securityFundInflows", "million SEK");
+        Map("SecurityFundFacts.outflows", "governmentAccounts.securityFundOutflows", "million SEK");
+        Map("SecurityFundFacts.balance", "governmentAccounts.securityFundBalance", "million SEK");
+    }
+
+    private void BindProtectionBudget()
+    {
+        Map("ProtectionBudgetFacts.receipts", "governmentAccounts.protectionReceipts", "million SEK");
+        Map("ProtectionBudgetFacts.spending", "governmentAccounts.protectionSpending", "million SEK");
+    }
+
+    private void BindSchoolBudget()
+    {
+        Map("SchoolBudgetFacts.compulsory", "educationFinance.compulsoryOperatingShare", "%");
+        Map("SchoolBudgetFacts.secondary", "educationFinance.secondaryOperatingShare", "%");
+    }
+
+    private void BindTreatmentCosts()
+    {
+        Map("TreatmentCostFacts.housing", "socialWork.addictionHousingDay", "SEK per day");
+        Map("TreatmentCostFacts.institution", "socialWork.addictionInstitutionDay", "SEK per day");
+    }
+
+    private void BindRegionalMargins()
+    {
+        Map("RegionalMarginFacts.region", "regionalFinance.regionCostMargin", "%");
+        Map("RegionalMarginFacts.group", "regionalFinance.regionalGroupCostMargin", "%");
+    }
+
+    private void BindContactExperience()
+    {
+        Map("ContactExperienceFacts.phone", "publicOpinion.easeByPhone", "index");
+        Map("ContactExperienceFacts.email", "publicOpinion.easeByEmail", "index");
     }
 
     private void BindEcosystems()

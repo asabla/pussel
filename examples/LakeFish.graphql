@@ -1,0 +1,19 @@
+query LakeFish {
+  discover(topic: "water", search: "provfiske") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    water {
+      earlier: lakeFish(year: 2020) { ...LakeSample }
+      later: lakeFish(year: 2021) { ...LakeSample }
+      lakeFishStatus {
+        classifications(dimension: "Index") { edges { node { value } } }
+      }
+    }
+  }
+}
+fragment LakeSample on LakeFishFacts {
+  assessed { value unit source { publisher } }
+  high { value }
+  good { value }
+}

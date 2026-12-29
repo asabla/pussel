@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much protein is in a cooked food? | [Compare foods by edible weight](#compare-foods-by-edible-weight) |
+| Did the share of lakes with good or high status rise? | [Compare lake assessments](#compare-lake-assessments) |
+| Does the published fund balance reconcile? | [Check social security fund flows](#check-social-security-fund-flows) |
 | How many people received student aid in my county? | [Compare student aid across counties](#compare-student-aid-across-counties) |
 | How can I compare county survey estimates? | [Choose a survey population](#choose-a-survey-population) |
 | How much did investors add to funds? | [Reconcile fund flows](#reconcile-fund-flows) |
@@ -39,6 +42,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How much electrical waste was collected? | [Compare sales and collections](#compare-sales-and-collections) |
 | How were parliamentary seats awarded? | [Check election years](#check-election-years) |
 | How did diabetes check rates change? | [Compare examinations](#compare-diabetes-examinations) |
+| How much protein is in a cooked food? | [Compare foods by edible weight](#compare-foods-by-edible-weight) |
+| Did the share of lakes with good or high status rise? | [Compare lake assessments](#compare-lake-assessments) |
+| Does the published fund balance reconcile? | [Check social security fund flows](#check-social-security-fund-flows) |
 | How many people received transition study support? | [Use the published total](#count-recipients-once) |
 | Which ages attend sports clubs most often? | [Compare sports participation](#compare-sports-participation) |
 | How many patent documents were published? | [Count patent documents](#count-patent-documents) |
@@ -90,6 +96,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare foods by edible weight
+
+Run [FoodComposition](../../examples/FoodComposition.graphql) with the `food` subject installed. The query searches for `näringsvärde`, lists foods matching “oat” and retrieves protein for two preparations. In the 2026 snapshot, 100 g of dry wholegrain rolled oats contains 9.5 g of protein. The same weight of porridge contains 1.7 g. Porridge contains water, so this comparison cannot tell you how much protein cooking removed.
+
+To try another food, change the classification search to `egg`. Copy the exact food label into `findSeries`. Choose a nutrient from `classifications(dimension: "Nutrient", first: 30)`. Check the unit and leave missing combinations blank.
+
+## Compare lake assessments
+
+Run [LakeFish](../../examples/LakeFish.graphql) with the `water` subject installed. For each year, add the high and good counts and divide by the number assessed. Under EQR8, 9 of 15 lakes qualified in 2020 and 10 of 15 in 2021. These shares describe the monitored lakes. Check the denominator each year and keep the three indices separate.
+
+## Check social security fund flows
+
+Run [PublicAccounts](../../examples/PublicAccounts.graphql) with `governmentAccounts` and `regionalFinance` installed. In 2024, fund inflows of 394,649 million SEK less outflows of 367,885 million SEK give a balance of 26,764 million SEK. Check this against `balance`. The wider social protection budget covers other schemes too. Regional margins use percentages of net costs and cannot be added to the fund totals.
 
 ## Compare technology use by business size
 

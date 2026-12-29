@@ -1,15 +1,16 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 business technology statistics and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,330 | 853,137 | 6,265,369 |
-| Kolada, national indicators | 4,402 | 8,185 | 100,451 |
+| SCB PxWeb v2 | 1,365 | 858,629 | 6,328,439 |
+| Kolada, national indicators | 4,457 | 8,244 | 101,150 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
-| Havs- och vattenmyndigheten, aquatic monitoring | 8 | 947 | 19,090 |
+| Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
+| Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
 | Försäkringskassan, social insurance | 52 | 7,157 | 108,373 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
@@ -69,9 +70,28 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 
 | Tierps kommun, bathing sites | 1 | 1 | 1 |
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
 | Landskrona stad, annual supplier reports | 1 | 4 | 8 |
-| **Total** | **8,172** | **1,530,684** | **10,602,762** |
+| **Total** | **8,264** | **1,537,306** | **10,668,088** |
 
-The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,172 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,021 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,264 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,113 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Food, fresh water, work, education and public accounts
+
+These 92 linked datasets add 6,622 series and 65,326 numeric readings. They cover 51 measures under 35 concepts in 22 subjects. The year ranges combine the series from each feed.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| Statistics Sweden, statistical database | 35 | 5,492 | 63,070 | 1950–2026 | CC0 |
+| Rådet för främjande av kommunala analyser, Kolada | 55 | 59 | 699 | 1998–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Havs- och vattenmyndigheten | 1 | 18 | 504 | 1994–2021 | CC0 |
+| Livsmedelsverket | 1 | 1,053 | 1,053 | 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Food.** Pussel selects 48 foods and 25 nutrient or energy categories from [Livsmedelsverket, Livsmedelsdatabasen](https://dataportal.livsmedelsverket.se/livsmedel/swagger). Labels are translated. Values refer to 100 g of edible food in the specified state. The snapshot year indicates retrieval. Energy is in kcal. Nutrients use g, mg or µg. A documented zero is a value. Entries with an unknown basis, missing value, trace, non-detection or unquantified amount are omitted. See [the catalogue record](https://editera.dataportal.se/store/197/resource/4).
+
+**Fresh water.** For each index and year, Pussel counts the trend lakes with a recorded fish assessment and groups them by ecological status. High, good, moderate, poor and bad sum to the assessed count. The indices describe overlapping samples.
+
+**Work and education.** Weekly hours actually worked are totals in millions of hours. Agreed hours are means per employed person. Working from home refers to the survey reference week. Separate measures distinguish the first and third years after secondary education. Compare university and research graduates within the same follow-up period.
+
+**Finance and care.** Kolada figures use published national indicators, with translated categories. Costs per resident, per child and per care day have different denominators. Regional results distinguish consolidated groups from the regions themselves. Social protection spending excludes transfers between schemes in the annual summary. Research appropriations measure allocations in the budget.
 
 ## Enterprise technology, population health, education and housing
 

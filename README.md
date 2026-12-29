@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-29.1) covers **88 subjects**, **1,530,684 annual series** and **10,602,762 numeric observations** from 65 provider feeds. The searchable catalogue contains 27,085 records. Of those, 8,021 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-29.2) covers **89 subjects**, **1,537,306 annual series** and **10,668,088 numeric observations** from 66 provider feeds. The searchable catalogue contains 27,085 records. Of those, 8,113 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -40,6 +40,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare nutrients in dry oats and porridge | [Choose a common portion](docs/how-to/analysis.md#compare-foods-by-edible-weight) |
+| Track lake fish status | [Check how many lakes were assessed](docs/how-to/analysis.md#compare-lake-assessments) |
 | Compare AI and cloud use by business size | [Read the survey margin](docs/how-to/analysis.md#compare-technology-use-by-business-size) |
 | Check county health estimates | [Interpret overlapping survey years](docs/how-to/analysis.md#compare-county-survey-results) |
 | Explore student aid across Sweden’s 21 counties | [Compare recipients and payments](docs/how-to/analysis.md#compare-student-aid-across-counties) |
