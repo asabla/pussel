@@ -1,0 +1,15 @@
+query MunicipalServiceCosts {
+  discover(topic: "publicAdministration", search: "revision nettokostnad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicAdministration { localAudit(year: 2025) { cost { value unit source { publisher } } } }
+    # Check each unit separately. The audit share and commercial cost per resident have different denominators.
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { named: LOCAL_AUDIT_COST }
+      { publicAdministration: { commercialServiceCost: { sex: "All" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

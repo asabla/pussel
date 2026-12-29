@@ -1557,7 +1557,7 @@ def check_table(source, raw, series, plan, migration):
             if subannual
             else calendar_year(time, time_labels, code, source["provider"])
         )
-        if not 1950 <= year <= 2025 or any(
+        if not 1950 <= year <= plan.get("throughYear", 2025) or any(
             coords[dims.index(a)] not in accepted
             for a, accepted in plan.get("slice", {}).items()
         ):

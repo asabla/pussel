@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **88 subjects**, **1,483,177 annual series** and **10,161,445 numeric observations** from 65 provider feeds. The searchable catalogue contains 27,085 records. Of those, 7,889 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **88 subjects**, **1,530,684 annual series** and **10,602,762 numeric observations** from 65 provider feeds. The searchable catalogue contains 27,085 records. Of those, 8,021 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare AI and cloud use by business size | [Read the survey margin](docs/how-to/analysis.md#compare-technology-use-by-business-size) |
+| Check county health estimates | [Interpret overlapping survey years](docs/how-to/analysis.md#compare-county-survey-results) |
 | Explore student aid across Sweden’s 21 counties | [Compare recipients and payments](docs/how-to/analysis.md#compare-student-aid-across-counties) |
 | Track investment fund saving | [Reconcile fund flows](docs/how-to/analysis.md#reconcile-fund-flows) |
 | Explore job forecasts and commuting routes | [Find labour shortages and travel patterns](docs/how-to/analysis.md#explore-recruitment-and-commuting) |

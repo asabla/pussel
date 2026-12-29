@@ -1,0 +1,68 @@
+"""Keep reviewed annual surveys separate from partial calendar years."""
+
+import json
+import unittest
+
+import annual
+
+
+def survey_rows(periods, values, **options):
+    def category(labels):
+        codes = {label: index for index, label in enumerate(labels)}
+        return {"category": {"index": codes, "label": {code: code for code in codes}}}
+
+    time = "År" if options.get("period") == "fourYear" else "Tid"
+    dimensions = {"ContentsCode": category(["estimate"]), time: category(periods)}
+    table = {
+        "class": "dataset",
+        "source": "Survey",
+        "label": "Employment",
+        "id": list(dimensions),
+        "dimension": dimensions,
+        "size": [1, len(periods)],
+        "value": values,
+    }
+    plan = {
+        "provider": "FOHM" if time == "År" else "SCB",
+        "publisher": "Survey",
+        "dimensions": list(dimensions),
+        "measureUnits": {"estimate": "percent"},
+        **options,
+    }
+    return list(annual.jsonstat("employment", plan, json.dumps(table), {}))
+
+
+class SurveyWindow(unittest.TestCase):
+    def test_existing_releases_keep_their_cutoff(self):
+        (row,) = survey_rows(["2026", "2025"], [42, 37])
+        self.assertEqual(row["points"], [dict(year=2025, value=37, flag=None)])
+
+    def test_reviewed_year_keeps_zero_and_excludes_later_years(self):
+        (row,) = survey_rows(["2027", "2026"], [42, 0], throughYear=2026)
+        self.assertEqual(row["points"], [dict(year=2026, value=0, flag=None)])
+
+    def test_overlapping_windows_have_only_one_point_per_survey(self):
+        (row,) = survey_rows(
+            ["2023-2026", "2021-2024"], [61, 58], period="fourYear", throughYear=2026
+        )
+        self.assertEqual(
+            row["points"],
+            [
+                dict(year=2024, value=58, flag=None),
+                dict(year=2026, value=61, flag=None),
+            ],
+        )
+
+    def test_survey_approval_does_not_open_partial_calendar_years(self):
+        for period, code in [("monthly", "2026M01"), ("quarterly", "2026K1")]:
+            with self.subTest(period=period):
+                with self.assertRaisesRegex(ValueError, "publication window"):
+                    survey_rows([code], [7], period=period, throughYear=2026)
+
+    def test_unreviewed_year_requires_a_new_decision(self):
+        with self.assertRaisesRegex(ValueError, "publication window"):
+            survey_rows(["2027"], [7], throughYear=2027)
+
+
+if __name__ == "__main__":
+    unittest.main()

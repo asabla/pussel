@@ -624,6 +624,22 @@ public sealed partial class Discovery
         BindSchoolStressByArea();
         BindChildGreenSpaceByCounty();
         BindLandskronaInvoices();
+        BindWorkplaceAi();
+        BindWorkplaceCloud();
+        BindGradeNineLanguages();
+        BindComprehensiveSchoolRoll();
+        BindSchoolMap();
+        BindParkingMap();
+        BindCountyExercise();
+        BindCountyStress();
+        BindCountyDentalCosts();
+        BindDailyDifficulties();
+        BindAnnualRentMovement();
+        BindYearEndConstruction();
+        BindYearEndHousePrices();
+        BindHistoricPriceLevels();
+        BindCountyReadmissions();
+        BindLocalAudit();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4357,6 +4373,110 @@ public sealed partial class Discovery
         Map("PublicAdministrationLandskronaInvoicesFacts.lines", "publicAdministration.landskronaInvoicesLines", "lines");
         Map("PublicAdministrationLandskronaInvoicesFacts.negative", "publicAdministration.landskronaInvoicesNegative", "lines");
         Map("PublicAdministrationLandskronaInvoicesFacts.outside", "publicAdministration.landskronaInvoicesOutside", "lines");
+    }
+
+    private void BindWorkplaceAi()
+    {
+        Map("DigitalWorkplaceAiFacts.small", "digital.workplaceAiSmall", "%");
+        Map("DigitalWorkplaceAiFacts.medium", "digital.workplaceAiMedium", "%");
+        Map("DigitalWorkplaceAiFacts.large", "digital.workplaceAiLarge", "%");
+    }
+
+    private void BindWorkplaceCloud()
+    {
+        Map("DigitalWorkplaceCloudFacts.small", "digital.workplaceCloudSmall", "%");
+        Map("DigitalWorkplaceCloudFacts.medium", "digital.workplaceCloudMedium", "%");
+        Map("DigitalWorkplaceCloudFacts.large", "digital.workplaceCloudLarge", "%");
+    }
+
+    private void BindGradeNineLanguages()
+    {
+        Map("EducationGradeNineLanguagesFacts.frenchGirls", "education.gradeNineLanguagesFrenchGirls", "pupils");
+        Map("EducationGradeNineLanguagesFacts.spanishGirls", "education.gradeNineLanguagesSpanishGirls", "pupils");
+        Map("EducationGradeNineLanguagesFacts.germanGirls", "education.gradeNineLanguagesGermanGirls", "pupils");
+    }
+
+    private void BindComprehensiveSchoolRoll()
+    {
+        Map("EducationComprehensiveSchoolRollFacts.total", "education.comprehensiveSchoolRollTotal", "pupils");
+        Map("EducationComprehensiveSchoolRollFacts.girls", "education.comprehensiveSchoolRollGirls", "pupils");
+        Map("EducationComprehensiveSchoolRollFacts.boys", "education.comprehensiveSchoolRollBoys", "pupils");
+    }
+
+    private void BindSchoolMap()
+    {
+        Map("EducationSchoolMapFacts.malmo", "education.schoolMapMalmo", "listings");
+        Map("EducationSchoolMapFacts.skovde", "education.schoolMapSkovde", "listings");
+    }
+
+    private void BindParkingMap()
+    {
+        Map("TransportParkingMapFacts.listed", "transport.parkingMapListed", "listings");
+        Map("TransportParkingMapFacts.accessible", "transport.parkingMapAccessible", "listings");
+    }
+
+    private void BindCountyExercise()
+    {
+        Map("LivingHabitsCountyExerciseFacts.stockholm", "livingHabits.countyExerciseStockholm", "%");
+        Map("LivingHabitsCountyExerciseFacts.skane", "livingHabits.countyExerciseSkane", "%");
+        Map("LivingHabitsCountyExerciseFacts.vasterbotten", "livingHabits.countyExerciseVasterbotten", "%");
+    }
+
+    private void BindCountyStress()
+    {
+        Map("HealthCountyStressFacts.stockholm", "health.countyStressStockholm", "%");
+        Map("HealthCountyStressFacts.skane", "health.countyStressSkane", "%");
+        Map("HealthCountyStressFacts.vasterbotten", "health.countyStressVasterbotten", "%");
+    }
+
+    private void BindCountyDentalCosts()
+    {
+        Map("DentalCareCountyDentalCostsFacts.stockholm", "dentalCare.countyDentalCostsStockholm", "%");
+        Map("DentalCareCountyDentalCostsFacts.skane", "dentalCare.countyDentalCostsSkane", "%");
+        Map("DentalCareCountyDentalCostsFacts.vasterbotten", "dentalCare.countyDentalCostsVasterbotten", "%");
+    }
+
+    private void BindDailyDifficulties()
+    {
+        Map("HealthEquityDailyDifficultiesFacts.hearing", "healthEquity.dailyDifficultiesHearing", "%");
+        Map("HealthEquityDailyDifficultiesFacts.seeing", "healthEquity.dailyDifficultiesSeeing", "%");
+        Map("HealthEquityDailyDifficultiesFacts.walking", "healthEquity.dailyDifficultiesWalking", "%");
+    }
+
+    private void BindAnnualRentMovement()
+    {
+        Map("HousingAnnualRentMovementFacts.change", "housing.annualRentMovementChange", "%");
+        Map("HousingAnnualRentMovementFacts.margin", "housing.annualRentMovementMargin", "percentage points");
+    }
+
+    private void BindYearEndConstruction()
+    {
+        Map("HousingYearEndConstructionFacts.starts", "housing.yearEndConstructionStarts", "dwellings");
+        Map("HousingYearEndConstructionFacts.completions", "housing.yearEndConstructionCompletions", "dwellings");
+    }
+
+    private void BindYearEndHousePrices()
+    {
+        Map("PropertyMarketYearEndHousePricesFacts.permanent", "propertyMarket.yearEndHousePricesPermanent", "thousand SEK");
+        Map("PropertyMarketYearEndHousePricesFacts.holiday", "propertyMarket.yearEndHousePricesHoliday", "thousand SEK");
+    }
+
+    private void BindHistoricPriceLevels()
+    {
+        Map("EconomyHistoricPriceLevelsFacts.fixed", "economy.historicPriceLevelsFixed", "index (1987 = 100)");
+        Map("EconomyHistoricPriceLevelsFacts.excludingEnergy", "economy.historicPriceLevelsExcludingEnergy", "index (1987 = 100)");
+        Map("EconomyHistoricPriceLevelsFacts.constantTaxes", "economy.historicPriceLevelsConstantTaxes", "index (1987 = 100)");
+    }
+
+    private void BindCountyReadmissions()
+    {
+        Map("HospitalCareCountyReadmissionsFacts.stockholm", "hospitalCare.countyReadmissionsStockholm", "%");
+        Map("HospitalCareCountyReadmissionsFacts.skane", "hospitalCare.countyReadmissionsSkane", "%");
+    }
+
+    private void BindLocalAudit()
+    {
+        Map("PublicAdministrationLocalAuditFacts.cost", "publicAdministration.localAuditCost", "per mille");
     }
 
     private void BindEcosystems()

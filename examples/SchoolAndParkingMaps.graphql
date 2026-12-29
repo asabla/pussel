@@ -1,0 +1,30 @@
+query SchoolAndParkingMaps {
+  discover(topic: "transport", search: "rörelsehindrade Skövde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      schoolMap(year: 2026) {
+        malmo { value unit }
+        skovde { value unit }
+      }
+      educationLocations {
+        series(filters: [{ dimension: "Area", value: "Malmö" }]) {
+          edges { node {
+            locations(first: 3) {
+              totalCount
+              snapshot
+              edges { node { name latitude longitude } }
+            }
+          } }
+        }
+      }
+    }
+    transport {
+      parkingMap(year: 2026) {
+        listed { value unit }
+        accessible { value unit }
+      }
+    }
+  }
+}

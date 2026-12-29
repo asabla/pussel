@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 173 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 business technology statistics and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,258 | 848,656 | 6,228,256 |
-| Kolada, national indicators | 4,394 | 8,173 | 100,350 |
+| SCB PxWeb v2 | 1,330 | 853,137 | 6,265,369 |
+| Kolada, national indicators | 4,402 | 8,185 | 100,451 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,478 | 408,563 | 1,464,276 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,523 | 451,570 | 1,868,372 |
 | CSN, student finance | 209 | 169,032 | 1,733,131 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
@@ -55,10 +55,10 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Region Skåne, population outlook | 1 | 418 | 418 |
 | Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
 | Vakin, waste collection and treatment | 5 | 48 | 367 |
-| Malmö stad, mapped transit services | 1 | 6 | 6 |
+| Malmö stad, mapped transit and education services | 2 | 7 | 7 |
 | Open Knowledge Sverige, public data scores | 1 | 136 | 136 |
 | Umeå kommun, libraries and recreation | 5 | 26 | 380 |
-| Skövde kommun, recreation and charging stations | 4 | 4 | 4 |
+| Skövde kommun, mapped public facilities | 10 | 10 | 10 |
 | Södertälje kommun, playgrounds, bicycle pumps and art | 3 | 3 | 3 |
 | Umeå Energi, consumption | 2 | 48 | 286 |
 | Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
@@ -69,9 +69,33 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Tierps kommun, bathing sites | 1 | 1 | 1 |
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
 | Landskrona stad, annual supplier reports | 1 | 4 | 8 |
-| **Total** | **8,040** | **1,483,177** | **10,161,445** |
+| **Total** | **8,172** | **1,530,684** | **10,602,762** |
 
-The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,040 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,889 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,172 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,021 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Enterprise technology, population health, education and housing
+
+These 132 linked datasets add 47,507 series and 441,317 numeric observations across 22 subjects. They supply 73 measures in 40 concepts. The ranges below describe the union of the years available from each feed.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB statistical database | 72 | 4,481 | 37,113 | 1950–2026 | CC0 |
+| Folkhälsomyndigheten | 45 | 43,007 | 404,096 | 1980–2026 | CC0 |
+| Kolada | 8 | 12 | 101 | 2001–2025 | CC BY 4.0 |
+| Skövde kommun | 6 | 6 | 6 | 2026 | CC0 |
+| Malmö stad | 1 | 1 | 1 | 2026 | CC0 |
+
+**Enterprise size.** The 2026 business technology measures select employee bands from 22 tables. A business can report several uses. The 10+ group includes the three larger size bands. Some questions exclude smaller firms. Estimates are rounded and a reported zero can represent a value below 0.5. The publisher imputed real estate activities for businesses with at least ten employees and excluded that industry from the small-firm survey. For connected computer use the denominator is employees.
+
+**Health.** The county health survey reports overlapping four-year windows labelled by ending year. A result for 2026 covers 2023–2026. National functional limitations are a separate 2026 survey breakdown. Counts describe responses. Estimates and confidence bounds are percentages. County patient register rates, repeat admissions, maternity registrations and road casualties have their own annual populations.
+
+**Education.** Historical forms and grades change over time. Some cover only part of the school system. The language tables distinguish compulsory language choices, alternatives and pupil electives. The published sign language categories cover different periods and remain separate. School sites describe the municipal lists at retrieval.
+
+**Prices and construction.** The alternative inflation indices retain their original reference years. The house sale series use quarterly mean prices in thousands of SEK. Construction price samples describe the dwellings included in price statistics. The starts and completions series cover different populations.
+
+**National indicators.** The eight Kolada indicators are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with translated labels and selected national observations. Each source carries the original definition and attribution. Industry diversity is the published percentage of represented industry classes. The 2024 value of 100.1 is preserved and warrants checking before interpreting it as a bounded share.
+
+**Mapped listings.** There are 470 education listings in Malmö. Skövde adds 52 municipal school listings, 178 general and 36 accessible parking listings, 14 service points, six toilets and three dog parks. These 759 records can overlap. They count listings at retrieval, with no inference about parking capacity or real-time availability.
 
 ## County comparisons, financial flows and economic activity
 

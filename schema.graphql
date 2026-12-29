@@ -1363,6 +1363,24 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevels(year: Int!): EconomyHistoricPriceLevelsFacts
+  """Constant taxes. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsConstantTaxes: StatisticalSeries!
+  """Excluding energy. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsExcludingEnergy: StatisticalSeries!
+  """Fixed interest. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsFixed: StatisticalSeries!
+  """Monthly indices and changes in percent. Fixed interest variants use 1987 = 100. Constant tax alone uses 1980 = 100."""
+  adjustedInflation: Measure!
+  """Monthly cost of living and consumer price index excluding direct taxes and social benefits, July 1914 = 100."""
+  monthlyLivingCosts: Measure!
+  """Annual consumer price and cost of living index, July 1914 = 100."""
+  annualLivingCosts: Measure!
+  """Consumer prices in kronor per 100 kilograms by product. Availability varies by product."""
+  historicalProductPrices: Measure!
+  """Inflation-adjusted retail price index by beverage, 2011 = 100. The wine category also includes cider."""
+  realAlcoholPrices: Measure!
   """Percentage change from the previous December in producer, import and export prices."""
   decemberProducerPrices(year: Int!): EconomyDecemberProducerPricesFacts
   """Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
@@ -1837,6 +1855,24 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStress(year: Int!): HealthCountyStressFacts
+  """Västerbotten County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressVasterbotten: StatisticalSeries!
+  """Skåne County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressSkane: StatisticalSeries!
+  """Stockholm County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressStockholm: StatisticalSeries!
+  """Drug-related deaths under the European definition per 100,000 residents aged 15 and over."""
+  drugRelatedDeaths: Measure!
+  """Musculoskeletal pain. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyPain: Measure!
+  """Body mass index categories. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyWeight: Measure!
+  """Allergy, asthma, blood pressure and incontinence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySymptoms: Measure!
+  """Mental wellbeing, distress and sleep. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyMentalHealth: Measure!
   """Deaths per hundred thousand residents aged 45 or older in the season ending in June, without age adjustment."""
   seasonalMortality(year: Int!): HealthSeasonalMortalityFacts
   """Outpatient prescriptions per thousand residents of all ages. Penicillin V is included in the broader class."""
@@ -2957,6 +2993,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  parkingMap(year: Int!): TransportParkingMapFacts
+  """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  parkingMapAccessible: StatisticalSeries!
+  """General parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  parkingMapListed: StatisticalSeries!
+  """Drivers injured or killed in single-vehicle crashes from 22:00 to 05:59 per 100,000 residents aged 15 and over by county."""
+  nightCrashes: Measure!
+  """Accessible locations overlap the wider list. Counts refer to listings, regardless of spaces or availability. Mapped listings on the retrieval date."""
+  parkingLocations: Measure!
   """Percentage change from the previous month or the same month a year earlier. Select the same calendar month across years."""
   carRegistrationGrowth: Measure!
   """Published Helsingborg records by use and recorded status. These counts describe listings without indicating space counts or current availability."""
@@ -3148,6 +3194,46 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  schoolMap(year: Int!): EducationSchoolMapFacts
+  """Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRoll(year: Int!): EducationComprehensiveSchoolRollFacts
+  """Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguages(year: Int!): EducationGradeNineLanguagesFacts
+  """Skövde municipal schools. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  schoolMapSkovde: StatisticalSeries!
+  """Malmö education sites. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  schoolMapMalmo: StatisticalSeries!
+  """Boys. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollBoys: StatisticalSeries!
+  """Girls. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollGirls: StatisticalSeries!
+  """All pupils. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollTotal: StatisticalSeries!
+  """Girls studying German. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesGermanGirls: StatisticalSeries!
+  """Girls studying Spanish. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesSpanishGirls: StatisticalSeries!
+  """Girls studying French. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesFrenchGirls: StatisticalSeries!
+  """Pupils by course, language, grade, sex and school management. Language choice and pupil electives can overlap. Sign language has two reporting periods."""
+  schoolLanguageChoices: Measure!
+  """First-grade pupils by age and sex. Independent schools are split by profile."""
+  firstGradeAge: Measure!
+  """Pupil counts by grade and sex. Independent schools are split by profile. The total includes all management forms."""
+  gradeEnrolment: Measure!
+  """Number of schools by management, profile and combination of grades offered. Profiles apply to independent schools."""
+  schoolGradeSpans: Measure!
+  """Pupils by school type, course length, grade, track and sex. Municipal girls’ schools are a subset of the full girls’ school level."""
+  historicalTracks: Measure!
+  """Pupils in Sámi schools and their predecessors by historical form, grade and sex."""
+  samiPupils: Measure!
+  """Pupils by grade, ninth-grade track and sex, including experimental comprehensive schools. Select all tracks for other grades."""
+  comprehensivePupils: Measure!
+  """Pupils in the former elementary system by study pattern, stage and settlement."""
+  elementaryPupils: Measure!
+  """Malmö education sites and Skövde municipal schools have different coverage. Mapped listings on the retrieval date."""
+  educationLocations: Measure!
   """Share of Swedish-born residents aged 20 to 40 with low educational attainment."""
   limitedSchooling: Measure!
   """Pupils in special schools counted by place of residence."""
@@ -4668,6 +4754,12 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Constant taxes. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsConstantTaxes: Reading!
+  """Excluding energy. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsExcludingEnergy: Reading!
+  """Fixed interest. December indices using a 1987 base of 100. Compare within each adjustment."""
+  historicPriceLevelsFixed: Reading!
   """Export prices. Percentage change from the previous December in producer, import and export prices."""
   decemberProducerPricesExports: Reading!
   """Import prices. Percentage change from the previous December in producer, import and export prices."""
@@ -4844,6 +4936,12 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Västerbotten County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressVasterbotten: Reading!
+  """Skåne County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressSkane: Reading!
+  """Stockholm County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  countyStressStockholm: Reading!
   """Deaths from influenza. Deaths per hundred thousand residents aged 45 or older in the season ending in June, without age adjustment."""
   seasonalMortalityInfluenza: Reading!
   """Deaths from COVID-19. Deaths per hundred thousand residents aged 45 or older in the season ending in June, without age adjustment."""
@@ -5238,6 +5336,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  parkingMapAccessible: Reading!
+  """General parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  parkingMapListed: Reading!
   """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
   malmoNetworkRegional: Reading!
   """Directional city bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
@@ -5319,6 +5421,22 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Skövde municipal schools. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  schoolMapSkovde: Reading!
+  """Malmö education sites. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  schoolMapMalmo: Reading!
+  """Boys. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollBoys: Reading!
+  """Girls. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollGirls: Reading!
+  """All pupils. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  comprehensiveSchoolRollTotal: Reading!
+  """Girls studying German. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesGermanGirls: Reading!
+  """Girls studying Spanish. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesSpanishGirls: Reading!
+  """Girls studying French. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  gradeNineLanguagesFrenchGirls: Reading!
   """Lower final grade. Final grades relative to the national grade nine mathematics test."""
   testComparisonsBelow: Reading!
   """Higher final grade. Final grades relative to the national grade nine mathematics test."""
@@ -5907,6 +6025,86 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """10 to 49 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  WORKPLACE_AI_SMALL
+  """50 to 249 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  WORKPLACE_AI_MEDIUM
+  """250 or more employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  WORKPLACE_AI_LARGE
+  """10 to 49 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  WORKPLACE_CLOUD_SMALL
+  """50 to 249 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  WORKPLACE_CLOUD_MEDIUM
+  """250 or more employees. Businesses purchasing cloud computing services by employee count, percent."""
+  WORKPLACE_CLOUD_LARGE
+  """Girls studying French. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  GRADE_NINE_LANGUAGES_FRENCH_GIRLS
+  """Girls studying Spanish. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  GRADE_NINE_LANGUAGES_SPANISH_GIRLS
+  """Girls studying German. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  GRADE_NINE_LANGUAGES_GERMAN_GIRLS
+  """All pupils. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  COMPREHENSIVE_SCHOOL_ROLL_TOTAL
+  """Girls. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  COMPREHENSIVE_SCHOOL_ROLL_GIRLS
+  """Boys. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  COMPREHENSIVE_SCHOOL_ROLL_BOYS
+  """Malmö education sites. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  SCHOOL_MAP_MALMO
+  """Skövde municipal schools. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  SCHOOL_MAP_SKOVDE
+  """General parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  PARKING_MAP_LISTED
+  """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  PARKING_MAP_ACCESSIBLE
+  """Stockholm County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  COUNTY_EXERCISE_STOCKHOLM
+  """Skåne County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  COUNTY_EXERCISE_SKANE
+  """Västerbotten County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  COUNTY_EXERCISE_VASTERBOTTEN
+  """Stockholm County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  COUNTY_STRESS_STOCKHOLM
+  """Skåne County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  COUNTY_STRESS_SKANE
+  """Västerbotten County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  COUNTY_STRESS_VASTERBOTTEN
+  """Stockholm County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  COUNTY_DENTAL_COSTS_STOCKHOLM
+  """Skåne County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  COUNTY_DENTAL_COSTS_SKANE
+  """Västerbotten County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  COUNTY_DENTAL_COSTS_VASTERBOTTEN
+  """Hearing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  DAILY_DIFFICULTIES_HEARING
+  """Seeing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  DAILY_DIFFICULTIES_SEEING
+  """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  DAILY_DIFFICULTIES_WALKING
+  """Mean change in percent. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  ANNUAL_RENT_MOVEMENT_CHANGE
+  """Margin in percentage points. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  ANNUAL_RENT_MOVEMENT_MARGIN
+  """Starts. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  YEAR_END_CONSTRUCTION_STARTS
+  """Completions. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  YEAR_END_CONSTRUCTION_COMPLETIONS
+  """Permanent homes. Fourth-quarter mean sale price in thousands of SEK."""
+  YEAR_END_HOUSE_PRICES_PERMANENT
+  """Holiday homes. Fourth-quarter mean sale price in thousands of SEK."""
+  YEAR_END_HOUSE_PRICES_HOLIDAY
+  """Fixed interest. December indices using a 1987 base of 100. Compare within each adjustment."""
+  HISTORIC_PRICE_LEVELS_FIXED
+  """Excluding energy. December indices using a 1987 base of 100. Compare within each adjustment."""
+  HISTORIC_PRICE_LEVELS_EXCLUDING_ENERGY
+  """Constant taxes. December indices using a 1987 base of 100. Compare within each adjustment."""
+  HISTORIC_PRICE_LEVELS_CONSTANT_TAXES
+  """Stockholm County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  COUNTY_READMISSIONS_STOCKHOLM
+  """Skåne County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  COUNTY_READMISSIONS_SKANE
+  """Auditing share. Net municipal auditing costs as a share of total operating costs in parts per thousand."""
+  LOCAL_AUDIT_COST
   """Purchases. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
   YEAR_END_FUND_SAVING_PURCHASES
   """Redemptions. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
@@ -11687,6 +11885,16 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Monthly indices and changes in percent. Fixed interest variants use 1987 = 100. Constant tax alone uses 1980 = 100."""
+  adjustedInflation: AdjustedInflationChoices
+  """Monthly cost of living and consumer price index excluding direct taxes and social benefits, July 1914 = 100."""
+  monthlyLivingCosts: MonthlyLivingCostsChoices
+  """Annual consumer price and cost of living index, July 1914 = 100."""
+  annualLivingCosts: AnnualLivingCostsChoices
+  """Consumer prices in kronor per 100 kilograms by product. Availability varies by product."""
+  historicalProductPrices: HistoricalProductPricesChoices
+  """Inflation-adjusted retail price index by beverage, 2011 = 100. The wine category also includes cider."""
+  realAlcoholPrices: RealAlcoholPricesChoices
   """Price changes in percent from the previous month or the same month of the previous year. Compare the same month across years."""
   producerPriceGrowth: ProducerPriceGrowthChoices
   """Gross fixed capital formation by asset type at current prices in million SEK. Compare the same quarter across years."""
@@ -13378,6 +13586,16 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Drug-related deaths under the European definition per 100,000 residents aged 15 and over."""
+  drugRelatedDeaths: DrugRelatedDeathsChoices
+  """Musculoskeletal pain. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyPain: CountyPainChoices
+  """Body mass index categories. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyWeight: CountyWeightChoices
+  """Allergy, asthma, blood pressure and incontinence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySymptoms: CountySymptomsChoices
+  """Mental wellbeing, distress and sleep. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyMentalHealth: CountyMentalHealthChoices
   """People with regular high use per thousand residents aged 20 to 79."""
   sedativeTreatment: SedativeTreatmentChoices
   """Residents aged 16 to 84 reporting a disability as a share of respondents."""
@@ -14484,6 +14702,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Drivers injured or killed in single-vehicle crashes from 22:00 to 05:59 per 100,000 residents aged 15 and over by county."""
+  nightCrashes: NightCrashesChoices
+  """Accessible locations overlap the wider list. Counts refer to listings, regardless of spaces or availability. Mapped listings on the retrieval date."""
+  parkingLocations: ParkingLocationsChoices
   """Percentage change from the previous month or the same month a year earlier. Select the same calendar month across years."""
   carRegistrationGrowth: CarRegistrationGrowthChoices
   """Published Helsingborg records by use and recorded status. These counts describe listings without indicating space counts or current availability."""
@@ -14690,6 +14912,24 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Pupils by course, language, grade, sex and school management. Language choice and pupil electives can overlap. Sign language has two reporting periods."""
+  schoolLanguageChoices: SchoolLanguageChoicesChoices
+  """First-grade pupils by age and sex. Independent schools are split by profile."""
+  firstGradeAge: FirstGradeAgeChoices
+  """Pupil counts by grade and sex. Independent schools are split by profile. The total includes all management forms."""
+  gradeEnrolment: GradeEnrolmentChoices
+  """Number of schools by management, profile and combination of grades offered. Profiles apply to independent schools."""
+  schoolGradeSpans: SchoolGradeSpansChoices
+  """Pupils by school type, course length, grade, track and sex. Municipal girls’ schools are a subset of the full girls’ school level."""
+  historicalTracks: HistoricalTracksChoices
+  """Pupils in Sámi schools and their predecessors by historical form, grade and sex."""
+  samiPupils: SamiPupilsChoices
+  """Pupils by grade, ninth-grade track and sex, including experimental comprehensive schools. Select all tracks for other grades."""
+  comprehensivePupils: ComprehensivePupilsChoices
+  """Pupils in the former elementary system by study pattern, stage and settlement."""
+  elementaryPupils: ElementaryPupilsChoices
+  """Malmö education sites and Skövde municipal schools have different coverage. Mapped listings on the retrieval date."""
+  educationLocations: EducationLocationsChoices
   """Share of Swedish-born residents aged 20 to 40 with low educational attainment."""
   limitedSchooling: LimitedSchoolingChoices
   """Pupils in special schools counted by place of residence."""
@@ -16210,6 +16450,26 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  yearEndConstruction(year: Int!): HousingYearEndConstructionFacts
+  """Annual change in rents for rented dwellings, with sampling uncertainty."""
+  annualRentMovement(year: Int!): HousingAnnualRentMovementFacts
+  """Completions. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  yearEndConstructionCompletions: StatisticalSeries!
+  """Starts. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  yearEndConstructionStarts: StatisticalSeries!
+  """Margin in percentage points. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  annualRentMovementMargin: StatisticalSeries!
+  """Mean change in percent. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  annualRentMovementChange: StatisticalSeries!
+  """Dwellings in construction price statistics by storeys, count and percent. Select the same building type and survey period."""
+  newBuildingHeights: Measure!
+  """Dwellings in construction price statistics by building form, count and percent. Includes ordinary apartment buildings and group-built houses."""
+  newBuildingForms: Measure!
+  """Dwelling counts by quarter. The detailed breakdown separates special housing from other apartment buildings. The two breakdowns overlap."""
+  quarterlyBuildingActivity: Measure!
+  """Mean annual rent change in percent and margin in percentage points."""
+  rentChange: Measure!
   """December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
   decemberConstruction(year: Int!): HousingDecemberConstructionFacts
   """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
@@ -16573,6 +16833,14 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Completions. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  yearEndConstructionCompletions: Reading!
+  """Starts. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  yearEndConstructionStarts: Reading!
+  """Margin in percentage points. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  annualRentMovementMargin: Reading!
+  """Mean change in percent. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  annualRentMovementChange: Reading!
   """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
   decemberConstructionHouses: Reading!
   """Apartment building costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
@@ -16710,6 +16978,14 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Dwellings in construction price statistics by storeys, count and percent. Select the same building type and survey period."""
+  newBuildingHeights: NewBuildingHeightsChoices
+  """Dwellings in construction price statistics by building form, count and percent. Includes ordinary apartment buildings and group-built houses."""
+  newBuildingForms: NewBuildingFormsChoices
+  """Dwelling counts by quarter. The detailed breakdown separates special housing from other apartment buildings. The two breakdowns overlap."""
+  quarterlyBuildingActivity: QuarterlyBuildingActivityChoices
+  """Mean annual rent change in percent and margin in percentage points."""
+  rentChange: RentChangeChoices
   """Building cost indices excluding wage drift and VAT. The base is 1968 equal to 100. Select the same calendar month across years."""
   monthlyHomeCosts: MonthlyHomeCostsChoices
   """Share of all households with a resident aged 65 or older. The single category excludes children living at home."""
@@ -17347,6 +17623,38 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloud(year: Int!): DigitalWorkplaceCloudFacts
+  """Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAi(year: Int!): DigitalWorkplaceAiFacts
+  """250 or more employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudLarge: StatisticalSeries!
+  """50 to 249 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudMedium: StatisticalSeries!
+  """10 to 49 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudSmall: StatisticalSeries!
+  """250 or more employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiLarge: StatisticalSeries!
+  """50 to 249 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiMedium: StatisticalSeries!
+  """10 to 49 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiSmall: StatisticalSeries!
+  """Fixed access and speed refer to businesses. Connected computer use refers to employees. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  businessInternet: Measure!
+  """Businesses with a website, social media or electronic data sharing with suppliers or customers. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  businessOnlinePresence: Measure!
+  """Businesses reporting IT specialist employment, hiring, recruitment difficulties or training. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  technologySkills: Measure!
+  """Businesses reporting ways of handling retired equipment or using technology for resource management. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  sustainableTechnology: Measure!
+  """Businesses reporting safeguards, staff communication or incident outcomes. Responses can overlap. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  securityPractice: Measure!
+  """Businesses analysing data by who performs the work and data sources used in-house. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  analyticsPractice: Measure!
+  """Businesses using software or buying cloud services. Services can overlap. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  enterpriseTools: Measure!
+  """Businesses reporting AI uses, acquisition routes or reasons for non-use. Compare within each question. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  aiByWorkforce: Measure!
   """Employee equipment in enterprises with at least ten employees."""
   staffTechnology(year: Int!): StaffTechnologyFacts
   """Digital advertising and procurement in enterprises with at least ten employees."""
@@ -17528,6 +17836,18 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """250 or more employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudLarge: Reading!
+  """50 to 249 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudMedium: Reading!
+  """10 to 49 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  workplaceCloudSmall: Reading!
+  """250 or more employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiLarge: Reading!
+  """50 to 249 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiMedium: Reading!
+  """10 to 49 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  workplaceAiSmall: Reading!
   """Mobile internet devices for employees in enterprises with ten or more employees."""
   staffTechnologyPortable: Reading!
   """Computers for employees in enterprises with ten or more employees."""
@@ -17575,6 +17895,22 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Fixed access and speed refer to businesses. Connected computer use refers to employees. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  businessInternet: BusinessInternetChoices
+  """Businesses with a website, social media or electronic data sharing with suppliers or customers. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  businessOnlinePresence: BusinessOnlinePresenceChoices
+  """Businesses reporting IT specialist employment, hiring, recruitment difficulties or training. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  technologySkills: TechnologySkillsChoices
+  """Businesses reporting ways of handling retired equipment or using technology for resource management. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  sustainableTechnology: SustainableTechnologyChoices
+  """Businesses reporting safeguards, staff communication or incident outcomes. Responses can overlap. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  securityPractice: SecurityPracticeChoices
+  """Businesses analysing data by who performs the work and data sources used in-house. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  analyticsPractice: AnalyticsPracticeChoices
+  """Businesses using software or buying cloud services. Services can overlap. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  enterpriseTools: EnterpriseToolsChoices
+  """Businesses reporting AI uses, acquisition routes or reasons for non-use. Compare within each question. Estimates in percent and margins in percentage points by employee count. Size totals overlap subgroups. Rounded zero can mean below 0.5."""
+  aiByWorkforce: AiByWorkforceChoices
   """Share of businesses by number of robots. Select the estimate or margin of error."""
   robotFleetSize: RobotFleetSizeChoices
   """Share of businesses using electronic government procurement systems by service. Select the estimate or margin of error."""
@@ -19733,6 +20069,8 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Fenced off-leash areas. Mapped listings on the retrieval date."""
+  dogParks: Measure!
   """Mean participation across exhibitions or museums, theatre or cinema and sporting events."""
   culturalAttendance: Measure!
   """Cost of open leisure services in SEK per resident."""
@@ -19973,6 +20311,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Fenced off-leash areas. Mapped listings on the retrieval date."""
+  dogParks: DogParksChoices
   """Mean participation across exhibitions or museums, theatre or cinema and sporting events."""
   culturalAttendance: CulturalAttendanceChoices
   """Cost of open leisure services in SEK per resident."""
@@ -21897,6 +22237,8 @@ input SwedishElderCareSelection {
 }
 
 type SwedishSocialAssistance {
+  """Percent of recipient households receiving financial assistance for 10–12 months during the year. Historical regional reporting."""
+  longTermHouseholds: Measure!
   """Adult recipients of financial assistance with recorded barriers to earning a living."""
   assistanceBarriers: Measure!
   """Monthly payment in SEK per recipient refugee household under the social services definition."""
@@ -21973,6 +22315,8 @@ type SwedishSocialAssistanceYear {
 }
 
 input SwedishSocialAssistanceSelection {
+  """Percent of recipient households receiving financial assistance for 10–12 months during the year. Historical regional reporting."""
+  longTermHouseholds: LongTermHouseholdsChoices
   """Adult recipients of financial assistance with recorded barriers to earning a living."""
   assistanceBarriers: AssistanceBarriersChoices
   """Monthly payment in SEK per recipient refugee household under the social services definition."""
@@ -22016,6 +22360,10 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Historical customer satisfaction index for businesses dealing with municipal authorities. Uses the earlier survey definition."""
+  businessServiceIndex: Measure!
+  """Reported share of industry classes with at least one workplace. The national figure for 2024 is 100.1 percent as published."""
+  industryDiversity: Measure!
   """Private sector results before depreciation and impairment during the fourth quarter."""
   fourthQuarterMargins(year: Int!): BusinessFourthQuarterMarginsFacts
   """Non-financial corporations in million SEK. Holdings are measured at year end and transactions cover the fourth quarter."""
@@ -22212,6 +22560,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Historical customer satisfaction index for businesses dealing with municipal authorities. Uses the earlier survey definition."""
+  businessServiceIndex: BusinessServiceIndexChoices
+  """Reported share of industry classes with at least one workplace. The national figure for 2024 is 100.1 percent as published."""
+  industryDiversity: IndustryDiversityChoices
   """Businesses with at least one workplace in the area per thousand residents."""
   enterpriseDensity: EnterpriseDensityChoices
   """Employees affected by bankruptcy proceedings per thousand residents aged 16 to 64."""
@@ -22959,6 +23311,18 @@ type ElectricityMarketPrices {
 }
 
 type SwedishHospitalCare {
+  """Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  countyReadmissions(year: Int!): HospitalCareCountyReadmissionsFacts
+  """Skåne County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  countyReadmissionsSkane: StatisticalSeries!
+  """Stockholm County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  countyReadmissionsStockholm: StatisticalSeries!
+  """Patients treated per 100,000 residents aged 15 and over by diagnosis and care setting. Groups overlap."""
+  alcoholTreatment: Measure!
+  """Percent of inpatients with alcohol or opioid disorders collecting recommended medication in the same calendar year by county."""
+  dependenceMedication: Measure!
+  """Percent of inpatients readmitted with the same diagnosis group within the calendar year by county."""
+  substanceReadmissions: Measure!
   """Hospital days for patients aged 65 or older ready for discharge per thousand residents."""
   dischargeDelay: Measure!
   """Share of newly diagnosed patients assigned a contact nurse by cancer site."""
@@ -23200,6 +23564,10 @@ type SwedishHospitalCare {
 }
 
 type SwedishHospitalCareYear {
+  """Skåne County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  countyReadmissionsSkane: Reading!
+  """Stockholm County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  countyReadmissionsStockholm: Reading!
   """Breast cancer contact nurse coverage. Share of newly diagnosed patients assigned a contact nurse by cancer site."""
   cancerNursingBreast: Reading!
   """Prostate cancer contact nurse coverage. Share of newly diagnosed patients assigned a contact nurse by cancer site."""
@@ -23285,6 +23653,12 @@ type SwedishHospitalCareYear {
 }
 
 input SwedishHospitalCareSelection {
+  """Patients treated per 100,000 residents aged 15 and over by diagnosis and care setting. Groups overlap."""
+  alcoholTreatment: AlcoholTreatmentChoices
+  """Percent of inpatients with alcohol or opioid disorders collecting recommended medication in the same calendar year by county."""
+  dependenceMedication: DependenceMedicationChoices
+  """Percent of inpatients readmitted with the same diagnosis group within the calendar year by county."""
+  substanceReadmissions: SubstanceReadmissionsChoices
   """Hospital days for patients aged 65 or older ready for discharge per thousand residents."""
   dischargeDelay: DischargeDelayChoices
   """Percentage of outpatient and inpatient cases classified as cost outliers by hospital type."""
@@ -24267,6 +24641,16 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Net municipal auditing costs as a share of total operating costs in parts per thousand."""
+  localAudit(year: Int!): PublicAdministrationLocalAuditFacts
+  """Auditing share. Net municipal auditing costs as a share of total operating costs in parts per thousand."""
+  localAuditCost: StatisticalSeries!
+  """Service points include information sites and toilets. The separate toilet list overlaps. Mapped listings on the retrieval date."""
+  publicAmenities: Measure!
+  """Net cost of municipal commercial operations in SEK per resident at year end."""
+  commercialServiceCost: Measure!
+  """Net municipal audit costs per thousand of total operating costs."""
+  auditCostShare: Measure!
   """Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
   landskronaInvoices(year: Int!): PublicAdministrationLandskronaInvoicesFacts
   """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
@@ -24464,6 +24848,8 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Auditing share. Net municipal auditing costs as a share of total operating costs in parts per thousand."""
+  localAuditCost: Reading!
   """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
   landskronaInvoicesOutside: Reading!
   """Negative lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
@@ -24541,6 +24927,12 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Service points include information sites and toilets. The separate toilet list overlaps. Mapped listings on the retrieval date."""
+  publicAmenities: PublicAmenitiesChoices
+  """Net cost of municipal commercial operations in SEK per resident at year end."""
+  commercialServiceCost: CommercialServiceCostChoices
+  """Net municipal audit costs per thousand of total operating costs."""
+  auditCostShare: AuditCostShareChoices
   """Ledger lines and signed amounts in SEK by report year. Negative entries reduce the net amount. Entries dated outside the report year are included and counted separately."""
   supplierReports: SupplierReportsChoices
   """Foreign-born share of employees divided by the corresponding resident share at ages 18 to 64. One means equal representation."""
@@ -25379,6 +25771,24 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficulties(year: Int!): HealthEquityDailyDifficultiesFacts
+  """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesWalking: StatisticalSeries!
+  """Seeing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesSeeing: StatisticalSeries!
+  """Hearing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesHearing: StatisticalSeries!
+  """Reported difficulties by age. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByAge: Measure!
+  """Reported difficulties by education. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByEducation: Measure!
+  """Reported difficulties by employment status. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByEmployment: Measure!
+  """Reported difficulties by birth region. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByOrigin: Measure!
+  """Reported difficulties by financial circumstances. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByFinances: Measure!
   """Published uncertainty in percentage points for medical and dental care forgone. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   avoidedTreatmentMargins: Measure!
   """Published uncertainty in percentage points for sleep disturbed by traffic. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -25598,6 +26008,12 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesWalking: Reading!
+  """Seeing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesSeeing: Reading!
+  """Hearing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  dailyDifficultiesHearing: Reading!
   """Forgone dental care for cost reasons. Unmet need for medical care at age 16+ and dental cost barriers at ages 16–84. Compare within each question."""
   foregoneCareDental: Reading!
   """Forgone medical care. Unmet need for medical care at age 16+ and dental cost barriers at ages 16–84. Compare within each question."""
@@ -25667,6 +26083,16 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Reported difficulties by age. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByAge: LimitationsByAgeChoices
+  """Reported difficulties by education. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByEducation: LimitationsByEducationChoices
+  """Reported difficulties by employment status. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByEmployment: LimitationsByEmploymentChoices
+  """Reported difficulties by birth region. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByOrigin: LimitationsByOriginChoices
+  """Reported difficulties by financial circumstances. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
+  limitationsByFinances: LimitationsByFinancesChoices
   """Published uncertainty in percentage points for medical and dental care forgone. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   avoidedTreatmentMargins: AvoidedTreatmentMarginsChoices
   """Published uncertainty in percentage points for sleep disturbed by traffic. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -25792,6 +26218,36 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExercise(year: Int!): LivingHabitsCountyExerciseFacts
+  """Västerbotten County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseVasterbotten: StatisticalSeries!
+  """Skåne County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseSkane: StatisticalSeries!
+  """Stockholm County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseStockholm: StatisticalSeries!
+  """Percent of pupils who smoked cigarettes in the past year and still smoke."""
+  schoolSmoking: Measure!
+  """Percent of adults aged 18–84 reporting drug use including use of controlled medicines outside prescription."""
+  adultDrugUse: Measure!
+  """Reported annual litres of pure alcohol per respondent aged 17–84. Survey method changed in 2019."""
+  alcoholVolume: Measure!
+  """Self-reported drinking among people aged 17–84 in percent. High weekly use starts at 14 standard drinks for men and nine for women. Risk combines high weekly or monthly heavy episodic use. Compare like survey methods."""
+  alcoholPatterns: Measure!
+  """Four-year estimates by ending year. Substance groups and time windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySubstanceUse: Measure!
+  """Physical activity and sitting time. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyActivity: Measure!
+  """Gambling participation and risk. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyGambling: Measure!
+  """Tobacco and nicotine use. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyNicotine: Measure!
+  """Fruit and vegetable intake. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyProduce: Measure!
+  """Fish and shellfish intake. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySeafood: Measure!
+  """Sweetened drink frequency. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySweetDrinks: Measure!
   """Survey estimates and response counts for four years ending in the selected year."""
   alcoholRiskWindow: Measure!
   """Survey shares, confidence limits and response counts. Select the same age range for comparisons."""
@@ -26069,6 +26525,12 @@ type SwedishLivingHabits {
 }
 
 type SwedishLivingHabitsYear {
+  """Västerbotten County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseVasterbotten: Reading!
+  """Skåne County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseSkane: Reading!
+  """Stockholm County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  countyExerciseStockholm: Reading!
   """Weekly activity upper confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
   weeklyExerciseUpper: Reading!
   """Weekly activity lower confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
@@ -26128,6 +26590,28 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Percent of pupils who smoked cigarettes in the past year and still smoke."""
+  schoolSmoking: SchoolSmokingChoices
+  """Percent of adults aged 18–84 reporting drug use including use of controlled medicines outside prescription."""
+  adultDrugUse: AdultDrugUseChoices
+  """Reported annual litres of pure alcohol per respondent aged 17–84. Survey method changed in 2019."""
+  alcoholVolume: AlcoholVolumeChoices
+  """Self-reported drinking among people aged 17–84 in percent. High weekly use starts at 14 standard drinks for men and nine for women. Risk combines high weekly or monthly heavy episodic use. Compare like survey methods."""
+  alcoholPatterns: AlcoholPatternsChoices
+  """Four-year estimates by ending year. Substance groups and time windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySubstanceUse: CountySubstanceUseChoices
+  """Physical activity and sitting time. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyActivity: CountyActivityChoices
+  """Gambling participation and risk. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyGambling: CountyGamblingChoices
+  """Tobacco and nicotine use. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyNicotine: CountyNicotineChoices
+  """Fruit and vegetable intake. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyProduce: CountyProduceChoices
+  """Fish and shellfish intake. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySeafood: CountySeafoodChoices
+  """Sweetened drink frequency. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySweetDrinks: CountySweetDrinksChoices
   """Survey estimates and response counts for four years ending in the selected year."""
   alcoholRiskWindow: AlcoholRiskWindowChoices
   """Survey shares, confidence limits and response counts. Select the same age range for comparisons."""
@@ -26321,6 +26805,10 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Support, trust, loneliness and exposure to violence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySocialTies: Measure!
+  """Financial hardship and unexpected expenses. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyHardship: Measure!
   """Fear, threats and mistreatment. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
   safetyWindows: Measure!
   """Trust and support. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
@@ -26403,6 +26891,10 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Support, trust, loneliness and exposure to violence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countySocialTies: CountySocialTiesChoices
+  """Financial hardship and unexpected expenses. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyHardship: CountyHardshipChoices
   """Fear, threats and mistreatment. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
   safetyWindows: SafetyWindowsChoices
   """Trust and support. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
@@ -28008,6 +28500,10 @@ input SwedishInjuryPreventionSelection {
 }
 
 type SwedishMaternalHealth {
+  """Percent of pregnant women smoking or using snus at registration by county."""
+  antenatalTobacco: Measure!
+  """Percent of pregnant women with an AUDIT score of at least six at registration by county."""
+  countyAntenatalAlcoholRisk: Measure!
   """Published percentages for early maternity care and reported tobacco use during early pregnancy."""
   earlyPregnancy(year: Int!): MaternalHealthEarlyPregnancyFacts
   """Early pregnancy tobacco use. Published percentages for early maternity care and reported tobacco use during early pregnancy."""
@@ -28104,6 +28600,10 @@ type SwedishMaternalHealthYear {
 }
 
 input SwedishMaternalHealthSelection {
+  """Percent of pregnant women smoking or using snus at registration by county."""
+  antenatalTobacco: AntenatalTobaccoChoices
+  """Percent of pregnant women with an AUDIT score of at least six at registration by county."""
+  countyAntenatalAlcoholRisk: CountyAntenatalAlcoholRiskChoices
   """Share reporting smoking or snus use in weeks eight to twelve."""
   pregnancyTobacco: PregnancyTobaccoChoices
   """Weight category percentages and mean body mass index by age. Overweight including obesity overlaps both individual categories."""
@@ -29859,6 +30359,8 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Average satisfaction with upkeep of municipal outdoor spaces in percent."""
+  outdoorMaintenance: Measure!
   """Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
   mayTurnoutPlans(year: Int!): PublicOpinionMayTurnoutPlansFacts
   """Will not vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
@@ -30145,6 +30647,8 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Average satisfaction with upkeep of municipal outdoor spaces in percent."""
+  outdoorMaintenance: OutdoorMaintenanceChoices
   """Plans to participate by previous parliamentary election vote. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
   turnoutPlans: TurnoutPlansChoices
   """Intended vote by intention reported in the previous survey. Survey estimates in percent and margins in percentage points. The response base is a count. Compare the same month across years."""
@@ -30292,6 +30796,14 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Fourth-quarter mean sale price in thousands of SEK."""
+  yearEndHousePrices(year: Int!): PropertyMarketYearEndHousePricesFacts
+  """Holiday homes. Fourth-quarter mean sale price in thousands of SEK."""
+  yearEndHousePricesHoliday: StatisticalSeries!
+  """Permanent homes. Fourth-quarter mean sale price in thousands of SEK."""
+  yearEndHousePricesPermanent: StatisticalSeries!
+  """Sales counts, mean purchase and assessed values in thousands of SEK and unweighted price ratios by quarter."""
+  quarterlyHouseSales: Measure!
   """Percentage change over the preceding period or corresponding period a year earlier. The month identifies a three-month period. Select the same calendar month across years."""
   housePriceBarometer: Measure!
   """Fourth-quarter purchases of rental buildings and manufacturing properties."""
@@ -30393,6 +30905,10 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Holiday homes. Fourth-quarter mean sale price in thousands of SEK."""
+  yearEndHousePricesHoliday: Reading!
+  """Permanent homes. Fourth-quarter mean sale price in thousands of SEK."""
+  yearEndHousePricesPermanent: Reading!
   """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
   fourthQuarterPurchasesIndustrial: Reading!
   """Rental building sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
@@ -30434,6 +30950,8 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Sales counts, mean purchase and assessed values in thousands of SEK and unweighted price ratios by quarter."""
+  quarterlyHouseSales: QuarterlyHouseSalesChoices
   """Percentage change over the preceding period or corresponding period a year earlier. The month identifies a three-month period. Select the same calendar month across years."""
   housePriceBarometer: HousePriceBarometerChoices
   """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
@@ -33347,6 +33865,10 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Time spent outdoors. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyOutdoorTime: Measure!
+  """Disruption from traffic noise. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyTrafficNoise: Measure!
   """Reported access to green space near the home in the child environmental health survey by county, in percent."""
   childGreenSpace(year: Int!): EnvironmentalHealthChildGreenSpaceFacts
   """Västerbotten. Reported access to green space near the home in the child environmental health survey by county, in percent."""
@@ -34059,6 +34581,10 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Time spent outdoors. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyOutdoorTime: CountyOutdoorTimeChoices
+  """Disruption from traffic noise. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyTrafficNoise: CountyTrafficNoiseChoices
   """Regular use of wood or other solid fuel at home. Child environmental health survey by county. Compare the same statistic across survey waves."""
   solidFuelAtHomeByCounty: SolidFuelAtHomeByCountyChoices
   """Daily maternal nicotine use or tobacco smoke exposure during pregnancy. Child environmental health survey by county. Compare the same statistic across survey waves."""
@@ -41049,6 +41575,16 @@ input SwedishMedicineSupplySelection {
 }
 
 type SwedishDentalCare {
+  """Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCosts(year: Int!): DentalCareCountyDentalCostsFacts
+  """Västerbotten County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsVasterbotten: StatisticalSeries!
+  """Skåne County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsSkane: StatisticalSeries!
+  """Stockholm County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsStockholm: StatisticalSeries!
+  """Dental health and unmet care. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyDentalCare: Measure!
   """Filled antibiotic prescriptions from dentists per thousand residents using the mean population."""
   dentistPrescribing: Measure!
   """Share of systemic antibacterials plus metronidazole prescribed by dentists."""
@@ -41118,6 +41654,12 @@ type SwedishDentalCare {
 }
 
 type SwedishDentalCareYear {
+  """Västerbotten County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsVasterbotten: Reading!
+  """Skåne County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsSkane: Reading!
+  """Stockholm County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  countyDentalCostsStockholm: Reading!
   """General dental costs per young resident. Net general dental care costs excluding medicines in SEK per member of each age group."""
   dentalCostsYouth: Reading!
   """General dental costs per adult. Net general dental care costs excluding medicines in SEK per member of each age group."""
@@ -41143,6 +41685,8 @@ type SwedishDentalCareYear {
 }
 
 input SwedishDentalCareSelection {
+  """Dental health and unmet care. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
+  countyDentalCare: CountyDentalCareChoices
   """Filled antibiotic prescriptions from dentists per thousand residents using the mean population."""
   dentistPrescribing: DentistPrescribingChoices
   """Share of systemic antibacterials plus metronidazole prescribed by dentists."""
@@ -42522,6 +43066,8 @@ input SwedishLandUseSelection {
 }
 
 type SwedishDisabilitySupport {
+  """Percent of residents aged 0–64 in permanent supported housing under the Social Services Act. Measurement changed in 2021."""
+  supportedHousingReach: Measure!
   """Initial decisions over the twelve months ending in the selected month. The population identifies the child or adult scheme."""
   extraCostDecisions: Measure!
   """Housing staff cost per user including estimated purchases and the published staffing cost index for disability support."""
@@ -42656,6 +43202,8 @@ type SwedishDisabilitySupportYear {
 }
 
 input SwedishDisabilitySupportSelection {
+  """Percent of residents aged 0–64 in permanent supported housing under the Social Services Act. Measurement changed in 2021."""
+  supportedHousingReach: SupportedHousingReachChoices
   """Initial decisions over the twelve months ending in the selected month. The population identifies the child or adult scheme."""
   extraCostDecisions: ExtraCostDecisionsChoices
   """Housing staff cost per user including estimated purchases and the published staffing cost index for disability support."""
@@ -42717,6 +43265,8 @@ input SwedishDisabilitySupportSelection {
 }
 
 type SwedishSocialWork {
+  """Percent of caseworkers with a social work degree and at least one year of child investigation experience."""
+  experiencedCaseworkers: Measure!
   """Purchases in other services, allocated overhead and the share of total operating costs spent on individual and family care have different denominators."""
   familyCareExpenses: Measure!
   """Children per 10000 residents aged 0 to 17. Service groups may overlap."""
@@ -42783,6 +43333,8 @@ type SwedishSocialWorkYear {
 }
 
 input SwedishSocialWorkSelection {
+  """Percent of caseworkers with a social work degree and at least one year of child investigation experience."""
+  experiencedCaseworkers: ExperiencedCaseworkersChoices
   """Purchases in other services, allocated overhead and the share of total operating costs spent on individual and family care have different denominators."""
   familyCareExpenses: FamilyCareExpensesChoices
   """Children affected by talks, information or investigations concerning custody, residence or contact per 10000 children aged 0 to 17."""
@@ -54497,6 +55049,12 @@ type EducationFinanceSchoolFundingFacts {
 }
 
 type SwedishPrevention {
+  """State alcohol shops and agents per 10,000 residents aged 15 and over by county."""
+  alcoholOutlets: Measure!
+  """Weekly hours when at least one state alcohol shop is open in the county."""
+  alcoholOpeningHours: Measure!
+  """Number of permits for direct farm sales of alcoholic beverages by county."""
+  farmSalePermits: Measure!
   """Annual full-time equivalents allocated to retail inspections by local authorities."""
   supervisionStaff(year: Int!): PreventionSupervisionStaffFacts
   """Test purchases of tobacco products and the number of sales outlets checked nationwide."""
@@ -54573,6 +55131,12 @@ type SwedishPreventionYear {
 }
 
 input SwedishPreventionSelection {
+  """State alcohol shops and agents per 10,000 residents aged 15 and over by county."""
+  alcoholOutlets: AlcoholOutletsChoices
+  """Weekly hours when at least one state alcohol shop is open in the county."""
+  alcoholOpeningHours: AlcoholOpeningHoursChoices
+  """Number of permits for direct farm sales of alcoholic beverages by county."""
+  farmSalePermits: FarmSalePermitsChoices
   """Separate visits from premises and authorities reporting no visits. Visits with police overlap other counts."""
   inspectionActivity: InspectionActivityChoices
   """National counts of test purchases and outlets where they took place. An outlet can be checked more than once."""
@@ -56586,4 +57150,652 @@ type PublicAdministrationLandskronaInvoicesFacts {
   negative: AnnualFact!
   """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
   outside: AnnualFact!
+}
+
+"""Choose exact labels from auditCostShare.classifications. Omit a choice to browse."""
+input AuditCostShareChoices {
+  sex: String
+}
+
+"""Choose exact labels from commercialServiceCost.classifications. Omit a choice to browse."""
+input CommercialServiceCostChoices {
+  sex: String
+}
+
+"""Choose exact labels from publicAmenities.classifications. Omit a choice to browse."""
+input PublicAmenitiesChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from supportedHousingReach.classifications. Omit a choice to browse."""
+input SupportedHousingReachChoices {
+  sex: String
+}
+
+"""Choose exact labels from industryDiversity.classifications. Omit a choice to browse."""
+input IndustryDiversityChoices {
+  sex: String
+}
+
+"""Choose exact labels from businessServiceIndex.classifications. Omit a choice to browse."""
+input BusinessServiceIndexChoices {
+  sex: String
+}
+
+"""Choose exact labels from longTermHouseholds.classifications. Omit a choice to browse."""
+input LongTermHouseholdsChoices {
+  sex: String
+}
+
+"""Choose exact labels from outdoorMaintenance.classifications. Omit a choice to browse."""
+input OutdoorMaintenanceChoices {
+  sex: String
+}
+
+"""Choose exact labels from experiencedCaseworkers.classifications. Omit a choice to browse."""
+input ExperiencedCaseworkersChoices {
+  sex: String
+}
+
+"""Choose exact labels from educationLocations.classifications. Omit a choice to browse."""
+input EducationLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from elementaryPupils.classifications. Omit a choice to browse."""
+input ElementaryPupilsChoices {
+  schedule: String
+  stage: String
+  settlement: String
+}
+
+"""Choose exact labels from comprehensivePupils.classifications. Omit a choice to browse."""
+input ComprehensivePupilsChoices {
+  grade: String
+  track: String
+  sex: String
+}
+
+"""Choose exact labels from samiPupils.classifications. Omit a choice to browse."""
+input SamiPupilsChoices {
+  form: String
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from historicalTracks.classifications. Omit a choice to browse."""
+input HistoricalTracksChoices {
+  school: String
+  length: String
+  grade: String
+  track: String
+  sex: String
+}
+
+"""Choose exact labels from schoolGradeSpans.classifications. Omit a choice to browse."""
+input SchoolGradeSpansChoices {
+  management: String
+  profile: String
+  grades: String
+}
+
+"""Choose exact labels from gradeEnrolment.classifications. Omit a choice to browse."""
+input GradeEnrolmentChoices {
+  management: String
+  profile: String
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from firstGradeAge.classifications. Omit a choice to browse."""
+input FirstGradeAgeChoices {
+  management: String
+  profile: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from schoolLanguageChoices.classifications. Omit a choice to browse."""
+input SchoolLanguageChoicesChoices {
+  course: String
+  management: String
+  profile: String
+  language: String
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from dogParks.classifications. Omit a choice to browse."""
+input DogParksChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from parkingLocations.classifications. Omit a choice to browse."""
+input ParkingLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from nightCrashes.classifications. Omit a choice to browse."""
+input NightCrashesChoices {
+  county: String
+  outcome: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from countySweetDrinks.classifications. Omit a choice to browse."""
+input CountySweetDrinksChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countySeafood.classifications. Omit a choice to browse."""
+input CountySeafoodChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyProduce.classifications. Omit a choice to browse."""
+input CountyProduceChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyNicotine.classifications. Omit a choice to browse."""
+input CountyNicotineChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyGambling.classifications. Omit a choice to browse."""
+input CountyGamblingChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyActivity.classifications. Omit a choice to browse."""
+input CountyActivityChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countySubstanceUse.classifications. Omit a choice to browse."""
+input CountySubstanceUseChoices {
+  county: String
+  substance: String
+  recall: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from alcoholPatterns.classifications. Omit a choice to browse."""
+input AlcoholPatternsChoices {
+  pattern: String
+  method: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from alcoholVolume.classifications. Omit a choice to browse."""
+input AlcoholVolumeChoices {
+  method: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from adultDrugUse.classifications. Omit a choice to browse."""
+input AdultDrugUseChoices {
+  recall: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from schoolSmoking.classifications. Omit a choice to browse."""
+input SchoolSmokingChoices {
+  sex: String
+  grade: String
+}
+
+"""Choose exact labels from countyHardship.classifications. Omit a choice to browse."""
+input CountyHardshipChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countySocialTies.classifications. Omit a choice to browse."""
+input CountySocialTiesChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyMentalHealth.classifications. Omit a choice to browse."""
+input CountyMentalHealthChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countySymptoms.classifications. Omit a choice to browse."""
+input CountySymptomsChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyWeight.classifications. Omit a choice to browse."""
+input CountyWeightChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyPain.classifications. Omit a choice to browse."""
+input CountyPainChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from drugRelatedDeaths.classifications. Omit a choice to browse."""
+input DrugRelatedDeathsChoices {
+  county: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from countyDentalCare.classifications. Omit a choice to browse."""
+input CountyDentalCareChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyTrafficNoise.classifications. Omit a choice to browse."""
+input CountyTrafficNoiseChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from countyOutdoorTime.classifications. Omit a choice to browse."""
+input CountyOutdoorTimeChoices {
+  county: String
+  response: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from limitationsByFinances.classifications. Omit a choice to browse."""
+input LimitationsByFinancesChoices {
+  difficulty: String
+  finances: String
+  ageBasis: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from limitationsByOrigin.classifications. Omit a choice to browse."""
+input LimitationsByOriginChoices {
+  difficulty: String
+  origin: String
+  ageBasis: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from limitationsByEmployment.classifications. Omit a choice to browse."""
+input LimitationsByEmploymentChoices {
+  difficulty: String
+  employment: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from limitationsByEducation.classifications. Omit a choice to browse."""
+input LimitationsByEducationChoices {
+  difficulty: String
+  education: String
+  ageBasis: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from limitationsByAge.classifications. Omit a choice to browse."""
+input LimitationsByAgeChoices {
+  difficulty: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from substanceReadmissions.classifications. Omit a choice to browse."""
+input SubstanceReadmissionsChoices {
+  county: String
+  diagnosis: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from dependenceMedication.classifications. Omit a choice to browse."""
+input DependenceMedicationChoices {
+  county: String
+  diagnosis: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from alcoholTreatment.classifications. Omit a choice to browse."""
+input AlcoholTreatmentChoices {
+  county: String
+  diagnosis: String
+  setting: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from countyAntenatalAlcoholRisk.classifications. Omit a choice to browse."""
+input CountyAntenatalAlcoholRiskChoices {
+  county: String
+}
+
+"""Choose exact labels from antenatalTobacco.classifications. Omit a choice to browse."""
+input AntenatalTobaccoChoices {
+  county: String
+  product: String
+}
+
+"""Choose exact labels from farmSalePermits.classifications. Omit a choice to browse."""
+input FarmSalePermitsChoices {
+  county: String
+}
+
+"""Choose exact labels from alcoholOpeningHours.classifications. Omit a choice to browse."""
+input AlcoholOpeningHoursChoices {
+  county: String
+}
+
+"""Choose exact labels from alcoholOutlets.classifications. Omit a choice to browse."""
+input AlcoholOutletsChoices {
+  county: String
+  outlet: String
+}
+
+"""Choose exact labels from realAlcoholPrices.classifications. Omit a choice to browse."""
+input RealAlcoholPricesChoices {
+  beverage: String
+}
+
+"""Choose exact labels from historicalProductPrices.classifications. Omit a choice to browse."""
+input HistoricalProductPricesChoices {
+  product: String
+}
+
+"""Choose exact labels from annualLivingCosts.classifications. Omit a choice to browse."""
+input AnnualLivingCostsChoices {
+  basis: String
+}
+
+"""Choose exact labels from monthlyLivingCosts.classifications. Omit a choice to browse."""
+input MonthlyLivingCostsChoices {
+  month: String
+}
+
+"""Choose exact labels from adjustedInflation.classifications. Omit a choice to browse."""
+input AdjustedInflationChoices {
+  adjustment: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyHouseSales.classifications. Omit a choice to browse."""
+input QuarterlyHouseSalesChoices {
+  home: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from rentChange.classifications. Omit a choice to browse."""
+input RentChangeChoices {
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyBuildingActivity.classifications. Omit a choice to browse."""
+input QuarterlyBuildingActivityChoices {
+  breakdown: String
+  building: String
+  stage: String
+  quarter: String
+}
+
+"""Choose exact labels from newBuildingForms.classifications. Omit a choice to browse."""
+input NewBuildingFormsChoices {
+  building: String
+  period: String
+  form: String
+  statistic: String
+}
+
+"""Choose exact labels from newBuildingHeights.classifications. Omit a choice to browse."""
+input NewBuildingHeightsChoices {
+  building: String
+  period: String
+  storeys: String
+  statistic: String
+}
+
+"""Choose exact labels from aiByWorkforce.classifications. Omit a choice to browse."""
+input AiByWorkforceChoices {
+  question: String
+  response: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from enterpriseTools.classifications. Omit a choice to browse."""
+input EnterpriseToolsChoices {
+  category: String
+  service: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from analyticsPractice.classifications. Omit a choice to browse."""
+input AnalyticsPracticeChoices {
+  question: String
+  response: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from securityPractice.classifications. Omit a choice to browse."""
+input SecurityPracticeChoices {
+  question: String
+  response: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from sustainableTechnology.classifications. Omit a choice to browse."""
+input SustainableTechnologyChoices {
+  question: String
+  response: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from technologySkills.classifications. Omit a choice to browse."""
+input TechnologySkillsChoices {
+  question: String
+  response: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from businessOnlinePresence.classifications. Omit a choice to browse."""
+input BusinessOnlinePresenceChoices {
+  activity: String
+  employees: String
+  statistic: String
+}
+
+"""Choose exact labels from businessInternet.classifications. Omit a choice to browse."""
+input BusinessInternetChoices {
+  population: String
+  access: String
+  employees: String
+  statistic: String
+}
+
+type DigitalWorkplaceAiFacts {
+  """10 to 49 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  small: AnnualFact!
+  """50 to 249 employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  medium: AnnualFact!
+  """250 or more employees. Businesses reporting at least one use of artificial intelligence by employee count, percent."""
+  large: AnnualFact!
+}
+
+type DigitalWorkplaceCloudFacts {
+  """10 to 49 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  small: AnnualFact!
+  """50 to 249 employees. Businesses purchasing cloud computing services by employee count, percent."""
+  medium: AnnualFact!
+  """250 or more employees. Businesses purchasing cloud computing services by employee count, percent."""
+  large: AnnualFact!
+}
+
+type EducationGradeNineLanguagesFacts {
+  """Girls studying French. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  frenchGirls: AnnualFact!
+  """Girls studying Spanish. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  spanishGirls: AnnualFact!
+  """Girls studying German. Grade nine pupils taking a modern language as their language choice across all school management forms."""
+  germanGirls: AnnualFact!
+}
+
+type EducationComprehensiveSchoolRollFacts {
+  """All pupils. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  total: AnnualFact!
+  """Girls. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  girls: AnnualFact!
+  """Boys. Pupils across all grades and tracks, including experimental comprehensive schools."""
+  boys: AnnualFact!
+}
+
+type EducationSchoolMapFacts {
+  """Malmö education sites. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  malmo: AnnualFact!
+  """Skövde municipal schools. Education listings at retrieval. Skövde covers municipal schools and Malmö covers multiple education forms and operators."""
+  skovde: AnnualFact!
+}
+
+type TransportParkingMapFacts {
+  """General parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  listed: AnnualFact!
+  """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
+  accessible: AnnualFact!
+}
+
+type LivingHabitsCountyExerciseFacts {
+  """Stockholm County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  stockholm: AnnualFact!
+  """Skåne County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  skane: AnnualFact!
+  """Västerbotten County. Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
+  vasterbotten: AnnualFact!
+}
+
+type HealthCountyStressFacts {
+  """Stockholm County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  stockholm: AnnualFact!
+  """Skåne County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  skane: AnnualFact!
+  """Västerbotten County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
+  vasterbotten: AnnualFact!
+}
+
+type DentalCareCountyDentalCostsFacts {
+  """Stockholm County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  stockholm: AnnualFact!
+  """Skåne County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  skane: AnnualFact!
+  """Västerbotten County. Respondents skipping needed dental care due to cost, percent across sexes. Four-year windows by ending year."""
+  vasterbotten: AnnualFact!
+}
+
+type HealthEquityDailyDifficultiesFacts {
+  """Hearing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  hearing: AnnualFact!
+  """Seeing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  seeing: AnnualFact!
+  """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
+  walking: AnnualFact!
+}
+
+type HousingAnnualRentMovementFacts {
+  """Mean change in percent. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  change: AnnualFact!
+  """Margin in percentage points. Annual change in rents for rented dwellings, with sampling uncertainty."""
+  margin: AnnualFact!
+}
+
+type HousingYearEndConstructionFacts {
+  """Starts. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  starts: AnnualFact!
+  """Completions. Dwellings in apartment buildings during the fourth quarter, including special housing."""
+  completions: AnnualFact!
+}
+
+type PropertyMarketYearEndHousePricesFacts {
+  """Permanent homes. Fourth-quarter mean sale price in thousands of SEK."""
+  permanent: AnnualFact!
+  """Holiday homes. Fourth-quarter mean sale price in thousands of SEK."""
+  holiday: AnnualFact!
+}
+
+type EconomyHistoricPriceLevelsFacts {
+  """Fixed interest. December indices using a 1987 base of 100. Compare within each adjustment."""
+  fixed: AnnualFact!
+  """Excluding energy. December indices using a 1987 base of 100. Compare within each adjustment."""
+  excludingEnergy: AnnualFact!
+  """Constant taxes. December indices using a 1987 base of 100. Compare within each adjustment."""
+  constantTaxes: AnnualFact!
+}
+
+type HospitalCareCountyReadmissionsFacts {
+  """Stockholm County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  stockholm: AnnualFact!
+  """Skåne County. Inpatients readmitted with an alcohol diagnosis within the calendar year, ages 15 and above, percent across sexes."""
+  skane: AnnualFact!
+}
+
+type PublicAdministrationLocalAuditFacts {
+  """Auditing share. Net municipal auditing costs as a share of total operating costs in parts per thousand."""
+  cost: AnnualFact!
 }

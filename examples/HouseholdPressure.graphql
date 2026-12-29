@@ -1,0 +1,19 @@
+query HouseholdPressure {
+  discover(topic: "socialConditions", search: "privatekonomi län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    dentalCare { countyDentalCosts(year: 2026) { stockholm { value unit } } }
+    health { countyStress(year: 2026) { stockholm { value unit } } }
+    # These are separate survey questions, not linked responses from individuals.
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { socialConditions: { countyHardship: {
+        county: "Stockholm", response: "Cannot cover an unexpected expense", statistic: "Share", sex: "All"
+      } } }
+      { named: COUNTY_DENTAL_COSTS_STOCKHOLM }
+      { named: COUNTY_STRESS_STOCKHOLM }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

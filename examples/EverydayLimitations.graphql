@@ -1,0 +1,22 @@
+query EverydayLimitations {
+  discover(topic: "healthEquity", search: "funktionsnedsättning ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    healthEquity {
+      dailyDifficulties(year: 2026) {
+        hearing { value unit }
+        seeing { value unit }
+        walking { value unit }
+      }
+    }
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { named: DAILY_DIFFICULTIES_HEARING }
+      { healthEquity: { limitationsByAge: {
+        difficulty: "Severe difficulty hearing", age: "16+ years", sex: "All", statistic: "Responses"
+      } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

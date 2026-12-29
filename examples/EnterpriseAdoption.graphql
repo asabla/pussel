@@ -1,0 +1,28 @@
+query EnterpriseAdoption {
+  discover(topic: "digital", search: "molntjänster") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    digital {
+      workplaceAi(year: 2026) {
+        small { value unit }
+        medium { value unit }
+        large { value unit }
+      }
+      workplaceCloud(year: 2026) {
+        small { value unit }
+        medium { value unit }
+        large { value unit }
+      }
+    }
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { named: WORKPLACE_CLOUD_SMALL }
+      { digital: { enterpriseTools: {
+        category: "Cloud services", service: "Purchase cloud computing services",
+        employees: "10–49", statistic: "Margin of error"
+      } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

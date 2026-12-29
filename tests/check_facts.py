@@ -20,6 +20,22 @@ def run(query):
 
 
 cases = {
+    "digital.workplaceAi": "small medium large",
+    "digital.workplaceCloud": "small medium large",
+    "education.gradeNineLanguages": "frenchGirls spanishGirls germanGirls",
+    "education.comprehensiveSchoolRoll": "total girls boys",
+    "education.schoolMap": "malmo skovde",
+    "transport.parkingMap": "listed accessible",
+    "livingHabits.countyExercise": "stockholm skane vasterbotten",
+    "health.countyStress": "stockholm skane vasterbotten",
+    "dentalCare.countyDentalCosts": "stockholm skane vasterbotten",
+    "healthEquity.dailyDifficulties": "hearing seeing walking",
+    "housing.annualRentMovement": "change margin",
+    "housing.yearEndConstruction": "starts completions",
+    "propertyMarket.yearEndHousePrices": "permanent holiday",
+    "economy.historicPriceLevels": "fixed excludingEnergy constantTaxes",
+    "hospitalCare.countyReadmissions": "stockholm skane",
+    "publicAdministration.localAudit": "cost",
     "finance.yearEndFundSaving": "purchases redemptions net holdings",
     "finance.fourthQuarterCurrentAccount": "exports imports balance",
     "finance.yearEndPosition": "net assets liabilities",

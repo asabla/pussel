@@ -473,10 +473,10 @@ def time_columns(key, plan, axis, codes, categories):
     return columns
 
 
-def published_points(values, flags, start, stride, columns):
+def published_points(values, flags, start, stride, columns, through_year):
     points = []
     for offset, year in columns:
-        if not 1950 <= year <= 2025:
+        if not 1950 <= year <= through_year:
             continue
         index = start + stride * offset
         value = values[index] if isinstance(values, list) else values.get(str(index))
@@ -513,6 +513,15 @@ def jsonstat(key, plan, raw, source):
     strides = {k: prod(sizes[i + 1 :]) for i, k in enumerate(ids)}
     time_codes = codes.pop(time_axis)
     periods = time_columns(key, plan, time_axis, time_codes, cats)
+    # A new survey wave can be final while other tables still contain partial years.
+    through_year = plan.get("throughYear", 2025)
+    if through_year != 2025:
+        require(
+            through_year == 2026
+            and provider in ("FOHM", "SCB")
+            and plan.get("period") in (None, "fourYear"),
+            key + " unreviewed publication window",
+        )
 
     for axis, selection in plan.get("slice", {}).items():
         require(set(selection) <= set(codes[axis]), key + " unknown category")
@@ -556,7 +565,9 @@ def jsonstat(key, plan, raw, source):
             "quarterly": ("Quarter", "Q"),
         }.get(plan.get("period"), ("Month", "M"))
         for slot, columns in periods.items():
-            points = published_points(vals, flags, start, strides[time_axis], columns)
+            points = published_points(
+                vals, flags, start, strides[time_axis], columns, through_year
+            )
             if not any(point["value"] is not None for point in points):
                 continue
             label = f"{prefix}{slot}" if slot and prefix != "M" else slot
@@ -977,6 +988,7 @@ def build(cache, plans, records, retrieved):
                     "yearAxis",
                     "metric",
                     "surveyMethod",
+                    "throughYear",
                     "countyAxis",
                     "settlementGroups",
                     "period",

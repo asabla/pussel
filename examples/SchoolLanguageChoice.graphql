@@ -1,0 +1,23 @@
+query SchoolLanguageChoice {
+  discover(topic: "education", search: "språkval") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      gradeNineLanguages(year: 2006) {
+        frenchGirls { value unit }
+        germanGirls { value unit }
+        spanishGirls { value unit }
+      }
+    }
+    compare(fromYear: 2005, toYear: 2006, series: [
+      { named: GRADE_NINE_LANGUAGES_SPANISH_GIRLS }
+      { education: { schoolLanguageChoices: {
+        course: "Language choice", management: "All", profile: "All",
+        language: "Spanish", grade: "9", sex: "Boys"
+      } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

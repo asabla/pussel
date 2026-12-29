@@ -1,0 +1,21 @@
+query RepeatAdmissions {
+  discover(topic: "hospitalCare", search: "återinskrivning län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    hospitalCare {
+      countyReadmissions(year: 2024) {
+        stockholm { value unit }
+        skane { value unit }
+      }
+    }
+    compare(fromYear: 2023, toYear: 2024, series: [
+      { named: COUNTY_READMISSIONS_STOCKHOLM }
+      { hospitalCare: { substanceReadmissions: {
+        county: "Skåne", diagnosis: "Alcohol", sex: "All", age: "15 and older"
+      } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+query CountyExercise {
+  discover(topic: "livingHabits", search: "fysisk aktivitet län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    livingHabits {
+      countyExercise(year: 2026) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit }
+      }
+      countyActivity {
+        classifications(dimension: "County", first: 25) { edges { node { value } } }
+      }
+    }
+    # The 2026 row covers 2023–2026. There is no wave ending in 2025.
+    compare(fromYear: 2024, toYear: 2026, series: [
+      { named: COUNTY_EXERCISE_SKANE }
+      { livingHabits: { countyActivity: {
+        county: "Skåne", response: "At least 150 minutes a week",
+        statistic: "Lower confidence limit", sex: "All"
+      } } }
+      { livingHabits: { countyActivity: {
+        county: "Skåne", response: "At least 150 minutes a week",
+        statistic: "Upper confidence limit", sex: "All"
+      } } }
+      { livingHabits: { countyActivity: {
+        county: "Skåne", response: "At least 150 minutes a week", statistic: "Responses", sex: "All"
+      } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

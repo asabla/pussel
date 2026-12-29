@@ -1,0 +1,29 @@
+query PropertyAndConstruction {
+  discover(topic: "propertyMarket", search: "köpeskilling kvartal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      yearEndHousePrices(year: 2025) {
+        permanent { value unit }
+        holiday { value unit }
+      }
+    }
+    housing {
+      yearEndConstruction(year: 2025) {
+        starts { value unit }
+        completions { value unit }
+      }
+      annualRentMovement(year: 2025) {
+        change { value unit }
+        margin { value unit }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { named: YEAR_END_HOUSE_PRICES_PERMANENT }
+      { propertyMarket: { quarterlyHouseSales: { home: "Holiday home", statistic: "Mean price", quarter: "Q4" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

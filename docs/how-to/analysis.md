@@ -91,6 +91,22 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Compare technology use by business size
+
+Open [EnterpriseAdoption](../../examples/EnterpriseAdoption.graphql). Search for `molntjänster` to find cloud services. Use `workplaceCloud` and `workplaceAi` for the same three employee bands.
+
+In 2026, 74% of businesses with 10–49 employees bought cloud services, compared with 96% of businesses with at least 250 employees. The difference is 22 percentage points. The reported margin for the smaller group is 2 percentage points. That margin applies to one estimate. To assess the difference, check the uncertainty of both estimates and the survey design.
+
+To change the question, inspect `digital.enterpriseTools.classifications` and copy the exact service label into `compare`. Keep the employee band and statistic fixed. The same firm may use multiple services.
+
+## Compare county survey results
+
+Run [CountyExercise](../../examples/CountyExercise.graphql). It requests Skåne’s estimate, lower and upper confidence limits and response count for the same activity threshold. The 2026 result is 65.2%, with limits of 63.8% and 66.7% and 4,314 responses.
+
+Read the 2024 and 2026 rows as four-year periods ending in those years. They share 2023 and 2024. Leave the 2025 gap empty. To compare counties, replace Skåne in every selector and keep the question, sex and window the same.
+
+For a second question, run [HouseholdPressure](../../examples/HouseholdPressure.graphql). It compares financial strain, dental care and stress in Stockholm County. The published percentages cannot establish whether the same people reported all three.
+
 ## Compare student aid across counties
 
 Run [StudyAidByCounty](../../examples/StudyAidByCounty.graphql). In 2025, 78,468 people registered in Skåne received domestic student aid. Payments were SEK 6,112.7 million. The 239,130 borrowers in the same example had outstanding loans on 1 January. The borrower count includes people who completed their studies in earlier years.
