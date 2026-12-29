@@ -18,6 +18,10 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Arbetsformedlingen="data.arbetsformedlingen.se",
+    Karlskrona="service.karlskrona.se",
+    Tierp="www.tierp.se",
+    Alvkarleby="www.alvkarleby.se",
     Habo="www.habo.se",
     Varberg="varberg.se",
     Helsingborg="oppnadata.helsingborg.se",
@@ -117,7 +121,13 @@ def download(cache, plans):
     def fetch(key, url, maximum, provider=None, body=None):
         if provider:
             u = parse.urlsplit(url)
-            annual.require(u.scheme == "https" and u.netloc == HOSTS[provider], key)
+            host = HOSTS[provider]
+            if provider == "Karlskrona" and key in (
+                "Karlskrona-pumps",
+                "Karlskrona-parking",
+            ):
+                host = "opendata.arcgis.com"
+            annual.require(u.scheme == "https" and u.netloc == host, key)
             time.sleep({"Riksbank": 13, "Courts": 7, "SLU": 4}.get(provider, 1))
         print("Downloading", key, flush=True)
         if body:

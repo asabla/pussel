@@ -240,7 +240,20 @@ def validate_scope(key, plan, codes, cats):
             key + " requires the national maternity care total",
         )
 
-    if "Region" in codes:
+    if plan.get("settlementGroups"):
+        # The three national settlement classes exclude both counties and the country total.
+        require(
+            plan["provider"] == "FOHM"
+            and codes.get("Region") == ["31", "32", "33"]
+            and cats["Region"]["label"]
+            == {
+                "31": "Storstäder och storstadsnära kommuner",
+                "32": "Större städer och kommuner nära större stad",
+                "33": "Mindre städer/tätorter och landsbygdskommuner",
+            },
+            key + " unexpected settlement classification",
+        )
+    elif "Region" in codes:
         national = plan.get("nationalCode", "00")
         require(
             codes["Region"] == [national]
@@ -457,6 +470,10 @@ def jsonstat(key, plan, raw, source):
 
     describe_publication(key, plan, source, d, cats, time_axis)
 
+    # Fixed national dimensions are implicit. Settlement groups identify distinct series.
+    implicit = {"freq", "geo"}
+    if not plan.get("settlementGroups"):
+        implicit.add("Region")
     for combo in product(*codes.values()):
         dims = dict(zip(codes, combo))
         axes = [
@@ -466,8 +483,7 @@ def jsonstat(key, plan, raw, source):
         labels = [
             a["label"]
             for a in axes
-            if a["dimension"] not in ("freq", "geo", "Region")
-            and a["code"] != "EliminatedValue"
+            if a["dimension"] not in implicit and a["code"] != "EliminatedValue"
         ]
         start = sum(strides[k] * cats[k]["index"][v] for k, v in dims.items())
         series_id = ":".join(
@@ -475,7 +491,7 @@ def jsonstat(key, plan, raw, source):
             + [
                 quote(v, safe="")
                 for k, v in dims.items()
-                if k not in ("freq", "geo", "Region") and v != "EliminatedValue"
+                if k not in implicit and v != "EliminatedValue"
             ]
         )
 

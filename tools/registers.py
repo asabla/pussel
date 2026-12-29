@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 import annual_registers
 import catalogue_counts
+import work_registers
 
 RIDE_COLUMNS = [
     "Län",
@@ -461,6 +462,17 @@ def snapshot(key, raw, source, captured, layout=None):
     source["licence"] = (
         "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
     )
+    if source["provider"] == "Arbetsformedlingen":
+        published, unit, observations = work_registers.publication(
+            raw, captured, layout["report"]
+        )
+        return (
+            dict(
+                reading(key, axes, published, unit, count),
+                snapshot=published.isoformat(),
+            )
+            for axes, count in observations
+        )
     if source["provider"] == "Helsingborg":
         source["licence"] = "CC BY 4.0"
         return service_listings(key, raw, captured, layout)
@@ -497,15 +509,30 @@ def snapshot(key, raw, source, captured, layout=None):
     return readers[source["provider"]](key, raw, captured)
 
 
+def map_rows(raw, layout):
+    if layout["format"] == "geojson":
+        collection = json.loads(raw)
+        if collection["type"] != "FeatureCollection":
+            raise ValueError("Expected a feature collection")
+        for feature in collection["features"]:
+            geometry = feature["geometry"]
+            if feature["type"] != "Feature" or geometry["type"] != "Point":
+                raise ValueError("Expected a point listing")
+            longitude, latitude = geometry["coordinates"]
+            yield dict(feature["properties"], latitude=latitude, longitude=longitude)
+    elif layout["format"] == "json":
+        yield from json.loads(raw)
+    else:
+        text = raw.decode(layout.get("encoding", "utf-8-sig"))
+        for row in csv.DictReader(StringIO(text), delimiter=layout["delimiter"]):
+            # Some exports include a separator row directly below the headings.
+            if any(row.values()):
+                yield row
+
+
 def mapped_locations(key, raw, captured, layout):
     """Keep distinct listings at the same address. Some maps publish no local ID."""
-    rows = (
-        json.loads(raw)
-        if layout["format"] == "json"
-        else csv.DictReader(
-            StringIO(raw.decode("utf-8-sig")), delimiter=layout["delimiter"]
-        )
-    )
+    rows = map_rows(raw, layout)
     sites = {}
     for row in rows:
         if "point" in layout:

@@ -12,7 +12,7 @@ import json
 import sys
 from bisect import bisect_left
 from calendar import monthrange
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from itertools import product
 from pathlib import Path
@@ -751,23 +751,80 @@ def branch_cells(layout, raw):
                 yield (name,), int(year), Decimal(count)
 
 
-def check_mapped_listings(layout, raw, series, captured):
-    if layout["format"] == "json":
-        records = json.loads(raw)
+def check_work_register(raw, series, layout, captured):
+    document = json.loads(raw)
+    data = document["data"].values()
+    if layout["report"] == "routes":
+        published = document["metadata"]["generated_at"]
+        expected = {
+            (area["preferred_label"], target["preferred_label"]): target["commuters"]
+            for area in data
+            for target in area["destinations"]
+        }
     else:
-        records = csv.DictReader(
-            io.StringIO(raw.decode("utf-8-sig")), delimiter=layout["delimiter"]
+        published = document["metadata"]["source_date"]
+        occupations = {
+            item["id"]: item
+            for profile in data
+            for item in profile["analysis_occupations"]
+        }
+        recruitment = {
+            "Shortage": "brist",
+            "Balance": "balans",
+            "Surplus": "överskott",
+            "Recruitment difficulties despite available labour": "paradox",
+            "Unassessed": None,
+        }
+        demand = {
+            "Rising": "öka",
+            "Stable": "vara oförändrad",
+            "Falling": "minska",
+            "Unassessed": None,
+        }
+        expected = Counter(
+            (row["recruitment_situation"], row["forecast"])
+            for job in occupations.values()
+            for row in job["analyses"]
+            if row["region"]["name"] == "Sverige"
         )
+    for item in series:
+        pair = tuple(axis["code"] for axis in item["axes"])
+        if layout["report"] == "outlook":
+            pair = recruitment[pair[0]], demand[pair[1]]
+        assert item["snapshot"] == published <= captured
+        assert item["points"] == [
+            dict(year=int(published[:4]), value=expected.pop(pair))
+        ]
+    assert not expected
+    return len(series)
+
+
+def check_mapped_listings(layout, raw, series, captured):
     expected = []
-    for row in records:
-        if "point" in layout:
-            pair = row[layout["point"]].split(",")
-        else:
-            pair = [row[layout[axis]] for axis in ("latitude", "longitude")]
-        if layout.get("allowMissingPair") and pair == ["", ""]:
-            continue
-        lat, lon = map(float, pair)
-        expected.append((lat, lon, row[layout["name"]].strip()))
+    if layout["format"] == "geojson":
+        for feature in json.loads(raw)["features"]:
+            lon, lat = feature["geometry"]["coordinates"]
+            expected.append((lat, lon, feature["properties"][layout["name"]].strip()))
+    else:
+        records = (
+            json.loads(raw)
+            if layout["format"] == "json"
+            else csv.DictReader(
+                io.StringIO(raw.decode(layout.get("encoding", "utf-8-sig"))),
+                delimiter=layout["delimiter"],
+            )
+        )
+        for row in records:
+            if not any(row.values()):
+                continue
+            if "point" in layout:
+                pair = row[layout["point"]].split(",")
+            else:
+                pair = [row[layout[axis]] for axis in ("latitude", "longitude")]
+            if layout.get("allowMissingPair") and pair == ["", ""]:
+                continue
+            lat, lon = map(float, pair)
+            expected.append((lat, lon, row[layout["name"]].strip()))
     (item,) = series
     assert item["snapshot"] == captured
     assert [a["code"] for a in item["axes"]] == [layout["area"], layout["feature"]]
@@ -1257,6 +1314,8 @@ def check_recycling(raw, series, captured):
 
 
 def check_register(raw, series, plan, captured):
+    if plan["provider"] == "Arbetsformedlingen":
+        return check_work_register(raw, series, plan["layout"], captured)
     if plan["provider"] == "Helsingborg":
         return check_local_services(raw, series, plan["layout"], captured)
     if "feature" in plan["layout"]:
@@ -1285,6 +1344,10 @@ def check_register(raw, series, plan, captured):
     if provider == "JobTech":
         return check_register_counts(raw, series, key, int(captured[:4]))
 
+    return check_csv_register(raw, series, provider, captured)
+
+
+def check_csv_register(raw, series, provider, captured):
     actual = {}
     for item in series:
         (point,) = item["points"]

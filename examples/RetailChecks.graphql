@@ -1,0 +1,18 @@
+query RetailChecks {
+  discover(topic: "prevention", search: "kontrollköp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    prevention {
+      retailChecks(year: 2024) {
+        outlets { value unit }
+        purchases { value unit source { publisher portalUri } }
+      }
+      schoolPolicies(year: 2024) {
+        compulsory { value unit }
+        upperSecondary { value unit }
+      }
+      supervisionStaff(year: 2024) { tobacco { value unit } }
+    }
+  }
+}

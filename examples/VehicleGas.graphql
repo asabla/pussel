@@ -1,0 +1,21 @@
+query VehicleGas {
+  discover(topic: "energy", search: "fordonsgas") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      decemberVehicleGas(year: 2025) {
+        compressed { value unit }
+        compressedBiogas { value unit }
+        liquefied { value unit }
+        liquefiedBiogas { value unit }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { energy: { monthlyVehicleGas: { form: "Compressed", fuel: "All", month: "12" } } }
+      { named: DECEMBER_VEHICLE_GAS_LIQUEFIED }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

@@ -540,6 +540,8 @@ type Reading {
 }
 
 type Sweden {
+  """Prevention of harm from alcohol, drugs, doping, tobacco and gambling, including local policies, partnerships and inspections."""
+  prevention: SwedishPrevention!
   """Organised sport, participation and support for sports clubs."""
   sport: SwedishSport!
   """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
@@ -735,6 +737,18 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGas(year: Int!): EnergyDecemberVehicleGasFacts
+  """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasLiquefiedBiogas: StatisticalSeries!
+  """Liquefied vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasLiquefied: StatisticalSeries!
+  """Compressed biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasCompressedBiogas: StatisticalSeries!
+  """Compressed vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasCompressed: StatisticalSeries!
+  """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use one physical form and calendar month."""
+  monthlyVehicleGas: Measure!
   """January consumption in Västerhiske in Umeå in kilowatt hours. A missing day excludes the month."""
   januaryDemand(year: Int!): EnergyJanuaryDemandFacts
   """January district heating consumption. January consumption in Västerhiske in Umeå in kilowatt hours. A missing day excludes the month."""
@@ -1007,6 +1021,8 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Frequency of attitudes and personal action. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  climateResponsesBySettlement: Measure!
   """Annual percentage change in production emissions for the selected quarter. Select the same calendar quarter across years."""
   productionEmissionsChange: Measure!
   """Greenhouse gas emissions from medical gases per resident in carbon dioxide equivalents."""
@@ -1315,6 +1331,34 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Percentage change in consumer prices from December of the previous year."""
+  decemberInflation(year: Int!): EconomyDecemberInflationFacts
+  """December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  decemberOutput(year: Int!): EconomyDecemberOutputFacts
+  """Fixed rate inflation excluding energy. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationExcludingEnergy: StatisticalSeries!
+  """Inflation at fixed interest rates. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationFixedRates: StatisticalSeries!
+  """Consumer price inflation. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationHeadline: StatisticalSeries!
+  """Annual real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  decemberOutputAnnual: StatisticalSeries!
+  """Monthly real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  decemberOutputMonthly: StatisticalSeries!
+  """Weights per thousand, contributions in percentage points, changes in percent and index levels. Historical values are partly modelled. Analytical groups differ from the goods and services split."""
+  priceContributions: Measure!
+  """Index levels, index starts and annual links. Modelled historical series use the 2018 consumption classification. Select the same calendar month across years."""
+  taxAndInterestIndices: Measure!
+  """Indices with 2020 equal to 100, percentage changes and weights per thousand. The weight basis changed in 2005. Earlier years are partly modelled. Select the same calendar month across years."""
+  fixedRateDivisions: Measure!
+  """Monthly European harmonised indices at actual or constant tax rates with 2015 equal to 100. Rates of change use percent. The series end in 2025."""
+  harmonisedInflationHistory: Measure!
+  """Consumer price indices with 2020 equal to 100 and monthly or annual percentage changes. Fixed mortgage rates remove the direct effect of rate changes. Compare the same month."""
+  consumerInflation: Measure!
+  """Standardised cyclical positions and changes relative to the preceding period. These figures describe the cycle around a trend. Select the same calendar month across years."""
+  businessCycleSignals: Measure!
+  """Real GDP at market prices with 2011 equal to 100 or percentage changes. Select the adjustment matching the comparison period. Select the same calendar month across years."""
+  monthlyGdpSignal: Measure!
   """Gross regional product at current prices in thousand SEK per resident, nationwide. The geographic bases are alternatives."""
   productionPerResident(year: Int!): EconomyProductionPerResidentFacts
   """Municipal basis per resident. Gross regional product at current prices in thousand SEK per resident, nationwide. The geographic bases are alternatives."""
@@ -1452,6 +1496,18 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  decemberLending(year: Int!): FinanceDecemberLendingFacts
+  """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  decemberLendingCompanies: StatisticalSeries!
+  """Loans to households. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  decemberLendingHouseholds: StatisticalSeries!
+  """Issued amounts in million SEK by issuer and currency. All currencies include domestic and foreign amounts. Select the same calendar month across years."""
+  securityMaturities: Measure!
+  """Assets and liabilities in million SEK. The aggregate includes the central bank. Select the same calendar month across years."""
+  monetaryPositions: Measure!
+  """Outstanding lending in million SEK. Original and remaining fixation periods classify the same loans on different bases. Select the same calendar month across years."""
+  loanFixingPeriods: Measure!
   """Financial soundness indicators expressed as percentages. Each indicator has its own denominator. Select the same calendar quarter across years."""
   bankSoundness: Measure!
   """Holdings at period end and net cash flows during the period in million SEK. Asset totals include their components. Select the same calendar quarter across years."""
@@ -2110,6 +2166,48 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Employer sick pay period across all sectors and sexes during December."""
+  decemberAbsence(year: Int!): WorkDecemberAbsenceFacts
+  """Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayroll(year: Int!): WorkDecemberPayrollFacts
+  """National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlook(year: Int!): WorkNationalOutlookFacts
+  """Compensated days. Employer sick pay period across all sectors and sexes during December."""
+  decemberAbsenceDays: StatisticalSeries!
+  """Absence in percent. Employer sick pay period across all sectors and sexes during December."""
+  decemberAbsenceShare: StatisticalSeries!
+  """Preliminary tax withheld. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollWithheld: StatisticalSeries!
+  """Benefits. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollBenefits: StatisticalSeries!
+  """Wages and salaries. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollPayroll: StatisticalSeries!
+  """Shortage and falling demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookFalling: StatisticalSeries!
+  """Shortage and stable demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookStable: StatisticalSeries!
+  """Shortage and rising demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookRising: StatisticalSeries!
+  """Employer sick pay period by sector and sex. Changes in shares use percentage points. Other changes are annual percentages. Margins are published for the business sector. Compare the same month."""
+  sickPayByIndustry: Measure!
+  """Absence shares, compensated days and ongoing spells. Changes in shares use percentage points. Other annual changes use percent. Select the same calendar month across years."""
+  sickPayBySector: Measure!
+  """Hours in thousands and annual percentage changes for ongoing jobs. Industry totals overlap with components. Select the same calendar month across years."""
+  hoursByIndustry: Measure!
+  """Jobs and annual percentage changes. A person can hold multiple jobs. Select the same calendar month across years."""
+  activeJobs: Measure!
+  """Payroll amounts in thousand SEK and annual percentage changes. Employer contributions and preliminary tax withheld are separate items. Select the same calendar month across years."""
+  payrollBySector: Measure!
+  """Percentage change in labour cost indices compared with the same month a year earlier. Select the same calendar month across years."""
+  labourCostGrowth: Measure!
+  """Preliminary and final salary indices for non-manual employees. January 2008 equals 100. Select the same calendar month across years."""
+  salaryIndices: Measure!
+  """Manual and non-manual employees by industry. January 2008 equals 100. Compare the same month and publication status."""
+  monthlyLabourCosts: Measure!
+  """Distinct national occupational assessments from February 2026 by current recruitment situation and expected change in demand over five years. Profiles sharing an assessment count once. Unassessed occupations have no forecast."""
+  occupationForecasts: Measure!
+  """Commuters travelling between two areas. The 2026 release lists up to ten destinations per origin within 150 km with at least ten commuters. Missing routes are unknown."""
+  commuterRoutes: Measure!
   """National labour force survey estimates for people aged 15 to 74 in thousands."""
   surveyWork(year: Int!): WorkSurveyWorkFacts
   """Labour supply and openings in the fourth quarter. People and vacancies are separate units."""
@@ -2733,9 +2831,11 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Percentage change from the previous month or the same month a year earlier. Select the same calendar month across years."""
+  carRegistrationGrowth: Measure!
   """Published Helsingborg records by use and recorded status. These counts describe listings without indicating space counts or current availability."""
   parkingListings: Measure!
-  """Charging stations and bicycle pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  """Charging stations, bicycle parking and pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
   travelFacilities: Measure!
   """Mapped bus services in Malmö by direction. Count both directions separately."""
   malmoNetwork(year: Int!): TransportMalmoNetworkFacts
@@ -3317,6 +3417,8 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Agricultural building costs excluding wage drift and VAT, with 1980 equal to 100. Select the same calendar month across years."""
+  farmBuildingCosts: Measure!
   """Monthly agricultural building costs indexed to 2015, excluding wage drift and VAT."""
   farmBuildingIndex: Measure!
   """Average SEK per dairy farm in Sweden with standard output of at least EUR 500,000. Revenue and costs exclude forestry."""
@@ -3925,6 +4027,8 @@ type SwedishStudentFinance {
 }
 
 type SwedenYear {
+  """Prevention of harm from alcohol, drugs, doping, tobacco and gambling, including local policies, partnerships and inspections."""
+  prevention: SwedishPreventionYear!
   """Organised sport, participation and support for sports clubs."""
   sport: SwedishSportYear!
   """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
@@ -4103,6 +4207,14 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasLiquefiedBiogas: Reading!
+  """Liquefied vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasLiquefied: Reading!
+  """Compressed biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasCompressedBiogas: Reading!
+  """Compressed vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  decemberVehicleGasCompressed: Reading!
   """January district heating consumption. January consumption in Västerhiske in Umeå in kilowatt hours. A missing day excludes the month."""
   januaryDemandHeat: Reading!
   """January electricity consumption. January consumption in Västerhiske in Umeå in kilowatt hours. A missing day excludes the month."""
@@ -4352,6 +4464,16 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Fixed rate inflation excluding energy. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationExcludingEnergy: Reading!
+  """Inflation at fixed interest rates. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationFixedRates: Reading!
+  """Consumer price inflation. Percentage change in consumer prices from December of the previous year."""
+  decemberInflationHeadline: Reading!
+  """Annual real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  decemberOutputAnnual: Reading!
+  """Monthly real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  decemberOutputMonthly: Reading!
   """Municipal basis per resident. Gross regional product at current prices in thousand SEK per resident, nationwide. The geographic bases are alternatives."""
   productionPerResidentMunicipal: Reading!
   """Regional basis per resident. Gross regional product at current prices in thousand SEK per resident, nationwide. The geographic bases are alternatives."""
@@ -4407,6 +4529,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  decemberLendingCompanies: Reading!
+  """Loans to households. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  decemberLendingHouseholds: Reading!
   """Households share of market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
   decemberOwnershipHouseholdShare: Reading!
   """Total market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
@@ -4647,6 +4773,22 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Compensated days. Employer sick pay period across all sectors and sexes during December."""
+  decemberAbsenceDays: Reading!
+  """Absence in percent. Employer sick pay period across all sectors and sexes during December."""
+  decemberAbsenceShare: Reading!
+  """Preliminary tax withheld. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollWithheld: Reading!
+  """Benefits. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollBenefits: Reading!
+  """Wages and salaries. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  decemberPayrollPayroll: Reading!
+  """Shortage and falling demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookFalling: Reading!
+  """Shortage and stable demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookStable: Reading!
+  """Shortage and rising demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  nationalOutlookRising: Reading!
   """Unemployed people. National labour force survey estimates for people aged 15 to 74 in thousands."""
   surveyWorkUnemployed: Reading!
   """People in employment. National labour force survey estimates for people aged 15 to 74 in thousands."""
@@ -5332,6 +5474,8 @@ type SeriesChange {
 
 """Choose one named series or one subject. For a subject, choose one measure and fill in its categories."""
 input SeriesSelection {
+  """Prevention of harm from alcohol, drugs, doping, tobacco and gambling, including local policies, partnerships and inspections."""
+  prevention: SwedishPreventionSelection
   """Organised sport, participation and support for sports clubs."""
   sport: SwedishSportSelection
   """Accreditations and identified organisations in Sweden by field of work, measured on the register capture date."""
@@ -5511,6 +5655,84 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Shortage and rising demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  NATIONAL_OUTLOOK_RISING
+  """Shortage and stable demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  NATIONAL_OUTLOOK_STABLE
+  """Shortage and falling demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  NATIONAL_OUTLOOK_FALLING
+  """Apartment building costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  DECEMBER_CONSTRUCTION_APARTMENTS
+  """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  DECEMBER_CONSTRUCTION_HOUSES
+  """Wages and salaries. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  DECEMBER_PAYROLL_PAYROLL
+  """Benefits. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  DECEMBER_PAYROLL_BENEFITS
+  """Preliminary tax withheld. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  DECEMBER_PAYROLL_WITHHELD
+  """Absence in percent. Employer sick pay period across all sectors and sexes during December."""
+  DECEMBER_ABSENCE_SHARE
+  """Compensated days. Employer sick pay period across all sectors and sexes during December."""
+  DECEMBER_ABSENCE_DAYS
+  """Loans to households. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  DECEMBER_LENDING_HOUSEHOLDS
+  """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  DECEMBER_LENDING_COMPANIES
+  """Compressed vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  DECEMBER_VEHICLE_GAS_COMPRESSED
+  """Compressed biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  DECEMBER_VEHICLE_GAS_COMPRESSED_BIOGAS
+  """Liquefied vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  DECEMBER_VEHICLE_GAS_LIQUEFIED
+  """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  DECEMBER_VEHICLE_GAS_LIQUEFIED_BIOGAS
+  """Import volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  DECEMBER_TRADE_VOLUMES_IMPORTS
+  """Export volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  DECEMBER_TRADE_VOLUMES_EXPORTS
+  """Monthly real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  DECEMBER_OUTPUT_MONTHLY
+  """Annual real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  DECEMBER_OUTPUT_ANNUAL
+  """Consumer price inflation. Percentage change in consumer prices from December of the previous year."""
+  DECEMBER_INFLATION_HEADLINE
+  """Inflation at fixed interest rates. Percentage change in consumer prices from December of the previous year."""
+  DECEMBER_INFLATION_FIXED_RATES
+  """Fixed rate inflation excluding energy. Percentage change in consumer prices from December of the previous year."""
+  DECEMBER_INFLATION_EXCLUDING_ENERGY
+  """Children covered. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  DECEMBER_CARE_CHILDREN
+  """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  DECEMBER_CARE_RECIPIENTS
+  """Initial grants. Initial assistance allowance decisions over the twelve months ending in December."""
+  DECEMBER_ASSISTANCE_GRANTED
+  """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
+  DECEMBER_ASSISTANCE_DECLINED
+  """Compulsory schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  SCHOOL_POLICIES_COMPULSORY
+  """Upper secondary schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  SCHOOL_POLICIES_UPPER_SECONDARY
+  """Tobacco outlets checked. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  RETAIL_CHECKS_OUTLETS
+  """Tobacco test purchases. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  RETAIL_CHECKS_PURCHASES
+  """Retail beer supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  SUPERVISION_STAFF_BEER
+  """Retail tobacco supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  SUPERVISION_STAFF_TOBACCO
+  """Metropolitan areas. Share of adults reporting a green space within walking distance by settlement group."""
+  GREEN_SPACE_BY_AREA_METROPOLITAN
+  """Larger cities and surroundings. Share of adults reporting a green space within walking distance by settlement group."""
+  GREEN_SPACE_BY_AREA_LARGER_CITIES
+  """Smaller towns and rural areas. Share of adults reporting a green space within walking distance by settlement group."""
+  GREEN_SPACE_BY_AREA_SMALLER_TOWNS_AND_RURAL
+  """Metropolitan areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  SUMMER_HEAT_BY_AREA_METROPOLITAN
+  """Larger cities and surroundings. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  SUMMER_HEAT_BY_AREA_LARGER_CITIES
+  """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  SUMMER_HEAT_BY_AREA_SMALLER_TOWNS_AND_RURAL
   """Apartment building costs. Fourth quarter construction cost indices excluding VAT with 2015 as the base year."""
   YEAR_END_BUILDING_COSTS_APARTMENTS
   """Group built house costs. Fourth quarter construction cost indices excluding VAT with 2015 as the base year."""
@@ -9401,6 +9623,8 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use one physical form and calendar month."""
+  monthlyVehicleGas: MonthlyVehicleGasChoices
   """Monthly kilowatt hours in two local service areas in Umeå. Only months with every day reported are included."""
   districtConsumption: DistrictConsumptionChoices
   """Million cubic metres including LNG. Deliveries include several nested industry groups. The statistical difference is a balancing item."""
@@ -10206,6 +10430,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Frequency of attitudes and personal action. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  climateResponsesBySettlement: ClimateResponsesBySettlementChoices
   """Annual percentage change in production emissions for the selected quarter. Select the same calendar quarter across years."""
   productionEmissionsChange: ProductionEmissionsChangeChoices
   """Greenhouse gas emissions from medical gases per resident in carbon dioxide equivalents."""
@@ -11103,6 +11329,20 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Weights per thousand, contributions in percentage points, changes in percent and index levels. Historical values are partly modelled. Analytical groups differ from the goods and services split."""
+  priceContributions: PriceContributionsChoices
+  """Index levels, index starts and annual links. Modelled historical series use the 2018 consumption classification. Select the same calendar month across years."""
+  taxAndInterestIndices: TaxAndInterestIndicesChoices
+  """Indices with 2020 equal to 100, percentage changes and weights per thousand. The weight basis changed in 2005. Earlier years are partly modelled. Select the same calendar month across years."""
+  fixedRateDivisions: FixedRateDivisionsChoices
+  """Monthly European harmonised indices at actual or constant tax rates with 2015 equal to 100. Rates of change use percent. The series end in 2025."""
+  harmonisedInflationHistory: HarmonisedInflationHistoryChoices
+  """Consumer price indices with 2020 equal to 100 and monthly or annual percentage changes. Fixed mortgage rates remove the direct effect of rate changes. Compare the same month."""
+  consumerInflation: ConsumerInflationChoices
+  """Standardised cyclical positions and changes relative to the preceding period. These figures describe the cycle around a trend. Select the same calendar month across years."""
+  businessCycleSignals: BusinessCycleSignalsChoices
+  """Real GDP at market prices with 2011 equal to 100 or percentage changes. Select the adjustment matching the comparison period. Select the same calendar month across years."""
+  monthlyGdpSignal: MonthlyGdpSignalChoices
   """National figures from regional and municipal accounts. Select one geographic basis and denominator. Never add the two estimates."""
   regionalProduct: RegionalProductChoices
   """Quarterly changes in thousand SEK. Choose current or constant prices. Negative values indicate reductions. Select the same calendar quarter across years."""
@@ -11440,6 +11680,12 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Issued amounts in million SEK by issuer and currency. All currencies include domestic and foreign amounts. Select the same calendar month across years."""
+  securityMaturities: SecurityMaturitiesChoices
+  """Assets and liabilities in million SEK. The aggregate includes the central bank. Select the same calendar month across years."""
+  monetaryPositions: MonetaryPositionsChoices
+  """Outstanding lending in million SEK. Original and remaining fixation periods classify the same loans on different bases. Select the same calendar month across years."""
+  loanFixingPeriods: LoanFixingPeriodsChoices
   """Financial soundness indicators expressed as percentages. Each indicator has its own denominator. Select the same calendar quarter across years."""
   bankSoundness: BankSoundnessChoices
   """Holdings at period end and net cash flows during the period in million SEK. Asset totals include their components. Select the same calendar quarter across years."""
@@ -13408,6 +13654,26 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Employer sick pay period by sector and sex. Changes in shares use percentage points. Other changes are annual percentages. Margins are published for the business sector. Compare the same month."""
+  sickPayByIndustry: SickPayByIndustryChoices
+  """Absence shares, compensated days and ongoing spells. Changes in shares use percentage points. Other annual changes use percent. Select the same calendar month across years."""
+  sickPayBySector: SickPayBySectorChoices
+  """Hours in thousands and annual percentage changes for ongoing jobs. Industry totals overlap with components. Select the same calendar month across years."""
+  hoursByIndustry: HoursByIndustryChoices
+  """Jobs and annual percentage changes. A person can hold multiple jobs. Select the same calendar month across years."""
+  activeJobs: ActiveJobsChoices
+  """Payroll amounts in thousand SEK and annual percentage changes. Employer contributions and preliminary tax withheld are separate items. Select the same calendar month across years."""
+  payrollBySector: PayrollBySectorChoices
+  """Percentage change in labour cost indices compared with the same month a year earlier. Select the same calendar month across years."""
+  labourCostGrowth: LabourCostGrowthChoices
+  """Preliminary and final salary indices for non-manual employees. January 2008 equals 100. Select the same calendar month across years."""
+  salaryIndices: SalaryIndicesChoices
+  """Manual and non-manual employees by industry. January 2008 equals 100. Compare the same month and publication status."""
+  monthlyLabourCosts: MonthlyLabourCostsChoices
+  """Distinct national occupational assessments from February 2026 by current recruitment situation and expected change in demand over five years. Profiles sharing an assessment count once. Unassessed occupations have no forecast."""
+  occupationForecasts: OccupationForecastsChoices
+  """Commuters travelling between two areas. The 2026 release lists up to ten destinations per origin within 150 km with at least ten commuters. Missing routes are unknown."""
+  commuterRoutes: CommuterRoutesChoices
   """Share of residents aged 16 to 64 unemployed or in a programme for at least one day."""
   annualJoblessness: AnnualJoblessnessChoices
   """November employment among people needing protection and their relatives aged 20 to 64 after four to six years of residence."""
@@ -13822,9 +14088,11 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Percentage change from the previous month or the same month a year earlier. Select the same calendar month across years."""
+  carRegistrationGrowth: CarRegistrationGrowthChoices
   """Published Helsingborg records by use and recorded status. These counts describe listings without indicating space counts or current availability."""
   parkingListings: ParkingListingsChoices
-  """Charging stations and bicycle pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  """Charging stations, bicycle parking and pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
   travelFacilities: TravelFacilitiesChoices
   """Count of directional services by type on the Malmö network map. Each direction counts separately. Routes can extend outside the city."""
   mappedTransitServices: MappedTransitServicesChoices
@@ -14297,6 +14565,8 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Agricultural building costs excluding wage drift and VAT, with 1980 equal to 100. Select the same calendar month across years."""
+  farmBuildingCosts: FarmBuildingCostsChoices
   """Monthly agricultural building costs indexed to 2015, excluding wage drift and VAT."""
   farmBuildingIndex: FarmBuildingIndexChoices
   """SEK per holding. Calculated present values through 2013 change to acquisition values in 2014. Hold the farm class fixed. Margins use the same unit as estimates."""
@@ -15492,6 +15762,14 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  decemberConstruction(year: Int!): HousingDecemberConstructionFacts
+  """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  decemberConstructionHouses: StatisticalSeries!
+  """Apartment building costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  decemberConstructionApartments: StatisticalSeries!
+  """Building cost indices excluding wage drift and VAT. The base is 1968 equal to 100. Select the same calendar month across years."""
+  monthlyHomeCosts: Measure!
   """Residential permits and dwellings during the fourth quarter. A permit can cover several homes. Reporting delays affect recent quarters."""
   fourthQuarterApprovals(year: Int!): HousingFourthQuarterApprovalsFacts
   """Fourth quarter construction cost indices excluding VAT with 2015 as the base year."""
@@ -15847,6 +16125,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  decemberConstructionHouses: Reading!
+  """Apartment building costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  decemberConstructionApartments: Reading!
   """Permitted dwellings in apartment buildings excluding special housing. Residential permits and dwellings during the fourth quarter. A permit can cover several homes. Reporting delays affect recent quarters."""
   fourthQuarterApprovalsApartments: Reading!
   """Permitted dwellings in houses. Residential permits and dwellings during the fourth quarter. A permit can cover several homes. Reporting delays affect recent quarters."""
@@ -15980,6 +16262,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Building cost indices excluding wage drift and VAT. The base is 1968 equal to 100. Select the same calendar month across years."""
+  monthlyHomeCosts: MonthlyHomeCostsChoices
   """Share of all households with a resident aged 65 or older. The single category excludes children living at home."""
   seniorHouseholds: SeniorHouseholdsChoices
   """Net change in dwellings from apartment building conversions. Starts and completions describe separate project stages. Select the same calendar quarter across years."""
@@ -17261,6 +17545,8 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Recipients of activity support, development allowance or introduction benefit in the reporting month. Use the published total across benefits."""
+  monthlyProgrammeRecipients: Measure!
   """Share aged 20 to 64 receiving compensation at any point in the year."""
   compensatedResidents: Measure!
   """Ongoing sickness cases by sex at the quarterly observation. Cases can continue across quarters."""
@@ -17471,6 +17757,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Recipients of activity support, development allowance or introduction benefit in the reporting month. Use the published total across benefits."""
+  monthlyProgrammeRecipients: MonthlyProgrammeRecipientsChoices
   """Share aged 20 to 64 receiving compensation at any point in the year."""
   compensatedResidents: CompensatedResidentsChoices
   """Ongoing sickness cases by sex at the quarterly observation. Cases can continue across quarters."""
@@ -17920,6 +18208,14 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  decemberTradeVolumes(year: Int!): CommerceDecemberTradeVolumesFacts
+  """Export volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  decemberTradeVolumesExports: StatisticalSeries!
+  """Import volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  decemberTradeVolumesImports: StatisticalSeries!
+  """Goods trade volume indices with 2015 equal to 100. Choose original or seasonally adjusted volumes for one product group and month."""
+  tradeVolumeByMonth: Measure!
   """Swedish trade in services during the fourth quarter in million SEK."""
   fourthQuarterServices(year: Int!): CommerceFourthQuarterServicesFacts
   """Net service exports. Swedish trade in services during the fourth quarter in million SEK."""
@@ -18035,6 +18331,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Export volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  decemberTradeVolumesExports: Reading!
+  """Import volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  decemberTradeVolumesImports: Reading!
   """Net service exports. Swedish trade in services during the fourth quarter in million SEK."""
   fourthQuarterServicesBalance: Reading!
   """Service imports. Swedish trade in services during the fourth quarter in million SEK."""
@@ -18080,6 +18380,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Goods trade volume indices with 2015 equal to 100. Choose original or seasonally adjusted volumes for one product group and month."""
+  tradeVolumeByMonth: TradeVolumeByMonthChoices
   """Import and export volumes by product group relative to 2015 equal to 100. Indices cannot be summed. Select the same calendar quarter across years."""
   goodsVolumeIndices: GoodsVolumeIndicesChoices
   """Service exports, imports and balance in million SEK. Use published totals across hierarchical categories. Select the same calendar quarter across years."""
@@ -19292,6 +19594,22 @@ input SwedishCultureSelection {
 }
 
 type SwedishFamilySupport {
+  """Care allowance recipients and children covered during December. Counts refer to different populations."""
+  decemberCare(year: Int!): FamilySupportDecemberCareFacts
+  """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  decemberCareRecipients: StatisticalSeries!
+  """Children covered. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  decemberCareChildren: StatisticalSeries!
+  """People receiving child benefit in December by sex."""
+  decemberChildBenefit: Measure!
+  """First awards in the twelve months ending in the selected month. Adjacent reporting periods overlap."""
+  careFirstAwards: Measure!
+  """Initial decisions and children covered over the twelve months ending in the selected month. Adjacent months overlap and one decision can cover multiple children."""
+  careAwardDecisions: Measure!
+  """Children covered and parents receiving additional cost compensation per month. Choose one population before filtering by sex."""
+  extraCostReach: Measure!
+  """Monthly counts of children covered and people receiving the allowance. Sex refers to the selected population. The former care allowance used different rules."""
+  careAllowanceReach: Measure!
   """Compensated days in thousands. Temporary parental benefit covers care of a child."""
   paidLeave(year: Int!): FamilySupportPaidLeaveFacts
   """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
@@ -19371,6 +19689,10 @@ type SwedishFamilySupport {
 }
 
 type SwedishFamilySupportYear {
+  """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  decemberCareRecipients: Reading!
+  """Children covered. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  decemberCareChildren: Reading!
   """Temporary benefit days for men. Compensated days in thousands. Temporary parental benefit covers care of a child."""
   paidLeaveMenTemporary: Reading!
   """Temporary benefit days for women. Compensated days in thousands. Temporary parental benefit covers care of a child."""
@@ -19404,6 +19726,16 @@ type SwedishFamilySupportYear {
 }
 
 input SwedishFamilySupportSelection {
+  """People receiving child benefit in December by sex."""
+  decemberChildBenefit: DecemberChildBenefitChoices
+  """First awards in the twelve months ending in the selected month. Adjacent reporting periods overlap."""
+  careFirstAwards: CareFirstAwardsChoices
+  """Initial decisions and children covered over the twelve months ending in the selected month. Adjacent months overlap and one decision can cover multiple children."""
+  careAwardDecisions: CareAwardDecisionsChoices
+  """Children covered and parents receiving additional cost compensation per month. Choose one population before filtering by sex."""
+  extraCostReach: ExtraCostReachChoices
+  """Monthly counts of children covered and people receiving the allowance. Sex refers to the selected population. The former care allowance used different rules."""
+  careAllowanceReach: CareAllowanceReachChoices
   """Recipients of benefit for caring for a seriously ill relative and their distribution by sex."""
   closeRelativeBenefit: CloseRelativeBenefitChoices
   """Compensated days in thousands and sex distribution within each benefit. Temporary benefit covers care of a child."""
@@ -29426,6 +29758,8 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Percentage change over the preceding period or corresponding period a year earlier. The month identifies a three-month period. Select the same calendar month across years."""
+  housePriceBarometer: Measure!
   """Fourth-quarter purchases of rental buildings and manufacturing properties."""
   fourthQuarterPurchases(year: Int!): PropertyMarketFourthQuarterPurchasesFacts
   """Manufacturing property sales in the fourth quarter. Fourth-quarter purchases of rental buildings and manufacturing properties."""
@@ -29566,6 +29900,8 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Percentage change over the preceding period or corresponding period a year earlier. The month identifies a three-month period. Select the same calendar month across years."""
+  housePriceBarometer: HousePriceBarometerChoices
   """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
   farmPropertyTransactions: FarmPropertyTransactionsChoices
   """Recorded purchases, mean prices and assessment values in thousand SEK, and the published unweighted price ratio. Assessment bases vary by property class."""
@@ -29654,6 +29990,16 @@ input SwedishNonLifeInsuranceSelection {
 }
 
 type SwedishPersonalAssistance {
+  """Initial assistance allowance decisions over the twelve months ending in December."""
+  decemberAssistance(year: Int!): PersonalAssistanceDecemberAssistanceFacts
+  """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
+  decemberAssistanceDeclined: StatisticalSeries!
+  """Initial grants. Initial assistance allowance decisions over the twelve months ending in December."""
+  decemberAssistanceGranted: StatisticalSeries!
+  """First awards over the twelve months ending in the selected month, across eligibility groups."""
+  initialAssistanceAwards: Measure!
+  """Decisions over the twelve months ending in the selected month by outcome. Consecutive windows overlap."""
+  initialAssistanceDecisions: Measure!
   """Average hours granted per recipient under the Social Insurance Code in December."""
   assistanceHours: Measure!
   """Annual personal assistance payments for all ages combined."""
@@ -29685,6 +30031,10 @@ type SwedishPersonalAssistance {
 }
 
 type SwedishPersonalAssistanceYear {
+  """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
+  decemberAssistanceDeclined: Reading!
+  """Initial grants. Initial assistance allowance decisions over the twelve months ending in December."""
+  decemberAssistanceGranted: Reading!
   """Personal assistance payments in thousand SEK."""
   annualAssistancePayments: Reading!
   """People receiving assistance payments during the year."""
@@ -29700,6 +30050,10 @@ type SwedishPersonalAssistanceYear {
 }
 
 input SwedishPersonalAssistanceSelection {
+  """First awards over the twelve months ending in the selected month, across eligibility groups."""
+  initialAssistanceAwards: InitialAssistanceAwardsChoices
+  """Decisions over the twelve months ending in the selected month by outcome. Consecutive windows overlap."""
+  initialAssistanceDecisions: InitialAssistanceDecisionsChoices
   """Average hours granted per recipient under the Social Insurance Code in December."""
   assistanceHours: AssistanceHoursChoices
   """Annual recipients and payments in thousand SEK by age and sex."""
@@ -29713,6 +30067,8 @@ input SwedishPersonalAssistanceSelection {
 }
 
 type SwedishCareAbroad {
+  """People reimbursed for planned dental treatment abroad during the year."""
+  plannedDentalCare: Measure!
   """Recipients of Swedish reimbursement for treatment planned abroad. A person can occur in both categories."""
   reimbursements(year: Int!): PlannedCareReimbursements
   """Payments for planned dental care abroad in thousands of SEK."""
@@ -29741,6 +30097,8 @@ type SwedishCareAbroadYear {
 }
 
 input SwedishCareAbroadSelection {
+  """People reimbursed for planned dental treatment abroad during the year."""
+  plannedDentalCare: PlannedDentalCareChoices
   """Recipients and payments in thousands of SEK for planned medical care abroad by sex and destination. Use the published total across destinations."""
   medicalReimbursements: MedicalReimbursementsChoices
   """Recipients and payments in thousands of SEK for planned dental care abroad by sex and destination. Use the published total across destinations."""
@@ -32455,6 +32813,118 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByArea(year: Int!): EnvironmentalHealthSummerHeatByAreaFacts
+  """Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByArea(year: Int!): EnvironmentalHealthGreenSpaceByAreaFacts
+  """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaSmallerTownsAndRural: StatisticalSeries!
+  """Larger cities and surroundings. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaLargerCities: StatisticalSeries!
+  """Metropolitan areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaMetropolitan: StatisticalSeries!
+  """Smaller towns and rural areas. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaSmallerTownsAndRural: StatisticalSeries!
+  """Larger cities and surroundings. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaLargerCities: StatisticalSeries!
+  """Metropolitan areas. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaMetropolitan: StatisticalSeries!
+  """Housing register information for survey respondents under Swedish crowding standard 2. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  surveyCrowdingBySettlement: Measure!
+  """Deliberate choice of foods grown without chemical pesticides. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  pesticideChoicesBySettlement: Measure!
+  """Frequency of visiting green spaces during summer and winter. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  greenSpaceVisitsBySettlement: Measure!
+  """Frequency of tobacco smoke exposure by setting. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  passiveSmokingBySettlement: Measure!
+  """Degree of difficulty among respondents with a disability. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  impairmentEffectsBySettlement: Measure!
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  recentSymptomsBySettlement: Measure!
+  """Weekly symptoms in the last three months and the environment adults associate with them. Settings overlap. Associations are self-reported. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  weeklyDiscomfortBySettlement: Measure!
+  """Ratings inside and outside the home, including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  perceivedAirBySettlement: Measure!
+  """Reported drinking water supply at home, including private wells. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tapWaterSourcesBySettlement: Measure!
+  """Type of equipment among those burning solid fuel regularly. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  solidFuelEquipmentBySettlement: Measure!
+  """Transport to work, school and other activities, including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  usualTransportBySettlement: Measure!
+  """Frequency of ringing in the ears and disturbance among those affected. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  earRingingBySettlement: Measure!
+  """Temporary blocked ears or ringing after loud sounds in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  loudSoundEffectsBySettlement: Measure!
+  """Travel time to and from daily activities. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  travelDurationBySettlement: Measure!
+  """Reported tattoo area among tattooed adults. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooSizesBySettlement: Measure!
+  """Reported tattoo colours among tattooed adults. Multiple colours can apply. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooColoursBySettlement: Measure!
+  """Frequency of disruptions to sleep, conversation and other activities. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  trafficNoiseEffectsBySettlement: Measure!
+  """Frequency of sleeping with the window open. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  openWindowSleepBySettlement: Measure!
+  """Reasons for sleeping without an open window. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  closedWindowReasonsBySettlement: Measure!
+  """Tanning bed sessions and burns in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tanningBedsBySettlement: Measure!
+  """Frequency of shade, sunscreen and other protective measures by setting. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  sunProtectionBySettlement: Measure!
+  """Daily smoking, occasional smoking and smoking history. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  smokingHabitsBySettlement: Measure!
+  """Difficulty opening windows due to smell or soot from wood burning. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  woodSmokeVentilationBySettlement: Measure!
+  """Furred animals kept at home by species. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  furryPetsBySettlement: Measure!
+  """Frequency of eating selected foods. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  foodFrequencyBySettlement: Measure!
+  """High volume listening in the last month. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  headphoneVolumeBySettlement: Measure!
+  """Temporary and permanent tattoos and reports of skin problems. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooReactionsBySettlement: Measure!
+  """Reported hearing loss and, among those affected, use of hearing aids. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hearingDifficultyBySettlement: Measure!
+  """Access to a park, green space or nature on foot from home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  greenSpaceAccessBySettlement: Measure!
+  """Current or previous conditions including asthma and chronic bronchitis. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  respiratoryHistoryBySettlement: Measure!
+  """Childhood eczema and hand eczema in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  eczemaHistoryBySettlement: Measure!
+  """Neighbours who regularly burn wood or other solid fuels by reported distance. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  nearbyBurningBySettlement: Measure!
+  """Features facing windows, including major roads, railways and greenery. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  windowOutlookBySettlement: Measure!
+  """Use of hair dye and reported skin reactions. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hairDyeBySettlement: Measure!
+  """Respondents reporting a disability. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  reportedImpairmentBySettlement: Measure!
+  """Visible damp damage and reports of mould growth or smell. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  dampAndMouldBySettlement: Measure!
+  """Regular burning of wood or other solid fuel at home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  solidFuelUseBySettlement: Measure!
+  """Testing within three years among adults drinking water from their own well. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  privateWellTestingBySettlement: Measure!
+  """Number of times sunburnt in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  sunburnFrequencyBySettlement: Measure!
+  """Frequency of time spent on a plot or patio at home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  gardenVisitsBySettlement: Measure!
+  """Difficulty controlling temperature, excess summer heat and winter cold. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  thermalComfortBySettlement: Measure!
+  """Frequency of earplug or hearing protector use. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hearingProtectionBySettlement: Measure!
+  """Daily cigarette consumption among smokers. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  cigaretteUseBySettlement: Measure!
+  """Reported symptoms in the past year by provoking condition. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  airwayTriggersBySettlement: Measure!
+  """Reported laboratory results among private well users with tested water. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  wellTestResultsBySettlement: Measure!
+  """Overall health ratings including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  surveyHealthBySettlement: Measure!
+  """Severity of reactions to pollen, animals, foods and other allergens. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  allergenReactionsBySettlement: Measure!
+  """Reported allergy or sensitivity to nickel. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  nickelSensitivityBySettlement: Measure!
   """Sleep disrupted by traffic noise. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
   noiseWindows: Measure!
   """Share of children affected by traffic noise by everyday activity."""
@@ -32894,6 +33364,18 @@ type SwedishEnvironmentalHealth {
 }
 
 type SwedishEnvironmentalHealthYear {
+  """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaSmallerTownsAndRural: Reading!
+  """Larger cities and surroundings. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaLargerCities: Reading!
+  """Metropolitan areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  summerHeatByAreaMetropolitan: Reading!
+  """Smaller towns and rural areas. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaSmallerTownsAndRural: Reading!
+  """Larger cities and surroundings. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaLargerCities: Reading!
+  """Metropolitan areas. Share of adults reporting a green space within walking distance by settlement group."""
+  greenSpaceByAreaMetropolitan: Reading!
   """Facing a courtyard. Adults reporting poorer sleep from traffic at least weekly by window orientation."""
   sleepDisruptionCourtyard: Reading!
   """Facing a major road. Adults reporting poorer sleep from traffic at least weekly by window orientation."""
@@ -32979,6 +33461,102 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Housing register information for survey respondents under Swedish crowding standard 2. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  surveyCrowdingBySettlement: SurveyCrowdingBySettlementChoices
+  """Deliberate choice of foods grown without chemical pesticides. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  pesticideChoicesBySettlement: PesticideChoicesBySettlementChoices
+  """Frequency of visiting green spaces during summer and winter. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  greenSpaceVisitsBySettlement: GreenSpaceVisitsBySettlementChoices
+  """Frequency of tobacco smoke exposure by setting. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  passiveSmokingBySettlement: PassiveSmokingBySettlementChoices
+  """Degree of difficulty among respondents with a disability. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  impairmentEffectsBySettlement: ImpairmentEffectsBySettlementChoices
+  """Frequency of headache, fatigue, irritation and other symptoms in the last three months. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  recentSymptomsBySettlement: RecentSymptomsBySettlementChoices
+  """Weekly symptoms in the last three months and the environment adults associate with them. Settings overlap. Associations are self-reported. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  weeklyDiscomfortBySettlement: WeeklyDiscomfortBySettlementChoices
+  """Ratings inside and outside the home, including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  perceivedAirBySettlement: PerceivedAirBySettlementChoices
+  """Reported drinking water supply at home, including private wells. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tapWaterSourcesBySettlement: TapWaterSourcesBySettlementChoices
+  """Type of equipment among those burning solid fuel regularly. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  solidFuelEquipmentBySettlement: SolidFuelEquipmentBySettlementChoices
+  """Transport to work, school and other activities, including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  usualTransportBySettlement: UsualTransportBySettlementChoices
+  """Frequency of ringing in the ears and disturbance among those affected. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  earRingingBySettlement: EarRingingBySettlementChoices
+  """Temporary blocked ears or ringing after loud sounds in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  loudSoundEffectsBySettlement: LoudSoundEffectsBySettlementChoices
+  """Travel time to and from daily activities. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  travelDurationBySettlement: TravelDurationBySettlementChoices
+  """Reported tattoo area among tattooed adults. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooSizesBySettlement: TattooSizesBySettlementChoices
+  """Reported tattoo colours among tattooed adults. Multiple colours can apply. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooColoursBySettlement: TattooColoursBySettlementChoices
+  """Frequency of disruptions to sleep, conversation and other activities. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  trafficNoiseEffectsBySettlement: TrafficNoiseEffectsBySettlementChoices
+  """Frequency of sleeping with the window open. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  openWindowSleepBySettlement: OpenWindowSleepBySettlementChoices
+  """Reasons for sleeping without an open window. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  closedWindowReasonsBySettlement: ClosedWindowReasonsBySettlementChoices
+  """Tanning bed sessions and burns in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tanningBedsBySettlement: TanningBedsBySettlementChoices
+  """Frequency of shade, sunscreen and other protective measures by setting. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  sunProtectionBySettlement: SunProtectionBySettlementChoices
+  """Daily smoking, occasional smoking and smoking history. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  smokingHabitsBySettlement: SmokingHabitsBySettlementChoices
+  """Difficulty opening windows due to smell or soot from wood burning. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  woodSmokeVentilationBySettlement: WoodSmokeVentilationBySettlementChoices
+  """Furred animals kept at home by species. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  furryPetsBySettlement: FurryPetsBySettlementChoices
+  """Frequency of eating selected foods. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  foodFrequencyBySettlement: FoodFrequencyBySettlementChoices
+  """High volume listening in the last month. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  headphoneVolumeBySettlement: HeadphoneVolumeBySettlementChoices
+  """Temporary and permanent tattoos and reports of skin problems. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  tattooReactionsBySettlement: TattooReactionsBySettlementChoices
+  """Reported hearing loss and, among those affected, use of hearing aids. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hearingDifficultyBySettlement: HearingDifficultyBySettlementChoices
+  """Access to a park, green space or nature on foot from home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  greenSpaceAccessBySettlement: GreenSpaceAccessBySettlementChoices
+  """Current or previous conditions including asthma and chronic bronchitis. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  respiratoryHistoryBySettlement: RespiratoryHistoryBySettlementChoices
+  """Childhood eczema and hand eczema in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  eczemaHistoryBySettlement: EczemaHistoryBySettlementChoices
+  """Neighbours who regularly burn wood or other solid fuels by reported distance. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  nearbyBurningBySettlement: NearbyBurningBySettlementChoices
+  """Features facing windows, including major roads, railways and greenery. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  windowOutlookBySettlement: WindowOutlookBySettlementChoices
+  """Use of hair dye and reported skin reactions. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hairDyeBySettlement: HairDyeBySettlementChoices
+  """Respondents reporting a disability. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  reportedImpairmentBySettlement: ReportedImpairmentBySettlementChoices
+  """Visible damp damage and reports of mould growth or smell. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  dampAndMouldBySettlement: DampAndMouldBySettlementChoices
+  """Regular burning of wood or other solid fuel at home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  solidFuelUseBySettlement: SolidFuelUseBySettlementChoices
+  """Testing within three years among adults drinking water from their own well. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  privateWellTestingBySettlement: PrivateWellTestingBySettlementChoices
+  """Number of times sunburnt in the last year. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  sunburnFrequencyBySettlement: SunburnFrequencyBySettlementChoices
+  """Frequency of time spent on a plot or patio at home. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  gardenVisitsBySettlement: GardenVisitsBySettlementChoices
+  """Difficulty controlling temperature, excess summer heat and winter cold. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  thermalComfortBySettlement: ThermalComfortBySettlementChoices
+  """Frequency of earplug or hearing protector use. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  hearingProtectionBySettlement: HearingProtectionBySettlementChoices
+  """Daily cigarette consumption among smokers. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  cigaretteUseBySettlement: CigaretteUseBySettlementChoices
+  """Reported symptoms in the past year by provoking condition. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  airwayTriggersBySettlement: AirwayTriggersBySettlementChoices
+  """Reported laboratory results among private well users with tested water. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  wellTestResultsBySettlement: WellTestResultsBySettlementChoices
+  """Overall health ratings including combined responses. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  surveyHealthBySettlement: SurveyHealthBySettlementChoices
+  """Severity of reactions to pollen, animals, foods and other allergens. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  allergenReactionsBySettlement: AllergenReactionsBySettlementChoices
+  """Reported allergy or sensitivity to nickel. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
+  nickelSensitivityBySettlement: NickelSensitivityBySettlementChoices
   """Sleep disrupted by traffic noise. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
   noiseWindows: NoiseWindowsChoices
   """Share of children affected by traffic noise by everyday activity."""
@@ -41158,6 +41736,8 @@ input SwedishLandUseSelection {
 }
 
 type SwedishDisabilitySupport {
+  """Initial decisions over the twelve months ending in the selected month. The population identifies the child or adult scheme."""
+  extraCostDecisions: Measure!
   """Housing staff cost per user including estimated purchases and the published staffing cost index for disability support."""
   supportStaffCosts: Measure!
   """Revenue per resident excluding payments from municipalities and regions. The statutory scopes overlap."""
@@ -41290,6 +41870,8 @@ type SwedishDisabilitySupportYear {
 }
 
 input SwedishDisabilitySupportSelection {
+  """Initial decisions over the twelve months ending in the selected month. The population identifies the child or adult scheme."""
+  extraCostDecisions: ExtraCostDecisionsChoices
   """Housing staff cost per user including estimated purchases and the published staffing cost index for disability support."""
   supportStaffCosts: SupportStaffCostsChoices
   """Revenue per resident excluding payments from municipalities and regions. The statutory scopes overlap."""
@@ -53126,4 +53708,1036 @@ type EducationFinanceSchoolFundingFacts {
   compulsory: AnnualFact!
   """Grant per resident aged 16 to 19. State operating grants in SEK. Compulsory school uses pupils and upper secondary uses all residents aged 16 to 19."""
   upperSecondary: AnnualFact!
+}
+
+type SwedishPrevention {
+  """Annual full-time equivalents allocated to retail inspections by local authorities."""
+  supervisionStaff(year: Int!): PreventionSupervisionStaffFacts
+  """Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  retailChecks(year: Int!): PreventionRetailChecksFacts
+  """Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  schoolPolicies(year: Int!): PreventionSchoolPoliciesFacts
+  """Retail tobacco supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  supervisionStaffTobacco: StatisticalSeries!
+  """Retail beer supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  supervisionStaffBeer: StatisticalSeries!
+  """Tobacco test purchases. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  retailChecksPurchases: StatisticalSeries!
+  """Tobacco outlets checked. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  retailChecksOutlets: StatisticalSeries!
+  """Upper secondary schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  schoolPoliciesUpperSecondary: StatisticalSeries!
+  """Compulsory schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  schoolPoliciesCompulsory: StatisticalSeries!
+  """Separate visits from premises and authorities reporting no visits. Visits with police overlap other counts."""
+  inspectionActivity: Measure!
+  """National counts of test purchases and outlets where they took place. An outlet can be checked more than once."""
+  testPurchases: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  delegatedInspections: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionPartners: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionCoordination: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionPlanning: Measure!
+  """National staffing in full-time equivalents allocated to prevention coordination and supervision."""
+  preventionStaffing: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  crimePartnerships: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  businessPartnerships: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  authorityPartnerships: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  civicPartnerships: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionActions: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionComponents: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionMethods: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  coordinatorNetworks: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionMonitoring: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionCoordinators: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionProgrammes: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  communityPolicies: Measure!
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  schoolPoliciesByTopic: Measure!
+}
+
+type SwedishPreventionYear {
+  """Retail tobacco supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  supervisionStaffTobacco: Reading!
+  """Retail beer supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  supervisionStaffBeer: Reading!
+  """Tobacco test purchases. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  retailChecksPurchases: Reading!
+  """Tobacco outlets checked. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  retailChecksOutlets: Reading!
+  """Upper secondary schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  schoolPoliciesUpperSecondary: Reading!
+  """Compulsory schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  schoolPoliciesCompulsory: Reading!
+}
+
+input SwedishPreventionSelection {
+  """Separate visits from premises and authorities reporting no visits. Visits with police overlap other counts."""
+  inspectionActivity: InspectionActivityChoices
+  """National counts of test purchases and outlets where they took place. An outlet can be checked more than once."""
+  testPurchases: TestPurchasesChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  delegatedInspections: DelegatedInspectionsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionPartners: InspectionPartnersChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionCoordination: InspectionCoordinationChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  inspectionPlanning: InspectionPlanningChoices
+  """National staffing in full-time equivalents allocated to prevention coordination and supervision."""
+  preventionStaffing: PreventionStaffingChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  crimePartnerships: CrimePartnershipsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  businessPartnerships: BusinessPartnershipsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  authorityPartnerships: AuthorityPartnershipsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  civicPartnerships: CivicPartnershipsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionActions: PreventionActionsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionComponents: PreventionComponentsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionMethods: PreventionMethodsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  coordinatorNetworks: CoordinatorNetworksChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionMonitoring: PreventionMonitoringChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionCoordinators: PreventionCoordinatorsChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  preventionProgrammes: PreventionProgrammesChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  communityPolicies: CommunityPoliciesChoices
+  """National count of reporting local authorities by response. Coverage varies and responses can overlap."""
+  schoolPoliciesByTopic: SchoolPoliciesByTopicChoices
+}
+
+"""Choose exact labels from commuterRoutes.classifications. Omit a choice to browse."""
+input CommuterRoutesChoices {
+  origin: String
+  destination: String
+}
+
+"""Choose exact labels from occupationForecasts.classifications. Omit a choice to browse."""
+input OccupationForecastsChoices {
+  recruitment: String
+  demand: String
+}
+
+"""Choose exact labels from monthlyLabourCosts.classifications. Omit a choice to browse."""
+input MonthlyLabourCostsChoices {
+  staff: String
+  industry: String
+  status: String
+  month: String
+}
+
+"""Choose exact labels from salaryIndices.classifications. Omit a choice to browse."""
+input SalaryIndicesChoices {
+  industry: String
+  status: String
+  month: String
+}
+
+"""Choose exact labels from labourCostGrowth.classifications. Omit a choice to browse."""
+input LabourCostGrowthChoices {
+  staff: String
+  month: String
+}
+
+"""Choose exact labels from payrollBySector.classifications. Omit a choice to browse."""
+input PayrollBySectorChoices {
+  sector: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from activeJobs.classifications. Omit a choice to browse."""
+input ActiveJobsChoices {
+  sex: String
+  sector: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from hoursByIndustry.classifications. Omit a choice to browse."""
+input HoursByIndustryChoices {
+  sector: String
+  industry: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from sickPayBySector.classifications. Omit a choice to browse."""
+input SickPayBySectorChoices {
+  sector: String
+  sex: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from sickPayByIndustry.classifications. Omit a choice to browse."""
+input SickPayByIndustryChoices {
+  sector: String
+  industry: String
+  sex: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyHomeCosts.classifications. Omit a choice to browse."""
+input MonthlyHomeCostsChoices {
+  building: String
+  component: String
+  month: String
+}
+
+"""Choose exact labels from farmBuildingCosts.classifications. Omit a choice to browse."""
+input FarmBuildingCostsChoices {
+  component: String
+  month: String
+}
+
+"""Choose exact labels from housePriceBarometer.classifications. Omit a choice to browse."""
+input HousePriceBarometerChoices {
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from loanFixingPeriods.classifications. Omit a choice to browse."""
+input LoanFixingPeriodsChoices {
+  lender: String
+  borrower: String
+  period: String
+  basis: String
+  month: String
+}
+
+"""Choose exact labels from monetaryPositions.classifications. Omit a choice to browse."""
+input MonetaryPositionsChoices {
+  institution: String
+  item: String
+  month: String
+}
+
+"""Choose exact labels from securityMaturities.classifications. Omit a choice to browse."""
+input SecurityMaturitiesChoices {
+  issuer: String
+  maturity: String
+  currency: String
+  month: String
+}
+
+"""Choose exact labels from carRegistrationGrowth.classifications. Omit a choice to browse."""
+input CarRegistrationGrowthChoices {
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyVehicleGas.classifications. Omit a choice to browse."""
+input MonthlyVehicleGasChoices {
+  form: String
+  fuel: String
+  month: String
+}
+
+"""Choose exact labels from tradeVolumeByMonth.classifications. Omit a choice to browse."""
+input TradeVolumeByMonthChoices {
+  adjustment: String
+  product: String
+  flow: String
+  month: String
+}
+
+"""Choose exact labels from monthlyGdpSignal.classifications. Omit a choice to browse."""
+input MonthlyGdpSignalChoices {
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from businessCycleSignals.classifications. Omit a choice to browse."""
+input BusinessCycleSignalsChoices {
+  indicator: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from consumerInflation.classifications. Omit a choice to browse."""
+input ConsumerInflationChoices {
+  basis: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from harmonisedInflationHistory.classifications. Omit a choice to browse."""
+input HarmonisedInflationHistoryChoices {
+  taxes: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from fixedRateDivisions.classifications. Omit a choice to browse."""
+input FixedRateDivisionsChoices {
+  category: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from taxAndInterestIndices.classifications. Omit a choice to browse."""
+input TaxAndInterestIndicesChoices {
+  component: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from priceContributions.classifications. Omit a choice to browse."""
+input PriceContributionsChoices {
+  basis: String
+  category: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from careAllowanceReach.classifications. Omit a choice to browse."""
+input CareAllowanceReachChoices {
+  population: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from extraCostReach.classifications. Omit a choice to browse."""
+input ExtraCostReachChoices {
+  population: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from careAwardDecisions.classifications. Omit a choice to browse."""
+input CareAwardDecisionsChoices {
+  population: String
+  outcome: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from careFirstAwards.classifications. Omit a choice to browse."""
+input CareFirstAwardsChoices {
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from decemberChildBenefit.classifications. Omit a choice to browse."""
+input DecemberChildBenefitChoices {
+  sex: String
+}
+
+"""Choose exact labels from initialAssistanceDecisions.classifications. Omit a choice to browse."""
+input InitialAssistanceDecisionsChoices {
+  outcome: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from initialAssistanceAwards.classifications. Omit a choice to browse."""
+input InitialAssistanceAwardsChoices {
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from extraCostDecisions.classifications. Omit a choice to browse."""
+input ExtraCostDecisionsChoices {
+  population: String
+  outcome: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from monthlyProgrammeRecipients.classifications. Omit a choice to browse."""
+input MonthlyProgrammeRecipientsChoices {
+  benefit: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from plannedDentalCare.classifications. Omit a choice to browse."""
+input PlannedDentalCareChoices {
+  sex: String
+}
+
+"""Choose exact labels from schoolPoliciesByTopic.classifications. Omit a choice to browse."""
+input SchoolPoliciesByTopicChoices {
+  level: String
+  topic: String
+}
+
+"""Choose exact labels from communityPolicies.classifications. Omit a choice to browse."""
+input CommunityPoliciesChoices {
+  policy: String
+}
+
+"""Choose exact labels from preventionProgrammes.classifications. Omit a choice to browse."""
+input PreventionProgrammesChoices {
+  question: String
+  response: String
+}
+
+"""Choose exact labels from preventionCoordinators.classifications. Omit a choice to browse."""
+input PreventionCoordinatorsChoices {
+  question: String
+  response: String
+}
+
+"""Choose exact labels from preventionMonitoring.classifications. Omit a choice to browse."""
+input PreventionMonitoringChoices {
+  activity: String
+  response: String
+}
+
+"""Choose exact labels from coordinatorNetworks.classifications. Omit a choice to browse."""
+input CoordinatorNetworksChoices {
+  question: String
+  response: String
+}
+
+"""Choose exact labels from preventionMethods.classifications. Omit a choice to browse."""
+input PreventionMethodsChoices {
+  method: String
+}
+
+"""Choose exact labels from preventionComponents.classifications. Omit a choice to browse."""
+input PreventionComponentsChoices {
+  programme: String
+  action: String
+}
+
+"""Choose exact labels from preventionActions.classifications. Omit a choice to browse."""
+input PreventionActionsChoices {
+  approach: String
+  action: String
+}
+
+"""Choose exact labels from civicPartnerships.classifications. Omit a choice to browse."""
+input CivicPartnershipsChoices {
+  topic: String
+  partner: String
+}
+
+"""Choose exact labels from authorityPartnerships.classifications. Omit a choice to browse."""
+input AuthorityPartnershipsChoices {
+  topic: String
+  partner: String
+}
+
+"""Choose exact labels from businessPartnerships.classifications. Omit a choice to browse."""
+input BusinessPartnershipsChoices {
+  topic: String
+  partner: String
+}
+
+"""Choose exact labels from crimePartnerships.classifications. Omit a choice to browse."""
+input CrimePartnershipsChoices {
+  basis: String
+  partner: String
+}
+
+"""Choose exact labels from preventionStaffing.classifications. Omit a choice to browse."""
+input PreventionStaffingChoices {
+  function: String
+  task: String
+}
+
+"""Choose exact labels from inspectionPlanning.classifications. Omit a choice to browse."""
+input InspectionPlanningChoices {
+  scope: String
+  response: String
+}
+
+"""Choose exact labels from inspectionCoordination.classifications. Omit a choice to browse."""
+input InspectionCoordinationChoices {
+  scope: String
+  response: String
+}
+
+"""Choose exact labels from inspectionPartners.classifications. Omit a choice to browse."""
+input InspectionPartnersChoices {
+  scope: String
+  partner: String
+}
+
+"""Choose exact labels from delegatedInspections.classifications. Omit a choice to browse."""
+input DelegatedInspectionsChoices {
+  scope: String
+  response: String
+}
+
+"""Choose exact labels from testPurchases.classifications. Omit a choice to browse."""
+input TestPurchasesChoices {
+  product: String
+  statistic: String
+}
+
+"""Choose exact labels from inspectionActivity.classifications. Omit a choice to browse."""
+input InspectionActivityChoices {
+  scope: String
+  statistic: String
+}
+
+"""Choose exact labels from nickelSensitivityBySettlement.classifications. Omit a choice to browse."""
+input NickelSensitivityBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from allergenReactionsBySettlement.classifications. Omit a choice to browse."""
+input AllergenReactionsBySettlementChoices {
+  allergen: String
+  severity: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyHealthBySettlement.classifications. Omit a choice to browse."""
+input SurveyHealthBySettlementChoices {
+  rating: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from wellTestResultsBySettlement.classifications. Omit a choice to browse."""
+input WellTestResultsBySettlementChoices {
+  result: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from airwayTriggersBySettlement.classifications. Omit a choice to browse."""
+input AirwayTriggersBySettlementChoices {
+  symptom: String
+  trigger: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from cigaretteUseBySettlement.classifications. Omit a choice to browse."""
+input CigaretteUseBySettlementChoices {
+  quantity: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingProtectionBySettlement.classifications. Omit a choice to browse."""
+input HearingProtectionBySettlementChoices {
+  activity: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from thermalComfortBySettlement.classifications. Omit a choice to browse."""
+input ThermalComfortBySettlementChoices {
+  problem: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gardenVisitsBySettlement.classifications. Omit a choice to browse."""
+input GardenVisitsBySettlementChoices {
+  setting: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunburnFrequencyBySettlement.classifications. Omit a choice to browse."""
+input SunburnFrequencyBySettlementChoices {
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateWellTestingBySettlement.classifications. Omit a choice to browse."""
+input PrivateWellTestingBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelUseBySettlement.classifications. Omit a choice to browse."""
+input SolidFuelUseBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dampAndMouldBySettlement.classifications. Omit a choice to browse."""
+input DampAndMouldBySettlementChoices {
+  indicator: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedImpairmentBySettlement.classifications. Omit a choice to browse."""
+input ReportedImpairmentBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hairDyeBySettlement.classifications. Omit a choice to browse."""
+input HairDyeBySettlementChoices {
+  indicator: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from windowOutlookBySettlement.classifications. Omit a choice to browse."""
+input WindowOutlookBySettlementChoices {
+  setting: String
+  outlook: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nearbyBurningBySettlement.classifications. Omit a choice to browse."""
+input NearbyBurningBySettlementChoices {
+  distance: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from eczemaHistoryBySettlement.classifications. Omit a choice to browse."""
+input EczemaHistoryBySettlementChoices {
+  indicator: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from respiratoryHistoryBySettlement.classifications. Omit a choice to browse."""
+input RespiratoryHistoryBySettlementChoices {
+  condition: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceAccessBySettlement.classifications. Omit a choice to browse."""
+input GreenSpaceAccessBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from hearingDifficultyBySettlement.classifications. Omit a choice to browse."""
+input HearingDifficultyBySettlementChoices {
+  indicator: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooReactionsBySettlement.classifications. Omit a choice to browse."""
+input TattooReactionsBySettlementChoices {
+  tattoo: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from headphoneVolumeBySettlement.classifications. Omit a choice to browse."""
+input HeadphoneVolumeBySettlementChoices {
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from foodFrequencyBySettlement.classifications. Omit a choice to browse."""
+input FoodFrequencyBySettlementChoices {
+  food: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from furryPetsBySettlement.classifications. Omit a choice to browse."""
+input FurryPetsBySettlementChoices {
+  animal: String
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from woodSmokeVentilationBySettlement.classifications. Omit a choice to browse."""
+input WoodSmokeVentilationBySettlementChoices {
+  frequency: String
+  problem: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from smokingHabitsBySettlement.classifications. Omit a choice to browse."""
+input SmokingHabitsBySettlementChoices {
+  status: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sunProtectionBySettlement.classifications. Omit a choice to browse."""
+input SunProtectionBySettlementChoices {
+  setting: String
+  action: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tanningBedsBySettlement.classifications. Omit a choice to browse."""
+input TanningBedsBySettlementChoices {
+  indicator: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from closedWindowReasonsBySettlement.classifications. Omit a choice to browse."""
+input ClosedWindowReasonsBySettlementChoices {
+  reason: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from openWindowSleepBySettlement.classifications. Omit a choice to browse."""
+input OpenWindowSleepBySettlementChoices {
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from trafficNoiseEffectsBySettlement.classifications. Omit a choice to browse."""
+input TrafficNoiseEffectsBySettlementChoices {
+  effect: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooColoursBySettlement.classifications. Omit a choice to browse."""
+input TattooColoursBySettlementChoices {
+  colour: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tattooSizesBySettlement.classifications. Omit a choice to browse."""
+input TattooSizesBySettlementChoices {
+  size: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from travelDurationBySettlement.classifications. Omit a choice to browse."""
+input TravelDurationBySettlementChoices {
+  duration: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from loudSoundEffectsBySettlement.classifications. Omit a choice to browse."""
+input LoudSoundEffectsBySettlementChoices {
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from earRingingBySettlement.classifications. Omit a choice to browse."""
+input EarRingingBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from usualTransportBySettlement.classifications. Omit a choice to browse."""
+input UsualTransportBySettlementChoices {
+  purpose: String
+  mode: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelEquipmentBySettlement.classifications. Omit a choice to browse."""
+input SolidFuelEquipmentBySettlementChoices {
+  equipment: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tapWaterSourcesBySettlement.classifications. Omit a choice to browse."""
+input TapWaterSourcesBySettlementChoices {
+  source: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from perceivedAirBySettlement.classifications. Omit a choice to browse."""
+input PerceivedAirBySettlementChoices {
+  setting: String
+  rating: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyDiscomfortBySettlement.classifications. Omit a choice to browse."""
+input WeeklyDiscomfortBySettlementChoices {
+  symptom: String
+  setting: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recentSymptomsBySettlement.classifications. Omit a choice to browse."""
+input RecentSymptomsBySettlementChoices {
+  symptom: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from impairmentEffectsBySettlement.classifications. Omit a choice to browse."""
+input ImpairmentEffectsBySettlementChoices {
+  difficulty: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from passiveSmokingBySettlement.classifications. Omit a choice to browse."""
+input PassiveSmokingBySettlementChoices {
+  setting: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from greenSpaceVisitsBySettlement.classifications. Omit a choice to browse."""
+input GreenSpaceVisitsBySettlementChoices {
+  season: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pesticideChoicesBySettlement.classifications. Omit a choice to browse."""
+input PesticideChoicesBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyCrowdingBySettlement.classifications. Omit a choice to browse."""
+input SurveyCrowdingBySettlementChoices {
+  response: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from climateResponsesBySettlement.classifications. Omit a choice to browse."""
+input ClimateResponsesBySettlementChoices {
+  indicator: String
+  frequency: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+type WorkNationalOutlookFacts {
+  """Shortage and rising demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  rising: AnnualFact!
+  """Shortage and stable demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  stable: AnnualFact!
+  """Shortage and falling demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
+  falling: AnnualFact!
+}
+
+type HousingDecemberConstructionFacts {
+  """Apartment building costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  apartments: AnnualFact!
+  """House construction costs. December building cost indices excluding wage drift and VAT. The base is 1968 equal to 100."""
+  houses: AnnualFact!
+}
+
+type WorkDecemberPayrollFacts {
+  """Wages and salaries. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  payroll: AnnualFact!
+  """Benefits. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  benefits: AnnualFact!
+  """Preliminary tax withheld. Monthly payroll totals across all sectors in December, in thousand SEK."""
+  withheld: AnnualFact!
+}
+
+type WorkDecemberAbsenceFacts {
+  """Absence in percent. Employer sick pay period across all sectors and sexes during December."""
+  share: AnnualFact!
+  """Compensated days. Employer sick pay period across all sectors and sexes during December."""
+  days: AnnualFact!
+}
+
+type FinanceDecemberLendingFacts {
+  """Loans to households. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  households: AnnualFact!
+  """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
+  companies: AnnualFact!
+}
+
+type EnergyDecemberVehicleGasFacts {
+  """Compressed vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  compressed: AnnualFact!
+  """Compressed biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  compressedBiogas: AnnualFact!
+  """Liquefied vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  liquefied: AnnualFact!
+  """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
+  liquefiedBiogas: AnnualFact!
+}
+
+type CommerceDecemberTradeVolumesFacts {
+  """Import volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  imports: AnnualFact!
+  """Export volume index. Unadjusted goods trade volume indices across all product groups for December with 2015 equal to 100."""
+  exports: AnnualFact!
+}
+
+type EconomyDecemberOutputFacts {
+  """Monthly real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  monthly: AnnualFact!
+  """Annual real GDP change. December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
+  annual: AnnualFact!
+}
+
+type EconomyDecemberInflationFacts {
+  """Consumer price inflation. Percentage change in consumer prices from December of the previous year."""
+  headline: AnnualFact!
+  """Inflation at fixed interest rates. Percentage change in consumer prices from December of the previous year."""
+  fixedRates: AnnualFact!
+  """Fixed rate inflation excluding energy. Percentage change in consumer prices from December of the previous year."""
+  excludingEnergy: AnnualFact!
+}
+
+type FamilySupportDecemberCareFacts {
+  """Children covered. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  children: AnnualFact!
+  """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
+  recipients: AnnualFact!
+}
+
+type PersonalAssistanceDecemberAssistanceFacts {
+  """Initial grants. Initial assistance allowance decisions over the twelve months ending in December."""
+  granted: AnnualFact!
+  """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
+  declined: AnnualFact!
+}
+
+type PreventionSchoolPoliciesFacts {
+  """Compulsory schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  compulsory: AnnualFact!
+  """Upper secondary schools. Local authorities reporting alcohol prevention in school policies. An authority may report both levels."""
+  upperSecondary: AnnualFact!
+}
+
+type PreventionRetailChecksFacts {
+  """Tobacco outlets checked. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  outlets: AnnualFact!
+  """Tobacco test purchases. Test purchases of tobacco products and the number of sales outlets checked nationwide."""
+  purchases: AnnualFact!
+}
+
+type PreventionSupervisionStaffFacts {
+  """Retail beer supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  beer: AnnualFact!
+  """Retail tobacco supervision. Annual full-time equivalents allocated to retail inspections by local authorities."""
+  tobacco: AnnualFact!
+}
+
+type EnvironmentalHealthGreenSpaceByAreaFacts {
+  """Metropolitan areas. Share of adults reporting a green space within walking distance by settlement group."""
+  metropolitan: AnnualFact!
+  """Larger cities and surroundings. Share of adults reporting a green space within walking distance by settlement group."""
+  largerCities: AnnualFact!
+  """Smaller towns and rural areas. Share of adults reporting a green space within walking distance by settlement group."""
+  smallerTownsAndRural: AnnualFact!
+}
+
+type EnvironmentalHealthSummerHeatByAreaFacts {
+  """Metropolitan areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  metropolitan: AnnualFact!
+  """Larger cities and surroundings. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  largerCities: AnnualFact!
+  """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
+  smallerTownsAndRural: AnnualFact!
 }

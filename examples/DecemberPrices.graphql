@@ -1,0 +1,23 @@
+query DecemberPrices {
+  discover(topic: "economy", search: "KPIF") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      decemberInflation(year: 2025) {
+        headline { value unit }
+        fixedRates { value unit }
+        excludingEnergy { value unit }
+      }
+    }
+    work {
+      decemberPayroll(year: 2025) { payroll { value unit } }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { economy: { consumerInflation: { basis: "Consumer prices", statistic: "Annual change", month: "12" } } }
+      { named: DECEMBER_INFLATION_FIXED_RATES }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

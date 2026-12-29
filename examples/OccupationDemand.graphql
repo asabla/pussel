@@ -1,0 +1,19 @@
+query OccupationDemand {
+  discover(topic: "work", search: "yrkesbarometer") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      nationalOutlook(year: 2026) {
+        rising { value unit }
+        stable { value unit }
+        falling { value unit }
+      }
+    }
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { work: { occupationForecasts: { recruitment: "Unassessed", demand: "Unassessed" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

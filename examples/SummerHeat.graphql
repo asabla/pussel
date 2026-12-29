@@ -1,0 +1,23 @@
+query SummerHeat {
+  discover(topic: "environmentalHealth", search: "varmt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environmentalHealth {
+      summerHeatByArea(year: 2023) {
+        metropolitan { value unit }
+        largerCities { value unit }
+        smallerTownsAndRural { value unit }
+      }
+      greenSpaceByArea(year: 2023) { metropolitan { value unit } }
+    }
+    compare(fromYear: 2023, toYear: 2023, series: [
+      { environmentalHealth: { thermalComfortBySettlement: {
+        problem: "Too hot in summer", frequency: "Daily",
+        settlement: "Metropolitan areas", sex: "All", statistic: "Share"
+      } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

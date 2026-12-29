@@ -41,7 +41,7 @@ class Architecture(unittest.TestCase):
         for f in names:
             self.assertNotRegex(
                 f.read_text(),
-                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|Habo-|Varberg-|Helsingborg-|UmeaEnergi-|OpenKnowledge-|Umea-|Skovde-|Sodertalje-|Vakin-|Malmo-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
+                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|Arbetsformedlingen-|Karlskrona-|Tierp-|Alvkarleby-|Habo-|Varberg-|Helsingborg-|UmeaEnergi-|OpenKnowledge-|Umea-|Skovde-|Sodertalje-|Vakin-|Malmo-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
             )
         with gzip.open(root / "Data/semantics.json.gz") as f:
             metadata = json.load(f)
@@ -62,6 +62,25 @@ class Architecture(unittest.TestCase):
         # same categories. Some estimates have no published uncertainty.
         for topic in metadata["topics"]:
             self.assert_survey_pairs(topic["groups"], concepts)
+
+    def test_settlement_comparisons_select_places_without_an_age_filter(self):
+        bindings = json.loads(
+            (root / "tools/bindings/classifications.json").read_text()
+        )
+        surveys = {
+            field: group
+            for field, group in bindings.items()
+            if field.endswith("BySettlement")
+        }
+        self.assertIn("weeklyDiscomfortBySettlement", surveys)
+        for field, group in surveys.items():
+            with self.subTest(field=field):
+                dimensions = group["dimensions"]
+                self.assertIn("Settlement", dimensions)
+                self.assertNotIn("Age", dimensions)
+                for axes in group["sources"].values():
+                    self.assertEqual(axes[dimensions.index("Settlement")], "Region")
+                    self.assertNotIn("=Age", axes)
 
     def assert_survey_pairs(self, groups, concepts):
         measures = {group["field"]: group for group in groups}
@@ -132,7 +151,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 7499)
+        self.assertEqual(len(linked), 7686)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

@@ -20,6 +20,22 @@ def run(query):
 
 
 cases = {
+    "work.nationalOutlook": "rising stable falling",
+    "housing.decemberConstruction": "apartments houses",
+    "work.decemberPayroll": "payroll benefits withheld",
+    "work.decemberAbsence": "share days",
+    "finance.decemberLending": "households companies",
+    "energy.decemberVehicleGas": "compressed compressedBiogas liquefied liquefiedBiogas",
+    "commerce.decemberTradeVolumes": "imports exports",
+    "economy.decemberOutput": "monthly annual",
+    "economy.decemberInflation": "headline fixedRates excludingEnergy",
+    "familySupport.decemberCare": "children recipients",
+    "personalAssistance.decemberAssistance": "granted declined",
+    "prevention.schoolPolicies": "compulsory upperSecondary",
+    "prevention.retailChecks": "outlets purchases",
+    "prevention.supervisionStaff": "beer tobacco",
+    "environmentalHealth.greenSpaceByArea": "metropolitan largerCities smallerTownsAndRural",
+    "environmentalHealth.summerHeatByArea": "metropolitan largerCities smallerTownsAndRural",
     "housing.yearEndBuildingCosts": "apartments houses",
     "housing.fourthQuarterApprovals": "residential houses apartments",
     "work.fourthQuarterYouth": "people share",

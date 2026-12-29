@@ -1,0 +1,20 @@
+query CareDecisions {
+  discover(topic: "familySupport", search: "omvårdnadsbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    familySupport {
+      decemberCare(year: 2025) {
+        children { value unit }
+        recipients { value unit }
+      }
+    }
+    # Decisions cover the twelve months ending in December.
+    personalAssistance {
+      decemberAssistance(year: 2025) {
+        granted { value unit }
+        declined { value unit }
+      }
+    }
+  }
+}

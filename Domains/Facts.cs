@@ -592,6 +592,22 @@ public sealed partial class Discovery
         BindMigrationBalance();
         BindGrossRegionalProduct();
         BindSchoolFunding();
+        BindNationalOutlook();
+        BindDecemberConstruction();
+        BindDecemberPayroll();
+        BindDecemberAbsence();
+        BindDecemberLending();
+        BindDecemberVehicleGas();
+        BindDecemberTradeVolumes();
+        BindDecemberOutput();
+        BindDecemberInflation();
+        BindDecemberCare();
+        BindDecemberAssistance();
+        BindSchoolPolicies();
+        BindRetailChecks();
+        BindSupervisionStaff();
+        BindGreenSpaceByArea();
+        BindSummerHeatByArea();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4109,6 +4125,109 @@ public sealed partial class Discovery
     {
         Map("EducationFinanceSchoolFundingFacts.compulsory", "educationFinance.schoolFundingCompulsory", "SEK per pupil");
         Map("EducationFinanceSchoolFundingFacts.upperSecondary", "educationFinance.schoolFundingUpperSecondary", "SEK per resident");
+    }
+
+    private void BindNationalOutlook()
+    {
+        Map("WorkNationalOutlookFacts.rising", "work.nationalOutlookRising", "occupations");
+        Map("WorkNationalOutlookFacts.stable", "work.nationalOutlookStable", "occupations");
+        Map("WorkNationalOutlookFacts.falling", "work.nationalOutlookFalling", "occupations");
+    }
+
+    private void BindDecemberConstruction()
+    {
+        Map("HousingDecemberConstructionFacts.apartments", "housing.decemberConstructionApartments", "index");
+        Map("HousingDecemberConstructionFacts.houses", "housing.decemberConstructionHouses", "index");
+    }
+
+    private void BindDecemberPayroll()
+    {
+        Map("WorkDecemberPayrollFacts.payroll", "work.decemberPayrollPayroll", "thousand SEK");
+        Map("WorkDecemberPayrollFacts.benefits", "work.decemberPayrollBenefits", "thousand SEK");
+        Map("WorkDecemberPayrollFacts.withheld", "work.decemberPayrollWithheld", "thousand SEK");
+    }
+
+    private void BindDecemberAbsence()
+    {
+        Map("WorkDecemberAbsenceFacts.share", "work.decemberAbsenceShare", "%");
+        Map("WorkDecemberAbsenceFacts.days", "work.decemberAbsenceDays", "days");
+    }
+
+    private void BindDecemberLending()
+    {
+        Map("FinanceDecemberLendingFacts.households", "finance.decemberLendingHouseholds", "million SEK");
+        Map("FinanceDecemberLendingFacts.companies", "finance.decemberLendingCompanies", "million SEK");
+    }
+
+    private void BindDecemberVehicleGas()
+    {
+        Map("EnergyDecemberVehicleGasFacts.compressed", "energy.decemberVehicleGasCompressed", "thousand normal cubic metres");
+        Map("EnergyDecemberVehicleGasFacts.compressedBiogas", "energy.decemberVehicleGasCompressedBiogas", "thousand normal cubic metres");
+        Map("EnergyDecemberVehicleGasFacts.liquefied", "energy.decemberVehicleGasLiquefied", "thousand kg");
+        Map("EnergyDecemberVehicleGasFacts.liquefiedBiogas", "energy.decemberVehicleGasLiquefiedBiogas", "thousand kg");
+    }
+
+    private void BindDecemberTradeVolumes()
+    {
+        Map("CommerceDecemberTradeVolumesFacts.imports", "commerce.decemberTradeVolumesImports", "index");
+        Map("CommerceDecemberTradeVolumesFacts.exports", "commerce.decemberTradeVolumesExports", "index");
+    }
+
+    private void BindDecemberOutput()
+    {
+        Map("EconomyDecemberOutputFacts.monthly", "economy.decemberOutputMonthly", "%");
+        Map("EconomyDecemberOutputFacts.annual", "economy.decemberOutputAnnual", "%");
+    }
+
+    private void BindDecemberInflation()
+    {
+        Map("EconomyDecemberInflationFacts.headline", "economy.decemberInflationHeadline", "%");
+        Map("EconomyDecemberInflationFacts.fixedRates", "economy.decemberInflationFixedRates", "%");
+        Map("EconomyDecemberInflationFacts.excludingEnergy", "economy.decemberInflationExcludingEnergy", "%");
+    }
+
+    private void BindDecemberCare()
+    {
+        Map("FamilySupportDecemberCareFacts.children", "familySupport.decemberCareChildren", "persons");
+        Map("FamilySupportDecemberCareFacts.recipients", "familySupport.decemberCareRecipients", "persons");
+    }
+
+    private void BindDecemberAssistance()
+    {
+        Map("PersonalAssistanceDecemberAssistanceFacts.granted", "personalAssistance.decemberAssistanceGranted", "decisions");
+        Map("PersonalAssistanceDecemberAssistanceFacts.declined", "personalAssistance.decemberAssistanceDeclined", "decisions");
+    }
+
+    private void BindSchoolPolicies()
+    {
+        Map("PreventionSchoolPoliciesFacts.compulsory", "prevention.schoolPoliciesCompulsory", "reporting authorities");
+        Map("PreventionSchoolPoliciesFacts.upperSecondary", "prevention.schoolPoliciesUpperSecondary", "reporting authorities");
+    }
+
+    private void BindRetailChecks()
+    {
+        Map("PreventionRetailChecksFacts.outlets", "prevention.retailChecksOutlets", "outlets");
+        Map("PreventionRetailChecksFacts.purchases", "prevention.retailChecksPurchases", "test purchases");
+    }
+
+    private void BindSupervisionStaff()
+    {
+        Map("PreventionSupervisionStaffFacts.beer", "prevention.supervisionStaffBeer", "full-time equivalents");
+        Map("PreventionSupervisionStaffFacts.tobacco", "prevention.supervisionStaffTobacco", "full-time equivalents");
+    }
+
+    private void BindGreenSpaceByArea()
+    {
+        Map("EnvironmentalHealthGreenSpaceByAreaFacts.metropolitan", "environmentalHealth.greenSpaceByAreaMetropolitan", "%");
+        Map("EnvironmentalHealthGreenSpaceByAreaFacts.largerCities", "environmentalHealth.greenSpaceByAreaLargerCities", "%");
+        Map("EnvironmentalHealthGreenSpaceByAreaFacts.smallerTownsAndRural", "environmentalHealth.greenSpaceByAreaSmallerTownsAndRural", "%");
+    }
+
+    private void BindSummerHeatByArea()
+    {
+        Map("EnvironmentalHealthSummerHeatByAreaFacts.metropolitan", "environmentalHealth.summerHeatByAreaMetropolitan", "%");
+        Map("EnvironmentalHealthSummerHeatByAreaFacts.largerCities", "environmentalHealth.summerHeatByAreaLargerCities", "%");
+        Map("EnvironmentalHealthSummerHeatByAreaFacts.smallerTownsAndRural", "environmentalHealth.summerHeatByAreaSmallerTownsAndRural", "%");
     }
 
     private void BindEcosystems()

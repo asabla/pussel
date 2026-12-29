@@ -4,20 +4,20 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,195 | 806,622 | 5,793,689 |
+| SCB PxWeb v2 | 1,230 | 832,749 | 6,030,696 |
 | Kolada, national indicators | 4,394 | 8,173 | 100,350 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 8 | 947 | 19,090 |
-| Försäkringskassan, social insurance | 38 | 6,143 | 96,871 |
+| Försäkringskassan, social insurance | 52 | 7,157 | 108,373 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,290 | 331,277 | 1,375,285 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,421 | 353,372 | 1,401,210 |
 | CSN, student finance | 177 | 130,899 | 1,411,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
@@ -64,9 +64,35 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
 | Helsingborgs stad, school and parking registers | 10 | 26 | 26 |
 | Håbo kommun, population and packaging | 2 | 6 | 37 |
-| **Total** | **7,733** | **1,322,051** | **9,301,665** |
+| Arbetsförmedlingen, commuting and occupational outlook | 2 | 2,648 | 2,648 |
+| Karlskrona kommun, cycling and bathing | 3 | 3 | 3 |
+| Tierps kommun, bathing sites | 1 | 1 | 1 |
+| Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
+| **Total** | **7,920** | **1,373,940** | **9,578,752** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,733 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,582 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,920 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,769 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Labour markets, prevention, monthly indicators and public facilities
+
+These 187 portal datasets contribute 51,889 series and 277,087 numeric observations across 18 subjects and 36 concepts. They add 105 measures and expand two existing map measures. Years below cover the range of available observations within each feed. Some series have shorter coverage or gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB | 35 | 26,127 | 237,007 | 1975–2025 | CC0 |
+| Folkhälsomyndigheten | 131 | 22,095 | 25,925 | 2011–2024 | CC0 |
+| Försäkringskassan | 14 | 1,014 | 11,502 | 1994–2025 | CC BY 4.0 |
+| Arbetsförmedlingen | 2 | 2,648 | 2,648 | 2026 | CC0 |
+| Karlskrona kommun | 3 | 3 | 3 | 2026 | CC0 |
+| Tierps kommun | 1 | 1 | 1 | 2026 | CC0 |
+| Älvkarleby kommun | 1 | 1 | 1 | 2026 | CC0 |
+
+**Labour market snapshots.** The February 2026 commuting publication contains 2,636 directed routes. It lists up to ten destinations per origin within 150 km with at least ten commuters. The year identifies the publication. Unlisted pairs are unknown. The national outlook groups 204 distinct occupations by recruitment situation and expected demand over five years. Multiple profiles may share an assessment. The 54 unassessed occupations form a separate category.
+
+**Prevention and health.** The prevention subject covers policy, methods, partnerships and retail supervision. Counts of reporting authorities depend on survey participation and answers may overlap. Staffing uses full-time equivalents. The adult environmental health survey groups respondents aged 18–84 by settlement type. The three groups have different populations. Use a published national figure for a national estimate. Published response counts and confidence limits are separate statistics.
+
+**Monthly statistics.** Hold the calendar month fixed to compare prices, payroll, sick pay, lending, construction, energy, trade and output across years. Use the measure definition to identify the base year, adjustment and unit. Pussel selected and translated categories in Försäkringskassan’s [social insurance statistics](https://www.forsakringskassan.se/statistik-och-analys), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Initial decisions and first awards use overlapping twelve-month windows. Monthly recipient counts can include the same people in successive months.
+
+**Map coverage.** The 29 December 2026 snapshots contain 46 bicycle parking locations, four pumps and 23 bathing sites in Karlskrona, 12 bathing sites in Tierp and eight in Älvkarleby. Counts describe listings. One parking location can have many spaces. Karlskrona’s bathing feed covers sites with water temperature records. Only the sites are exposed. Älvkarleby’s coordinate columns were reversed in the download and are mapped to WGS 84 latitude and longitude.
 
 ## Quarterly accounts, income, health and local services
 

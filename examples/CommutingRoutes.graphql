@@ -1,0 +1,20 @@
+query CommutingRoutes {
+  discover(topic: "work", search: "pendling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      commuterRoutes {
+        series(filters: [{ dimension: "Origin", value: "Upplands Väsby" }]) {
+          edges { node { selector latest { year value unit } } }
+        }
+      }
+    }
+    # The year identifies the publication. Unlisted pairs remain unknown.
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { work: { commuterRoutes: { origin: "Upplands Väsby", destination: "Stockholm" } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

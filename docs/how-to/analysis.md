@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many occupations face shortages and rising demand? | [Explore recruitment and commuting](#explore-recruitment-and-commuting) |
+| How common is excess heat at home? | [Compare summer heat at home](#compare-summer-heat-at-home) |
 | Did Sweden import more services than it exported? | [Compare trade in services](#compare-trade-in-services) |
 | How does the poverty threshold affect the answer? | [Compare poverty thresholds](#compare-poverty-thresholds) |
 | Which winter does a respiratory rate describe? | [Compare respiratory seasons](#compare-respiratory-seasons) |
@@ -85,6 +87,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Explore recruitment and commuting
+
+Run [OccupationDemand](../../examples/OccupationDemand.graphql). Search for `yrkesbarometer` to see the definition and concept. In the February 2026 national assessment, 32 occupations with shortages had rising expected demand over five years, three had stable demand and two had falling demand. The comparison returns 54 unassessed occupations. Keep them separate when computing shares.
+
+Open [CommutingRoutes](../../examples/CommutingRoutes.graphql) to explore travel to work. Change the origin filter and copy a returned `selector` into `compare`. The published route from Upplands Väsby to Stockholm has 7,240 commuters. Swapping the two names asks a different question. Check the [publication thresholds](../reference/coverage.md#labour-markets-prevention-monthly-indicators-and-public-facilities) before interpreting a missing route. The route counts cover all occupations, so they cannot identify how many commuters work in shortage occupations.
+
+## Compare summer heat at home
+
+Run [SummerHeat](../../examples/SummerHeat.graphql). In 2023, 16.3% of adults aged 18–84 in metropolitan areas reported daily problems with excess heat at home in summer. The shares were 14.4% in larger cities and surrounding areas and 11.2% in smaller towns and rural areas. The difference between the first and last estimates is 5.1 percentage points.
+
+To inspect uncertainty, change `statistic` from `Share` to `Lower confidence limit` or `Upper confidence limit` and keep the question, frequency, sex and settlement fixed. Check `status` for gaps. Select `Responses` for the published response count. A difference between estimates alone does not establish a statistically significant difference.
 
 ## Compare trade in services
 
