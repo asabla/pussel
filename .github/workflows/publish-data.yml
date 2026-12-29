@@ -1,0 +1,35 @@
+name: Publish reviewed data
+on:
+  push:
+    branches: [main]
+    paths: [Data/packages.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Reproduce the pinned migration snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(jq -er .release Data/packages.json)
+          test "$tag" = data-2026-12-29.1
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          for file in national semantics; do
+            if ! test -f "Data/$file.json.gz"; then
+              curl -fsSL "https://raw.githubusercontent.com/asabla/pussel/07d93322499c97bd93163491086e07e74cc3b03da18d2591288d3b5b788e1721/Data/$file.json.gz" -o "Data/$file.json.gz"
+            fi
+          done
+          python3 tools/packages.py "$RUNNER_TEMP/assets" --release "$tag"
+          diff -u Data/packages.json "$RUNNER_TEMP/assets/packages.json"
+          gh release upload "$tag" "$RUNNER_TEMP/assets/"* Data/national.json.gz Data/semantics.json.gz --clobber
+          gh release edit "$tag" --draft=false --latest=false
