@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Did electric cars gain market share? | [Calculate the share of new electric cars](#calculate-the-share-of-new-electric-cars) |
+| How can I compare January across years? | [Choose a calendar month](#compare-monthly-observations) |
+| How much of the year did a station observe? | [Check sampled days](#check-weather-station-coverage) |
+| How do I interpret school results? | [Check pupil groups](#check-school-populations) |
 | How high were the waves when the buoy was recording? | [Check coverage and depth](#compare-buoy-observations) |
 | How did July TBE cases compare with previous Julys? | [Use the published baseline](#compare-the-same-month-across-years) |
 | How do I interpret pay, education and care figures? | [Check who is counted](#check-populations-and-units) |
@@ -68,6 +72,35 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Calculate the share of new electric cars
+
+1. Run [VehicleRegistrations](../../examples/VehicleRegistrations.graphql). Search for `elbilar` or `new cars` to explore fuels.
+2. Select `Battery electric` for the numerator. For the denominator select `Passenger cars` and `New registrations`. Use the same month in both selections. The stock in traffic includes cars registered in earlier years.
+3. Divide the first reading by the second and multiply by 100.
+
+| January | Battery electric | All new passenger cars | Share |
+| --- | ---: | ---: | ---: |
+| 2024 | 5,068 | 17,809 | 28.5% |
+| 2025 | 5,722 | 20,308 | 28.2% |
+
+Battery-electric registrations grew by 654. Total registrations grew faster, so the share fell by about 0.3 percentage points. Plug-in hybrids are a separate category.
+
+## Compare monthly observations
+
+1. Run [JanuaryPower](../../examples/JanuaryPower.graphql). Find `monthlyGeneration` through `elproduktion` or `electricity generation`. Read the available `Month` labels.
+2. Compare the first reading across rows. Wind generation fell from 4,669 GWh in January 2024 to 4,546 GWh in January 2025. The second reading selects February. To compare a different month, change the `month` in the detailed selector.
+3. Run [JanuaryEconomy](../../examples/JanuaryEconomy.graphql) for mortgage rates and consumer prices. In January 2025 the annual CPI change was 0.9%. The bank rate on new and renegotiated mortgages was 3.3763%. One describes a change over twelve months and the other a borrowing rate.
+
+## Check weather station coverage
+
+Run [SnowAndRain](../../examples/SnowAndRain.graphql) and inspect `days` before using `maximum`. Katterjåkk’s 2025 maximum of 1.91 metres comes from 118 days with usable snow depths. Leave the other days unknown. Stockholm-Observatoriekullen A recorded daily precipitation for 365 days that year, with nine days reaching at least 10 mm.
+
+## Check school populations
+
+Run [SchoolOutcomes](../../examples/SchoolOutcomes.graphql). Compare final mathematics grades with national test grades in year nine. In 2025, 25.9% were higher and 2.3% lower. Read the separate eligibility measure’s exclusions before using those percentages alongside it. In the adult language study results, students can work while studying. Use `either` for the combined outcome.
+
+Run [ChildHealth](../../examples/ChildHealth.graphql) to compare the share reporting school stress with the response count. The 2021/22 survey shows 46% and 39,046 responses. The empty 2023 row indicates a gap between surveys. The vaccination results come from a separate register with its own eligible cohorts.
 
 ## Compare buoy observations
 

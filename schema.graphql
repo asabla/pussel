@@ -735,6 +735,44 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Energy per square metre in regional premises."""
+  buildingConsumption(year: Int!): EnergyBuildingConsumptionFacts
+  """National electricity contract shares in January."""
+  januaryContracts(year: Int!): EnergyJanuaryContractsFacts
+  """National electricity flows in January in GWh."""
+  januaryPower(year: Int!): EnergyJanuaryPowerFacts
+  """Weather adjusted purchased heat. Energy per square metre in regional premises."""
+  buildingConsumptionHeat: StatisticalSeries!
+  """Combined consumption. Energy per square metre in regional premises."""
+  buildingConsumptionTotal: StatisticalSeries!
+  """One year fixed price. National electricity contract shares in January."""
+  januaryContractsFixed: StatisticalSeries!
+  """Variable monthly price. National electricity contract shares in January."""
+  januaryContractsVariable: StatisticalSeries!
+  """Domestic use. National electricity flows in January in GWh."""
+  januaryPowerDomestic: StatisticalSeries!
+  """Wind power. National electricity flows in January in GWh."""
+  januaryPowerWind: StatisticalSeries!
+  """Net generation. National electricity flows in January in GWh."""
+  januaryPowerGeneration: StatisticalSeries!
+  """Energy per square metre of usable floor space in regions’ own premises. Components differ in weather adjustment and coverage."""
+  regionalBuildingEnergy: Measure!
+  """Number of contracts renegotiated with the same supplier during the month by customer and zone."""
+  renegotiatedContracts: Measure!
+  """Monthly electricity trading prices in öre per kWh by customer, contract and bidding zone."""
+  retailPowerPrices: Measure!
+  """Percentage of contracts by type within each bidding zone or nationally."""
+  electricityContractMix: Measure!
+  """Consumption in GWh in mining and manufacturing. Industry reclassification can shift apparent demand."""
+  monthlyIndustrialPower: Measure!
+  """Monthly net generation and use in GWh. Zone consumption relies heavily on modelling."""
+  biddingZonePower: Measure!
+  """Domestic generation and imports in GWh. Imports include transit."""
+  monthlyPowerSupply: Measure!
+  """Electricity generated in GWh by production method in the selected month."""
+  monthlyGeneration: Measure!
+  """Energy in GWh by use, including a separate domestic total. Exports include transit."""
+  monthlyPowerUse: Measure!
   """Long interruptions to electricity supply measured per customer."""
   powerInterruptions(year: Int!): EnergyPowerInterruptionsFacts
   """Megawatt hours per resident. The electricity balance subtracts final electricity use from production. Solar power enters production in 2021."""
@@ -925,6 +963,8 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Greenhouse gas emissions from medical gases per resident in carbon dioxide equivalents."""
+  medicalGasEmissions: Measure!
   """Emissions to air across sectors in tonnes of carbon dioxide equivalent per resident."""
   emissionsPerResident: Measure!
   """Greenhouse gas emissions in tonnes of carbon dioxide equivalent per resident."""
@@ -1215,6 +1255,14 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """All consumer prices in January with 2020 as the index base."""
+  januaryPrices(year: Int!): EconomyJanuaryPricesFacts
+  """Change since previous January. All consumer prices in January with 2020 as the index base."""
+  januaryPricesAnnualChange: StatisticalSeries!
+  """Price level. All consumer prices in January with 2020 as the index base."""
+  januaryPricesIndex: StatisticalSeries!
+  """Consumer price index with 2020 as base, annual and monthly percentage changes and weights per thousand. Historical values use partly modelled consumption classes."""
+  monthlyConsumerPrices: Measure!
   """Coffee imported in tonnes. The product lists changed between periods. There is no 1995 observation."""
   coffeeImports(year: Int!): EconomyCoffeeImportsFacts
   """Swedish wheat trade in tonnes from the 1996–2007 product classification."""
@@ -1302,6 +1350,30 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Bank lending rates for household mortgages in January."""
+  januaryBorrowing(year: Int!): FinanceJanuaryBorrowingFacts
+  """Outstanding loans. Bank lending rates for household mortgages in January."""
+  januaryBorrowingOutstanding: StatisticalSeries!
+  """New and renegotiated loans. Bank lending rates for household mortgages in January."""
+  januaryBorrowingNewLoans: StatisticalSeries!
+  """Audit costs in thousands of SEK. Net cost differs from the gross components."""
+  localAuditSpending: Measure!
+  """Net cost per resident of infrastructure and parks, regulation or audit."""
+  localServiceCosts: Measure!
+  """Consolidated balance sheet indicators and local authority grants, results and investments per resident."""
+  localFinancialPosition: Measure!
+  """Gross and net operating costs per resident."""
+  localOperatingCosts: Measure!
+  """Annual result, extraordinary items and earnings before those items per resident in locally owned companies."""
+  publicCompanyEarnings: Measure!
+  """Interest rate or share of lending volume by collateral and loan to value band in percent. Bands change over time."""
+  loanToValueRates: Measure!
+  """Lending rates in percent by remaining interest rate fixation period."""
+  monthlyFixationRates: Measure!
+  """Monthly interest rate in percent by lender, household sector, agreement and loan purpose."""
+  monthlyLoanRates: Measure!
+  """Lending for housing in million SEK by rate fixation period and lender."""
+  monthlyHousingLoans: Measure!
   """Municipal financial ratios in percent excluding consolidated companies."""
   localResilience(year: Int!): FinanceLocalResilienceFacts
   """Municipal equity ratio. Municipal financial ratios in percent excluding consolidated companies."""
@@ -1393,6 +1465,10 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Shares with company at expected deaths among people aged 65 or older, a current care plan in special housing or loneliness in home care. Settings and denominators differ."""
+  careQualityIndicators: Measure!
+  """Self-assessed health by sex over four years ending in the selected year."""
+  surveyHealthRatings: Measure!
   """August Salmonella notifications by place of infection. Some reports have no known exposure location."""
   salmonellaOrigins(year: Int!): HealthSalmonellaOriginsFacts
   """Reported tick-borne encephalitis in July. Historical averages refer to the same month in preceding years."""
@@ -1744,6 +1820,18 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Private sector averages for January across all industries."""
+  januaryPay(year: Int!): WorkJanuaryPayFacts
+  """Hourly pay excluding overtime. Private sector averages for January across all industries."""
+  januaryPayHourly: StatisticalSeries!
+  """Salary excluding variable supplements. Private sector averages for January across all industries."""
+  januaryPaySalary: StatisticalSeries!
+  """Unemployment survey estimates in thousands or percent and margins of error. Full-time students are a subset."""
+  monthlyJoblessness: Measure!
+  """Average hourly pay for manual employees in SEK with or without overtime supplements."""
+  privateHourlyMonths: Measure!
+  """Average monthly pay for non-manual employees in SEK with or without variable supplements."""
+  privateSalaryMonths: Measure!
   """Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
   wageGeography(year: Int!): WorkWageGeographyFacts
   """Part-time employment share at ages 25–34 with survey margins in percentage points."""
@@ -2231,6 +2319,18 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """New passenger car registrations during January."""
+  januaryVehicles(year: Int!): TransportJanuaryVehiclesFacts
+  """All new passenger cars. New passenger car registrations during January."""
+  januaryVehiclesTotal: StatisticalSeries!
+  """Plug-in hybrid cars. New passenger car registrations during January."""
+  januaryVehiclesHybrid: StatisticalSeries!
+  """Battery electric cars. New passenger car registrations during January."""
+  januaryVehiclesElectric: StatisticalSeries!
+  """New passenger cars registered in the month by fuel type. Plug-in hybrids and battery cars are separate."""
+  monthlyCarRegistrations: Measure!
+  """Registered stock by status or registration flows in a calendar month. Only flows can be added across months."""
+  monthlyVehicleRegister: Measure!
   """Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
   carFuelOptions(year: Int!): TransportCarFuelOptionsFacts
   """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
@@ -2384,6 +2484,46 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Final grades relative to the national grade nine mathematics test."""
+  testComparisons(year: Int!): EducationTestComparisonsFacts
+  """Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  gradeNineEligibility(year: Int!): EducationGradeNineEligibilityFacts
+  """Lower final grade. Final grades relative to the national grade nine mathematics test."""
+  testComparisonsBelow: StatisticalSeries!
+  """Higher final grade. Final grades relative to the national grade nine mathematics test."""
+  testComparisonsAbove: StatisticalSeries!
+  """Vocational eligibility. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  gradeNineEligibilityVocational: StatisticalSeries!
+  """Passing all subjects. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  gradeNineEligibilityPassed: StatisticalSeries!
+  """Registration among ages 16 to 19, reasons for leaving and interventions among those reported under the activity responsibility."""
+  youthFollowUp: Measure!
+  """Share missing from autumn enrolment after grade nine or losing study aid due to absence during the school year."""
+  secondarySchoolTransitions: Measure!
+  """Diploma and study certificate outcomes. The introductory programme row covers a subset of entrants."""
+  fourYearCompletion: Measure!
+  """Municipal provision and integration into mainstream classes within that provision have different denominators."""
+  adaptedSchoolPlacement: Measure!
+  """Share attending adapted education by school level based on residence."""
+  adaptedSchoolParticipation: Measure!
+  """Residence figures count recent immigrants. School operator figures also include pupils with unknown background."""
+  newcomerPupils: Measure!
+  """Share attending a local municipal school or an independent school or a school outside the home municipality."""
+  compulsorySchoolChoice: Measure!
+  """Average number of pupils per compulsory school unit."""
+  compulsorySchoolSize: Measure!
+  """School units from preschool class through grade nine by operator."""
+  compulsorySchoolUnits: Measure!
+  """Pupils per full-time teaching post in preschool class by school operator."""
+  preschoolClassStaffing: Measure!
+  """Licensed and qualified share of full-time teaching posts in preschool class by school operator."""
+  preschoolClassQualifications: Measure!
+  """Shares with a final grade above or below the grade on the grade nine national subject test."""
+  gradeNineTestGaps: Measure!
+  """Mean grade nine merit points across 17 subjects excluding recent immigrants and unknown backgrounds."""
+  adjustedMeritScores: Measure!
+  """All-subject passes and vocational eligibility excluding recent immigrants and pupils of unknown background."""
+  adjustedGradeNineOutcomes: Measure!
   """Graduates, eligible pupils and percentages by school year ending in the selected year."""
   higherStudyEligibility: Measure!
   """Leavers and sex distribution by school year ending in the selected year."""
@@ -2721,6 +2861,8 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Monthly agricultural building costs indexed to 2015, excluding wage drift and VAT."""
+  farmBuildingIndex: Measure!
   """Average SEK per dairy farm in Sweden with standard output of at least EUR 500,000. Revenue and costs exclude forestry."""
   dairyFinances(year: Int!): AgricultureDairyFinancesFacts
   """Swedish dairy farms with standard output of at least EUR 500,000. Labour is in hours per farm and investment in SEK per farm."""
@@ -2909,6 +3051,26 @@ type SwedishTourism {
 }
 
 type SwedishWeather {
+  """Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRain(year: Int!): WeatherHeavyRainFacts
+  """Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservations(year: Int!): WeatherSnowObservationsFacts
+  """Days with precipitation readings. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainDays: StatisticalSeries!
+  """Days with ten millimetres or more. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainWetDays: StatisticalSeries!
+  """Wettest observed day. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainMaximum: StatisticalSeries!
+  """Days with depth readings. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsDays: StatisticalSeries!
+  """Days with at least ten centimetres. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsDeepDays: StatisticalSeries!
+  """Greatest snow depth. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsMaximum: StatisticalSeries!
+  """Maximum daily total in mm, days with at least 10 mm and observed days. Approved readings follow the representative date."""
+  dailyPrecipitation: Measure!
+  """Maximum depth in metres, days with at least 10 cm and observed days. Only approved nonnegative readings count."""
+  snowDepth: Measure!
   """Stockholm-Observatoriekullen. Each statistic requires a complete calendar of daily readings."""
   extremes(year: Int!): TemperatureExtremes
   """Days with minimum below freezing in Stockholm."""
@@ -3387,6 +3549,20 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Weather adjusted purchased heat. Energy per square metre in regional premises."""
+  buildingConsumptionHeat: Reading!
+  """Combined consumption. Energy per square metre in regional premises."""
+  buildingConsumptionTotal: Reading!
+  """One year fixed price. National electricity contract shares in January."""
+  januaryContractsFixed: Reading!
+  """Variable monthly price. National electricity contract shares in January."""
+  januaryContractsVariable: Reading!
+  """Domestic use. National electricity flows in January in GWh."""
+  januaryPowerDomestic: Reading!
+  """Wind power. National electricity flows in January in GWh."""
+  januaryPowerWind: Reading!
+  """Net generation. National electricity flows in January in GWh."""
+  januaryPowerGeneration: Reading!
   """Customers with frequent unplanned outages. Long interruptions to electricity supply measured per customer."""
   powerInterruptionsFrequent: Reading!
   """Annual minutes without power. Long interruptions to electricity supply measured per customer."""
@@ -3596,6 +3772,10 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Change since previous January. All consumer prices in January with 2020 as the index base."""
+  januaryPricesAnnualChange: Reading!
+  """Price level. All consumer prices in January with 2020 as the index base."""
+  januaryPricesIndex: Reading!
   """Coffee imports from 1996 to 2007. Coffee imported in tonnes. The product lists changed between periods. There is no 1995 observation."""
   coffeeImportsLater: Reading!
   """Coffee imports from 1958 to 1994. Coffee imported in tonnes. The product lists changed between periods. There is no 1995 observation."""
@@ -3633,6 +3813,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Outstanding loans. Bank lending rates for household mortgages in January."""
+  januaryBorrowingOutstanding: Reading!
+  """New and renegotiated loans. Bank lending rates for household mortgages in January."""
+  januaryBorrowingNewLoans: Reading!
   """Municipal equity ratio. Municipal financial ratios in percent excluding consolidated companies."""
   localResilienceEquity: Reading!
   """Municipal quick ratio. Municipal financial ratios in percent excluding consolidated companies."""
@@ -3809,6 +3993,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Hourly pay excluding overtime. Private sector averages for January across all industries."""
+  januaryPayHourly: Reading!
+  """Salary excluding variable supplements. Private sector averages for January across all industries."""
+  januaryPaySalary: Reading!
   """Wages of resident men. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
   wageGeographyMen: Reading!
   """Wages of resident women. Wage totals in millions of SEK by place of residence. Workplace geography is available in the full measure."""
@@ -3978,6 +4166,12 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """All new passenger cars. New passenger car registrations during January."""
+  januaryVehiclesTotal: Reading!
+  """Plug-in hybrid cars. New passenger car registrations during January."""
+  januaryVehiclesHybrid: Reading!
+  """Battery electric cars. New passenger car registrations during January."""
+  januaryVehiclesElectric: Reading!
   """Cars approved for HVO100. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
   carFuelOptionsRenewableDiesel: Reading!
   """Cars capable of using alternatives to fossil fuel. Percentage of passenger cars with specified fuel capabilities. Vehicle approval does not measure fuel purchases."""
@@ -4045,6 +4239,14 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Lower final grade. Final grades relative to the national grade nine mathematics test."""
+  testComparisonsBelow: Reading!
+  """Higher final grade. Final grades relative to the national grade nine mathematics test."""
+  testComparisonsAbove: Reading!
+  """Vocational eligibility. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  gradeNineEligibilityVocational: Reading!
+  """Passing all subjects. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  gradeNineEligibilityPassed: Reading!
   """Adults with research qualifications. Educational attainment among residents aged 25–64. Research qualifications overlap with higher education."""
   adultEducationLevelsResearch: Reading!
   """Highly educated adults. Educational attainment among residents aged 25–64. Research qualifications overlap with higher education."""
@@ -4250,6 +4452,18 @@ type SwedishTourismYear {
 }
 
 type SwedishWeatherYear {
+  """Days with precipitation readings. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainDays: Reading!
+  """Days with ten millimetres or more. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainWetDays: Reading!
+  """Wettest observed day. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  heavyRainMaximum: Reading!
+  """Days with depth readings. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsDays: Reading!
+  """Days with at least ten centimetres. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsDeepDays: Reading!
+  """Greatest snow depth. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  snowObservationsMaximum: Reading!
   """Days with minimum below freezing in Stockholm."""
   stockholmFrostDays: Reading!
   """Days with maximum below freezing in Stockholm."""
@@ -4581,6 +4795,94 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Greatest snow depth. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  SNOW_OBSERVATIONS_MAXIMUM
+  """Days with at least ten centimetres. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  SNOW_OBSERVATIONS_DEEP_DAYS
+  """Days with depth readings. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  SNOW_OBSERVATIONS_DAYS
+  """Wettest observed day. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  HEAVY_RAIN_MAXIMUM
+  """Days with ten millimetres or more. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  HEAVY_RAIN_WET_DAYS
+  """Days with precipitation readings. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  HEAVY_RAIN_DAYS
+  """Net generation. National electricity flows in January in GWh."""
+  JANUARY_POWER_GENERATION
+  """Wind power. National electricity flows in January in GWh."""
+  JANUARY_POWER_WIND
+  """Domestic use. National electricity flows in January in GWh."""
+  JANUARY_POWER_DOMESTIC
+  """Variable monthly price. National electricity contract shares in January."""
+  JANUARY_CONTRACTS_VARIABLE
+  """One year fixed price. National electricity contract shares in January."""
+  JANUARY_CONTRACTS_FIXED
+  """Combined consumption. Energy per square metre in regional premises."""
+  BUILDING_CONSUMPTION_TOTAL
+  """Weather adjusted purchased heat. Energy per square metre in regional premises."""
+  BUILDING_CONSUMPTION_HEAT
+  """Battery electric cars. New passenger car registrations during January."""
+  JANUARY_VEHICLES_ELECTRIC
+  """Plug-in hybrid cars. New passenger car registrations during January."""
+  JANUARY_VEHICLES_HYBRID
+  """All new passenger cars. New passenger car registrations during January."""
+  JANUARY_VEHICLES_TOTAL
+  """Price level. All consumer prices in January with 2020 as the index base."""
+  JANUARY_PRICES_INDEX
+  """Change since previous January. All consumer prices in January with 2020 as the index base."""
+  JANUARY_PRICES_ANNUAL_CHANGE
+  """Goods imports. Trade in goods during January in million SEK before trend adjustment."""
+  JANUARY_TRADE_IMPORTS
+  """Goods exports. Trade in goods during January in million SEK before trend adjustment."""
+  JANUARY_TRADE_EXPORTS
+  """Goods trade balance. Trade in goods during January in million SEK before trend adjustment."""
+  JANUARY_TRADE_BALANCE
+  """New and renegotiated loans. Bank lending rates for household mortgages in January."""
+  JANUARY_BORROWING_NEW_LOANS
+  """Outstanding loans. Bank lending rates for household mortgages in January."""
+  JANUARY_BORROWING_OUTSTANDING
+  """Salary excluding variable supplements. Private sector averages for January across all industries."""
+  JANUARY_PAY_SALARY
+  """Hourly pay excluding overtime. Private sector averages for January across all industries."""
+  JANUARY_PAY_HOURLY
+  """Women working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  LABOUR_FORCE_ABSENCE_WOMEN
+  """Men working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  LABOUR_FORCE_ABSENCE_MEN
+  """Women at age 65. Expected remaining years without activity limitations at 65."""
+  ACTIVE_YEARS_WOMEN
+  """Men at age 65. Expected remaining years without activity limitations at 65."""
+  ACTIVE_YEARS_MEN
+  """Pure alcohol at median income. Retail checks and affordability across beverages for ages 20 and older."""
+  ALCOHOL_PURCHASING_LITRES
+  """Identification requests for test buyers under 25. Retail checks and affordability across beverages for ages 20 and older."""
+  ALCOHOL_PURCHASING_CHECKS
+  """Human papillomavirus. National register coverage by vaccine. Eligible child cohorts differ."""
+  REGISTER_COVERAGE_HPV
+  """Measles mumps and rubella. National register coverage by vaccine. Eligible child cohorts differ."""
+  REGISTER_COVERAGE_MMR
+  """Stress from schoolwork. Pupil survey estimates for the school year ending this year."""
+  SCHOOL_HEALTH_STRESS
+  """High life satisfaction. Pupil survey estimates for the school year ending this year."""
+  SCHOOL_HEALTH_SATISFACTION
+  """Passing all subjects. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  GRADE_NINE_ELIGIBILITY_PASSED
+  """Vocational eligibility. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  GRADE_NINE_ELIGIBILITY_VOCATIONAL
+  """Higher final grade. Final grades relative to the national grade nine mathematics test."""
+  TEST_COMPARISONS_ABOVE
+  """Lower final grade. Final grades relative to the national grade nine mathematics test."""
+  TEST_COMPARISONS_BELOW
+  """In employment. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  LANGUAGE_COURSE_EXITS_WORKING
+  """In education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  LANGUAGE_COURSE_EXITS_STUDYING
+  """In work or education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  LANGUAGE_COURSE_EXITS_EITHER
+  """Parliamentary turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  FIRST_TIME_VOTERS_PARLIAMENT
+  """Local council turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  FIRST_TIME_VOTERS_LOCAL
   """Mean significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
   FINNGRUNDET_WAVES_MEAN
   """Highest significant wave height. Significant wave height at Finngrundet in metres. Mean weights observed UTC days equally. Coverage can be seasonal."""
@@ -8055,6 +8357,24 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Energy per square metre of usable floor space in regions’ own premises. Components differ in weather adjustment and coverage."""
+  regionalBuildingEnergy: RegionalBuildingEnergyChoices
+  """Number of contracts renegotiated with the same supplier during the month by customer and zone."""
+  renegotiatedContracts: RenegotiatedContractsChoices
+  """Monthly electricity trading prices in öre per kWh by customer, contract and bidding zone."""
+  retailPowerPrices: RetailPowerPricesChoices
+  """Percentage of contracts by type within each bidding zone or nationally."""
+  electricityContractMix: ElectricityContractMixChoices
+  """Consumption in GWh in mining and manufacturing. Industry reclassification can shift apparent demand."""
+  monthlyIndustrialPower: MonthlyIndustrialPowerChoices
+  """Monthly net generation and use in GWh. Zone consumption relies heavily on modelling."""
+  biddingZonePower: BiddingZonePowerChoices
+  """Domestic generation and imports in GWh. Imports include transit."""
+  monthlyPowerSupply: MonthlyPowerSupplyChoices
+  """Electricity generated in GWh by production method in the selected month."""
+  monthlyGeneration: MonthlyGenerationChoices
+  """Energy in GWh by use, including a separate domestic total. Exports include transit."""
+  monthlyPowerUse: MonthlyPowerUseChoices
   """Minutes of long interruptions per customer and share of customers with at least four long unplanned outages in a year."""
   customerInterruptions: CustomerInterruptionsChoices
   """Total reported district heating production across energy sources in megawatt hours."""
@@ -8828,6 +9148,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Greenhouse gas emissions from medical gases per resident in carbon dioxide equivalents."""
+  medicalGasEmissions: MedicalGasEmissionsChoices
   """Emissions to air across sectors in tonnes of carbon dioxide equivalent per resident."""
   emissionsPerResident: EmissionsPerResidentChoices
   """Reported emissions in tonnes of carbon dioxide equivalent or tonnes per resident. Coverage differs by sector and time. Use the published total for overall emissions."""
@@ -9715,6 +10037,8 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Consumer price index with 2020 as base, annual and monthly percentage changes and weights per thousand. Historical values use partly modelled consumption classes."""
+  monthlyConsumerPrices: MonthlyConsumerPricesChoices
   """Historical import and export volumes in tonnes. The two publication periods cover different baskets of goods. No observation for 1995."""
   farmProductTrade: FarmProductTradeChoices
   """CPIF index links and weights for energy, food, goods and services. Components and broader groups overlap."""
@@ -10028,6 +10352,24 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Audit costs in thousands of SEK. Net cost differs from the gross components."""
+  localAuditSpending: LocalAuditSpendingChoices
+  """Net cost per resident of infrastructure and parks, regulation or audit."""
+  localServiceCosts: LocalServiceCostsChoices
+  """Consolidated balance sheet indicators and local authority grants, results and investments per resident."""
+  localFinancialPosition: LocalFinancialPositionChoices
+  """Gross and net operating costs per resident."""
+  localOperatingCosts: LocalOperatingCostsChoices
+  """Annual result, extraordinary items and earnings before those items per resident in locally owned companies."""
+  publicCompanyEarnings: PublicCompanyEarningsChoices
+  """Interest rate or share of lending volume by collateral and loan to value band in percent. Bands change over time."""
+  loanToValueRates: LoanToValueRatesChoices
+  """Lending rates in percent by remaining interest rate fixation period."""
+  monthlyFixationRates: MonthlyFixationRatesChoices
+  """Monthly interest rate in percent by lender, household sector, agreement and loan purpose."""
+  monthlyLoanRates: MonthlyLoanRatesChoices
+  """Lending for housing in million SEK by rate fixation period and lender."""
+  monthlyHousingLoans: MonthlyHousingLoansChoices
   """Support for state infrastructure in SEK per resident. The consolidated group includes the municipality."""
   infrastructureGrants: InfrastructureGrantsChoices
   """Annual balance requirement result, amount to restore and outstanding deficit in SEK per resident."""
@@ -11258,6 +11600,10 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Shares with company at expected deaths among people aged 65 or older, a current care plan in special housing or loneliness in home care. Settings and denominators differ."""
+  careQualityIndicators: CareQualityIndicatorsChoices
+  """Self-assessed health by sex over four years ending in the selected year."""
+  surveyHealthRatings: SurveyHealthRatingsChoices
   """Deaths within 28 days after heart attack among adults aged 20+ and a population rate within three months after stroke. Latest heart attack figures are preliminary."""
   cardiovascularDeaths: CardiovascularDeathsChoices
   """Prescription rates include some pet prescriptions. Multiple medication use is a share. Childhood obesity treatment rates are age standardised."""
@@ -11872,6 +12218,12 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Unemployment survey estimates in thousands or percent and margins of error. Full-time students are a subset."""
+  monthlyJoblessness: MonthlyJoblessnessChoices
+  """Average hourly pay for manual employees in SEK with or without overtime supplements."""
+  privateHourlyMonths: PrivateHourlyMonthsChoices
+  """Average monthly pay for non-manual employees in SEK with or without variable supplements."""
+  privateSalaryMonths: PrivateSalaryMonthsChoices
   """Total wages in millions of SEK. Workplace and residence allocate the same earnings on different geographic bases."""
   wageBillGeography: WageBillGeographyChoices
   """Employees in the annual selection of the thirty largest occupations. The list can change each year."""
@@ -12198,6 +12550,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """New passenger cars registered in the month by fuel type. Plug-in hybrids and battery cars are separate."""
+  monthlyCarRegistrations: MonthlyCarRegistrationsChoices
+  """Registered stock by status or registration flows in a calendar month. Only flows can be added across months."""
+  monthlyVehicleRegister: MonthlyVehicleRegisterChoices
   """Manufacturer approval for HVO100 at year end as a percentage of all cars or per 1,000 residents."""
   renewableDieselApproval: RenewableDieselApprovalChoices
   """Share meeting the published fuel capability definition. The municipal fleet and all passenger cars have different denominators."""
@@ -12386,6 +12742,34 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Registration among ages 16 to 19, reasons for leaving and interventions among those reported under the activity responsibility."""
+  youthFollowUp: YouthFollowUpChoices
+  """Share missing from autumn enrolment after grade nine or losing study aid due to absence during the school year."""
+  secondarySchoolTransitions: SecondarySchoolTransitionsChoices
+  """Diploma and study certificate outcomes. The introductory programme row covers a subset of entrants."""
+  fourYearCompletion: FourYearCompletionChoices
+  """Municipal provision and integration into mainstream classes within that provision have different denominators."""
+  adaptedSchoolPlacement: AdaptedSchoolPlacementChoices
+  """Share attending adapted education by school level based on residence."""
+  adaptedSchoolParticipation: AdaptedSchoolParticipationChoices
+  """Residence figures count recent immigrants. School operator figures also include pupils with unknown background."""
+  newcomerPupils: NewcomerPupilsChoices
+  """Share attending a local municipal school or an independent school or a school outside the home municipality."""
+  compulsorySchoolChoice: CompulsorySchoolChoiceChoices
+  """Average number of pupils per compulsory school unit."""
+  compulsorySchoolSize: CompulsorySchoolSizeChoices
+  """School units from preschool class through grade nine by operator."""
+  compulsorySchoolUnits: CompulsorySchoolUnitsChoices
+  """Pupils per full-time teaching post in preschool class by school operator."""
+  preschoolClassStaffing: PreschoolClassStaffingChoices
+  """Licensed and qualified share of full-time teaching posts in preschool class by school operator."""
+  preschoolClassQualifications: PreschoolClassQualificationsChoices
+  """Shares with a final grade above or below the grade on the grade nine national subject test."""
+  gradeNineTestGaps: GradeNineTestGapsChoices
+  """Mean grade nine merit points across 17 subjects excluding recent immigrants and unknown backgrounds."""
+  adjustedMeritScores: AdjustedMeritScoresChoices
+  """All-subject passes and vocational eligibility excluding recent immigrants and pupils of unknown background."""
+  adjustedGradeNineOutcomes: AdjustedGradeNineOutcomesChoices
   """Graduates, eligible pupils and percentages by school year ending in the selected year."""
   higherStudyEligibility: HigherStudyEligibilityChoices
   """Leavers and sex distribution by school year ending in the selected year."""
@@ -12611,6 +12995,8 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Monthly agricultural building costs indexed to 2015, excluding wage drift and VAT."""
+  farmBuildingIndex: FarmBuildingIndexChoices
   """SEK per holding. Calculated present values through 2013 change to acquisition values in 2014. Hold the farm class fixed. Margins use the same unit as estimates."""
   farmAssetsDebts: FarmAssetsDebtsChoices
   """Gross investment in farming and forestry in SEK per holding. Hold the farm class fixed. Margins use the same unit as estimates."""
@@ -12865,6 +13251,10 @@ input AirTemperatureFilter {
 }
 
 input SwedishWeatherSelection {
+  """Maximum daily total in mm, days with at least 10 mm and observed days. Approved readings follow the representative date."""
+  dailyPrecipitation: DailyPrecipitationChoices
+  """Maximum depth in metres, days with at least 10 cm and observed days. Only approved nonnegative readings count."""
+  snowDepth: SnowDepthChoices
   """Complete station years only. A frost day has a minimum below 0 °C. An ice day has a maximum below 0 °C. Summer days reach at least 25 °C. Stations can move."""
   temperatureThresholds: TemperatureThresholdsChoices
   """Annual sum of twelve monthly precipitation totals in millimetres. A missing month excludes the year. Locations can change."""
@@ -13736,6 +14126,8 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Monthly construction inputs for housing indexed to 2015. Excludes wage drift and VAT."""
+  housingCostIndex: Measure!
   """Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
   evictionImpact(year: Int!): HousingEvictionImpactFacts
   """Children affected per 100,000 residents. Enforced evictions and affected children per 100,000 residents. Several children can be affected by one eviction."""
@@ -14172,6 +14564,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Monthly construction inputs for housing indexed to 2015. Excludes wage drift and VAT."""
+  housingCostIndex: HousingCostIndexChoices
   """Enforced evictions and affected children per 100,000 residents. One eviction can affect several children."""
   enforcedEvictionRates: EnforcedEvictionRatesChoices
   """Dwellings granted building permits in the last two years per 1,000 residents. Adjacent periods overlap."""
@@ -15435,6 +15829,24 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  labourForceAbsence(year: Int!): IncomeSupportLabourForceAbsenceFacts
+  """Men working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  labourForceAbsenceMen: StatisticalSeries!
+  """Women working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  labourForceAbsenceWomen: StatisticalSeries!
+  """Recipients of child care or additional cost allowances and their distribution by sex."""
+  childCareAllowances: Measure!
+  """Children covered by the earlier care allowance and distribution by sex."""
+  legacyChildAllowance: Measure!
+  """Recipients of the earlier disability allowance and their distribution by sex."""
+  legacyDisabilityAllowance: Measure!
+  """Net days of sickness and rehabilitation benefits relative to employed people and jobseekers aged 15 to 69."""
+  labourForceSicknessDays: Measure!
+  """Net days of sickness and rehabilitation benefits relative to the full population aged 16 to 64."""
+  populationSicknessDays: Measure!
+  """Compensated days per insured person by age and sex for ages 16 to 64 under the broader ill health measure."""
+  illHealthDaysByAge: Measure!
   """Annual average share with ongoing stress-related sickness and compensated days per insured person or labour force member. Compare like denominators."""
   sicknessDaysAndStress: Measure!
   """Recipients and distribution by sex at the December reference point. Eligibility ages change over time."""
@@ -15564,6 +15976,10 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Men working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  labourForceAbsenceMen: Reading!
+  """Women working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  labourForceAbsenceWomen: Reading!
   """Ages 50–59. Days of ill health compensation per insured person."""
   compensatedDaysOlder: Reading!
   """Ages 20–29. Days of ill health compensation per insured person."""
@@ -15615,6 +16031,18 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Recipients of child care or additional cost allowances and their distribution by sex."""
+  childCareAllowances: ChildCareAllowancesChoices
+  """Children covered by the earlier care allowance and distribution by sex."""
+  legacyChildAllowance: LegacyChildAllowanceChoices
+  """Recipients of the earlier disability allowance and their distribution by sex."""
+  legacyDisabilityAllowance: LegacyDisabilityAllowanceChoices
+  """Net days of sickness and rehabilitation benefits relative to employed people and jobseekers aged 15 to 69."""
+  labourForceSicknessDays: LabourForceSicknessDaysChoices
+  """Net days of sickness and rehabilitation benefits relative to the full population aged 16 to 64."""
+  populationSicknessDays: PopulationSicknessDaysChoices
+  """Compensated days per insured person by age and sex for ages 16 to 64 under the broader ill health measure."""
+  illHealthDaysByAge: IllHealthDaysByAgeChoices
   """Annual average share with ongoing stress-related sickness and compensated days per insured person or labour force member. Compare like denominators."""
   sicknessDaysAndStress: SicknessDaysAndStressChoices
   """Recipients and distribution by sex at the December reference point. Eligibility ages change over time."""
@@ -15729,6 +16157,20 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """First-time voters in the most recent election. Results can repeat in later releases."""
+  firstTimeVoters(year: Int!): ElectionsFirstTimeVotersFacts
+  """Local council turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  firstTimeVotersLocal: StatisticalSeries!
+  """Parliamentary turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  firstTimeVotersParliament: StatisticalSeries!
+  """Median net income of elected local politicians in SEK per person."""
+  electedIncome: Measure!
+  """Share of chair posts held by men or share of elected councillors leaving before the end of their term."""
+  electedRepresentation: Measure!
+  """Share voting in at least one parliamentary, regional or local election. Results can repeat between elections."""
+  combinedTurnout: Measure!
+  """Share voting in the most recent election by assembly. Annual releases can repeat an election result."""
+  firstElectionTurnout: Measure!
   """Active party involvement among people aged 16–84 as a percentage of the age group."""
   partyActivity(year: Int!): ElectionsPartyActivityFacts
   """Chairs of municipal executive boards across Sweden."""
@@ -15872,6 +16314,10 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Local council turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  firstTimeVotersLocal: Reading!
+  """Parliamentary turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  firstTimeVotersParliament: Reading!
   """Party participation among men. Active party involvement among people aged 16–84 as a percentage of the age group."""
   partyActivityMen: Reading!
   """Party participation among women. Active party involvement among people aged 16–84 as a percentage of the age group."""
@@ -15929,6 +16375,14 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Median net income of elected local politicians in SEK per person."""
+  electedIncome: ElectedIncomeChoices
+  """Share of chair posts held by men or share of elected councillors leaving before the end of their term."""
+  electedRepresentation: ElectedRepresentationChoices
+  """Share voting in at least one parliamentary, regional or local election. Results can repeat between elections."""
+  combinedTurnout: CombinedTurnoutChoices
+  """Share voting in the most recent election by assembly. Annual releases can repeat an election result."""
+  firstElectionTurnout: FirstElectionTurnoutChoices
   """Number and sex distribution of municipal and regional executive board chairs."""
   councilExecutiveChairs: CouncilExecutiveChairsChoices
   """Positions held in municipal and regional government. One person may hold several positions. Distribution and sex composition use different denominators."""
@@ -15992,6 +16446,16 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Trade in goods during January in million SEK before trend adjustment."""
+  januaryTrade(year: Int!): CommerceJanuaryTradeFacts
+  """Goods trade balance. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeBalance: StatisticalSeries!
+  """Goods exports. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeExports: StatisticalSeries!
+  """Goods imports. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeImports: StatisticalSeries!
+  """Imports, exports and balance in million SEK. Compare the published trend separately from observed trade."""
+  monthlyGoodsTrade: Measure!
   """Online spending bands for ages 16–74."""
   onlineOrders(year: Int!): OnlineOrdersFacts
   """Share aged 16–74 reporting online purchases of SEK 10 000 or more."""
@@ -16071,6 +16535,12 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Goods trade balance. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeBalance: Reading!
+  """Goods exports. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeExports: Reading!
+  """Goods imports. Trade in goods during January in million SEK before trend adjustment."""
+  januaryTradeImports: Reading!
   """Share aged 16–74 reporting online purchases of SEK 10 000 or more."""
   onlineOrdersHigh: Reading!
   """Share aged 16–74 reporting online purchases of less than SEK 500."""
@@ -16100,6 +16570,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Imports, exports and balance in million SEK. Compare the published trend separately from observed trade."""
+  monthlyGoodsTrade: MonthlyGoodsTradeChoices
   """Reported reasons for not purchasing goods or services online. Estimates and survey margins are separate."""
   shoppingBarriers: ShoppingBarriersChoices
   """Online purchasers by amount spent in Swedish kronor. Estimates and survey margins are separate."""
@@ -16141,6 +16613,12 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Foreign-born share among children and teenagers or women as a share of residents of all ages."""
+  populationComposition: Measure!
+  """Share of residents in each age range. The ranges overlap."""
+  youngPopulation: Measure!
+  """Natural increase and net international migration relative to population."""
+  populationChangeRates: Measure!
   """Dependency divides residents aged 0–19 and 65+ by those aged 20–64. Mean age is in years."""
   demographicBalance: Measure!
   """Shares with different denominators. Compare the same indicator across years. Urban residence uses the latest available measurement."""
@@ -16427,6 +16905,12 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Foreign-born share among children and teenagers or women as a share of residents of all ages."""
+  populationComposition: PopulationCompositionChoices
+  """Share of residents in each age range. The ranges overlap."""
+  youngPopulation: YoungPopulationChoices
+  """Natural increase and net international migration relative to population."""
+  populationChangeRates: PopulationChangeRatesChoices
   """Dependency divides residents aged 0–19 and 65+ by those aged 20–64. Mean age is in years."""
   demographicBalance: DemographicBalanceChoices
   """Shares with different denominators. Compare the same indicator across years. Urban residence uses the latest available measurement."""
@@ -16895,6 +17379,10 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Full-time equivalent regional staff in culture, tourism and outdoor recreation."""
+  regionalCultureStaffing: Measure!
+  """Monthly salaried regional employees in culture, tourism and outdoor recreation."""
+  regionalCultureEmployees: Measure!
   """Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
   youthCulture(year: Int!): CultureYouthCultureFacts
   """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
@@ -17097,6 +17585,10 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Full-time equivalent regional staff in culture, tourism and outdoor recreation."""
+  regionalCultureStaffing: RegionalCultureStaffingChoices
+  """Monthly salaried regional employees in culture, tourism and outdoor recreation."""
+  regionalCultureEmployees: RegionalCultureEmployeesChoices
   """Children aged 12–18 reporting leisure activities. Reading and news refer to at least one day each week. Margins accompany percentages."""
   childLeisureActivities: ChildLeisureActivitiesChoices
   """Children aged 12–18 visiting cultural venues during the past six months. Activities overlap. Margins accompany percentages."""
@@ -18245,6 +18737,10 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Reported offences and victim sex distribution by legal category, location and age. Reports do not measure prevalence."""
+  rapeReports: Measure!
+  """Offences and victim sex distribution by relationship for adults aged 18 or over. Some rows subdivide locations."""
+  adultAssaultReports: Measure!
   """Survey responses among residents aged 16–84. A respondent can report both experiences."""
   reportedHarm(year: Int!): PublicSafetyReportedHarmFacts
   """Violence or threats. Survey responses among residents aged 16–84. A respondent can report both experiences."""
@@ -18367,6 +18863,10 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Reported offences and victim sex distribution by legal category, location and age. Reports do not measure prevalence."""
+  rapeReports: RapeReportsChoices
+  """Offences and victim sex distribution by relationship for adults aged 18 or over. Some rows subdivide locations."""
+  adultAssaultReports: AdultAssaultReportsChoices
   """Developed fires in buildings per 1,000 residents through 2023."""
   buildingFireRate: BuildingFireRateChoices
   """Share of emergency response fire personnel who are women."""
@@ -18887,6 +19387,12 @@ input SwedishElderCareSelection {
 }
 
 type SwedishSocialAssistance {
+  """Paid assistance including refugee households, adjusted net expenditure and modelled costs per resident are separate measures."""
+  benefitExpenditure: Measure!
+  """Share of financial assistance caseworkers holding a social work degree."""
+  socialWorkQualifications: Measure!
+  """Very long receipt among adult recipients or any receipt among all young adults aged 18 to 24."""
+  adultBenefitReceipt: Measure!
   """Percentage of adult social assistance recipients in each group by reported obstacle to earning a living."""
   barriersToIncome: Measure!
   """Counts, recipient percentages within household groups and distribution across groups."""
@@ -18951,6 +19457,12 @@ type SwedishSocialAssistanceYear {
 }
 
 input SwedishSocialAssistanceSelection {
+  """Paid assistance including refugee households, adjusted net expenditure and modelled costs per resident are separate measures."""
+  benefitExpenditure: BenefitExpenditureChoices
+  """Share of financial assistance caseworkers holding a social work degree."""
+  socialWorkQualifications: SocialWorkQualificationsChoices
+  """Very long receipt among adult recipients or any receipt among all young adults aged 18 to 24."""
+  adultBenefitReceipt: AdultBenefitReceiptChoices
   """Percentage of adult social assistance recipients in each group by reported obstacle to earning a living."""
   barriersToIncome: BarriersToIncomeChoices
   """Counts, recipient percentages within household groups and distribution across groups."""
@@ -19855,6 +20367,8 @@ type ElectricityMarketPrices {
 }
 
 type SwedishHospitalCare {
+  """Percentage of positive responses by care setting and aspect of the patient experience."""
+  positivePatientRatings: Measure!
   """Residents aged 0–24 treated in hospital per 100,000 people in that age group. Reasons can overlap."""
   youthAdmissions(year: Int!): HospitalCareYouthAdmissionsFacts
   """Cancer pathway indicators in percent. Coverage uses expected diagnoses and timeliness uses completed pathways."""
@@ -20139,6 +20653,8 @@ type SwedishHospitalCareYear {
 }
 
 input SwedishHospitalCareSelection {
+  """Percentage of positive responses by care setting and aspect of the patient experience."""
+  positivePatientRatings: PositivePatientRatingsChoices
   """Visits per 1,000 residents by profession. Physician visits exclude maternity and child health clinics."""
   dayTreatmentVisits: DayTreatmentVisitsChoices
   """Resident use of specialist doctors and provider counts of admissions per 100,000 residents. These perspectives differ."""
@@ -20529,6 +21045,10 @@ input SwedishHouseholdEconomySelection {
 }
 
 type SwedishChildhood {
+  """Share of children under 18 in families receiving assistance for any duration or for 10 to 12 months."""
+  benefitHouseholdChildren: Measure!
+  """Children and young people receiving each form of care during the year. Categories may overlap."""
+  childCareInterventions: Measure!
   """Separate percentages of residents aged 0–19 with a mental health indicator or living in a socioeconomically disadvantaged area."""
   youthVulnerability: Measure!
   """Shares for distinct groups. Completion covers 20-year-olds placed throughout grade nine. Compulsory care covers full-time placements aged 0–20."""
@@ -20755,6 +21275,10 @@ type SwedishChildhoodYear {
 }
 
 input SwedishChildhoodSelection {
+  """Share of children under 18 in families receiving assistance for any duration or for 10 to 12 months."""
+  benefitHouseholdChildren: BenefitHouseholdChildrenChoices
+  """Children and young people receiving each form of care during the year. Categories may overlap."""
+  childCareInterventions: ChildCareInterventionsChoices
   """Separate percentages of residents aged 0–19 with a mental health indicator or living in a socioeconomically disadvantaged area."""
   youthVulnerability: YouthVulnerabilityChoices
   """Shares for distinct groups. Completion covers 20-year-olds placed throughout grade nine. Compulsory care covers full-time placements aged 0–20."""
@@ -22035,6 +22559,18 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Share in each BMI band with uncertainty by age and sex at the end of the survey interval."""
+  bodyMassShares: Measure!
+  """Reported health and uncertainty by disability status. Year marks the end of the survey interval."""
+  healthRatingsByDisability: Measure!
+  """Self-rated health and confidence bounds by birth region."""
+  healthRatingsByOrigin: Measure!
+  """Self-rated health and confidence bounds by educational attainment."""
+  healthRatingsByEducation: Measure!
+  """Self-rated health and confidence bounds by age and sex."""
+  healthRatingsByAge: Measure!
+  """Share reporting worry or anxiety with confidence limits by age and sex."""
+  anxietyByAge: Measure!
   """Unmet need for medical care at age 16+ and dental cost barriers at ages 16–84. Compare within each question."""
   foregoneCare(year: Int!): HealthEquityForegoneCareFacts
   """Forgone dental care for cost reasons. Unmet need for medical care at age 16+ and dental cost barriers at ages 16–84. Compare within each question."""
@@ -22299,6 +22835,18 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Share in each BMI band with uncertainty by age and sex at the end of the survey interval."""
+  bodyMassShares: BodyMassSharesChoices
+  """Reported health and uncertainty by disability status. Year marks the end of the survey interval."""
+  healthRatingsByDisability: HealthRatingsByDisabilityChoices
+  """Self-rated health and confidence bounds by birth region."""
+  healthRatingsByOrigin: HealthRatingsByOriginChoices
+  """Self-rated health and confidence bounds by educational attainment."""
+  healthRatingsByEducation: HealthRatingsByEducationChoices
+  """Self-rated health and confidence bounds by age and sex."""
+  healthRatingsByAge: HealthRatingsByAgeChoices
+  """Share reporting worry or anxiety with confidence limits by age and sex."""
+  anxietyByAge: AnxietyByAgeChoices
   """Percent reporting an unmet need. Medical care covers ages 16+ and dental cost barriers cover ages 16–84. Compare within each question."""
   avoidedTreatment: AvoidedTreatmentChoices
   """Residents aged 16–84 reporting disturbed sleep due to traffic noise, in percent."""
@@ -22400,6 +22948,18 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Four-year survey estimates by frequency of vaping, ending in the selected year."""
+  vapingFrequency: Measure!
+  """Four-year estimates of risky drinking and abstinence by sex, ending in the selected year."""
+  nationalDrinkingPatterns: Measure!
+  """Percentage aged 18 to 84 reporting any use of anabolic steroids."""
+  steroidUse: Measure!
+  """Share smoking or using snus daily with uncertainty by age and sex at the end of the survey interval."""
+  dailyTobaccoUse: Measure!
+  """Share reaching 150 or 300 minutes per week with confidence limits. The groups overlap."""
+  weeklyExerciseMinutes: Measure!
+  """Share reporting risky alcohol consumption with confidence limits."""
+  alcoholRiskByAge: Measure!
   """Share of residents aged 16–84."""
   weeklyActivity(year: Int!): WeeklyActivityFacts
   """Sitting over ten hours daily. Share of residents aged 16–84."""
@@ -22692,6 +23252,18 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Four-year survey estimates by frequency of vaping, ending in the selected year."""
+  vapingFrequency: VapingFrequencyChoices
+  """Four-year estimates of risky drinking and abstinence by sex, ending in the selected year."""
+  nationalDrinkingPatterns: NationalDrinkingPatternsChoices
+  """Percentage aged 18 to 84 reporting any use of anabolic steroids."""
+  steroidUse: SteroidUseChoices
+  """Share smoking or using snus daily with uncertainty by age and sex at the end of the survey interval."""
+  dailyTobaccoUse: DailyTobaccoUseChoices
+  """Share reaching 150 or 300 minutes per week with confidence limits. The groups overlap."""
+  weeklyExerciseMinutes: WeeklyExerciseMinutesChoices
+  """Share reporting risky alcohol consumption with confidence limits."""
+  alcoholRiskByAge: AlcoholRiskByAgeChoices
   """Shares aged 16–84 reporting weekly physical activity and hours spent sitting per day. Thresholds overlap."""
   weeklyMovement: WeeklyMovementChoices
   """Pupils reporting illicit drug use during the preceding twelve months."""
@@ -22964,6 +23536,8 @@ input SwedishSocialConditionsSelection {
 }
 
 type SwedishMigration {
+  """Registered asylum reception and reception after permits per thousand residents. These are separate stages."""
+  receptionRates: Measure!
   """Registered people at year end. The listed accommodation categories do not sum to the published total."""
   receptionPlaces(year: Int!): MigrationReceptionPlacesFacts
   """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
@@ -23096,6 +23670,8 @@ type SwedishMigrationYear {
 }
 
 input SwedishMigrationSelection {
+  """Registered asylum reception and reception after permits per thousand residents. These are separate stages."""
+  receptionRates: ReceptionRatesChoices
   """All people received after obtaining residence permits and the subset received by assignment."""
   settlementRoute: SettlementRouteChoices
   """Children and young people received by municipalities after obtaining residence permits, by age."""
@@ -24064,6 +24640,14 @@ input ReserveOwnersChoices {
 }
 
 type SwedishLifeExpectancy {
+  """Expected remaining years without activity limitations at 65."""
+  activeYears(year: Int!): LifeExpectancyActiveYearsFacts
+  """Men at age 65. Expected remaining years without activity limitations at 65."""
+  activeYearsMen: StatisticalSeries!
+  """Women at age 65. Expected remaining years without activity limitations at 65."""
+  activeYearsWomen: StatisticalSeries!
+  """Expected remaining years by activity limitation and uncertainty at the selected age. Severe limitations are a subset."""
+  remainingActivityYears: Measure!
   """Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
   lifeAfterRetirement(year: Int!): LifeExpectancyLifeAfterRetirementFacts
   """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
@@ -24109,6 +24693,10 @@ type SwedishLifeExpectancy {
 }
 
 type SwedishLifeExpectancyYear {
+  """Men at age 65. Expected remaining years without activity limitations at 65."""
+  activeYearsMen: Reading!
+  """Women at age 65. Expected remaining years without activity limitations at 65."""
+  activeYearsWomen: Reading!
   """Remaining life expectancy for men at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
   lifeAfterRetirementMen: Reading!
   """Remaining life expectancy for women at 65. Remaining life expectancy in years at age 65 over the five years ending in the selected year."""
@@ -24128,6 +24716,8 @@ type SwedishLifeExpectancyYear {
 }
 
 input SwedishLifeExpectancySelection {
+  """Expected remaining years by activity limitation and uncertainty at the selected age. Severe limitations are a subset."""
+  remainingActivityYears: RemainingActivityYearsChoices
   """Expected remaining years of life from multi-year estimates ending in the selected year. Consecutive estimates overlap."""
   rollingLifeExpectancy: RollingLifeExpectancyChoices
   """Years remaining at the selected age under the mortality conditions of the reporting year, from age thirty. Household groups can differ in age and education."""
@@ -24149,6 +24739,14 @@ input SwedishLifeExpectancySelection {
 }
 
 type SwedishImmunisation {
+  """National register coverage by vaccine. Eligible child cohorts differ."""
+  registerCoverage(year: Int!): ImmunisationRegisterCoverageFacts
+  """Measles mumps and rubella. National register coverage by vaccine. Eligible child cohorts differ."""
+  registerCoverageMmr: StatisticalSeries!
+  """Human papillomavirus. National register coverage by vaccine. Eligible child cohorts differ."""
+  registerCoverageHpv: StatisticalSeries!
+  """Recorded coverage by vaccine and sex since 2021. Vaccinations abroad and missing reports can lower measured coverage. Cohorts differ by vaccine."""
+  childVaccinationCoverage: Measure!
   """Registered childhood vaccination coverage in percent."""
   childhoodDoses(year: Int!): ChildhoodDosesFacts
   """Second MMR dose at age nine. Registered childhood vaccination coverage in percent."""
@@ -24182,6 +24780,10 @@ type SwedishImmunisation {
 }
 
 type SwedishImmunisationYear {
+  """Measles mumps and rubella. National register coverage by vaccine. Eligible child cohorts differ."""
+  registerCoverageMmr: Reading!
+  """Human papillomavirus. National register coverage by vaccine. Eligible child cohorts differ."""
+  registerCoverageHpv: Reading!
   """Second MMR dose at age nine. Registered childhood vaccination coverage in percent."""
   childhoodDosesSecond: Reading!
   """First MMR dose at age two. Registered childhood vaccination coverage in percent."""
@@ -24197,6 +24799,8 @@ type SwedishImmunisationYear {
 }
 
 input SwedishImmunisationSelection {
+  """Recorded coverage by vaccine and sex since 2021. Vaccinations abroad and missing reports can lower measured coverage. Cohorts differ by vaccine."""
+  childVaccinationCoverage: ChildVaccinationCoverageChoices
   """Register coverage by sex and milestone from 2024. The figures overlap the combined register series."""
   doseBySex: DoseBySexChoices
   """Coverage in the national vaccination register from 2021. Age and dose are part of each programme milestone."""
@@ -24377,6 +24981,8 @@ input SwedishStudentDebtSelection {
 }
 
 type SwedishInjuryPrevention {
+  """Three-year mean hospital admissions after falls per 100000 residents aged 65 or older ending in the selected year."""
+  olderFallAdmissions: Measure!
   """Inpatient treatment for falls per 100,000 aged 65 or older over five years ending in the selected year."""
   fallAdmissionRates(year: Int!): FallAdmissionRatesFacts
   """Age-standardised rate. Inpatient treatment for falls per 100,000 aged 65 or older over five years ending in the selected year."""
@@ -24413,6 +25019,8 @@ type SwedishInjuryPreventionYear {
 }
 
 input SwedishInjuryPreventionSelection {
+  """Three-year mean hospital admissions after falls per 100000 residents aged 65 or older ending in the selected year."""
+  olderFallAdmissions: OlderFallAdmissionsChoices
   """Inpatient treatment for falls per 100,000 aged 65 or older. Five-year averages ending in the selected year, with separate crude and age-standardised rates."""
   fallTreatment: FallTreatmentChoices
   """Hospital admissions after unintentional injuries per 1,000 residents averaged over three years ending in the selected year, and accident costs per resident."""
@@ -25310,6 +25918,8 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Share of graduates of preparatory upper secondary programmes immediately entering higher education."""
+  directUniversityEntry: Measure!
   """University students and degrees at first and second cycle by academic year ending in the selected year."""
   universityTotals(year: Int!): HigherEducationUniversityTotalsFacts
   """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
@@ -25364,6 +25974,8 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Share of graduates of preparatory upper secondary programmes immediately entering higher education."""
+  directUniversityEntry: DirectUniversityEntryChoices
   """First and second cycle degrees and distributions by academic year ending in the selected year. A person can earn several degrees."""
   degreesByStudyArea: DegreesByStudyAreaChoices
   """First and second cycle students and distributions by academic year ending in the selected year. A person can study several fields."""
@@ -25377,6 +25989,26 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExits(year: Int!): AdultEducationLanguageCourseExitsFacts
+  """In work or education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsEither: StatisticalSeries!
+  """In education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsStudying: StatisticalSeries!
+  """In employment. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsWorking: StatisticalSeries!
+  """Student origin and course delivery shares. Distance and external provision count course participations."""
+  adultLearningDelivery: Measure!
+  """Course participations excluding adapted education. Completion without passing includes insufficient grading evidence."""
+  adultLearningCourses: Measure!
+  """Students in the education authority’s schools excluding adapted education."""
+  adultLearningStudents: Measure!
+  """Share of course participations in municipal provision and student shares by level."""
+  adultLearningProfile: Measure!
+  """Student composition, concurrent studies and provision in Swedish for immigrants. Teacher percentages refer to full-time posts."""
+  languageStudyProfile: Measure!
+  """Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Outcomes overlap."""
+  languageStudyInterruptions: Measure!
   """Participation over twelve months at ages 25–64 by education or birthplace. Learning methods overlap. Margins accompany survey estimates."""
   informalLearning: Measure!
   """Adult education pass rates including withdrawals."""
@@ -25558,6 +26190,12 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """In work or education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsEither: Reading!
+  """In education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsStudying: Reading!
+  """In employment. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  languageCourseExitsWorking: Reading!
   """Upper secondary courses passed as a share of completions and withdrawals."""
   coursePassRatesUpperSecondary: Reading!
   """Basic courses passed as a share of completions and withdrawals."""
@@ -25623,6 +26261,18 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Student origin and course delivery shares. Distance and external provision count course participations."""
+  adultLearningDelivery: AdultLearningDeliveryChoices
+  """Course participations excluding adapted education. Completion without passing includes insufficient grading evidence."""
+  adultLearningCourses: AdultLearningCoursesChoices
+  """Students in the education authority’s schools excluding adapted education."""
+  adultLearningStudents: AdultLearningStudentsChoices
+  """Share of course participations in municipal provision and student shares by level."""
+  adultLearningProfile: AdultLearningProfileChoices
+  """Student composition, concurrent studies and provision in Swedish for immigrants. Teacher percentages refer to full-time posts."""
+  languageStudyProfile: LanguageStudyProfileChoices
+  """Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Outcomes overlap."""
+  languageStudyInterruptions: LanguageStudyInterruptionsChoices
   """Participation over twelve months at ages 25–64 by education or birthplace. Learning methods overlap. Margins accompany survey estimates."""
   informalLearning: InformalLearningChoices
   """Course participants in Swedish for immigrants and the percentage learning at a distance."""
@@ -27902,6 +28552,14 @@ type ResearchExpenditure {
 }
 
 type SwedishEducationFinance {
+  """Share of common costs allocated to each school level."""
+  sharedSchoolCosts: Measure!
+  """Share of school services purchased by level."""
+  schoolPurchases: Measure!
+  """School transport, travel reimbursement and boarding costs per pupil."""
+  schoolTravelCosts: Measure!
+  """Net expenditure per pupil. Preschool class is included only in the broader compulsory school figure."""
+  netSchoolCosts: Measure!
   """Costs, revenues and net costs per resident across schools and early education. The education total includes individual services."""
   educationServices: Measure!
   """Operating costs per pupil in municipal grades 1–9."""
@@ -27978,6 +28636,14 @@ type SwedishEducationFinanceYear {
 }
 
 input SwedishEducationFinanceSelection {
+  """Share of common costs allocated to each school level."""
+  sharedSchoolCosts: SharedSchoolCostsChoices
+  """Share of school services purchased by level."""
+  schoolPurchases: SchoolPurchasesChoices
+  """School transport, travel reimbursement and boarding costs per pupil."""
+  schoolTravelCosts: SchoolTravelCostsChoices
+  """Net expenditure per pupil. Preschool class is included only in the broader compulsory school figure."""
+  netSchoolCosts: NetSchoolCostsChoices
   """Costs, revenues and net costs per resident across schools and early education. The education total includes individual services."""
   educationServices: EducationServicesChoices
   """Municipal net costs per resident by stage. The combined stage includes preschool class."""
@@ -28013,6 +28679,8 @@ input SwedishEducationFinanceSelection {
 }
 
 type SwedishDisabilityAndWork {
+  """Share of each population in the labour force, employed or unemployed with uncertainty. The upper age limit changes."""
+  disabilityLabourShares: Measure!
   """Employment rates for people aged 16–65. Margins of error use percentage points."""
   labourForce(year: Int!): WorkParticipation
   """Margin of error in percentage points for employment among people without disabilities aged 16–65."""
@@ -28055,6 +28723,8 @@ type SwedishDisabilityAndWorkYear {
 }
 
 input SwedishDisabilityAndWorkSelection {
+  """Share of each population in the labour force, employed or unemployed with uncertainty. The upper age limit changes."""
+  disabilityLabourShares: DisabilityLabourSharesChoices
   """People outside employment with reduced work capacity. Several adjustments can apply to one respondent."""
   adjustmentsForWork: AdjustmentsForWorkChoices
   """Employed people with reduced work capacity. Needs and receipt have different bases. Select one type of adjustment."""
@@ -29243,6 +29913,18 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Share of children affected by traffic noise by everyday activity."""
+  trafficNoiseDifficulties: Measure!
+  """Children exposed to second-hand smoke at home or elsewhere more than once a week."""
+  childSmokeExposure: Measure!
+  """Children reporting problems related to the indoor environment by setting."""
+  childIndoorComplaints: Measure!
+  """Children reporting considerable noise disturbance at school by sound source."""
+  schoolNoiseDisturbance: Measure!
+  """Children reporting considerable noise disturbance at home by sound source."""
+  homeNoiseDisturbance: Measure!
+  """Reported share of mothers eating fish at least monthly by type of fish and sex of child."""
+  maternalFishDiet: Measure!
   """Adults reporting poorer sleep from traffic at least weekly by window orientation."""
   sleepDisruption(year: Int!): SleepDisruptionFacts
   """Adults often bothered by excessive indoor heat."""
@@ -29753,6 +30435,18 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Share of children affected by traffic noise by everyday activity."""
+  trafficNoiseDifficulties: TrafficNoiseDifficultiesChoices
+  """Children exposed to second-hand smoke at home or elsewhere more than once a week."""
+  childSmokeExposure: ChildSmokeExposureChoices
+  """Children reporting problems related to the indoor environment by setting."""
+  childIndoorComplaints: ChildIndoorComplaintsChoices
+  """Children reporting considerable noise disturbance at school by sound source."""
+  schoolNoiseDisturbance: SchoolNoiseDisturbanceChoices
+  """Children reporting considerable noise disturbance at home by sound source."""
+  homeNoiseDisturbance: HomeNoiseDisturbanceChoices
+  """Reported share of mothers eating fish at least monthly by type of fish and sex of child."""
+  maternalFishDiet: MaternalFishDietChoices
   """Children reporting on psychosomatic complaints. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
   childDiscomfort: ChildDiscomfortChoices
   """Children reporting on child health and wellbeing. Two-year survey windows use the ending year. Dates in question labels identify the reporting interval. Check ages before comparing waves."""
@@ -30840,6 +31534,42 @@ type OccupationalHealthSurvey {
 }
 
 type SwedishSchoolLife {
+  """Pupil survey estimates for the school year ending this year."""
+  schoolHealth(year: Int!): SchoolLifeSchoolHealthFacts
+  """High life satisfaction. Pupil survey estimates for the school year ending this year."""
+  schoolHealthSatisfaction: StatisticalSeries!
+  """Stress from schoolwork. Pupil survey estimates for the school year ending this year."""
+  schoolHealthStress: StatisticalSeries!
+  """Pupil responses on diagnosed conditions, medication and participation by age. Follow-up questions concern pupils with a condition. Year ends the school year."""
+  pupilLongTermConditions: Measure!
+  """Good relationships with teachers among surveyed pupils. Year is the end of the school year."""
+  teacherRelationships: Measure!
+  """Bullied at school at least two or three times a month among surveyed pupils. Year is the end of the school year."""
+  pupilBullyingShare: Measure!
+  """Stress from schoolwork among surveyed pupils. Year is the end of the school year."""
+  pupilStressShare: Measure!
+  """Good or very good self-rated health among surveyed pupils. Year is the end of the school year."""
+  positiveChildHealth: Measure!
+  """Two or more health complaints several times per week among surveyed pupils. Year is the end of the school year."""
+  frequentHealthComplaints: Measure!
+  """Long-term health problems affecting school participation among surveyed pupils. Year is the end of the school year."""
+  schoolDisabilityImpact: Measure!
+  """High life satisfaction among surveyed pupils. Year is the end of the school year."""
+  pupilLifeSatisfaction: Measure!
+  """Vegetables at least twice daily among surveyed pupils. Year is the end of the school year."""
+  childVegetableIntake: Measure!
+  """Physical activity for at least 60 minutes daily among surveyed pupils. Year is the end of the school year."""
+  dailyChildActivity: Measure!
+  """Soft drinks at least once daily among surveyed pupils. Year is the end of the school year."""
+  pupilSoftDrinkShare: Measure!
+  """Share reporting adequate knowledge from school for each topic with confidence limits."""
+  relationshipEducation: Measure!
+  """Young people aged 16 to 29 who say school provided the knowledge they needed for sexual health, with confidence limits."""
+  sexualHealthKnowledge: Measure!
+  """Share of children aged 12 to 18 reporting each feeling with uncertainty."""
+  childSelfImage: Measure!
+  """Club sports and weekly strenuous exercise among children aged 12 to 18, with uncertainty."""
+  childExercise: Measure!
   """Children aged 12–18 report friendships, treatment and enjoyment at school. Monthly truancy covers ages 13–18. Margins accompany percentages."""
   pupilClassroomSurvey: Measure!
   """Children aged 12–18 often stressed by homework or tests. Includes population estimates and survey margins."""
@@ -31045,6 +31775,10 @@ type SwedishSchoolLife {
 }
 
 type SwedishSchoolLifeYear {
+  """High life satisfaction. Pupil survey estimates for the school year ending this year."""
+  schoolHealthSatisfaction: Reading!
+  """Stress from schoolwork. Pupil survey estimates for the school year ending this year."""
+  schoolHealthStress: Reading!
   """Boys reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
   schoolSymptomsBoys: Reading!
   """Girls reporting almost daily headaches. Fifteen-year-olds reporting almost daily headaches over the past six months by final survey year."""
@@ -31104,6 +31838,36 @@ type SwedishSchoolLifeYear {
 }
 
 input SwedishSchoolLifeSelection {
+  """Pupil responses on diagnosed conditions, medication and participation by age. Follow-up questions concern pupils with a condition. Year ends the school year."""
+  pupilLongTermConditions: PupilLongTermConditionsChoices
+  """Good relationships with teachers among surveyed pupils. Year is the end of the school year."""
+  teacherRelationships: TeacherRelationshipsChoices
+  """Bullied at school at least two or three times a month among surveyed pupils. Year is the end of the school year."""
+  pupilBullyingShare: PupilBullyingShareChoices
+  """Stress from schoolwork among surveyed pupils. Year is the end of the school year."""
+  pupilStressShare: PupilStressShareChoices
+  """Good or very good self-rated health among surveyed pupils. Year is the end of the school year."""
+  positiveChildHealth: PositiveChildHealthChoices
+  """Two or more health complaints several times per week among surveyed pupils. Year is the end of the school year."""
+  frequentHealthComplaints: FrequentHealthComplaintsChoices
+  """Long-term health problems affecting school participation among surveyed pupils. Year is the end of the school year."""
+  schoolDisabilityImpact: SchoolDisabilityImpactChoices
+  """High life satisfaction among surveyed pupils. Year is the end of the school year."""
+  pupilLifeSatisfaction: PupilLifeSatisfactionChoices
+  """Vegetables at least twice daily among surveyed pupils. Year is the end of the school year."""
+  childVegetableIntake: ChildVegetableIntakeChoices
+  """Physical activity for at least 60 minutes daily among surveyed pupils. Year is the end of the school year."""
+  dailyChildActivity: DailyChildActivityChoices
+  """Soft drinks at least once daily among surveyed pupils. Year is the end of the school year."""
+  pupilSoftDrinkShare: PupilSoftDrinkShareChoices
+  """Share reporting adequate knowledge from school for each topic with confidence limits."""
+  relationshipEducation: RelationshipEducationChoices
+  """Young people aged 16 to 29 who say school provided the knowledge they needed for sexual health, with confidence limits."""
+  sexualHealthKnowledge: SexualHealthKnowledgeChoices
+  """Share of children aged 12 to 18 reporting each feeling with uncertainty."""
+  childSelfImage: ChildSelfImageChoices
+  """Club sports and weekly strenuous exercise among children aged 12 to 18, with uncertainty."""
+  childExercise: ChildExerciseChoices
   """Children aged 12–18 report friendships, treatment and enjoyment at school. Monthly truancy covers ages 13–18. Margins accompany percentages."""
   pupilClassroomSurvey: PupilClassroomSurveyChoices
   """Children aged 12–18 often stressed by homework or tests. Includes population estimates and survey margins."""
@@ -31872,6 +32636,18 @@ type DigitalEnvironmentalTools {
 }
 
 type SwedishConsumerProducts {
+  """Retail checks and affordability across beverages for ages 20 and older."""
+  alcoholPurchasing(year: Int!): ConsumerProductsAlcoholPurchasingFacts
+  """Identification requests for test buyers under 25. Retail checks and affordability across beverages for ages 20 and older."""
+  alcoholPurchasingChecks: StatisticalSeries!
+  """Pure alcohol at median income. Retail checks and affordability across beverages for ages 20 and older."""
+  alcoholPurchasingLitres: StatisticalSeries!
+  """Index of affordable pure alcohol relative to 2011 using each group’s median equivalised disposable income."""
+  alcoholAffordabilityIndex: Measure!
+  """Litres of pure alcohol affordable with annual median disposable household income adjusted for household size."""
+  alcoholPurchasingPower: Measure!
+  """Percentage of test buyers under 25 asked for identification at the national alcohol retailer."""
+  alcoholAgeChecks: Measure!
   """Premises reporting retail or serving of medium-strength beer."""
   beerOutlets(year: Int!): BeerOutletFacts
   """Premises serving medium-strength beer."""
@@ -31915,6 +32691,10 @@ type SwedishConsumerProducts {
 }
 
 type SwedishConsumerProductsYear {
+  """Identification requests for test buyers under 25. Retail checks and affordability across beverages for ages 20 and older."""
+  alcoholPurchasingChecks: Reading!
+  """Pure alcohol at median income. Retail checks and affordability across beverages for ages 20 and older."""
+  alcoholPurchasingLitres: Reading!
   """Premises serving medium-strength beer."""
   beerServingOutlets: Reading!
   """Retail outlets for medium-strength beer."""
@@ -31934,6 +32714,12 @@ type SwedishConsumerProductsYear {
 }
 
 input SwedishConsumerProductsSelection {
+  """Index of affordable pure alcohol relative to 2011 using each group’s median equivalised disposable income."""
+  alcoholAffordabilityIndex: AlcoholAffordabilityIndexChoices
+  """Litres of pure alcohol affordable with annual median disposable household income adjusted for household size."""
+  alcoholPurchasingPower: AlcoholPurchasingPowerChoices
+  """Percentage of test buyers under 25 asked for identification at the national alcohol retailer."""
+  alcoholAgeChecks: AlcoholAgeChecksChoices
   """Notified retail and serving premises. The retail rate uses residents aged 15 and older."""
   beerPremises: BeerPremisesChoices
   """Counts or rates per 10,000 residents aged 15 and over. Late-night premises can hold a permanent serving permit."""
@@ -35646,6 +36432,10 @@ type ShoppingHabitsFacts {
 }
 
 type SwedishRegionalFinance {
+  """Regional net costs for infrastructure, assisted travel and governance of regional development."""
+  regionalServiceCosts: Measure!
+  """Regional purchases by activity relative to net service costs."""
+  regionalPurchases: Measure!
   """Regional income tax rates in percent. Compare like definitions over time."""
   regionTax(year: Int!): RegionalFinanceRegionTaxFacts
   """Regional costs in SEK per resident. Net amounts account for revenues."""
@@ -35746,6 +36536,10 @@ type SwedishRegionalFinanceYear {
 }
 
 input SwedishRegionalFinanceSelection {
+  """Regional net costs for infrastructure, assisted travel and governance of regional development."""
+  regionalServiceCosts: RegionalServiceCostsChoices
+  """Regional purchases by activity relative to net service costs."""
+  regionalPurchases: RegionalPurchasesChoices
   """Selected items in SEK per resident. Investment uses a five-year average. The indicators cover different accounting periods."""
   regionalSpecialItems: RegionalSpecialItemsChoices
   """SEK per resident. The older measure ends in 2023. Amounts to restore and outstanding deficits are separate concepts under the later rules."""
@@ -37760,6 +38554,10 @@ input SwedishLandUseSelection {
 }
 
 type SwedishDisabilitySupport {
+  """Share aged 0 to 64 receiving statutory support on 1 October excluding advice alone."""
+  disabilityServiceReach: Measure!
+  """Recipients by service on 1 October. Total services counts interventions and can exceed the number of people."""
+  supportRecipientsByService: Measure!
   """Percentage of disability service units reporting individual goals in implementation plans."""
   individualSupport(year: Int!): DisabilitySupportIndividualSupportFacts
   """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
@@ -37876,6 +38674,10 @@ type SwedishDisabilitySupportYear {
 }
 
 input SwedishDisabilitySupportSelection {
+  """Share aged 0 to 64 receiving statutory support on 1 October excluding advice alone."""
+  disabilityServiceReach: DisabilityServiceReachChoices
+  """Recipients by service on 1 October. Total services counts interventions and can exceed the number of people."""
+  supportRecipientsByService: SupportRecipientsByServiceChoices
   """Share of units reporting staff development plans, communication training or ongoing supervision."""
   supportedHousingTraining: SupportedHousingTrainingChoices
   """Share of units with procedures for health care, aids or suspected harm, or using resident feedback."""
@@ -41827,6 +42629,10 @@ type StaffTechnologyFacts {
 }
 
 type SwedishSport {
+  """Sports club attendance occasions per resident aged 13 to 20."""
+  youthSportsActivity: Measure!
+  """Attendance occasions under local activity support and distribution by sex. A participant can attend repeatedly."""
+  supportedSportsParticipation: Measure!
   """Public support for local sports activities."""
   clubGrants(year: Int!): ClubGrantsFacts
   """Participations per resident aged 6–20 in eligible sports clubs."""
@@ -41879,6 +42685,10 @@ type SwedishSportYear {
 }
 
 input SwedishSportSelection {
+  """Sports club attendance occasions per resident aged 13 to 20."""
+  youthSportsActivity: YouthSportsActivityChoices
+  """Attendance occasions under local activity support and distribution by sex. A participant can attend repeatedly."""
+  supportedSportsParticipation: SupportedSportsParticipationChoices
   """Clubs receiving local activity support per 10,000 residents and grants paid per resident."""
   sportsSubsidies: SportsSubsidiesChoices
   """Share of clubs by the balance of participation between girls and boys."""
@@ -45534,4 +46344,951 @@ type DisabilitySupportIndividualSupportFacts {
   housing: AnnualFact!
   """Daily activity units with individual goals. Percentage of disability service units reporting individual goals in implementation plans."""
   dayServices: AnnualFact!
+}
+
+"""Choose exact labels from snowDepth.classifications. Omit a choice to browse."""
+input SnowDepthChoices {
+  station: String
+  statistic: String
+}
+
+"""Choose exact labels from dailyPrecipitation.classifications. Omit a choice to browse."""
+input DailyPrecipitationChoices {
+  station: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyPowerUse.classifications. Omit a choice to browse."""
+input MonthlyPowerUseChoices {
+  use: String
+  month: String
+}
+
+"""Choose exact labels from monthlyGeneration.classifications. Omit a choice to browse."""
+input MonthlyGenerationChoices {
+  source: String
+  month: String
+}
+
+"""Choose exact labels from monthlyPowerSupply.classifications. Omit a choice to browse."""
+input MonthlyPowerSupplyChoices {
+  source: String
+  month: String
+}
+
+"""Choose exact labels from biddingZonePower.classifications. Omit a choice to browse."""
+input BiddingZonePowerChoices {
+  flow: String
+  zone: String
+  month: String
+}
+
+"""Choose exact labels from monthlyIndustrialPower.classifications. Omit a choice to browse."""
+input MonthlyIndustrialPowerChoices {
+  industry: String
+  month: String
+}
+
+"""Choose exact labels from electricityContractMix.classifications. Omit a choice to browse."""
+input ElectricityContractMixChoices {
+  zone: String
+  contract: String
+  month: String
+}
+
+"""Choose exact labels from retailPowerPrices.classifications. Omit a choice to browse."""
+input RetailPowerPricesChoices {
+  contract: String
+  zone: String
+  customer: String
+  month: String
+}
+
+"""Choose exact labels from renegotiatedContracts.classifications. Omit a choice to browse."""
+input RenegotiatedContractsChoices {
+  zone: String
+  customer: String
+  month: String
+}
+
+"""Choose exact labels from regionalBuildingEnergy.classifications. Omit a choice to browse."""
+input RegionalBuildingEnergyChoices {
+  component: String
+}
+
+"""Choose exact labels from monthlyVehicleRegister.classifications. Omit a choice to browse."""
+input MonthlyVehicleRegisterChoices {
+  vehicle: String
+  status: String
+  month: String
+}
+
+"""Choose exact labels from monthlyCarRegistrations.classifications. Omit a choice to browse."""
+input MonthlyCarRegistrationsChoices {
+  fuel: String
+  month: String
+}
+
+"""Choose exact labels from monthlyConsumerPrices.classifications. Omit a choice to browse."""
+input MonthlyConsumerPricesChoices {
+  category: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from housingCostIndex.classifications. Omit a choice to browse."""
+input HousingCostIndexChoices {
+  building: String
+  component: String
+  month: String
+}
+
+"""Choose exact labels from farmBuildingIndex.classifications. Omit a choice to browse."""
+input FarmBuildingIndexChoices {
+  component: String
+  month: String
+}
+
+"""Choose exact labels from monthlyGoodsTrade.classifications. Omit a choice to browse."""
+input MonthlyGoodsTradeChoices {
+  adjustment: String
+  flow: String
+  month: String
+}
+
+"""Choose exact labels from monthlyHousingLoans.classifications. Omit a choice to browse."""
+input MonthlyHousingLoansChoices {
+  lender: String
+  borrower: String
+  fixation: String
+  month: String
+}
+
+"""Choose exact labels from monthlyLoanRates.classifications. Omit a choice to browse."""
+input MonthlyLoanRatesChoices {
+  lender: String
+  borrower: String
+  agreement: String
+  purpose: String
+  month: String
+}
+
+"""Choose exact labels from monthlyFixationRates.classifications. Omit a choice to browse."""
+input MonthlyFixationRatesChoices {
+  lender: String
+  borrower: String
+  fixation: String
+  month: String
+}
+
+"""Choose exact labels from loanToValueRates.classifications. Omit a choice to browse."""
+input LoanToValueRatesChoices {
+  borrower: String
+  collateral: String
+  ratio: String
+  agreement: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from publicCompanyEarnings.classifications. Omit a choice to browse."""
+input PublicCompanyEarningsChoices {
+  component: String
+}
+
+"""Choose exact labels from localOperatingCosts.classifications. Omit a choice to browse."""
+input LocalOperatingCostsChoices {
+  basis: String
+}
+
+"""Choose exact labels from localFinancialPosition.classifications. Omit a choice to browse."""
+input LocalFinancialPositionChoices {
+  item: String
+}
+
+"""Choose exact labels from localServiceCosts.classifications. Omit a choice to browse."""
+input LocalServiceCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from localAuditSpending.classifications. Omit a choice to browse."""
+input LocalAuditSpendingChoices {
+  component: String
+}
+
+"""Choose exact labels from privateSalaryMonths.classifications. Omit a choice to browse."""
+input PrivateSalaryMonthsChoices {
+  industry: String
+  allowances: String
+  month: String
+}
+
+"""Choose exact labels from privateHourlyMonths.classifications. Omit a choice to browse."""
+input PrivateHourlyMonthsChoices {
+  industry: String
+  allowances: String
+  month: String
+}
+
+"""Choose exact labels from monthlyJoblessness.classifications. Omit a choice to browse."""
+input MonthlyJoblessnessChoices {
+  group: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from disabilityLabourShares.classifications. Omit a choice to browse."""
+input DisabilityLabourSharesChoices {
+  status: String
+  population: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from alcoholRiskByAge.classifications. Omit a choice to browse."""
+input AlcoholRiskByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from weeklyExerciseMinutes.classifications. Omit a choice to browse."""
+input WeeklyExerciseMinutesChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dailyTobaccoUse.classifications. Omit a choice to browse."""
+input DailyTobaccoUseChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from steroidUse.classifications. Omit a choice to browse."""
+input SteroidUseChoices {
+  sex: String
+}
+
+"""Choose exact labels from nationalDrinkingPatterns.classifications. Omit a choice to browse."""
+input NationalDrinkingPatternsChoices {
+  pattern: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from vapingFrequency.classifications. Omit a choice to browse."""
+input VapingFrequencyChoices {
+  frequency: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childExercise.classifications. Omit a choice to browse."""
+input ChildExerciseChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSelfImage.classifications. Omit a choice to browse."""
+input ChildSelfImageChoices {
+  feeling: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sexualHealthKnowledge.classifications. Omit a choice to browse."""
+input SexualHealthKnowledgeChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from relationshipEducation.classifications. Omit a choice to browse."""
+input RelationshipEducationChoices {
+  topic: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from pupilSoftDrinkShare.classifications. Omit a choice to browse."""
+input PupilSoftDrinkShareChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from dailyChildActivity.classifications. Omit a choice to browse."""
+input DailyChildActivityChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childVegetableIntake.classifications. Omit a choice to browse."""
+input ChildVegetableIntakeChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilLifeSatisfaction.classifications. Omit a choice to browse."""
+input PupilLifeSatisfactionChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from schoolDisabilityImpact.classifications. Omit a choice to browse."""
+input SchoolDisabilityImpactChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from frequentHealthComplaints.classifications. Omit a choice to browse."""
+input FrequentHealthComplaintsChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from positiveChildHealth.classifications. Omit a choice to browse."""
+input PositiveChildHealthChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilStressShare.classifications. Omit a choice to browse."""
+input PupilStressShareChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilBullyingShare.classifications. Omit a choice to browse."""
+input PupilBullyingShareChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from teacherRelationships.classifications. Omit a choice to browse."""
+input TeacherRelationshipsChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from pupilLongTermConditions.classifications. Omit a choice to browse."""
+input PupilLongTermConditionsChoices {
+  question: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from supportedSportsParticipation.classifications. Omit a choice to browse."""
+input SupportedSportsParticipationChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from youthSportsActivity.classifications. Omit a choice to browse."""
+input YouthSportsActivityChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from illHealthDaysByAge.classifications. Omit a choice to browse."""
+input IllHealthDaysByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from populationSicknessDays.classifications. Omit a choice to browse."""
+input PopulationSicknessDaysChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from labourForceSicknessDays.classifications. Omit a choice to browse."""
+input LabourForceSicknessDaysChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from legacyDisabilityAllowance.classifications. Omit a choice to browse."""
+input LegacyDisabilityAllowanceChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from legacyChildAllowance.classifications. Omit a choice to browse."""
+input LegacyChildAllowanceChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childCareAllowances.classifications. Omit a choice to browse."""
+input ChildCareAllowancesChoices {
+  benefit: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from remainingActivityYears.classifications. Omit a choice to browse."""
+input RemainingActivityYearsChoices {
+  limitation: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from positivePatientRatings.classifications. Omit a choice to browse."""
+input PositivePatientRatingsChoices {
+  setting: String
+  sex: String
+  aspect: String
+}
+
+"""Choose exact labels from supportRecipientsByService.classifications. Omit a choice to browse."""
+input SupportRecipientsByServiceChoices {
+  service: String
+  sex: String
+}
+
+"""Choose exact labels from disabilityServiceReach.classifications. Omit a choice to browse."""
+input DisabilityServiceReachChoices {
+  age: String
+}
+
+"""Choose exact labels from childCareInterventions.classifications. Omit a choice to browse."""
+input ChildCareInterventionsChoices {
+  intervention: String
+  sex: String
+}
+
+"""Choose exact labels from benefitHouseholdChildren.classifications. Omit a choice to browse."""
+input BenefitHouseholdChildrenChoices {
+  duration: String
+}
+
+"""Choose exact labels from anxietyByAge.classifications. Omit a choice to browse."""
+input AnxietyByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from healthRatingsByAge.classifications. Omit a choice to browse."""
+input HealthRatingsByAgeChoices {
+  rating: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from healthRatingsByEducation.classifications. Omit a choice to browse."""
+input HealthRatingsByEducationChoices {
+  rating: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from healthRatingsByOrigin.classifications. Omit a choice to browse."""
+input HealthRatingsByOriginChoices {
+  rating: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from healthRatingsByDisability.classifications. Omit a choice to browse."""
+input HealthRatingsByDisabilityChoices {
+  rating: String
+  population: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from bodyMassShares.classifications. Omit a choice to browse."""
+input BodyMassSharesChoices {
+  category: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultAssaultReports.classifications. Omit a choice to browse."""
+input AdultAssaultReportsChoices {
+  relationship: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from rapeReports.classifications. Omit a choice to browse."""
+input RapeReportsChoices {
+  offence: String
+  location: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from alcoholAgeChecks.classifications. Omit a choice to browse."""
+input AlcoholAgeChecksChoices {
+  coverage: String
+}
+
+"""Choose exact labels from alcoholPurchasingPower.classifications. Omit a choice to browse."""
+input AlcoholPurchasingPowerChoices {
+  beverage: String
+  sex: String
+  age: String
+  education: String
+}
+
+"""Choose exact labels from alcoholAffordabilityIndex.classifications. Omit a choice to browse."""
+input AlcoholAffordabilityIndexChoices {
+  beverage: String
+  sex: String
+  age: String
+  education: String
+}
+
+"""Choose exact labels from surveyHealthRatings.classifications. Omit a choice to browse."""
+input SurveyHealthRatingsChoices {
+  rating: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from careQualityIndicators.classifications. Omit a choice to browse."""
+input CareQualityIndicatorsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from maternalFishDiet.classifications. Omit a choice to browse."""
+input MaternalFishDietChoices {
+  fish: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from homeNoiseDisturbance.classifications. Omit a choice to browse."""
+input HomeNoiseDisturbanceChoices {
+  source: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from schoolNoiseDisturbance.classifications. Omit a choice to browse."""
+input SchoolNoiseDisturbanceChoices {
+  source: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childIndoorComplaints.classifications. Omit a choice to browse."""
+input ChildIndoorComplaintsChoices {
+  setting: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childSmokeExposure.classifications. Omit a choice to browse."""
+input ChildSmokeExposureChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from trafficNoiseDifficulties.classifications. Omit a choice to browse."""
+input TrafficNoiseDifficultiesChoices {
+  difficulty: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childVaccinationCoverage.classifications. Omit a choice to browse."""
+input ChildVaccinationCoverageChoices {
+  vaccine: String
+  sex: String
+}
+
+"""Choose exact labels from populationChangeRates.classifications. Omit a choice to browse."""
+input PopulationChangeRatesChoices {
+  component: String
+  sex: String
+}
+
+"""Choose exact labels from youngPopulation.classifications. Omit a choice to browse."""
+input YoungPopulationChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from populationComposition.classifications. Omit a choice to browse."""
+input PopulationCompositionChoices {
+  group: String
+  sex: String
+}
+
+"""Choose exact labels from receptionRates.classifications. Omit a choice to browse."""
+input ReceptionRatesChoices {
+  stage: String
+  sex: String
+}
+
+"""Choose exact labels from adjustedGradeNineOutcomes.classifications. Omit a choice to browse."""
+input AdjustedGradeNineOutcomesChoices {
+  outcome: String
+  school: String
+  sex: String
+}
+
+"""Choose exact labels from adjustedMeritScores.classifications. Omit a choice to browse."""
+input AdjustedMeritScoresChoices {
+  school: String
+  sex: String
+}
+
+"""Choose exact labels from gradeNineTestGaps.classifications. Omit a choice to browse."""
+input GradeNineTestGapsChoices {
+  subject: String
+  comparison: String
+  sex: String
+}
+
+"""Choose exact labels from preschoolClassQualifications.classifications. Omit a choice to browse."""
+input PreschoolClassQualificationsChoices {
+  school: String
+}
+
+"""Choose exact labels from preschoolClassStaffing.classifications. Omit a choice to browse."""
+input PreschoolClassStaffingChoices {
+  school: String
+}
+
+"""Choose exact labels from compulsorySchoolUnits.classifications. Omit a choice to browse."""
+input CompulsorySchoolUnitsChoices {
+  operator: String
+}
+
+"""Choose exact labels from compulsorySchoolSize.classifications. Omit a choice to browse."""
+input CompulsorySchoolSizeChoices {
+  statistic: String
+}
+
+"""Choose exact labels from compulsorySchoolChoice.classifications. Omit a choice to browse."""
+input CompulsorySchoolChoiceChoices {
+  school: String
+}
+
+"""Choose exact labels from newcomerPupils.classifications. Omit a choice to browse."""
+input NewcomerPupilsChoices {
+  level: String
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from adaptedSchoolParticipation.classifications. Omit a choice to browse."""
+input AdaptedSchoolParticipationChoices {
+  level: String
+}
+
+"""Choose exact labels from adaptedSchoolPlacement.classifications. Omit a choice to browse."""
+input AdaptedSchoolPlacementChoices {
+  setting: String
+}
+
+"""Choose exact labels from fourYearCompletion.classifications. Omit a choice to browse."""
+input FourYearCompletionChoices {
+  outcome: String
+  sex: String
+}
+
+"""Choose exact labels from secondarySchoolTransitions.classifications. Omit a choice to browse."""
+input SecondarySchoolTransitionsChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from youthFollowUp.classifications. Omit a choice to browse."""
+input YouthFollowUpChoices {
+  indicator: String
+}
+
+"""Choose exact labels from directUniversityEntry.classifications. Omit a choice to browse."""
+input DirectUniversityEntryChoices {
+  school: String
+  sex: String
+}
+
+"""Choose exact labels from netSchoolCosts.classifications. Omit a choice to browse."""
+input NetSchoolCostsChoices {
+  level: String
+}
+
+"""Choose exact labels from schoolTravelCosts.classifications. Omit a choice to browse."""
+input SchoolTravelCostsChoices {
+  level: String
+}
+
+"""Choose exact labels from schoolPurchases.classifications. Omit a choice to browse."""
+input SchoolPurchasesChoices {
+  level: String
+}
+
+"""Choose exact labels from sharedSchoolCosts.classifications. Omit a choice to browse."""
+input SharedSchoolCostsChoices {
+  level: String
+}
+
+"""Choose exact labels from languageStudyInterruptions.classifications. Omit a choice to browse."""
+input LanguageStudyInterruptionsChoices {
+  activity: String
+}
+
+"""Choose exact labels from languageStudyProfile.classifications. Omit a choice to browse."""
+input LanguageStudyProfileChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from adultLearningProfile.classifications. Omit a choice to browse."""
+input AdultLearningProfileChoices {
+  indicator: String
+}
+
+"""Choose exact labels from adultLearningStudents.classifications. Omit a choice to browse."""
+input AdultLearningStudentsChoices {
+  population: String
+  sex: String
+}
+
+"""Choose exact labels from adultLearningCourses.classifications. Omit a choice to browse."""
+input AdultLearningCoursesChoices {
+  status: String
+}
+
+"""Choose exact labels from adultLearningDelivery.classifications. Omit a choice to browse."""
+input AdultLearningDeliveryChoices {
+  indicator: String
+}
+
+"""Choose exact labels from regionalPurchases.classifications. Omit a choice to browse."""
+input RegionalPurchasesChoices {
+  service: String
+}
+
+"""Choose exact labels from regionalServiceCosts.classifications. Omit a choice to browse."""
+input RegionalServiceCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from regionalCultureEmployees.classifications. Omit a choice to browse."""
+input RegionalCultureEmployeesChoices {
+  basis: String
+}
+
+"""Choose exact labels from regionalCultureStaffing.classifications. Omit a choice to browse."""
+input RegionalCultureStaffingChoices {
+  basis: String
+}
+
+"""Choose exact labels from medicalGasEmissions.classifications. Omit a choice to browse."""
+input MedicalGasEmissionsChoices {
+  source: String
+}
+
+"""Choose exact labels from firstElectionTurnout.classifications. Omit a choice to browse."""
+input FirstElectionTurnoutChoices {
+  election: String
+  sex: String
+}
+
+"""Choose exact labels from combinedTurnout.classifications. Omit a choice to browse."""
+input CombinedTurnoutChoices {
+  election: String
+  sex: String
+}
+
+"""Choose exact labels from electedRepresentation.classifications. Omit a choice to browse."""
+input ElectedRepresentationChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from electedIncome.classifications. Omit a choice to browse."""
+input ElectedIncomeChoices {
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from adultBenefitReceipt.classifications. Omit a choice to browse."""
+input AdultBenefitReceiptChoices {
+  indicator: String
+  sex: String
+}
+
+"""Choose exact labels from socialWorkQualifications.classifications. Omit a choice to browse."""
+input SocialWorkQualificationsChoices {
+  service: String
+}
+
+"""Choose exact labels from benefitExpenditure.classifications. Omit a choice to browse."""
+input BenefitExpenditureChoices {
+  basis: String
+}
+
+"""Choose exact labels from olderFallAdmissions.classifications. Omit a choice to browse."""
+input OlderFallAdmissionsChoices {
+  age: String
+  sex: String
+}
+
+type WeatherSnowObservationsFacts {
+  """Greatest snow depth. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  maximum: AnnualFact!
+  """Days with at least ten centimetres. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  deepDays: AnnualFact!
+  """Days with depth readings. Approved observations at Katterjåkk. Read sampled days alongside the maximum."""
+  days: AnnualFact!
+}
+
+type WeatherHeavyRainFacts {
+  """Wettest observed day. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  maximum: AnnualFact!
+  """Days with ten millimetres or more. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  wetDays: AnnualFact!
+  """Days with precipitation readings. Daily precipitation totals at Stockholm-Observatoriekullen A by representative date."""
+  days: AnnualFact!
+}
+
+type EnergyJanuaryPowerFacts {
+  """Net generation. National electricity flows in January in GWh."""
+  generation: AnnualFact!
+  """Wind power. National electricity flows in January in GWh."""
+  wind: AnnualFact!
+  """Domestic use. National electricity flows in January in GWh."""
+  domestic: AnnualFact!
+}
+
+type EnergyJanuaryContractsFacts {
+  """Variable monthly price. National electricity contract shares in January."""
+  variable: AnnualFact!
+  """One year fixed price. National electricity contract shares in January."""
+  fixed: AnnualFact!
+}
+
+type EnergyBuildingConsumptionFacts {
+  """Combined consumption. Energy per square metre in regional premises."""
+  total: AnnualFact!
+  """Weather adjusted purchased heat. Energy per square metre in regional premises."""
+  heat: AnnualFact!
+}
+
+type TransportJanuaryVehiclesFacts {
+  """Battery electric cars. New passenger car registrations during January."""
+  electric: AnnualFact!
+  """Plug-in hybrid cars. New passenger car registrations during January."""
+  hybrid: AnnualFact!
+  """All new passenger cars. New passenger car registrations during January."""
+  total: AnnualFact!
+}
+
+type EconomyJanuaryPricesFacts {
+  """Price level. All consumer prices in January with 2020 as the index base."""
+  index: AnnualFact!
+  """Change since previous January. All consumer prices in January with 2020 as the index base."""
+  annualChange: AnnualFact!
+}
+
+type CommerceJanuaryTradeFacts {
+  """Goods imports. Trade in goods during January in million SEK before trend adjustment."""
+  imports: AnnualFact!
+  """Goods exports. Trade in goods during January in million SEK before trend adjustment."""
+  exports: AnnualFact!
+  """Goods trade balance. Trade in goods during January in million SEK before trend adjustment."""
+  balance: AnnualFact!
+}
+
+type FinanceJanuaryBorrowingFacts {
+  """New and renegotiated loans. Bank lending rates for household mortgages in January."""
+  newLoans: AnnualFact!
+  """Outstanding loans. Bank lending rates for household mortgages in January."""
+  outstanding: AnnualFact!
+}
+
+type WorkJanuaryPayFacts {
+  """Salary excluding variable supplements. Private sector averages for January across all industries."""
+  salary: AnnualFact!
+  """Hourly pay excluding overtime. Private sector averages for January across all industries."""
+  hourly: AnnualFact!
+}
+
+type IncomeSupportLabourForceAbsenceFacts {
+  """Women working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  women: AnnualFact!
+  """Men working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
+  men: AnnualFact!
+}
+
+type LifeExpectancyActiveYearsFacts {
+  """Women at age 65. Expected remaining years without activity limitations at 65."""
+  women: AnnualFact!
+  """Men at age 65. Expected remaining years without activity limitations at 65."""
+  men: AnnualFact!
+}
+
+type ConsumerProductsAlcoholPurchasingFacts {
+  """Pure alcohol at median income. Retail checks and affordability across beverages for ages 20 and older."""
+  litres: AnnualFact!
+  """Identification requests for test buyers under 25. Retail checks and affordability across beverages for ages 20 and older."""
+  checks: AnnualFact!
+}
+
+type ImmunisationRegisterCoverageFacts {
+  """Human papillomavirus. National register coverage by vaccine. Eligible child cohorts differ."""
+  hpv: AnnualFact!
+  """Measles mumps and rubella. National register coverage by vaccine. Eligible child cohorts differ."""
+  mmr: AnnualFact!
+}
+
+type SchoolLifeSchoolHealthFacts {
+  """Stress from schoolwork. Pupil survey estimates for the school year ending this year."""
+  stress: AnnualFact!
+  """High life satisfaction. Pupil survey estimates for the school year ending this year."""
+  satisfaction: AnnualFact!
+}
+
+type EducationGradeNineEligibilityFacts {
+  """Passing all subjects. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  passed: AnnualFact!
+  """Vocational eligibility. Grade nine outcomes across school operators excluding recent immigrants and unknown backgrounds."""
+  vocational: AnnualFact!
+}
+
+type EducationTestComparisonsFacts {
+  """Higher final grade. Final grades relative to the national grade nine mathematics test."""
+  above: AnnualFact!
+  """Lower final grade. Final grades relative to the national grade nine mathematics test."""
+  below: AnnualFact!
+}
+
+type AdultEducationLanguageCourseExitsFacts {
+  """In employment. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  working: AnnualFact!
+  """In education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  studying: AnnualFact!
+  """In work or education. Work and study among those who interrupted Swedish for immigrants after entering two years earlier. Groups overlap."""
+  either: AnnualFact!
+}
+
+type ElectionsFirstTimeVotersFacts {
+  """Parliamentary turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  parliament: AnnualFact!
+  """Local council turnout. First-time voters in the most recent election. Results can repeat in later releases."""
+  local: AnnualFact!
 }

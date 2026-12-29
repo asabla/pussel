@@ -1,0 +1,25 @@
+# Keep new registrations separate from the stock in traffic.
+query VehicleRegistrations {
+  discover(search: "elbilar", topic: "transport") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    transport {
+      januaryVehicles(year: 2025) {
+        total { value unit source { publisher } }
+        electric { value unit }
+        hybrid { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { transport: { monthlyCarRegistrations: { fuel: "Battery electric", month: "January" } } }
+        { transport: { monthlyVehicleRegister: { vehicle: "Passenger cars", status: "New registrations", month: "January" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

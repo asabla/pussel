@@ -1,0 +1,25 @@
+# The grade nine comparison excludes recent immigrants and unknown backgrounds.
+query SchoolOutcomes {
+  discover(search: "provbetyg", topic: "education") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      gradeNineEligibility(year: 2025) {
+        passed { value unit }
+        vocational { value unit }
+      }
+      testComparisons(year: 2025) {
+        above { value unit source { publisher } }
+        below { value unit }
+      }
+    }
+    adultEducation {
+      languageCourseExits(year: 2025) {
+        working { value unit }
+        studying { value unit }
+        either { value unit }
+      }
+    }
+  }
+}

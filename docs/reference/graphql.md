@@ -25,6 +25,13 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `energy.monthlyGeneration`, `monthlyPowerUse`, `biddingZonePower` | Calendar year of the selected month. Zone consumption includes modelled values |
+| `transport.monthlyVehicleRegister`, `monthlyCarRegistrations` | Calendar year of the selected month. Registrations and deregistrations count flows |
+| `economy.monthlyConsumerPrices` | Month within the year. Annual change uses the same month a year earlier |
+| `finance.monthlyLoanRates`, `commerce.monthlyGoodsTrade`, `work.monthlyJoblessness` | Calendar year of the chosen month. Select agreement, adjustment or statistic as applicable |
+| `weather.dailyPrecipitation`, `snowDepth` | Year of the representative precipitation day or snow observation. Check `Observed days` |
+| `schoolLife.pupilStressShare`, `pupilLongTermConditions` | Ending year of the surveyed school year |
+| `elections.firstElectionTurnout` | Reporting year for the latest election |
 | `water.riverDischarge` | Calendar year with approved daily means on every day. Values are in m³/s |
 | `studentFinance.studyDestinations`, `abroadStudyAge` | Year of study abroad |
 | `water.significantWaveHeight`, `maximumWaveHeight`, `meanWavePeriod`, `peakWavePeriod` | UTC year of approved 30-minute wave measurements. Select `Observed days` to check coverage |
@@ -94,6 +101,18 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `energy.januaryPower`, `energy.januaryContracts` | `monthlyGeneration`, `monthlyPowerUse`, `electricityContractMix` | Electricity generation, use and contract shares in January |
+| `energy.buildingConsumption` | `regionalBuildingEnergy` | Regional buildings in kWh per square metre |
+| `economy.januaryPrices`, `commerce.januaryTrade` | `monthlyConsumerPrices`, `monthlyGoodsTrade` | CPI and unadjusted trade in goods |
+| `work.januaryPay`, `finance.januaryBorrowing` | `privateSalaryMonths`, `privateHourlyMonths`, `monthlyLoanRates` | Private sector earnings and bank mortgage rates |
+| `transport.januaryVehicles` | `monthlyCarRegistrations`, `monthlyVehicleRegister` | New passenger cars by fuel and total |
+| `weather.snowObservations`, `weather.heavyRain` | `snowDepth`, `dailyPrecipitation` | Katterjåkk snow depth and Stockholm precipitation |
+| `incomeSupport.labourForceAbsence`, `lifeExpectancy.activeYears` | `labourForceSicknessDays`, `remainingActivityYears` | Benefit days per worker or jobseeker and expected years without activity limitations at 65 |
+| `consumerProducts.alcoholPurchasing` | `alcoholPurchasingPower`, `alcoholAgeChecks` | Purchasing power and retail age checks |
+| `immunisation.registerCoverage`, `schoolLife.schoolHealth` | `childVaccinationCoverage`, `pupilStressShare`, `pupilLifeSatisfaction` | Recorded vaccinations and pupil survey estimates |
+| `education.gradeNineEligibility`, `education.testComparisons` | `adjustedGradeNineOutcomes`, `gradeNineTestGaps` | Eligibility and grade differences |
+| `adultEducation.languageCourseExits` | `languageStudyInterruptions` | Overlapping work and study outcomes |
+| `elections.firstTimeVoters` | `firstElectionTurnout` | First-time voter turnout by assembly |
 | `water.morrumFlow`, `niemiselFlow` | `riverDischarge` | Mean and extremes of daily means at a station |
 | `agriculture.dairyHerd`, `dairyFinances` | `livestockPerFarm`, `farmIncomeCosts`, `farmAssetsDebts` | Swedish dairy farms with standard output of at least EUR 500,000 |
 | `leadership.publicManagement`, `privateManagement` | `publicManagers`, `privateManagers` | Managers by sex, with shares within the sector |
@@ -269,7 +288,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 6,550 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 6,770 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

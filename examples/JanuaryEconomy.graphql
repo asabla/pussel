@@ -1,0 +1,31 @@
+# Read the annual price change beside new mortgage rates and goods trade.
+query JanuaryEconomy {
+  discover(search: "bolåneränta") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    commerce {
+      januaryTrade(year: 2025) {
+        imports { value unit }
+        exports { value unit }
+        balance { value unit }
+      }
+    }
+    finance {
+      januaryBorrowing(year: 2025) {
+        newLoans { value unit source { publisher } }
+        outstanding { value unit }
+      }
+    }
+    compare(
+      fromYear: 2023
+      toYear: 2025
+      series: [
+        { economy: { monthlyConsumerPrices: { category: "All", statistic: "Annual change", month: "January" } } }
+        { named: JANUARY_BORROWING_NEW_LOANS }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

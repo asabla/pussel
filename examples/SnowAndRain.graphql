@@ -1,0 +1,30 @@
+# Check the number of sampled days before comparing extremes.
+query SnowAndRain {
+  discover(search: "snödjup") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    weather {
+      snowObservations(year: 2025) {
+        maximum { value unit source { publisher licence } }
+        deepDays { value unit }
+        days { value unit }
+      }
+      heavyRain(year: 2025) {
+        maximum { value unit }
+        wetDays { value unit }
+        days { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { weather: { snowDepth: { station: "Katterjåkk", statistic: "Observed maximum" } } }
+        { weather: { snowDepth: { station: "Katterjåkk", statistic: "Observed days" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

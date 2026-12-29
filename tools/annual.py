@@ -22,6 +22,7 @@ import annual_ocean
 import annual_patents
 import annual_public
 import annual_services
+import annual_weather
 import catalogue_counts
 import monitoring
 import registers
@@ -295,7 +296,11 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
-    if plan.get("period") or time_axis == "Läsår":
+    if plan.get("period") == "monthly":
+        source["method"] = (
+            "Published monthly observations. Each series follows one calendar month across years."
+        )
+    elif plan.get("period") or time_axis == "Läsår":
         periods = ", ".join(cats[time_axis]["label"].values())
         source["notes"].append("Published periods by ending year: " + periods + ".")
     if provider == "SCB":
@@ -337,6 +342,44 @@ def time_dimension(key, plan, ids):
     return TIME_AXES[provider]
 
 
+def time_columns(key, plan, axis, codes, categories):
+    """Keep the original cell offsets when comparing a month across years."""
+    provider = plan["provider"]
+    period = plan.get("period")
+    if period != "monthly":
+        years = observation_years(provider, axis, codes, categories, period)
+        require(
+            len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
+        )
+        return {None: list(enumerate(years))}
+
+    require(provider == "SCB" and axis == "Tid" and "Month" not in categories, key)
+    months = defaultdict(list)
+    for offset, code in enumerate(codes):
+        require(
+            re.fullmatch(r"[0-9]{4}M(0[1-9]|1[0-2])", code)
+            and categories[axis]["label"][code] == code,
+            key + " invalid monthly period",
+        )
+        year = int(code[:4])
+        require(1749 <= year <= 2100, key)
+        months[code[-2:]].append((offset, year))
+    return months
+
+
+def published_points(values, flags, start, stride, columns):
+    points = []
+    for offset, year in columns:
+        if not 1950 <= year <= 2025:
+            continue
+        index = start + stride * offset
+        value = values[index] if isinstance(values, list) else values.get(str(index))
+        flag = flags.get(str(index))
+        if value is not None or flag:
+            points.append(dict(year=year, value=value, flag=flag))
+    return sorted(points, key=lambda point: point["year"])
+
+
 def jsonstat(key, plan, raw, source):
     d = json.loads(raw)
     ids, sizes = d["id"], d["size"]
@@ -363,14 +406,11 @@ def jsonstat(key, plan, raw, source):
     # JSON-stat uses row-major order. CSN places year before sex and measure.
     strides = {k: prod(sizes[i + 1 :]) for i, k in enumerate(ids)}
     time_codes = codes.pop(time_axis)
-    years = observation_years(provider, time_axis, time_codes, cats, plan.get("period"))
+    periods = time_columns(key, plan, time_axis, time_codes, cats)
 
     for axis, selection in plan.get("slice", {}).items():
         require(set(selection) <= set(codes[axis]), key + " unknown category")
         codes[axis] = selection
-    require(
-        len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
-    )
 
     vals, flags = d["value"], d.get("status", {})
     if isinstance(vals, list):
@@ -402,23 +442,17 @@ def jsonstat(key, plan, raw, source):
             ]
         )
 
-        points = []
-        for j, year in enumerate(years):
-            if year < 1950 or year > 2025:
+        for month, columns in periods.items():
+            points = published_points(vals, flags, start, strides[time_axis], columns)
+            if not any(point["value"] is not None for point in points):
                 continue
-            index = start + strides[time_axis] * j
-            value = vals[index] if isinstance(vals, list) else vals.get(str(index))
-            flag = flags.get(str(index))
-            if value is not None or flag:
-                points.append(dict(year=year, value=value, flag=flag))
-
-        if any(p["value"] is not None for p in points):
+            extra = [dict(dimension="Month", code=month, label=month)] if month else []
             yield dict(
-                id=series_id,
-                axes=axes,
-                label=" · ".join(labels),
+                id=f"{series_id}:M{month}" if month else series_id,
+                axes=axes + extra,
+                label=" · ".join(labels + ([month] if month else [])),
                 unit=unit_for(key, dims, cats, plan),
-                points=sorted(points, key=lambda x: x["year"]),
+                points=points,
             )
 
 
@@ -601,6 +635,11 @@ def verify_layout(key, plan, source, records):
                     source["url"], linked, record["title"]
                 ),
                 key + " unlinked accreditation area",
+            )
+        elif plan["provider"] == "SMHI":
+            require(
+                annual_weather.archive_link(plan["layout"], source["url"], linked),
+                key + " unlinked weather archive",
             )
         elif plan["provider"] == "OceanObs":
             require(

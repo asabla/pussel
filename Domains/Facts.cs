@@ -529,6 +529,21 @@ public sealed partial class Discovery
         BindVehicleCompatibility();
         BindEvictionRates();
         BindIndividualPlans();
+        BindSnowAndRain();
+        BindPowerAndHeat();
+        BindJanuaryRegistrations();
+        BindJanuaryPrices();
+        BindJanuaryTrade();
+        BindJanuaryLending();
+        BindJanuaryEarnings();
+        BindCompensatedSickness();
+        BindActiveYears();
+        BindAlcoholAffordability();
+        BindRegisterCoverage();
+        BindPupilHealth();
+        BindGradeNineOutcomes();
+        BindLanguageExits();
+        BindFirstTimeVoters();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -3559,6 +3574,114 @@ public sealed partial class Discovery
     {
         Map("DisabilitySupportIndividualSupportFacts.housing", "disabilitySupport.individualSupportHousing", "%");
         Map("DisabilitySupportIndividualSupportFacts.dayServices", "disabilitySupport.individualSupportDayServices", "%");
+    }
+
+    private void BindSnowAndRain()
+    {
+        Map("WeatherSnowObservationsFacts.maximum", "weather.snowObservationsMaximum", "m");
+        Map("WeatherSnowObservationsFacts.deepDays", "weather.snowObservationsDeepDays", "days");
+        Map("WeatherSnowObservationsFacts.days", "weather.snowObservationsDays", "days");
+
+        Map("WeatherHeavyRainFacts.maximum", "weather.heavyRainMaximum", "mm");
+        Map("WeatherHeavyRainFacts.wetDays", "weather.heavyRainWetDays", "days");
+        Map("WeatherHeavyRainFacts.days", "weather.heavyRainDays", "days");
+    }
+
+    private void BindPowerAndHeat()
+    {
+        Map("EnergyJanuaryPowerFacts.generation", "energy.januaryPowerGeneration", "GWh");
+        Map("EnergyJanuaryPowerFacts.wind", "energy.januaryPowerWind", "GWh");
+        Map("EnergyJanuaryPowerFacts.domestic", "energy.januaryPowerDomestic", "GWh");
+
+        Map("EnergyJanuaryContractsFacts.variable", "energy.januaryContractsVariable", "%");
+        Map("EnergyJanuaryContractsFacts.fixed", "energy.januaryContractsFixed", "%");
+
+        Map("EnergyBuildingConsumptionFacts.total", "energy.buildingConsumptionTotal", "kWh/m²");
+        Map("EnergyBuildingConsumptionFacts.heat", "energy.buildingConsumptionHeat", "kWh/m²");
+    }
+
+    private void BindJanuaryRegistrations()
+    {
+        Map("TransportJanuaryVehiclesFacts.electric", "transport.januaryVehiclesElectric", "cars");
+        Map("TransportJanuaryVehiclesFacts.hybrid", "transport.januaryVehiclesHybrid", "cars");
+        Map("TransportJanuaryVehiclesFacts.total", "transport.januaryVehiclesTotal", "vehicles");
+    }
+
+    private void BindJanuaryPrices()
+    {
+        Map("EconomyJanuaryPricesFacts.index", "economy.januaryPricesIndex", "index (2020=100)");
+        Map("EconomyJanuaryPricesFacts.annualChange", "economy.januaryPricesAnnualChange", "%");
+    }
+
+    private void BindJanuaryTrade()
+    {
+        Map("CommerceJanuaryTradeFacts.imports", "commerce.januaryTradeImports", "million SEK");
+        Map("CommerceJanuaryTradeFacts.exports", "commerce.januaryTradeExports", "million SEK");
+        Map("CommerceJanuaryTradeFacts.balance", "commerce.januaryTradeBalance", "million SEK");
+    }
+
+    private void BindJanuaryLending()
+    {
+        Map("FinanceJanuaryBorrowingFacts.newLoans", "finance.januaryBorrowingNewLoans", "%");
+        Map("FinanceJanuaryBorrowingFacts.outstanding", "finance.januaryBorrowingOutstanding", "%");
+    }
+
+    private void BindJanuaryEarnings()
+    {
+        Map("WorkJanuaryPayFacts.salary", "work.januaryPaySalary", "SEK/month");
+        Map("WorkJanuaryPayFacts.hourly", "work.januaryPayHourly", "SEK/hour");
+    }
+
+    private void BindCompensatedSickness()
+    {
+        Map("IncomeSupportLabourForceAbsenceFacts.women", "incomeSupport.labourForceAbsenceWomen", "days");
+        Map("IncomeSupportLabourForceAbsenceFacts.men", "incomeSupport.labourForceAbsenceMen", "days");
+    }
+
+    private void BindActiveYears()
+    {
+        Map("LifeExpectancyActiveYearsFacts.women", "lifeExpectancy.activeYearsWomen", "years");
+        Map("LifeExpectancyActiveYearsFacts.men", "lifeExpectancy.activeYearsMen", "years");
+    }
+
+    private void BindAlcoholAffordability()
+    {
+        Map("ConsumerProductsAlcoholPurchasingFacts.litres", "consumerProducts.alcoholPurchasingLitres", "litres of pure alcohol");
+        Map("ConsumerProductsAlcoholPurchasingFacts.checks", "consumerProducts.alcoholPurchasingChecks", "%");
+    }
+
+    private void BindRegisterCoverage()
+    {
+        Map("ImmunisationRegisterCoverageFacts.hpv", "immunisation.registerCoverageHpv", "%");
+        Map("ImmunisationRegisterCoverageFacts.mmr", "immunisation.registerCoverageMmr", "%");
+    }
+
+    private void BindPupilHealth()
+    {
+        Map("SchoolLifeSchoolHealthFacts.stress", "schoolLife.schoolHealthStress", "%");
+        Map("SchoolLifeSchoolHealthFacts.satisfaction", "schoolLife.schoolHealthSatisfaction", "%");
+    }
+
+    private void BindGradeNineOutcomes()
+    {
+        Map("EducationGradeNineEligibilityFacts.passed", "education.gradeNineEligibilityPassed", "%");
+        Map("EducationGradeNineEligibilityFacts.vocational", "education.gradeNineEligibilityVocational", "%");
+
+        Map("EducationTestComparisonsFacts.above", "education.testComparisonsAbove", "%");
+        Map("EducationTestComparisonsFacts.below", "education.testComparisonsBelow", "%");
+    }
+
+    private void BindLanguageExits()
+    {
+        Map("AdultEducationLanguageCourseExitsFacts.working", "adultEducation.languageCourseExitsWorking", "%");
+        Map("AdultEducationLanguageCourseExitsFacts.studying", "adultEducation.languageCourseExitsStudying", "%");
+        Map("AdultEducationLanguageCourseExitsFacts.either", "adultEducation.languageCourseExitsEither", "%");
+    }
+
+    private void BindFirstTimeVoters()
+    {
+        Map("ElectionsFirstTimeVotersFacts.parliament", "elections.firstTimeVotersParliament", "%");
+        Map("ElectionsFirstTimeVotersFacts.local", "elections.firstTimeVotersLocal", "%");
     }
 
     private void BindEcosystems()

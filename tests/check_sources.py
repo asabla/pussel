@@ -192,6 +192,26 @@ def research_cells(layout, raw):
             )
 
 
+def weather_cells(layout, raw):
+    lines = raw.decode("utf-8-sig").splitlines()
+    start = next(i for i, line in enumerate(lines) if ";Kvalitet;" in line)
+    snow = layout["parameter"] == "8"
+    dates = defaultdict(list)
+    for row in csv.DictReader(lines[start:], delimiter=";"):
+        if row["Kvalitet"] != "G":
+            continue
+        value = float(row["Snödjup" if snow else "Nederbördsmängd"])
+        day = row["Datum" if snow else "Representativt dygn"]
+        if value >= 0:
+            dates[int(day[:4])].append(value)
+    station = layout["station"]
+    for year, values in dates.items():
+        limit = 0.1 if snow else 10
+        yield (station, "days"), year, len(values)
+        yield (station, "max"), year, max(values)
+        yield (station, "threshold"), year, len([v for v in values if v >= limit])
+
+
 def ocean_cells(layout, raw):
     samples = defaultdict(lambda: defaultdict(list))
     for line in raw.decode("utf-8-sig").splitlines()[7:]:
@@ -682,6 +702,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Nobel": prize_cells,
         "HydroObs": discharge_cells,
         "OceanObs": ocean_cells,
+        "SMHI": weather_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
         "SVA": examination_counts,
@@ -1201,10 +1222,15 @@ def check_table(source, raw, series, plan, migration):
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
-    years = {
-        calendar_year(time, time_labels, code, source["provider"]): code
-        for code in time_labels
-    }
+    monthly = plan.get("period") == "monthly"
+    years = (
+        {}
+        if monthly
+        else {
+            calendar_year(time, time_labels, code, source["provider"]): code
+            for code in time_labels
+        }
+    )
     indexes = [table["dimension"][dim]["category"]["index"] for dim in dims]
 
     actual = migration.copy() if key == "TAB6656" else {}
@@ -1213,7 +1239,10 @@ def check_table(source, raw, series, plan, migration):
         for p in item["points"]:
             if "publication" in p:
                 continue
-            coords[time] = years[p["year"]]
+            if monthly:
+                coords[time] = f"{p['year']}M{coords['Month']}"
+            else:
+                coords[time] = years[p["year"]]
             location = tuple(coords[d] for d in dims)
             assert location not in actual
             actual[location] = p["value"], p["flag"]
@@ -1224,7 +1253,11 @@ def check_table(source, raw, series, plan, migration):
         product(*(sorted(index, key=index.get) for index in indexes))
     ):
         code = coords[dims.index(time)]
-        year = calendar_year(time, time_labels, code, source["provider"])
+        year = (
+            int(code.split("M")[0])
+            if monthly
+            else calendar_year(time, time_labels, code, source["provider"])
+        )
         if not 1950 <= year <= 2025 or any(
             coords[dims.index(a)] not in accepted
             for a, accepted in plan.get("slice", {}).items()

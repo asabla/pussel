@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 261 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 220 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 961 | 733,051 | 4,846,952 |
-| Kolada, national indicators | 3,847 | 7,087 | 91,371 |
+| SCB PxWeb v2 | 1,010 | 745,429 | 5,013,589 |
+| Kolada, national indicators | 3,990 | 7,324 | 94,012 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -17,10 +17,10 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,140 | 328,140 | 1,338,709 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,166 | 329,308 | 1,348,530 |
 | CSN, student finance | 117 | 70,774 | 889,153 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature and precipitation | 56 | 98 | 5,294 |
+| SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -52,9 +52,28 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
 | SMHI HydroObs, daily discharge | 31 | 93 | 6,516 |
 | SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
-| **Total** | **6,668** | **1,183,173** | **7,780,949** |
+| **Total** | **6,926** | **1,197,076** | **7,964,599** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,668 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,550 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,926 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,770 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Monthly markets, weather, education and health
+
+The 220 datasets supply 258 inputs across 36 subjects and 61 concepts. They add 127 measures, 13,903 series and 183,650 numeric observations. The years below span the available values in each addition. Individual series can have gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| Statistics Sweden, markets and social indicators | 49 | 12,378 | 166,637 | 1974–2025 | CC0 |
+| Folkhälsomyndigheten, health and living conditions | 26 | 1,168 | 9,821 | 2003–2025 | CC0 |
+| Kolada, national indicators | 143 | 237 | 2,641 | 1998–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| SMHI, meteorological observations | 2 | 120 | 4,551 | 1950–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Monthly observations.** The 22 monthly tables contribute 160,193 numeric cells. Pussel groups the same calendar month across years. Publishers include the Swedish Energy Agency, Transport Analysis, Sveriges Riksbank and the National Mediation Office. The consumer price series uses the 2020 base and partly modelled historical categories under COICOP 2018. Export and import values are rounded independently of the trade balance. Use the published balance.
+
+**Weather.** Pussel adapts [SMHI station archives](https://opendata-download-metobs.smhi.se/api/version/latest/parameter.json) under CC BY 4.0. Two portal datasets cover 24 precipitation archives and 16 snow depth archives. Only approved readings marked G enter the daily maximum and day counts. Daily precipitation follows the published representative date. The snow depth summaries omit negative cover codes. The observed day count can cover just part of a year, especially for snow. A station may have moved during its record.
+
+**Survey and register populations.** The Public Health Agency tables include four-year national survey estimates, pupil surveys, environmental health surveys, retail age checks and childhood vaccination coverage. The vaccination series from 2021 uses register data and can miss vaccinations abroad. School survey results appear in the year the school year ended. The number of responses describes the survey sample.
+
+**National indicators.** The [Kolada](https://www.kolada.se/) figures use the published national rows. They cover education, social assistance, public accounts, elections, culture and energy use in regional premises. Pussel selects years and translates classification labels. Original definitions and credits accompany the observations. First-time voter turnout refers to the latest election and can repeat between elections.
 
 ## Sea conditions, infectious diseases and living conditions
 

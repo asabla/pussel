@@ -1,0 +1,32 @@
+# Use the same calendar month in every year. Zone use is partly modelled.
+query JanuaryPower {
+  discover(search: "elproduktion", topic: "energy") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    findSeries(search: "Wind power in January", first: 1) {
+      edges { node { name selector } }
+    }
+    energy {
+      januaryPower(year: 2025) {
+        generation { value unit source { publisher portalUri } }
+        domestic { value unit }
+        wind { value unit }
+      }
+      monthlyGeneration {
+        classifications(dimension: "Month") { edges { node { value } } }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { energy: { monthlyGeneration: { month: "January", source: "Wind" } } }
+        { energy: { monthlyGeneration: { month: "February", source: "Wind" } } }
+        { named: JANUARY_POWER_DOMESTIC }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

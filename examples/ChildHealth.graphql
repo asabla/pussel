@@ -1,0 +1,30 @@
+# A school survey and the vaccination register describe different populations.
+query ChildHealth {
+  discover(search: "skolarbete", topic: "schoolLife") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    schoolLife {
+      schoolHealth(year: 2022) {
+        stress { value unit source { publisher } }
+        satisfaction { value unit }
+      }
+    }
+    immunisation {
+      registerCoverage(year: 2025) {
+        hpv { value unit }
+        mmr { value unit }
+      }
+    }
+    compare(
+      fromYear: 2022
+      toYear: 2023
+      series: [
+        { schoolLife: { pupilStressShare: { statistic: "Share", sex: "All" } } }
+        { schoolLife: { pupilStressShare: { statistic: "Responses", sex: "All" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

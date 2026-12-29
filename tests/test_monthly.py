@@ -1,0 +1,155 @@
+"""Protect calendar alignment, quality flags and observed-day denominators."""
+
+import json
+import unittest
+
+import annual
+import annual_weather
+
+
+def monthly_table(periods, values):
+    def dimension(codes):
+        return {
+            "category": {
+                "index": {code: i for i, code in enumerate(codes)},
+                "label": {code: code for code in codes},
+            }
+        }
+
+    # The time axis is deliberately non-final. Each offset spans two measures.
+    dimensions = {"Tid": dimension(periods), "ContentsCode": dimension(["A", "B"])}
+    plan = {
+        "provider": "SCB",
+        "publisher": "Example",
+        "period": "monthly",
+        "dimensions": list(dimensions),
+        "measureUnits": {"A": "cars", "B": "cars"},
+    }
+    table = {
+        "class": "dataset",
+        "source": "Example",
+        "label": "Registrations",
+        "id": list(dimensions),
+        "dimension": dimensions,
+        "size": [len(periods), 2],
+        "value": values,
+        "status": {"2": ".."},
+    }
+    return list(annual.jsonstat("cars", plan, json.dumps(table), {}))
+
+
+class CalendarMonths(unittest.TestCase):
+    def test_calendar_month_keeps_sparse_offsets_and_flagged_gaps(self):
+        rows = monthly_table(
+            ["2025M02", "2024M02", "2025M01", "2026M02"],
+            {"0": 0, "1": 6, "3": 2, "4": 12, "6": 50},
+        )
+        by_id = {s["id"]: s["points"] for s in rows}
+        self.assertEqual(
+            by_id,
+            {
+                "cars:A:M01": [{"year": 2025, "value": 12, "flag": None}],
+                "cars:A:M02": [
+                    {"year": 2024, "value": None, "flag": ".."},
+                    {"year": 2025, "value": 0, "flag": None},
+                ],
+                "cars:B:M02": [
+                    {"year": 2024, "value": 2, "flag": None},
+                    {"year": 2025, "value": 6, "flag": None},
+                ],
+            },
+        )
+
+    def test_month_codes_must_identify_a_single_calendar_month(self):
+        for code in ("2024M00", "2024M13", "2025", "2025M2", "2025Q02"):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                monthly_table([code], [1, 2])
+
+    def test_duplicate_periods_cannot_merge_two_cells(self):
+        with self.assertRaises(ValueError):
+            monthly_table(["2024M03", "2024M03"], [1, 2, 3, 4])
+
+
+SNOW = """Stationsnamn;Stationsnummer
+Station;42
+
+Parameternamn;Beskrivning;Enhet
+Snödjup;momentanvärde, 1 gång/dygn, kl 06;meter
+
+Datum;Tid (UTC);Snödjup;Kvalitet
+"""
+RAIN = """Stationsnamn;Stationsnummer
+Station;42
+
+Parameternamn;Beskrivning;Enhet
+Nederbördsmängd;summa 1 dygn, 1 gång/dygn, kl 06;millimeter
+
+Från Datum Tid (UTC);Till Datum Tid (UTC);Representativt dygn;Nederbördsmängd;Kvalitet
+"""
+
+
+def summary(text, parameter):
+    layout = {"station": "42", "name": "Station", "parameter": parameter}
+    return {
+        (year, axes[-1][1]): (value, unit)
+        for axes, unit, year, value, _ in annual_weather.observations(
+            text.encode(), layout
+        )
+    }
+
+
+class ObservedDays(unittest.TestCase):
+    def test_snow_codes_and_unapproved_days_do_not_count(self):
+        rows = (
+            SNOW
+            + """2024-01-01;06:00:00;0.1;G
+2024-01-02;06:00:00;-0.01;G
+2024-01-03;06:00:00;0;G
+2024-01-04;06:00:00;1.5;Y
+2024-01-05;06:00:00;1.1;O
+2025-01-01;06:00:00;-0.02;G
+"""
+        )
+        self.assertEqual(
+            summary(rows, "8"),
+            {
+                (2024, "max"): (0.1, "m"),
+                (2024, "days"): (2, "days"),
+                (2024, "threshold"): (1, "days"),
+            },
+        )
+
+    def test_new_year_rain_belongs_to_the_representative_day(self):
+        rows = RAIN + "2024-12-31 06:00:01;2025-01-01 06:00:00;2024-12-31;10;G"
+        self.assertEqual(
+            summary(rows, "5"),
+            {
+                (2024, "max"): (10, "mm"),
+                (2024, "days"): (1, "days"),
+                (2024, "threshold"): (1, "days"),
+            },
+        )
+
+    def test_invalid_dates_cannot_shift_a_daily_measurement(self):
+        with self.assertRaises(ValueError):
+            summary(
+                RAIN + "2024-01-01 06:00:01;2024-01-03 06:00:00;2024-01-01;5;G", "5"
+            )
+        with self.assertRaises(ValueError):
+            summary(SNOW + "2024-01-01;18:00:00;0.1;G", "8")
+
+    def test_invalid_archive_cannot_change_a_station_summary(self):
+        row = "2025-01-01;06:00:00;0.2;G\n"
+        for text in (
+            SNOW + row + row,
+            SNOW.replace(";42", ";41") + row,
+            SNOW.replace(";meter", ";mm") + row,
+            SNOW + row.replace(";G", ";X"),
+            SNOW + row.replace("0.2", "NaN"),
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                summary(text, "8")
+
+
+if __name__ == "__main__":
+    unittest.main()

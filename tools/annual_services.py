@@ -18,6 +18,7 @@ import annual_ocean
 import annual_patents
 import annual_programmes
 import annual_public
+import annual_weather
 import groundwater
 
 
@@ -93,6 +94,7 @@ def grid(raw, spec):
 ATTRIBUTION_REQUIRED = {
     "HydroObs",
     "OceanObs",
+    "SMHI",
     "SHARK",
     "MYH",
     "MPA",
@@ -110,6 +112,7 @@ ATTRIBUTION_REQUIRED = {
 READERS = {
     "HydroObs": annual_flow.discharge,
     "OceanObs": annual_ocean.observations,
+    "SMHI": annual_weather.observations,
     "SHARK": annual_marine.monitoring,
     "CivicTech": annual_activity.staffing,
     "SwedishPolls": annual_counts.party_support,
