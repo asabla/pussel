@@ -35,7 +35,7 @@ public static class Locations
         }
 
         string term = search?.Trim() ?? "";
-        var rows = series.Locations.Where(site =>
+        var rows = series.Store.Sites(series, within).Where(site =>
             (within == null || within.Contains(site)) &&
             (term.Length == 0 || site.Name?.Contains(term, StringComparison.OrdinalIgnoreCase) == true)).ToArray();
 

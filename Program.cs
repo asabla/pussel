@@ -6,6 +6,11 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         var mode = args.FirstOrDefault() ?? "serve";
+        if (mode == "data")
+        {
+            await DataCommands.Run(args[1..], CancellationToken.None);
+            return 0;
+        }
 
         var store = CreateStore();
         store.Migrate();
@@ -58,7 +63,9 @@ internal static class Program
         return 0;
     }
 
-    private static Store CreateStore()
+    private static Store CreateStore() => new(ConnectionString(), TimeProvider.System);
+
+    internal static string ConnectionString()
     {
         var host = Environment.GetEnvironmentVariable("PUSSEL_DB_HOST");
         var connection = new NpgsqlConnectionStringBuilder
@@ -73,7 +80,7 @@ internal static class Program
             Password = Environment.GetEnvironmentVariable("PUSSEL_DB_PASSWORD") ?? "pussel-local"
         };
 
-        return new Store(Environment.GetEnvironmentVariable("PUSSEL_DATABASE") ?? connection.ToString(), TimeProvider.System);
+        return Environment.GetEnvironmentVariable("PUSSEL_DATABASE") ?? connection.ToString();
     }
 
     private static void PrintStatus(Store store)
@@ -114,16 +121,30 @@ internal static class Program
             var traffic = new Trafikverket(store, client, config);
 
             await Task.WhenAll(
+                PollAsync(() => UpdatePackagesAsync(stop.Token), TimeSpan.FromHours(6), stop.Token),
                 PollAsync(() => imports.RefreshDefaults(false, stop.Token), TimeSpan.FromMinutes(10), stop.Token),
                 PollAsync(() => traffic.Tick(stop.Token), TimeSpan.FromMinutes(1), stop.Token));
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested)
         {
-            // Ctrl+C cancels both polling loops during normal shutdown.
+            // Ctrl+C cancels all polling loops during normal shutdown.
         }
         finally
         {
             Console.CancelKeyPress -= Cancel;
+        }
+    }
+
+    private static async Task UpdatePackagesAsync(CancellationToken cancellation)
+    {
+        try
+        {
+            await DataCommands.Run(["update"], cancellation);
+        }
+        catch (Exception error) when (!cancellation.IsCancellationRequested)
+        {
+            // A failed download must not interrupt refreshes of independent providers.
+            Console.Error.WriteLine($"Data update failed ({error.GetType().Name}). Retrying on next cycle.");
         }
     }
 

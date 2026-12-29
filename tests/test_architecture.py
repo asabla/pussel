@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import packages
 import release
 import semantics
 
@@ -98,8 +99,7 @@ class Architecture(unittest.TestCase):
                 self.assertEqual(row["unit"], "percentage points")
 
     def test_classified_inputs_have_one_group_and_a_licensed_portal_dataset(self):
-        with gzip.open(root / "Data/national.json.gz") as f:
-            release = json.load(f)
+        release = next(packages.read_panel(root / "Data/national.json.gz"))
         with gzip.open(root / "Data/semantics.json.gz") as f:
             metadata = json.load(f)
         records = {r["uri"]: r for r in release["records"]}
@@ -170,8 +170,15 @@ class Architecture(unittest.TestCase):
             (sandbox / "schema.graphql").write_bytes(
                 (root / "schema.graphql").read_bytes()
             )
-            with gzip.open(root / "Data/national.json.gz") as f:
-                release = json.load(f)
+            # Exercise every classification without copying millions of unrelated
+            # annual observations into the semantic compiler's sandbox.
+            panel = packages.read_panel(root / "Data/national.json.gz")
+            release = next(panel)
+            release["series"] = []
+            for row in panel:
+                del row["points"]
+                row.pop("locations", None)
+                release["series"].append(row)
             primary = next(
                 s for s in release["series"] if s["id"] == "TAB1010:Vind:EN0105A4"
             )
@@ -216,7 +223,14 @@ class Architecture(unittest.TestCase):
             with gzip.open(
                 sandbox / "Data/national.json.gz", "wt", compresslevel=1
             ) as f:
-                json.dump(release, f)
+                rows = release.pop("series")
+                f.write(json.dumps(release)[:-1] + ',"series":[')
+                for index, row in enumerate(rows):
+                    if index:
+                        f.write(",")
+                    f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+                f.write("]}")
+                del rows
             # Release the full panel before the compiler loads its own copy.
             del release
             subprocess.run(

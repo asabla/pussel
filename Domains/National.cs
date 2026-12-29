@@ -1,5 +1,3 @@
-using System.IO.Compression;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -31,6 +29,8 @@ public record PortalRecord(string Uri, string Kind, string Title, string[] Title
 public record AnnualSource(string Id, string Title, string Topic, string Publisher, string Provider,
     string? PortalUri, string Url, string Sha256, string? Updated, string Licence, string Method, string[] Notes)
 {
+    internal Dictionary<string, StatisticalSource> Publications { get; set; } = [];
+    internal Dictionary<int, StatisticalSource> Reports { get; } = [];
     public SourcePart[] Parts { get; init; } = [];
 
     public int SeriesCount
@@ -57,22 +57,89 @@ public record AnnualValue(int Year, double? Value, string? Flag, int? Samples)
 
 public record AxisValue(string Dimension, string Code, string Label);
 
-public record Indicator(AxisValue[] Axes, string Id, string SourceId, string Label, string Unit, AnnualValue[] Points)
+public sealed class Indicator
 {
-    [JsonIgnore]
-    public AnnualSource Source { get; internal set; } = null!;
+    internal IStatisticsStore Store
+    {
+        get;
+    }
+
+    internal int Ordinal
+    {
+        get;
+    }
+
+    internal string Owner
+    {
+        get;
+    }
+
+    internal string[] Publications
+    {
+        get;
+    }
+
+    private readonly int[] years;
+
+    public string Id
+    {
+        get;
+    }
+
+    public string SourceId => Source.Id;
+
+    public AnnualSource Source
+    {
+        get;
+    }
+
+    public string Label
+    {
+        get;
+    }
+
+    public string Unit
+    {
+        get;
+    }
 
     public DateOnly? Snapshot
     {
-        get; init;
+        get;
     }
 
-    public MappedSite[] Locations { get; init; } = [];
+    public AxisValue[] Axes => Store.Read(this).Axes;
+    public AnnualValue[] Points => Store.Read(this).Points;
+    public int FirstYear => years[0];
+    public int LastYear => years[^1];
+    public int ObservationCount => years.Length;
 
-    internal string Text { get; set; } = "";
-    public int FirstYear { get; } = Points.First(p => p.Value.HasValue).Year;
-    public int LastYear { get; } = Points.Last(p => p.Value.HasValue).Year;
-    public int ObservationCount { get; } = Points.Count(p => p.Value.HasValue);
+    internal bool HasYear(int year) => years.Contains(year);
+
+    internal string Text => string.Join(' ', Id, Label, Unit, Source.Title, Source.Topic, Source.Publisher, Source.Provider);
+
+    internal Indicator(SeriesSummary row, int ordinal, AnnualSource source, IStatisticsStore store)
+    {
+        Store = store;
+        Ordinal = ordinal;
+        Owner = row.Owner;
+        Publications = row.Publications;
+        years = row.Years;
+        Id = row.Id;
+        Label = row.Label;
+        Unit = row.Unit;
+        Snapshot = row.Snapshot;
+        Source = source;
+    }
+
+    internal void Attribute(AnnualValue[] points)
+    {
+        foreach (var point in points)
+        {
+            point.Attribution = point.Publication is { } id
+                ? Source.Publications[id] : Source.Reports.GetValueOrDefault(point.Year);
+        }
+    }
 }
 
 public record AnnualPanel(Indicator[] Columns, PanelRow[] Rows);
@@ -147,11 +214,11 @@ public sealed class NationalBudget
     }
 }
 
-/// <summary>One reviewed release per process. No network activity or mutable data in request paths.</summary>
+/// <summary>One reviewed release per process. Only the pinned database is consulted during requests.</summary>
 public sealed class National
 {
     private record Release(DateOnly Retrieved, string Source, string Sha256, int MissingDistributions,
-        int DistributionCount, int ServiceDistributionCount, PortalRecord[] Records, AnnualSource[] Sources, Indicator[] Series);
+        int DistributionCount, int ServiceDistributionCount, PortalRecord[] Records, AnnualSource[] Sources);
 
     public static readonly Lazy<National> Current = new(() => new National());
 
@@ -171,53 +238,67 @@ public sealed class National
     private readonly Indicator[] allIndicators;
     private readonly Facet[] indicatorPublishers;
 
-    private National()
+    private National() : this(PackageManifest.Read())
     {
-        var data = ReadRelease(out revision);
-        records = data.Records.ToDictionary(r => r.Uri);
-        allIndicators = data.Series;
-        indicators = data.Series.ToDictionary(s => s.Id);
+    }
 
+    private National(PackageManifest manifest) : this(manifest, new PostgresStatistics(manifest))
+    {
+    }
+
+    internal National(PackageManifest manifest, IStatisticsStore store)
+    {
+        Store = store;
+        revision = manifest.Revision;
+        using var header = store.Header();
+        var data = header.RootElement.GetProperty("release").Deserialize<Release>(JsonSerializerOptions.Web)!;
+        records = data.Records.ToDictionary(r => r.Uri);
+        var sources = data.Sources.ToDictionary(s => s.Id);
+        var groups = new Dictionary<string, List<Discovery.Item>>();
+        allIndicators = new Indicator[manifest.Catalogue.Series];
+        int ordinal = 0;
+        foreach (var row in store.Summaries())
+        {
+            var source = sources[row.SourceId];
+            source.SeriesCount++;
+            allIndicators[ordinal] = new Indicator(row, ordinal, source, store);
+            ordinal++;
+            if (row.Item is { } item)
+            {
+                if (!groups.TryGetValue(row.Field, out var group))
+                {
+                    group = [];
+                    groups.Add(row.Field, group);
+                }
+
+                group.Add(new(row.Id, row.Position, item.Values, item.Unit));
+            }
+        }
+
+        indicators = allIndicators.ToDictionary(s => s.Id);
         LinkSources(data);
         Coverage = DescribeCoverage(data);
-        indicatorPublishers = Facets(data.Series.Select(s => s.Source.Publisher));
+        indicatorPublishers = Facets(allIndicators.Select(s => s.Source.Publisher));
 
-        Discovery = new Discovery(revision, indicators, Coverage);
+        Discovery = new Discovery(manifest, header.RootElement.GetProperty("metadata"), groups, indicators, Coverage);
         foreach (var record in records.Values)
         {
             record.Subjects = Discovery.Subjects(record);
         }
     }
 
-    private static Release ReadRelease(out string revision)
+    internal IStatisticsStore Store
     {
-        using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Data", "national.json.gz"));
-        revision = Convert.ToHexStringLower(SHA256.HashData(file));
-        if (revision != "187c4b74f4ffd50d83e25039170df01267b75854f3a5fd05265c1e1aa3b00be8")
-        {
-            throw new InvalidDataException("Unreviewed national snapshot.");
-        }
-
-        file.Position = 0;
-        using var gzip = new GZipStream(file, CompressionMode.Decompress);
-        return JsonSerializer.Deserialize<Release>(gzip, JsonSerializerOptions.Web)!;
+        get;
     }
 
     private void LinkSources(Release data)
     {
-        var sources = data.Sources.ToDictionary(s => s.Id);
         var links = data.Sources.SelectMany(s => s.Parts.Select(p => p.PortalUri).Append(s.PortalUri)
             .OfType<string>().Distinct().Select(uri => (uri, s.Id)));
         foreach (var group in links.GroupBy(link => link.uri))
         {
             records[group.Key].SourceIds = group.Select(link => link.Id).ToArray();
-        }
-
-        foreach (var s in data.Series)
-        {
-            s.Source = sources[s.SourceId];
-            s.Source.SeriesCount++;
-            s.Text = string.Join(' ', s.Id, s.Label, s.Unit, s.Source.Title, s.Source.Topic, s.Source.Publisher, s.Source.Provider);
         }
     }
 
@@ -230,8 +311,8 @@ public sealed class National
             services.SelectMany(r => r.Endpoints).Distinct().Count(),
             data.Records.SelectMany(r => r.Distributions).Where(d => d.Service).SelectMany(d => d.AccessUrls).Distinct().Count(),
             data.Records.Count(r => r.Kind == "DATASET" && r.HasService), data.MissingDistributions,
-            data.Records.Count(r => r.SourceIds.Length > 0), indicators.Count, data.Series.Sum(s => s.ObservationCount),
-            Facets(data.Series.Select(s => s.Source.Topic)), data.Sources);
+            data.Records.Count(r => r.SourceIds.Length > 0), indicators.Count, allIndicators.Sum(s => s.ObservationCount),
+            Facets(allIndicators.Select(s => s.Source.Topic)), data.Sources);
     }
 
     private static Facet[] Facets(IEnumerable<string?> values) => values.OfType<string>()
@@ -298,11 +379,17 @@ public sealed class National
         var rows = unfiltered ? allIndicators : allIndicators.Where(indicator =>
             MatchesSource(indicator, f) &&
             terms.All(word => Like(indicator.Text, word)) &&
-            pairs.All(pair => indicator.Axes.Any(axis => axis.Dimension == pair.Dimension && axis.Code == pair.Code)) &&
-            (f.Year == null || indicator.Points.Any(point => point.Year == f.Year && point.Value.HasValue))).ToArray();
+            (f.Year == null || indicator.HasYear(f.Year.Value))).ToArray();
+
+        if (pairs.Length > 0 && rows.Length > 0)
+        {
+            var matching = Store.SelectAxes(pairs, rows);
+            rows = rows.Where(row => matching.Contains(row.Id)).ToArray();
+        }
 
         var page = Paging.Page(rows, first, after, "series|" + revision + JsonSerializer.Serialize(f),
             (r, c) => new IndicatorEdge(c, r), indexed: true);
+        Store.Prefetch(page.Edges.Select(edge => edge.Node));
         if (unfiltered)
         {
             return new(rows.Length, page.Edges, page.PageInfo, Coverage.Topics, indicatorPublishers);
@@ -331,7 +418,7 @@ public sealed class National
         (filter.SourceId == null || indicator.SourceId == filter.SourceId) &&
         (filter.PortalUri == null || indicator.Source.PortalUri == filter.PortalUri ||
             indicator.Source.Parts.Any(part => part.PortalUri == filter.PortalUri) ||
-            indicator.Points.Any(point => point.Attribution?.PortalUri == filter.PortalUri)) &&
+            indicator.Publications.Any(id => indicator.Source.Publications[id].PortalUri == filter.PortalUri)) &&
         Like(indicator.Source.Publisher, filter.Publisher);
 
     public AnnualPanel Compare(string[] ids, int from, int to)

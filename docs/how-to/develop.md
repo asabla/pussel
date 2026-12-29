@@ -8,12 +8,12 @@ mise install
 mise run dev
 ```
 
-This starts PostgreSQL on loopback port 55432, builds the project and starts both processes. For a manually installed .NET 10 SDK, use `docker compose up -d --wait db`, then run `dotnet run -- serve` and `dotnet run -- worker` in separate terminals. The API defaults to loopback port 3000. Use one launch method at a time.
+This starts PostgreSQL on loopback port 55432, builds the project, installs [data packages](data.md) and starts both processes. For a manually installed .NET 10 SDK, use `docker compose up -d --wait db`, then `dotnet run -- data sync`, then run `dotnet run -- serve` and `dotnet run -- worker` in separate terminals. The API defaults to loopback port 3000. Use one launch method at a time.
 
 | Command | Effect |
 | --- | --- |
-| `mise run test` | Tests the HTTP contract, import lifecycle, domain rules, private catalogue, quota and simulated provider. Uses temporary databases on the local Compose server. |
-| `python3 tests/audit.py` | Optional integration check with Python 3.10+ and the local server running. Compares 146,160 fields and expected gaps to the bundled releases. Live revisions can legitimately differ. |
+| `mise run test` | Tests the HTTP contract, import lifecycle, domain rules, private catalogue, quota and simulated provider. Installs all subjects in the configured development database. Uses temporary databases on the local Compose server for isolated tests. |
+| `python3 tests/audit.py` | Optional integration check with Python 3.10+ and the local server running. Compares 146,160 fields and expected gaps to the pinned releases. Live revisions can legitimately differ. |
 | `mise run package` | Tests and publishes the ready-to-run Compose folder in `dist/`. Requires a POSIX shell. |
 | `mise run status` | Reads local provider status. In Compose use `docker compose exec worker dotnet Pussel.dll status`. |
 | `dotnet run -- refresh` | Rechecks the 19 worker imports, including Kolada. Each source has a fixed request and deadline. |
@@ -29,7 +29,7 @@ Run `mise run package` from the repository root before submitting changes. GitHu
 | Task | Checks |
 | --- | --- |
 | `mise run readability` | Restores dependencies, checks Ruff formatting and lint rules across the repository, verifies both .NET projects with `dotnet format`, and builds them with warnings treated as errors. |
-| `mise run architecture` | Runs the Python tests for source projections, the domain vocabulary and the schema boundary. |
+| `mise run architecture` | Restores the verified compiler inputs to the ignored Data files and runs the Python tests for source projections, the domain vocabulary and the schema boundary. |
 | `mise run test` | Runs readability checks and the .NET tests with PostgreSQL. |
 
 Fix layout locally with `mise x ruff@0.14.10 -- ruff format .`, `dotnet format Pussel.csproj` and `dotnet format tests/Pussel.Tests.csproj`. Review the diff before committing.

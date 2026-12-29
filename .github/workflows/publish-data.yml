@@ -1,9 +1,11 @@
 name: Publish reviewed data
 on:
-  push:
-    branches: [main]
-    paths: [Data/packages.json]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft data release containing the reviewed manifest and compiler inputs
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,20 +18,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Reproduce the pinned migration snapshot
+      - name: Verify the reviewed draft before publishing
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          tag=$(jq -er .release Data/packages.json)
-          test "$tag" = data-2026-12-29.1
-          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
-          for file in national semantics; do
-            if ! test -f "Data/$file.json.gz"; then
-              curl -fsSL "https://raw.githubusercontent.com/asabla/pussel/07d93322499c97bd93163491086e07e74cc3b03da18d2591288d3b5b788e1721/Data/$file.json.gz" -o "Data/$file.json.gz"
-            fi
-          done
-          python3 tools/packages.py "$RUNNER_TEMP/assets" --release "$tag"
-          diff -u Data/packages.json "$RUNNER_TEMP/assets/packages.json"
-          gh release upload "$tag" "$RUNNER_TEMP/assets/"* Data/national.json.gz Data/semantics.json.gz --clobber
-          gh release edit "$tag" --draft=false --latest=false
+          [[ "$TAG" =~ ^data-[a-zA-Z0-9._-]+$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release download "$TAG" -p packages.json -p national.json.gz -p semantics.json.gz -D "$RUNNER_TEMP/draft"
+          cp "$RUNNER_TEMP/draft/"*.gz Data/
+          python3 tools/packages.py "$RUNNER_TEMP/assets" --release "$TAG"
+          diff -u "$RUNNER_TEMP/draft/packages.json" "$RUNNER_TEMP/assets/packages.json"
+          gh release upload "$TAG" "$RUNNER_TEMP/assets/"*.gz --clobber
+          gh release edit "$TAG" --draft=false --latest=false

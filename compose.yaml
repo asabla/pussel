@@ -15,24 +15,40 @@ services:
       interval: 2s
       timeout: 3s
       retries: 20
-  api:
+  data:
     build: .
-    command: ["serve"]
+    command: ["data", "sync"]
     environment: &environment
+      PUSSEL_SUBJECTS: ${PUSSEL_SUBJECTS:-all}
+      PUSSEL_DATA_DIR: /app/cache
+      PUSSEL_OFFLINE: ${PUSSEL_OFFLINE:-0}
+      PUSSEL_PACKAGE_URL: ${PUSSEL_PACKAGE_URL:-https://github.com/asabla/pussel/releases/download}
       PUSSEL_DB_HOST: db
       PUSSEL_DB_PASSWORD: ${PUSSEL_DB_PASSWORD:-pussel-local}
       ASPNETCORE_URLS: http://0.0.0.0:3000
+    volumes:
+      - packages:/app/cache
     depends_on:
       db:
         condition: service_healthy
+  api:
+    build: .
+    command: ["serve"]
+    environment: *environment
+    depends_on:
+      data:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:3000:3000"
   worker:
     build: .
     command: ["worker"]
     environment: *environment
+    volumes:
+      - packages:/app/cache
     depends_on:
-      db:
-        condition: service_healthy
+      data:
+        condition: service_completed_successfully
 volumes:
+  packages:
   database:

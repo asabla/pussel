@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **88 subjects**, **1,530,684 annual series** and **10,602,762 numeric observations** from 65 provider feeds. The searchable catalogue contains 27,085 records. Of those, 8,021 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-29.1) covers **88 subjects**, **1,530,684 annual series** and **10,602,762 numeric observations** from 65 provider feeds. The searchable catalogue contains 27,085 records. Of those, 8,021 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -12,7 +12,11 @@ Install Docker with Compose v2. From the repository root or an unpacked Compose 
 docker compose up --build
 ```
 
-The first build downloads images and, from source, .NET packages. Leave ports 3000 and 55432 free. Once [the health check](http://127.0.0.1:3000/health) returns `{"status":"ok"}`, open [Nitro](http://127.0.0.1:3000/graphql/), create a document and run this query.
+The first build downloads images and, from source, .NET packages. Compose installs the reviewed catalogue and all subjects in PostgreSQL before starting the API. The data download is about 82 MiB. Allow several minutes for indexing. To start with only the water data for this example, run `PUSSEL_SUBJECTS=water docker compose up --build`.
+
+GraphQL clients need only the API URL. See [selective installs, offline use and Parquet exports](docs/how-to/data.md) for other ways to work with the data.
+
+Leave ports 3000 and 55432 free. Once [the health check](http://127.0.0.1:3000/health) returns `{"status":"ok"}`, open [Nitro](http://127.0.0.1:3000/graphql/), create a document and run this query.
 
 ```graphql
 query WaterUse {

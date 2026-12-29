@@ -83,10 +83,9 @@ public sealed partial class Discovery
         foreach (var (key, id) in bindings.Named)
         {
             named.Add(key, typed[id]);
-            typed[id].Selector = "{named: " + key + "}";
+            typed[id].FormatSelector = _ => "{named: " + key + "}";
         }
 
-        var unique = new HashSet<string>();
         foreach (var area in Areas)
         {
             foreach (var (field, group) in area.Groups)
@@ -98,23 +97,17 @@ public sealed partial class Discovery
                 classified.Add(field, index);
 
                 var lookup = SelectionTerms(field, group);
+                string Format(Category[] values) => "{" + area.Subject.Field + ": {" + field + ": {" +
+                    string.Join(", ", values.Select(c => lookup[c])) + "}}}";
+                Func<Category[], string> format = Format;
                 foreach (var item in group.Items)
                 {
-                    if (item.Selector.Length == 0)
+                    if (item.FormatSelector == null && item.Categories.Length == 0)
                     {
-                        if (item.Categories.Length == 0)
-                        {
-                            throw new InvalidDataException("Missing named series.");
-                        }
-
-                        var terms = item.Categories.Select(c => lookup[c]);
-                        item.Selector = "{" + area.Subject.Field + ": {" + field + ": {" + string.Join(", ", terms) + "}}}";
+                        throw new InvalidDataException("Missing named series.");
                     }
 
-                    if (!unique.Add(item.Selector))
-                    {
-                        throw new InvalidDataException("Duplicate selection.");
-                    }
+                    item.FormatSelector ??= format;
                 }
             }
         }
@@ -239,10 +232,11 @@ public sealed partial class Discovery
         }
 
         var words = Words(search);
+        var patterns = Patterns(words);
         var title = string.Join(' ', words);
         var rows = SelectSeries(selection, words)
-            .Where(s => year == null || s.Data.Points.Any(p => p.Year == year && p.Value.HasValue))
-            .OrderByDescending(s => words.Count(w => MatchesWord(s.Search, w)))
+            .Where(s => year == null || s.Data.HasYear(year.Value))
+            .OrderByDescending(s => patterns.Count(bits => bits[s.Data.Ordinal]))
             .ThenByDescending(s => s.Path != null)
             // A new series can match every word through its aliases or source labels.
             .ThenByDescending(s => s.Path != null && title.Length > 0 && Normalize(s.Name).Trim() == title)

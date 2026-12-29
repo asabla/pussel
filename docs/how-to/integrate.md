@@ -33,14 +33,25 @@ Use a **new** directory for an online import. This downloads the complete DIGG e
 python3 tools/release.py ../new-inputs --output ../candidate.json.gz
 ```
 
-For an existing cache, add `--offline YYYY-MM-DD` with the original retrieval date. Review scope, labels, terms, units, quality flags and counts before replacing `Data/national.json.gz`. Update the SHA-256 pin in `Domains/National.cs` and the coverage assertions in the tests.
+For an existing cache, add `--offline YYYY-MM-DD` with the original retrieval date. Review scope, labels, terms, units, quality flags and counts before replacing `Data/national.json.gz`. Update coverage assertions in the tests. Keep both generated archives out of Git.
 
 ```sh
 python3 tests/check_sources.py ../new-inputs
 python3 tools/semantics.py
 ```
 
-Review the generated vocabulary and update the mapping pin in `Domains/Discovery.cs`. Update the contract checksum in `tests/Pilot.cs` only for an intentional schema change. Run `mise run package` to test and publish. The architecture tests verify that adding a new category or equivalent publication leaves the schema intact.
+Review the vocabulary, then generate the catalogue, per-subject archives and pin file. Choose a new immutable release tag and an empty output directory.
+
+```sh
+tag=data-YYYY-MM-DD.N
+python3 tools/packages.py "../cache/$tag" --release "$tag"
+cp "../cache/$tag/packages.json" Data/packages.json
+export PUSSEL_DATA_DIR="$(cd ../cache && pwd)"
+```
+
+Check the manifest diff for ownership, coverage and changed digests. The compiler assigns data to the concept owner and keeps equivalent evidence with the primary measure. It preserves the original public paths and stable series order. Update the contract checksum in `tests/Pilot.cs` only for an intentional schema change. Run `mise run package` to test and publish. The architecture tests verify that adding a new category or equivalent publication leaves the schema intact.
+
+After review, create a draft GitHub release with the new tag. Attach `packages.json`, `Data/national.json.gz` and `Data/semantics.json.gz`. The last two are compiler inputs for independent checks. Run **Publish reviewed data** on main with the draft tag to rebuild the archives and publish only on a byte-for-byte manifest match. For a change that also requires new compiler code or schema, build with the target checkout, upload the verified archives directly to the draft and publish the data before pushing its pin. Commit the manifest alongside the matching application files.
 
 Restart the API with the new release. Run the following checks against that process.
 
@@ -50,11 +61,11 @@ python3 tests/check_national_api.py http://127.0.0.1:3000/graphql
 python3 tests/check_discovery.py http://127.0.0.1:3000/graphql
 ```
 
-The discovery check searches each measure by name and by an alias under its canonical subject. It also reuses every returned selector in a comparison and reconciles the results against the bundled observations.
+The discovery check searches each measure by name and by an alias under its canonical subject. It also reuses every returned selector in a comparison and reconciles the results against the pinned observations.
 
 ## Export for analysis
 
-Run `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. This uses the bundled snapshot and requires no network connection.
+Use [Parquet or GeoParquet](data.md#export-parquet-without-a-running-api) for individual subjects. For the complete CSV export, run `python3 tools/restore.py` once, then `python3 tools/export.py ../Pussel-analysis.zip` from the source checkout. Cached compiler inputs are verified locally.
 
 Use `living-conditions.csv` for the long-running living conditions surveys. To reproduce [LivingConditionsHistory](../../examples/LivingConditionsHistory.graphql), filter `path` to `sweden.health.healthSurveyHistory` and choose the indicator `Smoke daily`, age `16+ years` and sex `All` in `categories`. Read `share_pct` with `margin_pp`. Multiply both `people_thousands` and `margin_thousands` by 1,000 for person counts. Join `sourceId` to `sources.csv` for wave dates.
 

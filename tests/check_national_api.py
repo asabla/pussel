@@ -2,11 +2,16 @@
 
 import gzip
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from packages import digest, read_panel
+
 root = Path(__file__).resolve().parents[1]
+
 url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000/graphql"
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -41,21 +46,37 @@ def pages(field, fields):
     print(field, count, flush=True)
 
 
-# Retain only the field lookup before loading the much larger observation panel.
-with gzip.open(root / "Data" / "semantics.json.gz") as f:
-    groups = {
+def field_lookup():
+    # Prefer the compact catalogue header when cached. The independent panel
+    # remains authoritative for every source record, axis and observation.
+    manifest = json.loads((root / "Data/packages.json").read_text())
+    cache = Path(os.getenv("PUSSEL_DATA_DIR", Path.home() / ".local/share/pussel"))
+    package = manifest["catalogue"]
+    path = cache / manifest["release"] / package["file"]
+    if path.exists():
+        assert digest(path) == package["sha256"]
+        with gzip.open(path) as stream:
+            metadata = json.loads(next(stream))["metadata"]
+    else:
+        with gzip.open(root / "Data/semantics.json.gz") as stream:
+            metadata = json.load(stream)
+    return {
         key: ("sweden." + topic["field"] + "." + group["field"], group["field"])
-        for topic in json.load(f)["topics"]
+        for topic in metadata["topics"]
         for group in topic["groups"]
         for key in group["inputs"]
     }
+
+
+groups = field_lookup()
 concepts = {
     m: c["key"]
     for c in json.loads((root / "Data" / "domain-model.json").read_text())
     for m in c["measures"]
 }
-with gzip.open(root / "Data" / "national.json.gz") as f:
-    data = json.load(f)
+panel = root / "Data" / "national.json.gz"
+rows = read_panel(panel)
+data = next(rows)
 
 linked = {}
 for source in data["sources"]:
@@ -65,7 +86,7 @@ for source in data["sources"]:
         for part in source.get("parts", []):
             linked.setdefault(part["portalUri"], {})[path] = concepts[field]
 uris = {s["id"]: s.get("portalUri") for s in data["sources"]}
-for row in data["series"]:
+for row in rows:
     for pub in {p.get("publication") for p in row["points"]} - {None}:
         path, field = groups[row["sourceId"]]
         linked[uris[pub]][path] = concepts[field]
@@ -87,13 +108,15 @@ for r in pages(
     for a, b in zip(r["distributions"], expected["distributions"]):
         assert all(a[k] == b[k] for k in a)
 assert not records and not linked
-series = {s["id"]: s for s in data["series"]}
+series = read_panel(panel)
+next(series)
 checked = 0
 for s in pages(
     "indicators",
     "id label unit source { id } axes { dimension code label } points { year value flag samples }",
 ):
-    expected = series.pop(s["id"])
+    expected = next(series)
+    assert s["id"] == expected["id"]
     assert s["source"]["id"] == expected["sourceId"]
     for k in ("label", "unit", "axes"):
         assert s[k] == expected[k]
@@ -101,5 +124,5 @@ for s in pages(
     for a, b in zip(s["points"], expected["points"]):
         assert all(a[k] == b.get(k) for k in a)
         checked += a["value"] is not None
-assert not series
+assert next(series, None) is None
 print("Verified", checked, "numeric values")

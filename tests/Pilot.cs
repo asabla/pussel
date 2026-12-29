@@ -35,6 +35,7 @@ public sealed partial class Pilot : IDisposable
     private readonly Clock clock = new();
     private readonly Fake fake = new();
     private readonly string name = "pilot_" + Guid.NewGuid().ToString("N");
+    private readonly string database;
     private readonly NpgsqlConnection admin;
     private readonly Store store;
     private readonly Imports imports;
@@ -56,7 +57,8 @@ public sealed partial class Pilot : IDisposable
         create.ExecuteNonQuery();
         config.Database = name;
         config.Pooling = false;
-        store = new Store(config.ToString(), clock);
+        database = config.ToString();
+        store = new Store(database, clock);
         store.Migrate();
         imports = new(store, new HttpClient(fake));
     }

@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    volumes:
+      - spatial:/var/lib/postgresql/data
+  spatial:
+    build: .
+    command: ["data", "spatial"]
+    environment:
+      PUSSEL_DB_HOST: db
+      PUSSEL_DB_PASSWORD: ${PUSSEL_DB_PASSWORD:-pussel-local}
+    depends_on:
+      data:
+        condition: service_completed_successfully
+  api:
+    depends_on:
+      spatial:
+        condition: service_completed_successfully
+volumes:
+  spatial:

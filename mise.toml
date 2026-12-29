@@ -11,12 +11,16 @@ run = "docker compose up -d --wait db"
 depends = ["restore"]
 run = "dotnet build --no-restore"
 
-[tasks.api]
+[tasks.data]
 depends = ["db", "build"]
+run = "dotnet run --no-build -- data sync"
+
+[tasks.api]
+depends = ["data"]
 run = "dotnet run --no-build -- serve"
 
 [tasks.worker]
-depends = ["db", "build"]
+depends = ["data"]
 run = "dotnet run --no-build -- worker"
 
 [tasks.dev]
@@ -24,7 +28,10 @@ depends = ["api", "worker"]
 
 [tasks.test]
 depends = ["db", "readability"]
-run = "dotnet test tests --no-restore --no-build"
+run = [
+  "dotnet run --no-build -- data install all",
+  "dotnet test tests --no-restore --no-build"
+]
 
 [tasks.bulk]
 depends = ["db", "build"]
@@ -38,6 +45,8 @@ run = "dotnet run --no-build -- status"
 # Both suites load the full release. Avoid competing for memory during timed GraphQL requests.
 wait_for = ["test"]
 run = [
+  "python3 tools/restore.py",
+  "PYTHONPATH=tools python3 tests/test_packages.py",
   "python3 tests/test_projection.py",
   "PYTHONPATH=tools python3 tests/test_land.py",
   "PYTHONPATH=tools python3 tests/test_counts.py",
@@ -74,7 +83,7 @@ depends = ["test", "architecture"]
 run = [
   "dotnet publish -c Release --no-restore -p:UseAppHost=false -o dist/publish",
   "cp Dockerfile.runtime dist/Dockerfile",
-  "cp compose.yaml README.md schema.graphql providers.example.json dist/",
+  "cp compose.yaml compose.spatial.yaml README.md schema.graphql providers.example.json dist/",
   "cp -R docs examples dist/"
 ]
 
