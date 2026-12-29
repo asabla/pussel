@@ -1,0 +1,25 @@
+# Pair the estimate and margin for the same question, respondents and month.
+query MayOpinions {
+  discover(search: "eurosympati", topic: "publicOpinion") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      mayOpinions(year: 2025) {
+        union { value unit source { publisher portalUri } }
+        euro { value }
+        nato { value }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { publicOpinion: { internationalViewsByAge: { question: "European Union", sex: "All", age: "All 18+", response: "In favour", statistic: "Share", month: "May" } } }
+        { publicOpinion: { internationalViewsByAge: { question: "European Union", sex: "All", age: "All 18+", response: "In favour", statistic: "Margin of error", month: "May" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

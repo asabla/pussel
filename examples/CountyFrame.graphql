@@ -1,0 +1,19 @@
+# The limits describe a rectangle around a simplified county boundary in 2014.
+query CountyFrame {
+  discover(search: "länsgränser", topic: "landUse") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      countyMapBounds {
+        classifications(dimension: "County") { edges { node { value } } }
+      }
+      countyFrame(year: 2014) {
+        west { value unit source { publisher portalUri } }
+        east { value }
+        south { value }
+        north { value }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Deliveries are measured by volume and changes in stocks by mass.
+query JanuaryEnergy {
+  discover(search: "lagerförändring", topic: "energy") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      dieselSupply(year: 2025) {
+        domestic { value unit source { publisher portalUri } }
+        stockChange { value unit }
+      }
+      januaryTransfers(year: 2025) {
+        imports { value unit }
+        exports { value unit }
+      }
+      supplierChanges(year: 2025) {
+        households { value unit }
+        other { value unit }
+      }
+    }
+  }
+}

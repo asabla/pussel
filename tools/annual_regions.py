@@ -1,0 +1,85 @@
+"""Regional projections use a fixed base year. Map limits use the source vintage."""
+
+import csv
+import json
+from collections import defaultdict
+from decimal import Decimal
+from itertools import product
+
+
+def county_vertices(geometry):
+    if geometry["type"] != "MultiPolygon" or not geometry["coordinates"]:
+        raise ValueError("Expected county polygons")
+    for polygon in geometry["coordinates"]:
+        if not polygon:
+            raise ValueError("Missing polygon exterior")
+        for ring in polygon:
+            if len(ring) < 4 or ring[0] != ring[-1]:
+                raise ValueError("Incomplete county boundary")
+            for longitude, latitude in ring:
+                if not (9 < longitude < 26 and 54 < latitude < 70):
+                    raise ValueError("Expected Swedish longitude and latitude")
+                yield longitude, latitude
+
+
+def county_bounds(raw, layout):
+    data = json.loads(raw)
+    if data["type"] != "FeatureCollection":
+        raise ValueError("Expected county feature collection")
+    remaining = set(layout["counties"])
+    for feature in data["features"]:
+        properties = feature["properties"]
+        name = properties["name"]
+        if name not in remaining or properties["updated_at"] != layout["updated"]:
+            raise ValueError("Unexpected county or map vintage")
+        remaining.remove(name)
+        longitudes, latitudes = zip(*county_vertices(feature["geometry"]), strict=True)
+        for direction, value in (
+            ("West", min(longitudes)),
+            ("East", max(longitudes)),
+            ("South", min(latitudes)),
+            ("North", max(latitudes)),
+        ):
+            axes = (("County", name, name), ("Limit", direction, direction))
+            yield axes, "degrees", int(layout["updated"][:4]), value, None
+    if remaining:
+        raise ValueError("Missing counties in boundary file")
+
+
+def population_totals(raw, layout):
+    # Each regional cell needs exactly one contribution from every municipality.
+    expected = set(layout["areas"])
+    contributors = defaultdict(set)
+    totals = defaultdict(Decimal)
+    rows = csv.DictReader(raw.decode("utf-8-sig").splitlines())
+    for row in rows:
+        key = row["År"], row["Åldersgrupp_klartext"], row["Kön_klartext"]
+        area = row["Kommunkod"]
+        if row["Aktualitet"] != layout["edition"] or area not in expected:
+            raise ValueError("Unexpected projection edition or area")
+        if area in contributors[key]:
+            raise ValueError("Duplicate population component")
+        contributors[key].add(area)
+        value = Decimal(row["Folkmängd"])
+        if not value.is_finite() or value < 0:
+            raise ValueError("Invalid projected population")
+        totals[key] += value
+
+    cells = set(product(layout["years"], layout["ages"], layout["sexes"]))
+    if totals.keys() != cells or any(
+        areas != expected for areas in contributors.values()
+    ):
+        raise ValueError("Incomplete population projection")
+    return totals
+
+
+def population_projection(raw, layout):
+    # The target year is a classification so future estimates never enter
+    # comparisons as observations made in that year.
+    for (year, age, sex), total in sorted(population_totals(raw, layout).items()):
+        axes = (
+            ("Target", year, year),
+            ("Age", age, age.replace("-", "–")),
+            ("Sex", sex, layout["sexes"][sex]),
+        )
+        yield axes, "persons", layout["baseYear"], float(total), None

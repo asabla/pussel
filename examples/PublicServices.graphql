@@ -1,0 +1,24 @@
+# These percentages describe different populations. Keep their denominators separate.
+query PublicServices {
+  discover(search: "resenärer", topic: "transport") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      transportOpinions(year: 2025) {
+        public { value unit source { publisher portalUri } }
+        passengers { value unit }
+      }
+    }
+    hospitalCare {
+      psychiatryWaitingTimes(year: 2025) {
+        children { value unit source { publisher portalUri } }
+        general { value unit }
+      }
+      cancerNursing(year: 2025) {
+        prostate { value unit }
+        breast { value unit }
+      }
+    }
+  }
+}

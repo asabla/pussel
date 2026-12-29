@@ -101,6 +101,20 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `demography.skaneOutlook` | `regionalPopulationOutlook` | Skåne residents aged 90+ by sex, 2025 baseline and 2035 projection, both at year 2025 |
+| `landUse.countyFrame` | `countyMapBounds` | Skåne limits in decimal degrees, map year 2014 |
+| `demography.januaryPopulation` | `monthlyPopulationChanges` | Births and deaths under the disclosure rules introduced in 2025 |
+| `publicOpinion.mayOpinions` | `internationalViewsByAge` | Support for EU membership, the euro and NATO membership in May |
+| `finance.greenDebt`, `governmentAccounts.decemberDebt` | `greenSecurities`, `monthlyCentralDebt` | Securities balances and gross debt in December |
+| `finance.monetaryGrowth`, `finance.mortgageTerms` | `monthlyMoneySupply`, `householdMortgageRates` | December growth rates and January interest rates |
+| `energy.supplierChanges`, `energy.januaryTransfers`, `energy.dieselSupply` | `electricitySwitches`, `crossBorderPower`, `monthlyFuelFlows` | January switches, gross electricity transfers and diesel flows |
+| `economy.januaryInflation`, `householdEconomy.januaryConsumption` | `harmonisedPrices`, `monthlyConsumptionIndex` | January inflation and consumption at current and constant prices |
+| `propertyMarket.januaryHouseSales`, `work.januaryPublicPay` | `monthlyHouseSales`, `monthlyPublicPay` | January house transactions and preliminary salaries |
+| `commerce.tradeWindows` | `goodsTradePeriods` | December exports and cumulative exports through December |
+| `transport.transportOpinions` | `transportSatisfaction` | Satisfaction by respondent population |
+| `elderCare.homeCareIntensity`, `socialWork.custodySupport` | `homeHelpHours`, `intensiveHomeHelp`, `childCustodyCases` | Approved hours and children involved in custody services |
+| `primaryCare.clinicRatings` | `clinicExperience` | Patient experience indices through 2024 |
+| `hospitalCare.psychiatryWaitingTimes`, `hospitalCare.cancerNursing` | `psychiatricAccess`, `cancerCoordination` | Timely first visits and contact nurse coverage |
 | `energy.januaryPower`, `energy.januaryContracts` | `monthlyGeneration`, `monthlyPowerUse`, `electricityContractMix` | Electricity generation, use and contract shares in January |
 | `energy.buildingConsumption` | `regionalBuildingEnergy` | Regional buildings in kWh per square metre |
 | `economy.januaryPrices`, `commerce.januaryTrade` | `monthlyConsumerPrices`, `monthlyGoodsTrade` | CPI and unadjusted trade in goods |
@@ -288,7 +302,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 6,770 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 7,018 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

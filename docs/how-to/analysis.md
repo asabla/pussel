@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many people aged 90 or older might live in Skåne in 2035? | [Compare a projection with its baseline](#compare-a-projection-with-its-baseline) |
+| How precise is a survey result? | [Read a survey estimate](#read-a-survey-estimate) |
+| What share of government securities is green? | [Choose a denominator](#calculate-the-green-share-of-securities) |
 | Did electric cars gain market share? | [Calculate the share of new electric cars](#calculate-the-share-of-new-electric-cars) |
 | How can I compare January across years? | [Choose a calendar month](#compare-monthly-observations) |
 | How much of the year did a station observe? | [Check sampled days](#check-weather-station-coverage) |
@@ -72,6 +75,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare a projection with its baseline
+
+1. Run [SkaneOutlook](../../examples/SkaneOutlook.graphql). The search term `befolkningsprognos` leads to the population projections concept.
+2. Keep the observation year at 2025. In `regionalPopulationOutlook`, choose `target` to change the forecast horizon. A target of 2025 selects the baseline.
+3. Add the women and men aged 90 or older for each target, then round the total. The baseline is 14,029 people. The projection for 2035 is about 23,189, an increase of roughly 65%.
+
+To frame the area on a map, run [CountyFrame](../../examples/CountyFrame.graphql). Use west and east for longitude, south and north for latitude. These limits come from a simplified 2014 map.
+
+## Read a survey estimate
+
+Run [MayOpinions](../../examples/MayOpinions.graphql). In May 2025, 64.4% of respondents aged 18 or older were in favour of EU membership, with a margin of 1.5 percentage points. That gives a range of 62.9% to 65.9%. When changing the age group or question, change it in both selections. The euro and NATO questions measure different opinions.
+
+[PublicServices](../../examples/PublicServices.graphql) shows why the population matters. In 2025, 59.3% of passengers and 53% of the general public were satisfied with public transport. The gap was 6.3 percentage points.
+
+## Calculate the green share of securities
+
+Run [GreenDebt](../../examples/GreenDebt.graphql). Divide the December 2025 nominal balance of green central government securities by the balance of all securities for the same issuer. Both use million SEK, so 20,000 divided by 1,159,222 gives about 1.73%. The broader gross debt figure answers a different question.
+
+Check the units before combining flows too. [JanuaryEnergy](../../examples/JanuaryEnergy.graphql) reports diesel deliveries in cubic metres and changes in stocks in tonnes. The two electricity transfers are both in GWh, so subtracting imports from exports gives net exports of 2,818 GWh in January 2025.
 
 ## Calculate the share of new electric cars
 

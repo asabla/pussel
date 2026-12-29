@@ -1,0 +1,20 @@
+# For a green share use the securities balance as denominator. Gross debt has a wider scope.
+query GreenDebt {
+  discover(search: "gröna", topic: "finance") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      greenDebt(year: 2025) {
+        green { value unit source { publisher portalUri } }
+        all { value unit }
+      }
+    }
+    governmentAccounts {
+      decemberDebt(year: 2025) {
+        total { value unit source { publisher portalUri } }
+        bills { value unit }
+      }
+    }
+  }
+}

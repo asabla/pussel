@@ -690,6 +690,35 @@ def medicine_cells(cache, key, raw):
             yield (kind, group), year, len(reports[kind, year, group])
 
 
+def boundary_cells(layout, raw):
+    for feature in json.loads(raw)["features"]:
+        county = feature["properties"]["name"]
+        year = int(feature["properties"]["updated_at"][:4])
+        points = [
+            point
+            for part in feature["geometry"]["coordinates"]
+            for ring in part
+            for point in ring
+        ]
+        for axis, low, high in ((0, "West", "East"), (1, "South", "North")):
+            ordered = sorted(point[axis] for point in points)
+            yield (county, low), year, ordered[0]
+            yield (county, high), year, ordered[-1]
+
+
+def projection_cells(layout, raw):
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")))
+    next(rows)
+    groups = defaultdict(list)
+    for _, _, year, _, age, _, sex, population, edition in rows:
+        assert edition == "Prognos 2026-2035"
+        groups[year, age, sex].append(Decimal(population))
+    assert len(groups) == 11 * 19 * 2
+    for cell, values in groups.items():
+        assert len(values) == 33
+        yield cell, 2025, float(sum(values))
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -703,6 +732,8 @@ def service_cells(plan, raw, source, cache, overrides):
         "HydroObs": discharge_cells,
         "OceanObs": ocean_cells,
         "SMHI": weather_cells,
+        "VGR": boundary_cells,
+        "RegionSkane": projection_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
         "SVA": examination_counts,

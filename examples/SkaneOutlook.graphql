@@ -1,0 +1,26 @@
+# The observation year is the base year. Target identifies the projected year.
+query SkaneOutlook {
+  discover(search: "befolkningsprognos", topic: "demography") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      skaneOutlook(year: 2025) {
+        womenBase { value unit source { publisher portalUri } }
+        womenProjected { value }
+        menBase { value }
+        menProjected { value }
+      }
+    }
+    compare(
+      fromYear: 2025
+      toYear: 2025
+      series: [
+        { demography: { regionalPopulationOutlook: { region: "Skåne", target: "2030", age: "90+", sex: "Women" } } }
+        { demography: { regionalPopulationOutlook: { region: "Skåne", target: "2035", age: "90+", sex: "Women" } } }
+      ]
+    ) {
+      rows { year readings { value unit } }
+    }
+  }
+}

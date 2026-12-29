@@ -18,6 +18,7 @@ import annual_ocean
 import annual_patents
 import annual_programmes
 import annual_public
+import annual_regions
 import annual_weather
 import groundwater
 
@@ -92,6 +93,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "RegionSkane",
     "HydroObs",
     "OceanObs",
     "SMHI",
@@ -110,6 +112,8 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "VGR": annual_regions.county_bounds,
+    "RegionSkane": annual_regions.population_projection,
     "HydroObs": annual_flow.discharge,
     "OceanObs": annual_ocean.observations,
     "SMHI": annual_weather.observations,

@@ -544,6 +544,22 @@ public sealed partial class Discovery
         BindGradeNineOutcomes();
         BindLanguageExits();
         BindFirstTimeVoters();
+        BindCountyFrame();
+        BindPopulationOutlook();
+        BindFuelSupply();
+        BindCreditTerms();
+        BindTreasury();
+        BindInternationalOpinions();
+        BindPriceMeasures();
+        BindHousePurchase();
+        BindTradePeriods();
+        BindHouseholdSpending();
+        BindPublicPay();
+        BindCareHours();
+        BindFamilyCounselling();
+        BindClinicExperience();
+        BindHospitalAccess();
+        BindPassengerExperience();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -3682,6 +3698,125 @@ public sealed partial class Discovery
     {
         Map("ElectionsFirstTimeVotersFacts.parliament", "elections.firstTimeVotersParliament", "%");
         Map("ElectionsFirstTimeVotersFacts.local", "elections.firstTimeVotersLocal", "%");
+    }
+
+    private void BindCountyFrame()
+    {
+        Map("LandUseCountyFrameFacts.west", "landUse.countyFrameWest", "degrees");
+        Map("LandUseCountyFrameFacts.east", "landUse.countyFrameEast", "degrees");
+        Map("LandUseCountyFrameFacts.south", "landUse.countyFrameSouth", "degrees");
+        Map("LandUseCountyFrameFacts.north", "landUse.countyFrameNorth", "degrees");
+    }
+
+    private void BindPopulationOutlook()
+    {
+        Map("DemographySkaneOutlookFacts.womenBase", "demography.skaneOutlookWomenBase", "persons");
+        Map("DemographySkaneOutlookFacts.womenProjected", "demography.skaneOutlookWomenProjected", "persons");
+        Map("DemographySkaneOutlookFacts.menBase", "demography.skaneOutlookMenBase", "persons");
+        Map("DemographySkaneOutlookFacts.menProjected", "demography.skaneOutlookMenProjected", "persons");
+
+        Map("DemographyJanuaryPopulationFacts.births", "demography.januaryPopulationBirths", "persons");
+        Map("DemographyJanuaryPopulationFacts.deaths", "demography.januaryPopulationDeaths", "persons");
+    }
+
+    private void BindFuelSupply()
+    {
+        Map("EnergySupplierChangesFacts.households", "energy.supplierChangesHouseholds", "switches");
+        Map("EnergySupplierChangesFacts.other", "energy.supplierChangesOther", "switches");
+
+        Map("EnergyJanuaryTransfersFacts.imports", "energy.januaryTransfersImports", "GWh");
+        Map("EnergyJanuaryTransfersFacts.exports", "energy.januaryTransfersExports", "GWh");
+
+        Map("EnergyDieselSupplyFacts.domestic", "energy.dieselSupplyDomestic", "m³");
+        Map("EnergyDieselSupplyFacts.stockChange", "energy.dieselSupplyStockChange", "tonnes");
+    }
+
+    private void BindCreditTerms()
+    {
+        Map("FinanceMonetaryGrowthFacts.narrow", "finance.monetaryGrowthNarrow", "%");
+        Map("FinanceMonetaryGrowthFacts.broad", "finance.monetaryGrowthBroad", "%");
+
+        Map("FinanceMortgageTermsFacts.variable", "finance.mortgageTermsVariable", "%");
+        Map("FinanceMortgageTermsFacts.longTerm", "finance.mortgageTermsLongTerm", "%");
+
+        Map("FinanceGreenDebtFacts.green", "finance.greenDebtGreen", "million SEK");
+        Map("FinanceGreenDebtFacts.all", "finance.greenDebtAll", "million SEK");
+    }
+
+    private void BindTreasury()
+    {
+        Map("GovernmentAccountsDecemberDebtFacts.total", "governmentAccounts.decemberDebtTotal", "million SEK");
+        Map("GovernmentAccountsDecemberDebtFacts.bills", "governmentAccounts.decemberDebtBills", "million SEK");
+    }
+
+    private void BindInternationalOpinions()
+    {
+        Map("PublicOpinionMayOpinionsFacts.union", "publicOpinion.mayOpinionsUnion", "%");
+        Map("PublicOpinionMayOpinionsFacts.euro", "publicOpinion.mayOpinionsEuro", "%");
+        Map("PublicOpinionMayOpinionsFacts.nato", "publicOpinion.mayOpinionsNato", "%");
+    }
+
+    private void BindPriceMeasures()
+    {
+        Map("EconomyJanuaryInflationFacts.actual", "economy.januaryInflationActual", "%");
+        Map("EconomyJanuaryInflationFacts.constant", "economy.januaryInflationConstant", "%");
+    }
+
+    private void BindHousePurchase()
+    {
+        Map("PropertyMarketJanuaryHouseSalesFacts.purchases", "propertyMarket.januaryHouseSalesPurchases", "houses");
+        Map("PropertyMarketJanuaryHouseSalesFacts.price", "propertyMarket.januaryHouseSalesPrice", "thousand SEK");
+    }
+
+    private void BindTradePeriods()
+    {
+        Map("CommerceTradeWindowsFacts.month", "commerce.tradeWindowsMonth", "billion SEK");
+        Map("CommerceTradeWindowsFacts.yearToDate", "commerce.tradeWindowsYearToDate", "billion SEK");
+    }
+
+    private void BindHouseholdSpending()
+    {
+        Map("HouseholdEconomyJanuaryConsumptionFacts.current", "householdEconomy.januaryConsumptionCurrent", "index (2021=100)");
+        Map("HouseholdEconomyJanuaryConsumptionFacts.constant", "householdEconomy.januaryConsumptionConstant", "index (2021=100)");
+    }
+
+    private void BindPublicPay()
+    {
+        Map("WorkJanuaryPublicPayFacts.municipalities", "work.januaryPublicPayMunicipalities", "SEK/month");
+        Map("WorkJanuaryPublicPayFacts.regions", "work.januaryPublicPayRegions", "SEK/month");
+    }
+
+    private void BindCareHours()
+    {
+        Map("ElderCareHomeCareIntensityFacts.hours", "elderCare.homeCareIntensityHours", "hours per recipient per month");
+        Map("ElderCareHomeCareIntensityFacts.intensive", "elderCare.homeCareIntensityIntensive", "%");
+    }
+
+    private void BindFamilyCounselling()
+    {
+        Map("SocialWorkCustodySupportFacts.talks", "socialWork.custodySupportTalks", "children per 10000 residents aged 0–17");
+        Map("SocialWorkCustodySupportFacts.investigations", "socialWork.custodySupportInvestigations", "children per 10000 residents aged 0–17");
+    }
+
+    private void BindClinicExperience()
+    {
+        Map("PrimaryCareClinicRatingsFacts.overall", "primaryCare.clinicRatingsOverall", "index");
+        Map("PrimaryCareClinicRatingsFacts.continuity", "primaryCare.clinicRatingsContinuity", "index");
+    }
+
+    private void BindHospitalAccess()
+    {
+        Map("HospitalCarePsychiatryWaitingTimesFacts.children", "hospitalCare.psychiatryWaitingTimesChildren", "%");
+        Map("HospitalCarePsychiatryWaitingTimesFacts.general", "hospitalCare.psychiatryWaitingTimesGeneral", "%");
+
+        Map("HospitalCareCancerNursingFacts.prostate", "hospitalCare.cancerNursingProstate", "%");
+        Map("HospitalCareCancerNursingFacts.breast", "hospitalCare.cancerNursingBreast", "%");
+    }
+
+    private void BindPassengerExperience()
+    {
+        Map("TransportTransportOpinionsFacts.public", "transport.transportOpinionsPublic", "%");
+        Map("TransportTransportOpinionsFacts.passengers", "transport.transportOpinionsPassengers", "%");
     }
 
     private void BindEcosystems()

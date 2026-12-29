@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 220 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 248 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,010 | 745,429 | 5,013,589 |
-| Kolada, national indicators | 3,990 | 7,324 | 94,012 |
+| SCB PxWeb v2 | 1,106 | 786,570 | 5,578,085 |
+| Kolada, national indicators | 4,140 | 7,581 | 96,660 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -52,9 +52,30 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
 | SMHI HydroObs, daily discharge | 31 | 93 | 6,516 |
 | SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
-| **Total** | **6,926** | **1,197,076** | **7,964,599** |
+| Region Skåne, population outlook | 1 | 418 | 418 |
+| Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
+| **Total** | **7,174** | **1,238,976** | **8,532,245** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 6,926 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 6,770 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,174 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,018 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Regional projections, opinion, markets and services
+
+These 248 portal datasets add 116 measures, 41,900 series and 567,646 numeric values across 58 concepts in 28 subjects. The year ranges describe available observation years. The projection uses a separate target year.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| Statistics Sweden, surveys and economic statistics | 96 | 41,141 | 564,496 | 1970–2025 | CC0 |
+| Kolada, national indicators | 150 | 257 | 2,648 | 1998–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Region Skåne, population outlook | 1 | 418 | 418 | 2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Västra Götalandsregionen, county map limits | 1 | 84 | 84 | 2014 | CC0 |
+
+**Population.** Pussel adapts [Skånes befolkningsprognos](https://oppnadata.skane.se/store/34/resource/36) from Region Skåne under CC BY 4.0. It sums all 33 municipalities for each of 19 age groups and both sexes separately, retaining the precision of the published components. The 2025 baseline and each annual projection for 2026–2035 share the base year 2025. The projection represents one scenario.
+
+**Map coverage.** The [county boundary layer](https://vgregion.entryscape.net/store/7/resource/131) published through Västra Götalandsregionen supplies simplified polygons for all 21 counties. The four limits include islands and refer to 16 September 2014. They can frame a map. A rectangle can contain land in other counties and cannot determine county membership.
+
+**Surveys and economic series.** Statistics Sweden publishes the opinion surveys and hosts tables from Sveriges Riksbank, the National Debt Office, the Swedish Energy Agency and the National Mediation Office. Match the survey question, population, response and month before comparing years. Margins of error are in percentage points. Monthly municipal and regional pay uses preliminary values before retroactive adjustments. The revised series contains extensive zero entries whose meaning could not be verified.
+
+**Public services.** Pussel selects national rows from [Kolada](https://www.kolada.se/) and translates the categories under CC BY 4.0. Hospital access, home help and passenger satisfaction use different populations. See the source notes for reporting periods, exclusions and changes in definitions.
 
 ## Monthly markets, weather, education and health
 
