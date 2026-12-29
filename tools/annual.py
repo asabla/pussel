@@ -219,6 +219,57 @@ def unit_for(key, dimensions, cats, plan):
     return published_unit(dimensions, cats)
 
 
+# County ordinals in student finance are local to the table. Verify names
+# alongside the codes before applying the shared county classification.
+COUNTIES = {
+    "01": ("Stockholm", "Stockholms län"),
+    "03": ("Uppsala", "Uppsala län"),
+    "04": ("Södermanland", "Södermanlands län"),
+    "05": ("Östergötland", "Östergötlands län"),
+    "06": ("Jönköping", "Jönköpings län"),
+    "07": ("Kronoberg", "Kronobergs län"),
+    "08": ("Kalmar", "Kalmar län"),
+    "09": ("Gotland", "Gotlands län"),
+    "10": ("Blekinge", "Blekinge län"),
+    "12": ("Skåne", "Skåne län"),
+    "13": ("Halland", "Hallands län"),
+    "14": ("Västra Götaland", "Västra Götalands län"),
+    "17": ("Värmland", "Värmlands län"),
+    "18": ("Örebro", "Örebro län"),
+    "19": ("Västmanland", "Västmanlands län"),
+    "20": ("Dalarna", "Dalarnas län"),
+    "21": ("Gävleborg", "Gävleborgs län"),
+    "22": ("Västernorrland", "Västernorrlands län"),
+    "23": ("Jämtland", "Jämtlands län"),
+    "24": ("Västerbotten", "Västerbottens län"),
+    "25": ("Norrbotten", "Norrbottens län"),
+}
+
+
+def validate_counties(key, plan, codes, cats):
+    axis = plan["countyAxis"]
+    expected = {}
+    for ordinal, (code, (name, official)) in enumerate(COUNTIES.items(), start=3):
+        if axis == "Folkbokföring län" and plan["provider"] == "CSN":
+            expected[str(ordinal)] = f"{code} {official}"
+        elif axis == "Region" and plan["provider"] == "FOHM":
+            expected[code] = f"{code} {official}"
+        elif axis == "Län" and plan["provider"] == "FOHM":
+            expected[code] = name
+        else:
+            raise ValueError(key + " unknown county classification")
+    selected = plan.get("slice", {}).get(axis)
+    require(
+        selected == list(expected)
+        and set(selected) <= set(codes[axis])
+        and all(
+            " ".join(cats[axis]["label"][code].split()) == name
+            for code, name in expected.items()
+        ),
+        key + " unexpected county selection or label",
+    )
+
+
 def validate_scope(key, plan, codes, cats):
     if metric := plan.get("metric"):
         labels = cats[metric["axis"]]["label"]
@@ -240,6 +291,9 @@ def validate_scope(key, plan, codes, cats):
             key + " requires the national maternity care total",
         )
 
+    if plan.get("countyAxis"):
+        validate_counties(key, plan, codes, cats)
+
     if plan.get("settlementGroups"):
         # The three national settlement classes exclude both counties and the country total.
         require(
@@ -253,7 +307,7 @@ def validate_scope(key, plan, codes, cats):
             },
             key + " unexpected settlement classification",
         )
-    elif "Region" in codes:
+    elif "Region" in codes and plan.get("countyAxis") != "Region":
         national = plan.get("nationalCode", "00")
         require(
             codes["Region"] == [national]
@@ -381,9 +435,11 @@ def time_columns(key, plan, axis, codes, categories):
         columns = defaultdict(list)
         seen = set()
         for offset, code in enumerate(codes):
-            match = re.fullmatch(
-                r"([0-9]{4}) halvår ([12])", categories[axis]["label"][code]
-            )
+            label = categories[axis]["label"][code]
+            # One RG grant wave has an accented a in the published half-year label.
+            if key == "CSN-SURGSVA01a" and label == "2021 hálvår 2":
+                label = "2021 halvår 2"
+            match = re.fullmatch(r"([0-9]{4}) halvår ([12])", label)
             require(match and 1749 <= int(match[1]) <= 2100, key + " invalid half year")
             require(match[0] not in seen, key + " duplicate half year")
             seen.add(match[0])
@@ -472,7 +528,7 @@ def jsonstat(key, plan, raw, source):
 
     # Fixed national dimensions are implicit. Settlement groups identify distinct series.
     implicit = {"freq", "geo"}
-    if not plan.get("settlementGroups"):
+    if not plan.get("settlementGroups") and plan.get("countyAxis") != "Region":
         implicit.add("Region")
     for combo in product(*codes.values()):
         dims = dict(zip(codes, combo))
@@ -749,12 +805,9 @@ def verify_layout(key, plan, source, records):
             )
             continue
         entry = records[part["portalUri"]]
+        verify_attribution(key, plan, source, entry)
         require(
             entry["kind"] == "DATASET"
-            and entry["publisher"] == plan["publisher"]
-            and any(
-                "publicdomain/zero/1.0/" in licence for licence in entry["licences"]
-            )
             and any(
                 part["url"] in d["accessUrls"] + d["downloads"]
                 for d in entry["distributions"]
@@ -924,6 +977,8 @@ def build(cache, plans, records, retrieved):
                     "yearAxis",
                     "metric",
                     "surveyMethod",
+                    "countyAxis",
+                    "settlementGroups",
                     "period",
                     "statisticUnits",
                     "debt",

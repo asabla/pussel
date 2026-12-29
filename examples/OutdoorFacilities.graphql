@@ -1,0 +1,25 @@
+query OutdoorFacilities {
+  discover(topic: "culture", search: "badplatser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    culture {
+      recreationLocations {
+        series(filters: [{ dimension: "Area", value: "Skövde" }, { dimension: "Feature", value: "Outdoor gyms" }]) {
+          edges { node {
+            locations(first: 4) {
+              totalCount
+              snapshot
+              edges { node { name latitude longitude } }
+            }
+          } }
+        }
+      }
+    }
+    compare(fromYear: 2026, toYear: 2026, series: [
+      { culture: { recreationLocations: { area: "Skövde", feature: "Bathing sites" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

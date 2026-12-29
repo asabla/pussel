@@ -94,6 +94,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "Landskrona",
     "Helsingborg",
     "OpenKnowledge",
     "RegionSkane",
@@ -161,6 +162,7 @@ def project(key, plan, raw, source, cache=None):
         reader = {
             "Skatteverket": annual_public.assessments,
             "Varberg": annual_local.supplier_activity,
+            "Landskrona": annual_local.supplier_reports,
             "KB": annual_libraries.activity,
             "Digg": annual_programmes.procurement,
             "Transportstyrelsen": annual_activity.airport_traffic,

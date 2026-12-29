@@ -737,6 +737,28 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeat(year: Int!): EnergyFourthQuarterHeatFacts
+  """Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergy(year: Int!): EnergyFourthQuarterEnergyFacts
+  """Electric boilers. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatElectricBoilers: StatisticalSeries!
+  """Heat pumps. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatHeatPumps: StatisticalSeries!
+  """Waste heat. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatWasteHeat: StatisticalSeries!
+  """Natural gas. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyGas: StatisticalSeries!
+  """Coke. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyCoke: StatisticalSeries!
+  """Coal. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyCoal: StatisticalSeries!
+  """Fuel and electricity inputs by production purpose and plant type. Use the unit of each fuel or energy source. Compare the same quarter across years."""
+  heatAndPowerInputs: Measure!
+  """Fuel use in mining and manufacturing. Units vary by fuel. Keep tonnes, volumes and oil equivalents separate. Compare the same quarter across years."""
+  industrialFuelQuantity: Measure!
+  """Energy content of fuels used in industry and utilities in terajoules. Industry groups and subtotals overlap. Compare the same quarter across years."""
+  industrialFuelEnergy: Measure!
   """Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
   decemberVehicleGas(year: Int!): EnergyDecemberVehicleGasFacts
   """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
@@ -1021,6 +1043,16 @@ type SwedishEnergy {
 }
 
 type SwedishClimate {
+  """Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissions(year: Int!): ClimateHouseholdAirEmissionsFacts
+  """Fine particles. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsFineParticles: StatisticalSeries!
+  """Fossil carbon dioxide. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsFossil: StatisticalSeries!
+  """Greenhouse gases. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsGreenhouse: StatisticalSeries!
+  """Environmental accounts by industry and substance. These follow resident economic activity. Keep gases, particles and greenhouse gas equivalents separate. Compare the same quarter across years."""
+  quarterlyAirEmissions: Measure!
   """Frequency of attitudes and personal action. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
   climateResponsesBySettlement: Measure!
   """Annual percentage change in production emissions for the selected quarter. Select the same calendar quarter across years."""
@@ -1331,6 +1363,28 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPrices(year: Int!): EconomyDecemberProducerPricesFacts
+  """Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivity(year: Int!): EconomyFourthQuarterProductivityFacts
+  """Export prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesExports: StatisticalSeries!
+  """Import prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesImports: StatisticalSeries!
+  """Producer prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesProducer: StatisticalSeries!
+  """Service producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityServices: StatisticalSeries!
+  """Goods producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityGoods: StatisticalSeries!
+  """Business sector. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityTotal: StatisticalSeries!
+  """Price changes in percent from the previous month or the same month of the previous year. Compare the same month across years."""
+  producerPriceGrowth: Measure!
+  """Gross fixed capital formation by asset type at current prices in million SEK. Compare the same quarter across years."""
+  adjustedInvestment: Measure!
+  """Seasonally adjusted productivity index with 2025 equal to 100 and percentage change from the previous quarter. Compare the same quarter across years."""
+  businessProductivity: Measure!
   """Percentage change in consumer prices from December of the previous year."""
   decemberInflation(year: Int!): EconomyDecemberInflationFacts
   """December real GDP indicator. Monthly growth is seasonally adjusted and annual growth is calendar adjusted."""
@@ -1496,6 +1550,64 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  fourthQuarterPremiums(year: Int!): FinanceFourthQuarterPremiumsFacts
+  """International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPosition(year: Int!): FinanceYearEndPositionFacts
+  """Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccount(year: Int!): FinanceFourthQuarterCurrentAccountFacts
+  """Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSaving(year: Int!): FinanceYearEndFundSavingFacts
+  """Non-life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  fourthQuarterPremiumsNonLife: StatisticalSeries!
+  """Life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  fourthQuarterPremiumsLife: StatisticalSeries!
+  """External liabilities. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionLiabilities: StatisticalSeries!
+  """External assets. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionAssets: StatisticalSeries!
+  """Net position. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionNet: StatisticalSeries!
+  """Balance. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountBalance: StatisticalSeries!
+  """Imports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountImports: StatisticalSeries!
+  """Exports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountExports: StatisticalSeries!
+  """Closing holdings. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingHoldings: StatisticalSeries!
+  """Net saving. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingNet: StatisticalSeries!
+  """Redemptions. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingRedemptions: StatisticalSeries!
+  """Purchases. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingPurchases: StatisticalSeries!
+  """Selected outstanding liabilities in million SEK at the end of the quarter. Compare the same quarter across years."""
+  insuranceLiabilities: Measure!
+  """Selected direct insurance receipts and payments in million SEK by company type. Compare the same quarter across years."""
+  insurancePayments: Measure!
+  """Shares of invested capital in percent and total invested capital in million SEK at selected large insurers. Compare the same quarter across years."""
+  insurerAllocation: Measure!
+  """External assets, liabilities and net positions by currency in billion SEK. Compare the same quarter across years."""
+  positionCurrencies: Measure!
+  """Debt in billion SEK by sector and instrument. Numbered subtotals overlap with their components. Compare the same quarter across years."""
+  externalInterestDebt: Measure!
+  """Revisions of previously published international investment positions in billion SEK. Compare the same quarter across years."""
+  positionRevisions: Measure!
+  """Holdings in million SEK by valuation, issuer sector and maturity. Compare the same quarter across years."""
+  foreignSecurityHoldings: Measure!
+  """Net portfolio investment flows by currency of denomination and instrument in billion SEK. Compare the same quarter across years."""
+  portfolioCurrencies: Measure!
+  """Seasonally adjusted current and capital account flows in billion SEK. Compare the same quarter across years."""
+  adjustedExternalFlows: Measure!
+  """Revisions to published flows in billion SEK. These are changes to previous estimates. Compare the same quarter across years."""
+  accountRevisions: Measure!
+  """Transactions on the financial account in billion SEK by investment direction. Compare the same quarter across years."""
+  financialTransactions: Measure!
+  """Exports, imports and balances in billion SEK by partner group and current account item. Compare the same quarter across years."""
+  currentAccountPartners: Measure!
+  """Purchases, redemptions, net savings and end balances in million SEK by fund type and investor sector. Never sum balances over time. Compare the same quarter across years."""
+  fundSavings: Measure!
   """Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
   decemberLending(year: Int!): FinanceDecemberLendingFacts
   """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
@@ -2166,6 +2278,20 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffing(year: Int!): WorkSpringStaffingFacts
+  """No change. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingStable: StatisticalSeries!
+  """Decrease above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingDecrease: StatisticalSeries!
+  """Increase above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingIncrease: StatisticalSeries!
+  """Monthly sickness absence share in percent and changes in percentage points. Compare the same month across years."""
+  monthlyAbsenceSignal: Measure!
+  """Workplaces by expected change in staff numbers. Size weighting changes the interpretation of a share. Some reporting groups overlap. Compare the same quarter across years."""
+  staffingPlans: Measure!
+  """Employees aged 15 to 74 in thousands or percent by contract, union affiliation and sex. Use the corresponding margin for each estimate. Compare the same quarter across years."""
+  quarterlyUnionAffiliation: Measure!
   """Employer sick pay period across all sectors and sexes during December."""
   decemberAbsence(year: Int!): WorkDecemberAbsenceFacts
   """Monthly payroll totals across all sectors in December, in thousand SEK."""
@@ -3666,6 +3792,66 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAid(year: Int!): StudentFinanceCountyStudyAidFacts
+  """Västerbotten. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidVasterbotten: StatisticalSeries!
+  """Skåne. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidSkane: StatisticalSeries!
+  """Stockholm. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidStockholm: StatisticalSeries!
+  """Study entry grants. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicStudyEntryByCounty: Measure!
+  """Study entry grants. Recipients or payments in million SEK by county of registration. Years are calendar years."""
+  annualStudyEntryByCounty: Measure!
+  """Study entry grants. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearStudyEntryByCounty: Measure!
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidLevelByCounty: Measure!
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. Years are calendar years."""
+  annualDomesticAidLevelByCounty: Measure!
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidLevelByCounty: Measure!
+  """Domestic student aid by form of support. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidFormByCounty: Measure!
+  """Domestic student aid by form of support. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidFormByCounty: Measure!
+  """Domestic student aid by school type. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidSchoolByCounty: Measure!
+  """Domestic student aid by school type. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidSchoolByCounty: Measure!
+  """School study aid by age. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantAgeByCounty: Measure!
+  """School study aid by age. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantAgeByCounty: Measure!
+  """School study aid by school type. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantTypeByCounty: Measure!
+  """School study aid by school type. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantTypeByCounty: Measure!
+  """School study aid by grant. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantsByCounty: Measure!
+  """School study aid by grant. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantsByCounty: Measure!
+  """Career transition aid by education level. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionLevelByCounty: Measure!
+  """Career transition aid by education level. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionLevelByCounty: Measure!
+  """Career transition aid by annual income. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionIncomeByCounty: Measure!
+  """Career transition aid by annual income. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionIncomeByCounty: Measure!
+  """Career transition grants and loans. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionAidByCounty: Measure!
+  """Career transition grants and loans. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionAidByCounty: Measure!
+  """Travel and housing grants for national schools serving pupils with disabilities. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicAccessibleSchoolGrantByCounty: Measure!
+  """Travel and housing grants for national schools serving pupils with disabilities. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearAccessibleSchoolGrantByCounty: Measure!
+  """Apprenticeship allowance. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicApprenticeAllowanceByCounty: Measure!
+  """Apprenticeship allowance. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearApprenticeAllowanceByCounty: Measure!
   """Student support participation from July to December across education levels."""
   autumnParticipation(year: Int!): StudentFinanceAutumnParticipationFacts
   """Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
@@ -4207,6 +4393,18 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Electric boilers. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatElectricBoilers: Reading!
+  """Heat pumps. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatHeatPumps: Reading!
+  """Waste heat. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  fourthQuarterHeatWasteHeat: Reading!
+  """Natural gas. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyGas: Reading!
+  """Coke. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyCoke: Reading!
+  """Coal. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  fourthQuarterEnergyCoal: Reading!
   """Liquefied biogas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
   decemberVehicleGasLiquefiedBiogas: Reading!
   """Liquefied vehicle gas. Vehicle gas delivered in December. Compressed gas uses thousands of normal cubic metres and liquefied gas uses thousands of kilograms."""
@@ -4330,6 +4528,12 @@ type SwedishEnergyYear {
 }
 
 type SwedishClimateYear {
+  """Fine particles. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsFineParticles: Reading!
+  """Fossil carbon dioxide. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsFossil: Reading!
+  """Greenhouse gases. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  householdAirEmissionsGreenhouse: Reading!
   """Industrial emissions in tonnes of CO₂ equivalent per resident."""
   industryCarbonPerResident: Reading!
   """Transport emissions in tonnes of CO₂ equivalent per resident."""
@@ -4464,6 +4668,18 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Export prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesExports: Reading!
+  """Import prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesImports: Reading!
+  """Producer prices. Percentage change from the previous December in producer, import and export prices."""
+  decemberProducerPricesProducer: Reading!
+  """Service producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityServices: Reading!
+  """Goods producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityGoods: Reading!
+  """Business sector. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  fourthQuarterProductivityTotal: Reading!
   """Fixed rate inflation excluding energy. Percentage change in consumer prices from December of the previous year."""
   decemberInflationExcludingEnergy: Reading!
   """Inflation at fixed interest rates. Percentage change in consumer prices from December of the previous year."""
@@ -4529,6 +4745,30 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Non-life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  fourthQuarterPremiumsNonLife: Reading!
+  """Life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  fourthQuarterPremiumsLife: Reading!
+  """External liabilities. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionLiabilities: Reading!
+  """External assets. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionAssets: Reading!
+  """Net position. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  yearEndPositionNet: Reading!
+  """Balance. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountBalance: Reading!
+  """Imports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountImports: Reading!
+  """Exports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  fourthQuarterCurrentAccountExports: Reading!
+  """Closing holdings. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingHoldings: Reading!
+  """Net saving. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingNet: Reading!
+  """Redemptions. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingRedemptions: Reading!
+  """Purchases. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  yearEndFundSavingPurchases: Reading!
   """Loans to non-financial corporations. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
   decemberLendingCompanies: Reading!
   """Loans to households. Outstanding loans of monetary financial institutions across fixation periods in December in million SEK."""
@@ -4773,6 +5013,12 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """No change. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingStable: Reading!
+  """Decrease above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingDecrease: Reading!
+  """Increase above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  springStaffingIncrease: Reading!
   """Compensated days. Employer sick pay period across all sectors and sexes during December."""
   decemberAbsenceDays: Reading!
   """Absence in percent. Employer sick pay period across all sectors and sexes during December."""
@@ -5323,6 +5569,12 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Västerbotten. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidVasterbotten: Reading!
+  """Skåne. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidSkane: Reading!
+  """Stockholm. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  countyStudyAidStockholm: Reading!
   """Students receiving support in the second half. Student support participation from July to December across education levels."""
   autumnParticipationSupportShare: Reading!
   """Students in the second half. Student support participation from July to December across education levels."""
@@ -5655,6 +5907,104 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Purchases. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  YEAR_END_FUND_SAVING_PURCHASES
+  """Redemptions. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  YEAR_END_FUND_SAVING_REDEMPTIONS
+  """Net saving. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  YEAR_END_FUND_SAVING_NET
+  """Closing holdings. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  YEAR_END_FUND_SAVING_HOLDINGS
+  """Exports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  FOURTH_QUARTER_CURRENT_ACCOUNT_EXPORTS
+  """Imports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  FOURTH_QUARTER_CURRENT_ACCOUNT_IMPORTS
+  """Balance. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  FOURTH_QUARTER_CURRENT_ACCOUNT_BALANCE
+  """Net position. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  YEAR_END_POSITION_NET
+  """External assets. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  YEAR_END_POSITION_ASSETS
+  """External liabilities. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  YEAR_END_POSITION_LIABILITIES
+  """Life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  FOURTH_QUARTER_PREMIUMS_LIFE
+  """Non-life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  FOURTH_QUARTER_PREMIUMS_NON_LIFE
+  """Business sector. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  FOURTH_QUARTER_PRODUCTIVITY_TOTAL
+  """Goods producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  FOURTH_QUARTER_PRODUCTIVITY_GOODS
+  """Service producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  FOURTH_QUARTER_PRODUCTIVITY_SERVICES
+  """Producer prices. Percentage change from the previous December in producer, import and export prices."""
+  DECEMBER_PRODUCER_PRICES_PRODUCER
+  """Import prices. Percentage change from the previous December in producer, import and export prices."""
+  DECEMBER_PRODUCER_PRICES_IMPORTS
+  """Export prices. Percentage change from the previous December in producer, import and export prices."""
+  DECEMBER_PRODUCER_PRICES_EXPORTS
+  """Coal. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  FOURTH_QUARTER_ENERGY_COAL
+  """Coke. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  FOURTH_QUARTER_ENERGY_COKE
+  """Natural gas. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  FOURTH_QUARTER_ENERGY_GAS
+  """Waste heat. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  FOURTH_QUARTER_HEAT_WASTE_HEAT
+  """Heat pumps. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  FOURTH_QUARTER_HEAT_HEAT_PUMPS
+  """Electric boilers. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  FOURTH_QUARTER_HEAT_ELECTRIC_BOILERS
+  """Greenhouse gases. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  HOUSEHOLD_AIR_EMISSIONS_GREENHOUSE
+  """Fossil carbon dioxide. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  HOUSEHOLD_AIR_EMISSIONS_FOSSIL
+  """Fine particles. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  HOUSEHOLD_AIR_EMISSIONS_FINE_PARTICLES
+  """Increase above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  SPRING_STAFFING_INCREASE
+  """Decrease above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  SPRING_STAFFING_DECREASE
+  """No change. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  SPRING_STAFFING_STABLE
+  """Will vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  MAY_TURNOUT_PLANS_YES
+  """May vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  MAY_TURNOUT_PLANS_MAYBE
+  """Will not vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  MAY_TURNOUT_PLANS_NO
+  """Stockholm. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  COUNTY_STUDY_AID_STOCKHOLM
+  """Skåne. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  COUNTY_STUDY_AID_SKANE
+  """Västerbotten. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  COUNTY_STUDY_AID_VASTERBOTTEN
+  """Stockholm. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  COUNTY_BORROWERS_STOCKHOLM
+  """Skåne. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  COUNTY_BORROWERS_SKANE
+  """Västerbotten. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  COUNTY_BORROWERS_VASTERBOTTEN
+  """Stockholm. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  SCHOOL_STRESS_BY_AREA_STOCKHOLM
+  """Skåne. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  SCHOOL_STRESS_BY_AREA_SKANE
+  """Västerbotten. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  SCHOOL_STRESS_BY_AREA_VASTERBOTTEN
+  """Stockholm. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  CHILD_GREEN_SPACE_STOCKHOLM
+  """Skåne. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  CHILD_GREEN_SPACE_SKANE
+  """Västerbotten. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  CHILD_GREEN_SPACE_VASTERBOTTEN
+  """Net ledger amount. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  LANDSKRONA_INVOICES_AMOUNT
+  """Ledger lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  LANDSKRONA_INVOICES_LINES
+  """Negative lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  LANDSKRONA_INVOICES_NEGATIVE
+  """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  LANDSKRONA_INVOICES_OUTSIDE
   """Shortage and rising demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
   NATIONAL_OUTLOOK_RISING
   """Shortage and stable demand. National occupations in February 2026 with a labour shortage, by expected change in demand over five years."""
@@ -9623,6 +9973,12 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Fuel and electricity inputs by production purpose and plant type. Use the unit of each fuel or energy source. Compare the same quarter across years."""
+  heatAndPowerInputs: HeatAndPowerInputsChoices
+  """Fuel use in mining and manufacturing. Units vary by fuel. Keep tonnes, volumes and oil equivalents separate. Compare the same quarter across years."""
+  industrialFuelQuantity: IndustrialFuelQuantityChoices
+  """Energy content of fuels used in industry and utilities in terajoules. Industry groups and subtotals overlap. Compare the same quarter across years."""
+  industrialFuelEnergy: IndustrialFuelEnergyChoices
   """Compressed gas in thousands of normal cubic metres and liquefied gas in thousands of kilograms. Use one physical form and calendar month."""
   monthlyVehicleGas: MonthlyVehicleGasChoices
   """Monthly kilowatt hours in two local service areas in Umeå. Only months with every day reported are included."""
@@ -10430,6 +10786,8 @@ input NetEmissionsFilter {
 }
 
 input SwedishClimateSelection {
+  """Environmental accounts by industry and substance. These follow resident economic activity. Keep gases, particles and greenhouse gas equivalents separate. Compare the same quarter across years."""
+  quarterlyAirEmissions: QuarterlyAirEmissionsChoices
   """Frequency of attitudes and personal action. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
   climateResponsesBySettlement: ClimateResponsesBySettlementChoices
   """Annual percentage change in production emissions for the selected quarter. Select the same calendar quarter across years."""
@@ -11329,6 +11687,12 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Price changes in percent from the previous month or the same month of the previous year. Compare the same month across years."""
+  producerPriceGrowth: ProducerPriceGrowthChoices
+  """Gross fixed capital formation by asset type at current prices in million SEK. Compare the same quarter across years."""
+  adjustedInvestment: AdjustedInvestmentChoices
+  """Seasonally adjusted productivity index with 2025 equal to 100 and percentage change from the previous quarter. Compare the same quarter across years."""
+  businessProductivity: BusinessProductivityChoices
   """Weights per thousand, contributions in percentage points, changes in percent and index levels. Historical values are partly modelled. Analytical groups differ from the goods and services split."""
   priceContributions: PriceContributionsChoices
   """Index levels, index starts and annual links. Modelled historical series use the 2018 consumption classification. Select the same calendar month across years."""
@@ -11680,6 +12044,32 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Selected outstanding liabilities in million SEK at the end of the quarter. Compare the same quarter across years."""
+  insuranceLiabilities: InsuranceLiabilitiesChoices
+  """Selected direct insurance receipts and payments in million SEK by company type. Compare the same quarter across years."""
+  insurancePayments: InsurancePaymentsChoices
+  """Shares of invested capital in percent and total invested capital in million SEK at selected large insurers. Compare the same quarter across years."""
+  insurerAllocation: InsurerAllocationChoices
+  """External assets, liabilities and net positions by currency in billion SEK. Compare the same quarter across years."""
+  positionCurrencies: PositionCurrenciesChoices
+  """Debt in billion SEK by sector and instrument. Numbered subtotals overlap with their components. Compare the same quarter across years."""
+  externalInterestDebt: ExternalInterestDebtChoices
+  """Revisions of previously published international investment positions in billion SEK. Compare the same quarter across years."""
+  positionRevisions: PositionRevisionsChoices
+  """Holdings in million SEK by valuation, issuer sector and maturity. Compare the same quarter across years."""
+  foreignSecurityHoldings: ForeignSecurityHoldingsChoices
+  """Net portfolio investment flows by currency of denomination and instrument in billion SEK. Compare the same quarter across years."""
+  portfolioCurrencies: PortfolioCurrenciesChoices
+  """Seasonally adjusted current and capital account flows in billion SEK. Compare the same quarter across years."""
+  adjustedExternalFlows: AdjustedExternalFlowsChoices
+  """Revisions to published flows in billion SEK. These are changes to previous estimates. Compare the same quarter across years."""
+  accountRevisions: AccountRevisionsChoices
+  """Transactions on the financial account in billion SEK by investment direction. Compare the same quarter across years."""
+  financialTransactions: FinancialTransactionsChoices
+  """Exports, imports and balances in billion SEK by partner group and current account item. Compare the same quarter across years."""
+  currentAccountPartners: CurrentAccountPartnersChoices
+  """Purchases, redemptions, net savings and end balances in million SEK by fund type and investor sector. Never sum balances over time. Compare the same quarter across years."""
+  fundSavings: FundSavingsChoices
   """Issued amounts in million SEK by issuer and currency. All currencies include domestic and foreign amounts. Select the same calendar month across years."""
   securityMaturities: SecurityMaturitiesChoices
   """Assets and liabilities in million SEK. The aggregate includes the central bank. Select the same calendar month across years."""
@@ -13654,6 +14044,12 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Monthly sickness absence share in percent and changes in percentage points. Compare the same month across years."""
+  monthlyAbsenceSignal: MonthlyAbsenceSignalChoices
+  """Workplaces by expected change in staff numbers. Size weighting changes the interpretation of a share. Some reporting groups overlap. Compare the same quarter across years."""
+  staffingPlans: StaffingPlansChoices
+  """Employees aged 15 to 74 in thousands or percent by contract, union affiliation and sex. Use the corresponding margin for each estimate. Compare the same quarter across years."""
+  quarterlyUnionAffiliation: QuarterlyUnionAffiliationChoices
   """Employer sick pay period by sector and sex. Changes in shares use percentage points. Other changes are annual percentages. Margins are published for the business sector. Compare the same month."""
   sickPayByIndustry: SickPayByIndustryChoices
   """Absence shares, compensated days and ongoing spells. Changes in shares use percentage points. Other annual changes use percent. Select the same calendar month across years."""
@@ -15212,6 +15608,58 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Study entry grants. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicStudyEntryByCounty: AcademicStudyEntryByCountyChoices
+  """Study entry grants. Recipients or payments in million SEK by county of registration. Years are calendar years."""
+  annualStudyEntryByCounty: AnnualStudyEntryByCountyChoices
+  """Study entry grants. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearStudyEntryByCounty: HalfYearStudyEntryByCountyChoices
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidLevelByCounty: AcademicDomesticAidLevelByCountyChoices
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. Years are calendar years."""
+  annualDomesticAidLevelByCounty: AnnualDomesticAidLevelByCountyChoices
+  """Domestic student aid by education level. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidLevelByCounty: HalfYearDomesticAidLevelByCountyChoices
+  """Domestic student aid by form of support. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidFormByCounty: AcademicDomesticAidFormByCountyChoices
+  """Domestic student aid by form of support. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidFormByCounty: HalfYearDomesticAidFormByCountyChoices
+  """Domestic student aid by school type. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicDomesticAidSchoolByCounty: AcademicDomesticAidSchoolByCountyChoices
+  """Domestic student aid by school type. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearDomesticAidSchoolByCounty: HalfYearDomesticAidSchoolByCountyChoices
+  """School study aid by age. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantAgeByCounty: AcademicSchoolGrantAgeByCountyChoices
+  """School study aid by age. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantAgeByCounty: HalfYearSchoolGrantAgeByCountyChoices
+  """School study aid by school type. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantTypeByCounty: AcademicSchoolGrantTypeByCountyChoices
+  """School study aid by school type. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantTypeByCounty: HalfYearSchoolGrantTypeByCountyChoices
+  """School study aid by grant. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicSchoolGrantsByCounty: AcademicSchoolGrantsByCountyChoices
+  """School study aid by grant. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearSchoolGrantsByCounty: HalfYearSchoolGrantsByCountyChoices
+  """Career transition aid by education level. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionLevelByCounty: AcademicTransitionLevelByCountyChoices
+  """Career transition aid by education level. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionLevelByCounty: HalfYearTransitionLevelByCountyChoices
+  """Career transition aid by annual income. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionIncomeByCounty: AcademicTransitionIncomeByCountyChoices
+  """Career transition aid by annual income. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionIncomeByCounty: HalfYearTransitionIncomeByCountyChoices
+  """Career transition grants and loans. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicTransitionAidByCounty: AcademicTransitionAidByCountyChoices
+  """Career transition grants and loans. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearTransitionAidByCounty: HalfYearTransitionAidByCountyChoices
+  """Travel and housing grants for national schools serving pupils with disabilities. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicAccessibleSchoolGrantByCounty: AcademicAccessibleSchoolGrantByCountyChoices
+  """Travel and housing grants for national schools serving pupils with disabilities. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearAccessibleSchoolGrantByCounty: HalfYearAccessibleSchoolGrantByCountyChoices
+  """Apprenticeship allowance. Recipients or payments in million SEK by county of registration. Years identify the end of each school year."""
+  academicApprenticeAllowanceByCounty: AcademicApprenticeAllowanceByCountyChoices
+  """Apprenticeship allowance. Recipients or payments in million SEK by county of registration. H1 covers January to June and H2 covers July to December. People may appear in both halves."""
+  halfYearApprenticeAllowanceByCounty: HalfYearApprenticeAllowanceByCountyChoices
   """Second-half student support participation by level and birthplace. H2 covers July to December. A student can receive several types of support."""
   aidByBackground: AidByBackgroundChoices
   """Second-half student support participation by university subject. H2 covers July to December. A student can receive several types of support."""
@@ -23819,6 +24267,18 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoices(year: Int!): PublicAdministrationLandskronaInvoicesFacts
+  """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesOutside: StatisticalSeries!
+  """Negative lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesNegative: StatisticalSeries!
+  """Ledger lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesLines: StatisticalSeries!
+  """Net ledger amount. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesAmount: StatisticalSeries!
+  """Ledger lines and signed amounts in SEK by report year. Negative entries reduce the net amount. Entries dated outside the report year are included and counted separately."""
+  supplierReports: Measure!
   """Foreign-born share of employees divided by the corresponding resident share at ages 18 to 64. One means equal representation."""
   workforceRepresentation: Measure!
   """Ledger lines, negative lines and distinct accounting vouchers within each month in Varberg. A voucher can span multiple lines. Missing months have no observation."""
@@ -24004,6 +24464,14 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesOutside: Reading!
+  """Negative lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesNegative: Reading!
+  """Ledger lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesLines: Reading!
+  """Net ledger amount. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  landskronaInvoicesAmount: Reading!
   """Published average open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
   dataOpennessAverage: Reading!
   """Swedish open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
@@ -24073,6 +24541,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Ledger lines and signed amounts in SEK by report year. Negative entries reduce the net amount. Entries dated outside the report year are included and counted separately."""
+  supplierReports: SupplierReportsChoices
   """Foreign-born share of employees divided by the corresponding resident share at ages 18 to 64. One means equal representation."""
   workforceRepresentation: WorkforceRepresentationChoices
   """Ledger lines, negative lines and distinct accounting vouchers within each month in Varberg. A voucher can span multiple lines. Missing months have no observation."""
@@ -27282,6 +27752,22 @@ input SwedishImmunisationSelection {
 }
 
 type SwedishStudentDebt {
+  """People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowers(year: Int!): StudentDebtCountyBorrowersFacts
+  """Västerbotten. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersVasterbotten: StatisticalSeries!
+  """Skåne. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersSkane: StatisticalSeries!
+  """Stockholm. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersStockholm: StatisticalSeries!
+  """People with outstanding recovery claims and outstanding balances in million SEK on 1 January by county of registration."""
+  recoveryDebtByCounty: Measure!
+  """Borrowers and opening balances on 1 January by loan scheme and county of registration. Amounts in million SEK. A person can hold multiple loans."""
+  olderBalancesByCounty: Measure!
+  """Borrowers and opening balances for annuity loans issued from 2022 by county of registration. Amounts in million SEK on 1 January."""
+  newAnnuitiesByCounty: Measure!
+  """Borrowers and debt in million SEK on 1 January across loan schemes by county of registration and repayment obligation."""
+  openingDebtByCounty: Measure!
   """Outstanding claims for student aid paid without entitlement on 1 January."""
   recoveryDebt(year: Int!): RecoveryDebtFacts
   """Annual amounts assessed on 1 January in million SEK. Cash receipts can differ."""
@@ -27369,6 +27855,12 @@ type SwedishStudentDebt {
 }
 
 type SwedishStudentDebtYear {
+  """Västerbotten. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersVasterbotten: Reading!
+  """Skåne. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersSkane: Reading!
+  """Stockholm. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  countyBorrowersStockholm: Reading!
   """Outstanding balance in million SEK."""
   recoveryBalance: Reading!
   """People with recovery debt."""
@@ -27406,6 +27898,14 @@ type SwedishStudentDebtYear {
 }
 
 input SwedishStudentDebtSelection {
+  """People with outstanding recovery claims and outstanding balances in million SEK on 1 January by county of registration."""
+  recoveryDebtByCounty: RecoveryDebtByCountyChoices
+  """Borrowers and opening balances on 1 January by loan scheme and county of registration. Amounts in million SEK. A person can hold multiple loans."""
+  olderBalancesByCounty: OlderBalancesByCountyChoices
+  """Borrowers and opening balances for annuity loans issued from 2022 by county of registration. Amounts in million SEK on 1 January."""
+  newAnnuitiesByCounty: NewAnnuitiesByCountyChoices
+  """Borrowers and debt in million SEK on 1 January across loan schemes by county of registration and repayment obligation."""
+  openingDebtByCounty: OpeningDebtByCountyChoices
   """People and opening balances for aid paid without entitlement. Excludes fully restructured debts."""
   outstandingRecovery: OutstandingRecoveryChoices
   """Borrowers and annual amounts assessed on 1 January. Bands are in SEK and assessed amounts in million SEK. Payments received are measured separately."""
@@ -29359,6 +29859,24 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlans(year: Int!): PublicOpinionMayTurnoutPlansFacts
+  """Will not vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansNo: StatisticalSeries!
+  """May vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansMaybe: StatisticalSeries!
+  """Will vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansYes: StatisticalSeries!
+  """Plans to participate by previous parliamentary election vote. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  turnoutPlans: Measure!
+  """Intended vote by intention reported in the previous survey. Survey estimates in percent and margins in percentage points. The response base is a count. Compare the same month across years."""
+  intentionChange: Measure!
+  """Intended vote by reported choice in the previous parliamentary election. Survey estimates in percent and margins in percentage points. The response base is a count. Compare the same month across years."""
+  intentionByVote: Measure!
+  """Intended vote by preferred party. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  intentionByPreference: Measure!
+  """Second choice by preferred party. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  secondPartyChoice: Measure!
   """Published uncertainty in percentage points for overall views of the local area. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   placeSatisfactionMargins: Measure!
   """Published uncertainty in percentage points for trust in people and politicians. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -29562,6 +30080,12 @@ type SwedishPublicOpinion {
 }
 
 type SwedishPublicOpinionYear {
+  """Will not vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansNo: Reading!
+  """May vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansMaybe: Reading!
+  """Will vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  mayTurnoutPlansYes: Reading!
   """NATO membership support in May. May survey shares in favour among people aged 18 or older. Each question is separate."""
   mayOpinionsNato: Reading!
   """Euro support in May. May survey shares in favour among people aged 18 or older. Each question is separate."""
@@ -29621,6 +30145,16 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Plans to participate by previous parliamentary election vote. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  turnoutPlans: TurnoutPlansChoices
+  """Intended vote by intention reported in the previous survey. Survey estimates in percent and margins in percentage points. The response base is a count. Compare the same month across years."""
+  intentionChange: IntentionChangeChoices
+  """Intended vote by reported choice in the previous parliamentary election. Survey estimates in percent and margins in percentage points. The response base is a count. Compare the same month across years."""
+  intentionByVote: IntentionByVoteChoices
+  """Intended vote by preferred party. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  intentionByPreference: IntentionByPreferenceChoices
+  """Second choice by preferred party. Survey estimates in percent and margins in percentage points. Compare the same month across years."""
+  secondPartyChoice: SecondPartyChoiceChoices
   """Published uncertainty in percentage points for overall views of the local area. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   placeSatisfactionMargins: PlaceSatisfactionMarginsChoices
   """Published uncertainty in percentage points for trust in people and politicians. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -32813,6 +33347,64 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpace(year: Int!): EnvironmentalHealthChildGreenSpaceFacts
+  """Västerbotten. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceVasterbotten: StatisticalSeries!
+  """Skåne. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceSkane: StatisticalSeries!
+  """Stockholm. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceStockholm: StatisticalSeries!
+  """Regular use of wood or other solid fuel at home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  solidFuelAtHomeByCounty: Measure!
+  """Daily maternal nicotine use or tobacco smoke exposure during pregnancy. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  prenatalNicotineByCounty: Measure!
+  """Neighbours burning wood within 200 metres of the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  nearbyWoodBurningByCounty: Measure!
+  """Windows facing traffic and quiet sides of the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childWindowsByCounty: Measure!
+  """Weekly difficulty opening windows due to odours during some or all of the year. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childVentilationByCounty: Measure!
+  """More than one hour a day spent travelling to and from activities. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childTravelTimeByCounty: Measure!
+  """At least one sunburn in the past twelve months. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSunburnByCounty: Measure!
+  """Protective clothing or sunscreen at least weekly. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSunProtectionByCounty: Measure!
+  """Usual travel mode to and from school or other activities. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSchoolTravelByCounty: Measure!
+  """Reported allergic rhinitis. The publisher leaves the precise case definition open. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childRhinitisByCounty: Measure!
+  """Presence of furry pets at home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childPetsByCounty: Measure!
+  """Reported problems several times a week over the past three months. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childOdoursByCounty: Measure!
+  """Noise measures taken at the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childNoiseProtectionByCounty: Measure!
+  """Difficulty controlling temperature or frequent heat or cold. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHomeTemperatureByCounty: Measure!
+  """Reported signs of moisture or mould. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHomeDampByCounty: Measure!
+  """Occasional or near daily headphone use. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHeadphonesByCounty: Measure!
+  """Park, green space or nature within walking distance. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childGreenAccessByCounty: Measure!
+  """Good or very good health. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childGeneralHealthByCounty: Measure!
+  """Child eats fish at least monthly. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childFishByCounty: Measure!
+  """Children reporting concern about climate change. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childClimateConcernByCounty: Measure!
+  """Reported doctor diagnosis of asthma. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAsthmaByCounty: Measure!
+  """Reported symptoms by allergen. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAllergiesByCounty: Measure!
+  """Air quality rated acceptable, fairly good or very good. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAirQualityByCounty: Measure!
+  """Influence of chemicals on purchases by product type. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  chemicalPurchasesByCounty: Measure!
+  """Caregiver smokes daily inside or outside the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  caregiverSmokingByCounty: Measure!
   """Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
   summerHeatByArea(year: Int!): EnvironmentalHealthSummerHeatByAreaFacts
   """Share of adults reporting a green space within walking distance by settlement group."""
@@ -33364,6 +33956,12 @@ type SwedishEnvironmentalHealth {
 }
 
 type SwedishEnvironmentalHealthYear {
+  """Västerbotten. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceVasterbotten: Reading!
+  """Skåne. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceSkane: Reading!
+  """Stockholm. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  childGreenSpaceStockholm: Reading!
   """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
   summerHeatByAreaSmallerTownsAndRural: Reading!
   """Larger cities and surroundings. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
@@ -33461,6 +34059,56 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Regular use of wood or other solid fuel at home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  solidFuelAtHomeByCounty: SolidFuelAtHomeByCountyChoices
+  """Daily maternal nicotine use or tobacco smoke exposure during pregnancy. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  prenatalNicotineByCounty: PrenatalNicotineByCountyChoices
+  """Neighbours burning wood within 200 metres of the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  nearbyWoodBurningByCounty: NearbyWoodBurningByCountyChoices
+  """Windows facing traffic and quiet sides of the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childWindowsByCounty: ChildWindowsByCountyChoices
+  """Weekly difficulty opening windows due to odours during some or all of the year. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childVentilationByCounty: ChildVentilationByCountyChoices
+  """More than one hour a day spent travelling to and from activities. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childTravelTimeByCounty: ChildTravelTimeByCountyChoices
+  """At least one sunburn in the past twelve months. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSunburnByCounty: ChildSunburnByCountyChoices
+  """Protective clothing or sunscreen at least weekly. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSunProtectionByCounty: ChildSunProtectionByCountyChoices
+  """Usual travel mode to and from school or other activities. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childSchoolTravelByCounty: ChildSchoolTravelByCountyChoices
+  """Reported allergic rhinitis. The publisher leaves the precise case definition open. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childRhinitisByCounty: ChildRhinitisByCountyChoices
+  """Presence of furry pets at home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childPetsByCounty: ChildPetsByCountyChoices
+  """Reported problems several times a week over the past three months. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childOdoursByCounty: ChildOdoursByCountyChoices
+  """Noise measures taken at the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childNoiseProtectionByCounty: ChildNoiseProtectionByCountyChoices
+  """Difficulty controlling temperature or frequent heat or cold. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHomeTemperatureByCounty: ChildHomeTemperatureByCountyChoices
+  """Reported signs of moisture or mould. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHomeDampByCounty: ChildHomeDampByCountyChoices
+  """Occasional or near daily headphone use. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childHeadphonesByCounty: ChildHeadphonesByCountyChoices
+  """Park, green space or nature within walking distance. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childGreenAccessByCounty: ChildGreenAccessByCountyChoices
+  """Good or very good health. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childGeneralHealthByCounty: ChildGeneralHealthByCountyChoices
+  """Child eats fish at least monthly. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childFishByCounty: ChildFishByCountyChoices
+  """Children reporting concern about climate change. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childClimateConcernByCounty: ChildClimateConcernByCountyChoices
+  """Reported doctor diagnosis of asthma. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAsthmaByCounty: ChildAsthmaByCountyChoices
+  """Reported symptoms by allergen. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAllergiesByCounty: ChildAllergiesByCountyChoices
+  """Air quality rated acceptable, fairly good or very good. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  childAirQualityByCounty: ChildAirQualityByCountyChoices
+  """Influence of chemicals on purchases by product type. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  chemicalPurchasesByCounty: ChemicalPurchasesByCountyChoices
+  """Caregiver smokes daily inside or outside the home. Child environmental health survey by county. Compare the same statistic across survey waves."""
+  caregiverSmokingByCounty: CaregiverSmokingByCountyChoices
   """Housing register information for survey respondents under Swedish crowding standard 2. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
   surveyCrowdingBySettlement: SurveyCrowdingBySettlementChoices
   """Deliberate choice of foods grown without chemical pesticides. Adults aged 18 to 84 by settlement group. Select one survey response and statistic."""
@@ -34658,6 +35306,76 @@ type OccupationalHealthSurvey {
 }
 
 type SwedishSchoolLife {
+  """Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByArea(year: Int!): SchoolLifeSchoolStressByAreaFacts
+  """Västerbotten. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaVasterbotten: StatisticalSeries!
+  """Skåne. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaSkane: StatisticalSeries!
+  """Stockholm. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaStockholm: StatisticalSeries!
+  """Current weight loss efforts and perceived need for weight change. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weightIntentionsByCounty: Measure!
+  """Usual number of weekend days with breakfast. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weekendBreakfastByCounty: Measure!
+  """Usual number of weekdays with breakfast. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weekdayBreakfastByCounty: Measure!
+  """Exercise to the point of sweating or breathlessness outside school. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  vigorousExerciseByCounty: Measure!
+  """Study plans among 15-year-olds. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  upperSecondaryPlansByCounty: Measure!
+  """Injuries treated by a nurse or doctor in the last twelve months. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  treatedInjuriesByCounty: Measure!
+  """Usual frequency of brushing teeth. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  toothBrushingByCounty: Measure!
+  """Full distribution of stress attributed to schoolwork. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  schoolStressLevelsByCounty: Measure!
+  """Share by product and number of days used. Distinguish lifetime use from the previous 30 days. Survey waves indexed by final school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilTobaccoByCounty: Measure!
+  """Reported number of days of use among pupils by age and sex. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSnusByCounty: Measure!
+  """Reported number of days of use among pupils by age and sex. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSmokingByCounty: Measure!
+  """Whether 15-year-olds report ever having had intercourse. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSexualExperienceByCounty: Measure!
+  """Agreement with statements about self-worth among 13- and 15-year-olds. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSelfEsteemByCounty: Measure!
+  """Reported ability to solve problems and achieve goals. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSelfEfficacyByCounty: Measure!
+  """Frequency of taking medicine in the past month by complaint. Self-reported percentages by ending school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilMedicationByCounty: Measure!
+  """Pupil responses on diagnosed conditions, medication and participation by age. Follow-up questions concern pupils with a condition. Year ends the school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilLongTermConditionsByCounty: Measure!
+  """Frequency of feeling lonely. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilLonelinessByCounty: Measure!
+  """Number of times pupils report having been drunk. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDrunkennessByCounty: Measure!
+  """Reported frequency by beverage, age and sex in percent. School surveys use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDrinkingByCounty: Measure!
+  """Usual frequency of eating fruit, vegetables or sweets or drinking soft drinks. Percentages by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDietByCounty: Measure!
+  """Reported lifetime use and use by number of days among 15-year-olds. Response categories overlap. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilCannabisByCounty: Measure!
+  """Percentage by ease of talking to each parent. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  parentCommunicationByCounty: Measure!
+  """Reported life satisfaction from zero to ten. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  lifeSatisfactionScaleByCounty: Measure!
+  """Full distribution of self-rated health. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  healthRatingsByCounty: Measure!
+  """Percentages by level of agreement with each statement about family support. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  familySupportByCounty: Measure!
+  """Methods used at last intercourse among sexually experienced 15-year-olds. Multiple methods can be reported. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  contraceptiveMethodsByCounty: Measure!
+  """Self-reported symptoms in the last six months by age and sex. Survey percentages by ending school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  complaintFrequencyByCounty: Measure!
+  """Share by statement and level of agreement. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  classroomRelationsByCounty: Measure!
+  """Pupils reporting each experience by frequency, age and sex. Survey waves indexed by final school year. Some questions were added later. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  bullyingExperiencesByCounty: Measure!
+  """How pupils describe their own body size. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  bodyImageByCounty: Measure!
+  """Days in the past week with at least one hour of physical activity. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  activeSchoolDaysByCounty: Measure!
   """Survey shares by school stage. Medication refers to prescription drugs used without a medical order."""
   schoolSubstanceExposure: Measure!
   """Pupil survey estimates for the school year ending this year."""
@@ -34901,6 +35619,12 @@ type SwedishSchoolLife {
 }
 
 type SwedishSchoolLifeYear {
+  """Västerbotten. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaVasterbotten: Reading!
+  """Skåne. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaSkane: Reading!
+  """Stockholm. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  schoolStressByAreaStockholm: Reading!
   """High life satisfaction. Pupil survey estimates for the school year ending this year."""
   schoolHealthSatisfaction: Reading!
   """Stress from schoolwork. Pupil survey estimates for the school year ending this year."""
@@ -34964,6 +35688,68 @@ type SwedishSchoolLifeYear {
 }
 
 input SwedishSchoolLifeSelection {
+  """Current weight loss efforts and perceived need for weight change. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weightIntentionsByCounty: WeightIntentionsByCountyChoices
+  """Usual number of weekend days with breakfast. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weekendBreakfastByCounty: WeekendBreakfastByCountyChoices
+  """Usual number of weekdays with breakfast. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  weekdayBreakfastByCounty: WeekdayBreakfastByCountyChoices
+  """Exercise to the point of sweating or breathlessness outside school. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  vigorousExerciseByCounty: VigorousExerciseByCountyChoices
+  """Study plans among 15-year-olds. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  upperSecondaryPlansByCounty: UpperSecondaryPlansByCountyChoices
+  """Injuries treated by a nurse or doctor in the last twelve months. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  treatedInjuriesByCounty: TreatedInjuriesByCountyChoices
+  """Usual frequency of brushing teeth. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  toothBrushingByCounty: ToothBrushingByCountyChoices
+  """Full distribution of stress attributed to schoolwork. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  schoolStressLevelsByCounty: SchoolStressLevelsByCountyChoices
+  """Share by product and number of days used. Distinguish lifetime use from the previous 30 days. Survey waves indexed by final school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilTobaccoByCounty: PupilTobaccoByCountyChoices
+  """Reported number of days of use among pupils by age and sex. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSnusByCounty: PupilSnusByCountyChoices
+  """Reported number of days of use among pupils by age and sex. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSmokingByCounty: PupilSmokingByCountyChoices
+  """Whether 15-year-olds report ever having had intercourse. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSexualExperienceByCounty: PupilSexualExperienceByCountyChoices
+  """Agreement with statements about self-worth among 13- and 15-year-olds. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSelfEsteemByCounty: PupilSelfEsteemByCountyChoices
+  """Reported ability to solve problems and achieve goals. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilSelfEfficacyByCounty: PupilSelfEfficacyByCountyChoices
+  """Frequency of taking medicine in the past month by complaint. Self-reported percentages by ending school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilMedicationByCounty: PupilMedicationByCountyChoices
+  """Pupil responses on diagnosed conditions, medication and participation by age. Follow-up questions concern pupils with a condition. Year ends the school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilLongTermConditionsByCounty: PupilLongTermConditionsByCountyChoices
+  """Frequency of feeling lonely. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilLonelinessByCounty: PupilLonelinessByCountyChoices
+  """Number of times pupils report having been drunk. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDrunkennessByCounty: PupilDrunkennessByCountyChoices
+  """Reported frequency by beverage, age and sex in percent. School surveys use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDrinkingByCounty: PupilDrinkingByCountyChoices
+  """Usual frequency of eating fruit, vegetables or sweets or drinking soft drinks. Percentages by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilDietByCounty: PupilDietByCountyChoices
+  """Reported lifetime use and use by number of days among 15-year-olds. Response categories overlap. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  pupilCannabisByCounty: PupilCannabisByCountyChoices
+  """Percentage by ease of talking to each parent. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  parentCommunicationByCounty: ParentCommunicationByCountyChoices
+  """Reported life satisfaction from zero to ten. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  lifeSatisfactionScaleByCounty: LifeSatisfactionScaleByCountyChoices
+  """Full distribution of self-rated health. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  healthRatingsByCounty: HealthRatingsByCountyChoices
+  """Percentages by level of agreement with each statement about family support. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  familySupportByCounty: FamilySupportByCountyChoices
+  """Methods used at last intercourse among sexually experienced 15-year-olds. Multiple methods can be reported. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  contraceptiveMethodsByCounty: ContraceptiveMethodsByCountyChoices
+  """Self-reported symptoms in the last six months by age and sex. Survey percentages by ending school year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  complaintFrequencyByCounty: ComplaintFrequencyByCountyChoices
+  """Share by statement and level of agreement. School years use the ending year. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  classroomRelationsByCounty: ClassroomRelationsByCountyChoices
+  """Pupils reporting each experience by frequency, age and sex. Survey waves indexed by final school year. Some questions were added later. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  bullyingExperiencesByCounty: BullyingExperiencesByCountyChoices
+  """How pupils describe their own body size. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  bodyImageByCounty: BodyImageByCountyChoices
+  """Days in the past week with at least one hour of physical activity. Percentage by school survey wave. Weighted county results from the 2021/22 school survey use a different sample from national estimates."""
+  activeSchoolDaysByCounty: ActiveSchoolDaysByCountyChoices
   """Survey shares by school stage. Medication refers to prescription drugs used without a medical order."""
   schoolSubstanceExposure: SchoolSubstanceExposureChoices
   """Pupil responses on diagnosed conditions, medication and participation by age. Follow-up questions concern pupils with a condition. Year ends the school year."""
@@ -54740,4 +55526,1064 @@ type EnvironmentalHealthSummerHeatByAreaFacts {
   largerCities: AnnualFact!
   """Smaller towns and rural areas. Percentage of adults reporting daily problems with excess heat at home in summer by settlement group."""
   smallerTownsAndRural: AnnualFact!
+}
+
+"""Choose exact labels from activeSchoolDaysByCounty.classifications. Omit a choice to browse."""
+input ActiveSchoolDaysByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from bodyImageByCounty.classifications. Omit a choice to browse."""
+input BodyImageByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from bullyingExperiencesByCounty.classifications. Omit a choice to browse."""
+input BullyingExperiencesByCountyChoices {
+  county: String
+  experience: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from classroomRelationsByCounty.classifications. Omit a choice to browse."""
+input ClassroomRelationsByCountyChoices {
+  county: String
+  statement: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from complaintFrequencyByCounty.classifications. Omit a choice to browse."""
+input ComplaintFrequencyByCountyChoices {
+  county: String
+  complaint: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from contraceptiveMethodsByCounty.classifications. Omit a choice to browse."""
+input ContraceptiveMethodsByCountyChoices {
+  county: String
+  method: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from familySupportByCounty.classifications. Omit a choice to browse."""
+input FamilySupportByCountyChoices {
+  county: String
+  statement: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from healthRatingsByCounty.classifications. Omit a choice to browse."""
+input HealthRatingsByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from lifeSatisfactionScaleByCounty.classifications. Omit a choice to browse."""
+input LifeSatisfactionScaleByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from parentCommunicationByCounty.classifications. Omit a choice to browse."""
+input ParentCommunicationByCountyChoices {
+  county: String
+  parent: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilCannabisByCounty.classifications. Omit a choice to browse."""
+input PupilCannabisByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDietByCounty.classifications. Omit a choice to browse."""
+input PupilDietByCountyChoices {
+  county: String
+  category: String
+  food: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDrinkingByCounty.classifications. Omit a choice to browse."""
+input PupilDrinkingByCountyChoices {
+  county: String
+  beverage: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilDrunkennessByCounty.classifications. Omit a choice to browse."""
+input PupilDrunkennessByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilLonelinessByCounty.classifications. Omit a choice to browse."""
+input PupilLonelinessByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilLongTermConditionsByCounty.classifications. Omit a choice to browse."""
+input PupilLongTermConditionsByCountyChoices {
+  county: String
+  question: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilMedicationByCounty.classifications. Omit a choice to browse."""
+input PupilMedicationByCountyChoices {
+  county: String
+  complaint: String
+  frequency: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSelfEfficacyByCounty.classifications. Omit a choice to browse."""
+input PupilSelfEfficacyByCountyChoices {
+  county: String
+  question: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSelfEsteemByCounty.classifications. Omit a choice to browse."""
+input PupilSelfEsteemByCountyChoices {
+  county: String
+  statement: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSexualExperienceByCounty.classifications. Omit a choice to browse."""
+input PupilSexualExperienceByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSmokingByCounty.classifications. Omit a choice to browse."""
+input PupilSmokingByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilSnusByCounty.classifications. Omit a choice to browse."""
+input PupilSnusByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from pupilTobaccoByCounty.classifications. Omit a choice to browse."""
+input PupilTobaccoByCountyChoices {
+  county: String
+  product: String
+  days: String
+  period: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from schoolStressLevelsByCounty.classifications. Omit a choice to browse."""
+input SchoolStressLevelsByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from toothBrushingByCounty.classifications. Omit a choice to browse."""
+input ToothBrushingByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from treatedInjuriesByCounty.classifications. Omit a choice to browse."""
+input TreatedInjuriesByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from upperSecondaryPlansByCounty.classifications. Omit a choice to browse."""
+input UpperSecondaryPlansByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from vigorousExerciseByCounty.classifications. Omit a choice to browse."""
+input VigorousExerciseByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weekdayBreakfastByCounty.classifications. Omit a choice to browse."""
+input WeekdayBreakfastByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weekendBreakfastByCounty.classifications. Omit a choice to browse."""
+input WeekendBreakfastByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from weightIntentionsByCounty.classifications. Omit a choice to browse."""
+input WeightIntentionsByCountyChoices {
+  county: String
+  response: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from caregiverSmokingByCounty.classifications. Omit a choice to browse."""
+input CaregiverSmokingByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from chemicalPurchasesByCounty.classifications. Omit a choice to browse."""
+input ChemicalPurchasesByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childAirQualityByCounty.classifications. Omit a choice to browse."""
+input ChildAirQualityByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childAllergiesByCounty.classifications. Omit a choice to browse."""
+input ChildAllergiesByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childAsthmaByCounty.classifications. Omit a choice to browse."""
+input ChildAsthmaByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childClimateConcernByCounty.classifications. Omit a choice to browse."""
+input ChildClimateConcernByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childFishByCounty.classifications. Omit a choice to browse."""
+input ChildFishByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childGeneralHealthByCounty.classifications. Omit a choice to browse."""
+input ChildGeneralHealthByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childGreenAccessByCounty.classifications. Omit a choice to browse."""
+input ChildGreenAccessByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHeadphonesByCounty.classifications. Omit a choice to browse."""
+input ChildHeadphonesByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHomeDampByCounty.classifications. Omit a choice to browse."""
+input ChildHomeDampByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childHomeTemperatureByCounty.classifications. Omit a choice to browse."""
+input ChildHomeTemperatureByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childNoiseProtectionByCounty.classifications. Omit a choice to browse."""
+input ChildNoiseProtectionByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childOdoursByCounty.classifications. Omit a choice to browse."""
+input ChildOdoursByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childPetsByCounty.classifications. Omit a choice to browse."""
+input ChildPetsByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childRhinitisByCounty.classifications. Omit a choice to browse."""
+input ChildRhinitisByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSchoolTravelByCounty.classifications. Omit a choice to browse."""
+input ChildSchoolTravelByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSunProtectionByCounty.classifications. Omit a choice to browse."""
+input ChildSunProtectionByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childSunburnByCounty.classifications. Omit a choice to browse."""
+input ChildSunburnByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childTravelTimeByCounty.classifications. Omit a choice to browse."""
+input ChildTravelTimeByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childVentilationByCounty.classifications. Omit a choice to browse."""
+input ChildVentilationByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from childWindowsByCounty.classifications. Omit a choice to browse."""
+input ChildWindowsByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nearbyWoodBurningByCounty.classifications. Omit a choice to browse."""
+input NearbyWoodBurningByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from prenatalNicotineByCounty.classifications. Omit a choice to browse."""
+input PrenatalNicotineByCountyChoices {
+  county: String
+  category: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from solidFuelAtHomeByCounty.classifications. Omit a choice to browse."""
+input SolidFuelAtHomeByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearApprenticeAllowanceByCounty.classifications. Omit a choice to browse."""
+input HalfYearApprenticeAllowanceByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicApprenticeAllowanceByCounty.classifications. Omit a choice to browse."""
+input AcademicApprenticeAllowanceByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearAccessibleSchoolGrantByCounty.classifications. Omit a choice to browse."""
+input HalfYearAccessibleSchoolGrantByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicAccessibleSchoolGrantByCounty.classifications. Omit a choice to browse."""
+input AcademicAccessibleSchoolGrantByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearTransitionAidByCounty.classifications. Omit a choice to browse."""
+input HalfYearTransitionAidByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicTransitionAidByCounty.classifications. Omit a choice to browse."""
+input AcademicTransitionAidByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearTransitionIncomeByCounty.classifications. Omit a choice to browse."""
+input HalfYearTransitionIncomeByCountyChoices {
+  county: String
+  support: String
+  income: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicTransitionIncomeByCounty.classifications. Omit a choice to browse."""
+input AcademicTransitionIncomeByCountyChoices {
+  county: String
+  support: String
+  income: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearTransitionLevelByCounty.classifications. Omit a choice to browse."""
+input HalfYearTransitionLevelByCountyChoices {
+  county: String
+  support: String
+  level: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicTransitionLevelByCounty.classifications. Omit a choice to browse."""
+input AcademicTransitionLevelByCountyChoices {
+  county: String
+  support: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearSchoolGrantsByCounty.classifications. Omit a choice to browse."""
+input HalfYearSchoolGrantsByCountyChoices {
+  county: String
+  grant: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicSchoolGrantsByCounty.classifications. Omit a choice to browse."""
+input AcademicSchoolGrantsByCountyChoices {
+  county: String
+  grant: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearSchoolGrantTypeByCounty.classifications. Omit a choice to browse."""
+input HalfYearSchoolGrantTypeByCountyChoices {
+  county: String
+  school: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicSchoolGrantTypeByCounty.classifications. Omit a choice to browse."""
+input AcademicSchoolGrantTypeByCountyChoices {
+  county: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearSchoolGrantAgeByCounty.classifications. Omit a choice to browse."""
+input HalfYearSchoolGrantAgeByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicSchoolGrantAgeByCounty.classifications. Omit a choice to browse."""
+input AcademicSchoolGrantAgeByCountyChoices {
+  county: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearDomesticAidSchoolByCounty.classifications. Omit a choice to browse."""
+input HalfYearDomesticAidSchoolByCountyChoices {
+  county: String
+  school: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicDomesticAidSchoolByCounty.classifications. Omit a choice to browse."""
+input AcademicDomesticAidSchoolByCountyChoices {
+  county: String
+  school: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearDomesticAidFormByCounty.classifications. Omit a choice to browse."""
+input HalfYearDomesticAidFormByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from academicDomesticAidFormByCounty.classifications. Omit a choice to browse."""
+input AcademicDomesticAidFormByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearDomesticAidLevelByCounty.classifications. Omit a choice to browse."""
+input HalfYearDomesticAidLevelByCountyChoices {
+  county: String
+  level: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from annualDomesticAidLevelByCounty.classifications. Omit a choice to browse."""
+input AnnualDomesticAidLevelByCountyChoices {
+  county: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicDomesticAidLevelByCounty.classifications. Omit a choice to browse."""
+input AcademicDomesticAidLevelByCountyChoices {
+  county: String
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from halfYearStudyEntryByCounty.classifications. Omit a choice to browse."""
+input HalfYearStudyEntryByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from annualStudyEntryByCounty.classifications. Omit a choice to browse."""
+input AnnualStudyEntryByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from academicStudyEntryByCounty.classifications. Omit a choice to browse."""
+input AcademicStudyEntryByCountyChoices {
+  county: String
+  support: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from openingDebtByCounty.classifications. Omit a choice to browse."""
+input OpeningDebtByCountyChoices {
+  county: String
+  repayment: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from newAnnuitiesByCounty.classifications. Omit a choice to browse."""
+input NewAnnuitiesByCountyChoices {
+  county: String
+  repayment: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from olderBalancesByCounty.classifications. Omit a choice to browse."""
+input OlderBalancesByCountyChoices {
+  county: String
+  scheme: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recoveryDebtByCounty.classifications. Omit a choice to browse."""
+input RecoveryDebtByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from supplierReports.classifications. Omit a choice to browse."""
+input SupplierReportsChoices {
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from fundSavings.classifications. Omit a choice to browse."""
+input FundSavingsChoices {
+  flow: String
+  fund: String
+  sector: String
+  quarter: String
+}
+
+"""Choose exact labels from currentAccountPartners.classifications. Omit a choice to browse."""
+input CurrentAccountPartnersChoices {
+  partner: String
+  flow: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from financialTransactions.classifications. Omit a choice to browse."""
+input FinancialTransactionsChoices {
+  direction: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from accountRevisions.classifications. Omit a choice to browse."""
+input AccountRevisionsChoices {
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedExternalFlows.classifications. Omit a choice to browse."""
+input AdjustedExternalFlowsChoices {
+  flow: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from portfolioCurrencies.classifications. Omit a choice to browse."""
+input PortfolioCurrenciesChoices {
+  currency: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from foreignSecurityHoldings.classifications. Omit a choice to browse."""
+input ForeignSecurityHoldingsChoices {
+  valuation: String
+  sector: String
+  maturity: String
+  quarter: String
+}
+
+"""Choose exact labels from positionRevisions.classifications. Omit a choice to browse."""
+input PositionRevisionsChoices {
+  position: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from externalInterestDebt.classifications. Omit a choice to browse."""
+input ExternalInterestDebtChoices {
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from positionCurrencies.classifications. Omit a choice to browse."""
+input PositionCurrenciesChoices {
+  position: String
+  currency: String
+  item: String
+  quarter: String
+}
+
+"""Choose exact labels from insurerAllocation.classifications. Omit a choice to browse."""
+input InsurerAllocationChoices {
+  insurer: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from insurancePayments.classifications. Omit a choice to browse."""
+input InsurancePaymentsChoices {
+  flow: String
+  company: String
+  quarter: String
+}
+
+"""Choose exact labels from insuranceLiabilities.classifications. Omit a choice to browse."""
+input InsuranceLiabilitiesChoices {
+  liability: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyUnionAffiliation.classifications. Omit a choice to browse."""
+input QuarterlyUnionAffiliationChoices {
+  contract: String
+  affiliation: String
+  sex: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from staffingPlans.classifications. Omit a choice to browse."""
+input StaffingPlansChoices {
+  change: String
+  group: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyAbsenceSignal.classifications. Omit a choice to browse."""
+input MonthlyAbsenceSignalChoices {
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from businessProductivity.classifications. Omit a choice to browse."""
+input BusinessProductivityChoices {
+  activity: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedInvestment.classifications. Omit a choice to browse."""
+input AdjustedInvestmentChoices {
+  asset: String
+  quarter: String
+}
+
+"""Choose exact labels from producerPriceGrowth.classifications. Omit a choice to browse."""
+input ProducerPriceGrowthChoices {
+  market: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from industrialFuelEnergy.classifications. Omit a choice to browse."""
+input IndustrialFuelEnergyChoices {
+  industry: String
+  fuel: String
+  quarter: String
+}
+
+"""Choose exact labels from industrialFuelQuantity.classifications. Omit a choice to browse."""
+input IndustrialFuelQuantityChoices {
+  fuel: String
+  industry: String
+  quarter: String
+}
+
+"""Choose exact labels from heatAndPowerInputs.classifications. Omit a choice to browse."""
+input HeatAndPowerInputsChoices {
+  input: String
+  output: String
+  plant: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyAirEmissions.classifications. Omit a choice to browse."""
+input QuarterlyAirEmissionsChoices {
+  industry: String
+  substance: String
+  quarter: String
+}
+
+"""Choose exact labels from secondPartyChoice.classifications. Omit a choice to browse."""
+input SecondPartyChoiceChoices {
+  preference: String
+  second: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from intentionByPreference.classifications. Omit a choice to browse."""
+input IntentionByPreferenceChoices {
+  preference: String
+  intention: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from intentionByVote.classifications. Omit a choice to browse."""
+input IntentionByVoteChoices {
+  previous: String
+  intention: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from intentionChange.classifications. Omit a choice to browse."""
+input IntentionChangeChoices {
+  previous: String
+  intention: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from turnoutPlans.classifications. Omit a choice to browse."""
+input TurnoutPlansChoices {
+  previous: String
+  plan: String
+  statistic: String
+  month: String
+}
+
+type FinanceYearEndFundSavingFacts {
+  """Purchases. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  purchases: AnnualFact!
+  """Redemptions. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  redemptions: AnnualFact!
+  """Net saving. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  net: AnnualFact!
+  """Closing holdings. Saving in all investment funds across sectors during the fourth quarter and holdings at quarter end, in million SEK."""
+  holdings: AnnualFact!
+}
+
+type FinanceFourthQuarterCurrentAccountFacts {
+  """Exports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  exports: AnnualFact!
+  """Imports. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  imports: AnnualFact!
+  """Balance. Current account flows across partner groups in billion SEK for the fourth quarter."""
+  balance: AnnualFact!
+}
+
+type FinanceYearEndPositionFacts {
+  """Net position. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  net: AnnualFact!
+  """External assets. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  assets: AnnualFact!
+  """External liabilities. International investment position across currencies in billion SEK at the end of the fourth quarter."""
+  liabilities: AnnualFact!
+}
+
+type FinanceFourthQuarterPremiumsFacts {
+  """Life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  life: AnnualFact!
+  """Non-life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
+  nonLife: AnnualFact!
+}
+
+type EconomyFourthQuarterProductivityFacts {
+  """Business sector. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  total: AnnualFact!
+  """Goods producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  goods: AnnualFact!
+  """Service producers. Seasonally adjusted quarterly change in labour productivity for the fourth quarter in percent."""
+  services: AnnualFact!
+}
+
+type EconomyDecemberProducerPricesFacts {
+  """Producer prices. Percentage change from the previous December in producer, import and export prices."""
+  producer: AnnualFact!
+  """Import prices. Percentage change from the previous December in producer, import and export prices."""
+  imports: AnnualFact!
+  """Export prices. Percentage change from the previous December in producer, import and export prices."""
+  exports: AnnualFact!
+}
+
+type EnergyFourthQuarterEnergyFacts {
+  """Coal. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  coal: AnnualFact!
+  """Coke. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  coke: AnnualFact!
+  """Natural gas. Fuel use in mining and manufacturing in the fourth quarter in terajoules."""
+  gas: AnnualFact!
+}
+
+type EnergyFourthQuarterHeatFacts {
+  """Waste heat. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  wasteHeat: AnnualFact!
+  """Heat pumps. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  heatPumps: AnnualFact!
+  """Electric boilers. Selected energy inputs across all plant types during the fourth quarter in gigawatt hours."""
+  electricBoilers: AnnualFact!
+}
+
+type ClimateHouseholdAirEmissionsFacts {
+  """Greenhouse gases. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  greenhouse: AnnualFact!
+  """Fossil carbon dioxide. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  fossil: AnnualFact!
+  """Fine particles. Fourth quarter emissions from private consumption in the environmental accounts. Greenhouse gases are expressed in kilotonnes of carbon dioxide equivalents."""
+  fineParticles: AnnualFact!
+}
+
+type WorkSpringStaffingFacts {
+  """Increase above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  increase: AnnualFact!
+  """Decrease above ten percent. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  decrease: AnnualFact!
+  """No change. Share of workplaces across Sweden by expected staffing change over the coming year in the first quarter. Shares are unweighted by size."""
+  stable: AnnualFact!
+}
+
+type PublicOpinionMayTurnoutPlansFacts {
+  """Will vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  yes: AnnualFact!
+  """May vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  maybe: AnnualFact!
+  """Will not vote. Reported plans to participate among all voters surveyed in May. Percentages describe intentions."""
+  no: AnnualFact!
+}
+
+type StudentFinanceCountyStudyAidFacts {
+  """Stockholm. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  stockholm: AnnualFact!
+  """Skåne. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  skane: AnnualFact!
+  """Västerbotten. Domestic study aid recipients at all education levels by county of registration during the calendar year."""
+  vasterbotten: AnnualFact!
+}
+
+type StudentDebtCountyBorrowersFacts {
+  """Stockholm. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  stockholm: AnnualFact!
+  """Skåne. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  skane: AnnualFact!
+  """Västerbotten. People with outstanding student loans across repayment statuses by county of registration on 1 January."""
+  vasterbotten: AnnualFact!
+}
+
+type SchoolLifeSchoolStressByAreaFacts {
+  """Stockholm. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  stockholm: AnnualFact!
+  """Skåne. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  skane: AnnualFact!
+  """Västerbotten. Share of 15-year-old girls reporting a lot of schoolwork stress in the weighted county survey. The year identifies the end of the school year."""
+  vasterbotten: AnnualFact!
+}
+
+type EnvironmentalHealthChildGreenSpaceFacts {
+  """Stockholm. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  stockholm: AnnualFact!
+  """Skåne. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  skane: AnnualFact!
+  """Västerbotten. Reported access to green space near the home in the child environmental health survey by county, in percent."""
+  vasterbotten: AnnualFact!
+}
+
+type PublicAdministrationLandskronaInvoicesFacts {
+  """Net ledger amount. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  amount: AnnualFact!
+  """Ledger lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  lines: AnnualFact!
+  """Negative lines. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  negative: AnnualFact!
+  """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
+  outside: AnnualFact!
 }

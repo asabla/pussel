@@ -1,0 +1,27 @@
+query StudyAidByCounty {
+  discover(topic: "studentFinance", search: "studiemedel utbildningsnivå län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      countyStudyAid(year: 2025) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit }
+      }
+      annualDomesticAidLevelByCounty {
+        classifications(dimension: "County", first: 25) { edges { node { value } } }
+      }
+    }
+    # Opening debt and calendar-year aid refer to different populations.
+    studentDebt { countyBorrowers(year: 2025) { skane { value unit } } }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { studentFinance: { annualDomesticAidLevelByCounty: {
+        county: "Skåne", level: "All", sex: "All", statistic: "Payments"
+      } } }
+      { named: COUNTY_STUDY_AID_SKANE }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

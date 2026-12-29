@@ -1,0 +1,20 @@
+query ChildGreenSpace {
+  discover(topic: "environmentalHealth", search: "grönområde gångavstånd park barn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environmentalHealth {
+      childGreenSpace(year: 2019) { skane { value unit source { publisher portalUri } } }
+    }
+    compare(fromYear: 2019, toYear: 2019, series: [
+      { environmentalHealth: { childGreenAccessByCounty: {
+        county: "Skåne", sex: "All", statistic: "Lower confidence limit"
+      } } }
+      { environmentalHealth: { childGreenAccessByCounty: {
+        county: "Skåne", sex: "All", statistic: "Upper confidence limit"
+      } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

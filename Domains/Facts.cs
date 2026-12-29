@@ -608,6 +608,22 @@ public sealed partial class Discovery
         BindSupervisionStaff();
         BindGreenSpaceByArea();
         BindSummerHeatByArea();
+        BindYearEndFundSaving();
+        BindFourthQuarterCurrentAccount();
+        BindYearEndPosition();
+        BindFourthQuarterPremiums();
+        BindFourthQuarterProductivity();
+        BindDecemberProducerPrices();
+        BindFourthQuarterEnergy();
+        BindFourthQuarterHeat();
+        BindHouseholdAirEmissions();
+        BindSpringStaffing();
+        BindMayTurnoutPlans();
+        BindCountyStudyAid();
+        BindCountyBorrowers();
+        BindSchoolStressByArea();
+        BindChildGreenSpaceByCounty();
+        BindLandskronaInvoices();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4228,6 +4244,119 @@ public sealed partial class Discovery
         Map("EnvironmentalHealthSummerHeatByAreaFacts.metropolitan", "environmentalHealth.summerHeatByAreaMetropolitan", "%");
         Map("EnvironmentalHealthSummerHeatByAreaFacts.largerCities", "environmentalHealth.summerHeatByAreaLargerCities", "%");
         Map("EnvironmentalHealthSummerHeatByAreaFacts.smallerTownsAndRural", "environmentalHealth.summerHeatByAreaSmallerTownsAndRural", "%");
+    }
+
+    private void BindYearEndFundSaving()
+    {
+        Map("FinanceYearEndFundSavingFacts.purchases", "finance.yearEndFundSavingPurchases", "million SEK");
+        Map("FinanceYearEndFundSavingFacts.redemptions", "finance.yearEndFundSavingRedemptions", "million SEK");
+        Map("FinanceYearEndFundSavingFacts.net", "finance.yearEndFundSavingNet", "million SEK");
+        Map("FinanceYearEndFundSavingFacts.holdings", "finance.yearEndFundSavingHoldings", "million SEK");
+    }
+
+    private void BindFourthQuarterCurrentAccount()
+    {
+        Map("FinanceFourthQuarterCurrentAccountFacts.exports", "finance.fourthQuarterCurrentAccountExports", "billion SEK");
+        Map("FinanceFourthQuarterCurrentAccountFacts.imports", "finance.fourthQuarterCurrentAccountImports", "billion SEK");
+        Map("FinanceFourthQuarterCurrentAccountFacts.balance", "finance.fourthQuarterCurrentAccountBalance", "billion SEK");
+    }
+
+    private void BindYearEndPosition()
+    {
+        Map("FinanceYearEndPositionFacts.net", "finance.yearEndPositionNet", "billion SEK");
+        Map("FinanceYearEndPositionFacts.assets", "finance.yearEndPositionAssets", "billion SEK");
+        Map("FinanceYearEndPositionFacts.liabilities", "finance.yearEndPositionLiabilities", "billion SEK");
+    }
+
+    private void BindFourthQuarterPremiums()
+    {
+        Map("FinanceFourthQuarterPremiumsFacts.life", "finance.fourthQuarterPremiumsLife", "million SEK");
+        Map("FinanceFourthQuarterPremiumsFacts.nonLife", "finance.fourthQuarterPremiumsNonLife", "million SEK");
+    }
+
+    private void BindFourthQuarterProductivity()
+    {
+        Map("EconomyFourthQuarterProductivityFacts.total", "economy.fourthQuarterProductivityTotal", "%");
+        Map("EconomyFourthQuarterProductivityFacts.goods", "economy.fourthQuarterProductivityGoods", "%");
+        Map("EconomyFourthQuarterProductivityFacts.services", "economy.fourthQuarterProductivityServices", "%");
+    }
+
+    private void BindDecemberProducerPrices()
+    {
+        Map("EconomyDecemberProducerPricesFacts.producer", "economy.decemberProducerPricesProducer", "%");
+        Map("EconomyDecemberProducerPricesFacts.imports", "economy.decemberProducerPricesImports", "%");
+        Map("EconomyDecemberProducerPricesFacts.exports", "economy.decemberProducerPricesExports", "%");
+    }
+
+    private void BindFourthQuarterEnergy()
+    {
+        Map("EnergyFourthQuarterEnergyFacts.coal", "energy.fourthQuarterEnergyCoal", "TJ");
+        Map("EnergyFourthQuarterEnergyFacts.coke", "energy.fourthQuarterEnergyCoke", "TJ");
+        Map("EnergyFourthQuarterEnergyFacts.gas", "energy.fourthQuarterEnergyGas", "TJ");
+    }
+
+    private void BindFourthQuarterHeat()
+    {
+        Map("EnergyFourthQuarterHeatFacts.wasteHeat", "energy.fourthQuarterHeatWasteHeat", "GWh");
+        Map("EnergyFourthQuarterHeatFacts.heatPumps", "energy.fourthQuarterHeatHeatPumps", "GWh");
+        Map("EnergyFourthQuarterHeatFacts.electricBoilers", "energy.fourthQuarterHeatElectricBoilers", "GWh");
+    }
+
+    private void BindHouseholdAirEmissions()
+    {
+        Map("ClimateHouseholdAirEmissionsFacts.greenhouse", "climate.householdAirEmissionsGreenhouse", "kilotonnes CO2e");
+        Map("ClimateHouseholdAirEmissionsFacts.fossil", "climate.householdAirEmissionsFossil", "kilotonnes");
+        Map("ClimateHouseholdAirEmissionsFacts.fineParticles", "climate.householdAirEmissionsFineParticles", "tonnes");
+    }
+
+    private void BindSpringStaffing()
+    {
+        Map("WorkSpringStaffingFacts.increase", "work.springStaffingIncrease", "%");
+        Map("WorkSpringStaffingFacts.decrease", "work.springStaffingDecrease", "%");
+        Map("WorkSpringStaffingFacts.stable", "work.springStaffingStable", "%");
+    }
+
+    private void BindMayTurnoutPlans()
+    {
+        Map("PublicOpinionMayTurnoutPlansFacts.yes", "publicOpinion.mayTurnoutPlansYes", "%");
+        Map("PublicOpinionMayTurnoutPlansFacts.maybe", "publicOpinion.mayTurnoutPlansMaybe", "%");
+        Map("PublicOpinionMayTurnoutPlansFacts.no", "publicOpinion.mayTurnoutPlansNo", "%");
+    }
+
+    private void BindCountyStudyAid()
+    {
+        Map("StudentFinanceCountyStudyAidFacts.stockholm", "studentFinance.countyStudyAidStockholm", "persons");
+        Map("StudentFinanceCountyStudyAidFacts.skane", "studentFinance.countyStudyAidSkane", "persons");
+        Map("StudentFinanceCountyStudyAidFacts.vasterbotten", "studentFinance.countyStudyAidVasterbotten", "persons");
+    }
+
+    private void BindCountyBorrowers()
+    {
+        Map("StudentDebtCountyBorrowersFacts.stockholm", "studentDebt.countyBorrowersStockholm", "persons");
+        Map("StudentDebtCountyBorrowersFacts.skane", "studentDebt.countyBorrowersSkane", "persons");
+        Map("StudentDebtCountyBorrowersFacts.vasterbotten", "studentDebt.countyBorrowersVasterbotten", "persons");
+    }
+
+    private void BindSchoolStressByArea()
+    {
+        Map("SchoolLifeSchoolStressByAreaFacts.stockholm", "schoolLife.schoolStressByAreaStockholm", "%");
+        Map("SchoolLifeSchoolStressByAreaFacts.skane", "schoolLife.schoolStressByAreaSkane", "%");
+        Map("SchoolLifeSchoolStressByAreaFacts.vasterbotten", "schoolLife.schoolStressByAreaVasterbotten", "%");
+    }
+
+    private void BindChildGreenSpaceByCounty()
+    {
+        Map("EnvironmentalHealthChildGreenSpaceFacts.stockholm", "environmentalHealth.childGreenSpaceStockholm", "%");
+        Map("EnvironmentalHealthChildGreenSpaceFacts.skane", "environmentalHealth.childGreenSpaceSkane", "%");
+        Map("EnvironmentalHealthChildGreenSpaceFacts.vasterbotten", "environmentalHealth.childGreenSpaceVasterbotten", "%");
+    }
+
+    private void BindLandskronaInvoices()
+    {
+        Map("PublicAdministrationLandskronaInvoicesFacts.amount", "publicAdministration.landskronaInvoicesAmount", "SEK");
+        Map("PublicAdministrationLandskronaInvoicesFacts.lines", "publicAdministration.landskronaInvoicesLines", "lines");
+        Map("PublicAdministrationLandskronaInvoicesFacts.negative", "publicAdministration.landskronaInvoicesNegative", "lines");
+        Map("PublicAdministrationLandskronaInvoicesFacts.outside", "publicAdministration.landskronaInvoicesOutside", "lines");
     }
 
     private void BindEcosystems()

@@ -1,0 +1,20 @@
+query SupplierReports {
+  discover(topic: "publicAdministration", search: "Landskrona") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicAdministration {
+      landskronaInvoices(year: 2023) {
+        amount { value unit source { licence publisher portalUri } }
+        lines { value unit }
+        negative { value unit }
+        outside { value unit }
+      }
+    }
+    compare(fromYear: 2022, toYear: 2023, series: [
+      { publicAdministration: { supplierReports: { area: "Landskrona", statistic: "Net amount" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

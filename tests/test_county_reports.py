@@ -1,0 +1,118 @@
+"""Protect county identities, academic periods and the published report totals."""
+
+import unittest
+
+import annual
+import annual_local
+
+
+class CountySelection(unittest.TestCase):
+    def setUp(self):
+        self.axis = "Folkbokföring län"
+        self.labels = {
+            str(ordinal): f"{code}  {official}"
+            for ordinal, (code, (_, official)) in enumerate(
+                annual.COUNTIES.items(), start=3
+            )
+        }
+        self.plan = dict(
+            provider="CSN", countyAxis=self.axis, slice={self.axis: list(self.labels)}
+        )
+        self.categories = {self.axis: dict(label=self.labels)}
+        self.codes = {self.axis: ["0", "1", "2", *self.labels]}
+
+    def test_local_ordinals_are_checked_against_the_county_identity(self):
+        self.assertEqual(self.labels["3"], "01  Stockholms län")
+        annual.validate_scope("aid", self.plan, self.codes, self.categories)
+        self.labels["3"], self.labels["4"] = self.labels["4"], self.labels["3"]
+        with self.assertRaisesRegex(ValueError, "county"):
+            annual.validate_scope("aid", self.plan, self.codes, self.categories)
+
+    def test_swedish_total_cannot_replace_a_county(self):
+        self.plan["slice"][self.axis][0] = "2"
+        with self.assertRaisesRegex(ValueError, "county"):
+            annual.validate_scope("aid", self.plan, self.codes, self.categories)
+
+    def test_school_survey_keeps_the_county_code_in_each_series(self):
+        import json
+
+        counties = {"00": "00 Riket"}
+        counties.update(
+            {
+                code: f"{code} {official}"
+                for code, (_, official) in annual.COUNTIES.items()
+            }
+        )
+
+        def axis(labels):
+            return dict(
+                category=dict(index={k: i for i, k in enumerate(labels)}, label=labels)
+            )
+
+        dimensions = {
+            "Region": axis(counties),
+            "ContentsCode": axis({"EliminatedValue": "Share"}),
+            "År": axis({"2021-2022": "2021-2022"}),
+        }
+        plan = dict(
+            provider="FOHM",
+            countyAxis="Region",
+            publisher="Test",
+            period="school",
+            measureUnits={"EliminatedValue": "percent"},
+            dimensions=list(dimensions),
+            slice={"Region": list(annual.COUNTIES)},
+        )
+        table = dict(
+            id=list(dimensions),
+            size=[22, 1, 1],
+            dimension=dimensions,
+            source="Test",
+            label="Survey",
+            value=list(range(22)),
+        )
+        table["class"] = "dataset"
+        rows = list(annual.jsonstat("survey", plan, json.dumps(table), {}))
+        self.assertEqual(len({r["id"] for r in rows}), 21)
+        self.assertEqual(rows[0]["id"], "survey:01")
+        self.assertEqual(rows[0]["points"][0]["year"], 2022)
+        self.assertEqual(rows[0]["points"][0]["value"], 1)
+
+    def test_accented_half_year_label_is_specific_to_the_published_grant_table(self):
+        plan = dict(provider="CSN", period="halfYear")
+        labels = {"Kalenderhalvår": dict(label={"13": "2021 hálvår 2"})}
+        args = plan, "Kalenderhalvår", ["13"], labels
+        self.assertEqual(
+            annual.time_columns("CSN-SURGSVA01a", *args), {"2": [(0, 2021)]}
+        )
+        with self.assertRaisesRegex(ValueError, "invalid half year"):
+            annual.time_columns("another", *args)
+
+
+class SupplierReports(unittest.TestCase):
+    report = (
+        "kopare(T);verifikationsnummer;datum;belopp\n"
+        "Landskrona stad;A;2022-12-30;1 250,45\n"
+        "Landskrona stad;A;2023-01-03;-0,10\n"
+    )
+
+    def test_signed_sum_includes_prior_entries_and_excludes_the_footer(self):
+        raw = (self.report + ";;;1 250,35\n").encode("utf-8-sig")
+        self.assertEqual(
+            annual_local.supplier_totals(raw, 2023),
+            {
+                "Net amount": 1250.35,
+                "Negative lines": 1,
+                "Lines": 2,
+                "Outside report year": 1,
+            },
+        )
+
+    def test_missing_incorrect_or_repeated_total_is_rejected(self):
+        for footer in ("", ";;;1 250,34\n", ";;;1 250,35\n;;;1 250,35\n"):
+            with self.subTest(footer=footer), self.assertRaises(ValueError):
+                annual_local.supplier_totals((self.report + footer).encode(), 2023)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -20,6 +20,22 @@ def run(query):
 
 
 cases = {
+    "finance.yearEndFundSaving": "purchases redemptions net holdings",
+    "finance.fourthQuarterCurrentAccount": "exports imports balance",
+    "finance.yearEndPosition": "net assets liabilities",
+    "finance.fourthQuarterPremiums": "life nonLife",
+    "economy.fourthQuarterProductivity": "total goods services",
+    "economy.decemberProducerPrices": "producer imports exports",
+    "energy.fourthQuarterEnergy": "coal coke gas",
+    "energy.fourthQuarterHeat": "wasteHeat heatPumps electricBoilers",
+    "climate.householdAirEmissions": "greenhouse fossil fineParticles",
+    "work.springStaffing": "increase decrease stable",
+    "publicOpinion.mayTurnoutPlans": "yes maybe no",
+    "studentFinance.countyStudyAid": "stockholm skane vasterbotten",
+    "studentDebt.countyBorrowers": "stockholm skane vasterbotten",
+    "schoolLife.schoolStressByArea": "stockholm skane vasterbotten",
+    "environmentalHealth.childGreenSpace": "stockholm skane vasterbotten",
+    "publicAdministration.landskronaInvoices": "amount lines negative outside",
     "work.nationalOutlook": "rising stable falling",
     "housing.decemberConstruction": "apartments houses",
     "work.decemberPayroll": "payroll benefits withheld",

@@ -1,0 +1,18 @@
+query StaffingPlans {
+  discover(topic: "work", search: "anställningsplaner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      springStaffing(year: 2025) {
+        increase { value unit }
+        stable { value unit }
+        decrease { value unit }
+      }
+    }
+    economy {
+      fourthQuarterProductivity(year: 2025) { goods { value unit } services { value unit } }
+      decemberProducerPrices(year: 2025) { producer { value unit } imports { value unit } }
+    }
+  }
+}

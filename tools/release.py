@@ -24,6 +24,7 @@ HOSTS = dict(
     Alvkarleby="www.alvkarleby.se",
     Habo="www.habo.se",
     Varberg="varberg.se",
+    Landskrona="cms.landskrona.se",
     Helsingborg="oppnadata.helsingborg.se",
     UmeaEnergi="opendata.umea.se",
     OpenKnowledge="free.entryscape.com",
@@ -148,7 +149,14 @@ def download(cache, plans):
             for year, item in files.items():
                 annual.require(
                     provider
-                    in ("Skatteverket", "Digg", "Transportstyrelsen", "KB", "Varberg")
+                    in (
+                        "Skatteverket",
+                        "Digg",
+                        "Transportstyrelsen",
+                        "KB",
+                        "Varberg",
+                        "Landskrona",
+                    )
                     and len(year) == 4
                     and year.isdigit(),
                     key,

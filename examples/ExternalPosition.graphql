@@ -1,0 +1,19 @@
+query ExternalPosition {
+  discover(topic: "finance", search: "utlandsställning valuta") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      yearEndPosition(year: 2025) {
+        assets { value unit }
+        liabilities { value unit }
+        net { value unit }
+      }
+      fourthQuarterCurrentAccount(year: 2025) {
+        exports { value unit }
+        imports { value unit }
+        balance { value unit }
+      }
+    }
+  }
+}

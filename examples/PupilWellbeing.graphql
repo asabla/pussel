@@ -1,0 +1,25 @@
+query PupilWellbeing {
+  discover(topic: "schoolLife", search: "stressad län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    schoolLife {
+      schoolStressByArea(year: 2022) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit }
+      }
+    }
+    # The weighted 2021/22 survey is indexed by the ending year.
+    compare(fromYear: 2022, toYear: 2022, series: [
+      { schoolLife: { schoolStressLevelsByCounty: {
+        county: "Skåne", response: "A lot", age: "15 years", sex: "Girls"
+      } } }
+      { schoolLife: { pupilLonelinessByCounty: {
+        county: "Skåne", response: "Always", age: "15 years", sex: "Girls"
+      } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

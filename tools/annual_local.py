@@ -132,3 +132,49 @@ def supplier_activity(cache, key, layout):
                     ("Month", month, month),
                 )
                 yield axes, unit, int(year), count, None
+
+
+def supplier_totals(report, year):
+    """The report includes adjustments dated outside its accounting year."""
+    rows = csv.DictReader(StringIO(report.decode("utf-8-sig")), delimiter=";")
+    net = Decimal(0)
+    lines = negative = outside = 0
+    reconciled = False
+    for row in rows:
+        amount = Decimal(row.pop("belopp").replace(" ", "").replace(",", "."))
+        if reconciled or not amount.is_finite():
+            raise ValueError("Unexpected supplier report line")
+        if not any(row.values()):
+            if not lines or amount != net:
+                raise ValueError("Supplier report total disagrees with entries")
+            reconciled = True
+            continue
+        if (
+            row["kopare(T)"] != "Landskrona stad"
+            or not row["verifikationsnummer"].strip()
+        ):
+            raise ValueError("Unexpected buyer or missing voucher")
+        outside += date.fromisoformat(row["datum"]).year != year
+        net += amount
+        lines += 1
+        negative += amount < 0
+    if not reconciled:
+        raise ValueError("Missing supplier report total")
+    return {
+        "Net amount": float(net),
+        "Lines": lines,
+        "Negative lines": negative,
+        "Outside report year": outside,
+    }
+
+
+def supplier_reports(cache, key, layout):
+    for year in layout["files"]:
+        report = (cache / f"{key}-{year}").read_bytes()
+        for statistic, value in supplier_totals(report, int(year)).items():
+            axes = (
+                ("Area", "Landskrona", "Landskrona"),
+                ("Statistic", statistic, statistic),
+            )
+            unit = "SEK" if statistic == "Net amount" else "lines"
+            yield axes, unit, int(year), value, None

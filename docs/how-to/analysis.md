@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many people received student aid in my county? | [Compare student aid across counties](#compare-student-aid-across-counties) |
+| How can I compare county survey estimates? | [Choose a survey population](#choose-a-survey-population) |
+| How much did investors add to funds? | [Reconcile fund flows](#reconcile-fund-flows) |
 | How many occupations face shortages and rising demand? | [Explore recruitment and commuting](#explore-recruitment-and-commuting) |
 | How common is excess heat at home? | [Compare summer heat at home](#compare-summer-heat-at-home) |
 | Did Sweden import more services than it exported? | [Compare trade in services](#compare-trade-in-services) |
@@ -87,6 +90,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare student aid across counties
+
+Run [StudyAidByCounty](../../examples/StudyAidByCounty.graphql). In 2025, 78,468 people registered in Skåne received domestic student aid. Payments were SEK 6,112.7 million. The 239,130 borrowers in the same example had outstanding loans on 1 January. The borrower count includes people who completed their studies in earlier years.
+
+1. Choose one of the 21 labels returned by `classifications`.
+2. Replace `Skåne` in the first selector with your county. For a second column, copy that selector and change `statistic` to `People`. The named shortcut in the original example always selects Skåne.
+3. Keep the education level, year and sex fixed. For an academic year, use `academicDomesticAidLevelByCounty` and select the year the school year ended.
+
+## Choose a survey population
+
+Run [PupilWellbeing](../../examples/PupilWellbeing.graphql). Among 15-year-old girls in Skåne in the 2021/22 survey, 44% reported a lot of schoolwork stress and 7% reported always feeling lonely. These are separate responses. Their overlap is unknown.
+
+Run [ChildGreenSpace](../../examples/ChildGreenSpace.graphql) for a different survey. In 2019, reported access in Skåne was 96.4%, with published confidence limits of 95.7% and 97.2%. Keep `county`, `sex` and year fixed when requesting the two limits. See [survey populations](../reference/coverage.md#county-comparisons-financial-flows-and-economic-activity) before comparing different sources.
+
+## Reconcile fund flows
+
+Run [FundSaving](../../examples/FundSaving.graphql). In the fourth quarter of 2025, purchases of SEK 510,868 million less redemptions of SEK 420,483 million gave net saving of SEK 90,385 million. The reported closing holdings were SEK 8,839,906 million. Holdings can also change with market prices.
+
+Change `quarter` on the first selector to `Q1` for first-quarter net saving. The named holdings column stays at year end. To align the periods, copy the first selector into the second column and choose `flow: "Holdings"`.
 
 ## Explore recruitment and commuting
 

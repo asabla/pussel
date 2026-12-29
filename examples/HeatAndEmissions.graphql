@@ -1,0 +1,27 @@
+query HeatAndEmissions {
+  discover(topic: "climate", search: "miljöräkenskaper växthusgaser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      fourthQuarterHeat(year: 2025) {
+        wasteHeat { value unit }
+        heatPumps { value unit }
+        electricBoilers { value unit }
+      }
+      fourthQuarterEnergy(year: 2025) { coke { value unit } }
+    }
+    climate {
+      householdAirEmissions(year: 2025) {
+        greenhouse { value unit }
+        fossil { value unit }
+        fineParticles { value unit }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { energy: { industrialFuelEnergy: { industry: "Mining and manufacturing", fuel: "Natural gas", quarter: "Q4" } } }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+query FundSaving {
+  discover(topic: "finance", search: "fondsparande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      yearEndFundSaving(year: 2025) {
+        purchases { value unit }
+        redemptions { value unit }
+        net { value unit }
+        holdings { value unit }
+      }
+      fourthQuarterPremiums(year: 2025) { life { value unit } nonLife { value unit } }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { finance: { fundSavings: { flow: "Net saving", fund: "All", sector: "All", quarter: "Q4" } } }
+      { named: YEAR_END_FUND_SAVING_HOLDINGS }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

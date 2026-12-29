@@ -868,6 +868,30 @@ def local_cells(layout, raw):
                 yield ("Håbo", material), int(row[0]), int(row[index])
 
 
+def supplier_report_cells(layout, raw, source, cache, key):
+    assert json.loads(raw) == source["parts"]
+    for part in source["parts"]:
+        year = int(part["year"])
+        report = (cache / f"{key}-{year}").read_bytes()
+        assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        rows = list(
+            csv.DictReader(io.StringIO(report.decode("utf-8-sig")), delimiter=";")
+        )
+        total = Decimal(rows.pop()["belopp"].replace(" ", "").replace(",", "."))
+        amounts = [
+            Decimal(r["belopp"].replace(" ", "").replace(",", ".")) for r in rows
+        ]
+        assert sum(amounts) == total
+        yield ("Landskrona", "Net amount"), year, float(total)
+        yield ("Landskrona", "Lines"), year, len(rows)
+        yield ("Landskrona", "Negative lines"), year, sum(n < 0 for n in amounts)
+        yield (
+            ("Landskrona", "Outside report year"),
+            year,
+            sum(int(r["datum"][:4]) != year for r in rows),
+        )
+
+
 def ledger_cells(layout, raw, source, cache, key):
     assert json.loads(raw) == source["parts"]
     for part in source["parts"]:
@@ -963,6 +987,7 @@ def service_cells(plan, raw, source, cache, overrides):
     elif "files" in layout:
         reports = {
             "Varberg": ledger_cells,
+            "Landskrona": supplier_report_cells,
             "KB": library_cells,
             "Transportstyrelsen": airport_cells,
             "Skatteverket": tax_reports_cells,
@@ -1490,6 +1515,9 @@ def check_table(source, raw, series, plan, migration):
     time_labels = table["dimension"][time]["category"]["label"]
     subannual = plan.get("period") in ("monthly", "quarterly", "halfYear")
     periods = {label.upper(): code for code, label in time_labels.items()}
+    if key == "CSN-SURGSVA01a" and "2021 HÁLVÅR 2" in periods:
+        assert "2021 HALVÅR 2" not in periods
+        periods["2021 HALVÅR 2"] = periods.pop("2021 HÁLVÅR 2")
     years = (
         {}
         if subannual

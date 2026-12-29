@@ -1,0 +1,19 @@
+query TurnoutPlans {
+  discover(topic: "publicOpinion", search: "valdeltagandeplaner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      mayTurnoutPlans(year: 2025) {
+        yes { value unit }
+        maybe { value unit }
+        no { value unit }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { publicOpinion: { turnoutPlans: { previous: "All voters", plan: "Will vote", statistic: "Margin", month: "05" } } }
+    ]) {
+      rows { year readings { value unit } }
+    }
+  }
+}

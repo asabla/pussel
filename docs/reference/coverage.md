@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,230 | 832,749 | 6,030,696 |
+| SCB PxWeb v2 | 1,258 | 848,656 | 6,228,256 |
 | Kolada, national indicators | 4,394 | 8,173 | 100,350 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,421 | 353,372 | 1,401,210 |
-| CSN, student finance | 177 | 130,899 | 1,411,074 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,478 | 408,563 | 1,464,276 |
+| CSN, student finance | 209 | 169,032 | 1,733,131 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -58,7 +58,7 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Malmö stad, mapped transit services | 1 | 6 | 6 |
 | Open Knowledge Sverige, public data scores | 1 | 136 | 136 |
 | Umeå kommun, libraries and recreation | 5 | 26 | 380 |
-| Skövde kommun, playgrounds and charging stations | 2 | 2 | 2 |
+| Skövde kommun, recreation and charging stations | 4 | 4 | 4 |
 | Södertälje kommun, playgrounds, bicycle pumps and art | 3 | 3 | 3 |
 | Umeå Energi, consumption | 2 | 48 | 286 |
 | Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
@@ -68,9 +68,32 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Karlskrona kommun, cycling and bathing | 3 | 3 | 3 |
 | Tierps kommun, bathing sites | 1 | 1 | 1 |
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **7,920** | **1,373,940** | **9,578,752** |
+| Landskrona stad, annual supplier reports | 1 | 4 | 8 |
+| **Total** | **8,040** | **1,483,177** | **10,161,445** |
 
-The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,920 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,769 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 88 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,040 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,889 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## County comparisons, financial flows and economic activity
+
+These 120 portal datasets add 109,237 series and 582,693 numeric observations across 12 subjects and 38 concepts. They introduce 115 measures and extend the recreation map. The date ranges cover each feed as a whole. Individual series can have gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| CSN | 32 | 38,133 | 322,057 | 2002–2025 | CC0 |
+| Folkhälsomyndigheten | 57 | 55,191 | 63,066 | 2011–2022 | CC0 |
+| SCB statistical database | 28 | 15,907 | 197,560 | 1981–2025 | CC0 |
+| Landskrona stad | 1 | 4 | 8 | 2022–2023 | CC BY 4.0 |
+| Skövde kommun | 2 | 2 | 2 | 2026 | CC0 |
+
+**Counties.** The 21 names in `County` identify Swedish counties. Country totals and addresses outside Sweden are excluded from these selections. CSN uses county of registration. Calendar years, calendar halves and academic years are separate measures. H1 covers January to June and H2 covers July to December. Academic years use the closing year. Loan balances refer to 1 January. Students can receive several forms of support and can appear in both halves of a year.
+
+**Survey populations.** The weighted 2021/22 school survey used a regional sample covering 4,083 schools. The separate national sample covered 450. Select the same question, response, age and sex when comparing counties. The child environmental health survey has waves in 2011 and 2019. Age coverage varies by question. Neither survey identifies the students in the finance records.
+
+**National statistics.** The SCB tables include statistics from Finansinspektionen, Sveriges Riksbank and Statens energimyndighet. They cover fund saving, external accounts and positions, insurance, employment, productivity, prices, investment, fuel use, air emissions and voting intentions. The date range ends in 2025 for the monthly and quarterly tables. A quarter identifies a specific period within each year. Sector totals and their components overlap. Published balances may differ from the difference between rounded assets and liabilities.
+
+**Supplier reports.** Pussel aggregates the [Landskrona stad supplier ledgers](https://www.landskrona.se/leverantorsfakturor) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 2022 and 2023 downloads belong to one portal dataset. Signed amounts reconcile to each file’s total. The footer is excluded from line counts. A line can have a date outside the report year, and a voucher can span multiple lines. Only aggregates are served.
+
+**Outdoor sites.** Skövde’s register snapshot on 29 December 2026 adds 12 bathing facilities and four outdoor gyms with coordinates. A listing represents one site. Neither capacity nor current opening status is implied.
 
 ## Labour markets, prevention, monthly indicators and public facilities
 
