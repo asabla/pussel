@@ -93,6 +93,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "OpenKnowledge",
     "RegionSkane",
     "HydroObs",
     "OceanObs",
@@ -112,6 +113,8 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "OpenKnowledge": annual_regions.data_scores,
+    "Umea": annual_regions.branch_activity,
     "Vakin": annual_regions.waste_services,
     "VGR": annual_regions.county_bounds,
     "RegionSkane": annual_regions.population_projection,

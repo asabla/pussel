@@ -1,0 +1,24 @@
+query ReportedInfectionsBySex {
+  discover(topic: "health", search: "TBE") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      tbeBySex(year: 2025) {
+        total { value unit source { publisher portalUri } }
+        women { value unit }
+        men { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: TBE_BY_SEX_TOTAL }
+        { health: { reportedInfections: { infection: "Tick-borne encephalitis", sex: "All", statistic: "Rate" } } }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

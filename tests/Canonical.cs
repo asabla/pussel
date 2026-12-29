@@ -95,8 +95,8 @@ public sealed partial class Pilot
         Assert.Contains("sweden.transport.renewableShare", cross["data"]!["discover"]!.ToString());
 
         var concepts = cross["data"]!["sweden"]!["concepts"]!.AsArray();
-        Assert.Equal(407, concepts.Count);
-        Assert.Equal(2486, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
+        Assert.Equal(411, concepts.Count);
+        Assert.Equal(2567, concepts.SelectMany(c => c!["measures"]!.AsArray()).Select(m => (string)m!["path"]!).Distinct().Count());
         Assert.All(cross["data"]!["portal"]!["edges"]!.AsArray(), e => Assert.NotEmpty(e!["node"]!["concepts"]!.AsArray()));
 
         var sdl = Utf8GraphQLParser.Parse(await client.GetStringAsync("/graphql?sdl"));

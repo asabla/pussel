@@ -732,6 +732,52 @@ def projection_cells(layout, raw):
         yield cell, 2025, float(sum(values))
 
 
+def score_cells(layout, raw):
+    header, *rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")))
+    assert header[1:-3] == layout["headings"]
+    assert sorted(row[0] for row in rows) == ["AVERAGE", "SWE"]
+    for column, score in enumerate(layout["scores"], 1):
+        for row in rows:
+            yield (row[0], score), layout["edition"], int(row[column])
+
+
+def branch_cells(layout, raw):
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"):
+        name = row.pop("Bibliotek")
+        for heading, count in row.items():
+            label, year = heading.split()
+            assert label == layout["measure"]
+            if count:
+                yield (name,), int(year), Decimal(count)
+
+
+def check_mapped_listings(layout, raw, series, captured):
+    if layout["format"] == "json":
+        records = json.loads(raw)
+    else:
+        records = csv.DictReader(
+            io.StringIO(raw.decode("utf-8-sig")), delimiter=layout["delimiter"]
+        )
+    expected = []
+    for row in records:
+        if "point" in layout:
+            pair = row[layout["point"]].split(",")
+        else:
+            pair = [row[layout[axis]] for axis in ("latitude", "longitude")]
+        if layout.get("allowMissingPair") and pair == ["", ""]:
+            continue
+        lat, lon = map(float, pair)
+        expected.append((lat, lon, row[layout["name"]].strip()))
+    (item,) = series
+    assert item["snapshot"] == captured
+    assert [a["code"] for a in item["axes"]] == [layout["area"], layout["feature"]]
+    assert sorted(
+        (p["latitude"], p["longitude"], p["name"] or "") for p in item["locations"]
+    ) == sorted(expected)
+    assert item["points"] == [dict(year=int(captured[:4]), value=len(expected))]
+    return 1
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -745,6 +791,8 @@ def service_cells(plan, raw, source, cache, overrides):
         "HydroObs": discharge_cells,
         "OceanObs": ocean_cells,
         "SMHI": weather_cells,
+        "Umea": branch_cells,
+        "OpenKnowledge": score_cells,
         "Vakin": waste_cells,
         "VGR": boundary_cells,
         "RegionSkane": projection_cells,
@@ -1104,7 +1152,10 @@ def check_transit(raw, series, captured):
     return len(series)
 
 
-def check_register(raw, series, provider, captured):
+def check_register(raw, series, plan, captured):
+    if "feature" in plan["layout"]:
+        return check_mapped_listings(plan["layout"], raw, series, captured)
+    provider = plan["provider"]
     audits = {
         "KSamsok": check_collection,
         "EHealth": check_specifications,
@@ -1274,6 +1325,7 @@ def check_table(source, raw, series, plan, migration):
             "Tid",
             "time",
             "Kalenderår",
+            "Kalenderhalvår",
             "Studieår",
             "Läsår",
             "Period",
@@ -1285,8 +1337,8 @@ def check_table(source, raw, series, plan, migration):
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
-    subannual = plan.get("period") in ("monthly", "quarterly")
-    periods = {code.upper(): code for code in time_labels}
+    subannual = plan.get("period") in ("monthly", "quarterly", "halfYear")
+    periods = {label.upper(): code for code, label in time_labels.items()}
     years = (
         {}
         if subannual
@@ -1303,7 +1355,9 @@ def check_table(source, raw, series, plan, migration):
         for p in item["points"]:
             if "publication" in p:
                 continue
-            if plan.get("period") == "quarterly":
+            if plan.get("period") == "halfYear":
+                coords[time] = periods[f"{p['year']} HALVÅR {coords['Half']}"]
+            elif plan.get("period") == "quarterly":
                 coords[time] = periods[f"{p['year']}K{coords['Quarter']}"]
             elif plan.get("period") == "monthly":
                 coords[time] = f"{p['year']}M{coords['Month']}"
@@ -1320,7 +1374,7 @@ def check_table(source, raw, series, plan, migration):
     ):
         code = coords[dims.index(time)]
         year = (
-            int(code[:4])
+            int(time_labels[code][:4])
             if subannual
             else calendar_year(time, time_labels, code, source["provider"])
         )
@@ -1398,9 +1452,7 @@ def main():
         elif key == "Boverket-winter":
             checked += check_design_temperatures(raw, series, data["retrieved"])
         elif plan.get("layout", {}).get("snapshot"):
-            checked += check_register(
-                raw, series, source["provider"], data["retrieved"]
-            )
+            checked += check_register(raw, series, plan, data["retrieved"])
         elif "layout" in plan:
             cells = service_cells(plan, raw, source, cache, overrides)
             checked += check_measurements(key, series, cells)

@@ -103,3 +103,53 @@ def waste_services(raw, layout):
             raise ValueError("Invalid waste statistic")
         axes = (("Area", area, area), ("Indicator", indicator, indicator))
         yield axes, unit, int(year), float(value), None
+
+
+def branch_activity(raw, layout):
+    """Keep gaps in branch reporting distinct from published zeroes."""
+    rows = csv.reader(raw.decode("utf-8-sig").splitlines(), delimiter=";")
+    name, *columns = next(rows)
+    years = layout["years"]
+    if name != "Bibliotek" or columns != [
+        f"{layout['measure']} {year}" for year in years
+    ]:
+        raise ValueError("Unexpected branch activity calendar")
+    for branch, *values in rows:
+        if not branch.strip():
+            raise ValueError("Missing library branch")
+        for year, value in zip(years, values, strict=True):
+            if value:
+                count = Decimal(value)
+                if not count.is_finite() or count < 0 or count != int(count):
+                    raise ValueError("Invalid library count")
+                yield (
+                    (("Branch", branch, branch),),
+                    layout["unit"],
+                    year,
+                    int(count),
+                    None,
+                )
+
+
+def data_scores(raw, layout):
+    """Pillar and module scores can share a heading. Match the entire ordered header."""
+    rows = csv.reader(raw.decode("utf-8-sig").splitlines())
+    if next(rows) != [
+        "iso",
+        *layout["headings"],
+        "Country Name",
+        "Region Name",
+        "Sub Region Name",
+    ]:
+        raise ValueError("Unexpected data score columns")
+    expected = {"SWE": "Sweden", "AVERAGE": "AVERAGE"}
+    for code, *cells in rows:
+        if code not in expected or cells[-3] != expected.pop(code):
+            raise ValueError("Unexpected data score population")
+        for title, value in zip(layout["scores"], cells[:-3], strict=True):
+            if not value.isdecimal() or not 0 <= int(value) <= 100:
+                raise ValueError("Invalid data score")
+            axes = (("Population", code, code), ("Score", title, title))
+            yield axes, "points", layout["edition"], int(value), None
+    if expected:
+        raise ValueError("Incomplete score comparison")

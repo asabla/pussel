@@ -1,0 +1,135 @@
+"""Reporting periods, repeated headings, and map coverage must survive projection."""
+
+import json
+import unittest
+from datetime import date
+
+import annual
+import annual_regions
+import registers
+
+
+def half_year_rows(periods, values):
+    # Ordinals only describe storage order. An autumn-only table also starts at zero.
+    labels = {str(i): label for i, label in enumerate(periods)}
+    plan = dict(
+        provider="CSN",
+        publisher="Example",
+        dimensions=["Kalenderår", "Measure"],
+        period="halfYear",
+        metric=dict(
+            axis="Measure",
+            labels={"A": "Recipients", "B": "Payments"},
+            units={"A": "persons", "B": "SEK million"},
+        ),
+    )
+    table = {
+        "class": "dataset",
+        "source": "Example",
+        "label": "Aid",
+        "id": plan["dimensions"],
+        "dimension": {
+            "Kalenderår": {
+                "category": {"index": {k: int(k) for k in labels}, "label": labels}
+            },
+            "Measure": {
+                "category": {
+                    "index": {"A": 0, "B": 1},
+                    "label": plan["metric"]["labels"],
+                }
+            },
+        },
+        "size": [len(periods), 2],
+        "value": values,
+        "status": {"2": ".."},
+    }
+    return {s["id"]: s for s in annual.jsonstat("aid", plan, json.dumps(table), {})}
+
+
+class StudyPeriods(unittest.TestCase):
+    def test_calendar_labels_determine_halves_and_offsets(self):
+        rows = half_year_rows(
+            ["2025 halvår 2", "2024 halvår 2", "2025 halvår 1"], [0, 8, None, 3, 7, 4]
+        )
+        self.assertEqual(
+            rows["aid:A:H2"]["points"],
+            [
+                dict(year=2024, value=None, flag=".."),
+                dict(year=2025, value=0, flag=None),
+            ],
+        )
+        self.assertEqual(rows["aid:B:H1"]["points"][0]["value"], 4)
+        self.assertEqual(rows["aid:B:H1"]["unit"], "SEK million")
+
+    def test_an_autumn_series_has_no_spring_estimate(self):
+        rows = half_year_rows(["2025 halvår 2"], [5, 9])
+        self.assertEqual(set(rows), {"aid:A:H2", "aid:B:H2"})
+
+    def test_rejects_repeated_or_malformed_periods(self):
+        for second in ("2024 halvår 1", "2024 halvår 3", "2024"):
+            with self.subTest(second=second), self.assertRaises(ValueError):
+                half_year_rows(["2024 halvår 1", second], [1, 2, 3, 4])
+
+
+class PublishedComparisons(unittest.TestCase):
+    def test_duplicate_headings_keep_both_scores_and_a_zero(self):
+        layout = dict(
+            edition=2022,
+            headings=["Governance", "Governance"],
+            scores=["Pillar", "Module"],
+        )
+        raw = b"iso,Governance,Governance,Country Name,Region Name,Sub Region Name\nSWE,0,50,Sweden,X,Y\nAVERAGE,60,30,AVERAGE,X,Y"
+        rows = list(annual_regions.data_scores(raw, layout))
+        self.assertEqual(
+            [(axes[1][1], value) for axes, _, _, value, _ in rows],
+            [("Pillar", 0), ("Module", 50), ("Pillar", 60), ("Module", 30)],
+        )
+        for invalid in (
+            raw.split(b"\nAVERAGE")[0],
+            raw.replace(b"50", b"101"),
+            raw.replace(b"Governance", b"Gov", 1),
+        ):
+            with self.assertRaises(ValueError):
+                list(annual_regions.data_scores(invalid, layout))
+
+    def test_branch_gaps_are_distinct_from_zero(self):
+        layout = dict(measure="Visits", years=[2025, 2024], unit="visits")
+        raw = b"Bibliotek;Visits 2025;Visits 2024\nCentral;;0.0"
+        (row,) = annual_regions.branch_activity(raw, layout)
+        self.assertEqual(row[2:], (2024, 0, None))
+        with self.assertRaises(ValueError):
+            list(annual_regions.branch_activity(raw.replace(b"0.0", b"1.2"), layout))
+
+
+class MapCoverage(unittest.TestCase):
+    def project(self, raw):
+        layout = dict(
+            area="Area",
+            feature="Libraries",
+            format="csv",
+            delimiter=";",
+            id="Id",
+            name="Name",
+            latitude="Y",
+            longitude="X",
+            allowMissingPair=True,
+        )
+        return list(
+            registers.mapped_locations(
+                "map", b"Id;Name;Y;X\n" + raw, date(2026, 1, 1), layout
+            )
+        )
+
+    def test_colocated_listings_keep_distinct_ids(self):
+        (row,) = self.project(b"1;A;60;18\n2;B;60;18\n3;C;;")
+        self.assertEqual(row["points"], [dict(year=2026, value=2)])
+        self.assertEqual([p["name"] for p in row["locations"]], ["A", "B"])
+
+    def test_rejects_reused_ids_and_incomplete_or_swapped_coordinates(self):
+        for extra in (b"1;B;61;18", b"2;B;;18", b"2;B;18;60"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.project(b"1;A;60;18\n" + extra)
+
+
+if __name__ == "__main__":
+    unittest.main()

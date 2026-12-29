@@ -41,7 +41,7 @@ class Architecture(unittest.TestCase):
         for f in names:
             self.assertNotRegex(
                 f.read_text(),
-                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|Vakin-|Malmo-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
+                r"TAB\d+|FOHM-|SMHI\d+|sdg_\d+|Courts-|SLU-|IAF-|Kronofogden-|Transportstyrelsen-|Kolada-|FK-|EI-|Formas-|Vinnova-|Digg-|PTS-|PRO-|Svk-|SVA-|Vardbetyg-|Barnsakert-|CivicTech-|Riksarkivet-|JobTech-|Skolverket-|MPA-|Avropa-|MYH-|KSamsok-|EHealth-|Swedac-|HydroObs-|OceanObs-|RegionSkane-|VGR-|OpenKnowledge-|Umea-|Skovde-|Sodertalje-|Vakin-|Malmo-|SHARK-|PRV-|Nobel-|Skjutsgruppen-|Snusjakten-|KB-|NV-|SwedishPolls-|Lansstyrelserna-|https?://",
             )
         with gzip.open(root / "Data/semantics.json.gz") as f:
             metadata = json.load(f)
@@ -98,6 +98,7 @@ class Architecture(unittest.TestCase):
                 self.assertEqual(record["kind"], "DATASET")
                 by = source["provider"] in (
                     "RegionSkane",
+                    "OpenKnowledge",
                     "SMHI",
                     "Snusjakten",
                     "Kolada",
@@ -130,7 +131,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 7158)
+        self.assertEqual(len(linked), 7331)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

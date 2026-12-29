@@ -571,6 +571,13 @@ public sealed partial class Discovery
         BindQuarterlyGas();
         BindQuarterlyMarkets();
         BindQuarterlyAccounts();
+        BindStudentPayments();
+        BindHealthWindows();
+        BindWeeklyExercise();
+        BindEquityOwnership();
+        BindEmployeeTraining();
+        BindOpenData();
+        BindCommunityFacilities();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -3910,6 +3917,77 @@ public sealed partial class Discovery
         Map("GovernmentAccountsFourthQuarterBudgetFacts.revenue", "governmentAccounts.fourthQuarterBudgetRevenue", "million SEK");
         Map("GovernmentAccountsFourthQuarterBudgetFacts.spending", "governmentAccounts.fourthQuarterBudgetSpending", "million SEK");
         Map("GovernmentAccountsFourthQuarterBudgetFacts.balance", "governmentAccounts.fourthQuarterBudgetBalance", "million SEK");
+    }
+
+    private void BindStudentPayments()
+    {
+        Map("StudentFinanceBoardingByHalfFacts.firstHalf", "studentFinance.boardingByHalfFirstHalf", "SEK million");
+        Map("StudentFinanceBoardingByHalfFacts.secondHalf", "studentFinance.boardingByHalfSecondHalf", "SEK million");
+
+        Map("StudentFinanceRetrainingByHalfFacts.firstHalf", "studentFinance.retrainingByHalfFirstHalf", "SEK million");
+        Map("StudentFinanceRetrainingByHalfFacts.secondHalf", "studentFinance.retrainingByHalfSecondHalf", "SEK million");
+
+        Map("StudentFinanceSchoolAidByHalfFacts.firstHalf", "studentFinance.schoolAidByHalfFirstHalf", "SEK million");
+        Map("StudentFinanceSchoolAidByHalfFacts.secondHalf", "studentFinance.schoolAidByHalfSecondHalf", "SEK million");
+
+        Map("StudentFinanceStudentPaymentsFacts.firstHalf", "studentFinance.studentPaymentsFirstHalf", "SEK million");
+        Map("StudentFinanceStudentPaymentsFacts.secondHalf", "studentFinance.studentPaymentsSecondHalf", "SEK million");
+        Map("StudentFinanceStudentPaymentsFacts.firstHalfRecipients", "studentFinance.studentPaymentsFirstHalfRecipients", "persons");
+        Map("StudentFinanceStudentPaymentsFacts.secondHalfRecipients", "studentFinance.studentPaymentsSecondHalfRecipients", "persons");
+
+        Map("StudentFinanceAutumnParticipationFacts.students", "studentFinance.autumnParticipationStudents", "persons");
+        Map("StudentFinanceAutumnParticipationFacts.supportShare", "studentFinance.autumnParticipationSupportShare", "%");
+    }
+
+    private void BindHealthWindows()
+    {
+        Map("HealthTbeBySexFacts.total", "health.tbeBySexTotal", "cases");
+        Map("HealthTbeBySexFacts.women", "health.tbeBySexWomen", "cases");
+        Map("HealthTbeBySexFacts.men", "health.tbeBySexMen", "cases");
+
+        Map("HealthInfantSurvivalFacts.firstWeek", "health.infantSurvivalFirstWeek", "deaths per 1,000 births");
+        Map("HealthInfantSurvivalFacts.firstYear", "health.infantSurvivalFirstYear", "deaths per 1,000 births");
+
+        Map("HealthDiabetesRegistrationFacts.incidence", "health.diabetesRegistrationIncidence", "cases per 100,000 residents");
+        Map("HealthDiabetesRegistrationFacts.prevalence", "health.diabetesRegistrationPrevalence", "cases per 100,000 residents");
+
+        Map("HealthMentalDistressFacts.share", "health.mentalDistressShare", "%");
+        Map("HealthMentalDistressFacts.responses", "health.mentalDistressResponses", "responses");
+    }
+
+    private void BindWeeklyExercise()
+    {
+        Map("LivingHabitsWeeklyExerciseFacts.share", "livingHabits.weeklyExerciseShare", "%");
+        Map("LivingHabitsWeeklyExerciseFacts.lower", "livingHabits.weeklyExerciseLower", "%");
+        Map("LivingHabitsWeeklyExerciseFacts.upper", "livingHabits.weeklyExerciseUpper", "%");
+    }
+
+    private void BindEquityOwnership()
+    {
+        Map("FinanceDecemberOwnershipFacts.populationShare", "finance.decemberOwnershipPopulationShare", "%");
+        Map("FinanceDecemberOwnershipFacts.marketValue", "finance.decemberOwnershipMarketValue", "million SEK");
+        Map("FinanceDecemberOwnershipFacts.householdShare", "finance.decemberOwnershipHouseholdShare", "%");
+    }
+
+    private void BindEmployeeTraining()
+    {
+        Map("WorkAutumnTrainingFacts.participation", "work.autumnTrainingParticipation", "%");
+        Map("WorkAutumnTrainingFacts.timeShare", "work.autumnTrainingTimeShare", "%");
+    }
+
+    private void BindOpenData()
+    {
+        Map("PublicAdministrationDataOpennessFacts.sweden", "publicAdministration.dataOpennessSweden", "points");
+        Map("PublicAdministrationDataOpennessFacts.average", "publicAdministration.dataOpennessAverage", "points");
+    }
+
+    private void BindCommunityFacilities()
+    {
+        Map("CultureCentralLibraryFacts.loans", "culture.centralLibraryLoans", "loans");
+        Map("CultureCentralLibraryFacts.visits", "culture.centralLibraryVisits", "visits");
+
+        Map("CulturePlaygroundMapsFacts.skovde", "culture.playgroundMapsSkovde", "listings");
+        Map("CulturePlaygroundMapsFacts.sodertalje", "culture.playgroundMapsSodertalje", "listings");
     }
 
     private void BindEcosystems()

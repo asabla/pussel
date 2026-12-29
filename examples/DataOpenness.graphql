@@ -1,0 +1,18 @@
+query DataOpenness {
+  discover(topic: "publicAdministration", search: "öppna data") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicAdministration {
+      dataOpenness(year: 2022) {
+        sweden { value unit source { publisher licence portalUri } }
+        average { value unit }
+      }
+      dataAccessScores {
+        classifications(dimension: "Score", search: "Governance") {
+          edges { node { value } }
+        }
+      }
+    }
+  }
+}

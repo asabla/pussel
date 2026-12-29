@@ -1,0 +1,31 @@
+# The selected year ends each reporting window. Survey waves can have gaps.
+query HealthWindows {
+  discover(topic: "livingHabits", search: "stillasittande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    livingHabits {
+      weeklyExercise(year: 2024) {
+        share { value unit source { publisher portalUri } }
+        lower { value unit }
+        upper { value unit }
+      }
+    }
+    health {
+      diabetesRegistration(year: 2023) {
+        incidence { value unit }
+        prevalence { value unit }
+      }
+      infantSurvival(year: 2025) {
+        firstWeek { value unit }
+        firstYear { value unit }
+      }
+    }
+    compare(fromYear: 2022, toYear: 2024, series: [
+      { named: MENTAL_DISTRESS_SHARE }
+      { named: MENTAL_DISTRESS_RESPONSES }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

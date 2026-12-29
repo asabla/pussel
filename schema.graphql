@@ -1428,6 +1428,28 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnership(year: Int!): FinanceDecemberOwnershipFacts
+  """Households share of market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipHouseholdShare: StatisticalSeries!
+  """Total market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipMarketValue: StatisticalSeries!
+  """Shareholders in the population in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipPopulationShare: StatisticalSeries!
+  """Published percentages by market, age and sex. A shareholder may hold shares on several markets. End of June or December. Sector classifications changed in December 2014."""
+  shareholdersByVenue: Measure!
+  """Totals in millions of kronor. Means and medians in thousands of kronor. End of June or December. Sector classifications changed in December 2014."""
+  portfolioValues: Measure!
+  """Percentage of the population holding shares by age and sex. End of June or December. Sector classifications changed in December 2014."""
+  shareholderParticipation: Measure!
+  """Holdings, value and voting power by securities account registration. End of June or December. Sector classifications changed in December 2014."""
+  registrationType: Measure!
+  """Market value and venue shares through June 2006 under the earlier venue classification. End of June or December. Sector classifications changed in December 2014."""
+  earlyMarketOwnership: Measure!
+  """Market value and venue shares from December 2006. End of June or December. Sector classifications changed in December 2014."""
+  marketOwnership: Measure!
+  """Holdings in listed companies include unlisted share classes. Compare market value with sector shares of value and votes. End of June or December. Sector classifications changed in December 2014."""
+  listedEquities: Measure!
   """Share of non-performing loans within each borrower group at the end of the fourth quarter."""
   fourthQuarterLoanQuality(year: Int!): FinanceFourthQuarterLoanQualityFacts
   """Fourth-quarter net transactions in billion SEK. Goods and services form part of the current account."""
@@ -1619,6 +1641,50 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Severe psychological distress in four-year survey periods by ending year."""
+  mentalDistress(year: Int!): HealthMentalDistressFacts
+  """Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  diabetesRegistration(year: Int!): HealthDiabetesRegistrationFacts
+  """Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  infantSurvival(year: Int!): HealthInfantSurvivalFacts
+  """Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySex(year: Int!): HealthTbeBySexFacts
+  """Responses on severe distress. Severe psychological distress in four-year survey periods by ending year."""
+  mentalDistressResponses: StatisticalSeries!
+  """Severe distress share. Severe psychological distress in four-year survey periods by ending year."""
+  mentalDistressShare: StatisticalSeries!
+  """Registered type 2 diabetes prevalence. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  diabetesRegistrationPrevalence: StatisticalSeries!
+  """New type 2 diabetes registrations. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  diabetesRegistrationIncidence: StatisticalSeries!
+  """Mortality in the first year. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  infantSurvivalFirstYear: StatisticalSeries!
+  """Mortality in the first week. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  infantSurvivalFirstWeek: StatisticalSeries!
+  """Reported TBE cases among men. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexMen: StatisticalSeries!
+  """Reported TBE cases among women. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexWomen: StatisticalSeries!
+  """Reported tick-borne encephalitis cases. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexTotal: StatisticalSeries!
+  """Dental health and unmet care. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  dentalWindows: Measure!
+  """General health and long-term conditions. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  selfRatedWindows: Measure!
+  """Distress, anxiety and wellbeing. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  mentalHealthWindows: Measure!
+  """Four-year rates per 100,000 residents by ending year. New registrations measure incidence. All registered cases measure prevalence."""
+  typeTwoDiabetesWindows: Measure!
+  """Five-year rates per 100,000 residents aged 25 and over by ending year. Separate crude and age-standardised rates."""
+  vascularIncidenceWindows: Measure!
+  """Five-year rates per 1,000 births by ending year. The first week, month and year overlap."""
+  infantMortalityWindows: Measure!
+  """Deaths per 100,000 in the respective population aged 25 or older. Five-year periods by ending year."""
+  cancerMortalityWindows: Measure!
+  """Deaths per 100,000 residents in overlapping five-year periods by ending year. Premature mortality covers ages 25 to 64. Other series cover ages 25 and over."""
+  causeMortalityWindows: Measure!
+  """Annual reports and rates per 100,000 residents. Cases can be acquired abroad. Select one infection and use the published total across sexes."""
+  reportedInfections: Measure!
   """Published uncertainty in percentage points for mental health in the adult population. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   wellbeingSurveyMargins: Measure!
   """Positive assessments of overall or oral health. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
@@ -1988,6 +2054,48 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Staff training across industries in the six months ending in December."""
+  autumnTraining(year: Int!): WorkAutumnTrainingFacts
+  """Second half training share of working time. Staff training across industries in the six months ending in December."""
+  autumnTrainingTimeShare: StatisticalSeries!
+  """Second half course participation rate. Staff training across industries in the six months ending in December."""
+  autumnTrainingParticipation: StatisticalSeries!
+  """Training time and participation by time in role. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  roleTraining: Measure!
+  """Training time and participation by employment duration. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  tenureTraining: Measure!
+  """Training time and participation by union and sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTraining: Measure!
+  """Training time and participation by employer size. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  employerTraining: Measure!
+  """Training time and participation by industry. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  industryTraining: Measure!
+  """Course participation and duration by subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseDuration: Measure!
+  """Employed people by learning format and employer size. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  employerTrainingFormat: Measure!
+  """Employees in training by industry. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  industryParticipants: Measure!
+  """Training during work or leisure by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingSchedule: Measure!
+  """Training during work or leisure by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingSchedule: Measure!
+  """Company-specific training by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingFocus: Measure!
+  """Company-specific training by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingFocus: Measure!
+  """Learning format by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingFormat: Measure!
+  """Learning format by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingFormat: Measure!
+  """Course participation by age and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseSubjectsByAge: Measure!
+  """Course participation by sex and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseSubjectsBySex: Measure!
+  """Course participation by union and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionCourseSubjects: Measure!
+  """Course participation by sector and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorCourseSubjects: Measure!
   """Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
   secondQuarterVacancies(year: Int!): WorkSecondQuarterVacanciesFacts
   """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
@@ -2523,6 +2631,8 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Charging stations and bicycle pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  travelFacilities: Measure!
   """Mapped bus services in Malmö by direction. Count both directions separately."""
   malmoNetwork(year: Int!): TransportMalmoNetworkFacts
   """Directional regional bus services in Malmö. Mapped bus services in Malmö by direction. Count both directions separately."""
@@ -3332,6 +3442,104 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Student support participation from July to December across education levels."""
+  autumnParticipation(year: Int!): StudentFinanceAutumnParticipationFacts
+  """Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPayments(year: Int!): StudentFinanceStudentPaymentsFacts
+  """School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  schoolAidByHalf(year: Int!): StudentFinanceSchoolAidByHalfFacts
+  """Retraining support paid in million SEK across schools and study loads."""
+  retrainingByHalf(year: Int!): StudentFinanceRetrainingByHalfFacts
+  """School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  boardingByHalf(year: Int!): StudentFinanceBoardingByHalfFacts
+  """Students receiving support in the second half. Student support participation from July to December across education levels."""
+  autumnParticipationSupportShare: StatisticalSeries!
+  """Students in the second half. Student support participation from July to December across education levels."""
+  autumnParticipationStudents: StatisticalSeries!
+  """Second half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsSecondHalfRecipients: StatisticalSeries!
+  """First half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsFirstHalfRecipients: StatisticalSeries!
+  """Second half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsSecondHalf: StatisticalSeries!
+  """First half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsFirstHalf: StatisticalSeries!
+  """Second half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  schoolAidByHalfSecondHalf: StatisticalSeries!
+  """First half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  schoolAidByHalfFirstHalf: StatisticalSeries!
+  """Second half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  retrainingByHalfSecondHalf: StatisticalSeries!
+  """First half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  retrainingByHalfFirstHalf: StatisticalSeries!
+  """Boarding payments from July to December. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  boardingByHalfSecondHalf: StatisticalSeries!
+  """Boarding payments from January to June. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  boardingByHalfFirstHalf: StatisticalSeries!
+  """Second-half student support participation by level and birthplace. H2 covers July to December. A student can receive several types of support."""
+  aidByBackground: Measure!
+  """Second-half student support participation by university subject. H2 covers July to December. A student can receive several types of support."""
+  aidBySubject: Measure!
+  """Second-half student support participation by higher education setting. H2 covers July to December. A student can receive several types of support."""
+  aidCoverage: Measure!
+  """Second-half student support participation by level and school. H2 covers July to December. A student can receive several types of support."""
+  aidCoverageByLevel: Measure!
+  """Second-half student support participation by education level. H2 covers July to December. A student can receive several types of support."""
+  aidByStudentLevel: Measure!
+  """Second-half student support participation by age. H2 covers July to December. A student can receive several types of support."""
+  aidByStudentAge: Measure!
+  """Second-half student support participation by study load. H2 covers July to December. A student can receive several types of support."""
+  aidByIntensity: Measure!
+  """Second-half student support participation by place of birth. H2 covers July to December. A student can receive several types of support."""
+  aidByOrigin: Measure!
+  """Student finance by education level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelAge: Measure!
+  """Student finance by education level and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelPace: Measure!
+  """Student finance by education and grant levels. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelGrant: Measure!
+  """Student finance by pace and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinancePaceAge: Measure!
+  """Student finance by pace and grant level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinancePaceGrant: Measure!
+  """Student finance by school and education level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolLevel: Measure!
+  """Student finance by school and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolPace: Measure!
+  """Student finance by school and grant level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolGrant: Measure!
+  """Student finance by grant level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceGrantAge: Measure!
+  """School aid recipients by world region. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolAbroad: Measure!
+  """School aid by study location and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolAge: Measure!
+  """Domestic school aid by school and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolType: Measure!
+  """Education entry grant by level and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryLevel: Measure!
+  """Education entry grant by school, level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryAge: Measure!
+  """Education entry grant by school and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryPace: Measure!
+  """Retraining support by age and annual income. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionAgeIncome: Measure!
+  """Retraining support by education level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionLevelAge: Measure!
+  """Retraining support by school and annual income. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionIncome: Measure!
+  """Retraining support by school and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionAge: Measure!
+  """Retraining support by school and education level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionLevel: Measure!
+  """Retraining support by school and study pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionPace: Measure!
+  """Boarding allowance by distance. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearBoarding: Measure!
+  """Domestic boarding allowance by distance and school. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearBoardingSchool: Measure!
+  """Extra school allowance by financial means. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearExtraAllowance: Measure!
   """Student finance in Sweden by calendar year of payment, with amounts in million SEK."""
   domesticAid(year: Int!): StudentFinanceDomesticAidFacts
   """Student finance abroad for the year of study. Payment dates may fall outside this year. Amounts are in million SEK."""
@@ -4069,6 +4277,12 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Households share of market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipHouseholdShare: Reading!
+  """Total market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipMarketValue: Reading!
+  """Shareholders in the population in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  decemberOwnershipPopulationShare: Reading!
   """Business non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
   fourthQuarterLoanQualityCompanies: Reading!
   """Household non-performing loan share in the fourth quarter. Share of non-performing loans within each borrower group at the end of the fourth quarter."""
@@ -4134,6 +4348,24 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Responses on severe distress. Severe psychological distress in four-year survey periods by ending year."""
+  mentalDistressResponses: Reading!
+  """Severe distress share. Severe psychological distress in four-year survey periods by ending year."""
+  mentalDistressShare: Reading!
+  """Registered type 2 diabetes prevalence. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  diabetesRegistrationPrevalence: Reading!
+  """New type 2 diabetes registrations. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  diabetesRegistrationIncidence: Reading!
+  """Mortality in the first year. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  infantSurvivalFirstYear: Reading!
+  """Mortality in the first week. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  infantSurvivalFirstWeek: Reading!
+  """Reported TBE cases among men. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexMen: Reading!
+  """Reported TBE cases among women. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexWomen: Reading!
+  """Reported tick-borne encephalitis cases. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  tbeBySexTotal: Reading!
   """August infections of unknown origin. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
   salmonellaOriginsUnknown: Reading!
   """August infections acquired abroad. August Salmonella notifications by place of infection. Some reports have no known exposure location."""
@@ -4277,6 +4509,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Second half training share of working time. Staff training across industries in the six months ending in December."""
+  autumnTrainingTimeShare: Reading!
+  """Second half course participation rate. Staff training across industries in the six months ending in December."""
+  autumnTrainingParticipation: Reading!
   """Margin for the second-quarter job count. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
   secondQuarterVacanciesMargin: Reading!
   """Unadvertised positions in the second quarter. Second-quarter openings across all sectors. Advertised and unadvertised positions use the same reporting population."""
@@ -4793,6 +5029,30 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Students receiving support in the second half. Student support participation from July to December across education levels."""
+  autumnParticipationSupportShare: Reading!
+  """Students in the second half. Student support participation from July to December across education levels."""
+  autumnParticipationStudents: Reading!
+  """Second half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsSecondHalfRecipients: Reading!
+  """First half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsFirstHalfRecipients: Reading!
+  """Second half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsSecondHalf: Reading!
+  """First half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  studentPaymentsFirstHalf: Reading!
+  """Second half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  schoolAidByHalfSecondHalf: Reading!
+  """First half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  schoolAidByHalfFirstHalf: Reading!
+  """Second half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  retrainingByHalfSecondHalf: Reading!
+  """First half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  retrainingByHalfFirstHalf: Reading!
+  """Boarding payments from July to December. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  boardingByHalfSecondHalf: Reading!
+  """Boarding payments from January to June. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  boardingByHalfFirstHalf: Reading!
   """Finance for studies in Sweden. Student finance in Sweden by calendar year of payment, with amounts in million SEK."""
   domesticAidPayments: Reading!
   """Recipients studying in Sweden. Student finance in Sweden by calendar year of payment, with amounts in million SEK."""
@@ -5099,6 +5359,76 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Boarding payments from January to June. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  BOARDING_BY_HALF_FIRST_HALF
+  """Boarding payments from July to December. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  BOARDING_BY_HALF_SECOND_HALF
+  """First half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  RETRAINING_BY_HALF_FIRST_HALF
+  """Second half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  RETRAINING_BY_HALF_SECOND_HALF
+  """First half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  SCHOOL_AID_BY_HALF_FIRST_HALF
+  """Second half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  SCHOOL_AID_BY_HALF_SECOND_HALF
+  """First half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  STUDENT_PAYMENTS_FIRST_HALF
+  """Second half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  STUDENT_PAYMENTS_SECOND_HALF
+  """First half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  STUDENT_PAYMENTS_FIRST_HALF_RECIPIENTS
+  """Second half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  STUDENT_PAYMENTS_SECOND_HALF_RECIPIENTS
+  """Students in the second half. Student support participation from July to December across education levels."""
+  AUTUMN_PARTICIPATION_STUDENTS
+  """Students receiving support in the second half. Student support participation from July to December across education levels."""
+  AUTUMN_PARTICIPATION_SUPPORT_SHARE
+  """Reported tick-borne encephalitis cases. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  TBE_BY_SEX_TOTAL
+  """Reported TBE cases among women. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  TBE_BY_SEX_WOMEN
+  """Reported TBE cases among men. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  TBE_BY_SEX_MEN
+  """Mortality in the first week. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  INFANT_SURVIVAL_FIRST_WEEK
+  """Mortality in the first year. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  INFANT_SURVIVAL_FIRST_YEAR
+  """New type 2 diabetes registrations. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  DIABETES_REGISTRATION_INCIDENCE
+  """Registered type 2 diabetes prevalence. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  DIABETES_REGISTRATION_PREVALENCE
+  """Weekly physical activity share. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  WEEKLY_EXERCISE_SHARE
+  """Weekly activity lower confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  WEEKLY_EXERCISE_LOWER
+  """Weekly activity upper confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  WEEKLY_EXERCISE_UPPER
+  """Severe distress share. Severe psychological distress in four-year survey periods by ending year."""
+  MENTAL_DISTRESS_SHARE
+  """Responses on severe distress. Severe psychological distress in four-year survey periods by ending year."""
+  MENTAL_DISTRESS_RESPONSES
+  """Shareholders in the population in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  DECEMBER_OWNERSHIP_POPULATION_SHARE
+  """Total market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  DECEMBER_OWNERSHIP_MARKET_VALUE
+  """Households share of market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  DECEMBER_OWNERSHIP_HOUSEHOLD_SHARE
+  """Second half course participation rate. Staff training across industries in the six months ending in December."""
+  AUTUMN_TRAINING_PARTICIPATION
+  """Second half training share of working time. Staff training across industries in the six months ending in December."""
+  AUTUMN_TRAINING_TIME_SHARE
+  """Swedish open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  DATA_OPENNESS_SWEDEN
+  """Published average open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  DATA_OPENNESS_AVERAGE
+  """Umeå city library loans. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  CENTRAL_LIBRARY_LOANS
+  """Umeå city library visits. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  CENTRAL_LIBRARY_VISITS
+  """Mapped playgrounds in Skövde. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  PLAYGROUND_MAPS_SKOVDE
+  """Mapped playgrounds in Södertälje. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  PLAYGROUND_MAPS_SODERTALJE
   """Bulky waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
   UMEA_COLLECTION_BULKY
   """Hazardous waste collected in Umeå. Waste collected per person in Umeå. Hazardous waste includes electronics and batteries."""
@@ -10856,6 +11186,20 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Published percentages by market, age and sex. A shareholder may hold shares on several markets. End of June or December. Sector classifications changed in December 2014."""
+  shareholdersByVenue: ShareholdersByVenueChoices
+  """Totals in millions of kronor. Means and medians in thousands of kronor. End of June or December. Sector classifications changed in December 2014."""
+  portfolioValues: PortfolioValuesChoices
+  """Percentage of the population holding shares by age and sex. End of June or December. Sector classifications changed in December 2014."""
+  shareholderParticipation: ShareholderParticipationChoices
+  """Holdings, value and voting power by securities account registration. End of June or December. Sector classifications changed in December 2014."""
+  registrationType: RegistrationTypeChoices
+  """Market value and venue shares through June 2006 under the earlier venue classification. End of June or December. Sector classifications changed in December 2014."""
+  earlyMarketOwnership: EarlyMarketOwnershipChoices
+  """Market value and venue shares from December 2006. End of June or December. Sector classifications changed in December 2014."""
+  marketOwnership: MarketOwnershipChoices
+  """Holdings in listed companies include unlisted share classes. Compare market value with sector shares of value and votes. End of June or December. Sector classifications changed in December 2014."""
+  listedEquities: ListedEquitiesChoices
   """Cross-border trade credit in million SEK. Distinguish transactions during the quarter from closing balances."""
   corporateTradeCredits: CorporateTradeCreditsChoices
   """Outstanding and non-performing loan balances in million SEK. The share uses outstanding loans to the same borrower group."""
@@ -12140,6 +12484,24 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Dental health and unmet care. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  dentalWindows: DentalWindowsChoices
+  """General health and long-term conditions. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  selfRatedWindows: SelfRatedWindowsChoices
+  """Distress, anxiety and wellbeing. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  mentalHealthWindows: MentalHealthWindowsChoices
+  """Four-year rates per 100,000 residents by ending year. New registrations measure incidence. All registered cases measure prevalence."""
+  typeTwoDiabetesWindows: TypeTwoDiabetesWindowsChoices
+  """Five-year rates per 100,000 residents aged 25 and over by ending year. Separate crude and age-standardised rates."""
+  vascularIncidenceWindows: VascularIncidenceWindowsChoices
+  """Five-year rates per 1,000 births by ending year. The first week, month and year overlap."""
+  infantMortalityWindows: InfantMortalityWindowsChoices
+  """Deaths per 100,000 in the respective population aged 25 or older. Five-year periods by ending year."""
+  cancerMortalityWindows: CancerMortalityWindowsChoices
+  """Deaths per 100,000 residents in overlapping five-year periods by ending year. Premature mortality covers ages 25 to 64. Other series cover ages 25 and over."""
+  causeMortalityWindows: CauseMortalityWindowsChoices
+  """Annual reports and rates per 100,000 residents. Cases can be acquired abroad. Select one infection and use the published total across sexes."""
+  reportedInfections: ReportedInfectionsChoices
   """Published uncertainty in percentage points for mental health in the adult population. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   wellbeingSurveyMargins: WellbeingSurveyMarginsChoices
   """Positive assessments of overall or oral health. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
@@ -12772,6 +13134,42 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Training time and participation by time in role. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  roleTraining: RoleTrainingChoices
+  """Training time and participation by employment duration. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  tenureTraining: TenureTrainingChoices
+  """Training time and participation by union and sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTraining: UnionTrainingChoices
+  """Training time and participation by employer size. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  employerTraining: EmployerTrainingChoices
+  """Training time and participation by industry. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  industryTraining: IndustryTrainingChoices
+  """Course participation and duration by subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseDuration: CourseDurationChoices
+  """Employed people by learning format and employer size. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  employerTrainingFormat: EmployerTrainingFormatChoices
+  """Employees in training by industry. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  industryParticipants: IndustryParticipantsChoices
+  """Training during work or leisure by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingSchedule: UnionTrainingScheduleChoices
+  """Training during work or leisure by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingSchedule: SectorTrainingScheduleChoices
+  """Company-specific training by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingFocus: UnionTrainingFocusChoices
+  """Company-specific training by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingFocus: SectorTrainingFocusChoices
+  """Learning format by union. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionTrainingFormat: UnionTrainingFormatChoices
+  """Learning format by sector. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorTrainingFormat: SectorTrainingFormatChoices
+  """Course participation by age and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseSubjectsByAge: CourseSubjectsByAgeChoices
+  """Course participation by sex and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  courseSubjectsBySex: CourseSubjectsBySexChoices
+  """Course participation by union and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  unionCourseSubjects: UnionCourseSubjectsChoices
+  """Course participation by sector and subject. Staff training in the half year ending in June or December. People can attend multiple courses."""
+  sectorCourseSubjects: SectorCourseSubjectsChoices
   """Openings as a percentage of employment. Margins are in percentage points."""
   openingsPerEmployment: OpeningsPerEmploymentChoices
   """Number of open positions and survey margin for businesses by employee count."""
@@ -13124,6 +13522,8 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Charging stations and bicycle pumps. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  travelFacilities: TravelFacilitiesChoices
   """Count of directional services by type on the Malmö network map. Each direction counts separately. Routes can extend outside the city."""
   mappedTransitServices: MappedTransitServicesChoices
   """Published share for waste collection and transport using fossil-free fuels in the Umeå region."""
@@ -14222,6 +14622,70 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Second-half student support participation by level and birthplace. H2 covers July to December. A student can receive several types of support."""
+  aidByBackground: AidByBackgroundChoices
+  """Second-half student support participation by university subject. H2 covers July to December. A student can receive several types of support."""
+  aidBySubject: AidBySubjectChoices
+  """Second-half student support participation by higher education setting. H2 covers July to December. A student can receive several types of support."""
+  aidCoverage: AidCoverageChoices
+  """Second-half student support participation by level and school. H2 covers July to December. A student can receive several types of support."""
+  aidCoverageByLevel: AidCoverageByLevelChoices
+  """Second-half student support participation by education level. H2 covers July to December. A student can receive several types of support."""
+  aidByStudentLevel: AidByStudentLevelChoices
+  """Second-half student support participation by age. H2 covers July to December. A student can receive several types of support."""
+  aidByStudentAge: AidByStudentAgeChoices
+  """Second-half student support participation by study load. H2 covers July to December. A student can receive several types of support."""
+  aidByIntensity: AidByIntensityChoices
+  """Second-half student support participation by place of birth. H2 covers July to December. A student can receive several types of support."""
+  aidByOrigin: AidByOriginChoices
+  """Student finance by education level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelAge: HalfYearFinanceLevelAgeChoices
+  """Student finance by education level and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelPace: HalfYearFinanceLevelPaceChoices
+  """Student finance by education and grant levels. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceLevelGrant: HalfYearFinanceLevelGrantChoices
+  """Student finance by pace and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinancePaceAge: HalfYearFinancePaceAgeChoices
+  """Student finance by pace and grant level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinancePaceGrant: HalfYearFinancePaceGrantChoices
+  """Student finance by school and education level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolLevel: HalfYearFinanceSchoolLevelChoices
+  """Student finance by school and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolPace: HalfYearFinanceSchoolPaceChoices
+  """Student finance by school and grant level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceSchoolGrant: HalfYearFinanceSchoolGrantChoices
+  """Student finance by grant level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearFinanceGrantAge: HalfYearFinanceGrantAgeChoices
+  """School aid recipients by world region. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolAbroad: HalfYearSchoolAbroadChoices
+  """School aid by study location and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolAge: HalfYearSchoolAgeChoices
+  """Domestic school aid by school and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearSchoolType: HalfYearSchoolTypeChoices
+  """Education entry grant by level and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryLevel: HalfYearEntryLevelChoices
+  """Education entry grant by school, level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryAge: HalfYearEntryAgeChoices
+  """Education entry grant by school and pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearEntryPace: HalfYearEntryPaceChoices
+  """Retraining support by age and annual income. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionAgeIncome: HalfYearTransitionAgeIncomeChoices
+  """Retraining support by education level and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionLevelAge: HalfYearTransitionLevelAgeChoices
+  """Retraining support by school and annual income. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionIncome: HalfYearTransitionIncomeChoices
+  """Retraining support by school and age. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionAge: HalfYearTransitionAgeChoices
+  """Retraining support by school and education level. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionLevel: HalfYearTransitionLevelChoices
+  """Retraining support by school and study pace. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearTransitionPace: HalfYearTransitionPaceChoices
+  """Boarding allowance by distance. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearBoarding: HalfYearBoardingChoices
+  """Domestic boarding allowance by distance and school. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearBoardingSchool: HalfYearBoardingSchoolChoices
+  """Extra school allowance by financial means. H1 covers January to June and H2 covers July to December. People can recur across halves and categories."""
+  halfYearExtraAllowance: HalfYearExtraAllowanceChoices
   """School aid recipients by calendar year. Use the published total when students study in more than one country."""
   schoolAidDestinations: SchoolAidDestinationsChoices
   """Basic grant recipients by year of study, education level and type of study abroad. Use published totals."""
@@ -18057,6 +18521,26 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  playgroundMaps(year: Int!): CulturePlaygroundMapsFacts
+  """Activity at Umeå city library. Each person can make multiple visits and loans."""
+  centralLibrary(year: Int!): CultureCentralLibraryFacts
+  """Mapped playgrounds in Södertälje. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  playgroundMapsSodertalje: StatisticalSeries!
+  """Mapped playgrounds in Skövde. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  playgroundMapsSkovde: StatisticalSeries!
+  """Umeå city library visits. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  centralLibraryVisits: StatisticalSeries!
+  """Umeå city library loans. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  centralLibraryLoans: StatisticalSeries!
+  """Playgrounds, bathing sites and outdoor gyms. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  recreationLocations: Measure!
+  """Public artworks. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  artLocations: Measure!
+  """Mapped libraries. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  libraryLocations: Measure!
+  """Annual loans and visits in Umeå. Missing years indicate gaps in reporting. Activity counts can include repeated use."""
+  branchActivity: Measure!
   """Full-time equivalent regional staff in culture, tourism and outdoor recreation."""
   regionalCultureStaffing: Measure!
   """Monthly salaried regional employees in culture, tourism and outdoor recreation."""
@@ -18196,6 +18680,14 @@ type SwedishCulture {
 }
 
 type SwedishCultureYear {
+  """Mapped playgrounds in Södertälje. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  playgroundMapsSodertalje: Reading!
+  """Mapped playgrounds in Skövde. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  playgroundMapsSkovde: Reading!
+  """Umeå city library visits. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  centralLibraryVisits: Reading!
+  """Umeå city library loans. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  centralLibraryLoans: Reading!
   """Survey margin for boys. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
   youthCultureBoysMargin: Reading!
   """Survey margin for girls. Share of 12–18 year olds visiting a library during the previous six months with survey margins."""
@@ -18263,6 +18755,14 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Playgrounds, bathing sites and outdoor gyms. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  recreationLocations: RecreationLocationsChoices
+  """Public artworks. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  artLocations: ArtLocationsChoices
+  """Mapped libraries. Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates."""
+  libraryLocations: LibraryLocationsChoices
+  """Annual loans and visits in Umeå. Missing years indicate gaps in reporting. Activity counts can include repeated use."""
+  branchActivity: BranchActivityChoices
   """Full-time equivalent regional staff in culture, tourism and outdoor recreation."""
   regionalCultureStaffing: RegionalCultureStaffingChoices
   """Monthly salaried regional employees in culture, tourism and outdoor recreation."""
@@ -22385,6 +22885,14 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Overall public data scores on a 0 to 100 scale for the edition year."""
+  dataOpenness(year: Int!): PublicAdministrationDataOpennessFacts
+  """Published average open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  dataOpennessAverage: StatisticalSeries!
+  """Swedish open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  dataOpennessSweden: StatisticalSeries!
+  """Scores from 0 to 100 for Sweden and the published average. The 2022 edition covers indicators, pillars and subject modules. Scores are not percentages."""
+  dataAccessScores: Measure!
   """Share born abroad among employees aged 18 to 64 divided by the corresponding population share. A value of one means equal shares."""
   staffRepresentation: Measure!
   """Revenue per resident for political activities, commercial operations or care."""
@@ -22558,6 +23066,10 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Published average open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  dataOpennessAverage: Reading!
+  """Swedish open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  dataOpennessSweden: Reading!
   """Engineering staff volume. Municipal engineers across Sweden. Compare headcount with the equivalent full-time workforce."""
   technicalWorkforceVolume: Reading!
   """Monthly paid engineers. Municipal engineers across Sweden. Compare headcount with the equivalent full-time workforce."""
@@ -22623,6 +23135,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Scores from 0 to 100 for Sweden and the published average. The 2022 edition covers indicators, pillars and subject modules. Scores are not percentages."""
+  dataAccessScores: DataAccessScoresChoices
   """Share born abroad among employees aged 18 to 64 divided by the corresponding population share. A value of one means equal shares."""
   staffRepresentation: StaffRepresentationChoices
   """Revenue per resident for political activities, commercial operations or care."""
@@ -23862,6 +24376,24 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExercise(year: Int!): LivingHabitsWeeklyExerciseFacts
+  """Weekly activity upper confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseUpper: StatisticalSeries!
+  """Weekly activity lower confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseLower: StatisticalSeries!
+  """Weekly physical activity share. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseShare: StatisticalSeries!
+  """Gambling and risk. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  gamblingWindows: Measure!
+  """Smoking and oral tobacco. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  tobaccoWindows: Measure!
+  """Alcohol and drug use. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  substanceWindows: Measure!
+  """Exercise and sedentary time. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  activityWindows: Measure!
+  """Fruit, vegetables and sweetened drinks. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  dietWindows: Measure!
   """Published uncertainty in percentage points for activity and sitting time. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   weeklyMovementMargins: Measure!
   """Four-year survey estimates by frequency of vaping, ending in the selected year."""
@@ -24115,6 +24647,12 @@ type SwedishLivingHabits {
 }
 
 type SwedishLivingHabitsYear {
+  """Weekly activity upper confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseUpper: Reading!
+  """Weekly activity lower confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseLower: Reading!
+  """Weekly physical activity share. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  weeklyExerciseShare: Reading!
   """Sitting over ten hours daily. Share of residents aged 16–84."""
   weeklyActivitySitting: Reading!
   """Active at least 150 minutes weekly. Share of residents aged 16–84."""
@@ -24168,6 +24706,16 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Gambling and risk. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  gamblingWindows: GamblingWindowsChoices
+  """Smoking and oral tobacco. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  tobaccoWindows: TobaccoWindowsChoices
+  """Alcohol and drug use. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  substanceWindows: SubstanceWindowsChoices
+  """Exercise and sedentary time. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  activityWindows: ActivityWindowsChoices
+  """Fruit, vegetables and sweetened drinks. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  dietWindows: DietWindowsChoices
   """Published uncertainty in percentage points for activity and sitting time. Match the estimate by year and all categories. Only questions with a published margin appear here."""
   weeklyMovementMargins: WeeklyMovementMarginsChoices
   """Four-year survey estimates by frequency of vaping, ending in the selected year."""
@@ -24345,6 +24893,12 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Fear, threats and mistreatment. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  safetyWindows: Measure!
+  """Trust and support. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  supportWindows: Measure!
+  """Ability to meet unexpected costs. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  expenseWindows: Measure!
   """Financial distress, low trust, lack of emotional support and avoiding going out alone. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveySecurity: Measure!
   """Regional statistical areas in the two most challenging socioeconomic categories."""
@@ -24421,6 +24975,12 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Fear, threats and mistreatment. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  safetyWindows: SafetyWindowsChoices
+  """Trust and support. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  supportWindows: SupportWindowsChoices
+  """Ability to meet unexpected costs. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  expenseWindows: ExpenseWindowsChoices
   """Financial distress, low trust, lack of emotional support and avoiding going out alone. Select share or uncertainty in percentage points. Survey periods and age limits vary by indicator."""
   healthSurveySecurity: HealthSurveySecurityChoices
   """Counts of statistical areas and shares of the 3,363 areas in 2023 for every year. Earlier counts can total less. The measure describes areas, not population shares."""
@@ -31169,6 +31729,8 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Sleep disrupted by traffic noise. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  noiseWindows: Measure!
   """Share of children affected by traffic noise by everyday activity."""
   trafficNoiseDifficulties: Measure!
   """Children exposed to second-hand smoke at home or elsewhere more than once a week."""
@@ -31691,6 +32253,8 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Sleep disrupted by traffic noise. National survey, four-year averages by ending year. Windows can overlap. Select a share, confidence limit or response count."""
+  noiseWindows: NoiseWindowsChoices
   """Share of children affected by traffic noise by everyday activity."""
   trafficNoiseDifficulties: TrafficNoiseDifficultiesChoices
   """Children exposed to second-hand smoke at home or elsewhere more than once a week."""
@@ -50145,4 +50709,798 @@ type GovernmentAccountsFourthQuarterBudgetFacts {
   spending: AnnualFact!
   """Fourth-quarter government net lending. Consolidated general government accounts for the fourth quarter in million SEK."""
   balance: AnnualFact!
+}
+
+"""Choose exact labels from halfYearExtraAllowance.classifications. Omit a choice to browse."""
+input HalfYearExtraAllowanceChoices {
+  means: String
+  school: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearBoardingSchool.classifications. Omit a choice to browse."""
+input HalfYearBoardingSchoolChoices {
+  distance: String
+  school: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearBoarding.classifications. Omit a choice to browse."""
+input HalfYearBoardingChoices {
+  location: String
+  distance: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionPace.classifications. Omit a choice to browse."""
+input HalfYearTransitionPaceChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionLevel.classifications. Omit a choice to browse."""
+input HalfYearTransitionLevelChoices {
+  support: String
+  school: String
+  level: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionAge.classifications. Omit a choice to browse."""
+input HalfYearTransitionAgeChoices {
+  support: String
+  school: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionIncome.classifications. Omit a choice to browse."""
+input HalfYearTransitionIncomeChoices {
+  support: String
+  school: String
+  income: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionLevelAge.classifications. Omit a choice to browse."""
+input HalfYearTransitionLevelAgeChoices {
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearTransitionAgeIncome.classifications. Omit a choice to browse."""
+input HalfYearTransitionAgeIncomeChoices {
+  support: String
+  age: String
+  income: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearEntryPace.classifications. Omit a choice to browse."""
+input HalfYearEntryPaceChoices {
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearEntryAge.classifications. Omit a choice to browse."""
+input HalfYearEntryAgeChoices {
+  support: String
+  school: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearEntryLevel.classifications. Omit a choice to browse."""
+input HalfYearEntryLevelChoices {
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearSchoolType.classifications. Omit a choice to browse."""
+input HalfYearSchoolTypeChoices {
+  grant: String
+  school: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearSchoolAge.classifications. Omit a choice to browse."""
+input HalfYearSchoolAgeChoices {
+  location: String
+  grant: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearSchoolAbroad.classifications. Omit a choice to browse."""
+input HalfYearSchoolAbroadChoices {
+  worldRegion: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceGrantAge.classifications. Omit a choice to browse."""
+input HalfYearFinanceGrantAgeChoices {
+  location: String
+  support: String
+  grantLevel: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceSchoolGrant.classifications. Omit a choice to browse."""
+input HalfYearFinanceSchoolGrantChoices {
+  location: String
+  support: String
+  school: String
+  grantLevel: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceSchoolPace.classifications. Omit a choice to browse."""
+input HalfYearFinanceSchoolPaceChoices {
+  location: String
+  support: String
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceSchoolLevel.classifications. Omit a choice to browse."""
+input HalfYearFinanceSchoolLevelChoices {
+  location: String
+  support: String
+  school: String
+  level: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinancePaceGrant.classifications. Omit a choice to browse."""
+input HalfYearFinancePaceGrantChoices {
+  location: String
+  support: String
+  pace: String
+  grantLevel: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinancePaceAge.classifications. Omit a choice to browse."""
+input HalfYearFinancePaceAgeChoices {
+  location: String
+  support: String
+  pace: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceLevelGrant.classifications. Omit a choice to browse."""
+input HalfYearFinanceLevelGrantChoices {
+  location: String
+  support: String
+  level: String
+  grantLevel: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceLevelPace.classifications. Omit a choice to browse."""
+input HalfYearFinanceLevelPaceChoices {
+  location: String
+  support: String
+  level: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from halfYearFinanceLevelAge.classifications. Omit a choice to browse."""
+input HalfYearFinanceLevelAgeChoices {
+  location: String
+  support: String
+  level: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidByOrigin.classifications. Omit a choice to browse."""
+input AidByOriginChoices {
+  school: String
+  birth: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidByIntensity.classifications. Omit a choice to browse."""
+input AidByIntensityChoices {
+  school: String
+  pace: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidByStudentAge.classifications. Omit a choice to browse."""
+input AidByStudentAgeChoices {
+  school: String
+  age: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidByStudentLevel.classifications. Omit a choice to browse."""
+input AidByStudentLevelChoices {
+  school: String
+  level: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidCoverageByLevel.classifications. Omit a choice to browse."""
+input AidCoverageByLevelChoices {
+  school: String
+  level: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidCoverage.classifications. Omit a choice to browse."""
+input AidCoverageChoices {
+  school: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidBySubject.classifications. Omit a choice to browse."""
+input AidBySubjectChoices {
+  subject: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from aidByBackground.classifications. Omit a choice to browse."""
+input AidByBackgroundChoices {
+  level: String
+  birth: String
+  sex: String
+  statistic: String
+  halfYear: String
+}
+
+"""Choose exact labels from reportedInfections.classifications. Omit a choice to browse."""
+input ReportedInfectionsChoices {
+  infection: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from causeMortalityWindows.classifications. Omit a choice to browse."""
+input CauseMortalityWindowsChoices {
+  cause: String
+  ageAdjustment: String
+  sex: String
+}
+
+"""Choose exact labels from cancerMortalityWindows.classifications. Omit a choice to browse."""
+input CancerMortalityWindowsChoices {
+  cancer: String
+  ageAdjustment: String
+}
+
+"""Choose exact labels from infantMortalityWindows.classifications. Omit a choice to browse."""
+input InfantMortalityWindowsChoices {
+  ageAtDeath: String
+  sex: String
+}
+
+"""Choose exact labels from vascularIncidenceWindows.classifications. Omit a choice to browse."""
+input VascularIncidenceWindowsChoices {
+  condition: String
+  ageAdjustment: String
+  sex: String
+}
+
+"""Choose exact labels from typeTwoDiabetesWindows.classifications. Omit a choice to browse."""
+input TypeTwoDiabetesWindowsChoices {
+  statistic: String
+  ageAdjustment: String
+  sex: String
+}
+
+"""Choose exact labels from mentalHealthWindows.classifications. Omit a choice to browse."""
+input MentalHealthWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from selfRatedWindows.classifications. Omit a choice to browse."""
+input SelfRatedWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dentalWindows.classifications. Omit a choice to browse."""
+input DentalWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from dietWindows.classifications. Omit a choice to browse."""
+input DietWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from activityWindows.classifications. Omit a choice to browse."""
+input ActivityWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from substanceWindows.classifications. Omit a choice to browse."""
+input SubstanceWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tobaccoWindows.classifications. Omit a choice to browse."""
+input TobaccoWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from gamblingWindows.classifications. Omit a choice to browse."""
+input GamblingWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from expenseWindows.classifications. Omit a choice to browse."""
+input ExpenseWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from supportWindows.classifications. Omit a choice to browse."""
+input SupportWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from safetyWindows.classifications. Omit a choice to browse."""
+input SafetyWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from noiseWindows.classifications. Omit a choice to browse."""
+input NoiseWindowsChoices {
+  topic: String
+  response: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from listedEquities.classifications. Omit a choice to browse."""
+input ListedEquitiesChoices {
+  sector: String
+  shareClass: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from marketOwnership.classifications. Omit a choice to browse."""
+input MarketOwnershipChoices {
+  sector: String
+  market: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlyMarketOwnership.classifications. Omit a choice to browse."""
+input EarlyMarketOwnershipChoices {
+  sector: String
+  market: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from registrationType.classifications. Omit a choice to browse."""
+input RegistrationTypeChoices {
+  sector: String
+  registration: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from shareholderParticipation.classifications. Omit a choice to browse."""
+input ShareholderParticipationChoices {
+  sex: String
+  age: String
+  month: String
+}
+
+"""Choose exact labels from portfolioValues.classifications. Omit a choice to browse."""
+input PortfolioValuesChoices {
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from shareholdersByVenue.classifications. Omit a choice to browse."""
+input ShareholdersByVenueChoices {
+  sex: String
+  age: String
+  market: String
+  month: String
+}
+
+"""Choose exact labels from sectorCourseSubjects.classifications. Omit a choice to browse."""
+input SectorCourseSubjectsChoices {
+  sector: String
+  subject: String
+  endMonth: String
+}
+
+"""Choose exact labels from unionCourseSubjects.classifications. Omit a choice to browse."""
+input UnionCourseSubjectsChoices {
+  union: String
+  subject: String
+  endMonth: String
+}
+
+"""Choose exact labels from courseSubjectsBySex.classifications. Omit a choice to browse."""
+input CourseSubjectsBySexChoices {
+  sex: String
+  subject: String
+  endMonth: String
+}
+
+"""Choose exact labels from courseSubjectsByAge.classifications. Omit a choice to browse."""
+input CourseSubjectsByAgeChoices {
+  age: String
+  subject: String
+  endMonth: String
+}
+
+"""Choose exact labels from sectorTrainingFormat.classifications. Omit a choice to browse."""
+input SectorTrainingFormatChoices {
+  sector: String
+  format: String
+  endMonth: String
+}
+
+"""Choose exact labels from unionTrainingFormat.classifications. Omit a choice to browse."""
+input UnionTrainingFormatChoices {
+  union: String
+  format: String
+  endMonth: String
+}
+
+"""Choose exact labels from sectorTrainingFocus.classifications. Omit a choice to browse."""
+input SectorTrainingFocusChoices {
+  sector: String
+  focus: String
+  endMonth: String
+}
+
+"""Choose exact labels from unionTrainingFocus.classifications. Omit a choice to browse."""
+input UnionTrainingFocusChoices {
+  union: String
+  focus: String
+  endMonth: String
+}
+
+"""Choose exact labels from sectorTrainingSchedule.classifications. Omit a choice to browse."""
+input SectorTrainingScheduleChoices {
+  sector: String
+  schedule: String
+  endMonth: String
+}
+
+"""Choose exact labels from unionTrainingSchedule.classifications. Omit a choice to browse."""
+input UnionTrainingScheduleChoices {
+  union: String
+  schedule: String
+  endMonth: String
+}
+
+"""Choose exact labels from industryParticipants.classifications. Omit a choice to browse."""
+input IndustryParticipantsChoices {
+  participation: String
+  sex: String
+  industry: String
+  endMonth: String
+}
+
+"""Choose exact labels from employerTrainingFormat.classifications. Omit a choice to browse."""
+input EmployerTrainingFormatChoices {
+  format: String
+  employerSize: String
+  sex: String
+  endMonth: String
+}
+
+"""Choose exact labels from courseDuration.classifications. Omit a choice to browse."""
+input CourseDurationChoices {
+  subject: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from industryTraining.classifications. Omit a choice to browse."""
+input IndustryTrainingChoices {
+  sex: String
+  industry: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from employerTraining.classifications. Omit a choice to browse."""
+input EmployerTrainingChoices {
+  sex: String
+  employerSize: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from unionTraining.classifications. Omit a choice to browse."""
+input UnionTrainingChoices {
+  sex: String
+  sector: String
+  union: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from tenureTraining.classifications. Omit a choice to browse."""
+input TenureTrainingChoices {
+  sex: String
+  sector: String
+  tenure: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from roleTraining.classifications. Omit a choice to browse."""
+input RoleTrainingChoices {
+  sex: String
+  sector: String
+  timeInRole: String
+  statistic: String
+  endMonth: String
+}
+
+"""Choose exact labels from dataAccessScores.classifications. Omit a choice to browse."""
+input DataAccessScoresChoices {
+  population: String
+  score: String
+}
+
+"""Choose exact labels from branchActivity.classifications. Omit a choice to browse."""
+input BranchActivityChoices {
+  area: String
+  branch: String
+  activity: String
+}
+
+"""Choose exact labels from libraryLocations.classifications. Omit a choice to browse."""
+input LibraryLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from artLocations.classifications. Omit a choice to browse."""
+input ArtLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from recreationLocations.classifications. Omit a choice to browse."""
+input RecreationLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from travelFacilities.classifications. Omit a choice to browse."""
+input TravelFacilitiesChoices {
+  area: String
+  feature: String
+}
+
+type StudentFinanceBoardingByHalfFacts {
+  """Boarding payments from January to June. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  firstHalf: AnnualFact!
+  """Boarding payments from July to December. School boarding allowance at all distances in Sweden and abroad. Amounts in million SEK."""
+  secondHalf: AnnualFact!
+}
+
+type StudentFinanceRetrainingByHalfFacts {
+  """First half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  firstHalf: AnnualFact!
+  """Second half retraining payments. Retraining support paid in million SEK across schools and study loads."""
+  secondHalf: AnnualFact!
+}
+
+type StudentFinanceSchoolAidByHalfFacts {
+  """First half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  firstHalf: AnnualFact!
+  """Second half school aid. School aid in Sweden and abroad across grant types and ages, in million SEK."""
+  secondHalf: AnnualFact!
+}
+
+type StudentFinanceStudentPaymentsFacts {
+  """First half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  firstHalf: AnnualFact!
+  """Second half student finance payments. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  secondHalf: AnnualFact!
+  """First half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  firstHalfRecipients: AnnualFact!
+  """Second half student finance recipients. Student finance in Sweden and abroad across support types and education levels. A person can appear in both halves."""
+  secondHalfRecipients: AnnualFact!
+}
+
+type StudentFinanceAutumnParticipationFacts {
+  """Students in the second half. Student support participation from July to December across education levels."""
+  students: AnnualFact!
+  """Students receiving support in the second half. Student support participation from July to December across education levels."""
+  supportShare: AnnualFact!
+}
+
+type HealthTbeBySexFacts {
+  """Reported tick-borne encephalitis cases. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  total: AnnualFact!
+  """Reported TBE cases among women. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  women: AnnualFact!
+  """Reported TBE cases among men. Annual tick-borne encephalitis notifications by sex, including infections acquired abroad."""
+  men: AnnualFact!
+}
+
+type HealthInfantSurvivalFacts {
+  """Mortality in the first week. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  firstWeek: AnnualFact!
+  """Mortality in the first year. Deaths per 1,000 births in overlapping five-year periods by ending year. Earlier ages are included in later limits."""
+  firstYear: AnnualFact!
+}
+
+type HealthDiabetesRegistrationFacts {
+  """New type 2 diabetes registrations. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  incidence: AnnualFact!
+  """Registered type 2 diabetes prevalence. Age-standardised type 2 diabetes rates per 100,000 aged 25 and over. Four-year windows by ending year."""
+  prevalence: AnnualFact!
+}
+
+type LivingHabitsWeeklyExerciseFacts {
+  """Weekly physical activity share. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  share: AnnualFact!
+  """Weekly activity lower confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  lower: AnnualFact!
+  """Weekly activity upper confidence limit. At least 150 minutes of physical activity per week in four-year survey periods by ending year."""
+  upper: AnnualFact!
+}
+
+type HealthMentalDistressFacts {
+  """Severe distress share. Severe psychological distress in four-year survey periods by ending year."""
+  share: AnnualFact!
+  """Responses on severe distress. Severe psychological distress in four-year survey periods by ending year."""
+  responses: AnnualFact!
+}
+
+type FinanceDecemberOwnershipFacts {
+  """Shareholders in the population in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  populationShare: AnnualFact!
+  """Total market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  marketValue: AnnualFact!
+  """Households share of market value in December. Ownership of shares in companies listed on Swedish markets at the end of December."""
+  householdShare: AnnualFact!
+}
+
+type WorkAutumnTrainingFacts {
+  """Second half course participation rate. Staff training across industries in the six months ending in December."""
+  participation: AnnualFact!
+  """Second half training share of working time. Staff training across industries in the six months ending in December."""
+  timeShare: AnnualFact!
+}
+
+type PublicAdministrationDataOpennessFacts {
+  """Swedish open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  sweden: AnnualFact!
+  """Published average open data score. Overall public data scores on a 0 to 100 scale for the edition year."""
+  average: AnnualFact!
+}
+
+type CultureCentralLibraryFacts {
+  """Umeå city library loans. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  loans: AnnualFact!
+  """Umeå city library visits. Activity at Umeå city library. Each person can make multiple visits and loans."""
+  visits: AnnualFact!
+}
+
+type CulturePlaygroundMapsFacts {
+  """Mapped playgrounds in Skövde. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  skovde: AnnualFact!
+  """Mapped playgrounds in Södertälje. Local playground listings with coordinates on the retrieval date. Map coverage varies."""
+  sodertalje: AnnualFact!
 }

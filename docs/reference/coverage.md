@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 218 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previously verified inputs with 173 additional portal datasets. The 2026 observations describe snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. The annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,142 | 790,120 | 5,651,811 |
+| SCB PxWeb v2 | 1,167 | 795,233 | 5,699,934 |
 | Kolada, national indicators | 4,316 | 8,053 | 98,698 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -17,8 +17,8 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,166 | 329,308 | 1,348,530 |
-| CSN, student finance | 117 | 70,774 | 889,153 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,243 | 330,411 | 1,362,191 |
+| CSN, student finance | 177 | 130,899 | 1,411,074 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -56,9 +56,37 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release combines previ
 | Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
 | Vakin, waste collection and treatment | 5 | 48 | 367 |
 | Malmö stad, mapped transit services | 1 | 6 | 6 |
-| **Total** | **7,392** | **1,243,052** | **8,608,382** |
+| Open Knowledge Sverige, public data scores | 1 | 136 | 136 |
+| Umeå kommun, libraries and recreation | 5 | 26 | 380 |
+| Skövde kommun, playgrounds and charging stations | 2 | 2 | 2 |
+| Södertälje kommun, playgrounds, bicycle pumps and art | 3 | 3 | 3 |
+| **Total** | **7,565** | **1,309,560** | **9,192,608** |
 
-The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,392 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,236 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 87 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 7,565 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 7,409 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Student support, health, share ownership, training and public data
+
+These 173 datasets add 81 measures, 66,508 series and 584,226 numeric observations across 27 concepts in 10 subjects. The year ranges cover the observations in this addition. Individual series can have gaps.
+
+| Feed | Portal datasets | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| CSN, student support | 60 | 60,125 | 521,921 | 2010–2025 | CC0 |
+| Folkhälsomyndigheten, health survey and registers | 77 | 1,103 | 13,661 | 1972–2025 | CC0 |
+| Statistics Sweden, equity ownership and staff training | 25 | 5,113 | 48,123 | 1999–2025 | CC0 |
+| Open Knowledge Sverige | 1 | 136 | 136 | 2022 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Umeå kommun | 5 | 26 | 380 | 2008–2026 | CC0 |
+| Skövde kommun | 2 | 2 | 2 | 2026 | CC0 |
+| Södertälje kommun | 3 | 3 | 3 | 2026 | CC0 |
+
+**Student finance.** CSN reports January–June and July–December separately. The take-up tables report only the second half. Counts of recipients overlap across periods, support types and study settings. Amounts paid are in millions of kronor. Select a published total for each comparison.
+
+**Health and living conditions.** Annual notifications cover 25 infections. The national survey and type 2 diabetes rates use four-year periods. Mortality and cardiovascular incidence use five-year periods. The year is the final year of each window, so neighbouring observations can overlap. Survey age coverage changed after 2020. Check the original population and question in `source.notes` before joining series. For infant deaths, the denominator is 1,000 births. Other register rates use 100,000 residents of the relevant population.
+
+**Finance and work.** The Statistical Database hosts Finansinspektionen’s holdings at the end of June and December. The market classifications change between June and December 2006. Sector classifications change in December 2014. The historical staff training survey covers the six months ending in June or December. A person can attend several courses.
+
+**Open data.** Pussel adapts the [2022 Global Data Barometer distribution](https://free.entryscape.com/store/302/resource/31) from Open Knowledge Sverige under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 68 scores for Sweden and the supplied average have English labels. The pillar and module scores for governance and capabilities occupy separate columns. The edition year identifies the assessment. A zero is a published score.
+
+**Local services.** Umeå’s annual branch counts cover loans from 2008 and visits from 2009 through 2025, with gaps. Eight separate maps supply 312 listings with WGS 84 point coordinates. These include libraries, outdoor gyms, bathing sites, playgrounds, charging stations, bicycle pumps and artworks. Four Umeå outdoor gyms lack coordinates and are excluded. Co-located listings retain their own identifiers. The maps describe local coverage on the retrieval date.
 
 ## Quarterly indicators, survey uncertainty and local services
 

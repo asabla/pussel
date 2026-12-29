@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The bundled release covers **87 subjects**, **1,243,052 annual series** and **8,608,382 numeric observations** from 52 provider feeds. The searchable catalogue contains 27,085 records. Of those, 7,236 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The bundled release covers **87 subjects**, **1,309,560 annual series** and **9,192,608 numeric observations** from 56 provider feeds. The searchable catalogue contains 27,085 records. Of those, 7,409 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -36,6 +36,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare student payments across years | [Choose the same calendar half](docs/how-to/analysis.md#compare-student-finance-by-half-year) |
+| Find public facilities on a map | [Browse playground coordinates](docs/how-to/analysis.md#find-mapped-facilities) |
 | Check how a GDP estimate changed | [Compare quarterly growth estimates](docs/how-to/analysis.md#compare-quarterly-growth-estimates) |
 | Count jobs advertised and unadvertised | [Interpret a vacancy estimate](docs/how-to/analysis.md#interpret-a-vacancy-estimate) |
 | Compare a population projection with its baseline | [Explore Skåne by age and sex](docs/how-to/analysis.md#compare-a-projection-with-its-baseline) |

@@ -1,0 +1,26 @@
+# Activity counts and local map listings have separate observation dates.
+query LocalFacilities {
+  discover(topic: "culture", search: "lekplatser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    culture {
+      centralLibrary(year: 2025) {
+        loans { value unit }
+        visits { value unit }
+      }
+      playgroundMaps(year: 2026) {
+        skovde { value unit }
+        sodertalje { value unit }
+      }
+      playgroundMapsSkovde {
+        locations(first: 3) {
+          snapshot
+          totalCount
+          edges { node { name latitude longitude } }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+  }
+}

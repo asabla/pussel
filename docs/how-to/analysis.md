@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Did student aid payments and recipient counts move together? | [Compare student finance by half year](#compare-student-finance-by-half-year) |
+| How can I separate survey waves from annual case counts? | [Check health reporting windows](#check-health-reporting-windows) |
+| Where are local playgrounds? | [Find mapped facilities](#find-mapped-facilities) |
 | How much did the initial GDP estimate change? | [Compare quarterly growth estimates](#compare-quarterly-growth-estimates) |
 | How many job openings were unadvertised? | [Interpret a vacancy estimate](#interpret-a-vacancy-estimate) |
 | Where can I find margins for survey results? | [Match a margin to its survey](#match-a-margin-to-its-survey) |
@@ -78,6 +81,22 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare student finance by half year
+
+1. Run [HalfYearStudentAid](../../examples/HalfYearStudentAid.graphql). Search for `nyttjande` to explore take-up. Use the payment series for amounts and recipient counts.
+2. Keep `halfYear: "H2"` for both years. Read the recipients and payments columns together. From July–December 2024 to July–December 2025 the reported count fell from 407,612 to 404,375 and payments fell from 21,886.9 to 21,809.8 million SEK.
+3. Divide payments in kronor by the recipient count for each period. The average rose from about 53,695 to 53,935 SEK per recipient. For a full-year count use the published annual total. Adding H1 and H2 counts a student twice if they received aid in both halves.
+
+## Check health reporting windows
+
+Run [ReportedInfectionsBySex](../../examples/ReportedInfectionsBySex.graphql) and compare tick-borne encephalitis notifications in 2024 and 2025. The annual counts rose from 384 to 503. Use the rate column to account for population size.
+
+Run [HealthWindows](../../examples/HealthWindows.graphql) for a different reporting schedule. For 2021–2024, 66.1% reported at least 150 minutes of physical activity per week. The confidence limits are 65.6% and 66.7%. Leave the missing distress estimate for 2023 blank. Adjacent survey windows can share years.
+
+## Find mapped facilities
+
+Run [LocalFacilities](../../examples/LocalFacilities.graphql). The Skövde map has 70 playground listings. Page through `locations` with `after` set to the last `endCursor`. To restrict the results to an area, pass a [bounding box](../reference/graphql.md#map-locations). To find charging sites or bicycle pumps, search for `laddstationer` or `cykelpumpar` and inspect `transport.travelFacilities`.
 
 ## Compare quarterly growth estimates
 

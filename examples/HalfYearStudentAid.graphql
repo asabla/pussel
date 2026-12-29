@@ -1,0 +1,33 @@
+# The same student can appear in both halves. Compare like periods across years.
+query HalfYearStudentAid {
+  discover(topic: "studentFinance", search: "nyttjande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      studentPayments(year: 2025) {
+        firstHalf { value unit source { publisher portalUri } }
+        secondHalf { value unit }
+        firstHalfRecipients { value unit }
+        secondHalfRecipients { value unit }
+      }
+      autumnParticipation(year: 2025) {
+        students { value unit }
+        supportShare { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { studentFinance: { halfYearFinanceLevelAge: {
+          location: "All", support: "All", level: "All", age: "All",
+          sex: "All", statistic: "Recipients", halfYear: "H2"
+        } } }
+        { named: STUDENT_PAYMENTS_SECOND_HALF }
+      ]
+    ) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

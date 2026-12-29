@@ -1,0 +1,16 @@
+query StaffTraining {
+  discover(topic: "work", search: "personalutbildning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      autumnTraining(year: 2003) {
+        participation { value unit source { publisher portalUri } }
+        timeShare { value unit }
+      }
+      courseDuration {
+        classifications(dimension: "Subject") { edges { node { value } } }
+      }
+    }
+  }
+}

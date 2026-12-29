@@ -1,0 +1,23 @@
+query DecemberOwnership {
+  discover(topic: "finance", search: "aktieägande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      decemberOwnership(year: 2025) {
+        populationShare { value unit }
+        marketValue { value unit source { publisher portalUri } }
+        householdShare { value unit }
+      }
+      listedEquities {
+        classifications(dimension: "Sector") { edges { node { value } } }
+      }
+    }
+    compare(fromYear: 2024, toYear: 2025, series: [
+      { finance: { listedEquities: { sector: "All", shareClass: "All", statistic: "Market value", month: "June" } } }
+      { named: DECEMBER_OWNERSHIP_MARKET_VALUE }
+    ]) {
+      rows { year readings { value unit status } }
+    }
+  }
+}

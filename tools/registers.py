@@ -452,7 +452,7 @@ def transit_services(key, raw, captured):
         yield dict(row, snapshot=processed.isoformat())
 
 
-def snapshot(key, raw, source, captured):
+def snapshot(key, raw, source, captured, layout=None):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
     if key == "Boverket-winter":
@@ -461,6 +461,8 @@ def snapshot(key, raw, source, captured):
     source["licence"] = (
         "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
     )
+    if layout and "feature" in layout:
+        return mapped_locations(key, raw, captured, layout)
     if source["provider"] == "KSamsok":
         total = catalogue_counts.collection_size(raw, source["title"])
         return [
@@ -490,3 +492,45 @@ def snapshot(key, raw, source, captured):
         "CivicTech": recycling,
     }
     return readers[source["provider"]](key, raw, captured)
+
+
+def mapped_locations(key, raw, captured, layout):
+    """Keep distinct listings at the same address. Some maps publish no local ID."""
+    rows = (
+        json.loads(raw)
+        if layout["format"] == "json"
+        else csv.DictReader(
+            StringIO(raw.decode("utf-8-sig")), delimiter=layout["delimiter"]
+        )
+    )
+    sites = {}
+    for row in rows:
+        if "point" in layout:
+            north, east = row[layout["point"]].split(",")
+        else:
+            north, east = row[layout["latitude"]], row[layout["longitude"]]
+        if north == east == "" and layout.get("allowMissingPair"):
+            continue
+        lat, lon = float(north), float(east)
+        name = row[layout["name"]].strip()
+        identifier = (
+            str(row[layout["id"]]).strip() if "id" in layout else f"{lat},{lon}"
+        )
+        if (
+            not identifier
+            or identifier in sites
+            or not (10 < lon < 25 and 55 < lat < 70)
+        ):
+            raise ValueError("Duplicate or invalid map listing")
+        sites[identifier] = dict(
+            id=key + ":" + identifier, name=name or None, latitude=lat, longitude=lon
+        )
+    if not sites:
+        raise ValueError("No mapped listings")
+    choices = dict(Area=layout["area"], Feature=layout["feature"])
+    series = reading(key, choices, captured, "listings", len(sites))
+    yield dict(
+        series,
+        locations=[sites[k] for k in sorted(sites)],
+        snapshot=captured.isoformat(),
+    )

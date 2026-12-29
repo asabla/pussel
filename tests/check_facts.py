@@ -20,6 +20,21 @@ def run(query):
 
 
 cases = {
+    "studentFinance.boardingByHalf": "firstHalf secondHalf",
+    "studentFinance.retrainingByHalf": "firstHalf secondHalf",
+    "studentFinance.schoolAidByHalf": "firstHalf secondHalf",
+    "studentFinance.studentPayments": "firstHalf secondHalf firstHalfRecipients secondHalfRecipients",
+    "studentFinance.autumnParticipation": "students supportShare",
+    "health.tbeBySex": "total women men",
+    "health.infantSurvival": "firstWeek firstYear",
+    "health.diabetesRegistration": "incidence prevalence",
+    "livingHabits.weeklyExercise": "share lower upper",
+    "health.mentalDistress": "share responses",
+    "finance.decemberOwnership": "populationShare marketValue householdShare",
+    "work.autumnTraining": "participation timeShare",
+    "publicAdministration.dataOpenness": "sweden average",
+    "culture.centralLibrary": "loans visits",
+    "culture.playgroundMaps": "skovde sodertalje",
     "environment.umeaCollection": "bulky hazardous foodAndResidual",
     "transport.malmoNetwork": "city regional",
     "economy.fourthQuarterGrowth": "annual quarterly firstEstimate",

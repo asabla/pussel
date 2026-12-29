@@ -296,9 +296,17 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
-    if plan.get("period") == "monthly":
+    if plan.get("period") == "halfYear":
         source["method"] = (
-            "Published monthly observations. Each series follows one calendar month across years."
+            "Published calendar halves. Compare January to June (H1) or July to December (H2) across years."
+        )
+        source["notes"].append(
+            "A student can appear in both halves. Do not sum recipient counts across halves."
+        )
+    elif plan.get("period") == "monthly":
+        source["method"] = (
+            plan.get("surveyMethod")
+            or "Published monthly observations. Each series follows one calendar month across years."
         )
     elif plan.get("period") == "quarterly":
         source["method"] = (
@@ -335,6 +343,10 @@ def time_dimension(key, plan, ids):
         return annual_land.inventory_period(ids)
     if provider == "FOHM" and plan.get("period") == "julyToJune":
         return "Period"
+    if plan.get("period") == "halfYear":
+        candidates = {"Kalenderhalvår", "Kalenderår"}.intersection(ids)
+        require(provider == "CSN" and len(candidates) == 1, key + " half-year axis")
+        return candidates.pop()
     if year_axis := plan.get("yearAxis"):
         require(
             provider == "CSN"
@@ -347,9 +359,24 @@ def time_dimension(key, plan, ids):
 
 
 def time_columns(key, plan, axis, codes, categories):
-    """Keep the original cell offsets when comparing a month or quarter across years."""
+    """Keep the original cell offsets when comparing a calendar period across years."""
     provider = plan["provider"]
     period = plan.get("period")
+    if period == "halfYear":
+        # The source renumbers periods from zero in each table, including autumn-only releases.
+        require("Half" not in categories, key + " half-year axis collision")
+        columns = defaultdict(list)
+        seen = set()
+        for offset, code in enumerate(codes):
+            match = re.fullmatch(
+                r"([0-9]{4}) halvår ([12])", categories[axis]["label"][code]
+            )
+            require(match and 1749 <= int(match[1]) <= 2100, key + " invalid half year")
+            require(match[0] not in seen, key + " duplicate half year")
+            seen.add(match[0])
+            columns[match[2]].append((offset, int(match[1])))
+        return columns
+
     if period not in ("monthly", "quarterly"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
@@ -452,13 +479,15 @@ def jsonstat(key, plan, raw, source):
             ]
         )
 
-        quarterly = plan.get("period") == "quarterly"
-        dimension, prefix = ("Quarter", "Q") if quarterly else ("Month", "M")
+        dimension, prefix = {
+            "halfYear": ("Half", "H"),
+            "quarterly": ("Quarter", "Q"),
+        }.get(plan.get("period"), ("Month", "M"))
         for slot, columns in periods.items():
             points = published_points(vals, flags, start, strides[time_axis], columns)
             if not any(point["value"] is not None for point in points):
                 continue
-            label = f"Q{slot}" if quarterly else slot
+            label = f"{prefix}{slot}" if slot and prefix != "M" else slot
             extra = [dict(dimension=dimension, code=slot, label=label)] if slot else []
             yield dict(
                 id=f"{series_id}:{prefix}{slot}" if slot else series_id,
@@ -754,7 +783,7 @@ def read_series(key, plan, raw, source, cache, records, retrieved):
         reader = precipitation(key, raw, source, records)
     elif plan.get("layout", {}).get("snapshot"):
         verify_layout(key, plan, source, records)
-        reader = registers.snapshot(key, raw, source, retrieved)
+        reader = registers.snapshot(key, raw, source, retrieved, plan["layout"])
     elif "layout" in plan:
         verify_layout(key, plan, source, records)
         reader = annual_services.project(key, plan, raw, source, cache)

@@ -18,6 +18,10 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    OpenKnowledge="free.entryscape.com",
+    Umea="opendata.umea.se",
+    Skovde="karta.skovde.se",
+    Sodertalje="static-content.sodertalje.se",
     VGR="raw.githubusercontent.com",
     RegionSkane="geodata.skane.se",
     Vakin="opendata.umea.se",

@@ -25,6 +25,12 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `studentFinance.halfYearFinanceLevelAge`, `aidByBackground` | Select `halfYear` using `H1` for January–June or `H2` for July–December. Take-up covers H2 only |
+| `finance.listedEquities`, `shareholderParticipation` | End of the chosen `month`, June or December |
+| `work.industryTraining`, `courseDuration` | Six months through the selected `endMonth` |
+| `health.reportedInfections` | Calendar year of notification |
+| `health.mentalHealthWindows`, `livingHabits.activityWindows` | Last year of a four-year survey period. Select share, confidence limit or responses |
+| `health.infantMortalityWindows`, `vascularIncidenceWindows` | Last year of a five-year reporting period |
 | `economy.quarterlyGrowth`, `earlyOutputGrowth`, `quarterlyExpenditure`, `quarterlyCapitalFormation` | Select `quarter` from `Q1` through `Q4`. Each series returns the chosen quarter for each calendar year |
 | `publicSafety.justiceConfidenceMargins`, `elderCare.careExperienceMargins` | Survey year of the corresponding estimate. Match classifications in the measure without the `Margins` suffix |
 | `energy.monthlyGeneration`, `monthlyPowerUse`, `biddingZonePower` | Calendar year of the selected month. Zone consumption includes modelled values |
@@ -103,6 +109,15 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `studentFinance.studentPayments`, `autumnParticipation` | `halfYearFinanceLevelAge`, `aidByBackground` | [Payments and recipients](../../examples/HalfYearStudentAid.graphql) by calendar half and second-half take-up |
+| `studentFinance.schoolAidByHalf`, `boardingByHalf`, `retrainingByHalf` | `halfYearSchoolAge`, `halfYearBoarding`, `halfYearTransitionPace` | Amounts paid per half in million SEK |
+| `health.tbeBySex` | `reportedInfections` | [Annual infection reports](../../examples/ReportedInfectionsBySex.graphql) |
+| `health.diabetesRegistration`, `infantSurvival` | `typeTwoDiabetesWindows`, `infantMortalityWindows` | Four-year diabetes rates and five-year infant mortality |
+| `livingHabits.weeklyExercise`, `health.mentalDistress` | `activityWindows`, `mentalHealthWindows` | [Survey estimates and uncertainty](../../examples/HealthWindows.graphql) |
+| `finance.decemberOwnership` | `shareholderParticipation`, `listedEquities` | [Share holdings at year end](../../examples/DecemberOwnership.graphql) |
+| `work.autumnTraining` | `industryTraining` | [Training participation and time](../../examples/StaffTraining.graphql) in the second half |
+| `publicAdministration.dataOpenness` | `dataAccessScores` | [Sweden and the published average](../../examples/DataOpenness.graphql) by edition year |
+| `culture.centralLibrary`, `playgroundMaps` | `branchActivity`, `recreationLocations` | [Annual Umeå city library use and mapped playground listings](../../examples/LocalFacilities.graphql) |
 | `economy.fourthQuarterGrowth` | `quarterlyGrowth`, `earlyOutputGrowth` | GDP growth by comparison basis and publication |
 | `householdEconomy.fourthQuarterSaving` | `quarterlyHouseholdRatios` | Net household saving rate and debt relative to income |
 | `work.secondQuarterVacancies` | `openingsBySector`, `openingsPerEmployment` | Job openings, count margin and advertised status |
@@ -315,7 +330,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 7,236 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 7,409 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 
