@@ -20,6 +20,17 @@ def additions(current, previous):
     return delta
 
 
+def portal_links(sources):
+    # A station archive can share a catalogue record with an earlier series.
+    # Multi-file reports can also link records through individual parts.
+    return {
+        item["portalUri"]
+        for source in sources
+        for item in (source, *source.get("parts", []))
+        if item.get("portalUri")
+    }
+
+
 def append(panel, cache, plans, captured, previous):
     rows = read_panel(panel)
     header = next(rows)
@@ -33,6 +44,8 @@ def append(panel, cache, plans, captured, previous):
         raise ValueError("Source already present")
     for source in extra["sources"]:
         source["retrieved"] = captured.isoformat()
+    previous_links = portal_links(header["sources"])
+    added_links = portal_links(extra["sources"]) - previous_links
     header["sources"].extend(extra["sources"])
     ids = {row["id"] for row in extra["series"]}
     # Keep memory bounded and finish checking the old panel before replacing it.
@@ -54,6 +67,9 @@ def append(panel, cache, plans, captured, previous):
             output.write(b"," + encode(extra["series"])[1:] + b"}")
         target.replace(panel)
     print(len(extra["sources"]), "sources added,", len(ids), "series added")
+    print(
+        f"{len(added_links)} newly linked portal records, {len(previous_links) + len(added_links)} linked in total"
+    )
 
 
 if __name__ == "__main__":

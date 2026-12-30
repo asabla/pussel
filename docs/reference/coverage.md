@@ -104,7 +104,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Vara kommun, bathing sites | 1 | 1 | 1 |
 | **Total** | **10,141** | **2,827,680** | **20,422,190** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,141 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,880 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,141 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,879 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
 
 ## Monthly temperatures, household costs and education
 
@@ -117,7 +117,7 @@ The 89 subjects include public safety, elder care, social assistance, taxation, 
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 | 2026 | CC0 1.0 |
 | **Total** | **155** | **53,118** | **692,292** | | |
 
-These 98 portal datasets add 57 measures across 12 subjects. The ranges describe each feed as a whole.
+This update adds 57 measures across 12 subjects. Of the 98 portal datasets used here, 97 are newly linked. The monthly station readings extend a dataset already linked through annual temperature averages. The ranges describe each feed as a whole.
 
 - [SMHI](https://opendata-download-metobs.smhi.se/api/version/latest/parameter/22.json) publishes the 58 stations under one dataset. Each series follows the reporting month in the corrected archive. Pussel retains G (approved) and Y (aggregated or suspect) and omits O. Stations can move or have gaps.
 - [Försäkringskassan](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/arbsk-yrke/ARBSKYflDecember.json) reports monthly recipients of *yrkesskadelivränta*. The same person can appear in several months. Keep the separate series on *arbetsskadelivränta* for people born before 1938 distinct.

@@ -12,6 +12,20 @@ from packages import encode, read_panel
 
 
 class Extension(unittest.TestCase):
+    def test_new_stations_and_report_parts_count_each_portal_record_once(self):
+        existing = [{"portalUri": "temperature"}, {"parts": [{"portalUri": "report"}]}]
+        added = [
+            {"portalUri": "temperature"},
+            {"portalUri": "rain"},
+            {"portalUri": "rain"},
+            {"parts": [{"portalUri": "report"}, {"portalUri": "supplement"}]},
+            {"portalUri": None},
+        ]
+        self.assertEqual(
+            extend.portal_links(added) - extend.portal_links(existing),
+            {"rain", "supplement"},
+        )
+
     def test_existing_plans_are_immutable(self):
         for changed in [{}, {"a": 2}, {"a": 1}]:
             with self.assertRaises(ValueError):

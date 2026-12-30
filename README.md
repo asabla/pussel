@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-30.20) covers **89 subjects**, **2,827,680 annual series** and **20,422,190 numeric observations** from 98 provider feeds. The searchable catalogue contains 27,085 records. Of those, 9,880 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-30.20) covers **89 subjects**, **2,827,680 annual series** and **20,422,190 numeric observations** from 98 provider feeds. The searchable catalogue contains 27,085 records. Of those, 9,879 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
