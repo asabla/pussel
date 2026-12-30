@@ -15,6 +15,10 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 
 | Question | Measure or annual field under `sweden` | Selection |
 | --- | --- | --- |
+| How many people are satisfied at work? | [`work.workingConditionsByIndustry`](../../examples/JobQuality.graphql) | Question, sex, industry and statistic. The confidence interval half-width uses percentage points |
+| How did crop yields vary? | [`agriculture.cropYieldHistory`](../../examples/ProductionAreas.graphql) | Production area and crop. Use the published Swedish area names |
+| How many students received aid abroad? | [`studentFinance.overseasAid`](../../examples/OverseasAid.graphql) | Two half-year counts. Use `studyRegionsByHalf` for region, education, study type, sex and half |
+| How common was antibiotic use in care homes? | [`elderCare.countyAntibioticPrevalence`](../../examples/CareSurvey.graphql) | County and statistic. Select share, confidence limits, treated residents or residents surveyed |
 | Which firms use AI or cloud services? | [`digital.aiByWorkforce` and `enterpriseTools`](../../examples/EnterpriseAdoption.graphql) | Employee band, question or service and statistic. Shares use percent and margins use percentage points |
 | How active are residents? | [`livingHabits.countyActivity`](../../examples/CountyExercise.graphql) | County, response, statistic and sex. Four-year survey windows by ending year |
 | How many people report difficulties? | [`healthEquity.limitationsByAge`](../../examples/EverydayLimitations.graphql) | Difficulty, age, sex and statistic. Choose Responses for sample size |
@@ -30,6 +34,8 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 A request can read the entire concept map with `related` and `measures`, list the subjects and follow up to 100 additional links. The graph counts repeated links each time it traverses them. If a query returns `PAGE_BUDGET_EXCEEDED`, filter `sweden.concepts` by topic or request the next level of related concepts separately. Each portal record may lead to more than one concept.
 
 ## Facts and readings
+
+`StatisticalSource.retrieved` gives the UTC retrieval date for an input. Older inputs without a separate date inherit the catalogue date in `coverage.retrieved`. Observation years describe the reporting period.
 
 Annual facts cover calendar years within 1950–2026. Actual coverage varies. Inspect `status`, `reason`, `ruleVersion` and `evidence` to understand how a value was chosen. Only AVAILABLE has a selected observation. NO_OBSERVATION has no numeric evidence. CONFLICT retains comparable observations and leaves the value, source and reason null. The Evidence example shows two publications of the same Swedish emissions inventory. They count once.
 
@@ -372,7 +378,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,113 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,245 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

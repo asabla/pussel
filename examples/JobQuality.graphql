@@ -1,0 +1,21 @@
+query JobQuality {
+  discover(topic: "work", search: "sjuknärvaro") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    work {
+      jobQuality(year: 2024) {
+        satisfied { value unit source { publisher retrieved } }
+        meaningful { value unit }
+      }
+    }
+    findSeries(selection: {
+      work: { workingConditionsByIndustry: {
+        question: "Satisfied with work", sex: "All", industry: "All industries",
+        statistic: "Confidence interval half-width"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+  }
+}

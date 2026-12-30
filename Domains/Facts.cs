@@ -650,6 +650,15 @@ public sealed partial class Discovery
         BindTreatmentCosts();
         BindRegionalMargins();
         BindContactExperience();
+        BindDigitalBorrowing();
+        BindOverseasAid();
+        BindCountyAntibiotics();
+        BindBerryHarvest();
+        BindFarmOutput();
+        BindIncomeShares();
+        BindJobQuality();
+        BindGuardianship();
+        BindVoterGroups();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4550,6 +4559,61 @@ public sealed partial class Discovery
     {
         Map("ContactExperienceFacts.phone", "publicOpinion.easeByPhone", "index");
         Map("ContactExperienceFacts.email", "publicOpinion.easeByEmail", "index");
+    }
+
+    private void BindDigitalBorrowing()
+    {
+        Map("DigitalBorrowingFacts.ebooks", "culture.hebyEbookLoans", "loans");
+        Map("DigitalBorrowingFacts.audiobooks", "culture.hebyAudioLoans", "loans");
+    }
+
+    private void BindOverseasAid()
+    {
+        Map("OverseasAidFacts.firstHalf", "studentFinance.abroadFirstHalf", "persons");
+        Map("OverseasAidFacts.secondHalf", "studentFinance.abroadSecondHalf", "persons");
+    }
+
+    private void BindCountyAntibiotics()
+    {
+        Map("CountyAntibioticFacts.stockholm", "elderCare.stockholmAntibioticShare", "%");
+        Map("CountyAntibioticFacts.skane", "elderCare.skaneAntibioticShare", "%");
+        Map("CountyAntibioticFacts.vasterbotten", "elderCare.vasterbottenAntibioticShare", "%");
+    }
+
+    private void BindBerryHarvest()
+    {
+        Map("BerryHarvestFacts.strawberries", "agriculture.strawberryHarvest", "tonnes");
+        Map("BerryHarvestFacts.raspberries", "agriculture.raspberryHarvest", "tonnes");
+    }
+
+    private void BindFarmOutput()
+    {
+        Map("FarmOutputFacts.contribution", "agriculture.agriculturalContribution", "million SEK");
+        Map("FarmOutputFacts.share", "agriculture.agriculturalOutputShare", "%");
+    }
+
+    private void BindIncomeShares()
+    {
+        Map("IncomeSharesFacts.wages", "business.annualWageShare", "%");
+        Map("IncomeSharesFacts.profits", "business.annualProfitShare", "%");
+    }
+
+    private void BindJobQuality()
+    {
+        Map("JobQualityFacts.satisfied", "work.jobSatisfaction", "%");
+        Map("JobQualityFacts.meaningful", "work.meaningfulWork", "%");
+    }
+
+    private void BindGuardianship()
+    {
+        Map("GuardianshipFacts.represented", "justice.legalRepresentatives", "per 1,000 residents");
+        Map("GuardianshipFacts.cost", "justice.guardianSupervisionCost", "SEK per assignment");
+    }
+
+    private void BindVoterGroups()
+    {
+        Map("VoterGroupFacts.youngAdults", "elections.youngMunicipalVoters", "%");
+        Map("VoterGroupFacts.olderAdults", "elections.olderMunicipalVoters", "%");
     }
 
     private void BindEcosystems()

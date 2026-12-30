@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How precise is the estimate of job satisfaction? | [Read a survey interval](#read-a-survey-interval) |
+| How did winter wheat yields vary by production area? | [Select a growing area](#select-a-growing-area) |
 | How much protein is in a cooked food? | [Compare foods by edible weight](#compare-foods-by-edible-weight) |
 | Did the share of lakes with good or high status rise? | [Compare lake assessments](#compare-lake-assessments) |
 | Does the published fund balance reconcile? | [Check social security fund flows](#check-social-security-fund-flows) |
@@ -96,6 +98,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Read a survey interval
+
+Run [JobQuality](../../examples/JobQuality.graphql). In 2024, 86% of employed people reported satisfaction at work. The published half-width was one percentage point, giving an interval of 85% to 87%. When changing the industry, retrieve both statistics with the same question, industry and sex.
+
+For a county survey, run [CareSurvey](../../examples/CareSurvey.graphql). On the 2025 survey day, 4.4% of participating residents in Stockholm County received antibiotics, compared with 3% in Skåne. Check the number of surveyed residents and confidence limits in `countyAntibioticPrevalence` before drawing conclusions.
+
+## Select a growing area
+
+Run [ProductionAreas](../../examples/ProductionAreas.graphql). The latest winter wheat harvest in the southern plains of Götaland was 7,580 kg per hectare in 2007. Change `productionArea` to `Svealands slättbygder` to get 5,930 kg per hectare for the same year. Compare equal years because some crops have gaps.
+
+For a different reporting period, run [OverseasAid](../../examples/OverseasAid.graphql). The 2025 results show 16,903 recipients in the first half and 18,356 in the second. Students can receive aid in both halves, so adding them would double-count some recipients.
 
 ## Compare foods by edible weight
 

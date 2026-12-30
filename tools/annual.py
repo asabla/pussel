@@ -255,7 +255,9 @@ def validate_counties(key, plan, codes, cats):
         elif axis == "Region" and plan["provider"] == "FOHM":
             expected[code] = f"{code} {official}"
         elif axis == "Län" and plan["provider"] == "FOHM":
-            expected[code] = name
+            expected[code] = (
+                f"{code} {official}" if plan.get("officialCountyNames") else name
+            )
         else:
             raise ValueError(key + " unknown county classification")
     selected = plan.get("slice", {}).get(axis)
@@ -268,6 +270,20 @@ def validate_counties(key, plan, codes, cats):
         ),
         key + " unexpected county selection or label",
     )
+
+
+# Agricultural production areas cross county boundaries. The national row
+# repeats totals in other tables and must stay outside the area selection.
+PRODUCTION_AREAS = {
+    "0110": "Götalands södra slättbygder",
+    "0120": "Götalands mellanbygder",
+    "0130": "Götalands norra slättbygder",
+    "0140": "Götalands skogsbygder",
+    "0150": "Svealands slättbygder",
+    "0160": "Mellersta Sveriges skogsbygder",
+    "0170": "Nedre Norrland",
+    "0180": "Övre Norrland",
+}
 
 
 def validate_scope(key, plan, codes, cats):
@@ -294,7 +310,15 @@ def validate_scope(key, plan, codes, cats):
     if plan.get("countyAxis"):
         validate_counties(key, plan, codes, cats)
 
-    if plan.get("settlementGroups"):
+    if plan.get("productionAreas"):
+        require(
+            plan["provider"] == "SCB"
+            and plan.get("slice", {}).get("Region") == list(PRODUCTION_AREAS)
+            and codes.get("Region") == [*PRODUCTION_AREAS, "90"]
+            and cats["Region"]["label"] == {**PRODUCTION_AREAS, "90": "Riket"},
+            key + " unexpected agricultural production areas",
+        )
+    elif plan.get("settlementGroups"):
         # The three national settlement classes exclude both counties and the country total.
         require(
             plan["provider"] == "FOHM"
@@ -365,7 +389,7 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         )
     if plan.get("period") == "halfYear":
         source["method"] = (
-            "Published calendar halves. Compare January to June (H1) or July to December (H2) across years."
+            "Published half years. Compare the same half across years. Study periods and payment dates can differ."
         )
         source["notes"].append(
             "A student can appear in both halves. Do not sum recipient counts across halves."
@@ -411,7 +435,7 @@ def time_dimension(key, plan, ids):
     if provider == "FOHM" and plan.get("period") == "julyToJune":
         return "Period"
     if plan.get("period") == "halfYear":
-        candidates = {"Kalenderhalvår", "Kalenderår"}.intersection(ids)
+        candidates = {"Kalenderhalvår", "Kalenderår", "Studiehalvår"}.intersection(ids)
         require(provider == "CSN" and len(candidates) == 1, key + " half-year axis")
         return candidates.pop()
     if year_axis := plan.get("yearAxis"):
@@ -537,7 +561,11 @@ def jsonstat(key, plan, raw, source):
 
     # Fixed national dimensions are implicit. Settlement groups identify distinct series.
     implicit = {"freq", "geo"}
-    if not plan.get("settlementGroups") and plan.get("countyAxis") != "Region":
+    if not (
+        plan.get("settlementGroups")
+        or plan.get("productionAreas")
+        or plan.get("countyAxis") == "Region"
+    ):
         implicit.add("Region")
     for combo in product(*codes.values()):
         dims = dict(zip(codes, combo))
@@ -991,6 +1019,8 @@ def build(cache, plans, records, retrieved):
                     "throughYear",
                     "countyAxis",
                     "settlementGroups",
+                    "productionAreas",
+                    "officialCountyNames",
                     "period",
                     "statisticUnits",
                     "debt",

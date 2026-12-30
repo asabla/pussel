@@ -523,6 +523,24 @@ def staffing_cells(layout, raw):
                 yield (str(agency["id"]), metric), int(year), amount
 
 
+def digital_loan_cells(layout, raw, source, cache, key):
+    assert json.loads(raw) == source["parts"]
+    for part in source["parts"]:
+        year = part["year"]
+        path = cache / f"{key}-{year}"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == part["sha256"]
+        totals = Counter()
+        with ZipFile(path) as archive:
+            for filename in archive.namelist():
+                rows = annual_public.sheet(archive.read(filename), 1)
+                quantity = "F" if "Valuta" in next(rows)[1].values() else "E"
+                for _, row in rows:
+                    if row.get("C", "").endswith("Accesslån"):
+                        totals[row["C"].split()[0]] += int(row[quantity])
+        for media, label in [("E-bok", "E-book"), ("Ljudbok", "Audiobook")]:
+            yield (layout["area"], label), int(year), totals[media]
+
+
 def library_cells(layout, raw, source, cache, key):
     assert json.loads(raw) == source["parts"]
     for part in source["parts"]:
@@ -1005,6 +1023,7 @@ def service_cells(plan, raw, source, cache, overrides):
             "Varberg": ledger_cells,
             "Landskrona": supplier_report_cells,
             "KB": library_cells,
+            "Heby": digital_loan_cells,
             "Transportstyrelsen": airport_cells,
             "Skatteverket": tax_reports_cells,
             "Digg": purchasing_cells,
@@ -1546,6 +1565,7 @@ def check_table(source, raw, series, plan, migration):
             "time",
             "Kalenderår",
             "Kalenderhalvår",
+            "Studiehalvår",
             "Studieår",
             "Läsår",
             "Period",
@@ -1707,7 +1727,9 @@ def reconcile(data, plans, cache, *, additions_only):
         elif key == "Boverket-winter":
             checked += check_design_temperatures(raw, series, data["retrieved"])
         elif plan.get("layout", {}).get("snapshot"):
-            checked += check_register(raw, series, plan, data["retrieved"])
+            checked += check_register(
+                raw, series, plan, source.get("retrieved", data["retrieved"])
+            )
         elif "layout" in plan:
             cells = service_cells(plan, raw, source, cache, overrides)
             checked += check_measurements(key, series, cells)

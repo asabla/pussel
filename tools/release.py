@@ -55,6 +55,7 @@ HOSTS = dict(
     Snusjakten="snusjakten.se",
     NV="stationsregister.miljodatasamverkan.se",
     KB="bibstat.kb.se",
+    Heby="www.heby.se",
     CivicTech="raw.githubusercontent.com",
     SwedishPolls="raw.githubusercontent.com",
     Lansstyrelserna="catalog.lansstyrelsen.se",
@@ -161,6 +162,7 @@ def download_sources(cache, plans, fetch):
                         "Digg",
                         "Transportstyrelsen",
                         "KB",
+                        "Heby",
                         "Varberg",
                         "Landskrona",
                     )

@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from decimal import Decimal
+from zipfile import ZipFile
 
 import annual_public
 
@@ -73,4 +74,75 @@ def annual_totals(rows, year, spec):
                 year,
                 "organisations",
                 len(amounts),
+            )
+
+
+def loan_counts(rows):
+    # The January 2023 report omits currency, so quantity moves one column.
+    header = next(rows)[1]
+    columns = {name: col for col, name in header.items()}
+    quantity = columns.get("Antal", columns.get("Antal lån"))
+    if not quantity or "Format" not in columns:
+        raise ValueError("Unexpected digital library report")
+    formats = {"E-bok : Accesslån": "E-book", "Ljudbok : Accesslån": "Audiobook"}
+    totals = defaultdict(int)
+    for _, row in rows:
+        kind = row.get(columns["Format"])
+        # Footer totals and separately purchased licences are not loans.
+        if not kind:
+            if row.get("B") or row.get("D"):
+                raise ValueError("Missing loan format")
+            continue
+        if kind == "E-bok : Stycklicens":
+            continue
+        if kind not in formats:
+            raise ValueError("Unknown digital loan format")
+        totals[formats[kind]] += int(row[quantity])
+    if set(totals) != set(formats.values()):
+        raise ValueError("Incomplete digital library report")
+    return totals
+
+
+def check_months(year, filenames):
+    months = set(
+        "januari februari mars april maj juni juli augusti september oktober november december".split()
+    )
+    # The published February and April filenames in the 2019 archive contain these typos.
+    corrections = {"februrari": "februari", "apri": "april"} if year == "2019" else {}
+    for filename in filenames:
+        words = (
+            filename.removeprefix(year + "/")
+            .removesuffix(".xlsx")
+            .lower()
+            .replace("_", " ")
+            .replace("-", " ")
+            .split()
+        )
+        matches = months.intersection(corrections.get(word, word) for word in words)
+        if year not in words or len(matches) != 1:
+            raise ValueError("Missing or repeated loan report month")
+        months.difference_update(matches)
+    if months:
+        raise ValueError("Incomplete loan reporting year")
+
+
+def digital_loans(cache, key, spec):
+    for year in spec["files"]:
+        totals = defaultdict(int)
+        with ZipFile(cache / f"{key}-{year}") as archive:
+            files = archive.infolist()
+            check_months(year, archive.namelist())
+            for report in files:
+                if (
+                    not report.filename.startswith(year + "/")
+                    or not report.filename.endswith(".xlsx")
+                    or report.file_size > 2_000_000
+                ):
+                    raise ValueError("Unexpected monthly report")
+                rows = annual_public.sheet(archive.read(report), 1)
+                for kind, count in loan_counts(rows).items():
+                    totals[kind] += count
+        for kind, count in totals.items():
+            yield annual_public.cell(
+                dict(Area=spec["area"], Format=kind), year, "loans", count
             )

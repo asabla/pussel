@@ -1,4 +1,4 @@
-"""Appending a same-day import preserves the installed observations."""
+"""Appending a later import preserves the installed observations."""
 
 import gzip
 import tempfile
@@ -34,15 +34,18 @@ class Extension(unittest.TestCase):
             build.return_value = dict(sources=[dict(id="b")], series=[dict(id="first")])
             with self.assertRaisesRegex(ValueError, "Previous plan keys"):
                 extend.append(path, None, {"b": {}}, day, {})
-            with self.assertRaisesRegex(ValueError, "same retrieval date"):
-                extend.append(path, None, {"b": {}}, date(2026, 12, 30), {"a": {}})
+            with self.assertRaisesRegex(ValueError, "predate"):
+                extend.append(path, None, {"b": {}}, date(2026, 12, 28), {"a": {}})
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 extend.append(path, None, {"b": {}}, day, {"a": {}})
             self.assertEqual(path.read_bytes(), original)
             build.return_value["series"] = [dict(id="second")]
-            extend.append(path, None, {"b": {}}, day, {"a": {}})
+            extend.append(path, None, {"b": {}}, date(2026, 12, 30), {"a": {}})
             header, *rows = read_panel(path)
-            self.assertEqual(header["sources"], [dict(id="a"), dict(id="b")])
+            self.assertEqual(header["retrieved"], str(day))
+            self.assertEqual(
+                header["sources"], [dict(id="a"), dict(id="b", retrieved="2026-12-30")]
+            )
             self.assertEqual(rows, [dict(id="first"), dict(id="second")])
 
 

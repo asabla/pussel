@@ -33,6 +33,38 @@ class CountySelection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "county"):
             annual.validate_scope("aid", self.plan, self.codes, self.categories)
 
+    def test_production_areas_exclude_the_repeated_national_total(self):
+        labels = {**annual.PRODUCTION_AREAS, "90": "Riket"}
+        codes = {"Region": list(labels)}
+        categories = {"Region": {"label": labels}}
+        plan = dict(
+            provider="SCB",
+            productionAreas=True,
+            slice={"Region": list(annual.PRODUCTION_AREAS)},
+        )
+        annual.validate_scope("farms", plan, codes, categories)
+        plan["slice"]["Region"].append("90")
+        with self.assertRaisesRegex(ValueError, "production areas"):
+            annual.validate_scope("farms", plan, codes, categories)
+
+    def test_official_county_name_must_match_the_survey_code(self):
+        labels = {
+            code: f"{code} {official}"
+            for code, (_, official) in annual.COUNTIES.items()
+        }
+        codes = {"Län": ["00", *labels]}
+        categories = {"Län": {"label": {"00": "00 Nationellt", **labels}}}
+        plan = dict(
+            provider="FOHM",
+            countyAxis="Län",
+            officialCountyNames=True,
+            slice={"Län": list(labels)},
+        )
+        annual.validate_scope("care", plan, codes, categories)
+        categories["Län"]["label"]["01"] = labels["03"]
+        with self.assertRaisesRegex(ValueError, "county"):
+            annual.validate_scope("care", plan, codes, categories)
+
     def test_school_survey_keeps_the_county_code_in_each_series(self):
         import json
 

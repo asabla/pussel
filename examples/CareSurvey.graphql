@@ -1,0 +1,20 @@
+query CareSurvey {
+  discover(topic: "elderCare", search: "punktprevalens") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    elderCare {
+      countyAntibiotics(year: 2025) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit source { publisher } }
+      }
+    }
+    justice {
+      guardianship(year: 2025) {
+        represented { value unit }
+        cost { value unit source { licence } }
+      }
+    }
+  }
+}

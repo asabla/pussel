@@ -1,11 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,365 | 858,629 | 6,328,439 |
-| Kolada, national indicators | 4,457 | 8,244 | 101,150 |
+| SCB PxWeb v2 | 1,420 | 874,798 | 6,420,092 |
+| Kolada, national indicators | 4,520 | 8,355 | 102,166 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -18,8 +18,8 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,523 | 451,570 | 1,868,372 |
-| CSN, student finance | 209 | 169,032 | 1,733,131 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,530 | 452,521 | 1,877,119 |
+| CSN, student finance | 215 | 176,544 | 1,818,134 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -70,9 +70,28 @@ The snapshot covers 1950–2026. The 29 December 2026 UTC release includes 2026 
 | Tierps kommun, bathing sites | 1 | 1 | 1 |
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
 | Landskrona stad, annual supplier reports | 1 | 4 | 8 |
-| **Total** | **8,264** | **1,537,306** | **10,668,088** |
+| Heby kommun, digital library loans | 1 | 2 | 10 |
+| **Total** | **8,396** | **1,562,051** | **10,854,517** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,264 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,113 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,396 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,245 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Work, agriculture, study abroad and public services
+
+The 132 linked datasets add 24,745 series and 186,429 numeric observations across 93 measures, 44 concepts and 24 subjects. Year ranges combine all observations in the addition for each feed.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including statistics from Jordbruksverket and Arbetsmiljöverket | 55 | 16,169 | 91,653 | 1950–2026 | CC0 |
+| Rådet för främjande av kommunala analyser, Kolada | 63 | 111 | 1,016 | 2001–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Folkhälsomyndigheten | 7 | 951 | 8,747 | 2000–2025 | CC0 |
+| Centrala studiestödsnämnden | 6 | 7,512 | 85,003 | 2002–2025 | CC0 |
+| [Heby kommun](https://editera.dataportal.se/store/199/resource/29) | 1 | 2 | 10 | 2019–2023 | CC0 |
+
+**Geography.** Eight agricultural production areas cross county boundaries. The production area series exclude the national total. The antibiotic survey covers participating residential care facilities in 21 counties. Participation varies by county and year.
+
+**Periods.** The 2024 work environment survey covers 21 selected responses. Study aid is available by study half-year and, for selected destinations, academic year ending in the given year. Turnout refers to the latest election and can repeat in later reporting years.
+
+**Local scope.** Heby supplies five annual archives with 60 monthly reports. The series count net e-book and audiobook access loans after reversals. They exclude individual licence purchases and cover only this library service.
 
 ## Food, fresh water, work, education and public accounts
 

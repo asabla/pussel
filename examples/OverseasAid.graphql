@@ -1,0 +1,19 @@
+query OverseasAid {
+  discover(topic: "studentFinance", search: "studiehalvår") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      overseasAid(year: 2025) {
+        firstHalf { value unit source { publisher licence } }
+        secondHalf { value unit }
+      }
+    }
+    culture {
+      digitalBorrowing(year: 2023) {
+        ebooks { value unit source { publisher licence retrieved } }
+        audiobooks { value unit }
+      }
+    }
+  }
+}

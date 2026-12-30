@@ -20,6 +20,15 @@ def run(query):
 
 
 cases = {
+    "culture.digitalBorrowing": "ebooks audiobooks",
+    "studentFinance.overseasAid": "firstHalf secondHalf",
+    "elderCare.countyAntibiotics": "stockholm skane vasterbotten",
+    "agriculture.berryHarvest": "strawberries raspberries",
+    "agriculture.farmOutput": "contribution share",
+    "business.incomeShares": "wages profits",
+    "work.jobQuality": "satisfied meaningful",
+    "justice.guardianship": "represented cost",
+    "elections.voterGroups": "youngAdults olderAdults",
     "food.oatComposition": "protein fibre energy",
     "water.lakeFish": "assessed high good",
     "childhood.familiesWithChildren": "one two",

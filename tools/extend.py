@@ -1,4 +1,4 @@
-"""Append reviewed sources collected on the same UTC day as a pinned panel."""
+"""Append independent sources while preserving the original catalogue date."""
 
 import argparse
 import gzip
@@ -23,14 +23,16 @@ def additions(current, previous):
 def append(panel, cache, plans, captured, previous):
     rows = read_panel(panel)
     header = next(rows)
-    if header["retrieved"] != captured.isoformat():
-        raise ValueError("Inputs and catalogue must share the same retrieval date")
+    if captured < date.fromisoformat(header["retrieved"]):
+        raise ValueError("New inputs cannot predate the pinned catalogue")
     if {source["id"] for source in header["sources"]} != previous.keys():
         raise ValueError("Previous plan keys differ from the pinned panel")
     catalogue = {item["uri"]: item for item in header["records"]}
     extra = annual.build(cache, plans, catalogue, captured)
     if set(plans).intersection(source["id"] for source in header["sources"]):
         raise ValueError("Source already present")
+    for source in extra["sources"]:
+        source["retrieved"] = captured.isoformat()
     header["sources"].extend(extra["sources"])
     ids = {row["id"] for row in extra["series"]}
     # Keep memory bounded and finish checking the old panel before replacing it.

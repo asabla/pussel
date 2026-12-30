@@ -166,6 +166,7 @@ def project(key, plan, raw, source, cache=None):
             "Varberg": annual_local.supplier_activity,
             "Landskrona": annual_local.supplier_reports,
             "KB": annual_libraries.activity,
+            "Heby": annual_libraries.digital_loans,
             "Digg": annual_programmes.procurement,
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]

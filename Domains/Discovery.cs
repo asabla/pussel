@@ -233,7 +233,7 @@ public sealed partial class Discovery
     private Dictionary<string, StatisticalSource> AttributeObservations(Coverage coverage, IEnumerable<Indicator> indicators)
     {
         var sources = coverage.Sources.ToDictionary(s => s.Id, s => new StatisticalSource(s.Publisher, s.Title, s.Method,
-            s.Licence, coverage.Retrieved, s.Updated, s.Notes, s.PortalUri, s.Url));
+            s.Licence, s.Retrieved ?? coverage.Retrieved, s.Updated, s.Notes, s.PortalUri, s.Url));
         foreach (var source in coverage.Sources)
         {
             source.Publications = sources;

@@ -1,0 +1,19 @@
+query ProductionAreas {
+  discover(topic: "agriculture", search: "hektarskörd") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    agriculture {
+      cropYieldHistory {
+        classifications(dimension: "Production area") { edges { node { value } } }
+      }
+    }
+    findSeries(selection: {
+      agriculture: { cropYieldHistory: {
+        productionArea: "Götalands södra slättbygder", crop: "Winter wheat"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+  }
+}

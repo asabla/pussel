@@ -31,6 +31,12 @@ public record AnnualSource(string Id, string Title, string Topic, string Publish
 {
     internal Dictionary<string, StatisticalSource> Publications { get; set; } = [];
     internal Dictionary<int, StatisticalSource> Reports { get; } = [];
+
+    public DateOnly? Retrieved
+    {
+        get; init;
+    }
+
     public SourcePart[] Parts { get; init; } = [];
 
     public int SeriesCount

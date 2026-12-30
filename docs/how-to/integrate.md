@@ -40,9 +40,9 @@ python3 tests/check_sources.py ../new-inputs
 python3 tools/semantics.py
 ```
 
-### Append inputs captured on the same UTC day
+### Append independent inputs to a pinned catalogue
 
-For independent additions to a pinned snapshot, save the previous `tools/sources.json` before editing the plans. Restore the pinned panel in a clean checkout. Place the new raw inputs in a separate directory under their plan keys. Supply their actual UTC capture date.
+For independent additions to a pinned snapshot, save the previous `tools/sources.json` before editing the plans. Restore the pinned panel in a clean checkout. Place the new raw inputs in a separate directory under their plan keys. Supply their actual UTC capture date. Group inputs captured on the same day in each run. The date must be on or after the catalogue date.
 
 ```sh
 python3 tools/restore.py
@@ -51,7 +51,7 @@ python3 tests/check_sources.py ../additions --since ../previous-sources.json
 python3 tools/semantics.py
 ```
 
-The append step replaces the local compiler panel after checking the previous revision, plan definitions, date and series identities. Use a full rebuild for changed plans, linked continuations or a different day. The `--since` check verifies each new observation against its raw input. Omit that option and use a complete cache to audit the full panel.
+The append step replaces the local compiler panel after checking the previous revision, plan definitions, date and series identities. Use a full rebuild for changed plans or linked continuations. The catalogue retains its original retrieval date. Check each observation’s `source.retrieved` for the date of the new input. The `--since` check verifies each new observation against its raw input. Omit that option and use a complete cache to audit the full panel.
 
 ### Publish a versioned snapshot
 
