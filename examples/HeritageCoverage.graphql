@@ -1,0 +1,23 @@
+query HeritageCoverage {
+  discover(topic: "culture", search: "världsarv") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    culture {
+      heritageCoverage(year: 2026) {
+        sites { value unit source { publisher licence } }
+        parts { value unit }
+      }
+    }
+    port: findSeries(selection: {
+      culture: { worldHeritageInventory: { site: "Naval Port of Karlskrona", statistic: "Mapped parts" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    protected: findSeries(selection: {
+      culture: { historicProtectionAreas: { protection: "State", status: "Current" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

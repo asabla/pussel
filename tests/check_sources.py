@@ -10,10 +10,12 @@ import gzip
 import hashlib
 import io
 import json
+import sqlite3
 import sys
 from bisect import bisect_left
 from calendar import monthrange
 from collections import Counter, defaultdict
+from contextlib import closing
 from datetime import date, timedelta
 from decimal import Decimal
 from itertools import product
@@ -24,6 +26,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import annual_public
 import packages
+import sweref
 
 
 def wildlife_counts(layout, raw):
@@ -924,6 +927,8 @@ def check_mapped_listings(layout, raw, series, captured):
             if layout.get("decimalComma"):
                 pair = [value.replace(",", ".") for value in pair]
             lat, lon = map(float, pair)
+            if layout.get("grid") == "EPSG:3006":
+                lat, lon = sweref.geographic(lat, lon)
             name = row[layout["name"]].strip() if layout.get("name") else ""
             expected.append((lat, lon, name))
     (item,) = series
@@ -1053,6 +1058,51 @@ def human_case_cells(raw):
                 yield (origin,), int(row[1]), int(row[header.index(field)])
 
 
+def vintage_cells(layout, raw):
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    (national,) = (row for row in rows if row[:2] == ["00", "Riket"])
+    for column, period in enumerate(
+        ("All", "Before 1951", "1951–1960", "1961–1980"), 2
+    ):
+        yield (period, "Flats"), layout["year"], int(national[column])
+    yield ("1961–1980", "Share"), layout["year"], float(national[-1])
+
+
+def check_heritage(raw, series, layer, captured):
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(raw)
+        db.execute("PRAGMA trusted_schema = OFF")
+        db.execute("PRAGMA query_only = ON")
+        if layer == "world":
+            rows = db.execute(
+                "SELECT sitename_eng, min(legalfoundationyear), count(*) FROM varldsarv_sverige_polygon GROUP BY sitename_eng"
+            ).fetchall()
+            expected = {
+                ("All", "Sites"): len(rows),
+                ("All", "Mapped parts"): sum(row[2] for row in rows),
+            }
+            for name, year, count in rows:
+                expected[name, "Inscription year"] = year
+                expected[name, "Mapped parts"] = count
+        else:
+            areas = db.execute(
+                "SELECT skyddstyp_id,havt_skydd,count(distinct bebyggelsenummer) FROM byggnadsminnen_skyddsomraden_sverige_polygon GROUP BY 1,2"
+            )
+            expected = {
+                (
+                    "State" if kind.startswith("STATLIGT") else "Individual",
+                    "Former" if former else "Current",
+                ): count
+                for kind, former, count in areas
+            }
+    for item in series:
+        assert item["snapshot"] == captured
+        value = expected.pop(tuple(a["code"] for a in item["axes"]))
+        assert item["points"] == [dict(year=int(captured[:4]), value=value)]
+    assert not expected
+    return len(series)
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -1072,6 +1122,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "OpenKnowledge": score_cells,
         "Vakin": waste_cells,
         "VGR": boundary_cells,
+        "Anslutna": vintage_cells,
         "RegionSkane": projection_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
@@ -1540,7 +1591,16 @@ def check_snapshot_counts(series, captured, expected):
     return len(series)
 
 
+def check_art(raw, series, captured):
+    records = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    totals = Counter(row["artform"] for row in records)
+    totals["All"] = totals.total()
+    return check_snapshot_counts(series, captured, totals)
+
+
 def check_register(raw, series, plan, captured):
+    if plan["provider"] == "HeritageBoard":
+        return check_heritage(raw, series, plan["layout"]["layer"], captured)
     if plan["provider"] == "MPA":
         documents = ElementTree.fromstring(raw)
         expected = {
@@ -1568,6 +1628,7 @@ def check_register(raw, series, plan, captured):
         return check_mapped_listings(plan["layout"], raw, series, captured)
     provider = plan["provider"]
     audits = {
+        "WestRegion": check_art,
         "KSamsok": check_collection,
         "EHealth": check_specifications,
         "Swedac": check_accreditations,

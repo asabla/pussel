@@ -4,7 +4,11 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,010 | 1,380,417 | 9,619,578 |
+| SCB PxWeb v2 | 2,077 | 1,484,811 | 10,438,168 |
+| Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
+| Västra Götalandsregionen, art and service directories | 5 | 20 | 20 |
+| Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
+| Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
@@ -95,9 +99,28 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,229** | **2,105,652** | **14,443,291** |
+| **Total** | **9,305** | **2,210,108** | **15,261,943** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,229 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,078 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,305 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,154 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Historic sites, public innovation and national accounts
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Finansinspektionen, Sveriges riksbank and Riksgäldskontoret | 67 | 104,394 | 818,590 | 1960–2025 | CC0 1.0 |
+| Riksantikvarieämbetet | 2 | 36 | 36 | 2026 | CC0 1.0 |
+| Västra Götalandsregionen | 5 | 20 | 20 | 2026 | CC0 1.0 |
+| Turistrådet Västsverige | 1 | 1 | 1 | 2026 | CC0 1.0 |
+| Anslutna | 1 | 5 | 5 | 2025 | CC BY 4.0 |
+| **Total** | **76** | **104,456** | **818,652** | | |
+
+**Scope.** The national tables include financial accounts, producer prices, investment, household income, innovation, education, employment and population. Monthly and quarterly selections identify the period within each year. National accounts distinguish transactions from closing positions. The employment editions retain breaks in methodology. Public innovation estimates cover 2021–2022, indexed by the final year.
+
+**Registers.** The [World Heritage register](https://pub.raa.se/nedladdning/datauttag/varldsarv/varldsarv_sverige.gpkg) counts properties once across mapped parts. Inscription years describe the listed property. The separate protection register counts areas by current or former status. Regional art totals count 67,885 inventory entries, including works with no coordinates.
+
+**Maps.** The five directories supply 2,083 location records attached to five series. The numeric totals count each listing once. Shared addresses and repeated names are possible. Directory entries describe the 30 December 2026 snapshot. The import converts SWEREF 99 TM metres to latitude and longitude in degrees. Directory coverage does not establish capacity or opening hours.
+
+**Attribution.** Anslutna, [Stambytesindex 2025](https://zenodo.org/records/24108740), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects the published national row and translates its construction periods and statistics. The stock includes flats built outside the selected periods. The data cannot establish whether a building has had its plumbing replaced.
 
 ## Balancing energy, research, trade and household statistics
 

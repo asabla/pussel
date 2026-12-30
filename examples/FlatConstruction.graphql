@@ -1,0 +1,19 @@
+query FlatConstruction {
+  discover(topic: "housing", search: "flerbostadshus byggår") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      flatConstruction(year: 2025) {
+        total { value unit source { publisher licence } }
+        cohort { value unit }
+        share { value unit }
+      }
+    }
+    early: findSeries(selection: {
+      housing: { flatConstructionPeriods: { built: "Before 1951", statistic: "Flats" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

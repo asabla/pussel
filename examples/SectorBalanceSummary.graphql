@@ -1,0 +1,13 @@
+query SectorBalanceSummary {
+  discover(topic: "finance", search: "finansräkenskaper") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      sectorBalanceSummary(year: 2025) {
+        transactions { value unit source { publisher licence } }
+        position { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+query WestSwedenLocations {
+  discover(topic: "tourism", search: "besöksnäring") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    visitors: findSeries(selection: {
+      tourism: { visitorBusinessListings: { area: "West Sweden", feature: "Tourism businesses" } }
+    }) {
+      edges { node {
+        locations(first: 10) { totalCount snapshot edges { node { name latitude longitude } } }
+      } }
+    }
+    incubators: findSeries(selection: {
+      business: { innovationSiteListings: { area: "Västra Götaland", feature: "Incubators" } }
+    }) {
+      edges { node {
+        locations(first: 8) { totalCount snapshot edges { node { name latitude longitude } } }
+      } }
+    }
+  }
+}

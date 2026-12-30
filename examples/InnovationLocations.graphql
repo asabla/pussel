@@ -1,0 +1,13 @@
+query InnovationLocations {
+  discover(topic: "business", search: "inkubatorer") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      innovationLocations(year: 2026) {
+        incubators { value unit source { publisher licence } }
+        parks { value unit }
+      }
+    }
+  }
+}

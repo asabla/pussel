@@ -729,6 +729,15 @@ public sealed partial class Discovery
         BindHouseholdBreakdown();
         BindApartmentMeasurements();
         BindNewCitizens();
+        BindHeritageCoverage();
+        BindRegionalArt();
+        BindCareLocations();
+        BindInnovationLocations();
+        BindFlatConstruction();
+        BindSectorBalanceSummary();
+        BindPriceBaseAmounts();
+        BindInnovationPractice();
+        BindVitalRates();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5125,6 +5134,64 @@ public sealed partial class Discovery
         Map("NewCitizensFacts.total", "migration.citizenshipAcquisitionsTotal", "persons");
         Map("NewCitizensFacts.women", "migration.citizenshipAcquisitionsWomen", "persons");
         Map("NewCitizensFacts.men", "migration.citizenshipAcquisitionsMen", "persons");
+    }
+
+    private void BindHeritageCoverage()
+    {
+        Map("HeritageCoverageFacts.sites", "culture.worldHeritageSites", "sites");
+        Map("HeritageCoverageFacts.parts", "culture.worldHeritageParts", "parts");
+    }
+
+    private void BindRegionalArt()
+    {
+        Map("RegionalArtFacts.works", "culture.regionalArtWorks", "works");
+        Map("RegionalArtFacts.prints", "culture.regionalArtPrints", "works");
+        Map("RegionalArtFacts.paintings", "culture.regionalArtPaintings", "works");
+    }
+
+    private void BindCareLocations()
+    {
+        Map("CareLocationsFacts.hospitals", "health.listedRegionalHospitals", "listings");
+        Map("CareLocationsFacts.centres", "health.listedRegionalCareCentres", "listings");
+    }
+
+    private void BindInnovationLocations()
+    {
+        Map("InnovationLocationsFacts.incubators", "business.listedIncubators", "listings");
+        Map("InnovationLocationsFacts.parks", "business.listedScienceParks", "listings");
+    }
+
+    private void BindFlatConstruction()
+    {
+        Map("FlatConstructionFacts.total", "housing.multiDwellingFlats", "flats");
+        Map("FlatConstructionFacts.cohort", "housing.flatsBuiltInExpansion", "flats");
+        Map("FlatConstructionFacts.share", "housing.expansionCohortShare", "%");
+    }
+
+    private void BindSectorBalanceSummary()
+    {
+        Map("SectorBalanceSummaryFacts.transactions", "finance.domesticNetTransactions", "million SEK");
+        Map("SectorBalanceSummaryFacts.position", "finance.domesticNetPosition", "million SEK");
+    }
+
+    private void BindPriceBaseAmounts()
+    {
+        Map("PriceBaseAmountsFacts.ordinary", "economy.ordinaryPriceBase", "SEK");
+        Map("PriceBaseAmountsFacts.enhanced", "economy.enhancedPriceBase", "SEK");
+    }
+
+    private void BindInnovationPractice()
+    {
+        Map("InnovationPracticeFacts.organisations", "publicAdministration.systematicInnovators", "organisations");
+        Map("InnovationPracticeFacts.workplaces", "publicAdministration.activeInnovationWorkplaces", "workplaces");
+        Map("InnovationPracticeFacts.share", "publicAdministration.activeInnovationShare", "%");
+        Map("InnovationPracticeFacts.margin", "publicAdministration.activeInnovationMargin", "percentage points");
+    }
+
+    private void BindVitalRates()
+    {
+        Map("VitalRatesFacts.births", "demography.birthsPerThousand", "births per 1,000 people");
+        Map("VitalRatesFacts.deaths", "demography.deathsPerThousand", "deaths per 1,000 people");
     }
 
     private void BindEcosystems()

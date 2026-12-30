@@ -11,6 +11,22 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Heritage, directories, housing and national statistics
+
+| Field under `sweden` | Meaning |
+| --- | --- |
+| [`culture.heritageCoverage(year:)`](../../examples/HeritageCoverage.graphql) | Count distinct properties with `sites` and mapped parts with `parts`. Select a property via `worldHeritageInventory`. |
+| [`culture.regionalArt(year:)`](../../examples/RegionalArt.graphql) | Regional collection size, prints and paintings. Select other forms with `artInventory`. |
+| [`health.careLocations(year:)`](../../examples/CareLocations.graphql) | Hospital and primary care listings in Västra Götaland. |
+| [`business.innovationLocations(year:)`](../../examples/InnovationLocations.graphql) | Incubators and science parks in Västra Götaland. |
+| [`housing.flatConstruction(year:)`](../../examples/FlatConstruction.graphql) | All flats in multi-dwelling buildings, the 1961–1980 cohort and its percentage. |
+| [`finance.sectorBalanceSummary(year:)`](../../examples/SectorBalanceSummary.graphql) | Domestic net transactions and closing position, in millions of kronor. |
+| [`economy.priceBaseAmounts(year:)`](../../examples/PriceBaseAmounts.graphql) | Ordinary and enhanced price base amounts in kronor. |
+| [`publicAdministration.innovationPractice(year:)`](../../examples/InnovationPractice.graphql) | Organisations working systematically, workplaces reporting activity, workplace share and margin. |
+| [`demography.vitalRates(year:)`](../../examples/VitalRates.graphql) | Crude birth and death rates per thousand residents. |
+
+The [location query](../../examples/WestSwedenLocations.graphql) uses `findSeries` and pages through `locations`. The selectors `tourism.visitorBusinessListings`, `health.careSiteListings` and `business.innovationSiteListings` accept `area` and `feature`. Heritage polygons supply counts only.
+
 ## Energy, research, trade and households
 
 Annual views below take `year` under `sweden`. Use the measure’s `classifications` to change the population, period or statistic in a selection.
@@ -519,7 +535,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,078 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,154 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

@@ -169,7 +169,9 @@ def period_end(period, code, label):
         require(end - start in (0, 1), "Unexpected survey wave")
         return end
 
-    span = {"school": 1, "triennial": 2, "fourYear": 3, "fiveYear": 4}[period]
+    span = {"biennial": 1, "school": 1, "triennial": 2, "fourYear": 3, "fiveYear": 4}[
+        period
+    ]
     require(end == start + span, "Unexpected reporting period length")
     return end
 

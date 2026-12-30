@@ -1,0 +1,18 @@
+query VitalRates {
+  discover(topic: "demography", search: "födelsetal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      vitalRates(year: 2025) {
+        births { value unit source { publisher licence } }
+        deaths { value unit }
+      }
+    }
+    residents: findSeries(selection: {
+      demography: { registeredPopulationByAge: { sex: "All", age: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

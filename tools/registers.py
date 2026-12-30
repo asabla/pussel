@@ -16,6 +16,8 @@ import annual_registers
 import catalogue_counts
 import climate_factors
 import food
+import heritage
+import sweref
 import work_registers
 
 RIDE_COLUMNS = [
@@ -494,6 +496,25 @@ def snapshot(key, raw, source, captured, layout=None):
         if source["provider"] in ("Snusjakten", "MYH", "Ulricehamn")
         else "CC0 1.0"
     )
+    return public_register(key, raw, source, captured, layout)
+
+
+def public_register(key, raw, source, captured, layout):
+    if source["provider"] == "HeritageBoard":
+        return (
+            dict(
+                reading(key, axes, captured, unit, value), snapshot=captured.isoformat()
+            )
+            for axes, unit, value in heritage.inventory(raw, layout["layer"])
+        )
+    if key == "WestRegion-art":
+        return (
+            dict(
+                reading(key, dict(Form=form), captured, "works", count),
+                snapshot=captured.isoformat(),
+            )
+            for form, count in sorted(heritage.collection(raw).items())
+        )
     if source["provider"] == "Arbetsformedlingen":
         published, unit, observations = work_registers.publication(
             raw, captured, layout["report"]
@@ -628,6 +649,8 @@ def mapped_locations(key, raw, captured, layout):
             north = north.replace(",", ".")
             east = east.replace(",", ".")
         lat, lon = float(north), float(east)
+        if layout.get("grid") == "EPSG:3006":
+            lat, lon = sweref.geographic(lat, lon)
         name = (row[layout["name"]] or "").strip() if layout.get("name") else ""
         identifier = listing_id(row, layout, lat, lon, position, captured)
         if (

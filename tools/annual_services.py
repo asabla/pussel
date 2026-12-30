@@ -111,6 +111,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "Anslutna",
     "Ulricehamn",
     "FoodAgency",
     "Landskrona",
@@ -135,6 +136,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "Anslutna": annual_public.flat_vintages,
     "InvasiveSpecies": species.distribution,
     "Habo": annual_local.local_history,
     "UmeaEnergi": annual_local.utility_months,

@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many World Heritage sites does Sweden have? | [Count properties and parts](#count-world-heritage-sites) |
+| How many flats were built in 1961–1980? | [Compare construction periods](#compare-flats-by-construction-period) |
+| Where can I find incubators and tourism businesses? | [Read mapped listings](#read-mapped-listings) |
 | How much energy did grid operators activate in SE3? | [Check balancing energy](#check-balancing-energy-in-a-bidding-zone) |
 | How much of university research spending went to investment? | [Break down research spending](#break-down-university-research-spending) |
 | How precise is the national median salary? | [Check a pay estimate](#check-a-pay-estimate) |
@@ -128,6 +131,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Count World Heritage sites
+
+Run [HeritageCoverage](../../examples/HeritageCoverage.graphql) and compare `sites` with `parts`. Sweden’s register lists **15 properties across 39 mapped parts**. The Naval Port of Karlskrona alone accounts for 11 parts. Change its statistic to `"Inscription year"` to get 1998. Keep the query year at 2026 to select the register snapshot.
+
+## Compare flats by construction period
+
+Run [FlatConstruction](../../examples/FlatConstruction.graphql). Of 2,777,269 flats in multi-dwelling buildings in 2025, 884,878 were built in 1961–1980. Dividing by the full stock gives the published 31.9% after rounding. To compare older cohorts, change `built` from `"Before 1951"` to `"1951–1960"`. These periods cover only part of the stock.
+
+## Read mapped listings
+
+Run [WestSwedenLocations](../../examples/WestSwedenLocations.graphql). The two series contain 1,832 tourism listings and eight incubators. Compare `totalCount` with the number of edges in the first page. Use the same selection pattern for `health.careSiteListings` with area `"Västra Götaland"` and feature `"Primary care centres"`. Keep listings at the same address separate when counting services.
 
 ## Check balancing energy in a bidding zone
 

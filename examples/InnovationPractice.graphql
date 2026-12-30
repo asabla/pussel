@@ -1,0 +1,15 @@
+query InnovationPractice {
+  discover(topic: "publicAdministration", search: "systematiskt innovationsarbete") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicAdministration {
+      innovationPractice(year: 2022) {
+        organisations { value unit source { publisher licence } }
+        workplaces { value unit }
+        share { value unit }
+        margin { value unit }
+      }
+    }
+  }
+}

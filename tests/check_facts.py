@@ -20,6 +20,15 @@ def run(query):
 
 
 cases = {
+    "culture.heritageCoverage": "sites parts",
+    "culture.regionalArt": "works prints paintings",
+    "health.careLocations": "hospitals centres",
+    "business.innovationLocations": "incubators parks",
+    "housing.flatConstruction": "total cohort share",
+    "finance.sectorBalanceSummary": "transactions position",
+    "economy.priceBaseAmounts": "ordinary enhanced",
+    "publicAdministration.innovationPractice": "organisations workplaces share margin",
+    "demography.vitalRates": "births deaths",
     "energy.reserveEnergy": "up down",
     "health.dentalAllowance": "recipients share",
     "familySupport.childAllowanceChange": "shared changed share",

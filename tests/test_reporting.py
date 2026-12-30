@@ -1,7 +1,9 @@
 """Reporting periods, repeated headings, and map coverage must survive projection."""
 
 import json
+import sqlite3
 import unittest
+from contextlib import closing
 from datetime import date
 from io import BytesIO
 from unittest.mock import patch
@@ -9,13 +11,16 @@ from zipfile import ZipFile
 
 import annual
 import annual_medicines
+import annual_public
 import annual_regions
 import annual_services
 import balancing
 import climate_factors
+import heritage
 import infection_reports
 import registers
 import species
+import sweref
 import wildlife
 import work_registers
 
@@ -505,6 +510,46 @@ class SurveyWorkbooks(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "repeated sample"),
         ):
             list(wildlife.records(b"", layout))
+
+
+class RegionalRegisters(unittest.TestCase):
+    def test_projected_metres_use_the_reviewed_column_order(self):
+        # Independent EPSG:3006 to EPSG:4326 reference points from PROJ.
+        self.assertEqual(
+            sweref.geographic(6399935.254, 377161.203), (57.724742, 12.937444)
+        )
+        self.assertEqual(sweref.geographic(6501684, 283949), (58.601641, 11.281128))
+        with self.assertRaisesRegex(ValueError, "grid"):
+            sweref.geographic(283949, 6501684)
+
+    def test_several_polygons_can_belong_to_one_property(self):
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("PRAGMA application_id = 0x47504B47")
+            db.execute(
+                "CREATE TABLE varldsarv_sverige_polygon (id, sitename_eng, legalfoundationyear)"
+            )
+            db.executemany(
+                "INSERT INTO varldsarv_sverige_polygon VALUES (?, ?, ?)",
+                [(1, "Port", 1998), (1, "Port", 1998)],
+            )
+            rows = list(heritage.inventory(db.serialize(), "world"))
+            self.assertEqual([value for _, _, value in rows], [1, 2, 2, 1998])
+            db.execute("INSERT INTO varldsarv_sverige_polygon VALUES (1, 'Port', 2000)")
+            with self.assertRaisesRegex(ValueError, "Inconsistent"):
+                list(heritage.inventory(db.serialize(), "world"))
+
+    def test_artwork_numbers_cannot_be_counted_in_two_categories(self):
+        raw = b"id,artform\nVG1,Grafik\nVG1,Textil\n"
+        with self.assertRaisesRegex(ValueError, "inventory number"):
+            heritage.collection(raw)
+
+    def test_published_national_row_is_not_added_to_local_rows(self):
+        layout = dict(header=list("abcdefg"), encoding="utf-8", year=2025)
+        raw = b"a;b;c;d;e;f;g\n00;Riket;100;10;20;40;40.0\n01;Other;10;1;2;4;40.0\n"
+        cells = list(annual_public.flat_vintages(raw, layout))
+        self.assertEqual([v for _, _, _, v, _ in cells], [100, 10, 20, 40, 40])
+        with self.assertRaisesRegex(ValueError, "share"):
+            list(annual_public.flat_vintages(raw.replace(b"40.0", b"39.0"), layout))
 
 
 if __name__ == "__main__":

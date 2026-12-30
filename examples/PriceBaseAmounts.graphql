@@ -1,0 +1,13 @@
+query PriceBaseAmounts {
+  discover(topic: "economy", search: "prisbasbelopp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      priceBaseAmounts(year: 2025) {
+        ordinary { value unit source { publisher licence } }
+        enhanced { value unit }
+      }
+    }
+  }
+}

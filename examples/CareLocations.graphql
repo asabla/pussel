@@ -1,0 +1,13 @@
+query CareLocations {
+  discover(topic: "health", search: "vårdcentraler") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      careLocations(year: 2026) {
+        hospitals { value unit source { publisher licence } }
+        centres { value unit }
+      }
+    }
+  }
+}

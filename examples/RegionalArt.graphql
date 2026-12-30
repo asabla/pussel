@@ -1,0 +1,19 @@
+query RegionalArt {
+  discover(topic: "culture", search: "konstsamling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    culture {
+      regionalArt(year: 2026) {
+        works { value unit source { publisher licence } }
+        prints { value unit }
+        paintings { value unit }
+      }
+    }
+    sculpture: findSeries(selection: {
+      culture: { artInventory: { artForm: "Sculpture" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

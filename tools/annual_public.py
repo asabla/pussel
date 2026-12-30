@@ -195,3 +195,25 @@ def workbook(raw, spec):
                             unit,
                             number(row[col]),
                         )
+
+
+def flat_vintages(raw, spec):
+    # Construction dates describe exposure to ageing stock. They cannot
+    # establish whether the plumbing in any particular flat was replaced.
+    (national,) = (row for row in table(raw, spec) if row[0] == "00")
+    code, area, total, early, postwar, expansion, share = national
+    counts = [int(value) for value in (total, early, postwar, expansion)]
+    if area != "Riket" or min(counts) < 0 or sum(counts[1:]) > counts[0]:
+        raise ValueError("Invalid national dwelling cohorts")
+    if not counts[0] or round(100 * counts[3] / counts[0], 1) != float(share):
+        raise ValueError("Inconsistent construction share")
+    for period, count in zip(
+        ("All", "Before 1951", "1951–1960", "1961–1980"), counts, strict=True
+    ):
+        yield cell(dict(Built=period, Statistic="Flats"), spec["year"], "flats", count)
+    yield cell(
+        dict(Built="1961–1980", Statistic="Share"),
+        spec["year"],
+        "percent",
+        float(share),
+    )
