@@ -631,6 +631,33 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "columns"):
             list(annual_public.accommodation(raw.replace(b"beds", b"rooms"), spec))
 
+    def test_monthly_stays_preserve_seasons_and_reject_misdated_counts(self):
+        spec = dict(
+            header=["place", "year", "type", "month", "period", "nights"],
+            encoding="utf-8",
+            national=0,
+            year=1,
+            kind=2,
+            month=3,
+            period=4,
+            kinds={"Hotell": "Hotels"},
+            metrics=[["Nights", "nights", 5]],
+        )
+        raw = (
+            b"place;year;type;month;period;nights\n"
+            b"Riket;2025;Hotell;01;2025-01;0\n"
+            b"Local;2025;Hotell;01;2025-01;12\n"
+            b"Riket;2025;Hotell;07;2025-07;38\n"
+        )
+        cells = list(annual_public.accommodation(raw, spec))
+        self.assertEqual(
+            [(axes[1], value) for axes, _, _, value, _ in cells],
+            [(("Month", "01", "01"), 0), (("Month", "07", "07"), 38)],
+        )
+        for bad in (b"07;2024-07", b"13;2025-13", b"01;2025-07"):
+            with self.assertRaisesRegex(ValueError, "accommodation month"):
+                list(annual_public.accommodation(raw.replace(b"07;2025-07", bad), spec))
+
     def test_tax_assessments_verify_each_report_and_respect_its_year(self):
         files = {
             "2023": dict(

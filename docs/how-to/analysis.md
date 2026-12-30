@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much busier were hotels in July than in January? | [Compare hotel seasons](#compare-hotel-seasons) |
+| How does employment vary with children at home? | [Compare employment by household](#compare-employment-by-household) |
 | Were more graduates working after training? | [Compare two periods](#compare-work-before-and-after-training) |
 | How do production and transport contribute to emissions? | [Choose an emissions factor](#choose-an-emissions-factor) |
 | What share of spending went to food? | [Compare income deciles](#compare-household-budgets) |
@@ -122,6 +124,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare hotel seasons
+
+Run [HotelSeason](../../examples/HotelSeason.graphql). In 2025 Swedish hotels recorded 2,524,202 guest nights in January and 5,661,762 in July. Divide July by January to get **2.24 times as many guest nights**. Both months have 31 days. A guest staying three nights contributes three guest nights.
+
+The revenue selection uses the same accommodation type and July period. Divide 3,696,686,563 SEK by the July guest nights to get about **653 SEK per guest night**. Room prices use a different denominator. To check a different month, change the month in the selection and run it once with `metric: "Guest nights"` and once with `metric: "Revenue"`.
+
+## Compare employment by household
+
+Run [HouseholdEmployment](../../examples/HouseholdEmployment.graphql) and compare the two annual rates for 2025. Among people aged 15–74 the employment rate was 88.8% with children under 19 at home and 59.1% without. The groups have different age profiles, so the gap cannot tell you the effect of having children.
+
+The July selection narrows the population to women whose youngest child at home was aged 1–2. Change `period` to `"Q3"` to see the quarter, or `statistic` to `"Employment rate margin"` to see the uncertainty in percentage points. Keep `basis` fixed when comparing years. The revised estimates and the earlier definitions overlap through 2020.
+
+For an employment comparison by education, run [SettlementWork](../../examples/SettlementWork.graphql). The selection holds the reception year at 2015. The 2023 observations describe employment eight years later. Use the published cohort total instead of averaging the education groups.
 
 ## Compare work before and after training
 

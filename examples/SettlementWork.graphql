@@ -1,0 +1,21 @@
+query SettlementWork {
+  discover(topic: "migration", search: "mottagningsår sysselsättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      settlementWork(year: 2023) {
+        belowUpperSecondary { value unit }
+        upperSecondary { value unit }
+        postSecondary { value unit }
+      }
+    }
+    cohort: findSeries(selection: {
+      migration: { settlementWorkByEducation: {
+        education: "All", sex: "All", receptionYear: "2015"
+      } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

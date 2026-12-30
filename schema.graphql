@@ -2456,6 +2456,32 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Revised annual employment rates for people aged 15–74. The groups differ in age composition."""
+  householdEmployment(year: Int!): HouseholdEmploymentFacts
+  """Employment rate among people aged 15–74 without children under 19 at home."""
+  employmentWithoutChildren: StatisticalSeries!
+  """Employment rate among people aged 15–74 with children under 19 at home."""
+  employmentWithChildren: StatisticalSeries!
+  """Unemployed people aged 15–74 and margins in thousands by length of unemployment under the earlier definitions through 2020."""
+  unemploymentBandsByEducation: Measure!
+  """Mean duration in weeks, unemployed people in thousands and margins under the earlier survey definitions for ages 15–74 through 2020."""
+  unemploymentLengthByEducation: Measure!
+  """Earlier survey definitions for ages 15–74. Count margins are in thousands and rate margins are in percentage points."""
+  earlierStatusByField: Measure!
+  """Earlier survey definitions for ages 15–74. Select counts in thousands, rates or corresponding margins."""
+  earlierStatusByEducation: Measure!
+  """Annual and quarterly labour underuse in thousands of people or millions of hours by birth group. Earlier survey definitions through 2020. Select a single age band."""
+  unusedLabourSupply: Measure!
+  """Weekly hours, absence, overtime and full-time shares at the main job, ages 15–74. Revised annual estimates are in hoursByChildren. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  workingTimeByHousehold: Measure!
+  """Actual weekly hours at the main job and margins for people aged 15–74 by age of the youngest child at home. Revised annual estimates are in hoursByYoungestChild. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  hoursByYoungestChildPeriod: Measure!
+  """Annual and quarterly estimates for ages 15–74. Count margins are in thousands and rate margins are in percentage points."""
+  labourStatusBySex: Measure!
+  """People aged 15–74 by partnership and children at home. Select a count in thousands, rate or margin. Children under seven are a subset of those under nineteen. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  householdLabourStatus: Measure!
+  """People aged 16–74 by employment status in the annual register, 2019–2021. Employment is based on November pay."""
+  registeredWorkByAge: Measure!
   """National percentages by education and background. Employment, job skill and unemployment indicators have different reference populations."""
   labourOutcomesByEducation: Measure!
   """Share of employed people reporting problems following an accident at work. Occupation groups overlap."""
@@ -4170,6 +4196,16 @@ type SwedishAgriculture {
 }
 
 type SwedishTourism {
+  """Hotel guest nights in January and July of the same year, across Sweden."""
+  hotelSeason(year: Int!): HotelSeasonFacts
+  """Guest nights at hotels across Sweden in July."""
+  julyHotelNights: StatisticalSeries!
+  """Guest nights at hotels across Sweden in January."""
+  januaryHotelNights: StatisticalSeries!
+  """National guest nights, arrivals, capacity, revenue and establishments by month and accommodation type. Compare the same month across years. Establishments repeat across months."""
+  monthlyLodging: Measure!
+  """Mapped accommodation listings at retrieval. The local directory has a different scope from national visitor statistics."""
+  visitorAccommodation: Measure!
   """Historical capacity and use of hotels, holiday villages and hostels."""
   lodging(year: Int!): LodgingCapacityFacts
   """Bed occupancy as a percentage of available capacity."""
@@ -5621,6 +5657,10 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Employment rate among people aged 15–74 without children under 19 at home."""
+  employmentWithoutChildren: Reading!
+  """Employment rate among people aged 15–74 with children under 19 at home."""
+  employmentWithChildren: Reading!
   """Annual change in the share aged 15–24 outside employment and education in percentage points."""
   youthShareChange: Reading!
   """Percentage of people aged 15–24 outside employment and education."""
@@ -6173,6 +6213,10 @@ type SwedishAgricultureYear {
 }
 
 type SwedishTourismYear {
+  """Guest nights at hotels across Sweden in July."""
+  julyHotelNights: Reading!
+  """Guest nights at hotels across Sweden in January."""
+  januaryHotelNights: Reading!
   """Bed occupancy as a percentage of available capacity."""
   lodgingOccupancy: Reading!
   """Guest nights at hotels, holiday villages and hostels."""
@@ -6583,6 +6627,38 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Guest nights at hotels across Sweden in January."""
+  JANUARY_HOTEL_NIGHTS
+  """Guest nights at hotels across Sweden in July."""
+  JULY_HOTEL_NIGHTS
+  """Children aged 0–17 whose parents separated during the year."""
+  CHILDREN_EXPERIENCING_SEPARATION
+  """Children aged 0–17 in the population used to calculate the separation share."""
+  CHILDREN_AT_RISK_OF_SEPARATION
+  """Published percentage of children aged 0–17 whose parents separated during the year."""
+  CHILD_SEPARATION_SHARE
+  """Employment rate among people aged 15–74 with children under 19 at home."""
+  EMPLOYMENT_WITH_CHILDREN
+  """Employment rate among people aged 15–74 without children under 19 at home."""
+  EMPLOYMENT_WITHOUT_CHILDREN
+  """Employment rate below upper secondary level in the 2015 reception cohort."""
+  SETTLED_BASIC_EDUCATION_EMPLOYMENT
+  """Employment rate at upper secondary level in the 2015 reception cohort."""
+  SETTLED_UPPER_SECONDARY_EMPLOYMENT
+  """Employment rate at post-secondary level in the 2015 reception cohort."""
+  SETTLED_POST_SECONDARY_EMPLOYMENT
+  """Average floor area of new dwellings in multi-dwelling buildings."""
+  NEW_APARTMENT_AREA
+  """Average floor area of new dwellings in group-built houses."""
+  GROUP_BUILT_HOUSE_AREA
+  """Women with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  WOMEN_WORKING_AFTER_MEDICAL_DOCTORATE
+  """Men with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  MEN_WORKING_AFTER_MEDICAL_DOCTORATE
+  """Imports in thousand SEK across products in the 2002 classification."""
+  HISTORICAL_GOODS_IMPORTS
+  """Exports in thousand SEK across products in the 2002 classification."""
+  HISTORICAL_GOODS_EXPORTS
   """Typical A1–A3 emissions per kilogram of particle board."""
   PARTICLE_BOARD_TYPICAL
   """Conservative A1–A3 emissions per kilogram of particle board."""
@@ -15190,6 +15266,26 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Unemployed people aged 15–74 and margins in thousands by length of unemployment under the earlier definitions through 2020."""
+  unemploymentBandsByEducation: UnemploymentBandsByEducationChoices
+  """Mean duration in weeks, unemployed people in thousands and margins under the earlier survey definitions for ages 15–74 through 2020."""
+  unemploymentLengthByEducation: UnemploymentLengthByEducationChoices
+  """Earlier survey definitions for ages 15–74. Count margins are in thousands and rate margins are in percentage points."""
+  earlierStatusByField: EarlierStatusByFieldChoices
+  """Earlier survey definitions for ages 15–74. Select counts in thousands, rates or corresponding margins."""
+  earlierStatusByEducation: EarlierStatusByEducationChoices
+  """Annual and quarterly labour underuse in thousands of people or millions of hours by birth group. Earlier survey definitions through 2020. Select a single age band."""
+  unusedLabourSupply: UnusedLabourSupplyChoices
+  """Weekly hours, absence, overtime and full-time shares at the main job, ages 15–74. Revised annual estimates are in hoursByChildren. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  workingTimeByHousehold: WorkingTimeByHouseholdChoices
+  """Actual weekly hours at the main job and margins for people aged 15–74 by age of the youngest child at home. Revised annual estimates are in hoursByYoungestChild. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  hoursByYoungestChildPeriod: HoursByYoungestChildPeriodChoices
+  """Annual and quarterly estimates for ages 15–74. Count margins are in thousands and rate margins are in percentage points."""
+  labourStatusBySex: LabourStatusBySexChoices
+  """People aged 15–74 by partnership and children at home. Select a count in thousands, rate or margin. Children under seven are a subset of those under nineteen. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  householdLabourStatus: HouseholdLabourStatusChoices
+  """People aged 16–74 by employment status in the annual register, 2019–2021. Employment is based on November pay."""
+  registeredWorkByAge: RegisteredWorkByAgeChoices
   """National percentages by education and background. Employment, job skill and unemployment indicators have different reference populations."""
   labourOutcomesByEducation: LabourOutcomesByEducationChoices
   """Share of employed people reporting problems following an accident at work. Occupation groups overlap."""
@@ -16533,6 +16629,10 @@ input OvernightStaysFilter {
 }
 
 input SwedishTourismSelection {
+  """National guest nights, arrivals, capacity, revenue and establishments by month and accommodation type. Compare the same month across years. Establishments repeat across months."""
+  monthlyLodging: MonthlyLodgingChoices
+  """Mapped accommodation listings at retrieval. The local directory has a different scope from national visitor statistics."""
+  visitorAccommodation: VisitorAccommodationChoices
   """Open establishments, available beds, guest nights and bed occupancy at hotels, holiday villages and hostels."""
   lodgingCapacity: LodgingCapacityChoices
   """Annual guest nights and arrivals at accommodation establishments per resident."""
@@ -17642,6 +17742,16 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Mean floor area per newly built dwelling across all layouts in square metres."""
+  dwellingSize(year: Int!): NewDwellingSizeFacts
+  """Average floor area of new dwellings in group-built houses."""
+  groupBuiltHouseArea: StatisticalSeries!
+  """Average floor area of new dwellings in multi-dwelling buildings."""
+  newApartmentArea: StatisticalSeries!
+  """Counts and percentages within each building type. Choose one breakdown at a time because they cover overlapping dwellings."""
+  newDwellingCharacteristics: Measure!
+  """New dwellings by building and room layout with counts, percentages and average floor area in square metres."""
+  newDwellingLayouts: Measure!
   """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
   residualByAllowanceTenure: Measure!
   """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
@@ -18089,6 +18199,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Average floor area of new dwellings in group-built houses."""
+  groupBuiltHouseArea: Reading!
+  """Average floor area of new dwellings in multi-dwelling buildings."""
+  newApartmentArea: Reading!
   """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
   apartmentBuildingCost: Reading!
   """Gross land cost per dwelling in newly built apartment buildings, in SEK."""
@@ -18238,6 +18352,10 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Counts and percentages within each building type. Choose one breakdown at a time because they cover overlapping dwellings."""
+  newDwellingCharacteristics: NewDwellingCharacteristicsChoices
+  """New dwellings by building and room layout with counts, percentages and average floor area in square metres."""
+  newDwellingLayouts: NewDwellingLayoutsChoices
   """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
   residualByAllowanceTenure: ResidualByAllowanceTenureChoices
   """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
@@ -20576,6 +20694,14 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Goods trade across covered product groups in current thousand SEK, adjusted for nonresponse."""
+  historicalGoodsTrade(year: Int!): HistoricalGoodsTradeFacts
+  """Exports in thousand SEK across products in the 2002 classification."""
+  historicalGoodsExports: StatisticalSeries!
+  """Imports in thousand SEK across products in the 2002 classification."""
+  historicalGoodsImports: StatisticalSeries!
+  """Imports and exports adjusted for nonresponse in thousand SEK, using the 2002 product classification. Broad groups include narrower ones."""
+  productTradeHistory: Measure!
   """Imports, exports and trade balance in billions of SEK with percentage changes from the preceding month and the same month a year earlier."""
   goodsTradeChanges: Measure!
   """Food and live animals across all partners in thousand SEK. No adjustment for nonresponse."""
@@ -20713,6 +20839,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Exports in thousand SEK across products in the 2002 classification."""
+  historicalGoodsExports: Reading!
+  """Imports in thousand SEK across products in the 2002 classification."""
+  historicalGoodsImports: Reading!
   """Exports of food and live animals across all partners in thousand SEK."""
   foodExportValue: Reading!
   """Imports of food and live animals across all partners in thousand SEK."""
@@ -20766,6 +20896,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Imports and exports adjusted for nonresponse in thousand SEK, using the 2002 product classification. Broad groups include narrower ones."""
+  productTradeHistory: ProductTradeHistoryChoices
   """Imports, exports and trade balance in billions of SEK with percentage changes from the preceding month and the same month a year earlier."""
   goodsTradeChanges: GoodsTradeChangesChoices
   """Seventeen selected product groups in thousand SEK by dispatch country for imports and destination for exports. Confidentiality rules apply. No adjustment for nonresponse."""
@@ -21711,6 +21843,10 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Mapped youth centres in local directories at retrieval. Counts measure listings, regardless of attendance."""
+  youthCentres: Measure!
+  """Trailheads, resting places, riding trails and observation points at retrieval. Each pin represents one directory entry."""
+  trailAmenities: Measure!
   """Participation by activity and frequency. Match the reference period in each question. Population groups overlap. Use the survey end year and match margins to estimates."""
   leisureParticipation: Measure!
   """Public parks and combined play area directories at retrieval. Listings can overlap dedicated playground maps."""
@@ -21977,6 +22113,10 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Mapped youth centres in local directories at retrieval. Counts measure listings, regardless of attendance."""
+  youthCentres: YouthCentresChoices
+  """Trailheads, resting places, riding trails and observation points at retrieval. Each pin represents one directory entry."""
+  trailAmenities: TrailAmenitiesChoices
   """Participation by activity and frequency. Match the reference period in each question. Population groups overlap. Use the survey end year and match margins to estimates."""
   leisureParticipation: LeisureParticipationChoices
   """Public parks and combined play area directories at retrieval. Listings can overlap dedicated playground maps."""
@@ -26277,6 +26417,30 @@ input SwedishHouseholdEconomySelection {
 }
 
 type SwedishChildhood {
+  """Children aged 0–17 at home whose parents separated during the year."""
+  childSeparation(year: Int!): ChildSeparationFacts
+  """Published percentage of children aged 0–17 whose parents separated during the year."""
+  childSeparationShare: StatisticalSeries!
+  """Children aged 0–17 in the population used to calculate the separation share."""
+  childrenAtRiskOfSeparation: StatisticalSeries!
+  """Children aged 0–17 whose parents separated during the year."""
+  childrenExperiencingSeparation: StatisticalSeries!
+  """Employment rate and margin for people aged 15–74 with children at home. Revised annual estimates are in employmentByYoungestChild. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  employmentByYoungestChildPeriod: Measure!
+  """Children at home by household income relative to basic living costs. Low income standard means income below those costs."""
+  childIncomeStandard: Measure!
+  """Children at home experiencing parental separation by age and family type. Select a count, group size or percentage."""
+  separationByFamily: Measure!
+  """Children at home whose parents separated during the year, the population at risk and the published percentage. The age ranges overlap."""
+  separationByAgeRange: Measure!
+  """Children at home by age, family, background and parental education. Single ages overlap the published age ranges."""
+  familyByParentalEducation: Measure!
+  """Children and young people at home by combinations of full, half and step siblings in the household."""
+  siblingRelationships: Measure!
+  """Families by the number and ages of children living at home. Select a single age range."""
+  familiesByLivingArrangement: Measure!
+  """Children and young people at home by parental arrangement. Choose one age range because the two overlap."""
+  childrenByFamily: Measure!
   """Employment rate and margin of error for people aged 15–74 with children at home by partnership status, sex and youngest child age."""
   employmentByYoungestChild: Measure!
   """Families by number of children aged 0–17 living at home."""
@@ -26468,6 +26632,12 @@ type SwedishChildhood {
 }
 
 type SwedishChildhoodYear {
+  """Published percentage of children aged 0–17 whose parents separated during the year."""
+  childSeparationShare: Reading!
+  """Children aged 0–17 in the population used to calculate the separation share."""
+  childrenAtRiskOfSeparation: Reading!
+  """Children aged 0–17 whose parents separated during the year."""
+  childrenExperiencingSeparation: Reading!
   """Families with two children aged 0–17 at home."""
   twoChildFamilies: Reading!
   """Families with one child aged 0–17 at home."""
@@ -26523,6 +26693,22 @@ type SwedishChildhoodYear {
 }
 
 input SwedishChildhoodSelection {
+  """Employment rate and margin for people aged 15–74 with children at home. Revised annual estimates are in employmentByYoungestChild. Select the revised survey or the earlier definitions through 2020 separately. They overlap."""
+  employmentByYoungestChildPeriod: EmploymentByYoungestChildPeriodChoices
+  """Children at home by household income relative to basic living costs. Low income standard means income below those costs."""
+  childIncomeStandard: ChildIncomeStandardChoices
+  """Children at home experiencing parental separation by age and family type. Select a count, group size or percentage."""
+  separationByFamily: SeparationByFamilyChoices
+  """Children at home whose parents separated during the year, the population at risk and the published percentage. The age ranges overlap."""
+  separationByAgeRange: SeparationByAgeRangeChoices
+  """Children at home by age, family, background and parental education. Single ages overlap the published age ranges."""
+  familyByParentalEducation: FamilyByParentalEducationChoices
+  """Children and young people at home by combinations of full, half and step siblings in the household."""
+  siblingRelationships: SiblingRelationshipsChoices
+  """Families by the number and ages of children living at home. Select a single age range."""
+  familiesByLivingArrangement: FamiliesByLivingArrangementChoices
+  """Children and young people at home by parental arrangement. Choose one age range because the two overlap."""
+  childrenByFamily: ChildrenByFamilyChoices
   """Employment rate and margin of error for people aged 15–74 with children at home by partnership status, sex and youngest child age."""
   employmentByYoungestChild: EmploymentByYoungestChildChoices
   """Families by number of children living at home. The 0–21 age range includes the younger age group."""
@@ -26773,6 +26959,8 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Mapped local facilities for emptying boat toilets at retrieval. Listings give no indication of opening hours."""
+  publicSanitation: Measure!
   """Workplace counts and shares in the 2021–2022 survey, recorded in 2022. A workplace can report several benefits."""
   publicInnovationBenefits: Measure!
   """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
@@ -27117,6 +27305,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Mapped local facilities for emptying boat toilets at retrieval. Listings give no indication of opening hours."""
+  publicSanitation: PublicSanitationChoices
   """Workplace counts and shares in the 2021–2022 survey, recorded in 2022. A workplace can report several benefits."""
   publicInnovationBenefits: PublicInnovationBenefitsChoices
   """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
@@ -29290,6 +29480,18 @@ input SwedishSocialConditionsSelection {
 }
 
 type SwedishMigration {
+  """Employment in the observation year for refugees and relatives received in 2015. The upper age limit rose to 65 in 2023."""
+  settlementWork(year: Int!): SettlementWorkFacts
+  """Employment rate at post-secondary level in the 2015 reception cohort."""
+  settledPostSecondaryEmployment: StatisticalSeries!
+  """Employment rate at upper secondary level in the 2015 reception cohort."""
+  settledUpperSecondaryEmployment: StatisticalSeries!
+  """Employment rate below upper secondary level in the 2015 reception cohort."""
+  settledBasicEducationEmployment: StatisticalSeries!
+  """Employed share of refugees and relatives by reception year and age. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
+  settlementWorkByAge: Measure!
+  """Employed share of refugees and relatives by reception year and education. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
+  settlementWorkByEducation: Measure!
   """Share in labour programmes 90 days after leaving and share of participants lacking formal basic education. Denominators differ."""
   introductionParticipation: Measure!
   """Employment and registered unemployment among people granted protection and their relatives. Registration covers any time during the year."""
@@ -29395,6 +29597,12 @@ type SwedishMigration {
 }
 
 type SwedishMigrationYear {
+  """Employment rate at post-secondary level in the 2015 reception cohort."""
+  settledPostSecondaryEmployment: Reading!
+  """Employment rate at upper secondary level in the 2015 reception cohort."""
+  settledUpperSecondaryEmployment: Reading!
+  """Employment rate below upper secondary level in the 2015 reception cohort."""
+  settledBasicEducationEmployment: Reading!
   """All registered in reception. Registered people at year end. The listed accommodation categories do not sum to the published total."""
   receptionPlacesTotal: Reading!
   """Other reception accommodation. Registered people at year end. The listed accommodation categories do not sum to the published total."""
@@ -29432,6 +29640,10 @@ type SwedishMigrationYear {
 }
 
 input SwedishMigrationSelection {
+  """Employed share of refugees and relatives by reception year and age. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
+  settlementWorkByAge: SettlementWorkByAgeChoices
+  """Employed share of refugees and relatives by reception year and education. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
+  settlementWorkByEducation: SettlementWorkByEducationChoices
   """Share in labour programmes 90 days after leaving and share of participants lacking formal basic education. Denominators differ."""
   introductionParticipation: IntroductionParticipationChoices
   """Employment and registered unemployment among people granted protection and their relatives. Registration covers any time during the year."""
@@ -31934,6 +32146,36 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Medical research graduates from 1999/00–2000/01 reporting work as their main activity in April 2003."""
+  doctoralWork(year: Int!): DoctoralWorkFacts
+  """Men with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  menWorkingAfterMedicalDoctorate: StatisticalSeries!
+  """Women with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  womenWorkingAfterMedicalDoctorate: StatisticalSeries!
+  """Research graduates by how much their work involved each skill in the 2003 follow-up. Skills overlap and counts below three are withheld."""
+  doctoralSkills: Measure!
+  """Willingness to begin doctoral studies again among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralChoice: Measure!
+  """Work for companies abroad after graduation among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralBusinessMobility: Measure!
+  """University work abroad after graduation among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralUniversityMobility: Measure!
+  """Postdoctoral positions at home and abroad among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  postdoctoralPositions: Measure!
+  """Applications for research grants among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralGrantApplications: Measure!
+  """Usual weekly hours among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralHours: Measure!
+  """Match between work and doctoral subject among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralSubjectMatch: Measure!
+  """Contracted working time as a share of full time among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralWorkload: Measure!
+  """Employment contracts and self-employment among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralContracts: Measure!
+  """Employment inside or outside higher education among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralWorkplace: Measure!
+  """Main activity in April 2003 among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralActivity: Measure!
   """Doctoral and licentiate graduates by research field and labour market position one year later."""
   researchDestinations: Measure!
   """Graduates by field, sex and labour market position one year after completing higher education."""
@@ -31975,6 +32217,10 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Men with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  menWorkingAfterMedicalDoctorate: Reading!
+  """Women with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  womenWorkingAfterMedicalDoctorate: Reading!
   """Degrees awarded to men. University students and degrees at first and second cycle by academic year ending in the selected year."""
   universityTotalsMenDegrees: Reading!
   """Degrees awarded to women. University students and degrees at first and second cycle by academic year ending in the selected year."""
@@ -31994,6 +32240,30 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Research graduates by how much their work involved each skill in the 2003 follow-up. Skills overlap and counts below three are withheld."""
+  doctoralSkills: DoctoralSkillsChoices
+  """Willingness to begin doctoral studies again among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralChoice: DoctoralChoiceChoices
+  """Work for companies abroad after graduation among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralBusinessMobility: DoctoralBusinessMobilityChoices
+  """University work abroad after graduation among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralUniversityMobility: DoctoralUniversityMobilityChoices
+  """Postdoctoral positions at home and abroad among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  postdoctoralPositions: PostdoctoralPositionsChoices
+  """Applications for research grants among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralGrantApplications: DoctoralGrantApplicationsChoices
+  """Usual weekly hours among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralHours: DoctoralHoursChoices
+  """Match between work and doctoral subject among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralSubjectMatch: DoctoralSubjectMatchChoices
+  """Contracted working time as a share of full time among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralWorkload: DoctoralWorkloadChoices
+  """Employment contracts and self-employment among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralContracts: DoctoralContractsChoices
+  """Employment inside or outside higher education among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralWorkplace: DoctoralWorkplaceChoices
+  """Main activity in April 2003 among research graduates in the 2003 follow-up. Cohort identifies graduation years. Counts below three are withheld."""
+  doctoralActivity: DoctoralActivityChoices
   """Doctoral and licentiate graduates by research field and labour market position one year later."""
   researchDestinations: ResearchDestinationsChoices
   """Graduates by field, sex and labour market position one year after completing higher education."""
@@ -65897,4 +66167,370 @@ type LivestockTotalFacts {
   sheep: AnnualFact!
   """Total pigs in the historical survey."""
   pigs: AnnualFact!
+}
+
+"""Choose exact labels from publicSanitation.classifications. Omit a choice to browse."""
+input PublicSanitationChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from trailAmenities.classifications. Omit a choice to browse."""
+input TrailAmenitiesChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from youthCentres.classifications. Omit a choice to browse."""
+input YouthCentresChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from visitorAccommodation.classifications. Omit a choice to browse."""
+input VisitorAccommodationChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from monthlyLodging.classifications. Omit a choice to browse."""
+input MonthlyLodgingChoices {
+  accommodation: String
+  month: String
+  metric: String
+}
+
+"""Choose exact labels from childrenByFamily.classifications. Omit a choice to browse."""
+input ChildrenByFamilyChoices {
+  sex: String
+  age: String
+  family: String
+}
+
+"""Choose exact labels from familiesByLivingArrangement.classifications. Omit a choice to browse."""
+input FamiliesByLivingArrangementChoices {
+  age: String
+  family: String
+  children: String
+}
+
+"""Choose exact labels from siblingRelationships.classifications. Omit a choice to browse."""
+input SiblingRelationshipsChoices {
+  sex: String
+  age: String
+  siblings: String
+  family: String
+}
+
+"""Choose exact labels from familyByParentalEducation.classifications. Omit a choice to browse."""
+input FamilyByParentalEducationChoices {
+  sex: String
+  age: String
+  family: String
+  background: String
+  parentalEducation: String
+}
+
+"""Choose exact labels from separationByAgeRange.classifications. Omit a choice to browse."""
+input SeparationByAgeRangeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from separationByFamily.classifications. Omit a choice to browse."""
+input SeparationByFamilyChoices {
+  sex: String
+  age: String
+  family: String
+  statistic: String
+}
+
+"""Choose exact labels from childIncomeStandard.classifications. Omit a choice to browse."""
+input ChildIncomeStandardChoices {
+  sex: String
+  age: String
+  standard: String
+}
+
+"""Choose exact labels from employmentByYoungestChildPeriod.classifications. Omit a choice to browse."""
+input EmploymentByYoungestChildPeriodChoices {
+  partnership: String
+  sex: String
+  youngestChild: String
+  statistic: String
+  basis: String
+  period: String
+}
+
+"""Choose exact labels from newDwellingLayouts.classifications. Omit a choice to browse."""
+input NewDwellingLayoutsChoices {
+  building: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from newDwellingCharacteristics.classifications. Omit a choice to browse."""
+input NewDwellingCharacteristicsChoices {
+  building: String
+  breakdown: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from settlementWorkByEducation.classifications. Omit a choice to browse."""
+input SettlementWorkByEducationChoices {
+  education: String
+  sex: String
+  receptionYear: String
+}
+
+"""Choose exact labels from settlementWorkByAge.classifications. Omit a choice to browse."""
+input SettlementWorkByAgeChoices {
+  age: String
+  sex: String
+  receptionYear: String
+}
+
+"""Choose exact labels from productTradeHistory.classifications. Omit a choice to browse."""
+input ProductTradeHistoryChoices {
+  product: String
+  flow: String
+}
+
+"""Choose exact labels from doctoralActivity.classifications. Omit a choice to browse."""
+input DoctoralActivityChoices {
+  sex: String
+  field: String
+  activity: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralWorkplace.classifications. Omit a choice to browse."""
+input DoctoralWorkplaceChoices {
+  sex: String
+  field: String
+  workplace: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralContracts.classifications. Omit a choice to browse."""
+input DoctoralContractsChoices {
+  sex: String
+  field: String
+  contract: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralWorkload.classifications. Omit a choice to browse."""
+input DoctoralWorkloadChoices {
+  sex: String
+  field: String
+  workload: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralSubjectMatch.classifications. Omit a choice to browse."""
+input DoctoralSubjectMatchChoices {
+  sex: String
+  field: String
+  match: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralHours.classifications. Omit a choice to browse."""
+input DoctoralHoursChoices {
+  sex: String
+  field: String
+  hours: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralGrantApplications.classifications. Omit a choice to browse."""
+input DoctoralGrantApplicationsChoices {
+  sex: String
+  field: String
+  application: String
+  cohort: String
+}
+
+"""Choose exact labels from postdoctoralPositions.classifications. Omit a choice to browse."""
+input PostdoctoralPositionsChoices {
+  sex: String
+  field: String
+  location: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralUniversityMobility.classifications. Omit a choice to browse."""
+input DoctoralUniversityMobilityChoices {
+  sex: String
+  field: String
+  destination: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralBusinessMobility.classifications. Omit a choice to browse."""
+input DoctoralBusinessMobilityChoices {
+  sex: String
+  field: String
+  destination: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralChoice.classifications. Omit a choice to browse."""
+input DoctoralChoiceChoices {
+  sex: String
+  field: String
+  response: String
+  cohort: String
+}
+
+"""Choose exact labels from doctoralSkills.classifications. Omit a choice to browse."""
+input DoctoralSkillsChoices {
+  cohort: String
+  sex: String
+  field: String
+  extent: String
+  skill: String
+}
+
+"""Choose exact labels from registeredWorkByAge.classifications. Omit a choice to browse."""
+input RegisteredWorkByAgeChoices {
+  status: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from householdLabourStatus.classifications. Omit a choice to browse."""
+input HouseholdLabourStatusChoices {
+  status: String
+  sex: String
+  partnership: String
+  children: String
+  statistic: String
+  basis: String
+  period: String
+}
+
+"""Choose exact labels from labourStatusBySex.classifications. Omit a choice to browse."""
+input LabourStatusBySexChoices {
+  status: String
+  sex: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from hoursByYoungestChildPeriod.classifications. Omit a choice to browse."""
+input HoursByYoungestChildPeriodChoices {
+  partnership: String
+  sex: String
+  youngestChild: String
+  statistic: String
+  basis: String
+  period: String
+}
+
+"""Choose exact labels from workingTimeByHousehold.classifications. Omit a choice to browse."""
+input WorkingTimeByHouseholdChoices {
+  sex: String
+  partnership: String
+  children: String
+  statistic: String
+  basis: String
+  period: String
+}
+
+"""Choose exact labels from unusedLabourSupply.classifications. Omit a choice to browse."""
+input UnusedLabourSupplyChoices {
+  supply: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from earlierStatusByEducation.classifications. Omit a choice to browse."""
+input EarlierStatusByEducationChoices {
+  status: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierStatusByField.classifications. Omit a choice to browse."""
+input EarlierStatusByFieldChoices {
+  status: String
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unemploymentLengthByEducation.classifications. Omit a choice to browse."""
+input UnemploymentLengthByEducationChoices {
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unemploymentBandsByEducation.classifications. Omit a choice to browse."""
+input UnemploymentBandsByEducationChoices {
+  duration: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+type HotelSeasonFacts {
+  """Guest nights at hotels across Sweden in January."""
+  january: AnnualFact!
+  """Guest nights at hotels across Sweden in July."""
+  july: AnnualFact!
+}
+
+type ChildSeparationFacts {
+  """Children aged 0–17 whose parents separated during the year."""
+  affected: AnnualFact!
+  """Children aged 0–17 in the population used to calculate the separation share."""
+  population: AnnualFact!
+  """Published percentage of children aged 0–17 whose parents separated during the year."""
+  share: AnnualFact!
+}
+
+type HouseholdEmploymentFacts {
+  """Employment rate among people aged 15–74 with children under 19 at home."""
+  withChildren: AnnualFact!
+  """Employment rate among people aged 15–74 without children under 19 at home."""
+  withoutChildren: AnnualFact!
+}
+
+type SettlementWorkFacts {
+  """Employment rate below upper secondary level in the 2015 reception cohort."""
+  belowUpperSecondary: AnnualFact!
+  """Employment rate at upper secondary level in the 2015 reception cohort."""
+  upperSecondary: AnnualFact!
+  """Employment rate at post-secondary level in the 2015 reception cohort."""
+  postSecondary: AnnualFact!
+}
+
+type NewDwellingSizeFacts {
+  """Average floor area of new dwellings in multi-dwelling buildings."""
+  apartments: AnnualFact!
+  """Average floor area of new dwellings in group-built houses."""
+  houses: AnnualFact!
+}
+
+type DoctoralWorkFacts {
+  """Women with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  women: AnnualFact!
+  """Men with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
+  men: AnnualFact!
+}
+
+type HistoricalGoodsTradeFacts {
+  """Imports in thousand SEK across products in the 2002 classification."""
+  imports: AnnualFact!
+  """Exports in thousand SEK across products in the 2002 classification."""
+  exports: AnnualFact!
 }

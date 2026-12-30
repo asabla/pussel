@@ -1,0 +1,19 @@
+query HotelSeason {
+  discover(topic: "tourism", search: "gästnätter månad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    tourism {
+      previous: hotelSeason(year: 2024) { january { value } july { value } }
+      current: hotelSeason(year: 2025) {
+        january { value unit }
+        july { value unit source { publisher licence } }
+      }
+    }
+    revenue: findSeries(selection: {
+      tourism: { monthlyLodging: { accommodation: "Hotels", month: "July", metric: "Revenue" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

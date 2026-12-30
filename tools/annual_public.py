@@ -40,6 +40,15 @@ def accommodation(raw, spec):
         year = int(row[spec["year"]])
         kind = spec["kinds"][row[spec["kind"]]]
         axes = dict(Accommodation=kind)
+        if "month" in spec:
+            month = row[spec["month"]]
+            # A shifted month would silently move observations between seasonal series.
+            if (
+                not re.fullmatch(r"0[1-9]|1[0-2]", month)
+                or row[spec["period"]] != f"{year}-{month}"
+            ):
+                raise ValueError("Inconsistent accommodation month")
+            axes["Month"] = month
         if "residence" in spec:
             label = spec["residence"][row[8]]
             if row[9] != label[0]:

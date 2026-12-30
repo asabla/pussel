@@ -1,0 +1,21 @@
+query TrailAccess {
+  discover(topic: "culture", search: "vandringsleder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    trails: findSeries(selection: {
+      culture: { trailAmenities: { area: "Södertälje", feature: "Hiking trailheads" } }
+    }) {
+      edges { node {
+        locations(first: 7) { totalCount snapshot edges { node { name latitude longitude } } }
+      } }
+    }
+    beaches: findSeries(selection: {
+      culture: { recreationLocations: { area: "Södertälje", feature: "Bathing sites" } }
+    }) {
+      edges { node {
+        locations(first: 10) { totalCount snapshot edges { node { name latitude longitude } } }
+      } }
+    }
+  }
+}

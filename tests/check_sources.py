@@ -447,6 +447,10 @@ def tourism_cells(layout, raw, overrides, key):
             series_id = layout["continuation"][row[layout["kind"]]]
             assert overrides.pop((series_id, year)) == (key, int(row[layout["column"]]))
         labels = (kind,)
+        if "month" in layout:
+            period = date.fromisoformat(row[18] + "-01")
+            assert period.year == year and period.month == int(row[17])
+            labels += (f"{period.month:02}",)
         if "residence" in layout:
             labels += (layout["residence"][row[8]][1],)
         if "days" in layout:
@@ -902,7 +906,8 @@ def check_mapped_listings(layout, raw, series, captured):
             if layout.get("decimalComma"):
                 pair = [value.replace(",", ".") for value in pair]
             lat, lon = map(float, pair)
-            expected.append((lat, lon, row[layout["name"]].strip()))
+            name = row[layout["name"]].strip() if layout.get("name") else ""
+            expected.append((lat, lon, name))
     (item,) = series
     assert item["snapshot"] == captured
     assert [a["code"] for a in item["axes"]] == [layout["area"], layout["feature"]]

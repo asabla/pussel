@@ -11,6 +11,24 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Households, education and tourism
+
+Each annual view below accepts `year`. The measures alongside it expose `classifications` and support exact filters in `findSeries` and `compare`.
+
+| Example | Annual view under `sweden` | Measures and scope |
+| --- | --- | --- |
+| [Hotel seasons](../../examples/HotelSeason.graphql) | `tourism.hotelSeason` | `monthlyLodging` selects accommodation, calendar month and metric. |
+| [Employment](../../examples/HouseholdEmployment.graphql) | `work.householdEmployment` | `householdLabourStatus` includes partnership, children, status, statistic, survey basis and period. `childhood.employmentByYoungestChildPeriod` selects the youngest child’s age. |
+| [Separation](../../examples/ChildSeparation.graphql) | `childhood.childSeparation` | `separationByAgeRange` gives affected children, group size and percentage. `separationByFamily` adds household composition. |
+| [Reception cohort](../../examples/SettlementWork.graphql) | `migration.settlementWork` | `settlementWorkByEducation` and `settlementWorkByAge` distinguish reception year from employment year. |
+| [Doctoral careers](../../examples/DoctoralWork.graphql) | `higherEducation.doctoralWork` | `doctoralActivity` selects cohort, field, sex and main activity. |
+| [New dwellings](../../examples/NewDwellingSize.graphql) | `housing.dwellingSize` | `newDwellingLayouts` reports dwelling counts, shares and mean floor area. |
+| [Historical trade](../../examples/HistoricalGoodsTrade.graphql) | `commerce.historicalGoodsTrade` | `productTradeHistory` reports imports and exports. Product divisions include the narrower groups. |
+
+In labour survey filters, `basis` distinguishes `Revised` from `Through 2020`. The `period` options include `Annual`, quarters such as `Q1` and month names such as `January`. The available combinations vary by measure. For revised annual rates by youngest child, use `childhood.employmentByYoungestChild`. For revised annual hours, use `work.hoursByYoungestChild` or `work.hoursByChildren`.
+
+[TrailAccess](../../examples/TrailAccess.graphql) queries two local directories by area and feature. The `locations` connection returns WGS84 points, snapshot date and listing count.
+
 ## Education, services, construction and wildlife
 
 Each view takes `year: Int!`. For more detail, pass its measure under the same subject in `sweden.findSeries(selection:)`. Use `classifications` on the measure for exact choices.
@@ -463,7 +481,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,837 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,927 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

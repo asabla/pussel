@@ -1,0 +1,13 @@
+query HistoricalGoodsTrade {
+  discover(topic: "commerce", search: "varuimport bortfallsjusterat") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      historicalGoodsTrade(year: 2008) {
+        imports { value unit }
+        exports { value unit }
+      }
+    }
+  }
+}

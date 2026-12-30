@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "tourism.hotelSeason": "january july",
+    "childhood.childSeparation": "affected population share",
+    "work.householdEmployment": "withChildren withoutChildren",
+    "migration.settlementWork": "belowUpperSecondary upperSecondary postSecondary",
+    "housing.dwellingSize": "apartments houses",
+    "higherEducation.doctoralWork": "women men",
+    "commerce.historicalGoodsTrade": "imports exports",
     "environment.boardProduction": "typical conservative",
     "marineWildlife.sealSamples": "grey harbour ringed",
     "adultEducation.graduateEmployment": "graduates before after",

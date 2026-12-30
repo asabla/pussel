@@ -1,0 +1,14 @@
+query ChildSeparation {
+  discover(topic: "childhood", search: "föräldrar separerat") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    childhood {
+      childSeparation(year: 2025) {
+        affected { value unit }
+        population { value unit }
+        share { value unit }
+      }
+    }
+  }
+}

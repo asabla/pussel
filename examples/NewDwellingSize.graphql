@@ -1,0 +1,13 @@
+query NewDwellingSize {
+  discover(topic: "housing", search: "nybyggda bostadsarea") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      dwellingSize(year: 2006) {
+        apartments { value unit }
+        houses { value unit }
+      }
+    }
+  }
+}

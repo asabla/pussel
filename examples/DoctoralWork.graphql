@@ -1,0 +1,13 @@
+query DoctoralWork {
+  discover(topic: "higherEducation", search: "forskarexaminerade") {
+    edges { node { path description concept { key related { key } } } }
+  }
+  sweden {
+    higherEducation {
+      doctoralWork(year: 2003) {
+        women { value unit }
+        men { value unit }
+      }
+    }
+  }
+}

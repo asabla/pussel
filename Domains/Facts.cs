@@ -702,6 +702,13 @@ public sealed partial class Discovery
         BindOnlineForms();
         BindServiceMargins();
         BindLivestockTotals();
+        BindHotelSeason();
+        BindChildSeparation();
+        BindHouseholdEmployment();
+        BindSettlementWork();
+        BindDwellingSize();
+        BindDoctoralWork();
+        BindHistoricalGoodsTrade();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4928,6 +4935,50 @@ public sealed partial class Discovery
         Map("LivestockTotalFacts.cattle", "agriculture.historicalCattle", "animals");
         Map("LivestockTotalFacts.sheep", "agriculture.historicalSheep", "animals");
         Map("LivestockTotalFacts.pigs", "agriculture.historicalPigs", "animals");
+    }
+
+    private void BindHotelSeason()
+    {
+        Map("HotelSeasonFacts.january", "tourism.januaryHotelNights", "nights");
+        Map("HotelSeasonFacts.july", "tourism.julyHotelNights", "nights");
+    }
+
+    private void BindChildSeparation()
+    {
+        Map("ChildSeparationFacts.affected", "childhood.childrenExperiencingSeparation", "children");
+        Map("ChildSeparationFacts.population", "childhood.childrenAtRiskOfSeparation", "children");
+        Map("ChildSeparationFacts.share", "childhood.childSeparationShare", "%");
+    }
+
+    private void BindHouseholdEmployment()
+    {
+        Map("HouseholdEmploymentFacts.withChildren", "work.employmentWithChildren", "%");
+        Map("HouseholdEmploymentFacts.withoutChildren", "work.employmentWithoutChildren", "%");
+    }
+
+    private void BindSettlementWork()
+    {
+        Map("SettlementWorkFacts.belowUpperSecondary", "migration.settledBasicEducationEmployment", "%");
+        Map("SettlementWorkFacts.upperSecondary", "migration.settledUpperSecondaryEmployment", "%");
+        Map("SettlementWorkFacts.postSecondary", "migration.settledPostSecondaryEmployment", "%");
+    }
+
+    private void BindDwellingSize()
+    {
+        Map("NewDwellingSizeFacts.apartments", "housing.newApartmentArea", "m²");
+        Map("NewDwellingSizeFacts.houses", "housing.groupBuiltHouseArea", "m²");
+    }
+
+    private void BindDoctoralWork()
+    {
+        Map("DoctoralWorkFacts.women", "higherEducation.womenWorkingAfterMedicalDoctorate", "persons");
+        Map("DoctoralWorkFacts.men", "higherEducation.menWorkingAfterMedicalDoctorate", "persons");
+    }
+
+    private void BindHistoricalGoodsTrade()
+    {
+        Map("HistoricalGoodsTradeFacts.imports", "commerce.historicalGoodsImports", "thousand SEK");
+        Map("HistoricalGoodsTradeFacts.exports", "commerce.historicalGoodsExports", "thousand SEK");
     }
 
     private void BindEcosystems()

@@ -1,0 +1,21 @@
+query HouseholdEmployment {
+  discover(topic: "work", search: "arbetskraftstillhörighet barn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      householdEmployment(year: 2025) {
+        withChildren { value unit }
+        withoutChildren { value unit }
+      }
+    }
+    july: findSeries(selection: {
+      childhood: { employmentByYoungestChildPeriod: {
+        partnership: "All", sex: "Women", youngestChild: "1–2",
+        statistic: "Employment rate", basis: "Revised", period: "July"
+      } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

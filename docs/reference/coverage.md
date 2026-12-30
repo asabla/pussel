@@ -4,10 +4,10 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,826 | 1,215,652 | 8,199,546 |
+| SCB PxWeb v2 | 1,881 | 1,257,300 | 8,729,577 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
-| Tillväxtverket, accommodation | 3 | 953 | 12,294 |
+| Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
@@ -61,7 +61,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Open Knowledge Sverige, public data scores | 1 | 136 | 136 |
 | Umeå kommun, libraries and recreation | 5 | 26 | 380 |
 | Skövde kommun, mapped public facilities | 10 | 10 | 10 |
-| Södertälje kommun, playgrounds, bicycle pumps and art | 3 | 3 | 3 |
+| Södertälje kommun, local facilities and attractions | 37 | 37 | 37 |
 | Umeå Energi, consumption | 2 | 48 | 286 |
 | Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
 | Helsingborgs stad, school and parking registers | 10 | 26 | 26 |
@@ -95,9 +95,28 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **8,988** | **1,939,401** | **13,003,922** |
+| **Total** | **9,078** | **1,981,527** | **13,541,583** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,988 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,837 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,078 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,927 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Tourism, households, doctoral careers and local facilities
+
+Revision 9 adds 90 linked datasets across 11 subjects. They supply 40 new measures and extend 12 existing map measures.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 55 | 41,648 | 530,031 | 1998–2025 | CC0 1.0 |
+| Tillväxtverket, monthly accommodation | 1 | 444 | 7,596 | 2008–2025 | CC0 1.0 |
+| Södertälje kommun, local directories | 34 | 34 | 34 | 2026 snapshot | CC0 1.0 |
+| **Total** | **90** | **42,126** | **537,661** | | |
+
+**Accommodation.** The [monthly publication](https://oppnadata.tillvaxtverket.se/dataset_GuestNights_Capacity_Revenue_Month) covers hotels, holiday villages, hostels, camping and private rentals. Only national rows through December 2025 are included. Room and bed counts exclude camping and private rentals. Hostel room counts and camping revenue start in 2019. An establishment may appear in several months.
+
+**Work and families.** The labour force survey changed definitions in 2021. Revised historical estimates can be linked back to earlier years without margins. Pussel keeps the previous definitions separate. The 2019–2021 employment register covers ages 16–74 and uses pay in November. The 2022 and 2023 refugee employment statistics cover ages 20–64 and 20–65 respectively. Several child statistics include overlapping age ranges of 0–17 and 0–21.
+
+**Historical surveys.** The 2003 doctoral follow-up covers graduates from 1994/95–1995/96 and 1999/00–2000/01. Counts below three are withheld, so adding published cells can undercount graduates. Housing statistics cover newly built dwellings in 1998–2006. Goods trade in 1998–2008 uses the 2002 product classification, current prices and adjustments for nonresponse.
+
+**Local coverage.** The 34 new directories contain 457 mapped entries, including schools, parking, accommodation and outdoor facilities. Categories can overlap. The bathing-site CSV has reversed coordinate headings. Pussel maps the northern coordinate to latitude and the eastern coordinate to longitude.
 
 ## Education, climate factors and wildlife surveys
 
