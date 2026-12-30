@@ -1,0 +1,13 @@
+query PersonalTaxes {
+  discover(topic: "taxation", search: "skattebetalare ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      personalTaxes(year: 2024) {
+        finalTax { value unit source { publisher licence } }
+        capitalIncomeTax { value unit }
+      }
+    }
+  }
+}

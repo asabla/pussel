@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How precise is the national median salary? | [Check a pay estimate](#check-a-pay-estimate) |
+| How much did households spend in 2021? | [Read a household budget](#read-a-household-budget) |
 | How much busier were hotels in July than in January? | [Compare hotel seasons](#compare-hotel-seasons) |
 | How does employment vary with children at home? | [Compare employment by household](#compare-employment-by-household) |
 | Were more graduates working after training? | [Compare two periods](#compare-work-before-and-after-training) |
@@ -124,6 +126,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Check a pay estimate
+
+Run [SalaryDistribution](../../examples/SalaryDistribution.graphql). In 2025 the monthly median across occupations and sectors was **38,300 SEK**. The published 95% confidence margin was 130 SEK. Subtract and add that margin to get an interval of **38,170–38,430 SEK** for the estimated median. To describe the spread of individual salaries, select `Lower quartile` and `Upper quartile` instead.
+
+To narrow the question, inspect `sweden.work.detailedSalaryDistribution.classifications` and use the same occupation and sex in both selections. Change the year in both places. For private sector pay, [PrivatePay](../../examples/PrivatePay.graphql) reports monthly salaries for non-manual employees and hourly pay for manual workers. Keep those units separate.
+
+## Read a household budget
+
+Run [HouseholdBudget](../../examples/HouseholdBudget.graphql). In the 2021 survey, mean annual spending was **467,110 SEK per household** with a margin of 10,640 SEK. Mean disposable income was **494,800 SEK**. Dividing the two means gives 94.4%. An average of household-level percentages could differ.
+
+To examine one spending category, use `budgetByHousehold.classifications` to choose a label. Select `Expenditure` and `Expenditure margin` with that same category. The survey repeats household income across categories, so use the total row once for income.
 
 ## Compare hotel seasons
 

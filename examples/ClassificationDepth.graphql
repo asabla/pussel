@@ -1,0 +1,27 @@
+query ClassificationDepth {
+  discover(topic: "work", search: "klassificering yrken") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    occupations: findSeries(selection: {
+      work: { occupationCategories: { depth: "Level 4", group: "All" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    industries: findSeries(selection: {
+      business: { industryCategories: { depth: "Level 5", group: "All" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    fields: findSeries(selection: {
+      education: { studyFieldCategories: { depth: "Level 4", group: "All" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    levels: findSeries(selection: {
+      education: { qualificationCategories: { depth: "Level 3", group: "All" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

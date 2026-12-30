@@ -1,0 +1,13 @@
+query PublicBasePay {
+  discover(topic: "work", search: "grundlön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      publicBasePay(year: 2025) {
+        basePay { value unit source { publisher licence } }
+        salary { value unit }
+      }
+    }
+  }
+}

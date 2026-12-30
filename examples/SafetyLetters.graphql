@@ -1,0 +1,14 @@
+query SafetyLetters {
+  discover(topic: "medicineSupply", search: "säkerhetsbrev") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    medicineSupply {
+      safetyLetters(year: 2026) {
+        letters { value unit source { publisher licence } }
+        products { value unit }
+        links { value unit }
+      }
+    }
+  }
+}

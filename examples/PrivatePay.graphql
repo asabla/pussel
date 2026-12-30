@@ -1,0 +1,13 @@
+query PrivatePay {
+  discover(topic: "work", search: "timlön arbetare") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      privatePay(year: 2025) {
+        monthlySalary { value unit source { publisher licence } }
+        hourlyPay { value unit }
+      }
+    }
+  }
+}

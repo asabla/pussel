@@ -11,6 +11,23 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Pay, household budgets, tax and health
+
+The paths below start at `sweden`. Annual views take `year`. For exact selections, use the labels returned by the measure’s `classifications` field.
+
+| Example | Annual view or measure | Interpretation |
+| --- | --- | --- |
+| [Salary distribution](../../examples/SalaryDistribution.graphql) | `work.detailedSalaryDistribution` | Select a percentile or its confidence margin by occupation and sex. |
+| [Private pay](../../examples/PrivatePay.graphql) | `work.privatePay` | `privateSalariedPay` uses SEK per month and `privateHourlyPay` uses SEK per hour. |
+| [Public pay](../../examples/PublicBasePay.graphql) | `work.publicBasePay` | Central government means. Use `occupationBasePay` to choose the employer sector and occupation. |
+| [Payroll](../../examples/NationalPayroll.graphql) | `work.nationalPayroll` | Wages and withheld tax in billion SEK. Use `annualPayrollByCounty`, `annualPayrollByIndustry` or `annualPayrollBySector` for detail. |
+| [Classifications](../../examples/ClassificationDepth.graphql) | `work.occupationCategories`, `business.industryCategories`, `education.studyFieldCategories`, `education.qualificationCategories` | Count codes within one hierarchy level. |
+| [Household budget](../../examples/HouseholdBudget.graphql) | `householdEconomy.householdBudget` | Survey means per household. Choose household type in `budgetByHousehold` or housing tenure in `budgetByTenure`. |
+| [Personal taxes](../../examples/PersonalTaxes.graphql) | `taxation.personalTaxes` | National amounts in million SEK. `taxesByAge` and `reductionsByAge` include overlapping age bands. |
+| [Regional finances](../../examples/RegionalFinances.graphql) | `governmentAccounts.regionalFinances` | National sums for regional authorities. Use `annualOperatingResults` to select the accounting scope. |
+| [Medicine safety](../../examples/SafetyLetters.graphql) | `medicineSupply.safetyLetters` | Listed letters, products and distinct links as of retrieval. |
+| [Reported cases](../../examples/ReportedCases.graphql) | `health.campylobacterOrigins` | Human cases by place of infection in 2010–2019. `campylobacterCases` remains a separate series from the notification statistics. |
+
 ## Households, education and tourism
 
 Each annual view below accepts `year`. The measures alongside it expose `classifications` and support exact filters in `findSeries` and `compare`.
@@ -481,7 +498,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,927 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,003 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

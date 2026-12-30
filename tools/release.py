@@ -204,7 +204,7 @@ def download_sources(cache, plans, fetch):
                 for u in plan["layout"]["urls"].values()
             ]
             data = json.dumps(files, ensure_ascii=False).encode()
-        elif provider == "MPA":
+        elif provider == "MPA" and "urls" in plan["layout"]:
             for name in annual_medicines.LISTS:
                 endpoint = plan["layout"]["urls"][name]
                 (cache / f"{key}-{name}").write_bytes(

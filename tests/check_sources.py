@@ -1021,6 +1021,20 @@ def check_local_services(raw, series, layout, captured):
     return len(series)
 
 
+def human_case_cells(raw):
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    header = next(rows)
+    columns = {
+        "All": "Total cases",
+        "Domestic": "Domestic cases",
+        "Imported": "Imported cases",
+    }
+    for row in rows:
+        if row and row[0] == "campy_sweden_people_" + row[1]:
+            for origin, field in columns.items():
+                yield (origin,), int(row[1]), int(row[header.index(field)])
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -1052,6 +1066,8 @@ def service_cells(plan, raw, source, cache, overrides):
     }
     if plan["provider"] == "MPA":
         yield from medicine_cells(cache, key, raw)
+    elif plan["provider"] == "SVA" and layout.get("survey") == "campylobacter":
+        yield from human_case_cells(raw)
     elif plan["provider"] == "SVA" and layout.get("survey") == "wildlife":
         yield from wildlife_counts(layout, raw)
     elif plan["provider"] in counts:
@@ -1495,7 +1511,34 @@ def check_training(raw, series, captured):
     return len(series)
 
 
+def check_snapshot_counts(series, captured, expected):
+    for item in series:
+        (axis,) = item["axes"]
+        assert item["snapshot"] == captured
+        count = expected.pop(axis["label"])
+        assert item["points"] == [dict(year=int(captured[:4]), value=count)]
+    assert not expected
+    return len(series)
+
+
 def check_register(raw, series, plan, captured):
+    if plan["provider"] == "MPA":
+        documents = ElementTree.fromstring(raw)
+        expected = {
+            "Letters": len({row.text for row in documents.iter("DokumentLänk")}),
+            "Products": len({row.text for row in documents.iter("NplId")}),
+            "Product links": len(documents),
+        }
+        return check_snapshot_counts(series, captured, expected)
+    if plan["provider"] == "JobTech" and "category" in plan["layout"]:
+        spec = plan["layout"]
+        rows = json.loads(raw)["data"]["concepts"]
+        expected = {"All": len(rows)}
+        for prefix, label in spec.get("prefixes", {}).items():
+            matches = sum(row[spec["code"]].startswith(prefix) for row in rows)
+            if matches:
+                expected[label] = expected.get(label, 0) + matches
+        return check_snapshot_counts(series, captured, expected)
     if plan["layout"].get("report") == "training":
         return check_training(raw, series, captured)
     if plan["provider"] == "Arbetsformedlingen":

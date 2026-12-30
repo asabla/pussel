@@ -96,3 +96,29 @@ def publication(raw, captured, report):
     if published.year != captured.year or published > captured:
         raise ValueError("Work register outside the snapshot period")
     return published, unit, observations(document)
+
+
+def classification_counts(raw, layout):
+    """Count codes at one depth. A parent and its children are overlapping scopes."""
+    codes = set()
+    counts = Counter()
+    width = layout["depth"]
+    prefixes = layout.get("prefixes")
+    for entry in json.loads(raw)["data"]["concepts"]:
+        code = entry[layout["code"]]
+        if (
+            entry["type"] != layout["category"]
+            or not entry["preferred_label"].strip()
+            or len(code) != width
+            or not code.isalnum()
+            or code in codes
+        ):
+            raise ValueError("Invalid or repeated classification code")
+        codes.add(code)
+        if prefixes:
+            prefix = code[: layout["prefixLength"]]
+            counts[prefixes[prefix]] += 1
+    if not codes:
+        raise ValueError("Empty classification")
+    yield "All", len(codes)
+    yield from sorted(counts.items())

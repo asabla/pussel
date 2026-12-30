@@ -1,0 +1,18 @@
+query HouseholdBudget {
+  discover(topic: "householdEconomy", search: "hushållens utgifter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      householdBudget(year: 2021) {
+        spending { value unit source { publisher licence } }
+        income { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      householdEconomy: { budgetByHousehold: { household: "All", category: "Total expenditure", statistic: "Expenditure margin" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

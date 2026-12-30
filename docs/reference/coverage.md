@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities and occupational classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,881 | 1,257,300 | 8,729,577 |
+| SCB PxWeb v2 | 1,939 | 1,328,888 | 9,272,219 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
@@ -29,13 +29,13 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Svenska kraftnät, electricity prices | 1 | 24 | 144 |
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
-| Statens veterinärmedicinska anstalt, marine wildlife | 6 | 43 | 199 |
+| Statens veterinärmedicinska anstalt, wildlife and human case reports | 7 | 46 | 229 |
 | Länsstyrelserna gemensamt, administrative cases | 1 | 90 | 360 |
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
 | SwedishPolls, party preferences | 1 | 264 | 5,204 |
 | Civic Tech Sweden, agency workforce, recycling stations and aircraft | 3 | 615 | 9,014 |
-| Arbetsförmedlingen, occupational classification | 4 | 1,221 | 1,221 |
+| Arbetsförmedlingen, occupational, education and industry classifications | 20 | 1,395 | 1,395 |
 | Skjutsgruppen, ridesharing | 1 | 126 | 126 |
 | Snusjakten, nicotine pouch contents | 1 | 18 | 18 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
@@ -43,7 +43,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
 | Skolverket, national school register | 1 | 44 | 44 |
-| Läkemedelsverket, medicine supply notices | 1 | 32 | 160 |
+| Läkemedelsverket, supply notices and safety letters | 2 | 35 | 163 |
 | Kammarkollegiet, Avropa framework agreements | 1 | 102 | 102 |
 | Myndigheten för yrkeshögskolan, qualifications | 1 | 108 | 108 |
 | Nobel Prize Outreach, international awards | 1 | 18 | 1,306 |
@@ -95,9 +95,27 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,078** | **1,981,527** | **13,541,583** |
+| **Total** | **9,154** | **2,053,295** | **14,084,432** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,078 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,927 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,154 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,003 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Earnings, household budgets, government accounts and health
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Medlingsinstitutet | 58 | 71,588 | 542,642 | 1995–2025 | CC0 1.0 |
+| Arbetsförmedlingen, JobTech classifications | 16 | 174 | 174 | 2026 snapshot | CC0 1.0 |
+| Statens veterinärmedicinska anstalt, human cases | 1 | 3 | 30 | 2010–2019 | CC BY 4.0 |
+| Läkemedelsverket, medicine safety letters | 1 | 3 | 3 | 2026 snapshot | CC BY 4.0 |
+| **Total** | **76** | **71,768** | **542,849** | | |
+
+**Work and personal finance.** The [statistics database](https://www.statistikdatabasen.scb.se/) includes payroll, wage distributions, household surveys, taxes and tax reductions. Payroll reporting changed in 2019. Pay measures preserve hourly and monthly units. Household surveys have gaps and changes in category definitions. Use one survey and one population when comparing spending shares.
+
+**Government accounts.** The national totals for municipalities use thousand SEK and those for regions use million SEK. Consolidated groups include the parent authority. Combining parent and consolidated totals counts the parent twice.
+
+**Classifications.** JobTech version 32 supplies [occupational groups](https://data.jobtechdev.se/taxonomy/version/32/query/ssyk-level-4-groups/ssyk-level-4-groups.json), industries and education categories. Counts describe the structure of SSYK 2012, SNI 2007 and SUN 2020. A code can represent many people or businesses. Each depth is a separate breakdown of the classification.
+
+**Health.** Pussel extracts annual human counts from the [Statens veterinärmedicinska anstalt report](https://data.sva.se/opendata/surveillance/campy/campylobacter_surveillance_sweden.csv). Domestic and imported counts sum to the published total. The [Läkemedelsverket safety list](https://docetp.mpa.se/LMF/Reports/Lakemedelsfakta%20produktdokument%20DHPC-1.1.xml) contained 21 letters, 135 products and 136 distinct product–letter pairs on 30 December 2026. A letter can cover several products. The snapshot includes letters published in earlier years.
 
 ## Tourism, households, doctoral careers and local facilities
 

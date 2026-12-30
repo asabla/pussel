@@ -22,6 +22,7 @@ import annual_public
 import annual_regions
 import annual_weather
 import groundwater
+import infection_reports
 import lake_fish
 import species
 import wildlife
@@ -175,6 +176,8 @@ def project(key, plan, raw, source, cache=None):
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]
         cells = reader(cache, key, spec)
+    elif provider == "SVA" and spec.get("survey") == "campylobacter":
+        cells = infection_reports.campylobacter(raw)
     elif provider == "SVA" and spec.get("survey") == "wildlife":
         cells = wildlife.records(raw, spec)
     elif provider == "HaV" and spec.get("survey") == "lakeFish":

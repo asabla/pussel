@@ -1,0 +1,17 @@
+query SalaryDistribution {
+  discover(topic: "work", search: "lönespridning percentiler") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    median: findSeries(selection: {
+      work: { detailedSalaryDistribution: { occupation: "All", sex: "All", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    margin: findSeries(selection: {
+      work: { detailedSalaryDistribution: { occupation: "All", sex: "All", statistic: "Median margin" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

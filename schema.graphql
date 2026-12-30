@@ -1989,6 +1989,16 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Reported human cases of campylobacteriosis by origin across Sweden."""
+  campylobacterOrigins(year: Int!): CampylobacterCaseFacts
+  """Reported human infections acquired abroad."""
+  importedCampylobacterCases: StatisticalSeries!
+  """Reported human infections acquired in Sweden."""
+  domesticCampylobacterCases: StatisticalSeries!
+  """Reported human cases including domestic and imported infections."""
+  reportedCampylobacterCases: StatisticalSeries!
+  """National human cases by year and reported domestic or imported origin. Both groups are included in the total."""
+  campylobacterReports: Measure!
   """Respiratory and broader antibiotic prescription rates per 1,000 residents by age and month. The medicine groups overlap."""
   monthlyRespiratorySales: Measure!
   """Dispensed prescriptions per 1,000 residents. Selected urinary treatments refer to women aged 18–79. The moving average is a separate choice."""
@@ -2456,6 +2466,52 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Median private sector pay per month for non-manual employees and per hour for manual workers."""
+  privatePay(year: Int!): PrivatePayFacts
+  """Mean monthly base pay and salary across central government occupations."""
+  publicBasePay(year: Int!): PublicBasePayFacts
+  """Annual payroll and tax withheld across Sweden in billion SEK."""
+  nationalPayroll(year: Int!): NationalPayrollFacts
+  """Median hourly pay of private sector manual workers."""
+  privateMedianHourlyPay: StatisticalSeries!
+  """Median monthly salary of private sector non-manual employees."""
+  privateMedianMonthlySalary: StatisticalSeries!
+  """Mean monthly salary across central government occupations."""
+  centralGovernmentMonthlySalary: StatisticalSeries!
+  """Mean monthly base pay across central government occupations."""
+  centralGovernmentBasePay: StatisticalSeries!
+  """Tax withheld across all counties and sectors."""
+  annualTaxWithheld: StatisticalSeries!
+  """Annual payroll across all counties and sectors."""
+  totalAnnualPayroll: StatisticalSeries!
+  """Private monthly pay for non-manual employees by industry, education level and sex. Industry totals overlap their components."""
+  privateSalariedPayByIndustry: Measure!
+  """Private monthly pay for non-manual employees by education field and sex. Total pay quartiles refer to the same group as the mean."""
+  privateSalariedPayByField: Measure!
+  """Private hourly pay for manual employees by industry, education level and sex. Industry totals overlap their components."""
+  privateHourlyPayByIndustry: Measure!
+  """Private hourly pay for manual employees by education field and sex. Total pay quartiles refer to the same group as the mean."""
+  privateHourlyPayByField: Measure!
+  """Hourly earnings, pay distribution, confidence margins and employee characteristics for manual workers in the private sector."""
+  privateHourlyPay: Measure!
+  """Monthly salary distribution, number of employees and mean age by education level, field, sex and public employer."""
+  publicPayByEducation: Measure!
+  """Employee counts and full-time equivalents by sector and sex. Historical church employment is only available for part of the series."""
+  publicEmploymentVolume: Measure!
+  """Mean base pay and monthly salary in SEK plus employee counts by public employer and occupation across all reported ages."""
+  occupationBasePay: Measure!
+  """Employee counts, age, pay components, total monthly salary distribution and confidence margins for private non-manual employees."""
+  privateSalariedPay: Measure!
+  """All-sector salaries in SEK per month by occupation and sex, with percentiles and published 95% confidence margins. Select one occupation level at a time."""
+  detailedSalaryDistribution: Measure!
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollBySector: Measure!
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollByIndustry: Measure!
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollByCounty: Measure!
+  """Swedish occupational classification from 2012. Level 4 identifies individual occupational groups. Counts describe categories at retrieval. Each depth covers the same classification."""
+  occupationCategories: Measure!
   """Revised annual employment rates for people aged 15–74. The groups differ in age composition."""
   householdEmployment(year: Int!): HouseholdEmploymentFacts
   """Employment rate among people aged 15–74 without children under 19 at home."""
@@ -3486,6 +3542,10 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Educational attainment in the 2020 classification. Level 3 is the most detailed. Counts describe categories at retrieval. Each depth covers the same classification."""
+  qualificationCategories: Measure!
+  """Fields of study in the 2020 education classification. Level 4 is the most detailed. Counts describe categories at retrieval. Each depth covers the same classification."""
+  studyFieldCategories: Measure!
   """Among pupils interested in starting higher education within three years. Estimates by school year ending in the selected year."""
   intendedStudySubject: Measure!
   """Among pupils interested in starting higher education within three years. Estimates by school year ending in the selected year."""
@@ -5482,6 +5542,12 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Reported human infections acquired abroad."""
+  importedCampylobacterCases: Reading!
+  """Reported human infections acquired in Sweden."""
+  domesticCampylobacterCases: Reading!
+  """Reported human cases including domestic and imported infections."""
+  reportedCampylobacterCases: Reading!
   """Västerbotten County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
   countyStressVasterbotten: Reading!
   """Skåne County. Respondents reporting stress, percent across sexes. Four-year windows by ending year."""
@@ -5657,6 +5723,18 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Median hourly pay of private sector manual workers."""
+  privateMedianHourlyPay: Reading!
+  """Median monthly salary of private sector non-manual employees."""
+  privateMedianMonthlySalary: Reading!
+  """Mean monthly salary across central government occupations."""
+  centralGovernmentMonthlySalary: Reading!
+  """Mean monthly base pay across central government occupations."""
+  centralGovernmentBasePay: Reading!
+  """Tax withheld across all counties and sectors."""
+  annualTaxWithheld: Reading!
+  """Annual payroll across all counties and sectors."""
+  totalAnnualPayroll: Reading!
   """Employment rate among people aged 15–74 without children under 19 at home."""
   employmentWithoutChildren: Reading!
   """Employment rate among people aged 15–74 with children under 19 at home."""
@@ -6627,6 +6705,42 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Distinct safety letters in the list at retrieval."""
+  LISTED_SAFETY_LETTERS
+  """Distinct medicinal products covered by at least one listed letter."""
+  PRODUCTS_WITH_SAFETY_LETTERS
+  """Distinct pairs of medicinal products and listed letters."""
+  SAFETY_LETTER_LINKS
+  """Reported human cases including domestic and imported infections."""
+  REPORTED_CAMPYLOBACTER_CASES
+  """Reported human infections acquired in Sweden."""
+  DOMESTIC_CAMPYLOBACTER_CASES
+  """Reported human infections acquired abroad."""
+  IMPORTED_CAMPYLOBACTER_CASES
+  """Mean annual expenditure per household across all household types."""
+  MEAN_HOUSEHOLD_SPENDING
+  """Mean annual disposable income per household in the expenditure survey."""
+  MEAN_HOUSEHOLD_DISPOSABLE_INCOME
+  """Total final tax assessed on individuals across all ages."""
+  FINAL_PERSONAL_TAX
+  """National tax on personal capital income across all ages."""
+  NATIONAL_CAPITAL_INCOME_TAX
+  """Tax revenue in the regions' own accounts across Sweden."""
+  COMBINED_REGIONAL_TAX_REVENUE
+  """Combined surplus or deficit for the year in the regions' own accounts."""
+  COMBINED_REGIONAL_ANNUAL_RESULT
+  """Annual payroll across all counties and sectors."""
+  TOTAL_ANNUAL_PAYROLL
+  """Tax withheld across all counties and sectors."""
+  ANNUAL_TAX_WITHHELD
+  """Mean monthly base pay across central government occupations."""
+  CENTRAL_GOVERNMENT_BASE_PAY
+  """Mean monthly salary across central government occupations."""
+  CENTRAL_GOVERNMENT_MONTHLY_SALARY
+  """Median monthly salary of private sector non-manual employees."""
+  PRIVATE_MEDIAN_MONTHLY_SALARY
+  """Median hourly pay of private sector manual workers."""
+  PRIVATE_MEDIAN_HOURLY_PAY
   """Guest nights at hotels across Sweden in January."""
   JANUARY_HOTEL_NIGHTS
   """Guest nights at hotels across Sweden in July."""
@@ -14582,6 +14696,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """National human cases by year and reported domestic or imported origin. Both groups are included in the total."""
+  campylobacterReports: CampylobacterReportsChoices
   """Respiratory and broader antibiotic prescription rates per 1,000 residents by age and month. The medicine groups overlap."""
   monthlyRespiratorySales: MonthlyRespiratorySalesChoices
   """Dispensed prescriptions per 1,000 residents. Selected urinary treatments refer to women aged 18–79. The moving average is a separate choice."""
@@ -15266,6 +15382,34 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Private monthly pay for non-manual employees by industry, education level and sex. Industry totals overlap their components."""
+  privateSalariedPayByIndustry: PrivateSalariedPayByIndustryChoices
+  """Private monthly pay for non-manual employees by education field and sex. Total pay quartiles refer to the same group as the mean."""
+  privateSalariedPayByField: PrivateSalariedPayByFieldChoices
+  """Private hourly pay for manual employees by industry, education level and sex. Industry totals overlap their components."""
+  privateHourlyPayByIndustry: PrivateHourlyPayByIndustryChoices
+  """Private hourly pay for manual employees by education field and sex. Total pay quartiles refer to the same group as the mean."""
+  privateHourlyPayByField: PrivateHourlyPayByFieldChoices
+  """Hourly earnings, pay distribution, confidence margins and employee characteristics for manual workers in the private sector."""
+  privateHourlyPay: PrivateHourlyPayChoices
+  """Monthly salary distribution, number of employees and mean age by education level, field, sex and public employer."""
+  publicPayByEducation: PublicPayByEducationChoices
+  """Employee counts and full-time equivalents by sector and sex. Historical church employment is only available for part of the series."""
+  publicEmploymentVolume: PublicEmploymentVolumeChoices
+  """Mean base pay and monthly salary in SEK plus employee counts by public employer and occupation across all reported ages."""
+  occupationBasePay: OccupationBasePayChoices
+  """Employee counts, age, pay components, total monthly salary distribution and confidence margins for private non-manual employees."""
+  privateSalariedPay: PrivateSalariedPayChoices
+  """All-sector salaries in SEK per month by occupation and sex, with percentiles and published 95% confidence margins. Select one occupation level at a time."""
+  detailedSalaryDistribution: DetailedSalaryDistributionChoices
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollBySector: AnnualPayrollBySectorChoices
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollByIndustry: AnnualPayrollByIndustryChoices
+  """Wages and preliminary tax in billion SEK, employer statements and workplaces. Workplace counts are available for all sexes combined. The reporting system changed in 2019."""
+  annualPayrollByCounty: AnnualPayrollByCountyChoices
+  """Swedish occupational classification from 2012. Level 4 identifies individual occupational groups. Counts describe categories at retrieval. Each depth covers the same classification."""
+  occupationCategories: OccupationCategoriesChoices
   """Unemployed people aged 15–74 and margins in thousands by length of unemployment under the earlier definitions through 2020."""
   unemploymentBandsByEducation: UnemploymentBandsByEducationChoices
   """Mean duration in weeks, unemployed people in thousands and margins under the earlier survey definitions for ages 15–74 through 2020."""
@@ -16040,6 +16184,10 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Educational attainment in the 2020 classification. Level 3 is the most detailed. Counts describe categories at retrieval. Each depth covers the same classification."""
+  qualificationCategories: QualificationCategoriesChoices
+  """Fields of study in the 2020 education classification. Level 4 is the most detailed. Counts describe categories at retrieval. Each depth covers the same classification."""
+  studyFieldCategories: StudyFieldCategoriesChoices
   """Among pupils interested in starting higher education within three years. Estimates by school year ending in the selected year."""
   intendedStudySubject: IntendedStudySubjectChoices
   """Among pupils interested in starting higher education within three years. Estimates by school year ending in the selected year."""
@@ -24352,6 +24500,8 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Swedish industry classification from 2007. Levels run from sections to detailed activities. Counts describe categories at retrieval. Each depth covers the same classification."""
+  industryCategories: Measure!
   """Operating margins across surveyed service businesses of all sizes."""
   serviceMargins(year: Int!): ServiceMarginFacts
   """Upper quartile of operating margins in the service sector."""
@@ -24648,6 +24798,8 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Swedish industry classification from 2007. Levels run from sections to detailed activities. Counts describe categories at retrieval. Each depth covers the same classification."""
+  industryCategories: IndustryCategoriesChoices
   """Quartiles and means across enterprises by size. The service total excludes finance and selected other industries."""
   serviceIndustryRatios: ServiceIndustryRatiosChoices
   """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
@@ -24852,6 +25004,18 @@ input SwedishCivilSocietySelection {
 }
 
 type SwedishTaxation {
+  """Personal tax amounts for all ages in million SEK. Final tax includes adjustments."""
+  personalTaxes(year: Int!): PersonalTaxFacts
+  """National tax on personal capital income across all ages."""
+  nationalCapitalIncomeTax: StatisticalSeries!
+  """Total final tax assessed on individuals across all ages."""
+  finalPersonalTax: StatisticalSeries!
+  """Gross taxable benefits, tax withheld and annual statements. Overall amounts are in billion SEK and breakdowns by sex in million SEK. Statements can cover the same person."""
+  taxableTransfers: Measure!
+  """Recipients, population, mean for recipients in thousand SEK and total in million SEK. All income bands combined. Age bands overlap."""
+  reductionsByAge: Measure!
+  """Number of taxpayers and population, means for taxpayers and all people in thousand SEK, and amounts in million SEK. Includes all income bands. Age groups overlap."""
+  taxesByAge: Measure!
   """Assessed tax reductions by kind for individuals in million SEK. Use assessment years."""
   personalTaxReductions: Measure!
   """Taxes and fees including tax reductions for individuals by assessment year in million SEK."""
@@ -24907,6 +25071,10 @@ type SwedishTaxation {
 }
 
 type SwedishTaxationYear {
+  """National tax on personal capital income across all ages."""
+  nationalCapitalIncomeTax: Reading!
+  """Total final tax assessed on individuals across all ages."""
+  finalPersonalTax: Reading!
   """Regional rate. Local income tax rates in percent."""
   localRatesRegional: Reading!
   """Municipal rate. Local income tax rates in percent."""
@@ -24926,6 +25094,12 @@ type SwedishTaxationYear {
 }
 
 input SwedishTaxationSelection {
+  """Gross taxable benefits, tax withheld and annual statements. Overall amounts are in billion SEK and breakdowns by sex in million SEK. Statements can cover the same person."""
+  taxableTransfers: TaxableTransfersChoices
+  """Recipients, population, mean for recipients in thousand SEK and total in million SEK. All income bands combined. Age bands overlap."""
+  reductionsByAge: ReductionsByAgeChoices
+  """Number of taxpayers and population, means for taxpayers and all people in thousand SEK, and amounts in million SEK. Includes all income bands. Age groups overlap."""
+  taxesByAge: TaxesByAgeChoices
   """Assessed tax reductions by kind for individuals in million SEK. Use assessment years."""
   personalTaxReductions: PersonalTaxReductionsChoices
   """Taxes and fees including tax reductions for individuals by assessment year in million SEK."""
@@ -25952,6 +26126,32 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Mean annual expenditure and disposable income per household in the expenditure survey."""
+  householdBudget(year: Int!): HouseholdBudgetFacts
+  """Mean annual disposable income per household in the expenditure survey."""
+  meanHouseholdDisposableIncome: StatisticalSeries!
+  """Mean annual expenditure per household across all household types."""
+  meanHouseholdSpending: StatisticalSeries!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHouseholdAndIncome: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByIncome: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByDwelling: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByCategory: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHouseholdAndGroup: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingBySocialGroup: Measure!
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHousehold: Measure!
+  """Annual expenditure per household and spending shares for households aged 0–79. Categories include subtotals. Group size and population repeat across items."""
+  detailedHouseholdSpending: Measure!
+  """Annual expenditure and disposable income per household, spending shares and survey margins for 2021. Income, household size and population repeat across categories."""
+  budgetByTenure: Measure!
+  """Annual expenditure and disposable income per household, spending shares and survey margins for 2021. Income, household size and population repeat across categories."""
+  budgetByHousehold: Measure!
   """Survey of households aged 0–79. Amounts are per household. Population and household size repeat across spending categories."""
   spendingByIncome: Measure!
   """Survey of households aged 0–79. Amounts are per household. Population and household size repeat across spending categories."""
@@ -26201,6 +26401,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Mean annual disposable income per household in the expenditure survey."""
+  meanHouseholdDisposableIncome: Reading!
+  """Mean annual expenditure per household across all household types."""
+  meanHouseholdSpending: Reading!
   """Percentage of equivalised disposable income going to the highest one percent."""
   topPercentileDisposableShare: Reading!
   """Percentage of equivalised disposable income going to the highest tenth."""
@@ -26288,6 +26492,26 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHouseholdAndIncome: EarlierSpendingByHouseholdAndIncomeChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByIncome: EarlierSpendingByIncomeChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByDwelling: EarlierSpendingByDwellingChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByCategory: EarlierSpendingByCategoryChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHouseholdAndGroup: EarlierSpendingByHouseholdAndGroupChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingBySocialGroup: EarlierSpendingBySocialGroupChoices
+  """Annual spending per household, margins and household characteristics. Choose one classification. Population and average household size repeat across categories."""
+  earlierSpendingByHousehold: EarlierSpendingByHouseholdChoices
+  """Annual expenditure per household and spending shares for households aged 0–79. Categories include subtotals. Group size and population repeat across items."""
+  detailedHouseholdSpending: DetailedHouseholdSpendingChoices
+  """Annual expenditure and disposable income per household, spending shares and survey margins for 2021. Income, household size and population repeat across categories."""
+  budgetByTenure: BudgetByTenureChoices
+  """Annual expenditure and disposable income per household, spending shares and survey margins for 2021. Income, household size and population repeat across categories."""
+  budgetByHousehold: BudgetByHouseholdChoices
   """Survey of households aged 0–79. Amounts are per household. Population and household size repeat across spending categories."""
   spendingByIncome: SpendingByIncomeChoices
   """Survey of households aged 0–79. Amounts are per household. Population and household size repeat across spending categories."""
@@ -34826,6 +35050,28 @@ type EnterpriseSecurityPolicies {
 }
 
 type SwedishGovernmentAccounts {
+  """Combined accounts of the regions themselves, excluding consolidation with controlled entities."""
+  regionalFinances(year: Int!): RegionalFinanceFacts
+  """Combined surplus or deficit for the year in the regions' own accounts."""
+  combinedRegionalAnnualResult: StatisticalSeries!
+  """Tax revenue in the regions' own accounts across Sweden."""
+  combinedRegionalTaxRevenue: StatisticalSeries!
+  """Outstanding commitments across Sweden in thousand SEK for municipalities and million SEK for regions. Categories include subtotals."""
+  localCommitments: Measure!
+  """Annual regional service revenue and expenditure in million SEK. Choose one service and accounting item because categories overlap."""
+  regionalServiceAccounts: Measure!
+  """Regional government grants by service and recipient in million SEK. The total includes published recipient categories."""
+  regionalGrants: Measure!
+  """Annual net costs by regional service in million SEK, excluding medicines in the benefits scheme."""
+  regionalNetCosts: Measure!
+  """National local government revenue from service sales, grants and land rent in thousand SEK. Service totals overlap individual activities."""
+  localRevenueByService: Measure!
+  """Annual operating items in current prices across Sweden. Municipal figures use thousand SEK and regional figures use million SEK. Totals include component items."""
+  operatingItems: Measure!
+  """Annual national figures in current prices. Municipal accounts use thousand SEK and regional accounts use million SEK. Consolidated statements overlap the parent accounts."""
+  annualBalanceSheets: Measure!
+  """Annual national figures in current prices. Municipal accounts use thousand SEK and regional accounts use million SEK. Consolidated statements overlap the parent accounts."""
+  annualOperatingResults: Measure!
   """Government final consumption under the earlier European accounts standard. Compare like functions and price bases within this series."""
   earlierGovernmentConsumption: Measure!
   """Social protection financing excluding transfers between schemes."""
@@ -34917,6 +35163,10 @@ type SwedishGovernmentAccounts {
 }
 
 type SwedishGovernmentAccountsYear {
+  """Combined surplus or deficit for the year in the regions' own accounts."""
+  combinedRegionalAnnualResult: Reading!
+  """Tax revenue in the regions' own accounts across Sweden."""
+  combinedRegionalTaxRevenue: Reading!
   """Social protection expenditure excluding transfers in million SEK."""
   protectionSpending: Reading!
   """Social protection receipts excluding transfers in million SEK."""
@@ -34956,6 +35206,22 @@ type SwedishGovernmentAccountsYear {
 }
 
 input SwedishGovernmentAccountsSelection {
+  """Outstanding commitments across Sweden in thousand SEK for municipalities and million SEK for regions. Categories include subtotals."""
+  localCommitments: LocalCommitmentsChoices
+  """Annual regional service revenue and expenditure in million SEK. Choose one service and accounting item because categories overlap."""
+  regionalServiceAccounts: RegionalServiceAccountsChoices
+  """Regional government grants by service and recipient in million SEK. The total includes published recipient categories."""
+  regionalGrants: RegionalGrantsChoices
+  """Annual net costs by regional service in million SEK, excluding medicines in the benefits scheme."""
+  regionalNetCosts: RegionalNetCostsChoices
+  """National local government revenue from service sales, grants and land rent in thousand SEK. Service totals overlap individual activities."""
+  localRevenueByService: LocalRevenueByServiceChoices
+  """Annual operating items in current prices across Sweden. Municipal figures use thousand SEK and regional figures use million SEK. Totals include component items."""
+  operatingItems: OperatingItemsChoices
+  """Annual national figures in current prices. Municipal accounts use thousand SEK and regional accounts use million SEK. Consolidated statements overlap the parent accounts."""
+  annualBalanceSheets: AnnualBalanceSheetsChoices
+  """Annual national figures in current prices. Municipal accounts use thousand SEK and regional accounts use million SEK. Consolidated statements overlap the parent accounts."""
+  annualOperatingResults: AnnualOperatingResultsChoices
   """Government final consumption under the earlier European accounts standard. Compare like functions and price bases within this series."""
   earlierGovernmentConsumption: EarlierGovernmentConsumptionChoices
   """Gross benefits, income tax and net benefits by function. Values in million SEK except the share of GDP."""
@@ -45118,6 +45384,16 @@ type SafetySurveyFacts {
 }
 
 type SwedishMedicineSupply {
+  """Safety letters to healthcare professionals in the published list at retrieval."""
+  safetyLetters(year: Int!): MedicineSafetyLetterFacts
+  """Distinct pairs of medicinal products and listed letters."""
+  safetyLetterLinks: StatisticalSeries!
+  """Distinct medicinal products covered by at least one listed letter."""
+  productsWithSafetyLetters: StatisticalSeries!
+  """Distinct safety letters in the list at retrieval."""
+  listedSafetyLetters: StatisticalSeries!
+  """Distinct letters, products and links in the published list at retrieval. A letter can cover several products and one product can have several letters."""
+  safetyCommunications: Measure!
   """Dispensed prescriptions from dentists per 1,000 residents in the fourth quarter."""
   quarterlyDentalRates(year: Int!): DentalAntibioticFacts
   """Amoxicillin prescribed by dentists and dispensed per 1,000 residents in quarter four."""
@@ -45149,6 +45425,12 @@ type SwedishMedicineSupply {
 }
 
 type SwedishMedicineSupplyYear {
+  """Distinct pairs of medicinal products and listed letters."""
+  safetyLetterLinks: Reading!
+  """Distinct medicinal products covered by at least one listed letter."""
+  productsWithSafetyLetters: Reading!
+  """Distinct safety letters in the list at retrieval."""
+  listedSafetyLetters: Reading!
   """Amoxicillin prescribed by dentists and dispensed per 1,000 residents in quarter four."""
   fourthQuarterDentalAmoxicillin: Reading!
   """Antibiotics and metronidazole prescribed by dentists and dispensed per 1,000 residents in quarter four."""
@@ -45164,6 +45446,8 @@ type SwedishMedicineSupplyYear {
 }
 
 input SwedishMedicineSupplySelection {
+  """Distinct letters, products and links in the published list at retrieval. A letter can cover several products and one product can have several letters."""
+  safetyCommunications: SafetyCommunicationsChoices
   """Antibiotics prescribed by dentists and dispensed per 1,000 residents in each calendar month. The combined category includes metronidazole."""
   dentalPrescriptionsByMonth: DentalPrescriptionsByMonthChoices
   """Antibiotics prescribed by dentists and dispensed per 1,000 residents in each calendar quarter. The combined category includes metronidazole."""
@@ -66533,4 +66817,346 @@ type HistoricalGoodsTradeFacts {
   imports: AnnualFact!
   """Exports in thousand SEK across products in the 2002 classification."""
   exports: AnnualFact!
+}
+
+"""Choose exact labels from industryCategories.classifications. Omit a choice to browse."""
+input IndustryCategoriesChoices {
+  depth: String
+  group: String
+}
+
+"""Choose exact labels from occupationCategories.classifications. Omit a choice to browse."""
+input OccupationCategoriesChoices {
+  depth: String
+  group: String
+}
+
+"""Choose exact labels from annualPayrollByCounty.classifications. Omit a choice to browse."""
+input AnnualPayrollByCountyChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualPayrollByIndustry.classifications. Omit a choice to browse."""
+input AnnualPayrollByIndustryChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualPayrollBySector.classifications. Omit a choice to browse."""
+input AnnualPayrollBySectorChoices {
+  sector: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from detailedSalaryDistribution.classifications. Omit a choice to browse."""
+input DetailedSalaryDistributionChoices {
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateSalariedPay.classifications. Omit a choice to browse."""
+input PrivateSalariedPayChoices {
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from occupationBasePay.classifications. Omit a choice to browse."""
+input OccupationBasePayChoices {
+  employer: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from publicEmploymentVolume.classifications. Omit a choice to browse."""
+input PublicEmploymentVolumeChoices {
+  employer: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from publicPayByEducation.classifications. Omit a choice to browse."""
+input PublicPayByEducationChoices {
+  employer: String
+  field: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateHourlyPay.classifications. Omit a choice to browse."""
+input PrivateHourlyPayChoices {
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateHourlyPayByField.classifications. Omit a choice to browse."""
+input PrivateHourlyPayByFieldChoices {
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateHourlyPayByIndustry.classifications. Omit a choice to browse."""
+input PrivateHourlyPayByIndustryChoices {
+  industry: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateSalariedPayByField.classifications. Omit a choice to browse."""
+input PrivateSalariedPayByFieldChoices {
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from privateSalariedPayByIndustry.classifications. Omit a choice to browse."""
+input PrivateSalariedPayByIndustryChoices {
+  industry: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyFieldCategories.classifications. Omit a choice to browse."""
+input StudyFieldCategoriesChoices {
+  depth: String
+  group: String
+}
+
+"""Choose exact labels from qualificationCategories.classifications. Omit a choice to browse."""
+input QualificationCategoriesChoices {
+  depth: String
+  group: String
+}
+
+"""Choose exact labels from safetyCommunications.classifications. Omit a choice to browse."""
+input SafetyCommunicationsChoices {
+  statistic: String
+}
+
+"""Choose exact labels from campylobacterReports.classifications. Omit a choice to browse."""
+input CampylobacterReportsChoices {
+  origin: String
+}
+
+"""Choose exact labels from budgetByHousehold.classifications. Omit a choice to browse."""
+input BudgetByHouseholdChoices {
+  household: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from budgetByTenure.classifications. Omit a choice to browse."""
+input BudgetByTenureChoices {
+  tenure: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from detailedHouseholdSpending.classifications. Omit a choice to browse."""
+input DetailedHouseholdSpendingChoices {
+  household: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByHousehold.classifications. Omit a choice to browse."""
+input EarlierSpendingByHouseholdChoices {
+  household: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingBySocialGroup.classifications. Omit a choice to browse."""
+input EarlierSpendingBySocialGroupChoices {
+  group: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByHouseholdAndGroup.classifications. Omit a choice to browse."""
+input EarlierSpendingByHouseholdAndGroupChoices {
+  household: String
+  group: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByCategory.classifications. Omit a choice to browse."""
+input EarlierSpendingByCategoryChoices {
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByDwelling.classifications. Omit a choice to browse."""
+input EarlierSpendingByDwellingChoices {
+  household: String
+  dwelling: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByIncome.classifications. Omit a choice to browse."""
+input EarlierSpendingByIncomeChoices {
+  income: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierSpendingByHouseholdAndIncome.classifications. Omit a choice to browse."""
+input EarlierSpendingByHouseholdAndIncomeChoices {
+  household: String
+  income: String
+  classification: String
+  category: String
+  statistic: String
+}
+
+"""Choose exact labels from taxesByAge.classifications. Omit a choice to browse."""
+input TaxesByAgeChoices {
+  tax: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from reductionsByAge.classifications. Omit a choice to browse."""
+input ReductionsByAgeChoices {
+  reduction: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from taxableTransfers.classifications. Omit a choice to browse."""
+input TaxableTransfersChoices {
+  benefit: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualOperatingResults.classifications. Omit a choice to browse."""
+input AnnualOperatingResultsChoices {
+  tier: String
+  scope: String
+  item: String
+}
+
+"""Choose exact labels from annualBalanceSheets.classifications. Omit a choice to browse."""
+input AnnualBalanceSheetsChoices {
+  tier: String
+  scope: String
+  item: String
+}
+
+"""Choose exact labels from operatingItems.classifications. Omit a choice to browse."""
+input OperatingItemsChoices {
+  tier: String
+  flow: String
+  item: String
+}
+
+"""Choose exact labels from localRevenueByService.classifications. Omit a choice to browse."""
+input LocalRevenueByServiceChoices {
+  service: String
+  revenue: String
+}
+
+"""Choose exact labels from regionalNetCosts.classifications. Omit a choice to browse."""
+input RegionalNetCostsChoices {
+  service: String
+}
+
+"""Choose exact labels from regionalGrants.classifications. Omit a choice to browse."""
+input RegionalGrantsChoices {
+  service: String
+  recipient: String
+}
+
+"""Choose exact labels from regionalServiceAccounts.classifications. Omit a choice to browse."""
+input RegionalServiceAccountsChoices {
+  service: String
+  item: String
+}
+
+"""Choose exact labels from localCommitments.classifications. Omit a choice to browse."""
+input LocalCommitmentsChoices {
+  tier: String
+  item: String
+}
+
+type MedicineSafetyLetterFacts {
+  """Distinct safety letters in the list at retrieval."""
+  letters: AnnualFact!
+  """Distinct medicinal products covered by at least one listed letter."""
+  products: AnnualFact!
+  """Distinct pairs of medicinal products and listed letters."""
+  links: AnnualFact!
+}
+
+type CampylobacterCaseFacts {
+  """Reported human cases including domestic and imported infections."""
+  total: AnnualFact!
+  """Reported human infections acquired in Sweden."""
+  domestic: AnnualFact!
+  """Reported human infections acquired abroad."""
+  imported: AnnualFact!
+}
+
+type HouseholdBudgetFacts {
+  """Mean annual expenditure per household across all household types."""
+  spending: AnnualFact!
+  """Mean annual disposable income per household in the expenditure survey."""
+  income: AnnualFact!
+}
+
+type PersonalTaxFacts {
+  """Total final tax assessed on individuals across all ages."""
+  finalTax: AnnualFact!
+  """National tax on personal capital income across all ages."""
+  capitalIncomeTax: AnnualFact!
+}
+
+type RegionalFinanceFacts {
+  """Tax revenue in the regions' own accounts across Sweden."""
+  taxRevenue: AnnualFact!
+  """Combined surplus or deficit for the year in the regions' own accounts."""
+  result: AnnualFact!
+}
+
+type NationalPayrollFacts {
+  """Annual payroll across all counties and sectors."""
+  payroll: AnnualFact!
+  """Tax withheld across all counties and sectors."""
+  taxWithheld: AnnualFact!
+}
+
+type PublicBasePayFacts {
+  """Mean monthly base pay across central government occupations."""
+  basePay: AnnualFact!
+  """Mean monthly salary across central government occupations."""
+  salary: AnnualFact!
+}
+
+type PrivatePayFacts {
+  """Median monthly salary of private sector non-manual employees."""
+  monthlySalary: AnnualFact!
+  """Median hourly pay of private sector manual workers."""
+  hourlyPay: AnnualFact!
 }

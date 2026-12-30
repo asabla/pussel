@@ -1,0 +1,13 @@
+query RegionalFinances {
+  discover(topic: "governmentAccounts", search: "resultaträkning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    governmentAccounts {
+      regionalFinances(year: 2024) {
+        taxRevenue { value unit source { publisher licence } }
+        result { value unit }
+      }
+    }
+  }
+}

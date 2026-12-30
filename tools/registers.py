@@ -11,6 +11,7 @@ from statistics import median
 from urllib.parse import quote
 from zipfile import ZipFile
 
+import annual_medicines
 import annual_registers
 import catalogue_counts
 import climate_factors
@@ -456,6 +457,18 @@ def transit_services(key, raw, captured):
         yield dict(row, snapshot=processed.isoformat())
 
 
+def job_categories(key, raw, captured, layout):
+    if layout and "category" in layout:
+        return (
+            dict(
+                reading(key, dict(Group=group), captured, "categories", count),
+                snapshot=captured.isoformat(),
+            )
+            for group, count in work_registers.classification_counts(raw, layout)
+        )
+    return occupation_links(key, raw, captured)
+
+
 def snapshot(key, raw, source, captured, layout=None):
     if captured.year != 2026:
         raise ValueError("Review register coverage before extending the calendar")
@@ -512,8 +525,17 @@ def snapshot(key, raw, source, captured, layout=None):
         return accreditations(key, raw, source["title"], captured)
     if key == "Riksarkivet-biographies":
         return biographies(key, raw)
+    if key == "MPA-letters":
+        source["licence"] = "CC BY 4.0"
+        return (
+            dict(
+                reading(key, dict(Statistic=metric), captured, unit, count),
+                snapshot=captured.isoformat(),
+            )
+            for metric, unit, count in annual_medicines.safety_letters(raw, captured)
+        )
     if source["provider"] == "JobTech":
-        return occupation_links(key, raw, captured)
+        return job_categories(key, raw, captured, layout)
     if key == "CivicTech-aircraft":
         return aircraft(key, raw, captured)
     readers = {

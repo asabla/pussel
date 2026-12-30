@@ -709,6 +709,14 @@ public sealed partial class Discovery
         BindDwellingSize();
         BindDoctoralWork();
         BindHistoricalGoodsTrade();
+        BindSafetyLetters();
+        BindCampylobacterOrigins();
+        BindHouseholdBudget();
+        BindPersonalTaxes();
+        BindRegionalFinances();
+        BindNationalPayroll();
+        BindPublicBasePay();
+        BindPrivatePay();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4979,6 +4987,56 @@ public sealed partial class Discovery
     {
         Map("HistoricalGoodsTradeFacts.imports", "commerce.historicalGoodsImports", "thousand SEK");
         Map("HistoricalGoodsTradeFacts.exports", "commerce.historicalGoodsExports", "thousand SEK");
+    }
+
+    private void BindSafetyLetters()
+    {
+        Map("MedicineSafetyLetterFacts.letters", "medicineSupply.listedSafetyLetters", "documents");
+        Map("MedicineSafetyLetterFacts.products", "medicineSupply.productsWithSafetyLetters", "products");
+        Map("MedicineSafetyLetterFacts.links", "medicineSupply.safetyLetterLinks", "links");
+    }
+
+    private void BindCampylobacterOrigins()
+    {
+        Map("CampylobacterCaseFacts.total", "health.reportedCampylobacterCases", "cases");
+        Map("CampylobacterCaseFacts.domestic", "health.domesticCampylobacterCases", "cases");
+        Map("CampylobacterCaseFacts.imported", "health.importedCampylobacterCases", "cases");
+    }
+
+    private void BindHouseholdBudget()
+    {
+        Map("HouseholdBudgetFacts.spending", "householdEconomy.meanHouseholdSpending", "SEK per household");
+        Map("HouseholdBudgetFacts.income", "householdEconomy.meanHouseholdDisposableIncome", "SEK per household");
+    }
+
+    private void BindPersonalTaxes()
+    {
+        Map("PersonalTaxFacts.finalTax", "taxation.finalPersonalTax", "million SEK");
+        Map("PersonalTaxFacts.capitalIncomeTax", "taxation.nationalCapitalIncomeTax", "million SEK");
+    }
+
+    private void BindRegionalFinances()
+    {
+        Map("RegionalFinanceFacts.taxRevenue", "governmentAccounts.combinedRegionalTaxRevenue", "million SEK");
+        Map("RegionalFinanceFacts.result", "governmentAccounts.combinedRegionalAnnualResult", "million SEK");
+    }
+
+    private void BindNationalPayroll()
+    {
+        Map("NationalPayrollFacts.payroll", "work.totalAnnualPayroll", "billion SEK");
+        Map("NationalPayrollFacts.taxWithheld", "work.annualTaxWithheld", "billion SEK");
+    }
+
+    private void BindPublicBasePay()
+    {
+        Map("PublicBasePayFacts.basePay", "work.centralGovernmentBasePay", "SEK per month");
+        Map("PublicBasePayFacts.salary", "work.centralGovernmentMonthlySalary", "SEK per month");
+    }
+
+    private void BindPrivatePay()
+    {
+        Map("PrivatePayFacts.monthlySalary", "work.privateMedianMonthlySalary", "SEK per month");
+        Map("PrivatePayFacts.hourlyPay", "work.privateMedianHourlyPay", "SEK per hour");
     }
 
     private void BindEcosystems()

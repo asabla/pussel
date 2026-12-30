@@ -8,8 +8,10 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import annual
+import annual_medicines
 import annual_regions
 import climate_factors
+import infection_reports
 import registers
 import species
 import wildlife
@@ -170,6 +172,67 @@ class DistributionReport(unittest.TestCase):
         self.assertTrue(species.linked(record, {species.FEED}, url, "Test species"))
         self.assertFalse(species.linked(record, {species.FEED}, url, "Other species"))
         self.assertFalse(species.linked(record, set(), url, "Test species"))
+
+
+class PublicReports(unittest.TestCase):
+    def test_letter_counts_distinguish_documents_products_and_links(self):
+        def read(pairs):
+            rows = "".join(
+                f"<DocumentList><Typ>DHPC</Typ><DokumentLänk>{link}</DokumentLänk>"
+                f"<NplId>{product}</NplId><PubliceringsDatum>2026-04-02</PubliceringsDatum></DocumentList>"
+                for link, product in pairs
+            )
+            raw = f"<ArrayOfDocumentList>{rows}</ArrayOfDocumentList>".encode()
+            return list(annual_medicines.safety_letters(raw, date(2026, 4, 3)))
+
+        links = [("a", "1"), ("a", "2"), ("b", "1")]
+        self.assertEqual(
+            read(links),
+            [
+                ("Letters", "documents", 2),
+                ("Products", "products", 2),
+                ("Product links", "links", 3),
+            ],
+        )
+        with self.assertRaises(ValueError):
+            read(links + [links[0]])
+
+    def test_classification_depth_and_unique_codes_define_the_count(self):
+        spec = dict(
+            category="occupation",
+            code="number",
+            depth=2,
+            prefixes={"0": "First", "1": "Second"},
+            prefixLength=1,
+        )
+
+        def read(codes):
+            rows = [
+                dict(type="occupation", preferred_label="Name", number=code)
+                for code in codes
+            ]
+            return dict(
+                work_registers.classification_counts(
+                    json.dumps({"data": {"concepts": rows}}), spec
+                )
+            )
+
+        self.assertEqual(read(["01", "02", "11"]), {"All": 3, "First": 2, "Second": 1})
+        for codes in ([], ["1"], ["01", "01"]):
+            with self.assertRaises(ValueError):
+                read(codes)
+
+    def test_human_notifications_must_reconcile_by_origin(self):
+        raw = (
+            b"Surveillance Activity;Year;Total cases;Domestic cases;Imported cases\n"
+            b"campy_sweden_food_2019;2019;;;\n"
+            b"campy_sweden_people_2019;2019;4;4;0\n"
+        )
+        self.assertEqual(
+            [cell[3] for cell in infection_reports.campylobacter(raw)], [4, 4, 0]
+        )
+        with self.assertRaises(ValueError):
+            list(infection_reports.campylobacter(raw.replace(b"4;4;0", b"4;3;0")))
 
 
 class LabourMarketTraining(unittest.TestCase):

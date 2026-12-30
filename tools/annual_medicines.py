@@ -93,3 +93,32 @@ def supply_notices(cache, key, raw):
         for code, label in {"All": "All groups", **GROUPS}.items():
             axes = (("Type", kind, TYPES[kind]), ("Group", code, label))
             yield axes, "notices", year, counts[kind, year, code], None
+
+
+def safety_letters(raw, captured):
+    """A letter may cover several products, and a product may have several letters."""
+    root = ElementTree.fromstring(raw)
+    if root.tag != "ArrayOfDocumentList" or not len(root):
+        raise ValueError("Missing safety communications")
+    dates = {}
+    products = set()
+    links = set()
+    for entry in root:
+        letter = entry.findtext("DokumentLänk")
+        product = entry.findtext("NplId")
+        published = date.fromisoformat(entry.findtext("PubliceringsDatum"))
+        if (
+            entry.tag != "DocumentList"
+            or entry.findtext("Typ") != "DHPC"
+            or not letter
+            or not product
+            or published > captured
+            or dates.setdefault(letter, published) != published
+            or (letter, product) in links
+        ):
+            raise ValueError("Inconsistent safety communication")
+        products.add(product)
+        links.add((letter, product))
+    yield "Letters", "documents", len(dates)
+    yield "Products", "products", len(products)
+    yield "Product links", "links", len(links)

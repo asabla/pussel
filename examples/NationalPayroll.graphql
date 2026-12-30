@@ -1,0 +1,13 @@
+query NationalPayroll {
+  discover(topic: "work", search: "lönesummor arbetsställen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      nationalPayroll(year: 2025) {
+        payroll { value unit source { publisher licence } }
+        taxWithheld { value unit }
+      }
+    }
+  }
+}

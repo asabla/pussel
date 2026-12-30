@@ -1,0 +1,14 @@
+query ReportedCases {
+  discover(topic: "health", search: "campylobacterios") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      campylobacterOrigins(year: 2019) {
+        total { value unit source { publisher licence } }
+        domestic { value unit }
+        imported { value unit }
+      }
+    }
+  }
+}

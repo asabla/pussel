@@ -20,6 +20,14 @@ def run(query):
 
 
 cases = {
+    "medicineSupply.safetyLetters": "letters products links",
+    "health.campylobacterOrigins": "total domestic imported",
+    "householdEconomy.householdBudget": "spending income",
+    "taxation.personalTaxes": "finalTax capitalIncomeTax",
+    "governmentAccounts.regionalFinances": "taxRevenue result",
+    "work.nationalPayroll": "payroll taxWithheld",
+    "work.publicBasePay": "basePay salary",
+    "work.privatePay": "monthlySalary hourlyPay",
     "tourism.hotelSeason": "january july",
     "childhood.childSeparation": "affected population share",
     "work.householdEmployment": "withChildren withoutChildren",
