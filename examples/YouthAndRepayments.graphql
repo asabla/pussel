@@ -1,0 +1,29 @@
+query YouthAndRepayments {
+  discover(topic: "work", search: "NEET") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    work {
+      youthExclusion(year: 2025) {
+        people { value unit }
+        share { value unit }
+        change { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { annualYouthAge: {
+        status: "Share outside work and education", statistic: "Margin of error",
+        sex: "All", age: "15–24"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+    studentDebt {
+      repaymentReductions(year: 2025) {
+        total { value unit source { publisher } }
+        income { value unit }
+        studies { value unit }
+      }
+    }
+  }
+}

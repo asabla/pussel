@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much food did Sweden export to Norway? | [Compare a partner with total exports](#compare-a-partner-with-total-exports) |
+| How did the share of young people outside work and study change? | [Read a survey change](#read-a-survey-change) |
+| How do prescriptions differ by time period? | [Compare months and quarters](#compare-months-and-quarters) |
+| What years do education results represent? | [Check education dates](#check-education-dates) |
 | How much district heat came from waste heat? | [Compare heat production](#compare-heat-production) |
 | What share of study circles met in person? | [Compare learning formats](#compare-learning-formats) |
 | How many municipalities joined the care survey? | [Check county participation](#check-county-participation) |
@@ -102,6 +106,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare a partner with total exports
+
+Run [TradeAndProduction](../../examples/TradeAndProduction.graphql). In 2025, exports of food and live animals to Norway were 13,410,724 thousand SEK out of 122,800,451 thousand SEK across all partners. Divide the first value by the second to get **10.9%**. Change `partner` to another destination while keeping the same year, commodity and statistic.
+
+The same query lets you check the production accounts for 2024. Subtract intermediate consumption from output to get 4,514,069 million SEK of value added. The production accounts use a different unit and year from the trade figures.
+
+## Read a survey change
+
+Run [YouthAndRepayments](../../examples/YouthAndRepayments.graphql). In 2025 an estimated 60,400 people aged 15–24 were outside work and education. The survey share was 5.0%, down 0.5 percentage points from 2024. The 0.7 percentage point margin applies to the 2025 level. Select `Margin of error for annual change` to assess the change itself.
+
+The repayment figures cover borrowers across age groups. The 163,901 people with reduced payments at year end form a separate population. These totals cannot tell you how many young people received reductions.
+
+## Compare months and quarters
+
+Run [HealthIntervals](../../examples/HealthIntervals.graphql). Dentists accounted for 0.28 dispensed amoxicillin prescriptions per 1,000 residents in the fourth quarter of 2025. December contributed 0.07 per 1,000. December is already part of the quarter. For a comparison over time, keep the same calendar month or quarter.
+
+## Check education dates
+
+Run [EducationEvidence](../../examples/EducationEvidence.graphql). The learner count is a survey estimate from 2008. The Stockholm school responses refer to 2021/22. Read `locations.snapshot` for the date of the Tjörn directory. Each result describes a different population and time period.
 
 ## Compare heat production
 

@@ -80,6 +80,33 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected study year"):
             annual.observation_years("CSN", "Studieår", ["2025"], periods)
 
+    def test_survey_share_changes_and_margins_use_percentage_points(self):
+        metric = dict(
+            axis="status",
+            labourSurvey=True,
+            units={"share": "percent", "count": "thousand persons"},
+        )
+        for statistic in ("O_DATA", "O_FEL_NIVÅ", "O_FÖR_ÅR", "O_FEL_ÅR"):
+            expected = "percent" if statistic == "O_DATA" else "percentage points"
+            self.assertEqual(
+                annual.metric_unit(metric, dict(status="share", TypData=statistic)),
+                expected,
+            )
+            self.assertEqual(
+                annual.metric_unit(metric, dict(status="count", TypData=statistic)),
+                "thousand persons",
+            )
+
+    def test_reduced_payments_require_year_end_dates(self):
+        axis = "Skuldberäkningsdatum"
+        categories = {axis: {"label": {"0": "2025-12-31", "1": "2025-01-01"}}}
+        self.assertEqual(
+            annual.observation_years("CSN", axis, ["0"], categories, "repaymentReview"),
+            [2025],
+        )
+        with self.assertRaises(ValueError):
+            annual.observation_years("CSN", axis, ["1"], categories, "repaymentReview")
+
     def test_student_debt_uses_january_labels_instead_of_position_codes(self):
         axis = "Skuldberäkningsdatum"
         labels = {"1": "2010-01-01", "2": "2011-01-01"}

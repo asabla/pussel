@@ -1,0 +1,27 @@
+query HealthIntervals {
+  discover(topic: "medicineSupply", search: "tandläkare") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    medicineSupply {
+      quarterlyDentalRates(year: 2025) {
+        all { value unit }
+        amoxicillin { value unit }
+      }
+    }
+    december: findSeries(selection: {
+      medicineSupply: { dentalPrescriptionsByMonth: {
+        medicine: "Amoxicillin", month: "December"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+    maternalHealth {
+      infantMortalityRates(year: 2025) {
+        firstDay { value unit }
+        firstWeek { value unit }
+        firstYear { value unit source { publisher } }
+      }
+    }
+  }
+}

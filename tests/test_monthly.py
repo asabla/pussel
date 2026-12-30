@@ -38,6 +38,35 @@ def calendar_table(periods, values, period="monthly"):
     return list(annual.jsonstat("cars", plan, json.dumps(table), {}))
 
 
+class PrescriptionCalendar(unittest.TestCase):
+    def columns(self, axis, labels, period="monthly"):
+        plan = dict(provider="FOHM", period=period)
+        return annual.time_columns(
+            "sales", plan, axis, list(labels), {axis: {"label": labels}}
+        )
+
+    def test_summer_months_keep_their_source_offsets(self):
+        labels = {"2025M06": "2025 juni", "2024M07": "2024 jul", "2024M06": "2024 jun"}
+        self.assertEqual(
+            self.columns("Månad", labels),
+            {"06": [(0, 2025), (2, 2024)], "07": [(1, 2024)]},
+        )
+
+    def test_quarter_labels_can_change_case(self):
+        labels = {"2024Q3": "2024 Kvartal 3", "2025Q3": "2025 kvartal 3"}
+        self.assertEqual(
+            self.columns("År och kvartal", labels, "quarterly"),
+            {"3": [(0, 2024), (1, 2025)]},
+        )
+
+    def test_conflicting_labels_cannot_move_a_prescription_rate(self):
+        for label in ("2024 juni", "2025 juli", "2025 feb"):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                self.columns("År och månad", {"2025M06": label})
+        with self.assertRaises(ValueError):
+            self.columns("År och kvartal", {"2025Q3": "2025 Kvartal 4"}, "quarterly")
+
+
 class CalendarQuarters(unittest.TestCase):
     def test_quarter_follows_source_offsets_across_years(self):
         rows = calendar_table(

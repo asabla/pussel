@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "studentDebt.repaymentReductions": "total income studies",
+    "medicineSupply.quarterlyDentalRates": "all amoxicillin",
+    "maternalHealth.infantMortalityRates": "firstDay firstWeek firstYear",
+    "work.youthExclusion": "people share change",
+    "commerce.foodTrade": "imports exports",
+    "business.publicCompanyTurnover": "municipal regional state",
+    "economy.industryProduction": "output inputs valueAdded",
     "studentFinance.countyTransitionAid": "stockholm skane",
     "elderCare.countyCareSurvey": "stockholm skane vasterbotten",
     "energy.energySupply": "imports exports",

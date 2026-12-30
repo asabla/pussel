@@ -11,6 +11,21 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Trade, employment and reporting periods
+
+| Field under `sweden` | Selection and interpretation |
+| --- | --- |
+| `commerce.goodsByPartner` | Select `partner`, `commodity` and `statistic`. Weights use tonnes and values use thousand SEK. |
+| `commerce.productsByPartner` | Select `product`, `partner` and `statistic` for the separate product classification. |
+| `economy.industryProduction(year:)` | Output, intermediate consumption and value added for market and own-use producers at current prices in million SEK. |
+| `business.publicCompanyTurnover(year:)` | Municipal, regional and state ownership in million SEK. |
+| `work.annualYouthAge` | Select `age`, `status`, `statistic` and `sex`. Use `work.youthExclusion(year:)` for the 15–24 totals. |
+| `studentDebt.reducedPayments` | Select `loan`, `reason` and `sex` for people with a reduction on 31 December. |
+| `medicineSupply.dentalPrescriptionsByMonth` | Select `medicine` and `month`. The quarter measure uses `quarter` values Q1–Q4. |
+| `maternalHealth.infantMortalityRates(year:)` | Cumulative first-day, first-week and first-year deaths per 1,000 live births. |
+| `schoolLife.schoolEnjoymentByCounty` | Select `county`, `answer`, `age` and `sex`. |
+| `adultEducation.learnerParticipation` | Select `sex` and `studyPath` for historical estimates of participants learning Swedish. |
+
 ## Business, health and education selections
 
 | Question | Measure or annual field under `sweden` | Selection |
@@ -385,7 +400,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,370 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,474 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

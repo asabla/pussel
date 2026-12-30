@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,481 | 927,879 | 6,738,859 |
+| SCB PxWeb v2 | 1,559 | 964,839 | 7,212,657 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -18,8 +18,8 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,538 | 455,019 | 1,898,553 |
-| CSN, student finance | 223 | 182,277 | 1,877,455 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,545 | 459,426 | 1,907,541 |
+| CSN, student finance | 224 | 182,352 | 1,878,339 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -73,9 +73,44 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Heby kommun, digital library loans | 1 | 2 | 10 |
 | Lidingö stad, public facilities and cultural sites | 11 | 11 | 11 |
 | Lomma kommun, public facilities | 6 | 6 | 6 |
-| **Total** | **8,521** | **1,623,416** | **11,254,275** |
+| Borås stad, bathing sites and dog parks | 2 | 2 | 2 |
+| Eslövs kommun, bathing sites | 1 | 1 | 1 |
+| Essunga kommun, bathing sites | 1 | 1 | 1 |
+| Gullspångs kommun, bathing sites | 1 | 1 | 1 |
+| Gävle kommun, school sites | 1 | 1 | 1 |
+| Götene kommun, bathing sites | 1 | 1 | 1 |
+| Härryda kommun, bathing sites | 1 | 1 | 1 |
+| Mariestads kommun, bathing sites | 1 | 1 | 1 |
+| Mölndals stad, bathing sites | 1 | 1 | 1 |
+| Skara kommun, bathing sites and dog parks | 2 | 2 | 2 |
+| Stenungsunds kommun, bathing sites | 1 | 1 | 1 |
+| Tjörns kommun, bathing sites and compulsory schools | 2 | 2 | 2 |
+| Tomelilla kommun, sports halls | 1 | 1 | 1 |
+| Töreboda kommun, bathing sites | 1 | 1 | 1 |
+| Vara kommun, bathing sites | 1 | 1 | 1 |
+| **Total** | **8,625** | **1,664,876** | **11,737,963** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,521 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,370 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,625 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,474 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Trade, working life, education and health
+
+The 104 additions cover 33 concepts across 23 subjects. They add 86 measures and extend four existing location measures. All new inputs carry CC0 1.0.
+
+| Feed | Inputs | Series | Numeric values | Observation years |
+| --- | ---: | ---: | ---: | --- |
+| SCB PxWeb v2, including Finansinspektionen | 78 | 36,960 | 473,798 | 1950–2025 |
+| Folkhälsomyndigheten, including E-hälsomyndigheten and Senior alert | 7 | 4,407 | 8,988 | 2009–2025 |
+| CSN, reduced annual payments | 1 | 75 | 884 | 2014–2025 |
+| Local directories from 15 publishers | 18 | 18 | 18 | 2026 |
+| **Added** | **104** | **41,460** | **483,688** | **1950–2026** |
+
+**Goods trade.** The four SITC sections cover food and live animals, mineral fuels, chemicals, and machinery and transport equipment from 1995. The 17 SPIN product groups start in 2010. The classifications overlap. Both tables apply confidentiality rules and omit nonresponse adjustments. Imports use the country of dispatch and exports use the destination.
+
+**Survey periods.** The Swedish for immigrants survey represents 2008. The school survey uses the ending year of 2021/22 and county weights. Its sampling frame differs from the national survey. Labour force survey estimates are unadjusted. Gaps in margins of error can reflect linked historical series.
+
+**Accounts and balances.** Public company statements under the 2025 industry classification cover one year. National regional service flows exclude Gotland and the latest figures are preliminary. Student loan reductions reflect 31 December. Opening balances use 1 January.
+
+**Mapped listings.** The 284 locations belong to 18 directory snapshots. The numeric observations count listings per directory. A site may serve multiple schools or activities. The directories have different inclusion rules.
 
 ## Energy, education, care, public opinion and local facilities
 

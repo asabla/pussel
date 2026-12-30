@@ -557,6 +557,9 @@ def mapped_locations(key, raw, captured, layout):
             north, east = row[layout["latitude"]], row[layout["longitude"]]
         if north == east == "" and layout.get("allowMissingPair"):
             continue
+        if layout.get("decimalComma"):
+            north = north.replace(",", ".")
+            east = east.replace(",", ".")
         lat, lon = float(north), float(east)
         name = row[layout["name"]].strip()
         identifier = (

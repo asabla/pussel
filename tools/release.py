@@ -19,6 +19,21 @@ import registers
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
+    Boras="catalog.boras.se",
+    Eslov="catalog.eslov.se",
+    Essunga="catalog.essunga.se",
+    Gavle="catalog.gavle.se",
+    Gotene="catalog.gotene.se",
+    Gullspang="catalog.gullspang.se",
+    Harryda="catalog.harryda.se",
+    Mariestad="catalog.mariestad.se",
+    Molndal="catalog.molndal.se",
+    Skara="catalog.skara.se",
+    Stenungsund="catalog.stenungsund.se",
+    Tjorn="catalog.tjorn.se",
+    Tomelilla="data.tomelilla.se",
+    Toreboda="catalog.toreboda.se",
+    Vara="catalog.vara.se",
     Arbetsformedlingen="data.arbetsformedlingen.se",
     Karlskrona="service.karlskrona.se",
     Lomma="catalog.lomma.se",

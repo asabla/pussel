@@ -667,6 +667,13 @@ public sealed partial class Discovery
         BindResearchFundingShare();
         BindLodging();
         BindLibraryRatings();
+        BindRepaymentReductions();
+        BindQuarterlyDentalRates();
+        BindInfantMortalityRates();
+        BindYouthExclusion();
+        BindFoodTrade();
+        BindPublicCompanyTurnover();
+        BindIndustryProduction();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4674,6 +4681,53 @@ public sealed partial class Discovery
     {
         Map("LibraryRatingFacts.books", "publicOpinion.libraryBookRating", "%");
         Map("LibraryRatingFacts.digital", "publicOpinion.digitalCollectionRating", "%");
+    }
+
+    private void BindRepaymentReductions()
+    {
+        Map("RepaymentReductionFacts.total", "studentDebt.reducedPaymentRecipients", "persons");
+        Map("RepaymentReductionFacts.income", "studentDebt.incomeBasedReductions", "persons");
+        Map("RepaymentReductionFacts.studies", "studentDebt.studyBasedReductions", "persons");
+    }
+
+    private void BindQuarterlyDentalRates()
+    {
+        Map("DentalAntibioticFacts.all", "medicineSupply.fourthQuarterDentalPrescriptions", "prescriptions per 1,000 residents");
+        Map("DentalAntibioticFacts.amoxicillin", "medicineSupply.fourthQuarterDentalAmoxicillin", "prescriptions per 1,000 residents");
+    }
+
+    private void BindInfantMortalityRates()
+    {
+        Map("InfantMortalityRateFacts.firstDay", "maternalHealth.firstDayMortalityRate", "deaths per 1,000 live births");
+        Map("InfantMortalityRateFacts.firstWeek", "maternalHealth.firstWeekMortalityRate", "deaths per 1,000 live births");
+        Map("InfantMortalityRateFacts.firstYear", "maternalHealth.firstYearMortalityRate", "deaths per 1,000 live births");
+    }
+
+    private void BindYouthExclusion()
+    {
+        Map("YouthExclusionFacts.people", "work.youthSurveyCount", "thousand persons");
+        Map("YouthExclusionFacts.share", "work.youthSurveyShare", "%");
+        Map("YouthExclusionFacts.change", "work.youthShareChange", "percentage points");
+    }
+
+    private void BindFoodTrade()
+    {
+        Map("FoodTradeFacts.imports", "commerce.foodImportValue", "thousand SEK");
+        Map("FoodTradeFacts.exports", "commerce.foodExportValue", "thousand SEK");
+    }
+
+    private void BindPublicCompanyTurnover()
+    {
+        Map("PublicCompanyTurnoverFacts.municipal", "business.municipalCompanyTurnover", "million SEK");
+        Map("PublicCompanyTurnoverFacts.regional", "business.regionalCompanyTurnover", "million SEK");
+        Map("PublicCompanyTurnoverFacts.state", "business.stateCompanyTurnover", "million SEK");
+    }
+
+    private void BindIndustryProduction()
+    {
+        Map("IndustryProductionFacts.output", "economy.marketOutput", "million SEK");
+        Map("IndustryProductionFacts.inputs", "economy.marketInputs", "million SEK");
+        Map("IndustryProductionFacts.valueAdded", "economy.marketValueAdded", "million SEK");
     }
 
     private void BindEcosystems()

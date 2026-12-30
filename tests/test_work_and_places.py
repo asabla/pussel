@@ -115,6 +115,24 @@ class Places(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "one point"):
                 list(registers.map_rows(json.dumps(collection), layout))
 
+    def test_decimal_comma_is_local_to_the_declared_feed(self):
+        raw = b"name;lat;lon\nPier;58,012;11,456\n"
+        layout = dict(
+            format="csv",
+            delimiter=";",
+            name="name",
+            latitude="lat",
+            longitude="lon",
+            area="Coast",
+            feature="Bathing sites",
+        )
+        with self.assertRaises(ValueError):
+            list(registers.mapped_locations("sites", raw, date(2026, 12, 30), layout))
+        layout["decimalComma"] = True
+        (series,) = registers.mapped_locations("sites", raw, date(2026, 12, 30), layout)
+        (site,) = series["locations"]
+        self.assertEqual((site["latitude"], site["longitude"]), (58.012, 11.456))
+
     def test_legacy_bathing_file_preserves_accents_and_declared_coordinate_order(self):
         raw = "name;east;north\n;;\nSjö;60.64;17.474\n".encode("latin-1")
         layout = dict(

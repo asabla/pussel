@@ -1,0 +1,30 @@
+query EducationEvidence {
+  discover(topic: "adultEducation", search: "svenskundervisning") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    learners: findSeries(selection: {
+      adultEducation: { learnerParticipation: { sex: "All", studyPath: "Path 1" } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+    school: findSeries(selection: {
+      schoolLife: { schoolEnjoymentByCounty: {
+        county: "Stockholm", answer: "Very much", age: "11", sex: "Girls"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+    sites: findSeries(selection: {
+      education: { educationLocations: { area: "Tjörn", feature: "Compulsory schools" } }
+    }) {
+      edges { node {
+        source { publisher licence }
+        locations(first: 3) {
+          snapshot totalCount
+          edges { node { name latitude longitude } }
+        }
+      } }
+    }
+  }
+}

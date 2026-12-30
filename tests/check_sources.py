@@ -863,6 +863,8 @@ def check_mapped_listings(layout, raw, series, captured):
                 pair = [row[layout[axis]] for axis in ("latitude", "longitude")]
             if layout.get("allowMissingPair") and pair == ["", ""]:
                 continue
+            if layout.get("decimalComma"):
+                pair = [value.replace(",", ".") for value in pair]
             lat, lon = map(float, pair)
             expected.append((lat, lon, row[layout["name"]].strip()))
     (item,) = series
@@ -1526,10 +1528,11 @@ def check_averages(source, raw, series):
     return checked
 
 
-def calendar_year(axis, labels, code, provider):
+def calendar_year(axis, labels, code, provider, period=None):
     if axis == "Skuldberäkningsdatum":
         year, month, day = labels[code].split("-")
-        assert (month, day) == ("01", "01")
+        expected = ("12", "31") if period == "repaymentReview" else ("01", "01")
+        assert (month, day) == expected
         return int(year)
 
     if axis == "Läsår":
@@ -1574,6 +1577,9 @@ def check_table(source, raw, series, plan, migration):
             "Läsår",
             "Period",
             "Skuldberäkningsdatum",
+            "År och kvartal",
+            "År och månad",
+            "Månad",
             "År",
             "Betalningsår",
             "Inbetalningsår",
@@ -1590,7 +1596,9 @@ def check_table(source, raw, series, plan, migration):
         {}
         if subannual
         else {
-            calendar_year(time, time_labels, code, source["provider"]): code
+            calendar_year(
+                time, time_labels, code, source["provider"], plan.get("period")
+            ): code
             for code in time_labels
         }
     )
@@ -1604,6 +1612,8 @@ def check_table(source, raw, series, plan, migration):
                 continue
             if plan.get("period") == "halfYear":
                 coords[time] = periods[f"{p['year']} HALVÅR {coords['Half']}"]
+            elif time == "År och kvartal":
+                coords[time] = periods[f"{p['year']} KVARTAL {coords['Quarter']}"]
             elif plan.get("period") == "quarterly":
                 coords[time] = periods[f"{p['year']}K{coords['Quarter']}"]
             elif plan.get("period") == "monthly":
@@ -1623,7 +1633,9 @@ def check_table(source, raw, series, plan, migration):
         year = (
             int(time_labels[code][:4])
             if subannual
-            else calendar_year(time, time_labels, code, source["provider"])
+            else calendar_year(
+                time, time_labels, code, source["provider"], plan.get("period")
+            )
         )
         if not 1950 <= year <= plan.get("throughYear", 2025) or any(
             coords[dims.index(a)] not in accepted

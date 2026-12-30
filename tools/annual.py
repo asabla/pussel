@@ -91,10 +91,12 @@ def debt_unit(dimensions, categories):
 
 def observation_years(provider, axis, codes, categories, period=None):
     if axis == "Skuldberäkningsdatum":
-        # The codes are ordinal. The observation is the opening balance on 1 January.
+        # Position codes do not carry the year. Reduced payments are assessed
+        # at year end, while opening loan balances refer to 1 January.
+        reference = (12, 31) if period == "repaymentReview" else (1, 1)
         dates = [date.fromisoformat(categories[axis]["label"][code]) for code in codes]
         require(
-            all((day.month, day.day) == (1, 1) for day in dates),
+            all((day.month, day.day) == reference for day in dates),
             "Unexpected debt reference date",
         )
         return [day.year for day in dates]
@@ -171,11 +173,24 @@ def period_end(period, code, label):
     return end
 
 
+def metric_unit(metric, dimensions):
+    unit = metric["units"][dimensions[metric["axis"]]]
+    # Changes and margins on a share are absolute differences. Counts
+    # and their margins keep the same scale.
+    if (
+        unit == "percent"
+        and metric.get("labourSurvey")
+        and dimensions["TypData"] != "O_DATA"
+    ):
+        return "percentage points"
+    return unit
+
+
 def unit_for(key, dimensions, cats, plan):
     if plan.get("debt"):
         return debt_unit(dimensions, cats)
     if metric := plan.get("metric"):
-        return metric["units"][dimensions[metric["axis"]]]
+        return metric_unit(metric, dimensions)
     if "caseUnits" in plan:
         return plan["caseUnits"][dimensions["Mått"]]
     if "measureUnits" in plan:
@@ -301,6 +316,18 @@ def validate_scope(key, plan, codes, cats):
             labels == metric["labels"] and labels.keys() == metric["units"].keys(),
             key + " unexpected statistical measures",
         )
+
+        if metric.get("labourSurvey"):
+            require(
+                cats["TypData"]["label"]
+                == {
+                    "O_DATA": "icke säsongrensad",
+                    "O_FEL_NIVÅ": "icke säsongrensad, felmarginal ±",
+                    "O_FÖR_ÅR": "icke säsongrensad, förändring ett år",
+                    "O_FEL_ÅR": "icke säsongrensad, felmarginal förändring ett år ±",
+                },
+                key + " unexpected labour survey statistic",
+            )
 
     if "publishedUnits" in plan:
         units = cats["ContentsCode"]["unit"]
@@ -435,13 +462,22 @@ def describe_publication(key, plan, source, d, cats, time_axis):
 
 def time_dimension(key, plan, ids):
     provider = plan["provider"]
-    if plan.get("debt"):
+    if plan.get("debt") or plan.get("period") == "repaymentReview":
         require(provider == "CSN", key + " unexpected loan provider")
         return "Skuldberäkningsdatum"
     if provider == "SLU":
         return annual_land.inventory_period(ids)
     if provider == "FOHM" and plan.get("period") == "julyToJune":
         return "Period"
+    if provider == "FOHM" and plan.get("period") in ("monthly", "quarterly"):
+        expected = (
+            {"År och kvartal"}
+            if plan["period"] == "quarterly"
+            else {"Månad", "År och månad"}
+        )
+        candidates = expected.intersection(ids)
+        require(len(candidates) == 1, key + " prescription calendar")
+        return candidates.pop()
     if plan.get("period") == "halfYear":
         candidates = {"Kalenderhalvår", "Kalenderår", "Studiehalvår"}.intersection(ids)
         require(provider == "CSN" and len(candidates) == 1, key + " half-year axis")
@@ -455,6 +491,21 @@ def time_dimension(key, plan, ids):
         )
         return year_axis
     return TIME_AXES[provider]
+
+
+def prescription_period(code, label, quarterly):
+    # The health tables alternate between full and abbreviated summer month
+    # names. Verify the Swedish label independently of the numeric slot.
+    if quarterly:
+        match = re.fullmatch(r"([0-9]{4})Q([1-4])", code)
+        return match and label.casefold() == f"{match[1]} kvartal {match[2]}"
+    match = re.fullmatch(r"([0-9]{4})M(0[1-9]|1[0-2])", code)
+    if not match:
+        return False
+    months = "jan feb mar apr maj jun jul aug sep okt nov dec".split()
+    month = months[int(match[2]) - 1]
+    names = [month, month + "i"] if month in ("jun", "jul") else [month]
+    return label in [f"{match[1]} {name}" for name in names]
 
 
 def time_columns(key, plan, axis, codes, categories):
@@ -488,20 +539,23 @@ def time_columns(key, plan, axis, codes, categories):
     quarterly = period == "quarterly"
     dimension = "Quarter" if quarterly else "Month"
     pattern = r"([0-9]{4})[Kk]([1-4])" if quarterly else r"([0-9]{4})M(0[1-9]|1[0-2])"
-    require(provider == "SCB" and axis == "Tid" and dimension not in categories, key)
+    health = provider == "FOHM" and axis == time_dimension(key, plan, categories)
+    require(health or (provider == "SCB" and axis == "Tid"), key)
+    require(dimension not in categories, key)
     columns = defaultdict(list)
     require(
         len({code.upper() for code in codes}) == len(codes), key + " duplicate period"
     )
     for offset, code in enumerate(codes):
-        match = re.fullmatch(pattern, code)
-        require(
-            match and categories[axis]["label"][code] == code,
-            key + f" invalid {period} period",
-        )
-        year = int(match[1])
+        label = categories[axis]["label"][code]
+        if health:
+            valid = prescription_period(code, label, quarterly)
+        else:
+            valid = re.fullmatch(pattern, code) and label == code
+        require(valid, key + f" invalid {period} period")
+        year = int(code[:4])
         require(1749 <= year <= 2100, key)
-        columns[match[2]].append((offset, year))
+        columns[code[5:]].append((offset, year))
     return columns
 
 
