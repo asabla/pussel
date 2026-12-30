@@ -748,6 +748,21 @@ public sealed partial class Discovery
         BindIndustrialOrderBook();
         BindSummerLodging();
         BindSocialFundBudget();
+        BindRegistrationEvents();
+        BindVehicleTaxDebt();
+        BindPreferenceParticipation();
+        BindParliamentComposition();
+        BindSouthernPlainsEquipment();
+        BindHistoricalFarmOutput();
+        BindDataTransactions();
+        BindDecemberLoanRates();
+        BindFirstQuarterServices();
+        BindUnusedCapacity();
+        BindOvertimeAtWork();
+        BindFirstQuarterHiring();
+        BindProfessionalDegrees();
+        BindGraduateSurvey();
+        BindEmploymentConditions();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5266,6 +5281,98 @@ public sealed partial class Discovery
         Map("SocialFundBudgetFacts.inflows", "governmentAccounts.decemberSocialFundInflows", "million SEK");
         Map("SocialFundBudgetFacts.outflows", "governmentAccounts.decemberSocialFundOutflows", "million SEK");
         Map("SocialFundBudgetFacts.balance", "governmentAccounts.decemberSocialFundBalance", "million SEK");
+    }
+
+    private void BindRegistrationEvents()
+    {
+        Map("RegistrationEventFacts.scrapped", "transport.vehiclesScrapped", "vehicles");
+        Map("RegistrationEventFacts.plateRights", "transport.personalisedPlateRights", "rights");
+    }
+
+    private void BindVehicleTaxDebt()
+    {
+        Map("VehicleTaxDebtFacts.cases", "debtEnforcement.vehicleTaxCases", "cases");
+        Map("VehicleTaxDebtFacts.amount", "debtEnforcement.vehicleTaxAmount", "SEK");
+    }
+
+    private void BindPreferenceParticipation()
+    {
+        Map("PreferenceParticipationFacts.women", "publicOpinion.youngWomenWithPreference", "%");
+        Map("PreferenceParticipationFacts.men", "publicOpinion.youngMenWithPreference", "%");
+    }
+
+    private void BindParliamentComposition()
+    {
+        Map("ParliamentCompositionFacts.women", "elections.womenInNewParliament", "%");
+        Map("ParliamentCompositionFacts.men", "elections.menInNewParliament", "%");
+    }
+
+    private void BindSouthernPlainsEquipment()
+    {
+        Map("SouthernPlainsEquipmentFacts.tractors", "agriculture.southernPlainsTractors", "machines");
+        Map("SouthernPlainsEquipmentFacts.harvesters", "agriculture.southernPlainsHarvesters", "machines");
+    }
+
+    private void BindHistoricalFarmOutput()
+    {
+        Map("HistoricalFarmOutputFacts.crops", "agriculture.cropOutputValue", "million SEK");
+        Map("HistoricalFarmOutputFacts.livestock", "agriculture.animalOutputValue", "million SEK");
+    }
+
+    private void BindDataTransactions()
+    {
+        Map("DataTransactionFacts.buyers", "digital.bigDataBuyers", "%");
+        Map("DataTransactionFacts.sellers", "digital.bigDataSellers", "%");
+    }
+
+    private void BindDecemberLoanRates()
+    {
+        Map("DecemberLoanRateFacts.households", "finance.householdDecemberRate", "%");
+        Map("DecemberLoanRateFacts.companies", "finance.companyDecemberRate", "%");
+    }
+
+    private void BindFirstQuarterServices()
+    {
+        Map("FirstQuarterServiceFacts.exports", "commerce.firstQuarterServiceExports", "million SEK");
+        Map("FirstQuarterServiceFacts.imports", "commerce.firstQuarterServiceImports", "million SEK");
+        Map("FirstQuarterServiceFacts.balance", "commerce.firstQuarterServiceBalance", "million SEK");
+    }
+
+    private void BindUnusedCapacity()
+    {
+        Map("UnusedCapacityFacts.people", "work.underemployedPeopleTotal", "thousand persons");
+        Map("UnusedCapacityFacts.hours", "work.underemployedWeeklyHours", "million hours");
+    }
+
+    private void BindOvertimeAtWork()
+    {
+        Map("OvertimeAtWorkFacts.compensated", "work.compensatedHours", "thousand hours");
+        Map("OvertimeAtWorkFacts.uncompensated", "work.uncompensatedHours", "thousand hours");
+    }
+
+    private void BindFirstQuarterHiring()
+    {
+        Map("FirstQuarterHiringFacts.recruitment", "work.firstQuarterRecruitment", "%");
+        Map("FirstQuarterHiringFacts.vacancies", "work.firstQuarterVacancies", "%");
+    }
+
+    private void BindProfessionalDegrees()
+    {
+        Map("ProfessionalDegreeFacts.medicine", "higherEducation.medicalDegrees", "degrees");
+        Map("ProfessionalDegreeFacts.engineering", "higherEducation.engineeringDegrees", "degrees");
+    }
+
+    private void BindGraduateSurvey()
+    {
+        Map("GraduateSurveyFacts.graduates", "adultEducation.surveyedGraduatePopulation", "graduates");
+        Map("GraduateSurveyFacts.employed", "adultEducation.employedGraduateShare", "%");
+        Map("GraduateSurveyFacts.margin", "adultEducation.employedGraduateMargin", "percentage points");
+    }
+
+    private void BindEmploymentConditions()
+    {
+        Map("EmploymentConditionFacts.permanent", "work.permanentWorkShare", "%");
+        Map("EmploymentConditionFacts.temporary", "work.temporaryWorkShare", "%");
     }
 
     private void BindEcosystems()

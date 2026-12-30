@@ -161,6 +161,11 @@ def download(cache, plans):
                 "Karlskrona-parking",
             ):
                 host = "opendata.arcgis.com"
+            if provider == "Transportstyrelsen" and key in (
+                "Transportstyrelsen-plates",
+                "Transportstyrelsen-scrapping",
+            ):
+                host = "www.transportstyrelsen.se"
             annual.require(u.scheme == "https" and u.netloc == host, key)
             time.sleep({"Riksbank": 13, "Courts": 7, "SLU": 4}.get(provider, 1))
         print("Downloading", key, flush=True)

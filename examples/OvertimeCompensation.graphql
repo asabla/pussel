@@ -1,0 +1,13 @@
+query OvertimeCompensation {
+  discover(topic: "work", search: "övertid ersättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      overtimeAtWork(year: 2025) {
+        compensated { value unit source { publisher licence } }
+        uncompensated { value unit }
+      }
+    }
+  }
+}

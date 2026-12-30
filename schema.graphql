@@ -1449,6 +1449,14 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Quarterly expenditure at current and constant 2025 prices and volume change from the previous quarter."""
+  adjustedExpenditure: Measure!
+  """GDP from production at constant 2025 prices in millions of kronor. Annual and quarterly changes use different adjustments."""
+  adjustedValueAdded: Measure!
+  """Calendar and seasonally adjusted hours in units of ten thousand. Compare annual or quarterly volume changes separately."""
+  adjustedWorkingHours: Measure!
+  """Quarterly service price index with changes from the preceding quarter and the same quarter a year earlier."""
+  servicePriceChange: Measure!
   """Monthly consumer prices rebased from 1980 to 2020 equal to 100."""
   rebasedConsumerPrices: Measure!
   """Published consumer price and shadow indices, changes and year-to-month links through 2025. The main index uses 1980 equal to 100."""
@@ -1732,6 +1740,14 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """December rates on outstanding loans across all fixation periods."""
+  decemberLoanRates(year: Int!): DecemberLoanRateFacts
+  """December interest rate on outstanding loans to non-financial companies."""
+  companyDecemberRate: StatisticalSeries!
+  """December interest rate on outstanding household loans for all fixation periods."""
+  householdDecemberRate: StatisticalSeries!
+  """Monthly rates for businesses and households. Includes monetary financial institutions, housing credit institutions and alternative investment funds. Select outstanding or new and renegotiated loans."""
+  lendingRateByTerm: Measure!
   """Monthly outstanding amounts by lender, counterpart sector and collateral in millions of kronor."""
   outstandingCreditAgreements: Measure!
   """Quarterly claims of Swedish-owned monetary institutions by position, country group and counterparty sector."""
@@ -2566,6 +2582,70 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Working conditions across all occupations in the work environment survey."""
+  employmentConditions(year: Int!): EmploymentConditionFacts
+  """Business recruitment and vacancy rates across employer sizes in the first quarter."""
+  firstQuarterHiring(year: Int!): FirstQuarterHiringFacts
+  """Reference week overtime in the main job among employees aged 15–74."""
+  overtimeAtWork(year: Int!): OvertimeAtWorkFacts
+  """Annual estimates of underemployment among people aged 15–74."""
+  unusedCapacity(year: Int!): UnusedCapacityFacts
+  """Share of employed respondents reporting temporary employment."""
+  temporaryWorkShare: StatisticalSeries!
+  """Share of employed respondents reporting permanent employment."""
+  permanentWorkShare: StatisticalSeries!
+  """Business vacancy rate in the first quarter."""
+  firstQuarterVacancies: StatisticalSeries!
+  """Business recruitment rate in the first quarter."""
+  firstQuarterRecruitment: StatisticalSeries!
+  """Overtime without compensation in the main job in thousands of hours."""
+  uncompensatedHours: StatisticalSeries!
+  """Overtime with compensation in the main job in thousands of hours."""
+  compensatedHours: StatisticalSeries!
+  """Potential additional hours per week among underemployed people aged 15–74 in millions."""
+  underemployedWeeklyHours: StatisticalSeries!
+  """Underemployed people aged 15–74 in thousands."""
+  underemployedPeopleTotal: StatisticalSeries!
+  """Selected conditions across all occupations, with confidence margins. Respondents can report several conditions."""
+  employmentConditionsSurvey: Measure!
+  """Employed people aged 16–74 reporting threats or violence at work. Shares and estimated counts in thousands with margins. Reporting groups overlap."""
+  workplaceThreats: Measure!
+  """People employed and their distribution across groups in education, health and care by sector."""
+  serviceWorkersByAge: Measure!
+  """People employed and their distribution across groups in education, health and care by sector."""
+  serviceWorkersByEducation: Measure!
+  """Mean recruitment time in months by industry with uncertainty margins."""
+  timeToHire: Measure!
+  """Quarterly rates for the business sector with survey margins."""
+  hiringRatesByIndustry: Measure!
+  """Quarterly rates for the business sector with survey margins."""
+  hiringRatesBySize: Measure!
+  """Shares of newly hired and departing employees among permanent employees by industry with margins."""
+  permanentJobTurnover: Measure!
+  """Jobs started, resumed and interrupted in the business sector, with annual percentage changes."""
+  monthlyJobChanges: Measure!
+  """Full-week absence is included in any absence. People and absent hours in thousands with margins. Compare the same period across years."""
+  absenceDuration: Measure!
+  """Employed students in thousands with actual work hours and study hours per week. Compare the same period across years."""
+  employedStudentsHours: Measure!
+  """Employees and overtime hours in the main job during the reference week. Counts are in thousands. Compare the same period across years."""
+  overtimeCompensation: Measure!
+  """Mean actual hours, absence and overtime per week in the main job, full-time share and margins. Monthly figures combine ages 15–74. Compare the same period across years."""
+  hoursByBirthplace: Measure!
+  """Employees in thousands and absence in thousands of hours in the reference week. Includes all employees as a denominator. Compare the same period across years."""
+  mainJobAbsences: Measure!
+  """Actual weekly hours worked in millions by employment relationship, including annual differences and margins."""
+  industryWeeklyHours: Measure!
+  """Actual hours worked per week in millions by employment relationship and sex, ages 15–74. Compare the same period across years."""
+  hoursByJobSector: Measure!
+  """Unused labour in thousands of people or millions of hours with margins. Monthly figures cover ages 15–74 together. Quarterly figures also combine all ages. Compare the same period across years."""
+  potentialHoursByOrigin: Measure!
+  """Unused labour in thousands of people or millions of hours with margins. Monthly figures cover ages 15–74 together. Compare the same period across years."""
+  potentialHoursByAge: Measure!
+  """Quarterly wage bills, employer contributions and preliminary tax from employer returns. Values in millions of kronor and annual percentage changes. Select one industry classification."""
+  payrollReturns: Measure!
+  """Preliminary and final monthly wage indices for manual workers in the private sector. January 2008 equals 100."""
+  manualWageIndex: Measure!
   """Fourth-quarter sickness absence per employee across all sectors and sexes through 2023."""
   quarterlySickness(year: Int!): QuarterlySicknessFacts
   """Sickness cases per employee in the fourth quarter."""
@@ -3463,6 +3543,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Vehicle registration events during complete calendar years."""
+  registrationEvents(year: Int!): RegistrationEventFacts
+  """New and renewed personalised plate rights issued in the year."""
+  personalisedPlateRights: StatisticalSeries!
+  """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
+  vehiclesScrapped: StatisticalSeries!
+  """New and renewed personalised plate rights issued during the year."""
+  plateRights: Measure!
+  """Annual published total for passenger cars, light trucks and light buses. Some totals differ from the sum of quarters."""
+  certifiedScrapping: Measure!
   """Maritime credentials in the national register snapshot. One person can hold multiple credentials."""
   maritimeCredentials(year: Int!): MaritimeCredentialFacts
   """Personal watercraft permits issued across all counties and unspecified addresses."""
@@ -4187,6 +4277,26 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Historical farm production at basic prices in millions of kronor."""
+  historicalFarmOutput(year: Int!): HistoricalFarmOutputFacts
+  """Machinery in the southern plains of Götaland in survey years."""
+  southernPlainsEquipment(year: Int!): SouthernPlainsEquipmentFacts
+  """Value of animals and animal products at basic prices."""
+  animalOutputValue: StatisticalSeries!
+  """Value of crop production including horticulture at basic prices."""
+  cropOutputValue: StatisticalSeries!
+  """Combine harvesters recorded in the southern plains of Götaland."""
+  southernPlainsHarvesters: StatisticalSeries!
+  """Tractors recorded in the southern plains of Götaland."""
+  southernPlainsTractors: StatisticalSeries!
+  """Production at basic prices, intermediate costs and farm income through 2007 in millions of kronor. Components and subtotals overlap."""
+  historicalFarmAccounts: Measure!
+  """Tonnes of ammonia from animal manure by production area, animal, manure type and emission process."""
+  manureAmmonia: Measure!
+  """Machines and installations in eight agricultural production areas. Use farmEquipment for national figures."""
+  farmMachineryByArea: Measure!
+  """Thousand tonnes of product or its calcium oxide equivalent. The two bases describe the same sales."""
+  farmLimeSales: Measure!
   """National arable area by crop in hectares from 1981 to 2007. Crop groups overlap their components."""
   historicalCropland: Measure!
   """National livestock counts in historical agricultural surveys through 2007."""
@@ -5645,6 +5755,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """December interest rate on outstanding loans to non-financial companies."""
+  companyDecemberRate: Reading!
+  """December interest rate on outstanding household loans for all fixation periods."""
+  householdDecemberRate: Reading!
   """Net financial assets of domestic sectors at year end."""
   domesticNetPosition: Reading!
   """Net transactions during the year for domestic sectors."""
@@ -5945,6 +6059,22 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Share of employed respondents reporting temporary employment."""
+  temporaryWorkShare: Reading!
+  """Share of employed respondents reporting permanent employment."""
+  permanentWorkShare: Reading!
+  """Business vacancy rate in the first quarter."""
+  firstQuarterVacancies: Reading!
+  """Business recruitment rate in the first quarter."""
+  firstQuarterRecruitment: Reading!
+  """Overtime without compensation in the main job in thousands of hours."""
+  uncompensatedHours: Reading!
+  """Overtime with compensation in the main job in thousands of hours."""
+  compensatedHours: Reading!
+  """Potential additional hours per week among underemployed people aged 15–74 in millions."""
+  underemployedWeeklyHours: Reading!
+  """Underemployed people aged 15–74 in thousands."""
+  underemployedPeopleTotal: Reading!
   """Sickness cases per employee in the fourth quarter."""
   fourthQuarterSickCases: Reading!
   """Sick days per employee in the fourth quarter."""
@@ -6200,6 +6330,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """New and renewed personalised plate rights issued in the year."""
+  personalisedPlateRights: Reading!
+  """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
+  vehiclesScrapped: Reading!
   """Personal watercraft permits issued across all counties and unspecified addresses."""
   issuedWatercraftPermits: Reading!
   """Valid merchant shipping certificates across crew roles, including unknown county."""
@@ -6442,6 +6576,14 @@ type SwedishEducationYear {
 }
 
 type SwedishAgricultureYear {
+  """Value of animals and animal products at basic prices."""
+  animalOutputValue: Reading!
+  """Value of crop production including horticulture at basic prices."""
+  cropOutputValue: Reading!
+  """Combine harvesters recorded in the southern plains of Götaland."""
+  southernPlainsHarvesters: Reading!
+  """Tractors recorded in the southern plains of Götaland."""
+  southernPlainsTractors: Reading!
   """Total pigs in the historical survey."""
   historicalPigs: Reading!
   """Total sheep in the historical survey."""
@@ -6941,6 +7083,70 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
+  VEHICLES_SCRAPPED
+  """New and renewed personalised plate rights issued in the year."""
+  PERSONALISED_PLATE_RIGHTS
+  """Vehicle tax cases with a known municipality. A person may have multiple cases."""
+  VEHICLE_TAX_CASES
+  """Vehicle tax debt in kronor with a known municipality."""
+  VEHICLE_TAX_AMOUNT
+  """Percentage of women aged 18–34 in the May net sample stating a preference."""
+  YOUNG_WOMEN_WITH_PREFERENCE
+  """Percentage of men aged 18–34 in the May net sample stating a preference."""
+  YOUNG_MEN_WITH_PREFERENCE
+  """Percentage of parliamentary seats held by women after the election."""
+  WOMEN_IN_NEW_PARLIAMENT
+  """Percentage of parliamentary seats held by men after the election."""
+  MEN_IN_NEW_PARLIAMENT
+  """Tractors recorded in the southern plains of Götaland."""
+  SOUTHERN_PLAINS_TRACTORS
+  """Combine harvesters recorded in the southern plains of Götaland."""
+  SOUTHERN_PLAINS_HARVESTERS
+  """Value of crop production including horticulture at basic prices."""
+  CROP_OUTPUT_VALUE
+  """Value of animals and animal products at basic prices."""
+  ANIMAL_OUTPUT_VALUE
+  """Percentage of enterprises with at least ten employees that bought access to big data."""
+  BIG_DATA_BUYERS
+  """Percentage of enterprises with at least ten employees that sold access to their own big data."""
+  BIG_DATA_SELLERS
+  """December interest rate on outstanding household loans for all fixation periods."""
+  HOUSEHOLD_DECEMBER_RATE
+  """December interest rate on outstanding loans to non-financial companies."""
+  COMPANY_DECEMBER_RATE
+  """Service exports in the first quarter of the year."""
+  FIRST_QUARTER_SERVICE_EXPORTS
+  """Service imports in the first quarter of the year."""
+  FIRST_QUARTER_SERVICE_IMPORTS
+  """Published trade balance for services during the first quarter."""
+  FIRST_QUARTER_SERVICE_BALANCE
+  """Underemployed people aged 15–74 in thousands."""
+  UNDEREMPLOYED_PEOPLE_TOTAL
+  """Potential additional hours per week among underemployed people aged 15–74 in millions."""
+  UNDEREMPLOYED_WEEKLY_HOURS
+  """Overtime with compensation in the main job in thousands of hours."""
+  COMPENSATED_HOURS
+  """Overtime without compensation in the main job in thousands of hours."""
+  UNCOMPENSATED_HOURS
+  """Business recruitment rate in the first quarter."""
+  FIRST_QUARTER_RECRUITMENT
+  """Business vacancy rate in the first quarter."""
+  FIRST_QUARTER_VACANCIES
+  """Medical degrees or equivalent awarded in the academic year ending in the selected year."""
+  MEDICAL_DEGREES
+  """Civilingenjör degrees or equivalent by academic end year."""
+  ENGINEERING_DEGREES
+  """Graduates registered in Sweden in the follow-up year."""
+  SURVEYED_GRADUATE_POPULATION
+  """Share in employment one year after completion."""
+  EMPLOYED_GRADUATE_SHARE
+  """Margin of error for the employment share in percentage points."""
+  EMPLOYED_GRADUATE_MARGIN
+  """Share of employed respondents reporting permanent employment."""
+  PERMANENT_WORK_SHARE
+  """Share of employed respondents reporting temporary employment."""
+  TEMPORARY_WORK_SHARE
   """Distinct committee directive pages published during the year."""
   PUBLISHED_INQUIRY_DIRECTIVES
   """Published titles beginning with the Swedish term for supplementary directives. Included in the document total."""
@@ -13345,6 +13551,14 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Quarterly expenditure at current and constant 2025 prices and volume change from the previous quarter."""
+  adjustedExpenditure: AdjustedExpenditureChoices
+  """GDP from production at constant 2025 prices in millions of kronor. Annual and quarterly changes use different adjustments."""
+  adjustedValueAdded: AdjustedValueAddedChoices
+  """Calendar and seasonally adjusted hours in units of ten thousand. Compare annual or quarterly volume changes separately."""
+  adjustedWorkingHours: AdjustedWorkingHoursChoices
+  """Quarterly service price index with changes from the preceding quarter and the same quarter a year earlier."""
+  servicePriceChange: ServicePriceChangeChoices
   """Monthly consumer prices rebased from 1980 to 2020 equal to 100."""
   rebasedConsumerPrices: RebasedConsumerPricesChoices
   """Published consumer price and shadow indices, changes and year-to-month links through 2025. The main index uses 1980 equal to 100."""
@@ -13770,6 +13984,8 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Monthly rates for businesses and households. Includes monetary financial institutions, housing credit institutions and alternative investment funds. Select outstanding or new and renegotiated loans."""
+  lendingRateByTerm: LendingRateByTermChoices
   """Monthly outstanding amounts by lender, counterpart sector and collateral in millions of kronor."""
   outstandingCreditAgreements: OutstandingCreditAgreementsChoices
   """Quarterly claims of Swedish-owned monetary institutions by position, country group and counterparty sector."""
@@ -15830,6 +16046,46 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Selected conditions across all occupations, with confidence margins. Respondents can report several conditions."""
+  employmentConditionsSurvey: EmploymentConditionsSurveyChoices
+  """Employed people aged 16–74 reporting threats or violence at work. Shares and estimated counts in thousands with margins. Reporting groups overlap."""
+  workplaceThreats: WorkplaceThreatsChoices
+  """People employed and their distribution across groups in education, health and care by sector."""
+  serviceWorkersByAge: ServiceWorkersByAgeChoices
+  """People employed and their distribution across groups in education, health and care by sector."""
+  serviceWorkersByEducation: ServiceWorkersByEducationChoices
+  """Mean recruitment time in months by industry with uncertainty margins."""
+  timeToHire: TimeToHireChoices
+  """Quarterly rates for the business sector with survey margins."""
+  hiringRatesByIndustry: HiringRatesByIndustryChoices
+  """Quarterly rates for the business sector with survey margins."""
+  hiringRatesBySize: HiringRatesBySizeChoices
+  """Shares of newly hired and departing employees among permanent employees by industry with margins."""
+  permanentJobTurnover: PermanentJobTurnoverChoices
+  """Jobs started, resumed and interrupted in the business sector, with annual percentage changes."""
+  monthlyJobChanges: MonthlyJobChangesChoices
+  """Full-week absence is included in any absence. People and absent hours in thousands with margins. Compare the same period across years."""
+  absenceDuration: AbsenceDurationChoices
+  """Employed students in thousands with actual work hours and study hours per week. Compare the same period across years."""
+  employedStudentsHours: EmployedStudentsHoursChoices
+  """Employees and overtime hours in the main job during the reference week. Counts are in thousands. Compare the same period across years."""
+  overtimeCompensation: OvertimeCompensationChoices
+  """Mean actual hours, absence and overtime per week in the main job, full-time share and margins. Monthly figures combine ages 15–74. Compare the same period across years."""
+  hoursByBirthplace: HoursByBirthplaceChoices
+  """Employees in thousands and absence in thousands of hours in the reference week. Includes all employees as a denominator. Compare the same period across years."""
+  mainJobAbsences: MainJobAbsencesChoices
+  """Actual weekly hours worked in millions by employment relationship, including annual differences and margins."""
+  industryWeeklyHours: IndustryWeeklyHoursChoices
+  """Actual hours worked per week in millions by employment relationship and sex, ages 15–74. Compare the same period across years."""
+  hoursByJobSector: HoursByJobSectorChoices
+  """Unused labour in thousands of people or millions of hours with margins. Monthly figures cover ages 15–74 together. Quarterly figures also combine all ages. Compare the same period across years."""
+  potentialHoursByOrigin: PotentialHoursByOriginChoices
+  """Unused labour in thousands of people or millions of hours with margins. Monthly figures cover ages 15–74 together. Compare the same period across years."""
+  potentialHoursByAge: PotentialHoursByAgeChoices
+  """Quarterly wage bills, employer contributions and preliminary tax from employer returns. Values in millions of kronor and annual percentage changes. Select one industry classification."""
+  payrollReturns: PayrollReturnsChoices
+  """Preliminary and final monthly wage indices for manual workers in the private sector. January 2008 equals 100."""
+  manualWageIndex: ManualWageIndexChoices
   """Entrepreneurs by legal form and sex. A change of data source and method separates the editions in 2019."""
   enterpriseOwners: EnterpriseOwnersChoices
   """Monthly starts, resumptions and interruptions of jobs by employer sector and industry, with annual changes."""
@@ -16444,6 +16700,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """New and renewed personalised plate rights issued during the year."""
+  plateRights: PlateRightsChoices
+  """Annual published total for passenger cars, light trucks and light buses. Some totals differ from the sum of quarters."""
+  certifiedScrapping: CertifiedScrappingChoices
   """Charging points by maximum scheduled tax in kronor. Points with the same rate at several times count once."""
   peakChargeDistribution: PeakChargeDistributionChoices
   """Taxable days by month in the published 2026 Stockholm calendar. The total counts each date once."""
@@ -17019,6 +17279,14 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Production at basic prices, intermediate costs and farm income through 2007 in millions of kronor. Components and subtotals overlap."""
+  historicalFarmAccounts: HistoricalFarmAccountsChoices
+  """Tonnes of ammonia from animal manure by production area, animal, manure type and emission process."""
+  manureAmmonia: ManureAmmoniaChoices
+  """Machines and installations in eight agricultural production areas. Use farmEquipment for national figures."""
+  farmMachineryByArea: FarmMachineryByAreaChoices
+  """Thousand tonnes of product or its calcium oxide equivalent. The two bases describe the same sales."""
+  farmLimeSales: FarmLimeSalesChoices
   """National arable area by crop in hectares from 1981 to 2007. Crop groups overlap their components."""
   historicalCropland: HistoricalCroplandChoices
   """Harvests are tonnes for vegetables and thousands of units for ornamentals. Area and holding counts are separate statistics."""
@@ -18416,6 +18684,10 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Mean and median rents per square metre with margins. Select annual rent or new monthly rent. District boundaries change."""
+  districtRents: Measure!
+  """National property price index and published annual percentage change."""
+  annualPropertyIndex: Measure!
   """Median disposable income and spending capacity per consumption unit with population estimates and margins."""
   resourcesByFlatSize: Measure!
   """Median disposable income and spending capacity per consumption unit with population estimates and margins."""
@@ -19102,6 +19374,10 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Mean and median rents per square metre with margins. Select annual rent or new monthly rent. District boundaries change."""
+  districtRents: DistrictRentsChoices
+  """National property price index and published annual percentage change."""
+  annualPropertyIndex: AnnualPropertyIndexChoices
   """Median disposable income and spending capacity per consumption unit with population estimates and margins."""
   resourcesByFlatSize: ResourcesByFlatSizeChoices
   """Median disposable income and spending capacity per consumption unit with population estimates and margins."""
@@ -19865,6 +20141,16 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Enterprises with ten or more employees buying or selling access to big data in 2019."""
+  dataTransactions(year: Int!): DataTransactionFacts
+  """Percentage of enterprises with at least ten employees that sold access to their own big data."""
+  bigDataSellers: StatisticalSeries!
+  """Percentage of enterprises with at least ten employees that bought access to big data."""
+  bigDataBuyers: StatisticalSeries!
+  """Share of enterprises accepting online or offline payments and corresponding margins. Methods can overlap."""
+  webPaymentOptions: Measure!
+  """Share of enterprises buying access to big data or selling access to their own data in 2019, with margins."""
+  dataTrading: Measure!
   """Online turnover through web sales or electronic data interchange across surveyed industries."""
   onlineTurnoverShare(year: Int!): OnlineTurnoverShareFacts
   """Published margin for the e-commerce share in percentage points."""
@@ -20130,6 +20416,10 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Percentage of enterprises with at least ten employees that sold access to their own big data."""
+  bigDataSellers: Reading!
+  """Percentage of enterprises with at least ten employees that bought access to big data."""
+  bigDataBuyers: Reading!
   """Published margin for the e-commerce share in percentage points."""
   electronicTurnoverMargin: Reading!
   """Percentage of turnover from web sales and electronic data interchange."""
@@ -20193,6 +20483,10 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Share of enterprises accepting online or offline payments and corresponding margins. Methods can overlap."""
+  webPaymentOptions: WebPaymentOptionsChoices
+  """Share of enterprises buying access to big data or selling access to their own data in 2019, with margins."""
+  dataTrading: DataTradingChoices
   """Enterprise survey by type of electronic sale and geographical market. Estimates in percent and margins in percentage points. Zero indicates a positive value below 0.5. Groups overlap."""
   onlineSalesByMarket: OnlineSalesByMarketChoices
   """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
@@ -21046,6 +21340,14 @@ input SwedishIncomeSupportSelection {
 }
 
 type SwedishDebtEnforcement {
+  """Vehicle tax debt assigned to named municipalities. Excludes cases with unknown municipality."""
+  vehicleTaxDebt(year: Int!): VehicleTaxDebtFacts
+  """Vehicle tax debt in kronor with a known municipality."""
+  vehicleTaxAmount: StatisticalSeries!
+  """Vehicle tax cases with a known municipality. A person may have multiple cases."""
+  vehicleTaxCases: StatisticalSeries!
+  """Cases and amounts in kronor assigned to named municipalities. Excludes unlocated cases and published subtotals. Several cases can concern one debtor."""
+  vehicleLiabilities: Measure!
   """Standard monthly living allowances used in attachment of earnings through 2022."""
   attachmentAllowances(year: Int!): AttachmentAllowanceFacts
   """Debt restructuring grants by sex in the decision year. Earlier records with unspecified sex are available separately."""
@@ -21091,6 +21393,10 @@ type SwedishDebtEnforcement {
 }
 
 type SwedishDebtEnforcementYear {
+  """Vehicle tax debt in kronor with a known municipality."""
+  vehicleTaxAmount: Reading!
+  """Vehicle tax cases with a known municipality. A person may have multiple cases."""
+  vehicleTaxCases: Reading!
   """Combined standard monthly amount in kronor for a couple."""
   coupleMonthlyAllowance: Reading!
   """Standard monthly amount in kronor for a single adult."""
@@ -21112,6 +21418,8 @@ type SwedishDebtEnforcementYear {
 }
 
 input SwedishDebtEnforcementSelection {
+  """Cases and amounts in kronor assigned to named municipalities. Excludes unlocated cases and published subtotals. Several cases can concern one debtor."""
+  vehicleLiabilities: VehicleLiabilitiesChoices
   """Standard amounts in kronor used when attaching earnings. Each payment period has its own published amount."""
   protectedLivingAmounts: ProtectedLivingAmountsChoices
   """Decisions by outcome and sex. Earlier years can have unspecified sex. Counts cannot be divided by same-year applications to infer approval rates."""
@@ -21131,6 +21439,14 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Seat distribution by sex directly after a parliamentary election."""
+  parliamentComposition(year: Int!): ParliamentCompositionFacts
+  """Percentage of parliamentary seats held by men after the election."""
+  menInNewParliament: StatisticalSeries!
+  """Percentage of parliamentary seats held by women after the election."""
+  womenInNewParliament: StatisticalSeries!
+  """Percentage of seats held by women and men immediately after each parliamentary election."""
+  parliamentAfterElection: Measure!
   """Historical parliamentary election survey of Swedish citizens aged 18–24 registered in Sweden."""
   parliamentarySurvey(year: Int!): ParliamentarySurveyFacts
   """Number of observations in the sample for ages 18–24."""
@@ -21400,6 +21716,10 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Percentage of parliamentary seats held by men after the election."""
+  menInNewParliament: Reading!
+  """Percentage of parliamentary seats held by women after the election."""
+  womenInNewParliament: Reading!
   """Number of observations in the sample for ages 18–24."""
   surveyYoungVoterSample: Reading!
   """Margin of error for estimated turnout in percentage points."""
@@ -21481,6 +21801,8 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Percentage of seats held by women and men immediately after each parliamentary election."""
+  parliamentAfterElection: ParliamentAfterElectionChoices
   """Turnout and eligible voter estimates, margins and sample size in municipal election surveys."""
   municipalTurnoutByIncome: MunicipalTurnoutByIncomeChoices
   """Turnout and eligible voter estimates, margins and sample size in municipal election surveys."""
@@ -21636,6 +21958,16 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Trade in services during the first quarter in millions of kronor."""
+  firstQuarterServices(year: Int!): FirstQuarterServiceFacts
+  """Published trade balance for services during the first quarter."""
+  firstQuarterServiceBalance: StatisticalSeries!
+  """Service imports in the first quarter of the year."""
+  firstQuarterServiceImports: StatisticalSeries!
+  """Service exports in the first quarter of the year."""
+  firstQuarterServiceExports: StatisticalSeries!
+  """Exports, imports and net trade in millions of kronor. Changes compare the same quarter a year earlier where published."""
+  quarterlyServiceFlows: Measure!
   """Fourth-quarter goods volume indices across products, with 2015 equal to 100."""
   tradeVolume(year: Int!): TradeVolumeFacts
   """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
@@ -21791,6 +22123,12 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Published trade balance for services during the first quarter."""
+  firstQuarterServiceBalance: Reading!
+  """Service imports in the first quarter of the year."""
+  firstQuarterServiceImports: Reading!
+  """Service exports in the first quarter of the year."""
+  firstQuarterServiceExports: Reading!
   """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
   fourthQuarterExportVolume: Reading!
   """Volume index of goods imports in the fourth quarter, with 2015 equal to 100."""
@@ -21852,6 +22190,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Exports, imports and net trade in millions of kronor. Changes compare the same quarter a year earlier where published."""
+  quarterlyServiceFlows: QuarterlyServiceFlowsChoices
   """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
   quarterlyTradeVolume: QuarterlyTradeVolumeChoices
   """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
@@ -25460,6 +25800,10 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Enterprises, staffing and turnover by industry. Select one industry classification. The 2025 release measures staffing in full-time equivalents."""
+  preliminaryBusinessFigures: Measure!
+  """Activity counts and economic values in millions of kronor, with percentages of the business sector. Includes education, health and care."""
+  serviceBusinessAccounts: Measure!
   """December orders and turnover in mining, quarrying and manufacturing at constant prices. Both indices use 2021 equal to 100 without calendar adjustment."""
   industrialOrderBook(year: Int!): IndustrialOrderBookFacts
   """Turnover at constant prices across domestic and export markets."""
@@ -25788,6 +26132,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Enterprises, staffing and turnover by industry. Select one industry classification. The 2025 release measures staffing in full-time equivalents."""
+  preliminaryBusinessFigures: PreliminaryBusinessFiguresChoices
+  """Activity counts and economic values in millions of kronor, with percentages of the business sector. Includes education, health and care."""
+  serviceBusinessAccounts: ServiceBusinessAccountsChoices
   """Enterprise counts, turnover, production, value added, costs and investment by maritime industry."""
   maritimeEnterpriseAccounts: MaritimeEnterpriseAccountsChoices
   """Monthly chain indices of production value at current and constant prices with 2021 equal to 100."""
@@ -33496,6 +33844,14 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Selected professional degrees by academic end year across sexes."""
+  professionalDegrees(year: Int!): ProfessionalDegreeFacts
+  """Civilingenjör degrees or equivalent by academic end year."""
+  engineeringDegrees: StatisticalSeries!
+  """Medical degrees or equivalent awarded in the academic year ending in the selected year."""
+  medicalDegrees: StatisticalSeries!
+  """Degrees awarded by profession and sex. Year denotes the end of the academic year."""
+  professionalQualifications: Measure!
   """University degrees by type and sex in the academic year ending in the selected year. One graduate can receive several degrees."""
   degreesAwarded: Measure!
   """Full-time equivalents and margins by sex and research field."""
@@ -33571,6 +33927,10 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Civilingenjör degrees or equivalent by academic end year."""
+  engineeringDegrees: Reading!
+  """Medical degrees or equivalent awarded in the academic year ending in the selected year."""
+  medicalDegrees: Reading!
   """Men with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
   menWorkingAfterMedicalDoctorate: Reading!
   """Women with a research degree in medicine from 1999/00–2000/01 reporting work in April 2003."""
@@ -33594,6 +33954,8 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Degrees awarded by profession and sex. Year denotes the end of the academic year."""
+  professionalQualifications: ProfessionalQualificationsChoices
   """University degrees by type and sex in the academic year ending in the selected year. One graduate can receive several degrees."""
   degreesAwarded: DegreesAwardedChoices
   """Full-time equivalents and margins by sex and research field."""
@@ -33641,6 +34003,26 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Follow-up of higher vocational graduates registered in Sweden one year after programme completion."""
+  graduateSurvey(year: Int!): GraduateSurveyFacts
+  """Margin of error for the employment share in percentage points."""
+  employedGraduateMargin: StatisticalSeries!
+  """Share in employment one year after completion."""
+  employedGraduateShare: StatisticalSeries!
+  """Graduates registered in Sweden in the follow-up year."""
+  surveyedGraduatePopulation: StatisticalSeries!
+  """Graduates registered in Sweden in the follow-up year, one year after programme completion. Employment, job match, placement and satisfaction estimates include margins."""
+  graduateFollowUp: Measure!
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five. Income bands in thousands of kronor."""
+  graduateIncomeBands: Measure!
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five."""
+  graduateJobStatus: Measure!
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five."""
+  graduateActivities: Measure!
+  """Starts, students, completions and completion rates in programmes with supervision only. Small counts are rounded."""
+  supervisedByBackground: Measure!
+  """Starts, students, completions and completion rates in programmes with supervision only. Small counts are rounded."""
+  supervisedByPace: Measure!
   """Participants in Swedish for immigrants resident for up to fourteen years by sex and background."""
   languageStudyAfterArrival: Measure!
   """Learners attending and passing Swedish for immigrants courses C and D by sex and background. Course categories overlap."""
@@ -33946,6 +34328,12 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Margin of error for the employment share in percentage points."""
+  employedGraduateMargin: Reading!
+  """Share in employment one year after completion."""
+  employedGraduateShare: Reading!
+  """Graduates registered in Sweden in the follow-up year."""
+  surveyedGraduatePopulation: Reading!
   """Share mainly working in the year after graduation."""
   workingAfterTraining: Reading!
   """Share mainly working in the six months before the programme."""
@@ -34029,6 +34417,18 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Graduates registered in Sweden in the follow-up year, one year after programme completion. Employment, job match, placement and satisfaction estimates include margins."""
+  graduateFollowUp: GraduateFollowUpChoices
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five. Income bands in thousands of kronor."""
+  graduateIncomeBands: GraduateIncomeBandsChoices
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five."""
+  graduateJobStatus: GraduateJobStatusChoices
+  """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five."""
+  graduateActivities: GraduateActivitiesChoices
+  """Starts, students, completions and completion rates in programmes with supervision only. Small counts are rounded."""
+  supervisedByBackground: SupervisedByBackgroundChoices
+  """Starts, students, completions and completion rates in programmes with supervision only. Small counts are rounded."""
+  supervisedByPace: SupervisedByPaceChoices
   """Participants in Swedish for immigrants resident for up to fourteen years by sex and background."""
   languageStudyAfterArrival: LanguageStudyAfterArrivalChoices
   """Learners attending and passing Swedish for immigrants courses C and D by sex and background. Course categories overlap."""
@@ -34689,6 +35089,68 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Share of the May survey net sample aged 18–34 stating a party preference through 2010."""
+  preferenceParticipation(year: Int!): PreferenceParticipationFacts
+  """Percentage of men aged 18–34 in the May net sample stating a preference."""
+  youngMenWithPreference: StatisticalSeries!
+  """Percentage of women aged 18–34 in the May net sample stating a preference."""
+  youngWomenWithPreference: StatisticalSeries!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByEducation: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByHousing: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByUnion: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByJobSector: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByWorkStatus: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseBySocialClass: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByCombinedIncome: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByIncomeRank: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByOwnIncome: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByChildren: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByCivilStatus: Measure!
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseBySexAndAge: Measure!
+  """Preference shares and margins for employed people by occupation and survey month."""
+  employedPreferences: Measure!
+  """Electorate survey by occupational group, including an electorate total. Shares and margins by survey month."""
+  electorateByOccupation: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByEducation: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByHousing: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByUnion: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByJobSector: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByWorkStatus: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceBySocialClass: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByCombinedIncome: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByIncomeRank: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByOwnIncome: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByChildren: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByCivilStatus: Measure!
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceBySexAndAge: Measure!
+  """Preferences and margins through 2010. First-time voters aged 18–22 form a separate group."""
+  firstTimePreferences: Measure!
+  """Share among voters stating a party preference and margin through 2010. Compare the same survey month."""
+  historicalPartyPreference: Measure!
   """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
   europeanViewsByBackground: Measure!
   """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
@@ -35012,6 +35474,10 @@ type SwedishPublicOpinion {
 }
 
 type SwedishPublicOpinionYear {
+  """Percentage of men aged 18–34 in the May net sample stating a preference."""
+  youngMenWithPreference: Reading!
+  """Percentage of women aged 18–34 in the May net sample stating a preference."""
+  youngWomenWithPreference: Reading!
   """High ratings for digital books and periodicals in percent."""
   digitalCollectionRating: Reading!
   """High ratings for library books and periodicals in percent."""
@@ -35085,6 +35551,62 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByEducation: PreferenceResponseByEducationChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByHousing: PreferenceResponseByHousingChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByUnion: PreferenceResponseByUnionChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByJobSector: PreferenceResponseByJobSectorChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByWorkStatus: PreferenceResponseByWorkStatusChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseBySocialClass: PreferenceResponseBySocialClassChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByCombinedIncome: PreferenceResponseByCombinedIncomeChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByIncomeRank: PreferenceResponseByIncomeRankChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted. Income reference years vary by survey."""
+  preferenceResponseByOwnIncome: PreferenceResponseByOwnIncomeChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByChildren: PreferenceResponseByChildrenChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseByCivilStatus: PreferenceResponseByCivilStatusChoices
+  """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
+  preferenceResponseBySexAndAge: PreferenceResponseBySexAndAgeChoices
+  """Preference shares and margins for employed people by occupation and survey month."""
+  employedPreferences: EmployedPreferencesChoices
+  """Electorate survey by occupational group, including an electorate total. Shares and margins by survey month."""
+  electorateByOccupation: ElectorateByOccupationChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByEducation: EarlierPreferenceByEducationChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByHousing: EarlierPreferenceByHousingChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByUnion: EarlierPreferenceByUnionChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByJobSector: EarlierPreferenceByJobSectorChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByWorkStatus: EarlierPreferenceByWorkStatusChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceBySocialClass: EarlierPreferenceBySocialClassChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByCombinedIncome: EarlierPreferenceByCombinedIncomeChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByIncomeRank: EarlierPreferenceByIncomeRankChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010. Income reference years vary by survey."""
+  earlierPreferenceByOwnIncome: EarlierPreferenceByOwnIncomeChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByChildren: EarlierPreferenceByChildrenChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceByCivilStatus: EarlierPreferenceByCivilStatusChoices
+  """Shares and margins among voters stating a preference. Survey months through 2010."""
+  earlierPreferenceBySexAndAge: EarlierPreferenceBySexAndAgeChoices
+  """Preferences and margins through 2010. First-time voters aged 18–22 form a separate group."""
+  firstTimePreferences: FirstTimePreferencesChoices
+  """Share among voters stating a party preference and margin through 2010. Compare the same survey month."""
+  historicalPartyPreference: HistoricalPartyPreferenceChoices
   """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
   europeanViewsByBackground: EuropeanViewsByBackgroundChoices
   """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
@@ -70260,4 +70782,693 @@ type SocialFundBudgetFacts {
   outflows: AnnualFact!
   """Reported budget result for social security funds in December."""
   balance: AnnualFact!
+}
+
+"""Choose exact labels from certifiedScrapping.classifications. Omit a choice to browse."""
+input CertifiedScrappingChoices {
+  record: String
+}
+
+"""Choose exact labels from plateRights.classifications. Omit a choice to browse."""
+input PlateRightsChoices {
+  record: String
+}
+
+"""Choose exact labels from vehicleLiabilities.classifications. Omit a choice to browse."""
+input VehicleLiabilitiesChoices {
+  charge: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalPartyPreference.classifications. Omit a choice to browse."""
+input HistoricalPartyPreferenceChoices {
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from firstTimePreferences.classifications. Omit a choice to browse."""
+input FirstTimePreferencesChoices {
+  age: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceBySexAndAge.classifications. Omit a choice to browse."""
+input EarlierPreferenceBySexAndAgeChoices {
+  sex: String
+  age: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByCivilStatus.classifications. Omit a choice to browse."""
+input EarlierPreferenceByCivilStatusChoices {
+  maritalStatus: String
+  age: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByChildren.classifications. Omit a choice to browse."""
+input EarlierPreferenceByChildrenChoices {
+  children: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByOwnIncome.classifications. Omit a choice to browse."""
+input EarlierPreferenceByOwnIncomeChoices {
+  income: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByIncomeRank.classifications. Omit a choice to browse."""
+input EarlierPreferenceByIncomeRankChoices {
+  income: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByCombinedIncome.classifications. Omit a choice to browse."""
+input EarlierPreferenceByCombinedIncomeChoices {
+  income: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceBySocialClass.classifications. Omit a choice to browse."""
+input EarlierPreferenceBySocialClassChoices {
+  group: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByWorkStatus.classifications. Omit a choice to browse."""
+input EarlierPreferenceByWorkStatusChoices {
+  activity: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByJobSector.classifications. Omit a choice to browse."""
+input EarlierPreferenceByJobSectorChoices {
+  sector: String
+  sex: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByUnion.classifications. Omit a choice to browse."""
+input EarlierPreferenceByUnionChoices {
+  union: String
+  sex: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByHousing.classifications. Omit a choice to browse."""
+input EarlierPreferenceByHousingChoices {
+  housing: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlierPreferenceByEducation.classifications. Omit a choice to browse."""
+input EarlierPreferenceByEducationChoices {
+  education: String
+  sex: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from electorateByOccupation.classifications. Omit a choice to browse."""
+input ElectorateByOccupationChoices {
+  sex: String
+  occupation: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from employedPreferences.classifications. Omit a choice to browse."""
+input EmployedPreferencesChoices {
+  occupation: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseBySexAndAge.classifications. Omit a choice to browse."""
+input PreferenceResponseBySexAndAgeChoices {
+  sex: String
+  age: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByCivilStatus.classifications. Omit a choice to browse."""
+input PreferenceResponseByCivilStatusChoices {
+  maritalStatus: String
+  age: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByChildren.classifications. Omit a choice to browse."""
+input PreferenceResponseByChildrenChoices {
+  children: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByOwnIncome.classifications. Omit a choice to browse."""
+input PreferenceResponseByOwnIncomeChoices {
+  income: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByIncomeRank.classifications. Omit a choice to browse."""
+input PreferenceResponseByIncomeRankChoices {
+  income: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByCombinedIncome.classifications. Omit a choice to browse."""
+input PreferenceResponseByCombinedIncomeChoices {
+  income: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseBySocialClass.classifications. Omit a choice to browse."""
+input PreferenceResponseBySocialClassChoices {
+  group: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByWorkStatus.classifications. Omit a choice to browse."""
+input PreferenceResponseByWorkStatusChoices {
+  activity: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByJobSector.classifications. Omit a choice to browse."""
+input PreferenceResponseByJobSectorChoices {
+  sector: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByUnion.classifications. Omit a choice to browse."""
+input PreferenceResponseByUnionChoices {
+  union: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByHousing.classifications. Omit a choice to browse."""
+input PreferenceResponseByHousingChoices {
+  housing: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from preferenceResponseByEducation.classifications. Omit a choice to browse."""
+input PreferenceResponseByEducationChoices {
+  education: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from parliamentAfterElection.classifications. Omit a choice to browse."""
+input ParliamentAfterElectionChoices {
+  sex: String
+}
+
+"""Choose exact labels from farmLimeSales.classifications. Omit a choice to browse."""
+input FarmLimeSalesChoices {
+  product: String
+  basis: String
+}
+
+"""Choose exact labels from farmMachineryByArea.classifications. Omit a choice to browse."""
+input FarmMachineryByAreaChoices {
+  area: String
+  equipment: String
+}
+
+"""Choose exact labels from manureAmmonia.classifications. Omit a choice to browse."""
+input ManureAmmoniaChoices {
+  area: String
+  animal: String
+  manure: String
+  process: String
+}
+
+"""Choose exact labels from historicalFarmAccounts.classifications. Omit a choice to browse."""
+input HistoricalFarmAccountsChoices {
+  item: String
+}
+
+"""Choose exact labels from dataTrading.classifications. Omit a choice to browse."""
+input DataTradingChoices {
+  activity: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from webPaymentOptions.classifications. Omit a choice to browse."""
+input WebPaymentOptionsChoices {
+  payment: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from lendingRateByTerm.classifications. Omit a choice to browse."""
+input LendingRateByTermChoices {
+  borrower: String
+  agreement: String
+  term: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyServiceFlows.classifications. Omit a choice to browse."""
+input QuarterlyServiceFlowsChoices {
+  flow: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from annualPropertyIndex.classifications. Omit a choice to browse."""
+input AnnualPropertyIndexChoices {
+  statistic: String
+}
+
+"""Choose exact labels from districtRents.classifications. Omit a choice to browse."""
+input DistrictRentsChoices {
+  district: String
+  basis: String
+  statistic: String
+}
+
+"""Choose exact labels from servicePriceChange.classifications. Omit a choice to browse."""
+input ServicePriceChangeChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedWorkingHours.classifications. Omit a choice to browse."""
+input AdjustedWorkingHoursChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedValueAdded.classifications. Omit a choice to browse."""
+input AdjustedValueAddedChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedExpenditure.classifications. Omit a choice to browse."""
+input AdjustedExpenditureChoices {
+  use: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from manualWageIndex.classifications. Omit a choice to browse."""
+input ManualWageIndexChoices {
+  industry: String
+  estimate: String
+  month: String
+}
+
+"""Choose exact labels from payrollReturns.classifications. Omit a choice to browse."""
+input PayrollReturnsChoices {
+  detail: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from potentialHoursByAge.classifications. Omit a choice to browse."""
+input PotentialHoursByAgeChoices {
+  status: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from potentialHoursByOrigin.classifications. Omit a choice to browse."""
+input PotentialHoursByOriginChoices {
+  status: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from hoursByJobSector.classifications. Omit a choice to browse."""
+input HoursByJobSectorChoices {
+  relationship: String
+  sector: String
+  sex: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from industryWeeklyHours.classifications. Omit a choice to browse."""
+input IndustryWeeklyHoursChoices {
+  relationship: String
+  industry: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from mainJobAbsences.classifications. Omit a choice to browse."""
+input MainJobAbsencesChoices {
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from hoursByBirthplace.classifications. Omit a choice to browse."""
+input HoursByBirthplaceChoices {
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from overtimeCompensation.classifications. Omit a choice to browse."""
+input OvertimeCompensationChoices {
+  compensation: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from employedStudentsHours.classifications. Omit a choice to browse."""
+input EmployedStudentsHoursChoices {
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from absenceDuration.classifications. Omit a choice to browse."""
+input AbsenceDurationChoices {
+  cause: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from monthlyJobChanges.classifications. Omit a choice to browse."""
+input MonthlyJobChangesChoices {
+  size: String
+  industry: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from permanentJobTurnover.classifications. Omit a choice to browse."""
+input PermanentJobTurnoverChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from hiringRatesBySize.classifications. Omit a choice to browse."""
+input HiringRatesBySizeChoices {
+  size: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from hiringRatesByIndustry.classifications. Omit a choice to browse."""
+input HiringRatesByIndustryChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from timeToHire.classifications. Omit a choice to browse."""
+input TimeToHireChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from serviceWorkersByEducation.classifications. Omit a choice to browse."""
+input ServiceWorkersByEducationChoices {
+  education: String
+  industry: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from serviceWorkersByAge.classifications. Omit a choice to browse."""
+input ServiceWorkersByAgeChoices {
+  age: String
+  industry: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from workplaceThreats.classifications. Omit a choice to browse."""
+input WorkplaceThreatsChoices {
+  group: String
+  sex: String
+  age: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentConditionsSurvey.classifications. Omit a choice to browse."""
+input EmploymentConditionsSurveyChoices {
+  condition: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from supervisedByPace.classifications. Omit a choice to browse."""
+input SupervisedByPaceChoices {
+  sex: String
+  form: String
+  pace: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from supervisedByBackground.classifications. Omit a choice to browse."""
+input SupervisedByBackgroundChoices {
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from graduateActivities.classifications. Omit a choice to browse."""
+input GraduateActivitiesChoices {
+  activity: String
+  followUp: String
+  field: String
+  sex: String
+}
+
+"""Choose exact labels from graduateJobStatus.classifications. Omit a choice to browse."""
+input GraduateJobStatusChoices {
+  activity: String
+  employment: String
+  followUp: String
+  field: String
+  sex: String
+}
+
+"""Choose exact labels from graduateIncomeBands.classifications. Omit a choice to browse."""
+input GraduateIncomeBandsChoices {
+  activity: String
+  income: String
+  followUp: String
+  field: String
+  sex: String
+}
+
+"""Choose exact labels from graduateFollowUp.classifications. Omit a choice to browse."""
+input GraduateFollowUpChoices {
+  sex: String
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from professionalQualifications.classifications. Omit a choice to browse."""
+input ProfessionalQualificationsChoices {
+  degree: String
+  sex: String
+}
+
+"""Choose exact labels from serviceBusinessAccounts.classifications. Omit a choice to browse."""
+input ServiceBusinessAccountsChoices {
+  industry: String
+  form: String
+  statistic: String
+}
+
+"""Choose exact labels from preliminaryBusinessFigures.classifications. Omit a choice to browse."""
+input PreliminaryBusinessFiguresChoices {
+  classification: String
+  industry: String
+  statistic: String
+}
+
+type RegistrationEventFacts {
+  """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
+  scrapped: AnnualFact!
+  """New and renewed personalised plate rights issued in the year."""
+  plateRights: AnnualFact!
+}
+
+type VehicleTaxDebtFacts {
+  """Vehicle tax cases with a known municipality. A person may have multiple cases."""
+  cases: AnnualFact!
+  """Vehicle tax debt in kronor with a known municipality."""
+  amount: AnnualFact!
+}
+
+type PreferenceParticipationFacts {
+  """Percentage of women aged 18–34 in the May net sample stating a preference."""
+  women: AnnualFact!
+  """Percentage of men aged 18–34 in the May net sample stating a preference."""
+  men: AnnualFact!
+}
+
+type ParliamentCompositionFacts {
+  """Percentage of parliamentary seats held by women after the election."""
+  women: AnnualFact!
+  """Percentage of parliamentary seats held by men after the election."""
+  men: AnnualFact!
+}
+
+type SouthernPlainsEquipmentFacts {
+  """Tractors recorded in the southern plains of Götaland."""
+  tractors: AnnualFact!
+  """Combine harvesters recorded in the southern plains of Götaland."""
+  harvesters: AnnualFact!
+}
+
+type HistoricalFarmOutputFacts {
+  """Value of crop production including horticulture at basic prices."""
+  crops: AnnualFact!
+  """Value of animals and animal products at basic prices."""
+  livestock: AnnualFact!
+}
+
+type DataTransactionFacts {
+  """Percentage of enterprises with at least ten employees that bought access to big data."""
+  buyers: AnnualFact!
+  """Percentage of enterprises with at least ten employees that sold access to their own big data."""
+  sellers: AnnualFact!
+}
+
+type DecemberLoanRateFacts {
+  """December interest rate on outstanding household loans for all fixation periods."""
+  households: AnnualFact!
+  """December interest rate on outstanding loans to non-financial companies."""
+  companies: AnnualFact!
+}
+
+type FirstQuarterServiceFacts {
+  """Service exports in the first quarter of the year."""
+  exports: AnnualFact!
+  """Service imports in the first quarter of the year."""
+  imports: AnnualFact!
+  """Published trade balance for services during the first quarter."""
+  balance: AnnualFact!
+}
+
+type UnusedCapacityFacts {
+  """Underemployed people aged 15–74 in thousands."""
+  people: AnnualFact!
+  """Potential additional hours per week among underemployed people aged 15–74 in millions."""
+  hours: AnnualFact!
+}
+
+type OvertimeAtWorkFacts {
+  """Overtime with compensation in the main job in thousands of hours."""
+  compensated: AnnualFact!
+  """Overtime without compensation in the main job in thousands of hours."""
+  uncompensated: AnnualFact!
+}
+
+type FirstQuarterHiringFacts {
+  """Business recruitment rate in the first quarter."""
+  recruitment: AnnualFact!
+  """Business vacancy rate in the first quarter."""
+  vacancies: AnnualFact!
+}
+
+type ProfessionalDegreeFacts {
+  """Medical degrees or equivalent awarded in the academic year ending in the selected year."""
+  medicine: AnnualFact!
+  """Civilingenjör degrees or equivalent by academic end year."""
+  engineering: AnnualFact!
+}
+
+type GraduateSurveyFacts {
+  """Graduates registered in Sweden in the follow-up year."""
+  graduates: AnnualFact!
+  """Share in employment one year after completion."""
+  employed: AnnualFact!
+  """Margin of error for the employment share in percentage points."""
+  margin: AnnualFact!
+}
+
+type EmploymentConditionFacts {
+  """Share of employed respondents reporting permanent employment."""
+  permanent: AnnualFact!
+  """Share of employed respondents reporting temporary employment."""
+  temporary: AnnualFact!
 }

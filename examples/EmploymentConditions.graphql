@@ -1,0 +1,18 @@
+query EmploymentConditions {
+  discover(topic: "work", search: "arbetsmiljöundersökningen heltid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      employmentConditions(year: 2024) {
+        permanent { value unit source { publisher licence } }
+        temporary { value unit }
+      }
+    }
+    threats: findSeries(selection: {
+      work: { workplaceThreats: { group: "All by disability definition", sex: "All", age: "16–74", background: "Swedish and foreign background", statistic: "Share" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

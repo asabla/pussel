@@ -1,0 +1,13 @@
+query UnusedCapacity {
+  discover(topic: "work", search: "outnyttjat arbetskraftsutbud") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      unusedCapacity(year: 2025) {
+        people { value unit source { publisher licence } }
+        hours { value unit }
+      }
+    }
+  }
+}

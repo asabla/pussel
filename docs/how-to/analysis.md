@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How did trade in services change? | [Compare first-quarter balances](#compare-first-quarter-services-trade) |
+| How many vocational graduates found work? | [Interpret graduate employment](#interpret-graduate-employment) |
+| How do rates on new and outstanding loans compare? | [Compare loan agreements](#compare-household-loan-agreements) |
 | How precise is the turnout estimate for young voters? | [Check turnout among young voters](#check-turnout-among-young-voters) |
 | How did industrial orders compare with sales? | [Compare two indices](#compare-industrial-orders-and-turnover) |
 | How many debt restructuring applications were filed online? | [Compare filing channels](#compare-filing-channels) |
@@ -134,6 +137,22 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare first-quarter services trade
+
+Run [ServiceBalance](../../examples/ServiceBalance.graphql). Read the third column of `compare.rows`. Sweden’s first-quarter balance in services fell from −7,887 million kronor in 2024 to −15,798 million in 2025. The deficit widened by **7,911 million kronor**.
+
+Use the published balance for this comparison. In 2024 the rounded export and import figures give 299,138 − 307,024 = −7,886 million kronor. The publisher rounds the balance separately. To examine another quarter, browse `commerce.quarterlyServiceFlows` and select the same quarter for each year.
+
+## Interpret graduate employment
+
+Run [GraduateSurvey](../../examples/GraduateSurvey.graphql). The 2026 follow-up covers 23,362 graduates registered in Sweden who completed their higher vocational programmes the previous year. An estimated **81%** were employed, with a margin of **1 percentage point**. The graduate population includes people who did not respond.
+
+To follow a particular cohort, use `adultEducation.graduateActivities`. Select a field of study and a follow-up interval. A cohort year of 2019 with `followUp: "3 years"` refers to people who graduated in 2018/19 and their activity three years later.
+
+## Compare household loan agreements
+
+Run [LoanRates](../../examples/LoanRates.graphql). For December 2025 the household rate on outstanding loans was 3.1449%. The rate for new and renegotiated household loans was 4.5441%. Subtract the former from the latter to get **1.3992 percentage points**. Both figures include all fixation periods. To compare a particular term, use `finance.lendingRateByTerm` for both agreements with the same borrower, month and term.
 
 ## Check turnout among young voters
 

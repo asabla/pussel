@@ -1,0 +1,14 @@
+# 2025 refers to the academic year 2024/25.
+query ProfessionalDegrees {
+  discover(topic: "higherEducation", search: "utfärdade yrkesexamina") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      professionalDegrees(year: 2025) {
+        medicine { value unit source { publisher licence } }
+        engineering { value unit }
+      }
+    }
+  }
+}

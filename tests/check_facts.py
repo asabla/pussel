@@ -20,6 +20,21 @@ def run(query):
 
 
 cases = {
+    "transport.registrationEvents": "scrapped plateRights",
+    "debtEnforcement.vehicleTaxDebt": "cases amount",
+    "publicOpinion.preferenceParticipation": "women men",
+    "elections.parliamentComposition": "women men",
+    "agriculture.southernPlainsEquipment": "tractors harvesters",
+    "agriculture.historicalFarmOutput": "crops livestock",
+    "digital.dataTransactions": "buyers sellers",
+    "finance.decemberLoanRates": "households companies",
+    "commerce.firstQuarterServices": "exports imports balance",
+    "work.unusedCapacity": "people hours",
+    "work.overtimeAtWork": "compensated uncompensated",
+    "work.firstQuarterHiring": "recruitment vacancies",
+    "higherEducation.professionalDegrees": "medicine engineering",
+    "adultEducation.graduateSurvey": "graduates employed margin",
+    "work.employmentConditions": "permanent temporary",
     "publicAdministration.inquiryDocuments": "published supplementary",
     "transport.maritimeCredentials": "seafarers watercraft",
     "debtEnforcement.restructuringDecisions": "women men",

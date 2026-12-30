@@ -1,0 +1,13 @@
+query NewParliament {
+  discover(topic: "elections", search: "riksdagens sammansättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      parliamentComposition(year: 2022) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

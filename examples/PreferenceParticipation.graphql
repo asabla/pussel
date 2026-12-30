@@ -1,0 +1,14 @@
+# The denominator includes nonrespondents. Both groups are aged 18–34.
+query PreferenceParticipation {
+  discover(topic: "publicOpinion", search: "partisympatistatus kön ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      preferenceParticipation(year: 2010) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

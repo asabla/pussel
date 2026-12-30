@@ -1,0 +1,19 @@
+# The regional series has no reported tractor count for 2005.
+query FarmMachinery {
+  discover(topic: "agriculture", search: "maskiner produktionsområde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      southernPlainsEquipment(year: 1991) {
+        tractors { value unit source { publisher licence } }
+        harvesters { value unit }
+      }
+    }
+    later: findSeries(selection: {
+      agriculture: { farmMachineryByArea: { area: "Götalands södra slättbygder", equipment: "Tractors" } }
+    }) {
+      edges { node { fact(year: 2005) { value unit } } }
+    }
+  }
+}

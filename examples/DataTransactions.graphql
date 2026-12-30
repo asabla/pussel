@@ -1,0 +1,13 @@
+query DataTransactions {
+  discover(topic: "digital", search: "big data köpte") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    digital {
+      dataTransactions(year: 2019) {
+        buyers { value unit source { publisher licence } }
+        sellers { value unit }
+      }
+    }
+  }
+}

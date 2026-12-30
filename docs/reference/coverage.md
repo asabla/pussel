@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,171 | 1,539,884 | 11,029,899 |
+| SCB PxWeb v2 | 2,260 | 1,606,001 | 11,653,956 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
@@ -20,8 +20,8 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Försäkringskassan, social insurance | 62 | 9,993 | 148,810 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
-| Kronofogden, debt enforcement | 7 | 546 | 4,699 |
-| Transportstyrelsen, transport | 10 | 627 | 11,047 |
+| Kronofogden, debt enforcement | 8 | 556 | 4,829 |
+| Transportstyrelsen, transport | 12 | 629 | 11,082 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,566 | 478,129 | 2,135,554 |
@@ -101,9 +101,24 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,411** | **2,265,795** | **15,859,281** |
+| **Total** | **9,503** | **2,331,924** | **16,483,503** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,411 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,260 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,503 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,352 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Labour, credit, trade and public opinion
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Sveriges riksbank, Jordbruksverket, Naturvårdsverket and Arbetsmiljöverket | 89 | 66,117 | 624,057 | 1950–2026 | CC0 1.0 |
+| Kronofogden | 1 | 10 | 130 | 2010–2025 | CC0 1.0 |
+| Transportstyrelsen | 2 | 2 | 35 | 2000–2025 | CC0 1.0 |
+| **Total** | **92** | **66,129** | **624,222** | | |
+
+**Survey periods.** The higher vocational graduate survey includes the 2026 follow-up. The other tables in this group use years through 2025. Party preference and response by group through 2010 have different denominators. Preference shares describe people stating a preference. Response shares include nonrespondents in the net sample. The later occupation surveys distinguish the electorate from people in employment.
+
+**Comparisons.** Labour force data include annual averages, individual quarters and calendar months. Select one period when comparing years. The historical machinery data cover eight agricultural production areas. Later national observations can exist even when regional counts are missing. Enterprise figures for 2024 and 2025 use different industry classifications and staffing measures.
+
+**Vehicle records.** The [vehicle debt workbook](https://kronofogden.entryscape.net/store/2/resource/58) includes subtotals and entries with no municipality. Pussel sums the individual charge types for named municipalities only. A case count can include several cases against one debtor. The [scrappage series](https://www.transportstyrelsen.se/sv/om-oss/statistik-och-analys/statistik-inom-vagtrafik/skrotningsstatistik/) uses the publisher’s complete annual totals, which sometimes differ from quarterly sums. [Personalised plate rights](https://www.transportstyrelsen.se/sv/om-oss/statistik-och-analys/statistik-inom-vagtrafik/skyltstatistik/personliga-skyltar/) include renewals.
 
 ## Elections, education, work and public registers
 

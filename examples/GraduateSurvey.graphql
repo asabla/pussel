@@ -1,0 +1,15 @@
+# The follow-up year is one year after programme completion.
+query GraduateSurvey {
+  discover(topic: "adultEducation", search: "sysselsättning året efter YH") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      graduateSurvey(year: 2026) {
+        graduates { value unit source { publisher licence } }
+        employed { value unit }
+        margin { value unit }
+      }
+    }
+  }
+}

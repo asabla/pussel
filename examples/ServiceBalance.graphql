@@ -1,0 +1,27 @@
+# Use the reported balance. Rounded imports and exports can differ by one million.
+query ServiceBalance {
+  discover(topic: "commerce", search: "tjänstehandelsnetto") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      firstQuarterServices(year: 2025) {
+        exports { value unit source { publisher licence } }
+        imports { value unit }
+        balance { value unit }
+      }
+    }
+    compare(
+      fromYear: 2024
+      toYear: 2025
+      series: [
+        { named: FIRST_QUARTER_SERVICE_EXPORTS }
+        { named: FIRST_QUARTER_SERVICE_IMPORTS }
+        { named: FIRST_QUARTER_SERVICE_BALANCE }
+      ]
+    ) {
+      columns { series { unit source { publisher } } }
+      rows { year readings { value status } }
+    }
+  }
+}

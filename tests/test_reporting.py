@@ -10,6 +10,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import annual
+import annual_activity
 import annual_cases
 import annual_medicines
 import annual_public
@@ -555,6 +556,46 @@ class RegionalRegisters(unittest.TestCase):
 
 
 class PublicRecords(unittest.TestCase):
+    def test_reported_vehicle_total_takes_precedence_over_quarter_sums(self):
+        layout = dict(
+            header=["Year", "Q1", "Q2", "Q3", "Q4", "Total"],
+            record="Scrappage certificates",
+            unit="vehicles",
+            through=2025,
+        )
+        raw = b"""
+        <table>
+          <tr><th>Year</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr>
+          <tr><th>2026</th><td>12</td><td>13</td><td>14</td><td></td><td>39</td></tr>
+          <tr><th>2025</th><td>300</td><td>400</td><td>500</td><td>600</td><td>1 799</td></tr>
+        </table>
+        """
+        (result,) = annual_activity.vehicle_records(raw, layout)
+        self.assertEqual(result[1:], ("vehicles", 2025, 1799, None))
+        with self.assertRaisesRegex(ValueError, "headings"):
+            list(
+                annual_activity.vehicle_records(raw.replace(b"Total", b"Mean"), layout)
+            )
+
+    def test_vehicle_debt_excludes_subtotals_and_unlocated_cases(self):
+        layout = dict(charges={"fordonsskatt": "Vehicle tax"})
+        case = dict(
+            A="Stockholm", B="Solna", C="2025", D="Fordonsskatt", F="3", G="700"
+        )
+        rows = [
+            (2, case),
+            (3, dict(case, B="SAKNAS")),
+            (4, dict(case, D="Totalt fordonsrelaterade")),
+            (5, dict(case, B="Nacka", D="FORDONSSKATT", F="1", G="120")),
+        ]
+        amounts = {
+            unit: value
+            for _, unit, _, value, _ in annual_cases.vehicle_debts(rows, layout)
+        }
+        self.assertEqual(amounts, {"cases": 4, "SEK": 820})
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            list(annual_cases.vehicle_debts(rows + [(6, case)], layout))
+
     def test_supplementary_directive_still_counts_as_a_publication(self):
         path = "/rattsliga-dokument/kommittedirektiv/"
         initial = dict(title="Uppdrag", published="2025-01-03", url=path + "1")

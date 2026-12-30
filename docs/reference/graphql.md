@@ -17,6 +17,26 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Employment, education, credit and public opinion
+
+| Field under `sweden` | Returned facts |
+| --- | --- |
+| [`work.unusedCapacity(year:)`](../../examples/UnusedCapacity.graphql) | Underemployed people aged 15–74 in thousands and potential extra weekly hours in millions. |
+| [`work.overtimeAtWork(year:)`](../../examples/OvertimeCompensation.graphql) | Compensated and uncompensated overtime in thousands of hours in the reference week. |
+| [`work.firstQuarterHiring(year:)`](../../examples/RecruitmentRates.graphql) | First-quarter recruitment and vacancy rates in the business sector. |
+| [`work.employmentConditions(year:)`](../../examples/EmploymentConditions.graphql) | Employment conditions in the 2024 survey. The example also queries reported threats and violence. |
+| [`adultEducation.graduateSurvey(year:)`](../../examples/GraduateSurvey.graphql) | Graduate population, employment share and margin by follow-up year. |
+| [`higherEducation.professionalDegrees(year:)`](../../examples/ProfessionalDegrees.graphql) | Engineering and medical degrees by academic end year. |
+| [`commerce.firstQuarterServices(year:)`](../../examples/ServiceBalance.graphql) | Exports, imports and published service balance in millions of kronor. |
+| [`finance.decemberLoanRates(year:)`](../../examples/LoanRates.graphql) | Interest rates on outstanding household and company loans. |
+| [`digital.dataTransactions(year:)`](../../examples/DataTransactions.graphql) | Enterprise shares buying or selling access to big data in 2019. |
+| [`elections.parliamentComposition(year:)`](../../examples/NewParliament.graphql) | Women’s and men’s shares of seats after elections through 2022. |
+| [`publicOpinion.preferenceParticipation(year:)`](../../examples/PreferenceParticipation.graphql) | Shares of women and men aged 18–34 stating a preference in the May sample through 2010. |
+| [`agriculture.southernPlainsEquipment(year:)`](../../examples/FarmMachinery.graphql) | Tractors and combine harvesters in the southern plains of Götaland. |
+| [`agriculture.historicalFarmOutput(year:)`](../../examples/HistoricalFarmOutput.graphql) | Crop and animal output at basic prices in millions of kronor through 2007. |
+| [`transport.registrationEvents(year:)`](../../examples/VehicleRegistration.graphql) | Certified scrappage and personal plate rights, including renewals. |
+| [`debtEnforcement.vehicleTaxDebt(year:)`](../../examples/VehicleDebts.graphql) | Vehicle tax cases with a known municipality and the amount owed in kronor. |
+
 ## Election surveys, work, transport and public records
 
 | Field under `sweden` | Returned facts |
@@ -558,7 +578,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,260 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,352 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

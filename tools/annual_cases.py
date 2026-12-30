@@ -42,11 +42,37 @@ def applications(raw, spec):
                 yield cell(axes, year, "applications", int(value))
 
 
+def vehicle_debts(rows, spec):
+    # The workbook includes a separate subtotal and repeated unlocated rows.
+    # Only named municipalities have one identifiable row per year and charge.
+    seen = set()
+    totals = Counter()
+    for _, row in rows:
+        charge = row["D"].casefold()
+        if charge == "totalt fordonsrelaterade" or row["B"] == "SAKNAS":
+            continue
+        year = int(row["C"])
+        kind = spec["charges"][charge]
+        identity = (row["A"], row["B"], year, kind)
+        if identity in seen:
+            raise ValueError("Repeated vehicle debt entry")
+        seen.add(identity)
+        totals[year, kind, "Cases", "cases"] += int(row["F"])
+        totals[year, kind, "Amount", "SEK"] += int(row["G"])
+    for (year, kind, metric, unit), value in sorted(totals.items()):
+        yield cell(dict(Charge=kind, Statistic=metric), year, unit, value)
+
+
 def enforcement(raw, spec):
     if spec["report"] == "applications":
         yield from applications(raw, spec)
         return
     rows = iter(sheet(raw, 1))
+    if spec["report"] == "vehicleDebts":
+        if next(rows)[1] != dict(zip("ABCDEFG", spec["header"], strict=True)):
+            raise ValueError("Unexpected vehicle debt columns")
+        yield from vehicle_debts(rows, spec)
+        return
     columns = ("A", "B", "C", "D")
     if next(rows)[1] != dict(zip(columns, spec["header"], strict=True)):
         raise ValueError("Unexpected enforcement workbook headings")

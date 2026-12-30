@@ -10,6 +10,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import sqlite3
 import sys
 from bisect import bisect_left
@@ -1103,7 +1104,32 @@ def check_heritage(raw, series, layer, captured):
     return len(series)
 
 
+def vehicle_cells(layout, raw):
+    body = raw.decode().split("<tbody>")[1].split("</tbody>")[0]
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        numbers = re.findall(r"<t[dh][^>]*>([^<]*)</t[dh]>", row)
+        assert len(numbers) == len(layout["header"])
+        year = int(numbers[0])
+        if year <= layout["through"]:
+            yield (layout["record"],), year, int("".join(numbers[-1].split()))
+
+
+def vehicle_debt_cells(spec, raw):
+    totals = Counter()
+    for index, row in annual_public.sheet(raw, 1):
+        if index == 1 or row["B"] == "SAKNAS" or row["D"] == "Totalt fordonsrelaterade":
+            continue
+        category = spec["charges"][row["D"].lower()]
+        for column, metric in [("F", "Cases"), ("G", "Amount")]:
+            totals[(category, metric), int(row["C"])] += int(row[column])
+    for (axes, year), total in totals.items():
+        yield axes, year, total
+
+
 def enforcement_cells(spec, raw):
+    if spec["report"] == "vehicleDebts":
+        yield from vehicle_debt_cells(spec, raw)
+        return
     if spec["report"] == "applications":
         rows = csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";")
         for r in rows:
@@ -1257,6 +1283,8 @@ def service_cells(plan, raw, source, cache, overrides):
             "Digg": purchasing_cells,
         }
         yield from reports[plan["provider"]](layout, raw, source, cache, key)
+    elif plan["provider"] == "Transportstyrelsen":
+        yield from vehicle_cells(layout, raw)
     elif plan["provider"] == "Skatteverket":
         yield from tax_groups_cells(layout, raw)
     elif plan["provider"] == "Tillvaxtverket":

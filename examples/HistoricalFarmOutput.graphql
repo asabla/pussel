@@ -1,0 +1,13 @@
+query HistoricalFarmOutput {
+  discover(topic: "agriculture", search: "jordbrukets produktionsvärde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      historicalFarmOutput(year: 2007) {
+        crops { value unit source { publisher licence } }
+        livestock { value unit }
+      }
+    }
+  }
+}

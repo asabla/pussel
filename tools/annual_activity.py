@@ -6,8 +6,33 @@ import re
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal
+from xml.etree import ElementTree
 
 import annual_public
+
+
+def vehicle_records(raw, spec):
+    # The published annual scrappage totals sometimes differ from the sum of
+    # the quarters. Keep the reported total and exclude incomplete years.
+    page = raw.decode("utf-8")
+    if page.count("<table") != 1:
+        raise ValueError("Expected one vehicle statistics table")
+    start = page.index("<table")
+    fragment = page[start : page.index("</table>", start) + len("</table>")]
+    rows = ElementTree.fromstring(fragment).iter("tr")
+    headings = [" ".join(c.itertext()).strip() for c in next(rows)]
+    if headings != spec["header"]:
+        raise ValueError("Unexpected vehicle statistics headings")
+    for row in rows:
+        cells = ["".join("".join(c.itertext()).split()) for c in row]
+        if len(cells) != len(headings):
+            raise ValueError("Incomplete vehicle statistics row")
+        if int(cells[0]) <= spec["through"]:
+            if not all(value.isdecimal() for value in cells):
+                raise ValueError("Missing complete-year vehicle figure")
+            yield annual_public.cell(
+                dict(Record=spec["record"]), cells[0], spec["unit"], int(cells[-1])
+            )
 
 
 def staffing(raw, spec):

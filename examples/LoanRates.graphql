@@ -1,0 +1,19 @@
+# Compare the same borrower group and fixation terms in December.
+query LoanRates {
+  discover(topic: "finance", search: "utlåningsräntor räntebindningstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      decemberLoanRates(year: 2025) {
+        households { value unit source { publisher licence } }
+        companies { value unit }
+      }
+    }
+    newHousehold: findSeries(selection: {
+      finance: { lendingRateByTerm: { borrower: "Households", agreement: "New and renegotiated", term: "All", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

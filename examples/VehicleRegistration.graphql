@@ -1,0 +1,14 @@
+# The published annual scrappage total can differ from the sum of quarters.
+query VehicleRegistration {
+  discover(topic: "transport", search: "skrotningsintyg") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      registrationEvents(year: 2025) {
+        scrapped { value unit source { publisher licence } }
+        plateRights { value unit }
+      }
+    }
+  }
+}

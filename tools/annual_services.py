@@ -137,6 +137,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "Transportstyrelsen": annual_activity.vehicle_records,
     "GovernmentDocuments": annual_cases.directives,
     "Kronofogden": annual_cases.enforcement,
     "Anslutna": annual_public.flat_vintages,
