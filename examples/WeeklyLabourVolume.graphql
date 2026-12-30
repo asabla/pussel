@@ -1,0 +1,14 @@
+# Each unit represents 10,000 hours of work per week across all workers.
+query WeeklyLabourVolume {
+  discover(topic: "work", search: "arbetade timmar per vecka näringsgren") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      industryWorkVolume(year: 2004) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Select the final year of the term. A person can hold multiple assignments.
+query RegionalPoliticalBodies {
+  discover(topic: "elections", search: "förtroendeuppdrag organ mandatperiod") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      regionalAssignments(year: 2026) {
+        assembly { value unit source { publisher licence } }
+        executive { value unit }
+      }
+    }
+  }
+}

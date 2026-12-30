@@ -151,6 +151,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Compare river flow across years
+
+Run [MonthlyStreamflow](../../examples/MonthlyStreamflow.graphql). The May 2025 mean at Niemisel was 117 m³/s. Change the year in `springDischarge` to 2024 to see 225 m³/s at the same gauge.
+
+To choose another month, edit the `month` in the `june` selection. To find a new station, change the search text in `classifications` and copy a returned label into `station`. Check the status before comparing years. Kåtaselet has an August mean of 43.3 m³/s in 2024 and no observation for August 2025. Keep that gap empty.
+
+## Compare hiring outcomes
+
+Run [HiringTargets](../../examples/HiringTargets.graphql). Among recruiting workplaces in the third-quarter 2025 survey, 24% reported missing their hiring target. The published uncertainty margin was one percentage point.
+
+To compare years, change both the annual view and the margin query to 2024. The share was 27%. Keep `group` and `quarter` fixed. When using the size-weighted share, select the size-weighted margin as well.
+
+[ImmediateOpenings](../../examples/ImmediateOpenings.graphql) answers a different question. In the fourth quarter of 2025, 78,200 of 114,700 openings were available immediately. Divide those figures to get about 68%.
+
 ## Compare sunshine across stations
 
 Run [SunshineByStation](../../examples/SunshineByStation.graphql). The `portal` results show which published datasets supply the measure. Follow the same concept in `discover` to find its GraphQL path. Compare the three stations in 2025. Göteborg recorded about 1,966 hours and Stockholm about 1,925. The measurements describe individual stations.

@@ -1,0 +1,19 @@
+# Counts are distinct within each programme. They can overlap across programmes.
+query MonitoringProgrammes {
+  portal(search: "provfiske", hasData: true) {
+    edges { node { title publisher measures { path concept { key } } } }
+  }
+  discover(topic: "environment", search: "stationsregistret provfiske") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environment {
+      waterMonitoringNetwork(year: 2026) {
+        groundwater { value unit source { publisher licence } }
+        marine { value unit }
+        fish { value unit }
+        inland { value unit }
+      }
+    }
+  }
+}

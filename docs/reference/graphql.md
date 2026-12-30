@@ -17,6 +17,26 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Water, employment, housing and public institutions
+
+The examples start with `discover`. Use the returned concept and path to locate the measure. For each measure, `classifications` returns the exact labels accepted by `findSeries`.
+
+| Field under `sweden` | Selection or interpretation | Example |
+| --- | --- | --- |
+| `water.monthlyRiverFlow` | Select `station` and `month`. Values are monthly means in m³/s. | [River gauges](../../examples/MonthlyStreamflow.graphql) |
+| `environment.waterMonitoringNetwork` | Use 2026 for registered site counts in four programmes. | [Monitoring programmes](../../examples/MonitoringProgrammes.graphql) |
+| `work.recruitmentSuccess` | Select outcome, workplace group, statistic and quarter. The survey asks about the preceding six months. | [Hiring targets](../../examples/HiringTargets.graphql) |
+| `work.openingsByAvailability` | Immediate openings are part of the fourth-quarter total. | [Job openings](../../examples/ImmediateOpenings.graphql) |
+| `work.industryWorkVolume` | Each unit represents 10,000 hours per week. | [Weekly hours](../../examples/WeeklyLabourVolume.graphql) |
+| `publicOpinion.libraryUncertainty` | The uncertainty of the survey shares is expressed in percentage points. | [Library assessments](../../examples/LibrarySurveyUncertainty.graphql) |
+| `researchAndDevelopment.researchWorkBySex` | Work at higher education institutions in full-time equivalents. | [Research time](../../examples/UniversityResearchWork.graphql) |
+| `researchAndDevelopment.publicResearchOrders` | Commissioned research in millions of kronor by objective. | [Research purposes](../../examples/PublicResearchObjectives.graphql) |
+| `researchAndDevelopment.historicalResearchByPerformer` | In-house research by sector through 2017. | [Research performers](../../examples/SectorResearchCosts.graphql) |
+| `housing.apartmentAccountsByOwner` | Select owner, accounting item and statistic. Check which floor area the denominator covers. | [Apartment finances](../../examples/ApartmentFinances.graphql) |
+| `economy.productivityContributions` | Contributions to growth in gross output and value added in percentage points, 1993–2013. | [Industry productivity](../../examples/IndustryProductivity.graphql) |
+| `elections.regionalAssignments` | Assignments by governing body. One person may hold more than one assignment. | [Regional bodies](../../examples/RegionalPoliticalBodies.graphql) |
+| `elections.youngMemberTerms` | Members aged 18–29 elected to parliament. Use the final year of the term. | [Parliamentary terms](../../examples/YoungMemberTerms.graphql) |
+
 ## Sunshine, living conditions and economic indicators
 
 Each example uses a Swedish search term in `discover`. The English field names and classification labels work independently of the original table identifiers.
@@ -646,7 +666,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,686 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,782 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

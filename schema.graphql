@@ -1228,6 +1228,18 @@ type SwedishClimate {
 }
 
 type SwedishEnvironment {
+  """Distinct site identifiers by monitoring programme at retrieval. Programmes can overlap."""
+  waterMonitoringNetwork(year: Int!): WaterMonitoringNetworkFacts
+  """Registered sites for lake and stream monitoring."""
+  registeredInlandWaterSites: StatisticalSeries!
+  """Registered sites for fish surveys."""
+  registeredFishSurveySites: StatisticalSeries!
+  """Registered sites for oceanography and marine biology."""
+  registeredMarineSites: StatisticalSeries!
+  """Registered groundwater monitoring sites."""
+  registeredGroundwaterSites: StatisticalSeries!
+  """Registered sites at retrieval, including sites without recent sampling. Identifiers are counted once within each programme. Programmes can overlap."""
+  waterMonitoringSites: Measure!
   """Registered monitoring sites at capture. Routes may share a generalised map position. Each distinct site identifier counts once."""
   wildlifeSurveySites: Measure!
   """Alternative production factors for one kilogram of particle board at retrieval."""
@@ -1449,6 +1461,28 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Multifactor productivity contributions to growth in percentage points, 1993–2013."""
+  productivityContributions(year: Int!): ProductivityContributionsFacts
+  """Contribution to value added growth for market and own-use producers."""
+  productivityInValueAdded: StatisticalSeries!
+  """Contribution to gross output growth for market and own-use producers."""
+  productivityInGrossOutput: StatisticalSeries!
+  """Historical national accounts. Hours are in tens of thousands for the earlier industry classification and millions for the later one. Changes are percentages."""
+  adjustedQuarterlyHours: Measure!
+  """Calendar-adjusted and seasonally adjusted volumes. Annual and quarterly changes use different comparison periods."""
+  adjustedQuarterlyOutput: Measure!
+  """Historical production accounts at current and constant prices and changes from the corresponding quarter a year earlier."""
+  quarterlyIndustryOutput: Measure!
+  """Goods and services used in production, alongside output and value added. Keep classification and reference prices fixed."""
+  historicalProductionInputs: Measure!
+  """Historical output and volume changes. Compare within the same industry classification and price basis."""
+  historicalIndustryOutput: Measure!
+  """Historical labour costs and their components in millions of kronor. Wage taxes are part of the total."""
+  quarterlyLabourInputs: Measure!
+  """Relative weights of intermediate inputs, capital and labour in gross output or value added. Reported on a fractional scale."""
+  productionFactorWeights: Measure!
+  """Growth components by industry under the 1995 national accounts standard in percentage points. Select the same output basis when comparing components."""
+  industryGrowthContributions: Measure!
   """Gross fixed capital formation at current prices in millions of kronor."""
   producerInvestment(year: Int!): ProducerInvestmentFacts
   """All-product trade price indices on the 1968 base."""
@@ -2179,6 +2213,8 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Published uncertainty in percentage points for anxiety at ages 16–84 and unmet dental needs for financial reasons at ages 16 and above."""
+  healthSurveyUncertainty: Measure!
   """Cases per 100,000 residents aged 15–24 by sex. Testing patterns affect reports."""
   youthChlamydiaRate: Measure!
   """Mean survey scores on a scale from zero to ten."""
@@ -2734,6 +2770,58 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Weekly hours across all industries in units of 10,000 hours in the 2002 industry classification."""
+  industryWorkVolume(year: Int!): IndustryWorkVolumeFacts
+  """Fourth-quarter job openings across all sectors. Immediate openings are part of the total."""
+  openingsByAvailability(year: Int!): OpeningsByAvailabilityFacts
+  """Share of recruiting workplaces meeting or missing their hiring targets in the six months before the third-quarter survey."""
+  recruitmentResults(year: Int!): RecruitmentResultsFacts
+  """Aggregate weekly hours worked by men across industries, 1987–2004."""
+  historicalWeeklyHoursMen: StatisticalSeries!
+  """Aggregate weekly hours worked by women across industries, 1987–2004."""
+  historicalWeeklyHoursWomen: StatisticalSeries!
+  """Jobs available for immediate start in the fourth quarter."""
+  fourthQuarterImmediateOpenings: StatisticalSeries!
+  """Total job openings in the fourth quarter."""
+  fourthQuarterOpenings: StatisticalSeries!
+  """Percentage recruiting fewer people than sought across all sectors."""
+  thirdQuarterHiringMissed: StatisticalSeries!
+  """Percentage recruiting as many people as sought across all sectors."""
+  thirdQuarterHiringMet: StatisticalSeries!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursMonthlyByEmployment: Measure!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursQuarterlyByEmployment: Measure!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursAnnualByEmployment: Measure!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursMonthlyBySex: Measure!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursQuarterlyBySex: Measure!
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursAnnualBySex: Measure!
+  """Business survey through the first quarter of 2024. The industry breakdowns overlap. Compare vacancies and openings within one breakdown."""
+  historicalBusinessVacancies: Measure!
+  """Job openings per employment expressed as a percentage, with the uncertainty margin in percentage points."""
+  openingsPerJobByArea: Measure!
+  """Job openings per employment expressed as a percentage, with the uncertainty margin in percentage points."""
+  openingsPerJobByIndustry: Measure!
+  """Job openings across all sectors by type, area and quarter. Changes compare the same quarter a year earlier."""
+  jobOpeningsByArea: Measure!
+  """Private sector job openings by type and broad region, with margins."""
+  businessOpeningsByArea: Measure!
+  """All openings and those available for immediate start by sector and quarter. Immediate openings are part of the total."""
+  jobOpeningsByAvailability: Measure!
+  """Workplaces by occupation and broad region over the preceding six months. Select a count, share, size-weighted share or margin."""
+  qualificationMatch: Measure!
+  """Workplaces by occupation and broad region over the preceding six months. Select a count, share, size-weighted share or margin."""
+  occupationalRecruitment: Measure!
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate. Several consequences can apply."""
+  recruitmentConsequences: Measure!
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate."""
+  recruitmentSuccess: Measure!
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate."""
+  recruitmentActivity: Measure!
   """Annual register counts and rates by birth region, age and sex. Keep the same publication basis when comparing years."""
   annualRegisterStatus: Measure!
   """Final quarterly counts and rates by sex, age and birthplace. Several age bands overlap."""
@@ -5941,6 +6029,14 @@ type SwedishClimateYear {
 }
 
 type SwedishEnvironmentYear {
+  """Registered sites for lake and stream monitoring."""
+  registeredInlandWaterSites: Reading!
+  """Registered sites for fish surveys."""
+  registeredFishSurveySites: Reading!
+  """Registered sites for oceanography and marine biology."""
+  registeredMarineSites: Reading!
+  """Registered groundwater monitoring sites."""
+  registeredGroundwaterSites: Reading!
   """Conservative A1–A3 emissions per kilogram of particle board."""
   particleBoardConservative: Reading!
   """Typical A1–A3 emissions per kilogram of particle board."""
@@ -6038,6 +6134,10 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Contribution to value added growth for market and own-use producers."""
+  productivityInValueAdded: Reading!
+  """Contribution to gross output growth for market and own-use producers."""
+  productivityInGrossOutput: Reading!
   """Gross fixed capital formation by service producers."""
   serviceProducerInvestment: Reading!
   """Gross fixed capital formation by goods producers."""
@@ -6489,6 +6589,18 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Aggregate weekly hours worked by men across industries, 1987–2004."""
+  historicalWeeklyHoursMen: Reading!
+  """Aggregate weekly hours worked by women across industries, 1987–2004."""
+  historicalWeeklyHoursWomen: Reading!
+  """Jobs available for immediate start in the fourth quarter."""
+  fourthQuarterImmediateOpenings: Reading!
+  """Total job openings in the fourth quarter."""
+  fourthQuarterOpenings: Reading!
+  """Percentage recruiting fewer people than sought across all sectors."""
+  thirdQuarterHiringMissed: Reading!
+  """Percentage recruiting as many people as sought across all sectors."""
+  thirdQuarterHiringMet: Reading!
   """Mean weeks unemployed among people born abroad aged 15–74."""
   joblessWeeksForeign: Reading!
   """Mean weeks unemployed among people born in Sweden aged 15–74."""
@@ -7563,6 +7675,66 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Mean May flow at Niemisel on the Råneälven."""
+  MAY_FLOW_NIEMISEL
+  """Mean May flow at Mörrum on the Mörrumsån."""
+  MAY_FLOW_MORRUM
+  """Mean May flow at Kukkolankoski Övre on the Torneälven."""
+  MAY_FLOW_KUKKOLA
+  """Registered groundwater monitoring sites."""
+  REGISTERED_GROUNDWATER_SITES
+  """Registered sites for oceanography and marine biology."""
+  REGISTERED_MARINE_SITES
+  """Registered sites for fish surveys."""
+  REGISTERED_FISH_SURVEY_SITES
+  """Registered sites for lake and stream monitoring."""
+  REGISTERED_INLAND_WATER_SITES
+  """Uncertainty of the share reporting a good supply of books and periodicals."""
+  PRINT_COLLECTION_UNCERTAINTY
+  """Uncertainty of the share reporting a good digital library collection."""
+  DIGITAL_COLLECTION_UNCERTAINTY
+  """Percentage recruiting as many people as sought across all sectors."""
+  THIRD_QUARTER_HIRING_MET
+  """Percentage recruiting fewer people than sought across all sectors."""
+  THIRD_QUARTER_HIRING_MISSED
+  """Total job openings in the fourth quarter."""
+  FOURTH_QUARTER_OPENINGS
+  """Jobs available for immediate start in the fourth quarter."""
+  FOURTH_QUARTER_IMMEDIATE_OPENINGS
+  """Full-time equivalents worked in research by women employed at higher education institutions."""
+  UNIVERSITY_RESEARCH_WORK_WOMEN
+  """Full-time equivalents worked in research by men employed at higher education institutions."""
+  UNIVERSITY_RESEARCH_WORK_MEN
+  """Public spending on external research and development for health."""
+  EXTERNAL_RESEARCH_HEALTH
+  """Public spending on external research and development for the environment."""
+  EXTERNAL_RESEARCH_ENVIRONMENT
+  """Public spending on external research and development for energy."""
+  EXTERNAL_RESEARCH_ENERGY
+  """In-house research and development by businesses through 2017."""
+  HISTORICAL_BUSINESS_RESEARCH_SPENDING
+  """In-house research and development by universities through 2017."""
+  HISTORICAL_ACADEMIC_RESEARCH_SPENDING
+  """Annual operating costs per square metre in housing cooperatives."""
+  COOPERATIVE_OPERATING_COSTS
+  """Annual operating costs per square metre of privately owned apartment buildings."""
+  PRIVATE_APARTMENT_OPERATING_COSTS
+  """Contribution to gross output growth for market and own-use producers."""
+  PRODUCTIVITY_IN_GROSS_OUTPUT
+  """Contribution to value added growth for market and own-use producers."""
+  PRODUCTIVITY_IN_VALUE_ADDED
+  """Aggregate weekly hours worked by women across industries, 1987–2004."""
+  HISTORICAL_WEEKLY_HOURS_WOMEN
+  """Aggregate weekly hours worked by men across industries, 1987–2004."""
+  HISTORICAL_WEEKLY_HOURS_MEN
+  """Assignments on regional assemblies across Sweden."""
+  REGIONAL_ASSEMBLY_ASSIGNMENTS
+  """Assignments on regional executive boards across Sweden."""
+  REGIONAL_EXECUTIVE_ASSIGNMENTS
+  """Elected members aged 18–29 who served the entire parliamentary term."""
+  YOUNG_MEMBERS_COMPLETING_TERM
+  """Elected members aged 18–29 who left parliament before the term ended."""
+  YOUNG_MEMBERS_RESIGNING
   """Annual sunshine hours at Stockholm Sol."""
   STOCKHOLM_SUNSHINE_HOURS
   """Annual sunshine hours at Göteborg Sol."""
@@ -13969,6 +14141,8 @@ input PeatFilter {
 }
 
 input SwedishEnvironmentSelection {
+  """Registered sites at retrieval, including sites without recent sampling. Identifiers are counted once within each programme. Programmes can overlap."""
+  waterMonitoringSites: WaterMonitoringSitesChoices
   """Registered monitoring sites at capture. Routes may share a generalised map position. Each distinct site identifier counts once."""
   wildlifeSurveySites: WildlifeSurveySitesChoices
   """Generic factors at retrieval. Production covers A1–A3, transport A4 and waste A5. Choose typical or conservative production and check the denominator before comparing products."""
@@ -14265,6 +14439,22 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Historical national accounts. Hours are in tens of thousands for the earlier industry classification and millions for the later one. Changes are percentages."""
+  adjustedQuarterlyHours: AdjustedQuarterlyHoursChoices
+  """Calendar-adjusted and seasonally adjusted volumes. Annual and quarterly changes use different comparison periods."""
+  adjustedQuarterlyOutput: AdjustedQuarterlyOutputChoices
+  """Historical production accounts at current and constant prices and changes from the corresponding quarter a year earlier."""
+  quarterlyIndustryOutput: QuarterlyIndustryOutputChoices
+  """Goods and services used in production, alongside output and value added. Keep classification and reference prices fixed."""
+  historicalProductionInputs: HistoricalProductionInputsChoices
+  """Historical output and volume changes. Compare within the same industry classification and price basis."""
+  historicalIndustryOutput: HistoricalIndustryOutputChoices
+  """Historical labour costs and their components in millions of kronor. Wage taxes are part of the total."""
+  quarterlyLabourInputs: QuarterlyLabourInputsChoices
+  """Relative weights of intermediate inputs, capital and labour in gross output or value added. Reported on a fractional scale."""
+  productionFactorWeights: ProductionFactorWeightsChoices
+  """Growth components by industry under the 1995 national accounts standard in percentage points. Select the same output basis when comparing components."""
+  industryGrowthContributions: IndustryGrowthContributionsChoices
   """Gross fixed capital formation at current prices in millions of kronor."""
   fixedInvestmentByProducer: FixedInvestmentByProducerChoices
   """External sector transactions by quarter in millions of kronor at current prices."""
@@ -16108,6 +16298,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Published uncertainty in percentage points for anxiety at ages 16–84 and unmet dental needs for financial reasons at ages 16 and above."""
+  healthSurveyUncertainty: HealthSurveyUncertaintyChoices
   """Cases per 100,000 residents aged 15–24 by sex. Testing patterns affect reports."""
   youthChlamydiaRate: YouthChlamydiaRateChoices
   """Survey shares and mean satisfaction scores on a 0 to 10 scale."""
@@ -16840,6 +17032,40 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursMonthlyByEmployment: WeeklyHoursMonthlyByEmploymentChoices
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursQuarterlyByEmployment: WeeklyHoursQuarterlyByEmploymentChoices
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursAnnualByEmployment: WeeklyHoursAnnualByEmploymentChoices
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursMonthlyBySex: WeeklyHoursMonthlyBySexChoices
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursQuarterlyBySex: WeeklyHoursQuarterlyBySexChoices
+  """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
+  weeklyHoursAnnualBySex: WeeklyHoursAnnualBySexChoices
+  """Business survey through the first quarter of 2024. The industry breakdowns overlap. Compare vacancies and openings within one breakdown."""
+  historicalBusinessVacancies: HistoricalBusinessVacanciesChoices
+  """Job openings per employment expressed as a percentage, with the uncertainty margin in percentage points."""
+  openingsPerJobByArea: OpeningsPerJobByAreaChoices
+  """Job openings per employment expressed as a percentage, with the uncertainty margin in percentage points."""
+  openingsPerJobByIndustry: OpeningsPerJobByIndustryChoices
+  """Job openings across all sectors by type, area and quarter. Changes compare the same quarter a year earlier."""
+  jobOpeningsByArea: JobOpeningsByAreaChoices
+  """Private sector job openings by type and broad region, with margins."""
+  businessOpeningsByArea: BusinessOpeningsByAreaChoices
+  """All openings and those available for immediate start by sector and quarter. Immediate openings are part of the total."""
+  jobOpeningsByAvailability: JobOpeningsByAvailabilityChoices
+  """Workplaces by occupation and broad region over the preceding six months. Select a count, share, size-weighted share or margin."""
+  qualificationMatch: QualificationMatchChoices
+  """Workplaces by occupation and broad region over the preceding six months. Select a count, share, size-weighted share or margin."""
+  occupationalRecruitment: OccupationalRecruitmentChoices
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate. Several consequences can apply."""
+  recruitmentConsequences: RecruitmentConsequencesChoices
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate."""
+  recruitmentSuccess: RecruitmentSuccessChoices
+  """Workplace survey covering the six months before each reporting quarter. Counts, shares, size-weighted shares and their margins are separate."""
+  recruitmentActivity: RecruitmentActivityChoices
   """Annual register counts and rates by birth region, age and sex. Keep the same publication basis when comparing years."""
   annualRegisterStatus: AnnualRegisterStatusChoices
   """Final quarterly counts and rates by sex, age and birthplace. Several age bands overlap."""
@@ -19634,6 +19860,28 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Operating costs of apartment buildings in kronor per square metre of total floor area."""
+  apartmentOperatingCosts(year: Int!): ApartmentOperatingCostsFacts
+  """Annual operating costs per square metre of privately owned apartment buildings."""
+  privateApartmentOperatingCosts: StatisticalSeries!
+  """Annual operating costs per square metre in housing cooperatives."""
+  cooperativeOperatingCosts: StatisticalSeries!
+  """Dwellings by procurement decision and contract cost adjustment. Counts and percentages are separate."""
+  constructionCostAdjustment: Measure!
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  apartmentFinanceByOwner: Measure!
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  apartmentFinanceByVintage: Measure!
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  publicHousingFinance: Measure!
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  publicHousingAccounts: Measure!
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  apartmentAccountsByOwner: Measure!
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  cooperativeAccountsBySize: Measure!
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  apartmentAccountsByVintage: Measure!
   """Compare aggregate assessed values for the same units in the 2024 reassessment."""
   houseReassessment(year: Int!): HouseReassessmentFacts
   """Total assessed value in 2024 for houses in the reassessment."""
@@ -20243,6 +20491,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Annual operating costs per square metre of privately owned apartment buildings."""
+  privateApartmentOperatingCosts: Reading!
+  """Annual operating costs per square metre in housing cooperatives."""
+  cooperativeOperatingCosts: Reading!
   """Total assessed value in 2024 for houses in the reassessment."""
   houseAssessmentAfterRevision: Reading!
   """Total assessed value in 2023 for houses in the 2024 reassessment."""
@@ -20432,6 +20684,22 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Dwellings by procurement decision and contract cost adjustment. Counts and percentages are separate."""
+  constructionCostAdjustment: ConstructionCostAdjustmentChoices
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  apartmentFinanceByOwner: ApartmentFinanceByOwnerChoices
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  apartmentFinanceByVintage: ApartmentFinanceByVintageChoices
+  """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
+  publicHousingFinance: PublicHousingFinanceChoices
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  publicHousingAccounts: PublicHousingAccountsChoices
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  apartmentAccountsByOwner: ApartmentAccountsByOwnerChoices
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  cooperativeAccountsBySize: CooperativeAccountsBySizeChoices
+  """Income and costs in kronor per square metre. Check whether the item uses total, residential or commercial area."""
+  apartmentAccountsByVintage: ApartmentAccountsByVintageChoices
   """Residents by housing type, Swedish or foreign background, age and sex."""
   housingByPopulationOrigin: HousingByPopulationOriginChoices
   """Children and young people aged 0–21 and mean floor area per person by housing, family and parental income relative to the median."""
@@ -22657,6 +22925,42 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Members aged 18–29 elected to parliament by outcome at the end of the term."""
+  youngMemberTerms(year: Int!): YoungMemberTermFacts
+  """Political assignments across all ages by regional body. Select the final year of the term."""
+  regionalAssignments(year: Int!): RegionalAssignmentsFacts
+  """Elected members aged 18–29 who left parliament before the term ended."""
+  youngMembersResigning: StatisticalSeries!
+  """Elected members aged 18–29 who served the entire parliamentary term."""
+  youngMembersCompletingTerm: StatisticalSeries!
+  """Assignments on regional executive boards across Sweden."""
+  regionalExecutiveAssignments: StatisticalSeries!
+  """Assignments on regional assemblies across Sweden."""
+  regionalAssemblyAssignments: StatisticalSeries!
+  """Elected members by sex and age who resigned or completed their term. Select the year the term ended."""
+  parliamentaryTermByAge: Measure!
+  """Regional assembly members who left or served the entire term, by sex and education. Select the year the term ended."""
+  regionalTermByEducation: Measure!
+  """Regional assembly members who left or served the entire term, by sex and income. Select the year the term ended."""
+  regionalTermByIncome: Measure!
+  """Regional assembly members who left or served the entire term, by sex and birthplace. Select the year the term ended."""
+  regionalTermByBirthplace: Measure!
+  """Regional assembly members who left or served the entire term, by sex and party and age. Select the year the term ended."""
+  regionalTermByPartyAndAge: Measure!
+  """Nominations, elected representatives and differences from eligible voters by election year, party and background."""
+  regionalCandidateProfiles: Measure!
+  """Paid representatives and monthly remuneration in kronor by workload and background. Select the final year of the term."""
+  regionalPoliticalFees: Measure!
+  """Political assignments in regional government by committee remit, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByCommittee: Measure!
+  """Political assignments in regional government by governing body, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByBody: Measure!
+  """Political assignments in regional government by position, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByPosition: Measure!
+  """Regional officeholders by party, sex and background. The year is the final year of the term."""
+  regionalOfficeholdersByParty: Measure!
+  """Elected representatives by sex and background. The year is the final year of the term. Background groups overlap."""
+  regionalOfficeholderProfiles: Measure!
   """Members of parliament by outcome in the term ending in the selected year."""
   parliamentaryTurnover(year: Int!): ParliamentaryTurnoverFacts
   """Elected members who served the full parliamentary term."""
@@ -22946,6 +23250,14 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Elected members aged 18–29 who left parliament before the term ended."""
+  youngMembersResigning: Reading!
+  """Elected members aged 18–29 who served the entire parliamentary term."""
+  youngMembersCompletingTerm: Reading!
+  """Assignments on regional executive boards across Sweden."""
+  regionalExecutiveAssignments: Reading!
+  """Assignments on regional assemblies across Sweden."""
+  regionalAssemblyAssignments: Reading!
   """Elected members who served the full parliamentary term."""
   parliamentaryCompletions: Reading!
   """Elected members who resigned during the term."""
@@ -23035,6 +23347,30 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Elected members by sex and age who resigned or completed their term. Select the year the term ended."""
+  parliamentaryTermByAge: ParliamentaryTermByAgeChoices
+  """Regional assembly members who left or served the entire term, by sex and education. Select the year the term ended."""
+  regionalTermByEducation: RegionalTermByEducationChoices
+  """Regional assembly members who left or served the entire term, by sex and income. Select the year the term ended."""
+  regionalTermByIncome: RegionalTermByIncomeChoices
+  """Regional assembly members who left or served the entire term, by sex and birthplace. Select the year the term ended."""
+  regionalTermByBirthplace: RegionalTermByBirthplaceChoices
+  """Regional assembly members who left or served the entire term, by sex and party and age. Select the year the term ended."""
+  regionalTermByPartyAndAge: RegionalTermByPartyAndAgeChoices
+  """Nominations, elected representatives and differences from eligible voters by election year, party and background."""
+  regionalCandidateProfiles: RegionalCandidateProfilesChoices
+  """Paid representatives and monthly remuneration in kronor by workload and background. Select the final year of the term."""
+  regionalPoliticalFees: RegionalPoliticalFeesChoices
+  """Political assignments in regional government by committee remit, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByCommittee: RegionalAssignmentsByCommitteeChoices
+  """Political assignments in regional government by governing body, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByBody: RegionalAssignmentsByBodyChoices
+  """Political assignments in regional government by position, sex and background. A representative may hold several assignments. Select the final year of the term."""
+  regionalAssignmentsByPosition: RegionalAssignmentsByPositionChoices
+  """Regional officeholders by party, sex and background. The year is the final year of the term."""
+  regionalOfficeholdersByParty: RegionalOfficeholdersByPartyChoices
+  """Elected representatives by sex and background. The year is the final year of the term. Background groups overlap."""
+  regionalOfficeholderProfiles: RegionalOfficeholderProfilesChoices
   """Members who resigned or completed their term, by sex and birthplace. The year marks the end of the term."""
   parliamentaryTermsByBirthplace: ParliamentaryTermsByBirthplaceChoices
   """Members who resigned or completed their term, by sex and party. The year marks the end of the term."""
@@ -25376,6 +25712,16 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Published mean river discharge in May at three gauges. Compare the same gauge across years."""
+  springDischarge(year: Int!): SpringDischargeFacts
+  """Mean May flow at Kukkolankoski Övre on the Torneälven."""
+  mayFlowKukkola: StatisticalSeries!
+  """Mean May flow at Mörrum on the Mörrumsån."""
+  mayFlowMorrum: StatisticalSeries!
+  """Mean May flow at Niemisel on the Råneälven."""
+  mayFlowNiemisel: StatisticalSeries!
+  """Published mean discharge at a gauge in cubic metres per second. Select a station and calendar month. Unapproved months are absent. Negative flow can indicate a reversal."""
+  monthlyRiverFlow: Measure!
   """Share of sludge dry matter by combined compliance with substance limits. Unknown concentrations are separate."""
   sludgeCompliance: Measure!
   """Percentage of sludge dry matter by concentration relative to each limit in mg/kg of dry matter."""
@@ -25547,6 +25893,12 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Mean May flow at Kukkolankoski Övre on the Torneälven."""
+  mayFlowKukkola: Reading!
+  """Mean May flow at Mörrum on the Mörrumsån."""
+  mayFlowMorrum: Reading!
+  """Mean May flow at Niemisel on the Råneälven."""
+  mayFlowNiemisel: Reading!
   """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
   nitrogenRemovalRate: Reading!
   """Percentage of incoming total phosphorus removed by wastewater treatment plants."""
@@ -25614,6 +25966,8 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Published mean discharge at a gauge in cubic metres per second. Select a station and calendar month. Unapproved months are absent. Negative flow can indicate a reversal."""
+  monthlyRiverFlow: MonthlyRiverFlowChoices
   """Share of sludge dry matter by combined compliance with substance limits. Unknown concentrations are separate."""
   sludgeCompliance: SludgeComplianceChoices
   """Percentage of sludge dry matter by concentration relative to each limit in mg/kg of dry matter."""
@@ -36881,6 +37235,14 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Survey uncertainty in percentage points for positive assessments of library services."""
+  libraryUncertainty(year: Int!): LibraryUncertaintyFacts
+  """Uncertainty of the share reporting a good digital library collection."""
+  digitalCollectionUncertainty: StatisticalSeries!
+  """Uncertainty of the share reporting a good supply of books and periodicals."""
+  printCollectionUncertainty: StatisticalSeries!
+  """Published uncertainty in percentage points for positive assessments of public services, low concern about online threats and confidence in staff. Select the same subject and sex as the estimate."""
+  serviceSurveyUncertainty: Measure!
   """Share of the May survey net sample aged 18–34 stating a party preference through 2010."""
   preferenceParticipation(year: Int!): PreferenceParticipationFacts
   """Percentage of men aged 18–34 in the May net sample stating a preference."""
@@ -37266,6 +37628,10 @@ type SwedishPublicOpinion {
 }
 
 type SwedishPublicOpinionYear {
+  """Uncertainty of the share reporting a good digital library collection."""
+  digitalCollectionUncertainty: Reading!
+  """Uncertainty of the share reporting a good supply of books and periodicals."""
+  printCollectionUncertainty: Reading!
   """Percentage of men aged 18–34 in the May net sample stating a preference."""
   youngMenWithPreference: Reading!
   """Percentage of women aged 18–34 in the May net sample stating a preference."""
@@ -37343,6 +37709,8 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Published uncertainty in percentage points for positive assessments of public services, low concern about online threats and confidence in staff. Select the same subject and sex as the estimate."""
+  serviceSurveyUncertainty: ServiceSurveyUncertaintyChoices
   """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
   preferenceResponseByEducation: PreferenceResponseByEducationChoices
   """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
@@ -38808,6 +39176,56 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """In-house research and development expenditure by sector in millions of kronor through 2017."""
+  historicalResearchByPerformer(year: Int!): HistoricalResearchByPerformerFacts
+  """Public spending on external research and development in millions of kronor by objective."""
+  publicResearchOrders(year: Int!): PublicResearchOrdersFacts
+  """University employees’ research and development work across all fields in full-time equivalents, 2013–2017."""
+  researchWorkBySex(year: Int!): ResearchWorkBySexFacts
+  """In-house research and development by universities through 2017."""
+  historicalAcademicResearchSpending: StatisticalSeries!
+  """In-house research and development by businesses through 2017."""
+  historicalBusinessResearchSpending: StatisticalSeries!
+  """Public spending on external research and development for energy."""
+  externalResearchEnergy: StatisticalSeries!
+  """Public spending on external research and development for the environment."""
+  externalResearchEnvironment: StatisticalSeries!
+  """Public spending on external research and development for health."""
+  externalResearchHealth: StatisticalSeries!
+  """Full-time equivalents worked in research by men employed at higher education institutions."""
+  universityResearchWorkMen: StatisticalSeries!
+  """Full-time equivalents worked in research by women employed at higher education institutions."""
+  universityResearchWorkWomen: StatisticalSeries!
+  """Headcounts, full-time equivalents and spending in millions of kronor for local and regional organisations."""
+  localResearchResourcesThrough2017: Measure!
+  """Expenditure by local and regional organisations by cost type in millions of kronor."""
+  localResearchCosts: Measure!
+  """In-house and commissioned research spending by local and regional organisations in millions of kronor."""
+  localResearchFinancing: Measure!
+  """In-house and commissioned research spending by local and regional organisations in millions of kronor."""
+  localResearchObjectives: Measure!
+  """Investment in research and development by university and faculty. Choose current prices or 1995 prices, in millions of kronor."""
+  researchInvestmentByFaculty: Measure!
+  """Spending on in-house research and development by sector from 2007 to 2017 in millions of kronor, including published margins."""
+  researchCostsByPerformer: Measure!
+  """External research contracts and financial support from local and regional organisations in millions of kronor."""
+  localResearchRecipients: Measure!
+  """Public spending on external research and development by sector and social or economic purpose in millions of kronor."""
+  commissionedResearchByPurpose: Measure!
+  """Local and regional research organisations by sex and occupation. Compare headcounts and full-time equivalents separately."""
+  localResearchByOccupation: Measure!
+  """Research and development work at institutions awarding research degrees, in full-time equivalents."""
+  historicalDisciplineStaffing: Measure!
+  """Full-time equivalents by institution, educational attainment and staff category, 1995–2003."""
+  historicalResearchQualifications: Measure!
+  """Full-time equivalents in research and development by discipline at higher education institutions, 1995–2003."""
+  historicalResearchDisciplines: Measure!
+  """Full-time equivalents in research and development by institution and staff category, 1995–2005. Institutional totals overlap individual universities."""
+  historicalResearchRoles: Measure!
+  """Research and development by university employees in full-time equivalents. Field definitions changed between 2011 and 2013."""
+  universityResearchTimeByField: Measure!
+  """Research and development by university employees in full-time equivalents, by role and field. Includes margins."""
+  universityResearchTimeByRole: Measure!
   """In-house and contracted research expenditure by funding source and type of public body."""
   researchCostsByFunder: Measure!
   """In-house and contracted research expenditure by objective and type of public body."""
@@ -39125,6 +39543,20 @@ type SwedishResearchAndDevelopment {
 }
 
 type SwedishResearchAndDevelopmentYear {
+  """In-house research and development by universities through 2017."""
+  historicalAcademicResearchSpending: Reading!
+  """In-house research and development by businesses through 2017."""
+  historicalBusinessResearchSpending: Reading!
+  """Public spending on external research and development for energy."""
+  externalResearchEnergy: Reading!
+  """Public spending on external research and development for the environment."""
+  externalResearchEnvironment: Reading!
+  """Public spending on external research and development for health."""
+  externalResearchHealth: Reading!
+  """Full-time equivalents worked in research by men employed at higher education institutions."""
+  universityResearchWorkMen: Reading!
+  """Full-time equivalents worked in research by women employed at higher education institutions."""
+  universityResearchWorkWomen: Reading!
   """Published margin in full-time equivalents for internal research work."""
   academicResearchMargin: Reading!
   """Full-time equivalents in internal research across all fields and roles."""
@@ -39186,6 +39618,36 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Headcounts, full-time equivalents and spending in millions of kronor for local and regional organisations."""
+  localResearchResourcesThrough2017: LocalResearchResourcesThrough2017Choices
+  """Expenditure by local and regional organisations by cost type in millions of kronor."""
+  localResearchCosts: LocalResearchCostsChoices
+  """In-house and commissioned research spending by local and regional organisations in millions of kronor."""
+  localResearchFinancing: LocalResearchFinancingChoices
+  """In-house and commissioned research spending by local and regional organisations in millions of kronor."""
+  localResearchObjectives: LocalResearchObjectivesChoices
+  """Investment in research and development by university and faculty. Choose current prices or 1995 prices, in millions of kronor."""
+  researchInvestmentByFaculty: ResearchInvestmentByFacultyChoices
+  """Spending on in-house research and development by sector from 2007 to 2017 in millions of kronor, including published margins."""
+  researchCostsByPerformer: ResearchCostsByPerformerChoices
+  """External research contracts and financial support from local and regional organisations in millions of kronor."""
+  localResearchRecipients: LocalResearchRecipientsChoices
+  """Public spending on external research and development by sector and social or economic purpose in millions of kronor."""
+  commissionedResearchByPurpose: CommissionedResearchByPurposeChoices
+  """Local and regional research organisations by sex and occupation. Compare headcounts and full-time equivalents separately."""
+  localResearchByOccupation: LocalResearchByOccupationChoices
+  """Research and development work at institutions awarding research degrees, in full-time equivalents."""
+  historicalDisciplineStaffing: HistoricalDisciplineStaffingChoices
+  """Full-time equivalents by institution, educational attainment and staff category, 1995–2003."""
+  historicalResearchQualifications: HistoricalResearchQualificationsChoices
+  """Full-time equivalents in research and development by discipline at higher education institutions, 1995–2003."""
+  historicalResearchDisciplines: HistoricalResearchDisciplinesChoices
+  """Full-time equivalents in research and development by institution and staff category, 1995–2005. Institutional totals overlap individual universities."""
+  historicalResearchRoles: HistoricalResearchRolesChoices
+  """Research and development by university employees in full-time equivalents. Field definitions changed between 2011 and 2013."""
+  universityResearchTimeByField: UniversityResearchTimeByFieldChoices
+  """Research and development by university employees in full-time equivalents, by role and field. Includes margins."""
+  universityResearchTimeByRole: UniversityResearchTimeByRoleChoices
   """In-house and contracted research expenditure by funding source and type of public body."""
   researchCostsByFunder: ResearchCostsByFunderChoices
   """In-house and contracted research expenditure by objective and type of public body."""
@@ -75902,4 +76364,573 @@ type HalfYearAsylumFacts {
   firstHalf: AnnualFact!
   """People seeking asylum from July through December."""
   secondHalf: AnnualFact!
+}
+
+"""Choose exact labels from monthlyRiverFlow.classifications. Omit a choice to browse."""
+input MonthlyRiverFlowChoices {
+  station: String
+  month: String
+}
+
+"""Choose exact labels from waterMonitoringSites.classifications. Omit a choice to browse."""
+input WaterMonitoringSitesChoices {
+  programme: String
+}
+
+"""Choose exact labels from serviceSurveyUncertainty.classifications. Omit a choice to browse."""
+input ServiceSurveyUncertaintyChoices {
+  assessment: String
+  sex: String
+}
+
+"""Choose exact labels from healthSurveyUncertainty.classifications. Omit a choice to browse."""
+input HealthSurveyUncertaintyChoices {
+  outcome: String
+  sex: String
+}
+
+"""Choose exact labels from recruitmentActivity.classifications. Omit a choice to browse."""
+input RecruitmentActivityChoices {
+  activity: String
+  group: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from recruitmentSuccess.classifications. Omit a choice to browse."""
+input RecruitmentSuccessChoices {
+  outcome: String
+  group: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from recruitmentConsequences.classifications. Omit a choice to browse."""
+input RecruitmentConsequencesChoices {
+  consequence: String
+  group: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from occupationalRecruitment.classifications. Omit a choice to browse."""
+input OccupationalRecruitmentChoices {
+  outcome: String
+  occupation: String
+  region: String
+  statistic: String
+}
+
+"""Choose exact labels from qualificationMatch.classifications. Omit a choice to browse."""
+input QualificationMatchChoices {
+  outcome: String
+  occupation: String
+  region: String
+  statistic: String
+}
+
+"""Choose exact labels from jobOpeningsByAvailability.classifications. Omit a choice to browse."""
+input JobOpeningsByAvailabilityChoices {
+  sector: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from businessOpeningsByArea.classifications. Omit a choice to browse."""
+input BusinessOpeningsByAreaChoices {
+  type: String
+  area: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from jobOpeningsByArea.classifications. Omit a choice to browse."""
+input JobOpeningsByAreaChoices {
+  type: String
+  area: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from openingsPerJobByIndustry.classifications. Omit a choice to browse."""
+input OpeningsPerJobByIndustryChoices {
+  type: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from openingsPerJobByArea.classifications. Omit a choice to browse."""
+input OpeningsPerJobByAreaChoices {
+  type: String
+  area: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from historicalBusinessVacancies.classifications. Omit a choice to browse."""
+input HistoricalBusinessVacanciesChoices {
+  breakdown: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from weeklyHoursAnnualBySex.classifications. Omit a choice to browse."""
+input WeeklyHoursAnnualBySexChoices {
+  edition: String
+  industry: String
+  sex: String
+}
+
+"""Choose exact labels from weeklyHoursQuarterlyBySex.classifications. Omit a choice to browse."""
+input WeeklyHoursQuarterlyBySexChoices {
+  edition: String
+  industry: String
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from weeklyHoursMonthlyBySex.classifications. Omit a choice to browse."""
+input WeeklyHoursMonthlyBySexChoices {
+  edition: String
+  industry: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from weeklyHoursAnnualByEmployment.classifications. Omit a choice to browse."""
+input WeeklyHoursAnnualByEmploymentChoices {
+  edition: String
+  industry: String
+  employment: String
+}
+
+"""Choose exact labels from weeklyHoursQuarterlyByEmployment.classifications. Omit a choice to browse."""
+input WeeklyHoursQuarterlyByEmploymentChoices {
+  edition: String
+  industry: String
+  employment: String
+  quarter: String
+}
+
+"""Choose exact labels from weeklyHoursMonthlyByEmployment.classifications. Omit a choice to browse."""
+input WeeklyHoursMonthlyByEmploymentChoices {
+  edition: String
+  industry: String
+  employment: String
+  month: String
+}
+
+"""Choose exact labels from universityResearchTimeByRole.classifications. Omit a choice to browse."""
+input UniversityResearchTimeByRoleChoices {
+  sex: String
+  institution: String
+  role: String
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from universityResearchTimeByField.classifications. Omit a choice to browse."""
+input UniversityResearchTimeByFieldChoices {
+  edition: String
+  sex: String
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalResearchRoles.classifications. Omit a choice to browse."""
+input HistoricalResearchRolesChoices {
+  institution: String
+  role: String
+}
+
+"""Choose exact labels from historicalResearchDisciplines.classifications. Omit a choice to browse."""
+input HistoricalResearchDisciplinesChoices {
+  institution: String
+  discipline: String
+}
+
+"""Choose exact labels from historicalResearchQualifications.classifications. Omit a choice to browse."""
+input HistoricalResearchQualificationsChoices {
+  institution: String
+  education: String
+  role: String
+}
+
+"""Choose exact labels from historicalDisciplineStaffing.classifications. Omit a choice to browse."""
+input HistoricalDisciplineStaffingChoices {
+  discipline: String
+  role: String
+}
+
+"""Choose exact labels from localResearchByOccupation.classifications. Omit a choice to browse."""
+input LocalResearchByOccupationChoices {
+  organisation: String
+  sex: String
+  occupation: String
+  statistic: String
+}
+
+"""Choose exact labels from commissionedResearchByPurpose.classifications. Omit a choice to browse."""
+input CommissionedResearchByPurposeChoices {
+  sector: String
+  purpose: String
+}
+
+"""Choose exact labels from localResearchRecipients.classifications. Omit a choice to browse."""
+input LocalResearchRecipientsChoices {
+  organisation: String
+  recipient: String
+  funding: String
+}
+
+"""Choose exact labels from researchCostsByPerformer.classifications. Omit a choice to browse."""
+input ResearchCostsByPerformerChoices {
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from researchInvestmentByFaculty.classifications. Omit a choice to browse."""
+input ResearchInvestmentByFacultyChoices {
+  institution: String
+  faculty: String
+  prices: String
+}
+
+"""Choose exact labels from localResearchObjectives.classifications. Omit a choice to browse."""
+input LocalResearchObjectivesChoices {
+  organisation: String
+  purpose: String
+  performance: String
+}
+
+"""Choose exact labels from localResearchFinancing.classifications. Omit a choice to browse."""
+input LocalResearchFinancingChoices {
+  organisation: String
+  funding: String
+  performance: String
+}
+
+"""Choose exact labels from localResearchCosts.classifications. Omit a choice to browse."""
+input LocalResearchCostsChoices {
+  organisation: String
+  cost: String
+}
+
+"""Choose exact labels from localResearchResourcesThrough2017.classifications. Omit a choice to browse."""
+input LocalResearchResourcesThrough2017Choices {
+  organisation: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAccountsByVintage.classifications. Omit a choice to browse."""
+input ApartmentAccountsByVintageChoices {
+  yearBasis: String
+  vintage: String
+  owner: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from cooperativeAccountsBySize.classifications. Omit a choice to browse."""
+input CooperativeAccountsBySizeChoices {
+  size: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAccountsByOwner.classifications. Omit a choice to browse."""
+input ApartmentAccountsByOwnerChoices {
+  owner: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from publicHousingAccounts.classifications. Omit a choice to browse."""
+input PublicHousingAccountsChoices {
+  size: String
+  item: String
+}
+
+"""Choose exact labels from publicHousingFinance.classifications. Omit a choice to browse."""
+input PublicHousingFinanceChoices {
+  size: String
+  item: String
+}
+
+"""Choose exact labels from apartmentFinanceByVintage.classifications. Omit a choice to browse."""
+input ApartmentFinanceByVintageChoices {
+  vintage: String
+  owner: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentFinanceByOwner.classifications. Omit a choice to browse."""
+input ApartmentFinanceByOwnerChoices {
+  owner: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from constructionCostAdjustment.classifications. Omit a choice to browse."""
+input ConstructionCostAdjustmentChoices {
+  decision: String
+  adjustment: String
+  statistic: String
+}
+
+"""Choose exact labels from industryGrowthContributions.classifications. Omit a choice to browse."""
+input IndustryGrowthContributionsChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from productionFactorWeights.classifications. Omit a choice to browse."""
+input ProductionFactorWeightsChoices {
+  industry: String
+  factor: String
+}
+
+"""Choose exact labels from quarterlyLabourInputs.classifications. Omit a choice to browse."""
+input QuarterlyLabourInputsChoices {
+  edition: String
+  industry: String
+  component: String
+  quarter: String
+}
+
+"""Choose exact labels from historicalIndustryOutput.classifications. Omit a choice to browse."""
+input HistoricalIndustryOutputChoices {
+  edition: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalProductionInputs.classifications. Omit a choice to browse."""
+input HistoricalProductionInputsChoices {
+  edition: String
+  industry: String
+  transaction: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyIndustryOutput.classifications. Omit a choice to browse."""
+input QuarterlyIndustryOutputChoices {
+  edition: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedQuarterlyOutput.classifications. Omit a choice to browse."""
+input AdjustedQuarterlyOutputChoices {
+  edition: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedQuarterlyHours.classifications. Omit a choice to browse."""
+input AdjustedQuarterlyHoursChoices {
+  edition: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from regionalOfficeholderProfiles.classifications. Omit a choice to browse."""
+input RegionalOfficeholderProfilesChoices {
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalOfficeholdersByParty.classifications. Omit a choice to browse."""
+input RegionalOfficeholdersByPartyChoices {
+  party: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalAssignmentsByPosition.classifications. Omit a choice to browse."""
+input RegionalAssignmentsByPositionChoices {
+  position: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalAssignmentsByBody.classifications. Omit a choice to browse."""
+input RegionalAssignmentsByBodyChoices {
+  body: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalAssignmentsByCommittee.classifications. Omit a choice to browse."""
+input RegionalAssignmentsByCommitteeChoices {
+  committee: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalPoliticalFees.classifications. Omit a choice to browse."""
+input RegionalPoliticalFeesChoices {
+  workload: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalCandidateProfiles.classifications. Omit a choice to browse."""
+input RegionalCandidateProfilesChoices {
+  sex: String
+  party: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalTermByPartyAndAge.classifications. Omit a choice to browse."""
+input RegionalTermByPartyAndAgeChoices {
+  sex: String
+  party: String
+  age: String
+  outcome: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalTermByBirthplace.classifications. Omit a choice to browse."""
+input RegionalTermByBirthplaceChoices {
+  sex: String
+  birthplace: String
+  outcome: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalTermByIncome.classifications. Omit a choice to browse."""
+input RegionalTermByIncomeChoices {
+  sex: String
+  income: String
+  outcome: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalTermByEducation.classifications. Omit a choice to browse."""
+input RegionalTermByEducationChoices {
+  sex: String
+  education: String
+  outcome: String
+  statistic: String
+}
+
+"""Choose exact labels from parliamentaryTermByAge.classifications. Omit a choice to browse."""
+input ParliamentaryTermByAgeChoices {
+  sex: String
+  age: String
+  outcome: String
+  statistic: String
+}
+
+type SpringDischargeFacts {
+  """Mean May flow at Niemisel on the Råneälven."""
+  niemisel: AnnualFact!
+  """Mean May flow at Mörrum on the Mörrumsån."""
+  morrum: AnnualFact!
+  """Mean May flow at Kukkolankoski Övre on the Torneälven."""
+  kukkola: AnnualFact!
+}
+
+type WaterMonitoringNetworkFacts {
+  """Registered groundwater monitoring sites."""
+  groundwater: AnnualFact!
+  """Registered sites for oceanography and marine biology."""
+  marine: AnnualFact!
+  """Registered sites for fish surveys."""
+  fish: AnnualFact!
+  """Registered sites for lake and stream monitoring."""
+  inland: AnnualFact!
+}
+
+type LibraryUncertaintyFacts {
+  """Uncertainty of the share reporting a good supply of books and periodicals."""
+  print: AnnualFact!
+  """Uncertainty of the share reporting a good digital library collection."""
+  digital: AnnualFact!
+}
+
+type RecruitmentResultsFacts {
+  """Percentage recruiting as many people as sought across all sectors."""
+  met: AnnualFact!
+  """Percentage recruiting fewer people than sought across all sectors."""
+  missed: AnnualFact!
+}
+
+type OpeningsByAvailabilityFacts {
+  """Total job openings in the fourth quarter."""
+  total: AnnualFact!
+  """Jobs available for immediate start in the fourth quarter."""
+  immediate: AnnualFact!
+}
+
+type ResearchWorkBySexFacts {
+  """Full-time equivalents worked in research by women employed at higher education institutions."""
+  women: AnnualFact!
+  """Full-time equivalents worked in research by men employed at higher education institutions."""
+  men: AnnualFact!
+}
+
+type PublicResearchOrdersFacts {
+  """Public spending on external research and development for health."""
+  health: AnnualFact!
+  """Public spending on external research and development for the environment."""
+  environment: AnnualFact!
+  """Public spending on external research and development for energy."""
+  energy: AnnualFact!
+}
+
+type HistoricalResearchByPerformerFacts {
+  """In-house research and development by businesses through 2017."""
+  business: AnnualFact!
+  """In-house research and development by universities through 2017."""
+  universities: AnnualFact!
+}
+
+type ApartmentOperatingCostsFacts {
+  """Annual operating costs per square metre in housing cooperatives."""
+  cooperatives: AnnualFact!
+  """Annual operating costs per square metre of privately owned apartment buildings."""
+  privateOwners: AnnualFact!
+}
+
+type ProductivityContributionsFacts {
+  """Contribution to gross output growth for market and own-use producers."""
+  output: AnnualFact!
+  """Contribution to value added growth for market and own-use producers."""
+  valueAdded: AnnualFact!
+}
+
+type IndustryWorkVolumeFacts {
+  """Aggregate weekly hours worked by women across industries, 1987–2004."""
+  women: AnnualFact!
+  """Aggregate weekly hours worked by men across industries, 1987–2004."""
+  men: AnnualFact!
+}
+
+type RegionalAssignmentsFacts {
+  """Assignments on regional assemblies across Sweden."""
+  assembly: AnnualFact!
+  """Assignments on regional executive boards across Sweden."""
+  executive: AnnualFact!
+}
+
+type YoungMemberTermFacts {
+  """Elected members aged 18–29 who served the entire parliamentary term."""
+  completed: AnnualFact!
+  """Elected members aged 18–29 who left parliament before the term ended."""
+  resigned: AnnualFact!
 }

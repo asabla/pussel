@@ -20,6 +20,19 @@ def run(query):
 
 
 cases = {
+    "water.springDischarge": "niemisel morrum kukkola",
+    "environment.waterMonitoringNetwork": "groundwater marine fish inland",
+    "publicOpinion.libraryUncertainty": "print digital",
+    "work.recruitmentResults": "met missed",
+    "work.openingsByAvailability": "total immediate",
+    "researchAndDevelopment.researchWorkBySex": "women men",
+    "researchAndDevelopment.publicResearchOrders": "health environment energy",
+    "researchAndDevelopment.historicalResearchByPerformer": "business universities",
+    "housing.apartmentOperatingCosts": "cooperatives privateOwners",
+    "economy.productivityContributions": "output valueAdded",
+    "work.industryWorkVolume": "women men",
+    "elections.regionalAssignments": "assembly executive",
+    "elections.youngMemberTerms": "completed resigned",
     "weather.annualSunshine": "stockholm gothenburg lund",
     "disabilitySupport.activityPlanning": "current participation goals",
     "governmentAccounts.purchasedCare": "familyCare childcare",

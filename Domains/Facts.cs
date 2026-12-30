@@ -816,6 +816,19 @@ public sealed partial class Discovery
         BindGraduateTransitions();
         BindPopulationAndArea();
         BindAsylumByHalf();
+        BindSpringDischarge();
+        BindWaterMonitoringNetwork();
+        BindLibraryUncertainty();
+        BindRecruitmentResults();
+        BindOpeningsByAvailability();
+        BindResearchWorkBySex();
+        BindPublicResearchOrders();
+        BindHistoricalResearchByPerformer();
+        BindApartmentOperatingCosts();
+        BindProductivityContributions();
+        BindIndustryWorkVolume();
+        BindRegionalAssignments();
+        BindYoungMemberTerms();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5755,6 +5768,88 @@ public sealed partial class Discovery
     {
         Map("HalfYearAsylumFacts.firstHalf", "migration.firstHalfAsylumApplicants", "persons");
         Map("HalfYearAsylumFacts.secondHalf", "migration.secondHalfAsylumApplicants", "persons");
+    }
+
+    private void BindSpringDischarge()
+    {
+        Map("SpringDischargeFacts.niemisel", "water.mayFlowNiemisel", "m³/s");
+        Map("SpringDischargeFacts.morrum", "water.mayFlowMorrum", "m³/s");
+        Map("SpringDischargeFacts.kukkola", "water.mayFlowKukkola", "m³/s");
+    }
+
+    private void BindWaterMonitoringNetwork()
+    {
+        Map("WaterMonitoringNetworkFacts.groundwater", "environment.registeredGroundwaterSites", "sites");
+        Map("WaterMonitoringNetworkFacts.marine", "environment.registeredMarineSites", "sites");
+        Map("WaterMonitoringNetworkFacts.fish", "environment.registeredFishSurveySites", "sites");
+        Map("WaterMonitoringNetworkFacts.inland", "environment.registeredInlandWaterSites", "sites");
+    }
+
+    private void BindLibraryUncertainty()
+    {
+        Map("LibraryUncertaintyFacts.print", "publicOpinion.printCollectionUncertainty", "percentage points");
+        Map("LibraryUncertaintyFacts.digital", "publicOpinion.digitalCollectionUncertainty", "percentage points");
+    }
+
+    private void BindRecruitmentResults()
+    {
+        Map("RecruitmentResultsFacts.met", "work.thirdQuarterHiringMet", "%");
+        Map("RecruitmentResultsFacts.missed", "work.thirdQuarterHiringMissed", "%");
+    }
+
+    private void BindOpeningsByAvailability()
+    {
+        Map("OpeningsByAvailabilityFacts.total", "work.fourthQuarterOpenings", "jobs");
+        Map("OpeningsByAvailabilityFacts.immediate", "work.fourthQuarterImmediateOpenings", "jobs");
+    }
+
+    private void BindResearchWorkBySex()
+    {
+        Map("ResearchWorkBySexFacts.women", "researchAndDevelopment.universityResearchWorkWomen", "full-time equivalents");
+        Map("ResearchWorkBySexFacts.men", "researchAndDevelopment.universityResearchWorkMen", "full-time equivalents");
+    }
+
+    private void BindPublicResearchOrders()
+    {
+        Map("PublicResearchOrdersFacts.health", "researchAndDevelopment.externalResearchHealth", "million SEK");
+        Map("PublicResearchOrdersFacts.environment", "researchAndDevelopment.externalResearchEnvironment", "million SEK");
+        Map("PublicResearchOrdersFacts.energy", "researchAndDevelopment.externalResearchEnergy", "million SEK");
+    }
+
+    private void BindHistoricalResearchByPerformer()
+    {
+        Map("HistoricalResearchByPerformerFacts.business", "researchAndDevelopment.historicalBusinessResearchSpending", "million SEK");
+        Map("HistoricalResearchByPerformerFacts.universities", "researchAndDevelopment.historicalAcademicResearchSpending", "million SEK");
+    }
+
+    private void BindApartmentOperatingCosts()
+    {
+        Map("ApartmentOperatingCostsFacts.cooperatives", "housing.cooperativeOperatingCosts", "SEK per m²");
+        Map("ApartmentOperatingCostsFacts.privateOwners", "housing.privateApartmentOperatingCosts", "SEK per m²");
+    }
+
+    private void BindProductivityContributions()
+    {
+        Map("ProductivityContributionsFacts.output", "economy.productivityInGrossOutput", "percentage points");
+        Map("ProductivityContributionsFacts.valueAdded", "economy.productivityInValueAdded", "percentage points");
+    }
+
+    private void BindIndustryWorkVolume()
+    {
+        Map("IndustryWorkVolumeFacts.women", "work.historicalWeeklyHoursWomen", "10,000 hours");
+        Map("IndustryWorkVolumeFacts.men", "work.historicalWeeklyHoursMen", "10,000 hours");
+    }
+
+    private void BindRegionalAssignments()
+    {
+        Map("RegionalAssignmentsFacts.assembly", "elections.regionalAssemblyAssignments", "positions");
+        Map("RegionalAssignmentsFacts.executive", "elections.regionalExecutiveAssignments", "positions");
+    }
+
+    private void BindYoungMemberTerms()
+    {
+        Map("YoungMemberTermFacts.completed", "elections.youngMembersCompletingTerm", "persons");
+        Map("YoungMemberTermFacts.resigned", "elections.youngMembersResigning", "persons");
     }
 
     private void BindEcosystems()

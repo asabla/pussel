@@ -1,0 +1,14 @@
+query PublicResearchObjectives {
+  discover(topic: "researchAndDevelopment", search: "utlagd FoU socioekonomiskt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      publicResearchOrders(year: 2025) {
+        health { value unit source { publisher licence } }
+        environment { value unit }
+        energy { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query IndustryProductivity {
+  discover(topic: "economy", search: "multifaktorproduktivitet tillväxt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      productivityContributions(year: 2013) {
+        output { value unit source { publisher licence } }
+        valueAdded { value unit }
+      }
+    }
+  }
+}

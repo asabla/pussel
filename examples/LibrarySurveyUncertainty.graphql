@@ -1,0 +1,14 @@
+# These are uncertainty margins in percentage points.
+query LibrarySurveyUncertainty {
+  discover(topic: "publicOpinion", search: "osäkerhetstal bibliotek digitalt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      libraryUncertainty(year: 2025) {
+        print { value unit source { publisher licence } }
+        digital { value unit }
+      }
+    }
+  }
+}

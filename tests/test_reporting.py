@@ -748,6 +748,18 @@ class PublicRecords(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Empty"):
             public_inventories.permit_counts([], layout)
 
+    def test_monitoring_programme_must_match_the_published_feed(self):
+        name = "SE_EF_StnReg_DV_Grundvatten"
+        root = f"https://stationsregister.miljodatasamverkan.se/docs/atom/{name}"
+        linked = {f"{root}/atomDatasetFeed-{name}.xml"}
+        url = f"{root}/{name}.zip"
+        layer = name + ".gml"
+        self.assertTrue(public_inventories.monitoring_link(layer, url, linked))
+        self.assertFalse(public_inventories.monitoring_link(layer, url, set()))
+        self.assertFalse(
+            public_inventories.monitoring_link(layer, url + ".zip", linked)
+        )
+
     def test_monitoring_archives_require_one_reviewed_layer(self):
         data = BytesIO()
         with ZipFile(data, "w") as archive:

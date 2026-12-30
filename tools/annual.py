@@ -26,6 +26,7 @@ import annual_services
 import annual_weather
 import catalogue_counts
 import monitoring
+import public_inventories
 import registers
 import species
 import temperature
@@ -941,10 +942,20 @@ def verify_layout(key, plan, source, records):
                 annual_ocean.archive_link(plan["layout"], source["url"], linked),
                 key + " unlinked ocean archive",
             )
+        elif plan["provider"] == "NatureArchive" and "programme" in plan["layout"]:
+            require(
+                public_inventories.monitoring_link(
+                    plan["layout"]["layer"], source["url"], linked
+                ),
+                key + " unlinked monitoring layer",
+            )
         elif plan["provider"] == "HydroObs":
             require(
                 annual_flow.archive_link(
-                    plan["layout"]["station"], source["url"], linked
+                    plan["layout"]["station"],
+                    source["url"],
+                    linked,
+                    plan["layout"].get("parameter", "1"),
                 ),
                 key + " unlinked discharge archive",
             )
@@ -977,6 +988,10 @@ def verify_layout(key, plan, source, records):
         else:
             require(set(urls.values()) <= linked, key + " unlinked distribution")
 
+    verify_report_links(key, plan, source, records)
+
+
+def verify_report_links(key, plan, source, records):
     for year, part in plan["layout"].get("files", {}).items():
         if plan["provider"] == "KB":
             require(

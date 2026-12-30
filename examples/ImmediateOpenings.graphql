@@ -1,0 +1,18 @@
+query ImmediateOpenings {
+  discover(topic: "work", search: "lediga jobb omgående tillträde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      openingsByAvailability(year: 2025) {
+        total { value unit source { publisher licence } }
+        immediate { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { jobOpeningsByAvailability: { sector: "All", statistic: "Openings margin", quarter: "Q4" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

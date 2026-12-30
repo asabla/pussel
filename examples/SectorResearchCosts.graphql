@@ -1,0 +1,13 @@
+query SectorResearchCosts {
+  discover(topic: "researchAndDevelopment", search: "egen FoU utgifter sektor felmarginal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      historicalResearchByPerformer(year: 2017) {
+        business { value unit source { publisher licence } }
+        universities { value unit }
+      }
+    }
+  }
+}

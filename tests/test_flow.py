@@ -1,4 +1,4 @@
-"""A discharge year needs one approved daily mean per calendar day."""
+"""Check daily coverage and independent monthly means at gauging stations."""
 
 import unittest
 from datetime import date, timedelta
@@ -57,6 +57,43 @@ class Discharge(unittest.TestCase):
         self.assertTrue(annual_flow.archive_link("20", url, linked))
         self.assertFalse(annual_flow.archive_link("21", url, linked))
         self.assertFalse(annual_flow.archive_link("20", url, set()))
+
+
+MONTHLY = """Stationsnamn;StationsId
+NIEMISEL;20
+
+Parameternamn;Enhet
+Vattenföring (Månad);m³/s
+
+Månad;Vattenföring (Månad);Kvalitet;;
+"""
+
+
+class MonthlyDischarge(unittest.TestCase):
+    def read(self, rows):
+        raw = (MONTHLY + rows).encode("utf-8-sig")
+        return list(annual_flow.discharge(raw, dict(STATION, parameter="10")))
+
+    def test_only_approved_months_contribute_even_with_reverse_flow(self):
+        rows = self.read("2024-01;0;G\n2024-02;13;O\n2024-03;39;Y\n2024-04;-2;G")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0][0][1], ("Month", "01", "01"))
+        self.assertEqual(rows[0][1:], ("m³/s", 2024, 0, "G"))
+        self.assertEqual(rows[1][0][1], ("Month", "04", "04"))
+        self.assertEqual(rows[1][3], -2)
+
+    def test_ambiguous_or_invalid_months_fail_the_import(self):
+        for row in ("2024-01;5;G", "2024-13;0;G", "2024-02;NaN;G", "2024-02;1;X"):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.read("2024-01;8;O\n" + row)
+
+    def test_monthly_archive_cannot_use_the_daily_catalogue_entry(self):
+        root = annual_flow.ROOT
+        url = f"{root}/1.0/parameter/10/station/20/period/corrected-archive/data.csv"
+        daily = {f"{root}/latest/parameter/1.json"}
+        monthly = {f"{root}/latest/parameter/10.json"}
+        self.assertFalse(annual_flow.archive_link("20", url, daily, "10"))
+        self.assertTrue(annual_flow.archive_link("20", url, monthly, "10"))
 
 
 if __name__ == "__main__":

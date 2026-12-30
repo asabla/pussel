@@ -19,6 +19,24 @@ root = Path(__file__).resolve().parents[1]
 
 
 class Architecture(unittest.TestCase):
+    def test_discovery_keeps_ordered_series_metadata_without_observations(self):
+        sources = [{"id": "survey"}]
+        rows = [
+            dict(id=key, sourceId="survey", label=key, unit="persons", axes=[])
+            for key in ("second", "first")
+        ]
+        panel = dict(
+            sources=sources,
+            records=[{"kind": "DATASET"}],
+            series=[dict(row, points=[dict(year=2025, value=0)]) for row in rows],
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "panel.gz"
+            path.write_bytes(gzip.compress(packages.encode(panel)))
+            self.assertEqual(
+                semantics.discovery_metadata(path), dict(sources=sources, series=rows)
+            )
+
     def test_measure_and_shortcut_cannot_share_a_public_field(self):
         concepts = [
             ["@housing", "Housing", "Homes and rents."],
@@ -155,7 +173,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 9603)
+        self.assertEqual(len(linked), 9699)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])
@@ -179,7 +197,7 @@ class Architecture(unittest.TestCase):
             release = next(panel)
             release["series"] = []
             for row in panel:
-                del row["points"]
+                row["points"] = ()
                 row.pop("locations", None)
                 release["series"].append(row)
             primary = next(

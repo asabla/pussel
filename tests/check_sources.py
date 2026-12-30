@@ -320,6 +320,18 @@ def ocean_cells(layout, raw):
 
 
 def discharge_cells(layout, raw):
+    if layout.get("parameter") == "10":
+        lines = raw.decode("utf-8-sig").splitlines()
+        for row in csv.DictReader(lines[6:], delimiter=";"):
+            if row["Kvalitet"] == "G":
+                year, month = row["Månad"].split("-")
+                yield (
+                    (layout["station"], month),
+                    int(year),
+                    float(row["Vattenföring (Månad)"]),
+                )
+        return
+
     by_year = defaultdict(dict)
     rows = raw.decode("utf-8-sig").splitlines()
     for row in rows[7:]:
@@ -1246,14 +1258,21 @@ def directive_cells(layout, raw):
 def check_nature_archive(raw, series, captured):
     with ZipFile(io.BytesIO(raw)) as z:
         (layer,) = z.infolist()
-        assert layer.file_size <= 64 * 1024**2
+        assert layer.file_size <= 72 * 1024**2
         with z.open(layer) as stream:
             ids = {
                 line.split(b'gml:id="')[1].split(b'"')[0]
                 for line in stream
                 if b"<ef:EnvironmentalMonitoringFacility " in line
             }
-    return check_snapshot_counts(series, captured, {"Birds and butterflies": len(ids)})
+    programme = {
+        "Grundvatten": "Groundwater",
+        "Oceanografi_marinbiologi": "Oceanography and marine biology",
+        "Provfiske": "Fish surveys",
+        "Sjoar_vattendrag": "Lakes and streams",
+        "Naturdata_faglar_fjarilar": "Birds and butterflies",
+    }[layer.filename.removeprefix("SE_EF_StnReg_DV_").removesuffix(".gml")]
+    return check_snapshot_counts(series, captured, {programme: len(ids)})
 
 
 def check_transport_inventory(raw, series, captured):
@@ -1964,7 +1983,8 @@ def calendar_year(axis, labels, code, provider, period=None):
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
         spans = (1, 3, 4) if provider == "FOHM" else (0, 1, 2)
-        assert int(end) - int(start) in ((4,) if period == "fiveYear" else spans)
+        expected = {"fourYear": (3,), "fiveYear": (4,)}
+        assert int(end) - int(start) in expected.get(period, spans)
         return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])

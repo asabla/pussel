@@ -1,0 +1,14 @@
+# Members aged 18–29 elected to the term ending in 2022.
+query YoungMemberTerms {
+  discover(topic: "elections", search: "riksdagsval avhopp ålder mandatperiod") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      youngMemberTerms(year: 2022) {
+        completed { value unit source { publisher licence } }
+        resigned { value unit }
+      }
+    }
+  }
+}

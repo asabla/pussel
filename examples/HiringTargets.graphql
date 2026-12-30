@@ -1,0 +1,19 @@
+# Keep quarter, workplace group and weighting fixed when selecting the margin.
+query HiringTargets {
+  discover(topic: "work", search: "lyckats rekrytera arbetsställen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      recruitmentResults(year: 2025) {
+        met { value unit source { publisher licence } }
+        missed { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { recruitmentSuccess: { outcome: "Missed hiring target", group: "All sectors", statistic: "Share margin", quarter: "Q3" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

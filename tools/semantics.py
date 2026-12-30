@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import categories
+from packages import digest, read_panel
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
@@ -542,9 +543,22 @@ def comparison_bindings(groups, release):
     return bindings
 
 
+def discovery_metadata(panel):
+    # The vocabulary depends on series labels, units and axes. Keeping years
+    # of observations here would make compilation grow with the full panel.
+    rows = read_panel(panel)
+    sources = next(rows)["sources"]
+    series = []
+    for row in rows:
+        del row["points"]
+        series.append(row)
+    return dict(sources=sources, series=series)
+
+
 def main():
-    raw = (DATA / "national.json.gz").read_bytes()
-    release = json.loads(gzip.decompress(raw))
+    panel = DATA / "national.json.gz"
+    revision = digest(panel)
+    release = discovery_metadata(panel)
     sources = {s["id"]: s for s in release["sources"]}
     by = defaultdict(list)
     for s in release["series"]:
@@ -561,15 +575,20 @@ def main():
     evidence = review_evidence(
         mapping("evidence.json"), release, set(primary), mapping("headlines.json")
     )
+    bindings = comparison_bindings(groups, release)
+    del release
+    # Each primary input belongs to one group. Release its axes as soon as
+    # that group has its public classifications.
     for g in groups:
-        encode_group(g, [s for k in g["inputs"] for s in by[k]], sources, selected)
+        encode_group(
+            g, [s for k in g["inputs"] for s in by.pop(k, [])], sources, selected
+        )
     topics = list(topics.values())
     if inputs or headlines:
         raise ValueError("Unbound source or field")
 
-    bindings = comparison_bindings(groups, release)
     bundle = dict(
-        revision=hashlib.sha256(raw).hexdigest(),
+        revision=revision,
         topics=topics,
         themes=THEMES,
         bindings=bindings,

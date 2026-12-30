@@ -1,0 +1,24 @@
+# Use the same floor area basis for both values.
+query ApartmentFinances {
+  discover(topic: "housing", search: "flerbostadshus fastighetsägarkategori drift") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      apartmentOperatingCosts(year: 2015) {
+        cooperatives { value unit source { publisher licence } }
+        privateOwners { value unit }
+      }
+    }
+    gross: findSeries(selection: {
+      housing: { apartmentAccountsByOwner: { owner: "Housing cooperatives", item: "Gross revenue", statistic: "Estimate" } }
+    }) {
+      edges { node { fact(year: 2015) { value unit } } }
+    }
+    net: findSeries(selection: {
+      housing: { apartmentAccountsByOwner: { owner: "Housing cooperatives", item: "Net revenue", statistic: "Estimate" } }
+    }) {
+      edges { node { fact(year: 2015) { value unit } } }
+    }
+  }
+}

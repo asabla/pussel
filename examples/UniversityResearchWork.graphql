@@ -1,0 +1,13 @@
+query UniversityResearchWork {
+  discover(topic: "researchAndDevelopment", search: "årsverken vetenskapsområde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      researchWorkBySex(year: 2017) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

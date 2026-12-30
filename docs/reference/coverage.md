@@ -1,17 +1,17 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,529 | 1,953,754 | 14,161,253 |
+| SCB PxWeb v2 | 2,611 | 2,022,909 | 14,641,006 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
-| Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
+| Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
 | Västra Götalandsregionen, art and service directories | 6 | 21 | 21 |
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
-| Kolada, national indicators | 4,573 | 8,416 | 102,632 |
+| Kolada, national indicators | 4,582 | 8,443 | 102,794 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
@@ -58,7 +58,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
 | Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
-| SMHI HydroObs, daily discharge | 31 | 93 | 6,516 |
+| SMHI HydroObs, daily and monthly discharge | 69 | 549 | 38,223 |
 | SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
 | Region Skåne, population outlook | 1 | 418 | 418 |
 | Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
@@ -101,9 +101,26 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,853** | **2,704,920** | **19,218,272** |
+| **Total** | **9,986** | **2,774,562** | **19,729,898** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,853 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,686 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,986 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,782 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## River flow, public research, housing and work
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 82 | 69,155 | 479,753 | 1970–2026 | CC0 1.0 |
+| SMHI HydroObs, monthly mean discharge | 38 | 456 | 31,707 | 1950–2025 | CC BY 4.0 |
+| Kolada, national survey uncertainty | 9 | 27 | 162 | 2007–2025 | CC BY 4.0 |
+| Swedish Agency for Marine and Water Management and SLU, monitoring registers | 4 | 4 | 4 | 2026 | CC0 1.0 |
+| **Total** | **133** | **69,642** | **511,626** | | |
+
+These 96 portal datasets add 64 measures in nine subjects. The year ranges cover each feed as a whole.
+
+- [SMHI](https://opendata-download-hydroobs.smhi.se/api/version/latest/parameter/10.json) publishes monthly flow at gauges. Pussel selects 38 gauges in separate catchments and keeps only approved monthly means through 2025. All 38 archives link to one portal dataset. Individual station histories have gaps.
+- The [monitoring register](https://stationsregister.miljodatasamverkan.se/docs/atom/atomTopFeed.xml) provides four snapshots. Pussel counts distinct registered sites per programme in the files retrieved in 2026. A site may appear in multiple programmes or have no recent samples. Counts give no information about water quality.
+- [Kolada](https://www.kolada.se/) provides uncertainty in percentage points for published resident survey shares. Sex, survey item and year must match the estimate.
+- [Statistics Sweden](https://www.statistikdatabasen.scb.se/) provides recruitment surveys, research expenditure, building accounts, national accounts, working hours and election statistics. Historical industry classifications and national accounts editions overlap. Regional assignments cover the term ending in 2026. Parliamentary term outcomes run through 2022.
 
 ## Sunshine, prices, education and living conditions
 

@@ -9,12 +9,23 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
+def monitoring_link(layer, url, linked):
+    # The portal lists the Atom feed. Its ZIP and sole GML layer share a stem.
+    stem = layer.removesuffix(".gml")
+    if not stem.startswith("SE_EF_StnReg_DV_") or not stem.replace("_", "").isalnum():
+        return False
+    root = f"https://stationsregister.miljodatasamverkan.se/docs/atom/{stem}"
+    return (
+        f"{root}/atomDatasetFeed-{stem}.xml" in linked and url == f"{root}/{stem}.zip"
+    )
+
+
 def monitoring_sites(raw, layout):
     # Monitoring routes may be generalised to the same grid centre. Count
     # identifiers even where no public point is supplied and omit coordinates.
     with ZipFile(BytesIO(raw)) as archive:
         (layer,) = archive.infolist()
-        if layer.filename != layout["layer"] or layer.file_size > 64 * 1024**2:
+        if layer.filename != layout["layer"] or layer.file_size > 72 * 1024**2:
             raise ValueError("Unexpected monitoring layer")
         with archive.open(layer) as stream:
             sites = set()
@@ -33,7 +44,7 @@ def monitoring_sites(raw, layout):
                 feature.clear()
     if not sites:
         raise ValueError("Empty monitoring register")
-    return {"Birds and butterflies": len(sites)}
+    return {layout.get("programme", "Birds and butterflies"): len(sites)}
 
 
 def permit_counts(rows, layout):
