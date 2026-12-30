@@ -15,6 +15,11 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 
 | Question | Measure or annual field under `sweden` | Selection |
 | --- | --- | --- |
+| How is district heat produced? | [`energy.districtHeatingMethods`](../../examples/HeatAndPower.graphql) | Production method and flow. Select district heat output to compare methods in MWh |
+| How do study circles meet? | [`adultEducation.studyFormats`](../../examples/LearningAndLibraries.graphql) | Activity, format and statistic. Events, hours and participants have different units |
+| How do residents rate library services? | [`publicOpinion.cultureAccessByBackground`](../../examples/LearningAndLibraries.graphql) | Question, respondent group and statistic. Ratings use percent and uncertainty uses percentage points |
+| Where was school aid withdrawn for absence? | [`studentFinance.schoolAidWithdrawals`](../../examples/CountyParticipation.graphql) | School, county of residence, sex and statistic, by academic year ending in the selected year |
+| How many municipalities joined the care survey? | [`elderCare.countySurveyCoverage`](../../examples/CountyParticipation.graphql) | County and statistic. Use the same year when reading `countyAntibiotics` |
 | How many people are satisfied at work? | [`work.workingConditionsByIndustry`](../../examples/JobQuality.graphql) | Question, sex, industry and statistic. The confidence interval half-width uses percentage points |
 | How did crop yields vary? | [`agriculture.cropYieldHistory`](../../examples/ProductionAreas.graphql) | Production area and crop. Use the published Swedish area names |
 | How many students received aid abroad? | [`studentFinance.overseasAid`](../../examples/OverseasAid.graphql) | Two half-year counts. Use `studyRegionsByHalf` for region, education, study type, sex and half |
@@ -113,6 +118,8 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 A shared year is an index. Check `source.method` and `source.notes` for the period and population. For school health measures, `breakdown` specifies the meaning of `group`. Select one breakdown even when requesting its total. For daily temperature extremes, the `station` and `statistic` choices on `weather.temperatureThresholds` select one station series.
 
 ## Map locations
+
+[PublicFacilities](../../examples/PublicFacilities.graphql) selects public jetties in Lidingö through `culture.waterfrontAccess` and bicycle parking in Lomma through `transport.travelFacilities`. Other mapped measures include `connectivity.wifiLocations`, `culture.outdoorAmenities`, `culture.sportsSites`, `culture.heritageLocations` and `publicAdministration.wasteBinLocations`. Browse `classifications` for the supported area and feature pairs.
 
 `StatisticalSeries.locations(within, search, first, after)` returns a `SitePage` for a mapped series. A series without a spatial snapshot returns null. A valid filter with no matches returns a page with zero results. The `snapshot` field is the UTC register date. Each node has a stable site ID, a nullable name, longitude and latitude.
 
@@ -378,7 +385,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,245 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,370 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

@@ -659,6 +659,14 @@ public sealed partial class Discovery
         BindJobQuality();
         BindGuardianship();
         BindVoterGroups();
+        BindCountyTransitionAid();
+        BindCountyCareSurvey();
+        BindHistoricalEnergySupply();
+        BindHeatSources();
+        BindStudyCircles();
+        BindResearchFundingShare();
+        BindLodging();
+        BindLibraryRatings();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4614,6 +4622,58 @@ public sealed partial class Discovery
     {
         Map("VoterGroupFacts.youngAdults", "elections.youngMunicipalVoters", "%");
         Map("VoterGroupFacts.olderAdults", "elections.olderMunicipalVoters", "%");
+    }
+
+    private void BindCountyTransitionAid()
+    {
+        Map("CountyTransitionAidFacts.stockholm", "studentFinance.transitionStockholm", "persons");
+        Map("CountyTransitionAidFacts.skane", "studentFinance.transitionSkane", "persons");
+    }
+
+    private void BindCountyCareSurvey()
+    {
+        Map("CountyCareSurveyFacts.stockholm", "elderCare.careCoverageStockholm", "%");
+        Map("CountyCareSurveyFacts.skane", "elderCare.careCoverageSkane", "%");
+        Map("CountyCareSurveyFacts.vasterbotten", "elderCare.careCoverageVasterbotten", "%");
+    }
+
+    private void BindHistoricalEnergySupply()
+    {
+        Map("HistoricalEnergySupplyFacts.imports", "energy.historicalPowerImports", "TJ");
+        Map("HistoricalEnergySupplyFacts.exports", "energy.historicalPowerExports", "TJ");
+    }
+
+    private void BindHeatSources()
+    {
+        Map("HeatSourceFacts.combinedPlants", "energy.cogenerationHeat", "MWh");
+        Map("HeatSourceFacts.heatPumps", "energy.pumpedHeat", "MWh");
+        Map("HeatSourceFacts.wasteHeat", "energy.recoveredHeat", "MWh");
+    }
+
+    private void BindStudyCircles()
+    {
+        Map("StudyCircleFacts.distance", "adultEducation.distanceCircles", "events");
+        Map("StudyCircleFacts.inPerson", "adultEducation.inPersonCircles", "events");
+        Map("StudyCircleFacts.blended", "adultEducation.blendedCircles", "events");
+    }
+
+    private void BindResearchFundingShare()
+    {
+        Map("ResearchFundingShareFacts.civilian", "researchAndDevelopment.civilResearchFunds", "million SEK");
+        Map("ResearchFundingShareFacts.share", "researchAndDevelopment.researchAppropriationShare", "%");
+    }
+
+    private void BindLodging()
+    {
+        Map("LodgingCapacityFacts.beds", "tourism.lodgingBeds", "beds");
+        Map("LodgingCapacityFacts.nights", "tourism.lodgingNights", "guest nights");
+        Map("LodgingCapacityFacts.occupancy", "tourism.lodgingOccupancy", "%");
+    }
+
+    private void BindLibraryRatings()
+    {
+        Map("LibraryRatingFacts.books", "publicOpinion.libraryBookRating", "%");
+        Map("LibraryRatingFacts.digital", "publicOpinion.digitalCollectionRating", "%");
     }
 
     private void BindEcosystems()

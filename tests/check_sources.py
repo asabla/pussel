@@ -839,7 +839,11 @@ def check_mapped_listings(layout, raw, series, captured):
     expected = []
     if layout["format"] == "geojson":
         for feature in json.loads(raw)["features"]:
-            lon, lat = feature["geometry"]["coordinates"]
+            geometry = feature["geometry"]
+            if geometry["type"] == "MultiPoint":
+                ((lon, lat),) = geometry["coordinates"]
+            else:
+                lon, lat = geometry["coordinates"]
             expected.append((lat, lon, feature["properties"][layout["name"]].strip()))
     else:
         records = (

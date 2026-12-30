@@ -28,6 +28,20 @@ class CountySelection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "county"):
             annual.validate_scope("aid", self.plan, self.codes, self.categories)
 
+    def test_combined_county_and_municipality_table_checks_each_selected_county(self):
+        axis = "Folkbokföring län/kommun"
+        labels = {
+            str(3 + 9 * i): f"{code} {official}"
+            for i, (code, (_, official)) in enumerate(annual.COUNTIES.items())
+        }
+        codes = {axis: list(labels)}
+        plan = dict(provider="CSN", countyAxis=axis, slice=codes)
+        categories = {axis: dict(label=labels)}
+        annual.validate_scope("aid", plan, codes, categories)
+        labels["12"] = "0114 Upplands Väsby"
+        with self.assertRaisesRegex(ValueError, "county"):
+            annual.validate_scope("aid", plan, codes, categories)
+
     def test_swedish_total_cannot_replace_a_county(self):
         self.plan["slice"][self.axis][0] = "2"
         with self.assertRaisesRegex(ValueError, "county"):

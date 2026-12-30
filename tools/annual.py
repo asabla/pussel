@@ -249,9 +249,17 @@ COUNTIES = {
 def validate_counties(key, plan, codes, cats):
     axis = plan["countyAxis"]
     expected = {}
-    for ordinal, (code, (name, official)) in enumerate(COUNTIES.items(), start=3):
+    # In a combined list, municipal rows interrupt the sequence of county
+    # ordinals. Check all 21 published names and codes before using that order.
+    combined = axis == "Folkbokföring län/kommun" and plan["provider"] == "CSN"
+    if combined:
+        require(len(codes[axis]) == len(COUNTIES), key + " incomplete county list")
+    for position, (code, (name, official)) in enumerate(COUNTIES.items()):
+        if combined:
+            expected[codes[axis][position]] = f"{code} {official}"
+            continue
         if axis == "Folkbokföring län" and plan["provider"] == "CSN":
-            expected[str(ordinal)] = f"{code} {official}"
+            expected[str(position + 3)] = f"{code} {official}"
         elif axis == "Region" and plan["provider"] == "FOHM":
             expected[code] = f"{code} {official}"
         elif axis == "Län" and plan["provider"] == "FOHM":

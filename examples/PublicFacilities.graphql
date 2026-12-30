@@ -1,0 +1,29 @@
+query PublicFacilities {
+  discover(topic: "culture", search: "bryggor") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    jetties: findSeries(selection: {
+      culture: { waterfrontAccess: { area: "Lidingö", feature: "Public jetties" } }
+    }) {
+      edges { node {
+        source { publisher licence }
+        locations(first: 3) {
+          totalCount snapshot
+          edges { node { name latitude longitude } }
+        }
+      } }
+    }
+    racks: findSeries(selection: {
+      transport: { travelFacilities: { area: "Lomma", feature: "Bicycle parking" } }
+    }) {
+      edges { node {
+        source { publisher licence }
+        locations(first: 3) {
+          totalCount snapshot
+          edges { node { name latitude longitude } }
+        }
+      } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+query HeatAndPower {
+  discover(topic: "energy", search: "fjärrvärmeproduktion") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    energy {
+      heatSources(year: 2024) {
+        combinedPlants { value unit source { publisher licence } }
+        heatPumps { value unit }
+        wasteHeat { value unit }
+      }
+      energySupply(year: 2009) {
+        imports { value unit }
+        exports { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+query LearningAndLibraries {
+  discover(topic: "adultEducation", search: "study associations") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      studyCircles(year: 2025) {
+        distance { value unit }
+        inPerson { value unit }
+        blended { value unit }
+      }
+    }
+    publicOpinion {
+      libraryRatings(year: 2026) {
+        books { value unit }
+        digital { value unit }
+      }
+    }
+    findSeries(selection: {
+      publicOpinion: { cultureAccessByBackground: {
+        question: "Digital books and periodicals", group: "All",
+        statistic: "High ratings uncertainty"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+  }
+}

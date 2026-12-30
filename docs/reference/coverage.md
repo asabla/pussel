@@ -4,8 +4,8 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,420 | 874,798 | 6,420,092 |
-| Kolada, national indicators | 4,520 | 8,355 | 102,166 |
+| SCB PxWeb v2 | 1,481 | 927,879 | 6,738,859 |
+| Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
@@ -18,8 +18,8 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,530 | 452,521 | 1,877,119 |
-| CSN, student finance | 215 | 176,544 | 1,818,134 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,538 | 455,019 | 1,898,553 |
+| CSN, student finance | 223 | 182,277 | 1,877,455 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -71,9 +71,30 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
 | Landskrona stad, annual supplier reports | 1 | 4 | 8 |
 | Heby kommun, digital library loans | 1 | 2 | 10 |
-| **Total** | **8,396** | **1,562,051** | **10,854,517** |
+| Lidingö stad, public facilities and cultural sites | 11 | 11 | 11 |
+| Lomma kommun, public facilities | 6 | 6 | 6 |
+| **Total** | **8,521** | **1,623,416** | **11,254,275** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,396 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,245 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,521 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,370 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Energy, education, care, public opinion and local facilities
+
+These 125 datasets add 61,365 series and 399,758 numeric observations across 46 concepts in 25 subjects. They introduce 95 measures and extend four existing measures. Year ranges combine the series from each feed.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including publications from the Swedish Energy Agency and other authorities | 61 | 53,081 | 318,767 | 1952–2026 | CC0 |
+| Centrala studiestödsnämnden | 8 | 5,733 | 59,321 | 2015–2025 | CC0 |
+| Folkhälsomyndigheten | 8 | 2,498 | 21,434 | 2015–2025 | CC0 |
+| Rådet för främjande av kommunala analyser, Kolada | 31 | 36 | 219 | 2000–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Lidingö stad | 11 | 11 | 11 | 2026 | CC0 |
+| Lomma kommun | 6 | 6 | 6 | 2026 | CC0 |
+
+**Measurement periods.** The electricity balance ends in 2009. District heat production runs through 2024. The innovation survey covers 2020–2022, indexed by the final year. Research appropriations are budget figures. The earlier series includes fiscal years that cross calendar years.
+
+**Survey populations.** The citizen survey reports national results for 22 overlapping background groups. High and low refer to the wording of each question. A high level of concern has a different interpretation from a high service rating. Residential care statistics describe participating units on the survey day. County coverage is the share of municipalities participating.
+
+**Local scope.** The directories provide 415 mapped listings in Lidingö and 1,359 in Lomma. The 17 numeric observations are counts of listings at retrieval. A bicycle parking record describes a mapped location. The register gives no capacity for that location. Several directories can cover the same physical site.
 
 ## Work, agriculture, study abroad and public services
 

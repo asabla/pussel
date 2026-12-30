@@ -1,0 +1,33 @@
+query CountyParticipation {
+  discover(topic: "studentFinance", search: "ogiltig frånvaro") {
+    edges { node { path concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      countyTransitionAid(year: 2025) {
+        stockholm { value unit }
+        skane { value unit source { licence } }
+      }
+    }
+    findSeries(selection: {
+      studentFinance: { schoolAidWithdrawals: {
+        school: "All", county: "Skåne", sex: "All",
+        statistic: "Share with aid withdrawn"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+    elderCare {
+      countyCareSurvey(year: 2025) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit }
+      }
+      countyAntibiotics(year: 2025) {
+        stockholm { value unit }
+        skane { value unit }
+        vasterbotten { value unit }
+      }
+    }
+  }
+}

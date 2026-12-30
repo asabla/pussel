@@ -523,9 +523,18 @@ def map_rows(raw, layout):
             raise ValueError("Expected a feature collection")
         for feature in collection["features"]:
             geometry = feature["geometry"]
-            if feature["type"] != "Feature" or geometry["type"] != "Point":
+            if feature["type"] != "Feature":
+                raise ValueError("Expected a GeoJSON feature")
+            coordinates = geometry["coordinates"]
+            # The jetty register wraps one point in a MultiPoint. Multiple
+            # coordinates cannot be assigned to a single listing unambiguously.
+            if layout.get("singlePointCollection"):
+                if geometry["type"] != "MultiPoint" or len(coordinates) != 1:
+                    raise ValueError("Expected one point per listing")
+                coordinates = coordinates[0]
+            elif geometry["type"] != "Point":
                 raise ValueError("Expected a point listing")
-            longitude, latitude = geometry["coordinates"]
+            longitude, latitude = coordinates
             yield dict(feature["properties"], latitude=latitude, longitude=longitude)
     elif layout["format"] == "json":
         yield from json.loads(raw)

@@ -20,6 +20,14 @@ def run(query):
 
 
 cases = {
+    "studentFinance.countyTransitionAid": "stockholm skane",
+    "elderCare.countyCareSurvey": "stockholm skane vasterbotten",
+    "energy.energySupply": "imports exports",
+    "energy.heatSources": "combinedPlants heatPumps wasteHeat",
+    "adultEducation.studyCircles": "distance inPerson blended",
+    "researchAndDevelopment.researchFundingShare": "civilian share",
+    "tourism.lodging": "beds nights occupancy",
+    "publicOpinion.libraryRatings": "books digital",
     "culture.digitalBorrowing": "ebooks audiobooks",
     "studentFinance.overseasAid": "firstHalf secondHalf",
     "elderCare.countyAntibiotics": "stockholm skane vasterbotten",

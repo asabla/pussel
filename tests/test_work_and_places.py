@@ -102,6 +102,19 @@ class Places(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "point"):
             list(registers.map_rows(json.dumps(collection), layout))
 
+    def test_each_public_jetty_requires_exactly_one_point(self):
+        point = [18.16, 59.34]
+        geometry = dict(type="MultiPoint", coordinates=[point])
+        feature = dict(type="Feature", properties=dict(id=1), geometry=geometry)
+        collection = dict(type="FeatureCollection", features=[feature])
+        layout = dict(format="geojson", singlePointCollection=True)
+        (row,) = registers.map_rows(json.dumps(collection), layout)
+        self.assertEqual(row, dict(id=1, longitude=18.16, latitude=59.34))
+        for coordinates in [[], [point, point]]:
+            geometry["coordinates"] = coordinates
+            with self.assertRaisesRegex(ValueError, "one point"):
+                list(registers.map_rows(json.dumps(collection), layout))
+
     def test_legacy_bathing_file_preserves_accents_and_declared_coordinate_order(self):
         raw = "name;east;north\n;;\nSjö;60.64;17.474\n".encode("latin-1")
         layout = dict(

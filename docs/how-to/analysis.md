@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much district heat came from waste heat? | [Compare heat production](#compare-heat-production) |
+| What share of study circles met in person? | [Compare learning formats](#compare-learning-formats) |
+| How many municipalities joined the care survey? | [Check county participation](#check-county-participation) |
+| Where are public jetties and bicycle racks? | [Browse public facilities](#browse-public-facilities) |
 | How precise is the estimate of job satisfaction? | [Read a survey interval](#read-a-survey-interval) |
 | How did winter wheat yields vary by production area? | [Select a growing area](#select-a-growing-area) |
 | How much protein is in a cooked food? | [Compare foods by edible weight](#compare-foods-by-edible-weight) |
@@ -98,6 +102,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare heat production
+
+Run [HeatAndPower](../../examples/HeatAndPower.graphql). In 2024, recovered waste heat supplied 5,623,421 MWh of district heat and heat pumps supplied 4,984,955 MWh. The difference was 638,466 MWh. To compare other methods, select `District heat output` as the flow. Fuel inputs measure energy consumed during production.
+
+## Compare learning formats
+
+Run [LearningAndLibraries](../../examples/LearningAndLibraries.graphql). In 2025, study associations reported 88,712 in-person circles, 3,737 distance circles and 989 blended circles. Divide the first count by their sum to get 94.9% in person. Each event counts once, regardless of how many people attended.
+
+The library question measures a different population. In the 2026 citizen survey, 89% gave high ratings to digital collections. The reported uncertainty was 1.8 percentage points. Keep the question and respondent group fixed when selecting the uncertainty.
+
+## Check county participation
+
+Run [CountyParticipation](../../examples/CountyParticipation.graphql). In Skåne, 58% of municipalities participated in the 2025 residential care survey. Antibiotic use was 3% among surveyed residents. Those percentages have different denominators. Use `countyCareParticipants` to check the number of people surveyed.
+
+The student finance fields illustrate two reporting periods. In Skåne, 2,851 people received transition study aid in calendar year 2025. In the school year ending in 2025, 11.4% of school aid recipients had aid withdrawn for unauthorised absence.
+
+## Browse public facilities
+
+Run [PublicFacilities](../../examples/PublicFacilities.graphql). The first page contains three of 24 public jetties in Lidingö and three of 884 bicycle parking listings in Lomma. To limit a map to the visible area, pass the map bounds to `locations`. Use longitude for west and east, latitude for north and south.
 
 ## Read a survey interval
 
@@ -1211,7 +1235,7 @@ query NationalTrends {
 | Year | Median annual rent (SEK/m²) | Cases filed in district courts | Enterprises using AI |
 | --- | ---: | ---: | ---: |
 | 2023 | 1,246 | 220,192 | 10% |
-| 2024 | 1,336 | 238,396 | 25% |
+| 2024 | 1,336 | 238,521 | 25% |
 | 2025 | 1,419 | 250,312 | 35% |
 
 The enterprise survey covers selected industries and firms with ten or more employees for this series. The 2025 margin of error is 2 percentage points. These measures describe different populations. Use them as separate trends.
