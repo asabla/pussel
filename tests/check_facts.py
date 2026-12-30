@@ -20,6 +20,22 @@ def run(query):
 
 
 cases = {
+    "weather.dailyMeanThresholds": "kiruna gothenburg lund",
+    "incomeSupport.decemberAwardRates": "women men",
+    "familySupport.decemberParentalBenefit": "recipients days",
+    "landUse.shorelinePressure": "buildings developed newDevelopment",
+    "housing.apartmentChanges": "converted demolishedRentals",
+    "housing.newApartmentPrices": "perDwelling perSquareMetre",
+    "housing.residentsByHousing": "renting tenantOwned",
+    "business.decemberIndustry": "unadjusted adjusted",
+    "economy.producerPriceBenchmarks": "goods services",
+    "economy.decemberGoodsTrade": "imports exports",
+    "finance.decemberBusinessCredit": "outstanding borrowers medianRate",
+    "work.centralEmployment": "employees fullTime",
+    "work.staffShortageEstimate": "workers margin",
+    "migration.receptionEmployment": "people share",
+    "migration.newResidentOutcomes": "arrivals remaining employed",
+    "artsEducation.artsCourseOutcomes": "entrants completions",
     "householdEconomy.weeklyFoodSpending": "currentPrices constantPrices",
     "householdEconomy.incomeTotals": "wages disposable",
     "demography.birthplaceTotals": "sweden otherNordic",

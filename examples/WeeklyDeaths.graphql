@@ -1,0 +1,15 @@
+# The age groups and privacy treatment depend on the edition.
+query WeeklyDeaths {
+  discover(topic: "demography", search: "döda vecka") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    firstWeek: findSeries(selection: {
+      demography: {
+        deathsByWeek: { edition: "From 2025", age: "All", sex: "All", week: "W01" }
+      }
+    }) {
+      edges { node { fact(year: 2025) { value unit source { publisher } } } }
+    }
+  }
+}

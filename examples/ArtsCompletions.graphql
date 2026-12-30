@@ -1,0 +1,14 @@
+# Entrants and completions in one year can belong to different cohorts.
+query ArtsCompletions {
+  discover(topic: "artsEducation", search: "kulturutbildningar stödform") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    artsEducation {
+      artsCourseOutcomes(year: 2025) {
+        entrants { value unit source { publisher licence } }
+        completions { value unit }
+      }
+    }
+  }
+}

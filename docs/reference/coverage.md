@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,318 | 1,718,717 | 12,015,905 |
+| SCB PxWeb v2 | 2,390 | 1,776,116 | 12,583,769 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
@@ -17,7 +17,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 62 | 9,993 | 148,810 |
+| Försäkringskassan, social insurance | 66 | 11,451 | 181,134 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 8 | 556 | 4,829 |
@@ -27,7 +27,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,574 | 478,935 | 2,148,410 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
+| SMHI, temperature, precipitation and snow depth | 109 | 270 | 12,705 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -101,9 +101,25 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,570** | **2,445,464** | **16,858,414** |
+| **Total** | **9,659** | **2,504,373** | **17,461,462** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,570 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,419 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,659 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,496 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Weather, trade, housing and social insurance
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Sveriges riksbank and Medlingsinstitutet | 72 | 57,399 | 567,864 | 1968–2025 | CC0 1.0 |
+| Försäkringskassan, monthly benefits | 4 | 1,458 | 32,324 | 1999–2025 | CC BY 4.0 |
+| SMHI, daily mean temperature | 13 | 52 | 2,860 | 1950–2025 | CC BY 4.0 |
+| **Total** | **89** | **58,909** | **603,048** | | |
+
+These additions cover 77 portal datasets and 73 measures in 18 subjects. The 13 SMHI station archives belong to one portal dataset. The year ranges above span the available observations across each feed. Individual series can have gaps.
+
+- **Weather** includes daily mean extremes and threshold counts for 715 complete station years. The values describe conditions at the station. Historical locations may change. The archive marks aggregated or suspect readings with `Y`.
+- **Trade** includes the national total and 24 selected partners. Imports use the country of dispatch and exports use the destination. The product and commodity breakdowns include overlapping totals.
+- **Social insurance** retains published monthly observations through 2025, including historical child care allowance. Suppression leaves the value missing. Recipients can recur across months.
+- **Deaths** use separate editions through 2024 and from 2025. The later edition introduces controlled random uncertainty. Age groups vary by edition and reporting frequency.
 
 ## Household spending, work, health and transport
 

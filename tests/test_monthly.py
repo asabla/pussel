@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from datetime import date, timedelta
 
 import annual
 import annual_weather
@@ -156,6 +157,39 @@ def summary(text, parameter):
             text.encode(), layout
         )
     }
+
+
+class DailyMeanTemperature(unittest.TestCase):
+    def days(self, count):
+        header = RAIN.replace("Nederbördsmängd", "Lufttemperatur").replace(
+            "summa 1 dygn, 1 gång/dygn, kl 06;millimeter",
+            "medelvärde 1 dygn, 1 gång/dygn, kl 00;celsius",
+        )
+        rows = [header]
+        for offset in range(count):
+            day = date(2024, 1, 1) + timedelta(days=offset)
+            end = day + timedelta(days=1)
+            mean = {0: -0.1, 365: 20}.get(offset, 0)
+            rows.append(f"{day} 00:00:01;{end} 00:00:00;{day};{mean};Y\n")
+        return "".join(rows)
+
+    def test_leap_year_thresholds_include_the_last_day_and_preserve_quality(self):
+        layout = dict(station="42", name="Station", parameter="2")
+        rows = annual_weather.observations(self.days(366).encode(), layout)
+        actual = {axes[-1][1]: (value, flag) for axes, _, _, value, flag in rows}
+        self.assertEqual(
+            actual,
+            {"min": (-0.1, "Y"), "max": (20, "Y"), "cold": (1, "Y"), "warm": (1, "Y")},
+        )
+
+    def test_incomplete_or_rejected_days_cannot_lower_counts(self):
+        self.assertEqual(summary(self.days(365), "2"), {})
+        self.assertEqual(summary(self.days(366).replace(";Y", ";O", 1), "2"), {})
+
+    def test_repeated_day_cannot_replace_a_missing_day(self):
+        rows = self.days(365)
+        with self.assertRaisesRegex(ValueError, "Repeated date"):
+            summary(rows + rows.splitlines()[-1], "2")
 
 
 class ObservedDays(unittest.TestCase):

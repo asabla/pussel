@@ -230,9 +230,32 @@ def research_cells(layout, raw):
             )
 
 
+def temperature_cells(station, rows):
+    daily = defaultdict(dict)
+    for row in rows:
+        if row["Kvalitet"] in ("Y", "G"):
+            day = date.fromisoformat(row["Representativt dygn"])
+            assert day not in daily[day.year]
+            daily[day.year][day] = float(row["Lufttemperatur"])
+    for year, days in daily.items():
+        first = date(year, 1, 1)
+        length = (date(year + 1, 1, 1) - first).days
+        if all(first + timedelta(days=i) in days for i in range(length)):
+            values = sorted(days.values())
+            yield (station, "min"), year, values[0]
+            yield (station, "max"), year, values[-1]
+            yield (station, "cold"), year, bisect_left(values, 0)
+            yield (station, "warm"), year, length - bisect_left(values, 20)
+
+
 def weather_cells(layout, raw):
     lines = raw.decode("utf-8-sig").splitlines()
     start = next(i for i, line in enumerate(lines) if ";Kvalitet;" in line)
+    if layout["parameter"] == "2":
+        yield from temperature_cells(
+            layout["station"], csv.DictReader(lines[start:], delimiter=";")
+        )
+        return
     snow = layout["parameter"] == "8"
     dates = defaultdict(list)
     for row in csv.DictReader(lines[start:], delimiter=";"):

@@ -1,0 +1,15 @@
+# Select the year of first registration to follow people one year later.
+query RegisteredArrivals {
+  discover(topic: "migration", search: "kvarvarande året efter invandring") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      newResidentOutcomes(year: 2023) {
+        arrivals { value unit source { publisher licence } }
+        remaining { value unit }
+        employed { value unit }
+      }
+    }
+  }
+}

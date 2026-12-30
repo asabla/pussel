@@ -1,0 +1,21 @@
+# Only complete station years are included. Quality code Y can include aggregated or suspect readings.
+query TemperatureDays {
+  discover(topic: "weather", search: "dygnsmedeltemperatur") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    weather {
+      incomplete: dailyMeanThresholds(year: 2024) { kiruna { status value } }
+      dailyMeanThresholds(year: 2025) {
+        kiruna { value unit evidence { observation { flag } } source { publisher licence } }
+        gothenburg { value unit }
+        lund { value unit }
+      }
+    }
+    warmDays: findSeries(selection: {
+      weather: { dailyMeanTemperature: { station: "Lund", statistic: "At least 20 °C" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

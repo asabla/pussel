@@ -1,0 +1,13 @@
+query PublicEmployment {
+  discover(topic: "work", search: "heltidspersoner staten") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      centralEmployment(year: 2025) {
+        employees { value unit source { publisher licence } }
+        fullTime { value unit }
+      }
+    }
+  }
+}

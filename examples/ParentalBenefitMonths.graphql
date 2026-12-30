@@ -1,0 +1,19 @@
+# One parent can receive benefits in several months.
+query ParentalBenefitMonths {
+  discover(topic: "familySupport", search: "föräldrapenning nettodagar månad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    familySupport {
+      decemberParentalBenefit(year: 2025) {
+        recipients { value unit source { publisher licence } }
+        days { value unit }
+      }
+    }
+    men: findSeries(selection: {
+      familySupport: { monthlyParentalBenefit: { month: "December", sex: "Men", level: "All", statistic: "Net days" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -17,6 +17,22 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Station years, trade partners and cohorts
+
+Use these paths under `sweden` to inspect definitions. Under `sweden.findSeries(selection: …)`, the same paths take the listed filters. Omit a filter to browse matching series.
+
+| Measure | Selection fields | Interpretation |
+| --- | --- | --- |
+| `weather.dailyMeanTemperature` | `station`, `statistic` | Lowest or highest daily mean in °C, or number of days below 0 °C or at least 20 °C |
+| `landUse.newShoreBuildings` | `building`, `water`, `area` | New buildings within 100 metres of sea or inland water |
+| `economy.monthlyPartnerTrade` | `partner`, `flow`, `month` | Imports or exports in thousands of SEK |
+| `finance.corporateBorrowing` | `industry`, `size`, `statistic`, `month` | Non-financial firms across all interest fixation periods |
+| `familySupport.monthlyParentalBenefit` | `month`, `sex`, `level`, `statistic` | Recipients, net days or payments in thousands of SEK |
+| `migration.employmentAfterArrival` | `age`, `sex`, `group`, `statistic` | Employment in the year after first registration, indexed by arrival year |
+| `demography.deathsByWeek` | `edition`, `age`, `sex`, `week` | ISO week within the selected publication period |
+
+[Weekly deaths](../../examples/WeeklyDeaths.graphql), [public employment](../../examples/PublicEmployment.graphql), [housing conversions](../../examples/HousingConversions.graphql), [arts programme completions](../../examples/ArtsCompletions.graphql) and [parental benefits](../../examples/ParentalBenefitMonths.graphql) include Swedish search terms for discovery.
+
 ## Weekly consumption and reporting periods
 
 Each row names a measure under `sweden`. Use the same path under `findSeries(selection: …)` with the listed filters. The measure’s `classifications` supply the available values.
@@ -594,7 +610,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,419 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,496 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

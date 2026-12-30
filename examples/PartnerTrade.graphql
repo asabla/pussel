@@ -1,0 +1,19 @@
+# Totals cover every partner. Individual partners are a selection.
+query PartnerTrade {
+  discover(topic: "economy", search: "handelspartner avsändningsland") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      decemberGoodsTrade(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+    norway: findSeries(selection: {
+      economy: { monthlyPartnerTrade: { partner: "Norway", flow: "Exports", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

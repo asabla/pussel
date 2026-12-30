@@ -1,0 +1,21 @@
+# Borrowing covers non-financial firms. The industrial production index covers mining, manufacturing and energy.
+query BusinessBorrowing {
+  discover(topic: "finance", search: "utlåning icke-finansiella företag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      decemberBusinessCredit(year: 2025) {
+        outstanding { value unit source { publisher licence } }
+        borrowers { value unit }
+        medianRate { value unit }
+      }
+    }
+    business {
+      decemberIndustry(year: 2025) {
+        adjusted { value unit source { publisher } }
+        unadjusted { value unit }
+      }
+    }
+  }
+}

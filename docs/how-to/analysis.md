@@ -4,6 +4,11 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How often did the daily mean fall below freezing? | [Compare stations](#compare-cold-days-across-stations) |
+| What share of goods exports went to Norway? | [Compare a partner with all destinations](#calculate-an-export-destinations-share) |
+| How much development occurred near water? | [Distinguish buildings and shoreline length](#compare-shoreline-development) |
+| How did industry and business credit change? | [Compare December readings](#compare-industry-and-business-credit) |
+| How many new residents were employed a year later? | [Follow arrivals](#follow-new-residents-after-registration) |
 | How much did households spend on food in a particular week? | [Choose a week](#compare-food-spending-by-week) |
 | How do new cars compare by fuel? | [Read tested emissions](#compare-new-car-emissions) |
 | How did employment change after folk high school? | [Follow a cohort](#follow-a-folk-high-school-cohort) |
@@ -141,6 +146,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare cold days across stations
+
+Run [TemperatureDays](../../examples/TemperatureDays.graphql). Select the weather subject if you install packages individually. In 2025 the daily mean fell below 0 °C on **172 days at Kiruna Airport, 26 at Göteborg A and 20 in Lund**. A frost day uses the daily minimum, so it can count a day whose mean stayed above zero.
+
+Inspect `incomplete` for Kiruna in 2024. The value is null and the status is `NO_OBSERVATION` because the station lacks a complete year. Keep these gaps when charting. The evidence field exposes the archive’s quality code. The `warmDays` selection shows how to count days averaging at least 20 °C.
+
+## Calculate an export destination’s share
+
+Run [PartnerTrade](../../examples/PartnerTrade.graphql). Divide exports to Norway by total exports in December 2025. Both values are in thousands of SEK, so `16,158,241 ÷ 163,109,585 × 100` gives **9.91%**. Change the partner to `"Finland"` to repeat the comparison. Use the published total as the denominator because only selected destinations are available individually.
+
+## Compare shoreline development
+
+Run [ShorelinePressure](../../examples/ShorelinePressure.graphql). Sweden recorded 16,130 new buildings within 100 metres of water in 2024. Of these, 4,347 were near the sea. Change the water filter to `"Inland waters"` to find the other 11,783. The 167 km affected by new development measures shoreline length. Several buildings can affect the same stretch.
+
+## Compare industry and business credit
+
+Run [BusinessBorrowing](../../examples/BusinessBorrowing.graphql) with the finance and business subjects installed. Change both years from 2025 to 2024 to compare two Decembers. The median interest rate on outstanding business loans fell from 4.98% to 4.07%, while adjusted industrial output rose from 106.0 to 110.1 on a 2021 base of 100. The loan figures cover a broader set of firms, so this comparison alone cannot establish a causal link.
+
+## Follow new residents after registration
+
+Run [RegisteredArrivals](../../examples/RegisteredArrivals.graphql) for the 2023 cohort. The series covers 33,663 new registrations of people aged 18–69. The following year 27,632 remained and 19,950 were employed. Keep the arrival year fixed for all three fields. More recent cohorts can have registrations available before their follow-up appears.
 
 ## Compare food spending by week
 

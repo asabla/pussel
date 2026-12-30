@@ -778,6 +778,22 @@ public sealed partial class Discovery
         BindDentalAntibioticYear();
         BindDecemberAntibiotics();
         BindNewPassengerCars();
+        BindDailyMeanThresholds();
+        BindDecemberAwardRates();
+        BindDecemberParentalBenefit();
+        BindShorelinePressure();
+        BindApartmentChanges();
+        BindNewApartmentPrices();
+        BindResidentsByHousing();
+        BindDecemberIndustry();
+        BindProducerPriceBenchmarks();
+        BindDecemberGoodsTrade();
+        BindDecemberBusinessCredit();
+        BindCentralEmployment();
+        BindStaffShortageEstimate();
+        BindReceptionEmployment();
+        BindNewResidentOutcomes();
+        BindArtsCourseOutcomes();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5481,6 +5497,106 @@ public sealed partial class Discovery
         Map("NewPassengerCarFacts.registrations", "transport.newCarRegistrations", "cars");
         Map("NewPassengerCarFacts.electric", "transport.newElectricCars", "cars");
         Map("NewPassengerCarFacts.meanEmissions", "transport.newCarMeanEmissions", "g CO₂/km");
+    }
+
+    private void BindDailyMeanThresholds()
+    {
+        Map("DailyMeanThresholdFacts.kiruna", "weather.kirunaColdMeanDays", "days");
+        Map("DailyMeanThresholdFacts.gothenburg", "weather.gothenburgColdMeanDays", "days");
+        Map("DailyMeanThresholdFacts.lund", "weather.lundColdMeanDays", "days");
+    }
+
+    private void BindDecemberAwardRates()
+    {
+        Map("DecemberAwardRateFacts.women", "incomeSupport.decemberAwardRateWomen", "per 1,000 insured");
+        Map("DecemberAwardRateFacts.men", "incomeSupport.decemberAwardRateMen", "per 1,000 insured");
+    }
+
+    private void BindDecemberParentalBenefit()
+    {
+        Map("DecemberParentalBenefitFacts.recipients", "familySupport.decemberParentalRecipients", "persons");
+        Map("DecemberParentalBenefitFacts.days", "familySupport.decemberParentalDays", "days");
+    }
+
+    private void BindShorelinePressure()
+    {
+        Map("ShorelinePressureFacts.buildings", "landUse.newShoreBuildingCount", "buildings");
+        Map("ShorelinePressureFacts.developed", "landUse.builtShorelineLength", "km");
+        Map("ShorelinePressureFacts.newDevelopment", "landUse.newShorelineLength", "km");
+    }
+
+    private void BindApartmentChanges()
+    {
+        Map("ApartmentChangeFacts.converted", "housing.convertedPremisesNet", "dwellings");
+        Map("ApartmentChangeFacts.demolishedRentals", "housing.demolishedRentalCount", "dwellings");
+    }
+
+    private void BindNewApartmentPrices()
+    {
+        Map("NewApartmentPriceFacts.perDwelling", "housing.apartmentGrossPerDwelling", "SEK/dwelling");
+        Map("NewApartmentPriceFacts.perSquareMetre", "housing.apartmentGrossPerArea", "SEK/m²");
+    }
+
+    private void BindResidentsByHousing()
+    {
+        Map("ResidentTenureFacts.renting", "housing.rentalResidents", "persons");
+        Map("ResidentTenureFacts.tenantOwned", "housing.cooperativeResidents", "persons");
+    }
+
+    private void BindDecemberIndustry()
+    {
+        Map("DecemberIndustryFacts.unadjusted", "business.decemberIndustryUnadjusted", "index (2021 = 100)");
+        Map("DecemberIndustryFacts.adjusted", "business.decemberIndustryAdjusted", "index (2021 = 100)");
+    }
+
+    private void BindProducerPriceBenchmarks()
+    {
+        Map("ProducerPriceBenchmarkFacts.goods", "economy.decemberGoodsPrices", "index (2020 = 100)");
+        Map("ProducerPriceBenchmarkFacts.services", "economy.fourthQuarterServicePrices", "index (2020 = 100)");
+    }
+
+    private void BindDecemberGoodsTrade()
+    {
+        Map("DecemberGoodsTradeFacts.imports", "economy.decemberGoodsImports", "thousand SEK");
+        Map("DecemberGoodsTradeFacts.exports", "economy.decemberGoodsExports", "thousand SEK");
+    }
+
+    private void BindDecemberBusinessCredit()
+    {
+        Map("DecemberBusinessCreditFacts.outstanding", "finance.decemberCorporateBalance", "million SEK");
+        Map("DecemberBusinessCreditFacts.borrowers", "finance.decemberCorporateBorrowers", "enterprises");
+        Map("DecemberBusinessCreditFacts.medianRate", "finance.decemberFirmMedianRate", "%");
+    }
+
+    private void BindCentralEmployment()
+    {
+        Map("CentralEmploymentFacts.employees", "work.stateEmployeeCount", "persons");
+        Map("CentralEmploymentFacts.fullTime", "work.stateFullTimeCount", "full-time equivalents");
+    }
+
+    private void BindStaffShortageEstimate()
+    {
+        Map("StaffShortageEstimateFacts.workers", "work.estimatedMissingWorkers", "persons");
+        Map("StaffShortageEstimateFacts.margin", "work.missingWorkerUncertainty", "persons");
+    }
+
+    private void BindReceptionEmployment()
+    {
+        Map("ReceptionEmploymentFacts.people", "migration.fiveYearsAfterReception", "persons");
+        Map("ReceptionEmploymentFacts.share", "migration.fiveYearReceptionShare", "%");
+    }
+
+    private void BindNewResidentOutcomes()
+    {
+        Map("NewResidentOutcomeFacts.arrivals", "migration.firstRegistrationCohort", "persons");
+        Map("NewResidentOutcomeFacts.remaining", "migration.remainingAfterArrival", "persons");
+        Map("NewResidentOutcomeFacts.employed", "migration.employedAfterArrival", "persons");
+    }
+
+    private void BindArtsCourseOutcomes()
+    {
+        Map("ArtsCourseOutcomeFacts.entrants", "artsEducation.artsProgrammeEntrants", "students");
+        Map("ArtsCourseOutcomeFacts.completions", "artsEducation.artsProgrammeCompletions", "students");
     }
 
     private void BindEcosystems()

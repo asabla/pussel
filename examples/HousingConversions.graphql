@@ -1,0 +1,19 @@
+query HousingConversions {
+  discover(topic: "housing", search: "ombyggnad lokaler lägenheter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      apartmentChanges(year: 2025) {
+        converted { value unit source { publisher licence } }
+        demolishedRentals { value unit }
+      }
+    }
+    prices: housing {
+      newApartmentPrices(year: 2025) {
+        perDwelling { value unit }
+        perSquareMetre { value unit }
+      }
+    }
+  }
+}
