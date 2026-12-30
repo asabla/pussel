@@ -838,13 +838,19 @@ def check_work_register(raw, series, layout, captured):
 def check_mapped_listings(layout, raw, series, captured):
     expected = []
     if layout["format"] == "geojson":
+        if "archiveMember" in layout:
+            with ZipFile(io.BytesIO(raw)) as archive:
+                assert archive.namelist() == [layout["archiveMember"]]
+                raw = archive.read(layout["archiveMember"])
         for feature in json.loads(raw)["features"]:
             geometry = feature["geometry"]
             if geometry["type"] == "MultiPoint":
                 ((lon, lat),) = geometry["coordinates"]
             else:
-                lon, lat = geometry["coordinates"]
-            expected.append((lat, lon, feature["properties"][layout["name"]].strip()))
+                lon, lat, *extra = geometry["coordinates"]
+                assert extra == ([0] if layout.get("zeroElevation") else [])
+            name = feature["properties"][layout["name"]] if layout.get("name") else ""
+            expected.append((lat, lon, (name or "").strip()))
     else:
         records = (
             json.loads(raw)
@@ -1591,6 +1597,7 @@ def check_table(source, raw, series, plan, migration):
             "År",
             "Betalningsår",
             "Inbetalningsår",
+            "Barnets födelseår",
         )
         or k.startswith("År (")
     )

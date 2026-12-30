@@ -11,6 +11,22 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Registration, surveys and annual comparisons
+
+Each annual view below accepts `year: Int!`. Use the corresponding measure in `sweden.findSeries(selection:)` to change a classification or inspect uncertainty.
+
+| Annual view under `sweden` | Measure | Interpretation |
+| --- | --- | --- |
+| `studentFinance.studyRegistration` | `studyLevelAnnualRegistration` | People receiving aid for studies in Sweden in the calendar year. Registration refers to the population register. |
+| `studentDebt.openingDebtByRegistration` | `studentDebtRegistration` | Borrowers on 1 January. Select an obligation category to distinguish repayment status. |
+| `elections.europeanParticipation` | `europeanTurnoutByAge` | Turnout among Swedish citizens registered in Sweden in 2004, 2009 and 2014. Age bands overlap. |
+| `transport.decemberRegistrations` | `carRegistrationsByMonth` | Newly registered passenger cars in December and percentage change since the preceding December. |
+| `propertyMarket.holidayHomesSold` | `holidayHomeSales` | Number of sales and mean purchase price in thousands of SEK. |
+| `landUse.transportFootprint` | `transportLandArea` | Road and railway area in hectares in each survey year. |
+| `finance.decemberDebtHoldings` | `nonresidentDebtHoldings` | Market and nominal valuations of the same SEK-denominated holdings in millions of SEK. |
+
+County survey measures distinguish estimates, confidence limits and response counts. The year on `livingHabits.sedentaryLeisureByCounty` ends a four-year window. On `environmentalHealth.infantHouseholdSmoking` it identifies the birth cohort.
+
 ## Trade, employment and reporting periods
 
 | Field under `sweden` | Selection and interpretation |
@@ -410,7 +426,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,546 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,698 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

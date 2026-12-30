@@ -764,6 +764,13 @@ public static class Graph
             RegisterAnnualFields("SwedishEducationFinance", "schoolExpenditure");
             RegisterAnnualFields("SwedishPublicAdministration", "regionalExpenditure");
             RegisterAnnualFields("SwedishHousing", "apartmentProduction");
+            RegisterAnnualFields("SwedishStudentDebt", "openingDebtByRegistration");
+            RegisterAnnualFields("SwedishStudentFinance", "studyRegistration");
+            RegisterAnnualFields("SwedishTransport", "decemberRegistrations");
+            RegisterAnnualFields("SwedishPropertyMarket", "holidayHomesSold");
+            RegisterAnnualFields("SwedishLandUse", "transportFootprint");
+            RegisterAnnualFields("SwedishFinance", "decemberDebtHoldings");
+            RegisterAnnualFields("SwedishElections", "europeanParticipation");
             RegisterAnnualFields("SwedishConnectivity", "gigabitAccess");
             RegisterAnnualFields("SwedishHousing", "tenureMix");
             RegisterAnnualFields("SwedishPropertyMarket", "propertyTransfers");

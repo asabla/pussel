@@ -1650,6 +1650,14 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Nonresident holdings of Swedish debt securities denominated in SEK, all maturities in December."""
+  decemberDebtHoldings(year: Int!): DecemberDebtHoldingsFacts
+  """Face value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  nonresidentNominalValue: StatisticalSeries!
+  """Market value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  nonresidentMarketValue: StatisticalSeries!
+  """Monthly positions by valuation, issuing sector and maturity in millions of SEK. Market and nominal values overlap."""
+  nonresidentDebtHoldings: Measure!
   """Swedish portfolio assets abroad in billions of SEK at year end."""
   portfolioHoldings(year: Int!): ForeignPortfolioFacts
   """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
@@ -2422,6 +2430,24 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByTenure: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByUnion: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByEducation: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingBySize: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByIndustry: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingBySector: Measure!
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByAge: Measure!
+  """People in employment and their share of each population. Age bands overlap. Check the change of register before comparing years."""
+  employmentByCountyAge: Measure!
+  """People in employment and their share of each population. Age bands overlap. Check the change of register before comparing years."""
+  employmentByCountyEducation: Measure!
   """Full-time and part-time work and employment status among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
   workExtent: Measure!
   """Contract type, shift and evening or night work among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -3187,6 +3213,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """New passenger car registrations during December."""
+  decemberRegistrations(year: Int!): DecemberRegistrationFacts
+  """Percentage change in new passenger car registrations since the previous December."""
+  decemberRegistrationChange: StatisticalSeries!
+  """Number of newly registered passenger cars in December."""
+  decemberPassengerCars: StatisticalSeries!
+  """New registrations and percentage changes from the same month a year earlier."""
+  carRegistrationsByMonth: Measure!
+  """Harbours listed at retrieval. The count describes sites regardless of mooring capacity."""
+  harbourLocations: Measure!
   """Mapped payment machines at retrieval. A meter can serve multiple spaces."""
   parkingMeters: Measure!
   """Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
@@ -3835,6 +3871,12 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Crop area and mineral sulphur application from the 1998/1999 crop survey. Use the ending year."""
+  cropSulphur: Measure!
+  """National operator counts. Age bands changed in 1996. Compare like ranges within one classification."""
+  farmOperatorsByAge: Measure!
+  """Historical SEK per household by income definition. Pension income is included in employment income."""
+  farmIncomeComponents: Measure!
   """SEK per holding by farm group and account. Replacement and acquisition costs each have a separate confidence interval half-width."""
   capitalAndReturns: Measure!
   """Historical agricultural contribution to gross domestic product."""
@@ -4148,6 +4190,50 @@ type SwedishWeather {
 }
 
 type SwedishStudentFinance {
+  """Annual recipients of aid for studies in Sweden by population registration status."""
+  studyRegistration(year: Int!): StudyRegistrationFacts
+  """Recipients of aid for studies in Sweden without Swedish population registration, all levels in the calendar year."""
+  studyRecipientsOutsideRegister: StatisticalSeries!
+  """Recipients of aid for studies in Sweden who were registered in the country, all levels in the calendar year."""
+  registeredStudyRecipients: StatisticalSeries!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Use the reported annual totals."""
+  entryGrantAnnualRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  entryGrantAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  entryGrantHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Use the reported annual totals."""
+  studyLevelAnnualRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studyLevelAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studyLevelHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studySupportAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studySupportHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studySchoolAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studySchoolHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolAgeAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolTypeAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  schoolTypeHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolGrantAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  schoolGrantHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  transitionAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  transitionHalfYearRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  apprenticeAcademicRegistration: Measure!
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  apprenticeHalfYearRegistration: Measure!
   """Recipients of career transition study aid by registered county and calendar year."""
   countyTransitionAid(year: Int!): CountyTransitionAidFacts
   """Recipients of career transition study aid registered in Skåne County."""
@@ -5169,6 +5255,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Face value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  nonresidentNominalValue: Reading!
+  """Market value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  nonresidentMarketValue: Reading!
   """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
   foreignPortfolioShares: Reading!
   """Swedish holdings of foreign portfolio securities at year end in billions of SEK."""
@@ -5682,6 +5772,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Percentage change in new passenger car registrations since the previous December."""
+  decemberRegistrationChange: Reading!
+  """Number of newly registered passenger cars in December."""
+  decemberPassengerCars: Reading!
   """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
   parkingMapAccessible: Reading!
   """General parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
@@ -6047,6 +6141,10 @@ type SwedishWeatherYear {
 }
 
 type SwedishStudentFinanceYear {
+  """Recipients of aid for studies in Sweden without Swedish population registration, all levels in the calendar year."""
+  studyRecipientsOutsideRegister: Reading!
+  """Recipients of aid for studies in Sweden who were registered in the country, all levels in the calendar year."""
+  registeredStudyRecipients: Reading!
   """Recipients of career transition study aid registered in Skåne County."""
   transitionSkane: Reading!
   """Recipients of career transition study aid registered in Stockholm County."""
@@ -6395,6 +6493,34 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Borrowers on 1 January registered in Sweden, across loan schemes."""
+  REGISTERED_BORROWERS
+  """Borrowers on 1 January without Swedish population registration."""
+  BORROWERS_OUTSIDE_REGISTER
+  """Recipients of aid for studies in Sweden who were registered in the country, all levels in the calendar year."""
+  REGISTERED_STUDY_RECIPIENTS
+  """Recipients of aid for studies in Sweden without Swedish population registration, all levels in the calendar year."""
+  STUDY_RECIPIENTS_OUTSIDE_REGISTER
+  """Number of newly registered passenger cars in December."""
+  DECEMBER_PASSENGER_CARS
+  """Percentage change in new passenger car registrations since the previous December."""
+  DECEMBER_REGISTRATION_CHANGE
+  """Number of holiday home sales in the year."""
+  HOLIDAY_HOME_PURCHASES
+  """Mean purchase price of holiday homes in thousands of SEK."""
+  HOLIDAY_HOME_MEAN_PRICE
+  """Land occupied by roads across Sweden in hectares."""
+  ROAD_LAND_AREA
+  """Land occupied by railways across Sweden in hectares."""
+  RAILWAY_LAND_AREA
+  """Market value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  NONRESIDENT_MARKET_VALUE
+  """Face value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  NONRESIDENT_NOMINAL_VALUE
+  """Estimated European Parliament turnout in percent for ages 18–29."""
+  EUROPEAN_YOUNG_TURNOUT
+  """Estimated European Parliament turnout in percent for ages 65 and over."""
+  EUROPEAN_OLDER_TURNOUT
   """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
   FIRST_HALF_HOUSEHOLD_POWER_PRICE
   """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
@@ -12864,6 +12990,8 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Monthly positions by valuation, issuing sector and maturity in millions of SEK. Market and nominal values overlap."""
+  nonresidentDebtHoldings: NonresidentDebtHoldingsChoices
   """Swedish holdings abroad by issuer in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
   foreignDebtIssuers: ForeignDebtIssuersChoices
   """Swedish holdings abroad by currency in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
@@ -14894,6 +15022,24 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByTenure: SpringTrainingByTenureChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByUnion: SpringTrainingByUnionChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByEducation: SpringTrainingByEducationChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingBySize: SpringTrainingBySizeChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByIndustry: SpringTrainingByIndustryChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingBySector: SpringTrainingBySectorChoices
+  """Training during the first half of 2008 and 2010. Participation and time shares have different denominators. Days refer to participants."""
+  springTrainingByAge: SpringTrainingByAgeChoices
+  """People in employment and their share of each population. Age bands overlap. Check the change of register before comparing years."""
+  employmentByCountyAge: EmploymentByCountyAgeChoices
+  """People in employment and their share of each population. Age bands overlap. Check the change of register before comparing years."""
+  employmentByCountyEducation: EmploymentByCountyEducationChoices
   """Full-time and part-time work and employment status among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
   workExtent: WorkExtentChoices
   """Contract type, shift and evening or night work among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -15406,6 +15552,10 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """New registrations and percentage changes from the same month a year earlier."""
+  carRegistrationsByMonth: CarRegistrationsByMonthChoices
+  """Harbours listed at retrieval. The count describes sites regardless of mooring capacity."""
+  harbourLocations: HarbourLocationsChoices
   """Mapped payment machines at retrieval. A meter can serve multiple spaces."""
   parkingMeters: ParkingMetersChoices
   """Drivers injured or killed in single-vehicle crashes from 22:00 to 05:59 per 100,000 residents aged 15 and over by county."""
@@ -15917,6 +16067,12 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Crop area and mineral sulphur application from the 1998/1999 crop survey. Use the ending year."""
+  cropSulphur: CropSulphurChoices
+  """National operator counts. Age bands changed in 1996. Compare like ranges within one classification."""
+  farmOperatorsByAge: FarmOperatorsByAgeChoices
+  """Historical SEK per household by income definition. Pension income is included in employment income."""
+  farmIncomeComponents: FarmIncomeComponentsChoices
   """SEK per holding by farm group and account. Replacement and acquisition costs each have a separate confidence interval half-width."""
   capitalAndReturns: CapitalAndReturnsChoices
   """Hectares of arable land by holding size. Size totals overlap. Historical figures by agricultural production area."""
@@ -16608,6 +16764,44 @@ input AidByStudyPaceFilter {
 }
 
 input SwedishStudentFinanceSelection {
+  """Recipients and payments in millions of SEK by Swedish population registration status. Use the reported annual totals."""
+  entryGrantAnnualRegistration: EntryGrantAnnualRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  entryGrantAcademicRegistration: EntryGrantAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  entryGrantHalfYearRegistration: EntryGrantHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Use the reported annual totals."""
+  studyLevelAnnualRegistration: StudyLevelAnnualRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studyLevelAcademicRegistration: StudyLevelAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studyLevelHalfYearRegistration: StudyLevelHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studySupportAcademicRegistration: StudySupportAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studySupportHalfYearRegistration: StudySupportHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  studySchoolAcademicRegistration: StudySchoolAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  studySchoolHalfYearRegistration: StudySchoolHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolAgeAcademicRegistration: SchoolAgeAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolTypeAcademicRegistration: SchoolTypeAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  schoolTypeHalfYearRegistration: SchoolTypeHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  schoolGrantAcademicRegistration: SchoolGrantAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  schoolGrantHalfYearRegistration: SchoolGrantHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  transitionAcademicRegistration: TransitionAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  transitionHalfYearRegistration: TransitionHalfYearRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. Select the year when the school year ended."""
+  apprenticeAcademicRegistration: ApprenticeAcademicRegistrationChoices
+  """Recipients and payments in millions of SEK by Swedish population registration status. A student can appear in both halves."""
+  apprenticeHalfYearRegistration: ApprenticeHalfYearRegistrationChoices
   """Recipients, withdrawals and share with support withdrawn for unauthorised absence by county of residence and school type. Select the academic year by its ending year."""
   schoolAidWithdrawals: SchoolAidWithdrawalsChoices
   """Domestic student aid by support type in Sweden by registered county and sex in the calendar year. Use the published totals across groups. Amounts in million SEK."""
@@ -17238,6 +17432,8 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Families by number of children under 18. Use the published family total for all sizes."""
+  countyFamilySize: Measure!
   """Historical gross costs per new apartment."""
   apartmentProduction(year: Int!): ApartmentProductionFacts
   """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
@@ -17820,6 +18016,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Families by number of children under 18. Use the published family total for all sizes."""
+  countyFamilySize: CountyFamilySizeChoices
   """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
   groupHouseUnitCostsByTenure: GroupHouseUnitCostsByTenureChoices
   """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
@@ -19601,6 +19799,40 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """European Parliament turnout among Swedish citizens registered in Sweden in 2004, 2009 and 2014."""
+  europeanParticipation(year: Int!): EuropeanParticipationFacts
+  """Estimated European Parliament turnout in percent for ages 65 and over."""
+  europeanOlderTurnout: StatisticalSeries!
+  """Estimated European Parliament turnout in percent for ages 18–29."""
+  europeanYoungTurnout: StatisticalSeries!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBackground: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBirthplace: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBirthRegion: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed and unemployed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByUnion: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutBySocialClass: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish employees aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutBySector: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByOccupation: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByLabourStatus: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens aged 18–74 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByEducation: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByIncome: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByMaritalStatus: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByAge: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens living abroad. Match each estimate to its margin."""
+  europeanTurnoutByAgeAbroad: Measure!
+  """Sample estimates for the 2004, 2009 and 2014 elections. Foreign citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByForeignCitizenship: Measure!
   """Share of foreign-born local councillors relative to their population share. One indicates parity."""
   councilRepresentation: Measure!
   """Municipal turnout in percent at the latest election. Reporting years can repeat results."""
@@ -19792,6 +20024,10 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Estimated European Parliament turnout in percent for ages 65 and over."""
+  europeanOlderTurnout: Reading!
+  """Estimated European Parliament turnout in percent for ages 18–29."""
+  europeanYoungTurnout: Reading!
   """Municipal turnout among voters aged 65 or older."""
   olderMunicipalVoters: Reading!
   """Municipal turnout among voters aged 18–29."""
@@ -19863,6 +20099,34 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBackground: EuropeanTurnoutByBackgroundChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBirthplace: EuropeanTurnoutByBirthplaceChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByBirthRegion: EuropeanTurnoutByBirthRegionChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed and unemployed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByUnion: EuropeanTurnoutByUnionChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutBySocialClass: EuropeanTurnoutBySocialClassChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish employees aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutBySector: EuropeanTurnoutBySectorChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Employed Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByOccupation: EuropeanTurnoutByOccupationChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens aged 18–64 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByLabourStatus: EuropeanTurnoutByLabourStatusChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens aged 18–74 registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByEducation: EuropeanTurnoutByEducationChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByIncome: EuropeanTurnoutByIncomeChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByMaritalStatus: EuropeanTurnoutByMaritalStatusChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByAge: EuropeanTurnoutByAgeChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Swedish citizens living abroad. Match each estimate to its margin."""
+  europeanTurnoutByAgeAbroad: EuropeanTurnoutByAgeAbroadChoices
+  """Sample estimates for the 2004, 2009 and 2014 elections. Foreign citizens registered in Sweden. Match each estimate to its margin."""
+  europeanTurnoutByForeignCitizenship: EuropeanTurnoutByForeignCitizenshipChoices
   """Share of foreign-born local councillors relative to their population share. One indicates parity."""
   councilRepresentation: CouncilRepresentationChoices
   """Median net income excluding capital income of full-time elected regional politicians."""
@@ -20209,6 +20473,12 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Residents by age and sex. The total includes all ages. Use one age grouping at a time."""
+  countyPopulationBands: Measure!
+  """Residents by age and sex. The total includes all ages. Use one age grouping at a time."""
+  countyLifeStages: Measure!
+  """Adults moving in or out and net migration by age and sex. Net migration is already a difference."""
+  countyMoves: Measure!
   """Immigration of non-Nordic citizens for work or study by citizenship and sex. Selected residence grounds only. Rules for EU and EEA citizens changed over time."""
   workAndStudyMigration: Measure!
   """National figures in the regional migration statistics. Domestic moves and international migration have different geographical scopes."""
@@ -20567,6 +20837,12 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Residents by age and sex. The total includes all ages. Use one age grouping at a time."""
+  countyPopulationBands: CountyPopulationBandsChoices
+  """Residents by age and sex. The total includes all ages. Use one age grouping at a time."""
+  countyLifeStages: CountyLifeStagesChoices
+  """Adults moving in or out and net migration by age and sex. Net migration is already a difference."""
+  countyMoves: CountyMovesChoices
   """Immigration of non-Nordic citizens for work or study by citizenship and sex. Selected residence grounds only. Rules for EU and EEA citizens changed over time."""
   workAndStudyMigration: WorkAndStudyMigrationChoices
   """National figures in the regional migration statistics. Domestic moves and international migration have different geographical scopes."""
@@ -21792,6 +22068,8 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Historical quantities sold for liming in thousands of tonnes. Product mass and calcium oxide equivalent describe the same sales."""
+  lakeLiming: Measure!
   """Reported removal rates at wastewater treatment plants across Sweden."""
   nutrientRemoval(year: Int!): NutrientRemovalFacts
   """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
@@ -22024,6 +22302,8 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Historical quantities sold for liming in thousands of tonnes. Product mass and calcium oxide equivalent describe the same sales."""
+  lakeLiming: LakeLimingChoices
   """Incoming and outgoing loads, removal rates and mean concentrations by pollutant. Choose one receiving area, plant size or treatment method."""
   wastewaterPollutants: WastewaterPollutantsChoices
   """Plants and connected population equivalents by treatment method and geography or size. Coastal counts are subsets."""
@@ -22579,6 +22859,8 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Mapped rescue equipment at retrieval. Multiple items can share a location."""
+  waterRescueEquipment: Measure!
   """Reported threats, violence and worries. One experience may fall in several categories. Population groups overlap. Use the survey end year and match margins to estimates."""
   personalSafety: Measure!
   """Reported outdoor assaults against people aged 15 or older per 100,000 residents of those ages. National figures by victim sex."""
@@ -22721,6 +23003,8 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Mapped rescue equipment at retrieval. Multiple items can share a location."""
+  waterRescueEquipment: WaterRescueEquipmentChoices
   """Reported threats, violence and worries. One experience may fall in several categories. Population groups overlap. Use the survey end year and match margins to estimates."""
   personalSafety: PersonalSafetyChoices
   """Reported outdoor assaults against people aged 15 or older per 100,000 residents of those ages. National figures by victim sex."""
@@ -23554,6 +23838,8 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Shares of innovative enterprises and turnover from products new to the market. Denominators vary by indicator."""
+  enterpriseInnovationRates: Measure!
   """Turnover of publicly owned companies across sectors and industries in million SEK under the 2025 industry classification."""
   publicCompanyTurnover(year: Int!): PublicCompanyTurnoverFacts
   """Turnover of state-owned companies in million SEK."""
@@ -23802,6 +24088,8 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Shares of innovative enterprises and turnover from products new to the market. Denominators vary by indicator."""
+  enterpriseInnovationRates: EnterpriseInnovationRatesChoices
   """Company counts and assets in million SEK by sector, public owner and industry under the 2025 classification."""
   publicCompanyAssets: PublicCompanyAssetsChoices
   """Company counts, equity, provisions and debts in million SEK by sector, public owner and industry under the 2025 classification."""
@@ -25072,6 +25360,8 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Fifth percentile, median and 95th percentile of equivalised disposable income in thousands of SEK."""
+  countyIncomeThresholds: Measure!
   """Survey shares at risk of poverty by place of birth, all ages and sexes."""
   povertyRiskByBirthplace(year: Int!): PovertyRiskFacts
   """Survey share at risk of poverty among people born abroad, all ages."""
@@ -25386,6 +25676,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Fifth percentile, median and 95th percentile of equivalised disposable income in thousands of SEK."""
+  countyIncomeThresholds: CountyIncomeThresholdsChoices
   """Risk of poverty or exclusion and material and social deprivation across all ages. Population groups overlap. Use the survey end year and match margins to estimates."""
   povertyExposure: PovertyExposureChoices
   """Assets and liabilities by sex in 2004–2007. Statistics distinguish totals, holders and averages. Categories include subtotals."""
@@ -25999,6 +26291,10 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
+  publicInnovationRates: Measure!
+  """Public fixtures mapped at retrieval. Several listings can share rounded coordinates."""
+  parkAmenities: Measure!
   """Regional gross health service costs in millions of SEK."""
   regionalExpenditure(year: Int!): RegionalExpenditureFacts
   """Gross costs of specialist psychiatric care in millions of SEK across all regions."""
@@ -26337,6 +26633,10 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
+  publicInnovationRates: PublicInnovationRatesChoices
+  """Public fixtures mapped at retrieval. Several listings can share rounded coordinates."""
+  parkAmenities: ParkAmenitiesChoices
   """National municipal grants by activity and recipient in thousands of SEK. Activities include totals and their components."""
   serviceGrants: ServiceGrantsChoices
   """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
@@ -27231,6 +27531,10 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
+  childWeightByCountyAge: Measure!
+  """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
+  childWeightByCountySex: Measure!
   """Reported pain by severity, site and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
   reportedPain: Measure!
   """Reported sleep difficulties by severity and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -27553,6 +27857,10 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
+  childWeightByCountyAge: ChildWeightByCountyAgeChoices
+  """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
+  childWeightByCountySex: ChildWeightByCountySexChoices
   """Reported pain by severity, site and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
   reportedPain: ReportedPainChoices
   """Reported sleep difficulties by severity and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -27698,6 +28006,22 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  riskyDrinkingCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  cannabisUseCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  otherDrugUseCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  drugUseCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  smokingFrequencyCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  snuffUseCountyAverages: Measure!
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  vapingCountyAverages: Measure!
+  """Four-year estimates and confidence limits in percent by ending year through 2015. The question changed in 2016. Windows overlap. Response counts describe the sample."""
+  sedentaryLeisureByCounty: Measure!
   """Reported smoking and use of snuff by frequency. Population groups overlap. Use the survey end year and match margins to estimates."""
   tobaccoUseByGroup: Measure!
   """Smoking habits among adults aged 25 and older by education and age range. Percentages and confidence limits."""
@@ -28074,6 +28398,22 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  riskyDrinkingCountyAverages: RiskyDrinkingCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  cannabisUseCountyAverages: CannabisUseCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  otherDrugUseCountyAverages: OtherDrugUseCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  drugUseCountyAverages: DrugUseCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  smokingFrequencyCountyAverages: SmokingFrequencyCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  snuffUseCountyAverages: SnuffUseCountyAveragesChoices
+  """Four-year averages with confidence limits in percent. Match the published year and age range. The windows can overlap."""
+  vapingCountyAverages: VapingCountyAveragesChoices
+  """Four-year estimates and confidence limits in percent by ending year through 2015. The question changed in 2016. Windows overlap. Response counts describe the sample."""
+  sedentaryLeisureByCounty: SedentaryLeisureByCountyChoices
   """Reported smoking and use of snuff by frequency. Population groups overlap. Use the survey end year and match margins to estimates."""
   tobaccoUseByGroup: TobaccoUseByGroupChoices
   """Smoking habits among adults aged 25 and older by education and age range. Percentages and confidence limits."""
@@ -28293,6 +28633,8 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Survey shares and confidence limits in percent by birthplace, age and sex. Response counts describe the sample."""
+  expenseCapacityByOrigin: Measure!
   """Mean ratings of satisfaction and trust on a scale from 0 to 10. Population groups overlap. Use the survey end year and match margins to estimates."""
   lifeSatisfaction: Measure!
   """Frequency of loneliness and happiness in the past four weeks. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -28387,6 +28729,8 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Survey shares and confidence limits in percent by birthplace, age and sex. Response counts describe the sample."""
+  expenseCapacityByOrigin: ExpenseCapacityByOriginChoices
   """Mean ratings of satisfaction and trust on a scale from 0 to 10. Population groups overlap. Use the survey end year and match margins to estimates."""
   lifeSatisfaction: LifeSatisfactionChoices
   """Frequency of loneliness and happiness in the past four weeks. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -29776,6 +30120,22 @@ input SwedishImmunisationSelection {
 }
 
 type SwedishStudentDebt {
+  """Student loan borrowers on 1 January by Swedish population registration status."""
+  openingDebtByRegistration(year: Int!): OpeningDebtRegistrationFacts
+  """Borrowers on 1 January without Swedish population registration."""
+  borrowersOutsideRegister: StatisticalSeries!
+  """Borrowers on 1 January registered in Sweden, across loan schemes."""
+  registeredBorrowers: StatisticalSeries!
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  recoveryDebtRegistration: Measure!
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  legacyStudentDebt: Measure!
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  studentDebtRegistration: Measure!
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  priorAnnuityDebt: Measure!
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  recentAnnuityDebt: Measure!
   """People with a reduced annual student loan payment on 31 December. Reasons can overlap."""
   repaymentReductions(year: Int!): RepaymentReductionFacts
   """People with student loan payment reductions based on study at year end."""
@@ -29889,6 +30249,10 @@ type SwedishStudentDebt {
 }
 
 type SwedishStudentDebtYear {
+  """Borrowers on 1 January without Swedish population registration."""
+  borrowersOutsideRegister: Reading!
+  """Borrowers on 1 January registered in Sweden, across loan schemes."""
+  registeredBorrowers: Reading!
   """People with student loan payment reductions based on study at year end."""
   studyBasedReductions: Reading!
   """People with student loan payment reductions based on income at year end."""
@@ -29938,6 +30302,16 @@ type SwedishStudentDebtYear {
 }
 
 input SwedishStudentDebtSelection {
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  recoveryDebtRegistration: RecoveryDebtRegistrationChoices
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  legacyStudentDebt: LegacyStudentDebtChoices
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  studentDebtRegistration: StudentDebtRegistrationChoices
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  priorAnnuityDebt: PriorAnnuityDebtChoices
+  """People and outstanding balances in millions of SEK on 1 January. Registration in Sweden is distinct from citizenship. Loan schemes can share borrowers."""
+  recentAnnuityDebt: RecentAnnuityDebtChoices
   """People with reduced student loan payments on 31 December by loan scheme, reason and sex. Excludes people whose entire debt is subject to debt restructuring. Use published totals."""
   reducedPayments: ReducedPaymentsChoices
   """People with outstanding recovery claims and outstanding balances in million SEK on 1 January by county of registration."""
@@ -31105,6 +31479,14 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
+  specialCourseCertificates: Measure!
+  """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
+  generalCourseEligibility: Measure!
+  """Course starts by field and county of residence. A person may start more than one course."""
+  vocationalCoursePace: Measure!
+  """Admitted students beginning programmes. People starting several programmes can appear more than once."""
+  vocationalProgrammeStarts: Measure!
   """Estimated participants by sex and study path in the 2008 survey of Swedish for immigrants. Whether Swedish citizenship would speed up learning. Responses to different questions can overlap."""
   learnerCitizenship: Measure!
   """Estimated participants by sex and study path in the 2008 survey of Swedish for immigrants. Views on bonus incentives for learning Swedish. Responses to different questions can overlap."""
@@ -31451,6 +31833,14 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
+  specialCourseCertificates: SpecialCourseCertificatesChoices
+  """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
+  generalCourseEligibility: GeneralCourseEligibilityChoices
+  """Course starts by field and county of residence. A person may start more than one course."""
+  vocationalCoursePace: VocationalCoursePaceChoices
+  """Admitted students beginning programmes. People starting several programmes can appear more than once."""
+  vocationalProgrammeStarts: VocationalProgrammeStartsChoices
   """Estimated participants by sex and study path in the 2008 survey of Swedish for immigrants. Whether Swedish citizenship would speed up learning. Responses to different questions can overlap."""
   learnerCitizenship: LearnerCitizenshipChoices
   """Estimated participants by sex and study path in the 2008 survey of Swedish for immigrants. Views on bonus incentives for learning Swedish. Responses to different questions can overlap."""
@@ -32083,6 +32473,30 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByBackground: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByActivity: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByEducation: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByOccupation: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsBySector: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. The two euro series overlap from 2006 to 2010."""
+  europeanViewsByVote: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. The two euro series overlap from 2006 to 2010."""
+  europeanViewsByParty: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByAge: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByUnion: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByHousing: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByChildren: Measure!
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByUrbanShare: Measure!
   """Share of citizen survey respondents giving high ratings, in percent."""
   libraryRatings(year: Int!): LibraryRatingFacts
   """High ratings for digital books and periodicals in percent."""
@@ -32455,6 +32869,30 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByBackground: EuropeanViewsByBackgroundChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByActivity: EuropeanViewsByActivityChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByEducation: EuropeanViewsByEducationChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByOccupation: EuropeanViewsByOccupationChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsBySector: EuropeanViewsBySectorChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. The two euro series overlap from 2006 to 2010."""
+  europeanViewsByVote: EuropeanViewsByVoteChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. The two euro series overlap from 2006 to 2010."""
+  europeanViewsByParty: EuropeanViewsByPartyChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByAge: EuropeanViewsByAgeChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByUnion: EuropeanViewsByUnionChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByHousing: EuropeanViewsByHousingChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByChildren: EuropeanViewsByChildrenChoices
+  """Survey responses and margins by question, sex and fieldwork month. Compare the same question and population. Survey frequency varies by year."""
+  europeanViewsByUrbanShare: EuropeanViewsByUrbanShareChoices
   """National citizen survey by overlapping respondent groups. Rating shares, uncertainty in percentage points and survey response counts are separate. High and low refer to the question wording."""
   servicePerformanceByBackground: ServicePerformanceByBackgroundChoices
   """National citizen survey by overlapping respondent groups. Rating shares, uncertainty in percentage points and survey response counts are separate. High and low refer to the question wording."""
@@ -32668,6 +33106,44 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Annual purchases of holiday homes across Sweden."""
+  holidayHomesSold(year: Int!): HolidayHomeSalesFacts
+  """Mean purchase price of holiday homes in thousands of SEK."""
+  holidayHomeMeanPrice: StatisticalSeries!
+  """Number of holiday home sales in the year."""
+  holidayHomePurchases: StatisticalSeries!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmBuildingCounts: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmBuildingValuations: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseAssessmentComponents: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  assessmentByOwnership: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  commercialAssessmentBands: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  arableLandValues: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  nonResidentialAreas: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  houseAreaByBuilding: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  assessedHouseArea: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  assessedFarmArea: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseShoreValues: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseAssessmentBands: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  plotShoreValues: Measure!
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmPropertyValues: Measure!
+  """National purchases of holiday homes, mean prices and assessed values in thousands of SEK and unweighted price ratios."""
+  holidayHomeSales: Measure!
+  """National index of permanent one- and two-dwelling house prices, 1981 = 100. Compare the same quarter."""
+  permanentHousePrices: Measure!
   """Land, building and total assessments in thousands of SEK and numbers of tax units by property category. Categories change over time."""
   assessedPropertyValues: Measure!
   """Land, building and total assessments in millions of SEK and numbers of tax units by property category. Categories change over time."""
@@ -32787,6 +33263,10 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Mean purchase price of holiday homes in thousands of SEK."""
+  holidayHomeMeanPrice: Reading!
+  """Number of holiday home sales in the year."""
+  holidayHomePurchases: Reading!
   """Holiday homes. Fourth-quarter mean sale price in thousands of SEK."""
   yearEndHousePricesHoliday: Reading!
   """Permanent homes. Fourth-quarter mean sale price in thousands of SEK."""
@@ -32832,6 +33312,38 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmBuildingCounts: FarmBuildingCountsChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmBuildingValuations: FarmBuildingValuationsChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseAssessmentComponents: HouseAssessmentComponentsChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  assessmentByOwnership: AssessmentByOwnershipChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  commercialAssessmentBands: CommercialAssessmentBandsChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  arableLandValues: ArableLandValuesChoices
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  nonResidentialAreas: NonResidentialAreasChoices
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  houseAreaByBuilding: HouseAreaByBuildingChoices
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  assessedHouseArea: AssessedHouseAreaChoices
+  """National property tax register. Assessment units can include multiple buildings. Only units with reported area are covered."""
+  assessedFarmArea: AssessedFarmAreaChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseShoreValues: HouseShoreValuesChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  houseAssessmentBands: HouseAssessmentBandsChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  plotShoreValues: PlotShoreValuesChoices
+  """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
+  farmPropertyValues: FarmPropertyValuesChoices
+  """National purchases of holiday homes, mean prices and assessed values in thousands of SEK and unweighted price ratios."""
+  holidayHomeSales: HolidayHomeSalesChoices
+  """National index of permanent one- and two-dwelling house prices, 1981 = 100. Compare the same quarter."""
+  permanentHousePrices: PermanentHousePricesChoices
   """Land, building and total assessments in thousands of SEK and numbers of tax units by property category. Categories change over time."""
   assessedPropertyValues: AssessedPropertyValuesChoices
   """Land, building and total assessments in millions of SEK and numbers of tax units by property category. Categories change over time."""
@@ -33646,6 +34158,8 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Employee counts, full-time equivalents and research time by institution, 1995–2003. Research time forms part of staff time."""
+  universityWorkforce: Measure!
   """Estimated research appropriations by purpose and recipient in million SEK. Categories include subtotals."""
   budgetResearchRecipients: Measure!
   """Estimated research appropriations by expenditure area and purpose in million SEK."""
@@ -33888,6 +34402,8 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Employee counts, full-time equivalents and research time by institution, 1995–2003. Research time forms part of staff time."""
+  universityWorkforce: UniversityWorkforceChoices
   """Estimated research appropriations by purpose and recipient in million SEK. Categories include subtotals."""
   budgetResearchRecipients: BudgetResearchRecipientsChoices
   """Estimated research appropriations by expenditure area and purpose in million SEK."""
@@ -35951,6 +36467,12 @@ type SitePage {
 }
 
 type SwedishEnvironmentalHealth {
+  """Reported share and confidence limits in percent by county and sex in the child environmental health survey."""
+  childGreenVisitsByCounty: Measure!
+  """Reported share and confidence limits in percent by county and sex in the child environmental health survey."""
+  childWellWaterByCounty: Measure!
+  """Share reporting smoking by household member, infant age and county. Year is the infant birth cohort. A household may report several smokers."""
+  infantHouseholdSmoking: Measure!
   """Time spent outdoors. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
   countyOutdoorTime: Measure!
   """Disruption from traffic noise. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
@@ -36667,6 +37189,12 @@ type SwedishEnvironmentalHealthYear {
 }
 
 input SwedishEnvironmentalHealthSelection {
+  """Reported share and confidence limits in percent by county and sex in the child environmental health survey."""
+  childGreenVisitsByCounty: ChildGreenVisitsByCountyChoices
+  """Reported share and confidence limits in percent by county and sex in the child environmental health survey."""
+  childWellWaterByCounty: ChildWellWaterByCountyChoices
+  """Share reporting smoking by household member, infant age and county. Year is the infant birth cohort. A household may report several smokers."""
+  infantHouseholdSmoking: InfantHouseholdSmokingChoices
   """Time spent outdoors. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
   countyOutdoorTime: CountyOutdoorTimeChoices
   """Disruption from traffic noise. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
@@ -45035,6 +45563,16 @@ type TickBorneFacts {
 }
 
 type SwedishLandUse {
+  """Area occupied by transport infrastructure in hectares."""
+  transportFootprint(year: Int!): TransportFootprintFacts
+  """Land occupied by railways across Sweden in hectares."""
+  railwayLandArea: StatisticalSeries!
+  """Land occupied by roads across Sweden in hectares."""
+  roadLandArea: StatisticalSeries!
+  """Area on 1 January in hectares or square kilometres. The total includes land and water."""
+  nationalSurfaceArea: Measure!
+  """National area in hectares by transport mode. The total includes all modes."""
+  transportLandArea: Measure!
   """Latest counts and rates. A locality crossing municipal boundaries can contribute more than once."""
   localityFrequency: Measure!
   """Map frame for Skåne on the 2014 boundary layer in decimal degrees."""
@@ -45142,6 +45680,10 @@ type SwedishLandUse {
 }
 
 type SwedishLandUseYear {
+  """Land occupied by railways across Sweden in hectares."""
+  railwayLandArea: Reading!
+  """Land occupied by roads across Sweden in hectares."""
+  roadLandArea: Reading!
   """Northern latitude of Skåne. Map frame for Skåne on the 2014 boundary layer in decimal degrees."""
   countyFrameNorth: Reading!
   """Southern latitude of Skåne. Map frame for Skåne on the 2014 boundary layer in decimal degrees."""
@@ -45181,6 +45723,10 @@ type SwedishLandUseYear {
 }
 
 input SwedishLandUseSelection {
+  """Area on 1 January in hectares or square kilometres. The total includes land and water."""
+  nationalSurfaceArea: NationalSurfaceAreaChoices
+  """National area in hectares by transport mode. The total includes all modes."""
+  transportLandArea: TransportLandAreaChoices
   """Latest counts and rates. A locality crossing municipal boundaries can contribute more than once."""
   localityFrequency: LocalityFrequencyChoices
   """Western and eastern longitudes and southern and northern latitudes in decimal degrees from simplified polygons. Year refers to the map update."""
@@ -62900,4 +63446,898 @@ type ApartmentProductionFacts {
   land: AnnualFact!
   """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
   building: AnnualFact!
+}
+
+"""Choose exact labels from parkAmenities.classifications. Omit a choice to browse."""
+input ParkAmenitiesChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from publicInnovationRates.classifications. Omit a choice to browse."""
+input PublicInnovationRatesChoices {
+  indicator: String
+}
+
+"""Choose exact labels from waterRescueEquipment.classifications. Omit a choice to browse."""
+input WaterRescueEquipmentChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from harbourLocations.classifications. Omit a choice to browse."""
+input HarbourLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from carRegistrationsByMonth.classifications. Omit a choice to browse."""
+input CarRegistrationsByMonthChoices {
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from employmentByCountyEducation.classifications. Omit a choice to browse."""
+input EmploymentByCountyEducationChoices {
+  county: String
+  statistic: String
+  education: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from employmentByCountyAge.classifications. Omit a choice to browse."""
+input EmploymentByCountyAgeChoices {
+  county: String
+  statistic: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from springTrainingByAge.classifications. Omit a choice to browse."""
+input SpringTrainingByAgeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingBySector.classifications. Omit a choice to browse."""
+input SpringTrainingBySectorChoices {
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingByIndustry.classifications. Omit a choice to browse."""
+input SpringTrainingByIndustryChoices {
+  sex: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingBySize.classifications. Omit a choice to browse."""
+input SpringTrainingBySizeChoices {
+  sex: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingByEducation.classifications. Omit a choice to browse."""
+input SpringTrainingByEducationChoices {
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingByUnion.classifications. Omit a choice to browse."""
+input SpringTrainingByUnionChoices {
+  sex: String
+  union: String
+  statistic: String
+}
+
+"""Choose exact labels from springTrainingByTenure.classifications. Omit a choice to browse."""
+input SpringTrainingByTenureChoices {
+  sex: String
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from expenseCapacityByOrigin.classifications. Omit a choice to browse."""
+input ExpenseCapacityByOriginChoices {
+  statistic: String
+  age: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from sedentaryLeisureByCounty.classifications. Omit a choice to browse."""
+input SedentaryLeisureByCountyChoices {
+  county: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from vapingCountyAverages.classifications. Omit a choice to browse."""
+input VapingCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from snuffUseCountyAverages.classifications. Omit a choice to browse."""
+input SnuffUseCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from smokingFrequencyCountyAverages.classifications. Omit a choice to browse."""
+input SmokingFrequencyCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from drugUseCountyAverages.classifications. Omit a choice to browse."""
+input DrugUseCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from otherDrugUseCountyAverages.classifications. Omit a choice to browse."""
+input OtherDrugUseCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from cannabisUseCountyAverages.classifications. Omit a choice to browse."""
+input CannabisUseCountyAveragesChoices {
+  county: String
+  pattern: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from riskyDrinkingCountyAverages.classifications. Omit a choice to browse."""
+input RiskyDrinkingCountyAveragesChoices {
+  county: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from infantHouseholdSmoking.classifications. Omit a choice to browse."""
+input InfantHouseholdSmokingChoices {
+  county: String
+  infantAge: String
+  smoker: String
+}
+
+"""Choose exact labels from childWellWaterByCounty.classifications. Omit a choice to browse."""
+input ChildWellWaterByCountyChoices {
+  county: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childGreenVisitsByCounty.classifications. Omit a choice to browse."""
+input ChildGreenVisitsByCountyChoices {
+  county: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from childWeightByCountySex.classifications. Omit a choice to browse."""
+input ChildWeightByCountySexChoices {
+  county: String
+  category: String
+  sex: String
+}
+
+"""Choose exact labels from childWeightByCountyAge.classifications. Omit a choice to browse."""
+input ChildWeightByCountyAgeChoices {
+  county: String
+  category: String
+  age: String
+}
+
+"""Choose exact labels from countyIncomeThresholds.classifications. Omit a choice to browse."""
+input CountyIncomeThresholdsChoices {
+  county: String
+  percentile: String
+  sex: String
+}
+
+"""Choose exact labels from countyFamilySize.classifications. Omit a choice to browse."""
+input CountyFamilySizeChoices {
+  county: String
+  children: String
+}
+
+"""Choose exact labels from countyMoves.classifications. Omit a choice to browse."""
+input CountyMovesChoices {
+  county: String
+  direction: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from countyLifeStages.classifications. Omit a choice to browse."""
+input CountyLifeStagesChoices {
+  county: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from countyPopulationBands.classifications. Omit a choice to browse."""
+input CountyPopulationBandsChoices {
+  county: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from recentAnnuityDebt.classifications. Omit a choice to browse."""
+input RecentAnnuityDebtChoices {
+  obligation: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from priorAnnuityDebt.classifications. Omit a choice to browse."""
+input PriorAnnuityDebtChoices {
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentDebtRegistration.classifications. Omit a choice to browse."""
+input StudentDebtRegistrationChoices {
+  obligation: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from legacyStudentDebt.classifications. Omit a choice to browse."""
+input LegacyStudentDebtChoices {
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from recoveryDebtRegistration.classifications. Omit a choice to browse."""
+input RecoveryDebtRegistrationChoices {
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from apprenticeHalfYearRegistration.classifications. Omit a choice to browse."""
+input ApprenticeHalfYearRegistrationChoices {
+  age: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from apprenticeAcademicRegistration.classifications. Omit a choice to browse."""
+input ApprenticeAcademicRegistrationChoices {
+  age: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from transitionHalfYearRegistration.classifications. Omit a choice to browse."""
+input TransitionHalfYearRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from transitionAcademicRegistration.classifications. Omit a choice to browse."""
+input TransitionAcademicRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolGrantHalfYearRegistration.classifications. Omit a choice to browse."""
+input SchoolGrantHalfYearRegistrationChoices {
+  grant: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from schoolGrantAcademicRegistration.classifications. Omit a choice to browse."""
+input SchoolGrantAcademicRegistrationChoices {
+  grant: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolTypeHalfYearRegistration.classifications. Omit a choice to browse."""
+input SchoolTypeHalfYearRegistrationChoices {
+  school: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from schoolTypeAcademicRegistration.classifications. Omit a choice to browse."""
+input SchoolTypeAcademicRegistrationChoices {
+  school: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolAgeAcademicRegistration.classifications. Omit a choice to browse."""
+input SchoolAgeAcademicRegistrationChoices {
+  age: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studySchoolHalfYearRegistration.classifications. Omit a choice to browse."""
+input StudySchoolHalfYearRegistrationChoices {
+  school: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from studySchoolAcademicRegistration.classifications. Omit a choice to browse."""
+input StudySchoolAcademicRegistrationChoices {
+  school: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studySupportHalfYearRegistration.classifications. Omit a choice to browse."""
+input StudySupportHalfYearRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from studySupportAcademicRegistration.classifications. Omit a choice to browse."""
+input StudySupportAcademicRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyLevelHalfYearRegistration.classifications. Omit a choice to browse."""
+input StudyLevelHalfYearRegistrationChoices {
+  level: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from studyLevelAcademicRegistration.classifications. Omit a choice to browse."""
+input StudyLevelAcademicRegistrationChoices {
+  level: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyLevelAnnualRegistration.classifications. Omit a choice to browse."""
+input StudyLevelAnnualRegistrationChoices {
+  level: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from entryGrantHalfYearRegistration.classifications. Omit a choice to browse."""
+input EntryGrantHalfYearRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+  half: String
+}
+
+"""Choose exact labels from entryGrantAcademicRegistration.classifications. Omit a choice to browse."""
+input EntryGrantAcademicRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from entryGrantAnnualRegistration.classifications. Omit a choice to browse."""
+input EntryGrantAnnualRegistrationChoices {
+  support: String
+  registration: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from permanentHousePrices.classifications. Omit a choice to browse."""
+input PermanentHousePricesChoices {
+  quarter: String
+}
+
+"""Choose exact labels from holidayHomeSales.classifications. Omit a choice to browse."""
+input HolidayHomeSalesChoices {
+  statistic: String
+}
+
+"""Choose exact labels from farmPropertyValues.classifications. Omit a choice to browse."""
+input FarmPropertyValuesChoices {
+  type: String
+  statistic: String
+}
+
+"""Choose exact labels from plotShoreValues.classifications. Omit a choice to browse."""
+input PlotShoreValuesChoices {
+  type: String
+  shore: String
+  statistic: String
+}
+
+"""Choose exact labels from houseAssessmentBands.classifications. Omit a choice to browse."""
+input HouseAssessmentBandsChoices {
+  type: String
+  band: String
+}
+
+"""Choose exact labels from houseShoreValues.classifications. Omit a choice to browse."""
+input HouseShoreValuesChoices {
+  type: String
+  shore: String
+  statistic: String
+}
+
+"""Choose exact labels from assessedFarmArea.classifications. Omit a choice to browse."""
+input AssessedFarmAreaChoices {
+  type: String
+  statistic: String
+}
+
+"""Choose exact labels from assessedHouseArea.classifications. Omit a choice to browse."""
+input AssessedHouseAreaChoices {
+  type: String
+  statistic: String
+}
+
+"""Choose exact labels from houseAreaByBuilding.classifications. Omit a choice to browse."""
+input HouseAreaByBuildingChoices {
+  building: String
+  statistic: String
+}
+
+"""Choose exact labels from nonResidentialAreas.classifications. Omit a choice to browse."""
+input NonResidentialAreasChoices {
+  type: String
+  statistic: String
+}
+
+"""Choose exact labels from arableLandValues.classifications. Omit a choice to browse."""
+input ArableLandValuesChoices {
+  owner: String
+  areaBand: String
+  statistic: String
+}
+
+"""Choose exact labels from commercialAssessmentBands.classifications. Omit a choice to browse."""
+input CommercialAssessmentBandsChoices {
+  type: String
+  band: String
+}
+
+"""Choose exact labels from assessmentByOwnership.classifications. Omit a choice to browse."""
+input AssessmentByOwnershipChoices {
+  type: String
+  owner: String
+  statistic: String
+}
+
+"""Choose exact labels from houseAssessmentComponents.classifications. Omit a choice to browse."""
+input HouseAssessmentComponentsChoices {
+  type: String
+  statistic: String
+}
+
+"""Choose exact labels from farmBuildingValuations.classifications. Omit a choice to browse."""
+input FarmBuildingValuationsChoices {
+  building: String
+  statistic: String
+}
+
+"""Choose exact labels from farmBuildingCounts.classifications. Omit a choice to browse."""
+input FarmBuildingCountsChoices {
+  building: String
+  statistic: String
+}
+
+"""Choose exact labels from farmIncomeComponents.classifications. Omit a choice to browse."""
+input FarmIncomeComponentsChoices {
+  income: String
+}
+
+"""Choose exact labels from farmOperatorsByAge.classifications. Omit a choice to browse."""
+input FarmOperatorsByAgeChoices {
+  period: String
+  age: String
+}
+
+"""Choose exact labels from cropSulphur.classifications. Omit a choice to browse."""
+input CropSulphurChoices {
+  crop: String
+  statistic: String
+}
+
+"""Choose exact labels from transportLandArea.classifications. Omit a choice to browse."""
+input TransportLandAreaChoices {
+  mode: String
+}
+
+"""Choose exact labels from nationalSurfaceArea.classifications. Omit a choice to browse."""
+input NationalSurfaceAreaChoices {
+  surface: String
+  unit: String
+}
+
+"""Choose exact labels from lakeLiming.classifications. Omit a choice to browse."""
+input LakeLimingChoices {
+  basis: String
+}
+
+"""Choose exact labels from nonresidentDebtHoldings.classifications. Omit a choice to browse."""
+input NonresidentDebtHoldingsChoices {
+  position: String
+  sector: String
+  maturity: String
+  month: String
+}
+
+"""Choose exact labels from enterpriseInnovationRates.classifications. Omit a choice to browse."""
+input EnterpriseInnovationRatesChoices {
+  indicator: String
+}
+
+"""Choose exact labels from universityWorkforce.classifications. Omit a choice to browse."""
+input UniversityWorkforceChoices {
+  institution: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalProgrammeStarts.classifications. Omit a choice to browse."""
+input VocationalProgrammeStartsChoices {
+  education: String
+  sex: String
+}
+
+"""Choose exact labels from vocationalCoursePace.classifications. Omit a choice to browse."""
+input VocationalCoursePaceChoices {
+  sex: String
+  field: String
+  residence: String
+  pace: String
+}
+
+"""Choose exact labels from generalCourseEligibility.classifications. Omit a choice to browse."""
+input GeneralCourseEligibilityChoices {
+  sex: String
+  qualification: String
+  birthplace: String
+  region: String
+}
+
+"""Choose exact labels from specialCourseCertificates.classifications. Omit a choice to browse."""
+input SpecialCourseCertificatesChoices {
+  sex: String
+  birthplace: String
+  region: String
+}
+
+"""Choose exact labels from europeanTurnoutByForeignCitizenship.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByForeignCitizenshipChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByAgeAbroad.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByAgeAbroadChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByAge.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByAgeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByMaritalStatus.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByMaritalStatusChoices {
+  status: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByIncome.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByIncomeChoices {
+  income: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByEducation.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByEducationChoices {
+  education: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByLabourStatus.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByLabourStatusChoices {
+  household: String
+  activity: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByOccupation.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByOccupationChoices {
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutBySector.classifications. Omit a choice to browse."""
+input EuropeanTurnoutBySectorChoices {
+  sector: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutBySocialClass.classifications. Omit a choice to browse."""
+input EuropeanTurnoutBySocialClassChoices {
+  class: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByUnion.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByUnionChoices {
+  union: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByBirthRegion.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByBirthRegionChoices {
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByBirthplace.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByBirthplaceChoices {
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanTurnoutByBackground.classifications. Omit a choice to browse."""
+input EuropeanTurnoutByBackgroundChoices {
+  background: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanViewsByUrbanShare.classifications. Omit a choice to browse."""
+input EuropeanViewsByUrbanShareChoices {
+  question: String
+  urbanShare: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByChildren.classifications. Omit a choice to browse."""
+input EuropeanViewsByChildrenChoices {
+  question: String
+  children: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByHousing.classifications. Omit a choice to browse."""
+input EuropeanViewsByHousingChoices {
+  question: String
+  housing: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByUnion.classifications. Omit a choice to browse."""
+input EuropeanViewsByUnionChoices {
+  question: String
+  union: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByAge.classifications. Omit a choice to browse."""
+input EuropeanViewsByAgeChoices {
+  question: String
+  age: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByParty.classifications. Omit a choice to browse."""
+input EuropeanViewsByPartyChoices {
+  question: String
+  party: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByVote.classifications. Omit a choice to browse."""
+input EuropeanViewsByVoteChoices {
+  question: String
+  vote: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsBySector.classifications. Omit a choice to browse."""
+input EuropeanViewsBySectorChoices {
+  question: String
+  sector: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByOccupation.classifications. Omit a choice to browse."""
+input EuropeanViewsByOccupationChoices {
+  question: String
+  occupation: String
+  population: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByEducation.classifications. Omit a choice to browse."""
+input EuropeanViewsByEducationChoices {
+  question: String
+  education: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByActivity.classifications. Omit a choice to browse."""
+input EuropeanViewsByActivityChoices {
+  question: String
+  activity: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from europeanViewsByBackground.classifications. Omit a choice to browse."""
+input EuropeanViewsByBackgroundChoices {
+  question: String
+  background: String
+  sex: String
+  response: String
+  statistic: String
+  month: String
+}
+
+type OpeningDebtRegistrationFacts {
+  """Borrowers on 1 January registered in Sweden, across loan schemes."""
+  registered: AnnualFact!
+  """Borrowers on 1 January without Swedish population registration."""
+  unregistered: AnnualFact!
+}
+
+type StudyRegistrationFacts {
+  """Recipients of aid for studies in Sweden who were registered in the country, all levels in the calendar year."""
+  registered: AnnualFact!
+  """Recipients of aid for studies in Sweden without Swedish population registration, all levels in the calendar year."""
+  unregistered: AnnualFact!
+}
+
+type DecemberRegistrationFacts {
+  """Number of newly registered passenger cars in December."""
+  cars: AnnualFact!
+  """Percentage change in new passenger car registrations since the previous December."""
+  annualChange: AnnualFact!
+}
+
+type HolidayHomeSalesFacts {
+  """Number of holiday home sales in the year."""
+  sales: AnnualFact!
+  """Mean purchase price of holiday homes in thousands of SEK."""
+  meanPrice: AnnualFact!
+}
+
+type TransportFootprintFacts {
+  """Land occupied by roads across Sweden in hectares."""
+  roads: AnnualFact!
+  """Land occupied by railways across Sweden in hectares."""
+  railways: AnnualFact!
+}
+
+type DecemberDebtHoldingsFacts {
+  """Market value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  marketValue: AnnualFact!
+  """Face value of nonresident holdings of SEK debt securities in December, in millions of SEK."""
+  nominalValue: AnnualFact!
+}
+
+type EuropeanParticipationFacts {
+  """Estimated European Parliament turnout in percent for ages 18–29."""
+  youngAdults: AnnualFact!
+  """Estimated European Parliament turnout in percent for ages 65 and over."""
+  olderAdults: AnnualFact!
 }

@@ -681,6 +681,13 @@ public sealed partial class Discovery
         BindSchoolExpenditure();
         BindRegionalExpenditure();
         BindApartmentProduction();
+        BindOpeningDebtByRegistration();
+        BindStudyRegistration();
+        BindDecemberRegistrations();
+        BindHolidayHomesSold();
+        BindTransportFootprint();
+        BindDecemberDebtHoldings();
+        BindEuropeanParticipation();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4777,6 +4784,48 @@ public sealed partial class Discovery
     {
         Map("ApartmentProductionFacts.land", "housing.apartmentLandCost", "SEK per dwelling");
         Map("ApartmentProductionFacts.building", "housing.apartmentBuildingCost", "SEK per dwelling");
+    }
+
+    private void BindOpeningDebtByRegistration()
+    {
+        Map("OpeningDebtRegistrationFacts.registered", "studentDebt.registeredBorrowers", "persons");
+        Map("OpeningDebtRegistrationFacts.unregistered", "studentDebt.borrowersOutsideRegister", "persons");
+    }
+
+    private void BindStudyRegistration()
+    {
+        Map("StudyRegistrationFacts.registered", "studentFinance.registeredStudyRecipients", "persons");
+        Map("StudyRegistrationFacts.unregistered", "studentFinance.studyRecipientsOutsideRegister", "persons");
+    }
+
+    private void BindDecemberRegistrations()
+    {
+        Map("DecemberRegistrationFacts.cars", "transport.decemberPassengerCars", "cars");
+        Map("DecemberRegistrationFacts.annualChange", "transport.decemberRegistrationChange", "%");
+    }
+
+    private void BindHolidayHomesSold()
+    {
+        Map("HolidayHomeSalesFacts.sales", "propertyMarket.holidayHomePurchases", "sales");
+        Map("HolidayHomeSalesFacts.meanPrice", "propertyMarket.holidayHomeMeanPrice", "thousand SEK");
+    }
+
+    private void BindTransportFootprint()
+    {
+        Map("TransportFootprintFacts.roads", "landUse.roadLandArea", "hectares");
+        Map("TransportFootprintFacts.railways", "landUse.railwayLandArea", "hectares");
+    }
+
+    private void BindDecemberDebtHoldings()
+    {
+        Map("DecemberDebtHoldingsFacts.marketValue", "finance.nonresidentMarketValue", "million SEK");
+        Map("DecemberDebtHoldingsFacts.nominalValue", "finance.nonresidentNominalValue", "million SEK");
+    }
+
+    private void BindEuropeanParticipation()
+    {
+        Map("EuropeanParticipationFacts.youngAdults", "elections.europeanYoungTurnout", "%");
+        Map("EuropeanParticipationFacts.olderAdults", "elections.europeanOlderTurnout", "%");
     }
 
     private void BindEcosystems()

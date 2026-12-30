@@ -95,6 +95,7 @@ def grid(raw, spec):
 
 
 ATTRIBUTION_REQUIRED = {
+    "Ulricehamn",
     "FoodAgency",
     "Landskrona",
     "Helsingborg",

@@ -1,0 +1,18 @@
+query BathingSites {
+  discover(topic: "culture", search: "badplatser Ulricehamn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    sites: findSeries(selection: {
+      culture: { recreationLocations: { area: "Ulricehamn", feature: "Bathing sites" } }
+    }) {
+      edges { node {
+        fact(year: 2026) { value unit source { publisher licence } }
+        locations(first: 3) {
+          snapshot totalCount
+          edges { node { name latitude longitude } }
+        }
+      } }
+    }
+  }
+}

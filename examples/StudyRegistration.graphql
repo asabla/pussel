@@ -1,0 +1,27 @@
+query StudyRegistration {
+  discover(topic: "studentFinance", search: "studiemedel folkbokföring") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      studyRegistration(year: 2025) {
+        registered { value unit source { publisher licence } }
+        unregistered { value unit }
+      }
+    }
+    studentDebt {
+      openingDebtByRegistration(year: 2025) {
+        registered { value unit }
+        unregistered { value unit }
+      }
+    }
+    recipients: findSeries(selection: {
+      studentFinance: { studyLevelAnnualRegistration: {
+        registration: "Not registered in Sweden", level: "All",
+        sex: "All", statistic: "People"
+      } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

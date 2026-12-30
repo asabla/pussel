@@ -1,0 +1,19 @@
+query InnovationPopulations {
+  discover(topic: "publicAdministration", search: "miljöinnovation") {
+    edges { node { path description concept { key related { key paths } } } }
+  }
+  sweden {
+    workplaces: findSeries(selection: {
+      publicAdministration: { publicInnovationRates: {
+        indicator: "Innovation active workplaces"
+      } }
+    }) {
+      edges { node { fact(year: 2022) { value unit source { publisher licence } } } }
+    }
+    enterprises: findSeries(selection: {
+      business: { enterpriseInnovationRates: { indicator: "Innovation active" } }
+    }) {
+      edges { node { concept { key } fact(year: 2022) { value unit } } }
+    }
+  }
+}

@@ -344,6 +344,18 @@ def validate_scope(key, plan, codes, cats):
 
     if plan.get("countyAxis"):
         validate_counties(key, plan, codes, cats)
+    elif "Folkbokföring län/kommun" in codes:
+        # The same axis also contains county, municipality and total rows.
+        # Only the two registration categories form a non-overlapping split.
+        require(
+            plan["provider"] == "CSN"
+            and cats["Folkbokföring län/kommun"]["label"]
+            == {
+                "1": "-1 Ej folkbokförd i Sverige",
+                "2": "00 Sverige",
+            },
+            key + " unexpected registration categories",
+        )
 
     if plan.get("productionAreas"):
         require(
@@ -487,6 +499,9 @@ def time_dimension(key, plan, ids):
         require(provider == "CSN" and len(candidates) == 1, key + " half-year axis")
         return candidates.pop()
     if year_axis := plan.get("yearAxis"):
+        if provider == "FOHM" and year_axis == "Barnets födelseår":
+            require("År" not in ids, key + " ambiguous child cohort")
+            return year_axis
         require(
             provider == "CSN"
             and year_axis

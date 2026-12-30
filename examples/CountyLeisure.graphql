@@ -1,0 +1,21 @@
+query CountyLeisure {
+  discover(topic: "livingHabits", search: "stillasittande fritid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    estimate: findSeries(selection: {
+      livingHabits: { sedentaryLeisureByCounty: {
+        county: "Stockholm", sex: "All", statistic: "Share"
+      } }
+    }) {
+      edges { node { fact(year: 2015) { value unit source { publisher licence } } } }
+    }
+    sample: findSeries(selection: {
+      livingHabits: { sedentaryLeisureByCounty: {
+        county: "Stockholm", sex: "All", statistic: "Responses"
+      } }
+    }) {
+      edges { node { fact(year: 2015) { value unit } } }
+    }
+  }
+}

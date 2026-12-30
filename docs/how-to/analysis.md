@@ -4,6 +4,11 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How do I find innovation statistics for another sector? | [Follow related concepts](#follow-related-concepts) |
+| How does age relate to European Parliament turnout? | [Compare turnout by age](#compare-turnout-by-age) |
+| How many aid recipients were registered in Sweden? | [Compare registration categories](#compare-registration-categories) |
+| What does a county survey percentage represent? | [Check the sample](#check-the-sample) |
+| How do I get coordinates for bathing sites? | [Page through mapped sites](#page-through-mapped-sites) |
 | How did household electricity prices change during 2025? | [Compare half-year electricity prices](#compare-half-year-electricity-prices) |
 | How precise is a poverty risk estimate? | [Match an estimate to its margin](#match-an-estimate-to-its-margin) |
 | How much nitrogen leaves treatment plants? | [Check discharge and removal](#check-discharge-and-removal) |
@@ -109,6 +114,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Follow related concepts
+
+Run [InnovationPopulations](../../examples/InnovationPopulations.graphql). The Swedish search term `miljöinnovation` finds a public-sector measure. Expand `concept.related` and look for `businessInnovation`. Its `paths` include `sweden.business.enterpriseInnovationRates`.
+
+The 2022 readings describe different populations. The survey classified 51% of public workplaces and 50% of enterprises as innovation active. Report the two percentages separately. An overall rate would require a common unit of analysis and the underlying population sizes.
+
+## Compare turnout by age
+
+Run [EuropeanTurnout](../../examples/EuropeanTurnout.graphql). In 2014, estimated turnout was 46.9% among 18–29-year-olds and 55.1% among people aged 65 or older. Subtract the first estimate from the second to get an 8.2 percentage point gap. The 0.9 percentage point margin belongs to the younger group alone. Keep the age group, year and sex fixed when switching between an estimate and its margin.
+
+## Compare registration categories
+
+Run [StudyRegistration](../../examples/StudyRegistration.graphql). In 2025, 515,457 recipients of aid for studies in Sweden were registered in Sweden and 1,666 were outside the population register. The detailed selection reproduces the second count. Change `level` to `"Post-secondary"` to restrict the result. Keep registration status separate from citizenship. These figures cover any student aid payment, including loans. Other CSN tables count only grant recipients. The borrower counts describe outstanding loans on 1 January, so keep them separate from recipients during the year.
+
+## Check the sample
+
+Run [CountyLeisure](../../examples/CountyLeisure.graphql). The estimate for sedentary leisure in Stockholm County was 15.4% for the four years ending in 2015. The 7,790 responses describe the sample. Choose `"Lower limit"` and `"Upper limit"` as the two statistics to retrieve the interval, 14.6–16.2%. Adjacent windows share survey years. The question changed in 2016, and the last estimate for this definition ends in 2015.
+
+## Page through mapped sites
+
+Run [BathingSites](../../examples/BathingSites.graphql). The 2026 Ulricehamn snapshot contains 14 listings. The example returns coordinates for the first three. Increase `first` to 14 to retrieve all of them. Preserve the [attribution](../reference/coverage.md#registration-health-and-civic-participation) when you reuse the points.
 
 ## Compare half-year electricity prices
 

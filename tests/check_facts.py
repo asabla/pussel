@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "studentDebt.openingDebtByRegistration": "registered unregistered",
+    "studentFinance.studyRegistration": "registered unregistered",
+    "transport.decemberRegistrations": "cars annualChange",
+    "propertyMarket.holidayHomesSold": "sales meanPrice",
+    "landUse.transportFootprint": "roads railways",
+    "finance.decemberDebtHoldings": "marketValue nominalValue",
+    "elections.europeanParticipation": "youngAdults olderAdults",
     "energy.householdPowerCosts": "firstHalf secondHalf",
     "finance.portfolioHoldings": "total shares",
     "water.nutrientRemoval": "phosphorus nitrogen",

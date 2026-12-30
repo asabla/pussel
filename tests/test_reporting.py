@@ -3,6 +3,8 @@
 import json
 import unittest
 from datetime import date
+from io import BytesIO
+from zipfile import ZipFile
 
 import annual
 import annual_regions
@@ -121,6 +123,72 @@ class PublishedComparisons(unittest.TestCase):
         self.assertEqual(row[2:], (2024, 0, None))
         with self.assertRaises(ValueError):
             list(annual_regions.branch_activity(raw.replace(b"0.0", b"1.2"), layout))
+
+
+class RegistrationCategories(unittest.TestCase):
+    def test_population_registration_excludes_overlapping_county_rows(self):
+        axis = "Folkbokföring län/kommun"
+        labels = {"1": "-1 Ej folkbokförd i Sverige", "2": "00 Sverige"}
+        plan = dict(provider="CSN")
+        categories = {axis: dict(label=labels)}
+        annual.validate_scope("aid", plan, {axis: list(labels)}, categories)
+
+        labels["3"] = "01 Stockholms län"
+        with self.assertRaisesRegex(ValueError, "registration categories"):
+            annual.validate_scope("aid", plan, {axis: list(labels)}, categories)
+
+
+class ChildSurveyYears(unittest.TestCase):
+    def test_birth_cohorts_cannot_be_confused_with_calendar_years(self):
+        plan = dict(provider="FOHM", yearAxis="Barnets födelseår")
+        axes = ["Barnets födelseår", "Barnets ålder"]
+        self.assertEqual(
+            annual.time_dimension("survey", plan, axes), "Barnets födelseår"
+        )
+        with self.assertRaises(ValueError):
+            annual.time_dimension("survey", plan, [*axes, "År"])
+
+
+class ArchivedMap(unittest.TestCase):
+    def project(self, coordinates, extra_layer=False):
+        feature = dict(
+            type="Feature",
+            properties={},
+            geometry=dict(type="Point", coordinates=coordinates),
+        )
+        collection = dict(type="FeatureCollection", features=[feature, feature])
+        data = BytesIO()
+        with ZipFile(data, "w") as archive:
+            archive.writestr("places.json", json.dumps(collection))
+            if extra_layer:
+                archive.writestr("other.json", "{}")
+        layout = dict(
+            area="Area",
+            feature="Pumps",
+            format="geojson",
+            archiveMember="places.json",
+            latitude="latitude",
+            longitude="longitude",
+            zeroElevation=True,
+            snapshotOrdinal=True,
+        )
+        return list(
+            registers.mapped_locations("map", data.getvalue(), date(2026, 1, 1), layout)
+        )
+
+    def test_coincident_unnamed_points_remain_separate_listings(self):
+        (row,) = self.project([17, 61, 0])
+        first, second = row["locations"]
+        self.assertNotEqual(first["id"], second["id"])
+        self.assertIsNone(first["name"])
+        self.assertEqual((first["latitude"], first["longitude"]), (61, 17))
+        self.assertEqual(row["points"], [dict(year=2026, value=2)])
+
+    def test_unreviewed_layers_and_elevations_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "layers"):
+            self.project([17, 61, 0], extra_layer=True)
+        with self.assertRaisesRegex(ValueError, "elevation"):
+            self.project([17, 61, 1])
 
 
 class MapCoverage(unittest.TestCase):

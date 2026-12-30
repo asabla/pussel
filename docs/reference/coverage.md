@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,621 | 1,031,560 | 7,622,442 |
+| SCB PxWeb v2 | 1,711 | 1,053,627 | 7,783,057 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -18,8 +18,8 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Transportstyrelsen, transport | 6 | 585 | 11,005 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,545 | 459,426 | 1,907,541 |
-| CSN, student finance | 224 | 182,352 | 1,878,339 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,566 | 478,129 | 2,135,554 |
+| CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -78,10 +78,13 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Kungsbacka kommun, barbecue sites | 1 | 1 | 1 |
 | Eslövs kommun, bathing sites | 1 | 1 | 1 |
 | Essunga kommun, bathing sites | 1 | 1 | 1 |
-| Gullspångs kommun, bathing sites | 1 | 1 | 1 |
-| Gävle kommun, school sites and parking meters | 2 | 2 | 2 |
+| Gullspångs kommun, bathing sites and schools | 2 | 2 | 2 |
+| Gävle kommun, schools, transport, recreation and public amenities | 12 | 12 | 12 |
 | Götene kommun, bathing sites | 1 | 1 | 1 |
 | Härryda kommun, bathing sites | 1 | 1 | 1 |
+| Kungälvs kommun, recycling containers, litter bins and dog waste bag dispensers | 3 | 3 | 3 |
+| Lidköpings kommun, bathing sites | 1 | 1 | 1 |
+| Lilla Edets kommun, bathing sites | 1 | 1 | 1 |
 | Mariestads kommun, bathing sites | 1 | 1 | 1 |
 | Mölndals stad, bathing sites | 1 | 1 | 1 |
 | Skara kommun, bathing sites, dog parks, public toilets and outdoor gyms | 4 | 4 | 4 |
@@ -89,10 +92,27 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Tjörns kommun, bathing sites, compulsory schools and parking areas | 3 | 3 | 3 |
 | Tomelilla kommun, sports halls, schools and residential care | 3 | 3 | 3 |
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
+| Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **8,697** | **1,731,607** | **12,147,758** |
+| **Total** | **8,849** | **1,774,170** | **12,558,842** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,697 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,546 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,849 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,698 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Registration, health and civic participation
+
+Revision 5 adds 152 portal datasets across 25 subjects and 42 concepts. The data supply 112 new measures and extend six existing map measures.
+
+| Feed | Inputs | Series | Numeric values | Years |
+| --- | ---: | ---: | ---: | --- |
+| SCB PxWeb v2, including publications from Jordbruksverket, Trafikanalys and Sveriges Riksbank | 90 | 22,067 | 160,615 | 1975–2025 |
+| Folkhälsomyndigheten, including school health measurements and register statistics | 21 | 18,703 | 228,013 | 1980–2026 |
+| CSN, student aid and opening loan balances | 24 | 1,776 | 22,439 | 2002–2025 |
+| Local map directories | 17 | 17 | 17 | 2026 |
+| **Total** | **152** | **42,563** | **411,084** | |
+
+The directories contain 4,432 geolocated listings. Each directory contributes one numeric count. Two listings can share a coordinate. Identifiers based on row order apply only within a snapshot. Kungälv, Lidköping, Lilla Edet and Ulricehamn are new feeds.
+
+Ulricehamns kommun publishes its [bathing sites](../../examples/BathingSites.graphql) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel maps the published names and coordinates to common fields and counts the listings. Retain the publisher, source link and licence when reusing the data. The other 151 additions carry CC0 1.0.
 
 ## Energy prices, living conditions and public services
 
@@ -505,7 +525,7 @@ This expansion adds 97 measures in 25 subjects. International awards and quality
 
 **Research, prices and work.** Statistics Sweden (CC0 1.0) publishes research activity, demographic and economic statistics and distributes National Mediation Office pay tables. The business research classification changed in 2025. Consumer price classes use COICOP 2018, with partly modelled historical values. The same product name can occur at several classification levels. Weights are parts per thousand. Manual worker pay refers to total hourly earnings. Education, residence and housing breakdowns retain one copy of matching foreign-born totals where the same history appears under multiple codes.
 
-**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,363 statistical areas even for earlier years.
+**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,475 statistical areas even for earlier years.
 
 **National indicators.** Kolada ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) supplies the published Sweden observations. Pussel translates the categories and selects annual values. The quality of life and sustainability indices describe national scores in the regional and municipal frameworks. Components differ by framework and population, so the published total should be used instead of averaging subgroup scores. Resident surveys measure perceptions. Coverage varies across questions and years.
 

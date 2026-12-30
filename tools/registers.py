@@ -5,10 +5,11 @@ import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime
-from io import StringIO
+from io import BytesIO, StringIO
 from math import isfinite
 from statistics import median
 from urllib.parse import quote
+from zipfile import ZipFile
 
 import annual_registers
 import catalogue_counts
@@ -467,7 +468,9 @@ def snapshot(key, raw, source, captured, layout=None):
         source["licence"] = "CC BY 4.0"
         return design_temperatures(key, raw, captured)
     source["licence"] = (
-        "CC BY 4.0" if source["provider"] in ("Snusjakten", "MYH") else "CC0 1.0"
+        "CC BY 4.0"
+        if source["provider"] in ("Snusjakten", "MYH", "Ulricehamn")
+        else "CC0 1.0"
     )
     if source["provider"] == "Arbetsformedlingen":
         published, unit, observations = work_registers.publication(
@@ -516,25 +519,49 @@ def snapshot(key, raw, source, captured, layout=None):
     return readers[source["provider"]](key, raw, captured)
 
 
+def map_collection(raw, layout):
+    # A second layer could describe lines or polygons for the same sites.
+    # Require the reviewed single layer and read it without extracting files.
+    if member := layout.get("archiveMember"):
+        limit = 12 * 1024 * 1024
+        with ZipFile(BytesIO(raw)) as archive:
+            if archive.namelist() != [member]:
+                raise ValueError("Unexpected map layers")
+            with archive.open(member) as layer:
+                raw = layer.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError("Map layer exceeds the import limit")
+    collection = json.loads(raw)
+    if collection["type"] != "FeatureCollection":
+        raise ValueError("Expected a feature collection")
+    return collection["features"]
+
+
+def map_point(geometry, layout):
+    coordinates = geometry["coordinates"]
+    # A jetty can be wrapped in a single-point collection. Multiple
+    # coordinates cannot be assigned to one listing unambiguously.
+    if layout.get("singlePointCollection"):
+        if geometry["type"] != "MultiPoint" or len(coordinates) != 1:
+            raise ValueError("Expected one point per listing")
+        coordinates = coordinates[0]
+    elif geometry["type"] != "Point":
+        raise ValueError("Expected a point listing")
+    if layout.get("zeroElevation"):
+        longitude, latitude, elevation = coordinates
+        if elevation != 0:
+            raise ValueError("Unexpected map elevation")
+        return longitude, latitude
+    longitude, latitude = coordinates
+    return longitude, latitude
+
+
 def map_rows(raw, layout):
     if layout["format"] == "geojson":
-        collection = json.loads(raw)
-        if collection["type"] != "FeatureCollection":
-            raise ValueError("Expected a feature collection")
-        for feature in collection["features"]:
-            geometry = feature["geometry"]
+        for feature in map_collection(raw, layout):
             if feature["type"] != "Feature":
                 raise ValueError("Expected a GeoJSON feature")
-            coordinates = geometry["coordinates"]
-            # The jetty register wraps one point in a MultiPoint. Multiple
-            # coordinates cannot be assigned to a single listing unambiguously.
-            if layout.get("singlePointCollection"):
-                if geometry["type"] != "MultiPoint" or len(coordinates) != 1:
-                    raise ValueError("Expected one point per listing")
-                coordinates = coordinates[0]
-            elif geometry["type"] != "Point":
-                raise ValueError("Expected a point listing")
-            longitude, latitude = coordinates
+            longitude, latitude = map_point(feature["geometry"], layout)
             yield dict(feature["properties"], latitude=latitude, longitude=longitude)
     elif layout["format"] == "json":
         yield from json.loads(raw)
@@ -546,11 +573,20 @@ def map_rows(raw, layout):
                 yield row
 
 
+def listing_id(row, layout, lat, lon, position, captured):
+    if "id" in layout:
+        return str(row[layout["id"]]).strip()
+    if layout.get("snapshotOrdinal"):
+        # Rounded coordinates can coincide. Row order is local to this snapshot.
+        return f"{captured.isoformat()}:{position}"
+    return f"{lat},{lon}"
+
+
 def mapped_locations(key, raw, captured, layout):
     """Keep distinct listings at the same address. Some maps publish no local ID."""
     rows = map_rows(raw, layout)
     sites = {}
-    for row in rows:
+    for position, row in enumerate(rows, start=1):
         if "point" in layout:
             north, east = row[layout["point"]].split(",")
         else:
@@ -561,10 +597,8 @@ def mapped_locations(key, raw, captured, layout):
             north = north.replace(",", ".")
             east = east.replace(",", ".")
         lat, lon = float(north), float(east)
-        name = row[layout["name"]].strip()
-        identifier = (
-            str(row[layout["id"]]).strip() if "id" in layout else f"{lat},{lon}"
-        )
+        name = (row[layout["name"]] or "").strip() if layout.get("name") else ""
+        identifier = listing_id(row, layout, lat, lon, position, captured)
         if (
             not identifier
             or identifier in sites
