@@ -1,6 +1,7 @@
-"""Station extremes and threshold counts with their observed-day denominators."""
+"""Station observations with period and quality checks for each measurement."""
 
 import csv
+from calendar import monthrange
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -9,6 +10,7 @@ ROOT = "https://opendata-download-metobs.smhi.se/api/version"
 PARAMETERS = {
     "2": ("Lufttemperatur", "medelvärde 1 dygn, 1 gång/dygn, kl 00", "celsius"),
     "5": ("Nederbördsmängd", "summa 1 dygn, 1 gång/dygn, kl 06", "millimeter"),
+    "10": ("Solskenstid", "summa 1 timme, 1 gång/tim", "sekund"),
     "8": ("Snödjup", "momentanvärde, 1 gång/dygn, kl 06", "meter"),
 }
 
@@ -124,9 +126,59 @@ def temperature_years(rows, station):
             yield axes, unit, year, float(amount), quality
 
 
+def sunshine_months(rows):
+    # A missing hourly total could conceal sunshine. Only complete UTC months
+    # can contribute to comparisons, even when the missing hour is at night.
+    seen = set()
+    totals = defaultdict(int)
+    counts = defaultdict(int)
+    for row in rows:
+        if not row:
+            continue
+        stamp = datetime.fromisoformat(f"{row[0]}T{row[1]}")
+        if stamp.tzinfo or stamp.minute or stamp.second or stamp.microsecond:
+            raise ValueError("Expected an hourly UTC sunshine reading")
+        if stamp in seen:
+            raise ValueError("Repeated sunshine hour")
+        seen.add(stamp)
+
+        if row[3] not in ("G", "Y", "O"):
+            raise ValueError("Unknown sunshine quality")
+        if row[3] != "G":
+            continue
+        seconds = int(row[2])
+        # Some archives contain approved readings longer than one hour.
+        if not 0 <= seconds <= 3600:
+            continue
+        month = stamp.year, stamp.month
+        totals[month] += seconds
+        counts[month] += 1
+
+    for (year, month), count in sorted(counts.items()):
+        if count == 24 * monthrange(year, month)[1]:
+            yield year, month, totals[year, month]
+
+
+def sunshine_hours(rows, station):
+    years = defaultdict(list)
+    for year, month, seconds in sunshine_months(rows):
+        years[year].append(seconds)
+        code = f"{month:02}"
+        yield (station, ("Period", code, code)), "hours", year, seconds / 3600, "G"
+
+    # Sum the original seconds before converting to hours.
+    for year, months in years.items():
+        if len(months) == 12:
+            axes = station, ("Period", "year", "Full year")
+            yield axes, "hours", year, sum(months) / 3600, "G"
+
+
 def observations(raw, layout):
     station = ("Station", layout["station"], layout["name"])
     rows = station_rows(raw, layout)
+    if layout["parameter"] == "10":
+        yield from sunshine_hours(rows, station)
+        return
     if layout["parameter"] == "2":
         yield from temperature_years(rows, station)
         return

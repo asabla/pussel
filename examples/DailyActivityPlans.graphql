@@ -1,0 +1,14 @@
+query DailyActivityPlans {
+  discover(topic: "disabilitySupport", search: "daglig verksamhet genomförandeplan") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    disabilitySupport {
+      activityPlanning(year: 2025) {
+        current { value unit source { publisher licence } }
+        participation { value unit }
+        goals { value unit }
+      }
+    }
+  }
+}

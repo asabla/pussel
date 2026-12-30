@@ -1,0 +1,27 @@
+# Compare changes since the previous December. Each value is a percentage.
+query DecemberPriceChanges {
+  discover(topic: "economy", search: "konsumentprisindex KPIF") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      consumerInflationByPurpose {
+        classifications(dimension: "Category") { edges { node { value } } }
+      }
+      decemberPriceChanges(year: 2025) {
+        food { value unit source { publisher licence } }
+        transport { value unit }
+      }
+    }
+    cpi: findSeries(selection: {
+      economy: { consumerInflationByPurpose: { index: "CPI", category: "All", statistic: "Annual change", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    fixed: findSeries(selection: {
+      economy: { consumerInflationByPurpose: { index: "CPI with fixed interest rates", category: "All", statistic: "Annual change", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

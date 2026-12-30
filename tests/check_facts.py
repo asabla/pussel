@@ -20,6 +20,17 @@ def run(query):
 
 
 cases = {
+    "weather.annualSunshine": "stockholm gothenburg lund",
+    "disabilitySupport.activityPlanning": "current participation goals",
+    "governmentAccounts.purchasedCare": "familyCare childcare",
+    "economy.decemberPriceChanges": "food transport",
+    "economy.historicalTradePrices": "imports exports",
+    "economy.producerInvestment": "goods services",
+    "housing.houseReassessment": "before after",
+    "householdEconomy.selfSufficiency": "qualifying share",
+    "education.graduateTransitions": "oneYear threeYears",
+    "demography.populationAndArea": "residents area density",
+    "migration.asylumByHalf": "firstHalf secondHalf",
     "incomeSupport.decemberDisabilityPayments": "allowance additionalCosts",
     "incomeSupport.grossSicknessBySex": "women men",
     "health.winterReports": "influenza rsv covid",

@@ -248,9 +248,36 @@ def temperature_cells(station, rows):
             yield (station, "warm"), year, length - bisect_left(values, 20)
 
 
+def sunshine_cells(station, rows):
+    daily = defaultdict(list)
+    for row in rows:
+        if row["Kvalitet"] == "G":
+            seconds = int(row["Solskenstid"])
+            if 0 <= seconds <= 3600:
+                daily[date.fromisoformat(row["Datum"])].append(seconds)
+
+    totals = defaultdict(list)
+    for day, samples in daily.items():
+        if len(samples) == 24:
+            totals[day.year, day.month].append(sum(samples))
+
+    years = defaultdict(list)
+    for (year, month), days in totals.items():
+        if len(days) == monthrange(year, month)[1]:
+            yield (station, f"{month:02}"), year, sum(days) / 3600
+            years[year].extend(days)
+    for year, days in years.items():
+        if len(days) == (date(year + 1, 1, 1) - date(year, 1, 1)).days:
+            yield (station, "year"), year, sum(days) / 3600
+
+
 def weather_cells(layout, raw):
     lines = raw.decode("utf-8-sig").splitlines()
     start = next(i for i, line in enumerate(lines) if ";Kvalitet;" in line)
+    if layout["parameter"] == "10":
+        rows = csv.DictReader(lines[start:], delimiter=";")
+        yield from sunshine_cells(layout["station"], rows)
+        return
     if layout["parameter"] == "2":
         yield from temperature_cells(
             layout["station"], csv.DictReader(lines[start:], delimiter=";")

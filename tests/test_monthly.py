@@ -159,6 +159,48 @@ def summary(text, parameter):
     }
 
 
+SUNSHINE = """Stationsnamn;Stationsnummer
+Station;42
+
+Parameternamn;Beskrivning;Enhet
+Solskenstid;summa 1 timme, 1 gång/tim;sekund
+
+Datum;Tid (UTC);Solskenstid;Kvalitet
+"""
+
+
+class SunshineDuration(unittest.TestCase):
+    def leap_year(self):
+        rows = [SUNSHINE]
+        for offset in range(366):
+            day = date(2024, 1, 1) + timedelta(days=offset)
+            for hour in range(24):
+                seconds = 1800 if hour == 12 else 0
+                rows.append(f"{day};{hour:02}:00:00;{seconds};G\n")
+        return "".join(rows)
+
+    def test_seconds_are_converted_after_summing_complete_periods(self):
+        totals = summary(self.leap_year(), "10")
+        self.assertEqual(totals[2024, "02"], (14.5, "hours"))
+        self.assertEqual(totals[2024, "year"], (183, "hours"))
+
+    def test_unusable_hours_leave_other_months_intact(self):
+        readings = self.leap_year()
+        for replacement in ("", "3601;G", "-1;G", "0;Y", "0;O"):
+            with self.subTest(replacement=replacement):
+                first = "2024-01-01;00:00:00;"
+                line = first + replacement if replacement else ""
+                totals = summary(readings.replace(first + "0;G", line), "10")
+                self.assertNotIn((2024, "01"), totals)
+                self.assertNotIn((2024, "year"), totals)
+                self.assertEqual(totals[2024, "02"], (14.5, "hours"))
+
+    def test_repeated_or_misaligned_hours_are_rejected(self):
+        for slot in ("01:00:00", "00:30:00"):
+            with self.subTest(slot=slot), self.assertRaises(ValueError):
+                summary(self.leap_year().replace("00:00:00", slot, 1), "10")
+
+
 class DailyMeanTemperature(unittest.TestCase):
     def days(self, count):
         header = RAIN.replace("Nederbördsmängd", "Lufttemperatur").replace(

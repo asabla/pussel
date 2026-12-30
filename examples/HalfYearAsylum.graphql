@@ -1,0 +1,13 @@
+query HalfYearAsylum {
+  discover(topic: "migration", search: "asylsökande medborgarskapsland") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      asylumByHalf(year: 2025) {
+        firstHalf { value unit source { publisher licence } }
+        secondHalf { value unit }
+      }
+    }
+  }
+}

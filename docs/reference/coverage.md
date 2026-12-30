@@ -4,14 +4,14 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,460 | 1,854,555 | 13,154,002 |
+| SCB PxWeb v2 | 2,529 | 1,953,754 | 14,161,253 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
 | Västra Götalandsregionen, art and service directories | 6 | 21 | 21 |
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
-| Kolada, national indicators | 4,551 | 8,391 | 102,385 |
+| Kolada, national indicators | 4,573 | 8,416 | 102,632 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
@@ -27,7 +27,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,599 | 501,391 | 2,320,269 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature, precipitation and snow depth | 109 | 270 | 12,705 |
+| SMHI, temperature, precipitation, snow depth and sunshine | 114 | 335 | 14,991 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -101,9 +101,24 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,757** | **2,605,631** | **18,208,488** |
+| **Total** | **9,853** | **2,704,920** | **19,218,272** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,757 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,594 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,853 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,686 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Sunshine, prices, education and living conditions
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Medlingsinstitutet | 69 | 99,199 | 1,007,251 | 1969–2025 | CC0 1.0 |
+| Kolada, national indicators | 22 | 25 | 247 | 1990–2025 | CC BY 4.0 |
+| SMHI, hourly sunshine duration | 5 | 65 | 2,286 | 1983–2025 | CC BY 4.0 |
+| **Total** | **96** | **99,289** | **1,009,784** | | |
+
+These 92 portal datasets add 64 measures across 15 subjects. Years span each feed. Individual series can have gaps or shorter coverage.
+
+- Pussel converts seconds from [SMHI sunshine observations](https://opendata-download-metobs.smhi.se/api/version/latest/parameter/10.json) to hours for Göteborg, Kiruna, Lund, Stockholm and Visby. Only complete UTC months with approved readings between 0 and 3,600 seconds per hour qualify. A full year requires all twelve months.
+- [Kolada](https://www.kolada.se/) supplies national indicators on disability support, service costs, health and employment. Some indicators describe units providing a service. Others describe people receiving it. Each series carries its attribution.
+- [Statistics Sweden](https://www.statistikdatabasen.scb.se/) supplies price indices, economic accounts, tax assessments, education, labour market and population tables. Select a single age classification when bands overlap. Detailed population data from 2025 use statistical disclosure protection that can affect sums.
 
 ## Household spending, health, work and business
 

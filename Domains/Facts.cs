@@ -805,6 +805,17 @@ public sealed partial class Discovery
         BindParliamentaryTurnover();
         BindContractedWeek();
         BindJoblessWeeks();
+        BindAnnualSunshine();
+        BindActivityPlanning();
+        BindPurchasedCare();
+        BindDecemberPriceChanges();
+        BindHistoricalTradePrices();
+        BindProducerInvestment();
+        BindHouseReassessment();
+        BindSelfSufficiency();
+        BindGraduateTransitions();
+        BindPopulationAndArea();
+        BindAsylumByHalf();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5675,6 +5686,75 @@ public sealed partial class Discovery
     {
         Map("JoblessWeeksFacts.domestic", "work.joblessWeeksDomestic", "weeks");
         Map("JoblessWeeksFacts.foreign", "work.joblessWeeksForeign", "weeks");
+    }
+
+    private void BindAnnualSunshine()
+    {
+        Map("AnnualSunshineFacts.stockholm", "weather.stockholmSunshineHours", "hours");
+        Map("AnnualSunshineFacts.gothenburg", "weather.gothenburgSunshineHours", "hours");
+        Map("AnnualSunshineFacts.lund", "weather.lundSunshineHours", "hours");
+    }
+
+    private void BindActivityPlanning()
+    {
+        Map("DailyActivityPlanningFacts.current", "disabilitySupport.currentDailyActivityPlan", "%");
+        Map("DailyActivityPlanningFacts.participation", "disabilitySupport.dailyActivityPlanParticipation", "%");
+        Map("DailyActivityPlanningFacts.goals", "disabilitySupport.dailyActivityPlanGoals", "%");
+    }
+
+    private void BindPurchasedCare()
+    {
+        Map("PurchasedCareFacts.familyCare", "governmentAccounts.purchasedFamilyCareShare", "%");
+        Map("PurchasedCareFacts.childcare", "governmentAccounts.purchasedChildcareShare", "%");
+    }
+
+    private void BindDecemberPriceChanges()
+    {
+        Map("DecemberPriceChangesFacts.food", "economy.decemberFoodPriceChange", "%");
+        Map("DecemberPriceChangesFacts.transport", "economy.decemberTransportPriceChange", "%");
+    }
+
+    private void BindHistoricalTradePrices()
+    {
+        Map("HistoricalTradePricesFacts.imports", "economy.importPricesBase1968", "index (1968 = 100)");
+        Map("HistoricalTradePricesFacts.exports", "economy.exportPricesBase1968", "index (1968 = 100)");
+    }
+
+    private void BindProducerInvestment()
+    {
+        Map("ProducerInvestmentFacts.goods", "economy.goodsProducerInvestment", "million SEK");
+        Map("ProducerInvestmentFacts.services", "economy.serviceProducerInvestment", "million SEK");
+    }
+
+    private void BindHouseReassessment()
+    {
+        Map("HouseReassessmentFacts.before", "housing.houseAssessmentBeforeRevision", "million SEK");
+        Map("HouseReassessmentFacts.after", "housing.houseAssessmentAfterRevision", "million SEK");
+    }
+
+    private void BindSelfSufficiency()
+    {
+        Map("EconomicSelfSufficiencyFacts.qualifying", "householdEconomy.selfSufficientResidents", "persons");
+        Map("EconomicSelfSufficiencyFacts.share", "householdEconomy.selfSufficientResidentShare", "%");
+    }
+
+    private void BindGraduateTransitions()
+    {
+        Map("GraduateTransitionsFacts.oneYear", "education.higherEducationWithinOneYear", "%");
+        Map("GraduateTransitionsFacts.threeYears", "education.higherEducationWithinThreeYears", "%");
+    }
+
+    private void BindPopulationAndArea()
+    {
+        Map("PopulationAndAreaFacts.residents", "demography.populationForDensity", "persons");
+        Map("PopulationAndAreaFacts.area", "demography.landAreaForDensity", "km²");
+        Map("PopulationAndAreaFacts.density", "demography.residentsPerSquareKilometre", "persons per km²");
+    }
+
+    private void BindAsylumByHalf()
+    {
+        Map("HalfYearAsylumFacts.firstHalf", "migration.firstHalfAsylumApplicants", "persons");
+        Map("HalfYearAsylumFacts.secondHalf", "migration.secondHalfAsylumApplicants", "persons");
     }
 
     private void BindEcosystems()

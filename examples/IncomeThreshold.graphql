@@ -1,0 +1,13 @@
+query IncomeThreshold {
+  discover(topic: "householdEconomy", search: "självförsörjning utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      selfSufficiency(year: 2024) {
+        qualifying { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+  }
+}

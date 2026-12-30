@@ -1,0 +1,14 @@
+# Both valuations belong to the same reassessment.
+query HouseReassessment {
+  discover(topic: "housing", search: "taxeringsvärde småhusenhet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      houseReassessment(year: 2024) {
+        before { value unit source { publisher licence } }
+        after { value unit }
+      }
+    }
+  }
+}

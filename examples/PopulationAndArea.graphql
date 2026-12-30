@@ -1,0 +1,14 @@
+query PopulationAndArea {
+  discover(topic: "demography", search: "befolkningstäthet invånare landareal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      populationAndArea(year: 2025) {
+        residents { value unit source { publisher licence } }
+        area { value unit }
+        density { value unit }
+      }
+    }
+  }
+}

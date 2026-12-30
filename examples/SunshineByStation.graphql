@@ -1,0 +1,28 @@
+# A complete month can be available in a year with gaps.
+query SunshineByStation {
+  portal(search: "solskenstid", hasData: true) {
+    edges { node { title publisher measures { path concept { key } } } }
+  }
+  discover(topic: "weather", search: "solskenstid soltimmar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    weather {
+      annualSunshine(year: 2025) {
+        stockholm { value unit source { publisher licence } }
+        gothenburg { value unit }
+        lund { value unit }
+      }
+    }
+    july: findSeries(selection: {
+      weather: { sunshineHours: { station: "Stockholm Sol", period: "July" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+    fullYear: findSeries(selection: {
+      weather: { sunshineHours: { station: "Stockholm Sol", period: "Full year" } }
+    }) {
+      edges { node { fact(year: 2024) { value status } } }
+    }
+  }
+}

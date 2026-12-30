@@ -1,0 +1,13 @@
+query ProducerInvestment {
+  discover(topic: "economy", search: "fasta bruttoinvesteringar varuproducenter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      producerInvestment(year: 2024) {
+        goods { value unit source { publisher licence } }
+        services { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query ServicePurchases {
+  discover(topic: "governmentAccounts", search: "köp av verksamhet individ") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    governmentAccounts {
+      purchasedCare(year: 2025) {
+        familyCare { value unit source { publisher licence } }
+        childcare { value unit }
+      }
+    }
+  }
+}

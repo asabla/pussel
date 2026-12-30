@@ -1,0 +1,20 @@
+# The year selects the graduating class. Later cohorts have shorter follow-up.
+query GraduateTransitions {
+  discover(topic: "education", search: "högskolestudier eftergymnasial folkhögskola") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      graduateTransitions(year: 2023) {
+        oneYear { value unit source { publisher licence } }
+        threeYears { value unit }
+      }
+    }
+    recent: education {
+      graduateTransitions(year: 2025) {
+        oneYear { value }
+        threeYears { value status }
+      }
+    }
+  }
+}

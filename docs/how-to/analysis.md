@@ -151,6 +151,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
 
+## Compare sunshine across stations
+
+Run [SunshineByStation](../../examples/SunshineByStation.graphql). The `portal` results show which published datasets supply the measure. Follow the same concept in `discover` to find its GraphQL path. Compare the three stations in 2025. Göteborg recorded about 1,966 hours and Stockholm about 1,925. The measurements describe individual stations.
+
+Change the year to 2024. The example also requests Stockholm’s July and full-year totals through `findSeries`. July has about 255 hours but the full year has a gap. For a fair comparison, choose a month with readings at all stations or restrict the comparison to complete years.
+
+## Compare December inflation
+
+Run [DecemberPriceChanges](../../examples/DecemberPriceChanges.graphql). In December 2025, the all-items CPI was 0.3% higher than a year earlier. The index with fixed mortgage rates rose 2.1%. Keep the month, statistic and spending category the same when switching indices.
+
+To compare categories instead, keep CPI selected. The example returns 3.7% for food and non-alcoholic drinks and −2.1% for transport. To see the choices for other categories, request `sweden { economy { consumerInflationByPurpose { classifications(dimension: "Category") { edges { node { value } } } } } }`.
+
+## Compare entry into higher education
+
+Run [GraduateTransitions](../../examples/GraduateTransitions.graphql) and select the graduating class. Among 2023 graduates, 22.7% started within one year and 48.6% within three. The second group includes the first. Subtract the percentages to find the additional share entering during years two and three.
+
+For 2025 graduates only the first horizon is available. Compare the one-year percentages across cohorts and leave the unavailable three-year value empty.
+
 ## Compare spending on the same date
 
 Run [DailyFood](../../examples/DailyFood.graphql). Change the year in `christmasFoodSpending` from 2025 to 2024. For food and non-alcoholic drinks on Christmas Eve, the indicator rose from **531 million to 601 million SEK** in 2025 prices. Use `constantPrices` for both years. At current prices the 2024 figure was 514 million SEK.

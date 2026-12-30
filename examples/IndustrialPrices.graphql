@@ -1,0 +1,13 @@
+query IndustrialPrices {
+  discover(topic: "economy", search: "exportprisindex importprisindex hemmamarknad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      historicalTradePrices(year: 1995) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+  }
+}
