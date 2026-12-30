@@ -58,6 +58,7 @@ HOSTS = dict(
     VGR="raw.githubusercontent.com",
     WestRegion="vgregion.entryscape.net",
     GovernmentDocuments="g0v.se",
+    Goteborg="catalog.goteborg.se",
     NatureArchive="stationsregister.miljodatasamverkan.se",
     WestTourism="vgregion.entryscape.net",
     HeritageBoard="pub.raa.se",

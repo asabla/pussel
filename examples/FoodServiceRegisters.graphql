@@ -1,0 +1,20 @@
+# Count entries within each register. Do not combine the registers.
+query FoodServiceRegisters {
+  discover(topic: "business", search: "livsmedelsverksamheter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      foodServiceEntries(year: 2026) {
+        restaurants { value unit source { publisher licence } }
+        cafes { value unit }
+        publicOnly { value unit }
+      }
+    }
+    privateParties: findSeries(selection: {
+      business: { alcoholServiceEntries: { city: "Gothenburg", audience: "Private parties" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

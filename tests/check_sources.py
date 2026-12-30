@@ -274,6 +274,16 @@ def sunshine_cells(station, rows):
 def weather_cells(layout, raw):
     lines = raw.decode("utf-8-sig").splitlines()
     start = next(i for i, line in enumerate(lines) if ";Kvalitet;" in line)
+    if layout["parameter"] == "22":
+        for row in csv.DictReader(lines[start:], delimiter=";"):
+            if row["Kvalitet"] in ("G", "Y"):
+                year, month = row["Representativ månad"].split("-")
+                yield (
+                    (layout["station"], month),
+                    int(year),
+                    float(row["Lufttemperatur"]),
+                )
+        return
     if layout["parameter"] == "10":
         rows = csv.DictReader(lines[start:], delimiter=";")
         yield from sunshine_cells(layout["station"], rows)
@@ -1208,6 +1218,23 @@ def vehicle_debt_cells(spec, raw):
 
 
 def enforcement_cells(spec, raw):
+    if spec["report"] == "evictions":
+        for row in csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";"):
+            if row["Kommun"] == "SAKNAS":
+                continue
+            for heading, outcome in [
+                ("Antal ansökningar om vräkning", "Applications"),
+                ("Antal genomförda vräkningar", "Completed"),
+                (" Antal personer som riskerar vräkning", "At risk"),
+            ]:
+                value = row.get(heading)
+                if value and value != "*":
+                    yield (
+                        (row["Län"], row["Kommun"], outcome),
+                        int(row["År"]),
+                        int(value),
+                    )
+        return
     if spec["report"] == "vehicleDebts":
         yield from vehicle_debt_cells(spec, raw)
         return
@@ -1273,6 +1300,13 @@ def check_nature_archive(raw, series, captured):
         "Naturdata_faglar_fjarilar": "Birds and butterflies",
     }[layer.filename.removeprefix("SE_EF_StnReg_DV_").removesuffix(".gml")]
     return check_snapshot_counts(series, captured, {programme: len(ids)})
+
+
+def check_local_activities(raw, series, captured):
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
+    field = "typ" if "typ" in rows.fieldnames else "ServeringTill"
+    counts = Counter(row[field].strip() or "Unspecified" for row in rows)
+    return check_snapshot_counts(series, captured, dict(counts))
 
 
 def check_transport_inventory(raw, series, captured):
@@ -1837,6 +1871,7 @@ def check_register(raw, series, plan, captured):
     provider = plan["provider"]
     audits = {
         "WestRegion": check_art,
+        "Goteborg": check_local_activities,
         "NatureArchive": check_nature_archive,
         "Transportstyrelsen": check_transport_inventory,
         "KSamsok": check_collection,

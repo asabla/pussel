@@ -1,0 +1,13 @@
+query TeacherAssessments {
+  discover(topic: "education", search: "elevhälsopersonal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      schoolSupport(year: 2018) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

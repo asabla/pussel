@@ -17,6 +17,30 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Temperatures, education and household finances
+
+Each field below accepts `year` under `sweden`. The examples include a Swedish discovery phrase. Use the measure’s `classifications` for exact category labels.
+
+| Annual field | Scope | Example |
+| --- | --- | --- |
+| `weather.julyTemperatures` | Station means in °C. Select other months with `monthlyAirTemperature`. | [Air temperatures](../../examples/StationTemperatures.graphql) |
+| `business.foodServiceEntries` | Gothenburg register entries by activity or audience at retrieval in 2026 | [Food and drink](../../examples/FoodServiceRegisters.graphql) |
+| `housing.evictionActivity` | Applications, completions and people at risk in Stockholm municipality | [Evictions](../../examples/EvictionActivity.graphql) |
+| `housing.rentRevision` | Revised monthly rent and its margin in SEK | [Rent](../../examples/RentRevision.graphql) |
+| `incomeSupport.decemberInjuryRecipients` | December recipients of yrkesskadelivränta by sex | [Injury insurance](../../examples/OccupationalAnnuities.graphql) |
+| `adultEducation.courseEntrants` | Higher vocational course starts with random rounding | [Vocational courses](../../examples/VocationalCourses.graphql) |
+| `adultEducation.drivingInstructorOutcomes` | Graduating cohort by end year, followed for one year | [Graduate outcomes](../../examples/DrivingInstructorOutcomes.graphql) |
+| `adultEducation.trainingSchedule` | Staff training during working hours | [Training](../../examples/TrainingSchedule.graphql) |
+| `education.schoolSupport` | Teacher assessments of pupil health staff access in 2018 | [Teacher survey](../../examples/TeacherAssessments.graphql) |
+| `work.payByQualification` | Median monthly pay by educational attainment | [Pay](../../examples/PayByQualification.graphql) |
+| `work.studentUnemployment` | Fourth-quarter unemployed people and the full-time student subset, in thousands | [Unemployment](../../examples/StudentUnemployment.graphql) |
+| `work.availableWorkers` | People outside the labour force who wanted and could take work | [Work availability](../../examples/AvailableWorkers.graphql) |
+| `work.weeklyAbsence` | People and hours lost to illness in the reference week | [Absence](../../examples/WeeklyAbsence.graphql) |
+| `taxation.taxCapacity` | National tax base and tax capacity per resident | [Tax](../../examples/TaxCapacity.graphql) |
+| `householdEconomy.householdPurchases` | Food and cars at current prices in historical accounts | [Consumption](../../examples/HouseholdPurchases.graphql) |
+| `economy.housingInvestment` | First-quarter dwelling investment at current and 2013 prices | [Investment](../../examples/HousingInvestment.graphql) |
+| `economy.historicExpenditure` | GDP in millions and GDP per person in thousands of 1991 kronor | [Historical accounts](../../examples/HistoricExpenditure.graphql) |
+
 ## Water, employment, housing and public institutions
 
 The examples start with `discover`. Use the returned concept and path to locate the measure. For each measure, `classifications` returns the exact labels accepted by `findSeries`.
@@ -666,7 +690,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,782 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,880 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

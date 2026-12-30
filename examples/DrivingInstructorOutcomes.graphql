@@ -1,0 +1,15 @@
+# The year identifies the graduating cohort. Outcomes are measured a year later.
+query DrivingInstructorOutcomes {
+  discover(topic: "adultEducation", search: "yrkeshögskolan medianinkomst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      drivingInstructorOutcomes(year: 2019) {
+        graduates { value unit source { publisher licence } }
+        working { value unit }
+        income { value unit }
+      }
+    }
+  }
+}

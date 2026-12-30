@@ -1,0 +1,20 @@
+# Applications and completed evictions may relate to different cases.
+query EvictionActivity {
+  discover(topic: "housing", search: "genomförda vräkningar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      evictionActivity(year: 2025) {
+        applications { value unit source { publisher licence } }
+        completed { value unit }
+        atRisk { value unit }
+      }
+    }
+    local: findSeries(selection: {
+      housing: { evictionOutcomes: { county: "Västra Götaland", municipality: "Göteborg", outcome: "Completed" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query AvailableWorkers {
+  discover(topic: "work", search: "önskemål möjligheter förvärvsarbete") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      availableWorkers(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

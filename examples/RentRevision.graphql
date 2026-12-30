@@ -1,0 +1,13 @@
+query RentRevision {
+  discover(topic: "housing", search: "ny månadshyra") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      rentRevision(year: 2015) {
+        monthly { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

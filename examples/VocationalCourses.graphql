@@ -1,0 +1,18 @@
+query VocationalCourses {
+  discover(topic: "adultEducation", search: "yrkeshögskola kurser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      courseEntrants(year: 2025) {
+        itSecurity { value unit source { publisher licence } }
+        marketing { value unit }
+      }
+    }
+    marketing: findSeries(selection: {
+      adultEducation: { vocationalCourseEntrants: { sex: "All", field: "Marketing" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

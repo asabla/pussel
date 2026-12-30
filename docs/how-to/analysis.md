@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How warm was July in Lund and Gällivare? | [Read station temperatures](#compare-the-same-month-across-stations) |
+| How many driving instructor graduates were working a year later? | [Choose a cohort](#follow-driving-instructor-graduates) |
+| How many eviction applications were filed? | [Separate cases and people](#compare-eviction-proceedings) |
 | How much did households spend on Christmas Eve? | [Choose a calendar date](#compare-spending-on-the-same-date) |
 | How many RSV cases were reported in infants? | [Select an age group and ISO week](#compare-weekly-respiratory-reports) |
 | How do capital gains affect measured inequality? | [Compare two income definitions](#compare-income-definitions) |
@@ -150,6 +153,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare the same month across stations
+
+Run [StationTemperatures](../../examples/StationTemperatures.graphql). In July 2025 the mean was 19.3 °C at Lund and 18.2 °C at Gällivare A. Change the year to 2024 to compare each station with its own previous July.
+
+For a different month, change the January selector. Read `fact.evidence.observation.flag` before using the result. Lund’s January 2025 mean of 2.5 °C carries Y. That code can describe an aggregate or a suspect value. If your analysis requires approved values, keep only G and leave missing months empty.
+
+## Follow driving instructor graduates
+
+Run [DrivingInstructorOutcomes](../../examples/DrivingInstructorOutcomes.graphql) with 2019. It selects the 2018/19 cohort. Of 175 graduates, 135 were working a year later. Employment can be in any occupation. Change the year to 2018 to follow the previous cohort for the same interval.
+
+For another field, browse `adultEducation.graduateWorkAndPay.classifications` and use the exact label in `findSeries`. Choose `followUp: "1 year"` for the same interval. [VocationalCourses](../../examples/VocationalCourses.graphql) counts entrants to short courses separately.
+
+## Compare eviction proceedings
+
+Run [EvictionActivity](../../examples/EvictionActivity.graphql). Stockholm municipality recorded 503 applications and 254 completed evictions in 2025. Cases can span years, so dividing these figures cannot tell you what fraction of applications succeeded. The 2,779 people at risk come from a separate count.
+
+Change `county` and `municipality` together in the local selector. A suppressed value should stay empty. For a public count of zero the query returns a numeric zero.
 
 ## Compare river flow across years
 

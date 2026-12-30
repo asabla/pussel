@@ -1,0 +1,14 @@
+query OccupationalAnnuities {
+  discover(topic: "incomeSupport", search: "yrkesskadelivränta") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      decemberInjuryRecipients(year: 2025) {
+        total { value unit source { publisher licence } }
+        women { value unit }
+        men { value unit }
+      }
+    }
+  }
+}

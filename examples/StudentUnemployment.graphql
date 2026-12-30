@@ -1,0 +1,14 @@
+# Students are included in the total. Both counts are in thousands.
+query StudentUnemployment {
+  discover(topic: "work", search: "arbetslösa heltidsstuderande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      studentUnemployment(year: 2025) {
+        total { value unit source { publisher licence } }
+        students { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+query HistoricExpenditure {
+  discover(topic: "economy", search: "historiska nationalräkenskaper") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      historicExpenditure(year: 1996) {
+        total { value unit source { publisher licence } }
+        perPerson { value unit }
+      }
+    }
+    deflator: findSeries(selection: {
+      economy: { historicalExpenditureBalance: { edition: "1980–1996 at 1991 prices", component: "GDP deflator" } }
+    }) {
+      edges { node { fact(year: 1996) { value unit } } }
+    }
+  }
+}

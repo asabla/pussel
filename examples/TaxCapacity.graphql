@@ -1,0 +1,13 @@
+query TaxCapacity {
+  discover(topic: "taxation", search: "skatteunderlag skattekraft") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      taxCapacity(year: 2025) {
+        total { value unit source { publisher licence } }
+        perResident { value unit }
+      }
+    }
+  }
+}

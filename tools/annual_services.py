@@ -70,7 +70,12 @@ def insurance(raw, spec):
     period = spec.get("yearField", "ar")
     for row in json.loads(raw):
         dims = row["dimensions"]
-        if set(dims) != {period, "row_nr", *spec["fixed"], *spec["axes"]}:
+        expected = {period, "row_nr", *spec["fixed"], *spec["axes"]}
+        if "manad" in spec["axes"] and "ar_manad" in dims:
+            if dims["ar_manad"] != dims[period] + dims["manad"]:
+                raise ValueError("Inconsistent insurance reporting month")
+            expected.add("ar_manad")
+        if set(dims) != expected:
             raise ValueError("Unexpected insurance dimensions")
         if any(dims[k] != v for k, v in spec["fixed"].items()):
             continue

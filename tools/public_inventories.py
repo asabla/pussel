@@ -109,6 +109,20 @@ def peak_tolls(rows, layout):
     return Counter(f"{max(rates.values())} SEK" for rates in schedules.values())
 
 
+def register_entries(rows, layout):
+    # Count published entries. Several entries may refer to one business.
+    # No names, addresses or coordinates are retained in the observations.
+    counts = Counter()
+    category = layout["header"].index(layout["category"])
+    for row in rows:
+        if len(row) != len(layout["header"]):
+            raise ValueError("Unexpected register row width")
+        counts[row[category].strip() or "Unspecified"] += 1
+    if not counts:
+        raise ValueError("Empty activity register")
+    return counts
+
+
 def totals(raw, layout):
     report = layout["inventory"]
     if report == "monitoring":
@@ -121,8 +135,11 @@ def totals(raw, layout):
     if report == "calendar" and next(rows) != ["sep=", ""]:
         raise ValueError("Unexpected calendar delimiter")
     if next(rows) != layout["header"]:
-        raise ValueError("Unexpected transport columns")
-    reader = {"permits": permit_counts, "calendar": taxable_days, "tolls": peak_tolls}[
-        report
-    ]
+        raise ValueError("Unexpected inventory columns")
+    reader = {
+        "permits": permit_counts,
+        "calendar": taxable_days,
+        "tolls": peak_tolls,
+        "activities": register_entries,
+    }[report]
     return reader(rows, layout)

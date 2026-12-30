@@ -306,6 +306,55 @@ class DistributionReport(unittest.TestCase):
         self.assertFalse(species.linked(record, set(), url, "Test species"))
 
 
+class LocalRegisterCounts(unittest.TestCase):
+    def test_activities_count_entries_and_keep_missing_categories(self):
+        layout = dict(
+            inventory="activities",
+            header=["Name", "Activity"],
+            category="Activity",
+            encoding="utf-8-sig",
+            delimiter=";",
+        )
+        raw = b"Name;Activity\nA;Shop\nA;Shop\nB;\n"
+        self.assertEqual(
+            public_inventories.totals(raw, layout), {"Shop": 2, "Unspecified": 1}
+        )
+        for invalid in [
+            b"Name;Activity\n",
+            raw + b"C\n",
+            raw.replace(b"Activity", b"Address"),
+        ]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                public_inventories.totals(invalid, layout)
+
+    def test_eviction_suppression_is_distinct_from_zero(self):
+        spec = dict(
+            report="evictions",
+            encoding="cp1252",
+            header=["County", "Place", "Year", "Filed", "Completed"],
+            outcomes=[("Applications", "applications"), ("Completed", "evictions")],
+        )
+        raw = b"County;Place;Year;Filed;Completed\nA;B;2025;*;0\nA;SAKNAS;2025;4;1\n"
+        filed, completed = annual_cases.enforcement(raw, spec)
+        self.assertEqual(filed[1:], ("applications", 2025, None, "Suppressed"))
+        self.assertEqual(completed[1:], ("evictions", 2025, 0, None))
+        with self.assertRaises(ValueError):
+            list(annual_cases.enforcement(raw.replace(b"*", b"-1"), spec))
+
+    def test_insurance_period_cannot_conflict_with_year_and_month(self):
+        spec = dict(
+            fixed={},
+            axes={"manad": {"12": "December"}},
+            measures={"antal": ["Recipients", "persons"]},
+        )
+        entry = dict(
+            dimensions=dict(row_nr="1", ar="2024", manad="12", ar_manad="202501"),
+            observations=dict(antal=dict(rojd=False, value=1)),
+        )
+        with self.assertRaisesRegex(ValueError, "reporting month"):
+            list(annual_services.insurance(json.dumps([entry]), spec))
+
+
 class PublicReports(unittest.TestCase):
     def test_letter_counts_distinguish_documents_products_and_links(self):
         def read(pairs):

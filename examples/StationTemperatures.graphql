@@ -1,0 +1,20 @@
+# A Y flag can indicate an aggregate or a suspect reading.
+query StationTemperatures {
+  discover(topic: "weather", search: "lufttemperatur månadsmedel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    weather {
+      julyTemperatures(year: 2025) {
+        lund { value unit source { publisher licence } }
+        gallivare { value unit }
+        lulea { value unit }
+      }
+    }
+    january: findSeries(selection: {
+      weather: { monthlyAirTemperature: { station: "Lund", month: "January" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit evidence { observation { flag } } } } }
+    }
+  }
+}

@@ -1,10 +1,11 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,611 | 2,022,909 | 14,641,006 |
+| SCB PxWeb v2 | 2,703 | 2,074,122 | 15,271,711 |
+| Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
@@ -17,17 +18,17 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 69 | 11,814 | 186,068 |
+| Försäkringskassan, social insurance | 70 | 12,102 | 192,812 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
-| Kronofogden, debt enforcement | 8 | 556 | 4,829 |
+| Kronofogden, debt enforcement | 10 | 1,426 | 14,144 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,599 | 501,391 | 2,320,269 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
-| SMHI, temperature, precipitation, snow depth and sunshine | 114 | 335 | 14,991 |
+| SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
@@ -101,9 +102,28 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,986** | **2,774,562** | **19,729,898** |
+| **Total** | **10,141** | **2,827,680** | **20,422,190** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,986 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,782 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,141 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,880 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Monthly temperatures, household costs and education
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 92 | 51,213 | 630,705 | 1950–2025 | CC0 1.0 |
+| SMHI, monthly mean air temperature | 58 | 696 | 45,477 | 1950–2025 | CC BY 4.0 |
+| Försäkringskassan, occupational injury annuities | 1 | 288 | 6,744 | 1999–2025 | CC BY 4.0 |
+| Kronofogden, eviction proceedings | 2 | 870 | 9,315 | 2011–2025 | CC0 1.0 |
+| Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 | 2026 | CC0 1.0 |
+| **Total** | **155** | **53,118** | **692,292** | | |
+
+These 98 portal datasets add 57 measures across 12 subjects. The ranges describe each feed as a whole.
+
+- [SMHI](https://opendata-download-metobs.smhi.se/api/version/latest/parameter/22.json) publishes the 58 stations under one dataset. Each series follows the reporting month in the corrected archive. Pussel retains G (approved) and Y (aggregated or suspect) and omits O. Stations can move or have gaps.
+- [Försäkringskassan](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/arbsk-yrke/ARBSKYflDecember.json) reports monthly recipients of *yrkesskadelivränta*. The same person can appear in several months. Keep the separate series on *arbetsskadelivränta* for people born before 1938 distinct.
+- Kronofogden publishes [applications and completed evictions](https://kronofogden.entryscape.net/store/2/resource/189) and [people at risk](https://kronofogden.entryscape.net/store/2/resource/193). Pussel includes named municipalities. Suppressed cells and records without a municipality prevent a complete national sum.
+- Göteborgs stad publishes [food activities](https://catalog.goteborg.se/store/6/resource/57478) and [licensed restaurants](https://catalog.goteborg.se/store/6/resource/49543). The 2026 snapshots count register entries by category, including unspecified categories. Business names, addresses and coordinates stay out of the release.
+- [Statistics Sweden](https://www.statistikdatabasen.scb.se/) publishes the education, work, tax, housing and economic tables. Historical definitions, units and price bases vary. Use each series’ source notes and year range before comparing estimates.
 
 ## River flow, public research, housing and work
 

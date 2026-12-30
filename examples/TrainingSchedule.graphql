@@ -1,0 +1,13 @@
+query TrainingSchedule {
+  discover(topic: "adultEducation", search: "personalutbildning arbetstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      trainingSchedule(year: 2010) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

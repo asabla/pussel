@@ -63,7 +63,30 @@ def vehicle_debts(rows, spec):
         yield cell(dict(Charge=kind, Statistic=metric), year, unit, value)
 
 
+def eviction_cells(raw, spec):
+    # Applications, completed evictions and people at risk count different
+    # things. Small local counts are withheld and cannot be summed reliably.
+    for county, municipality, year, *counts in table(raw, spec):
+        if municipality == "SAKNAS":
+            continue
+        place = (
+            ("County", county, county.title()),
+            ("Municipality", municipality, municipality.title()),
+        )
+        for token, (label, unit) in zip(counts, spec["outcomes"], strict=True):
+            axes = (*place, ("Outcome", label, label))
+            if token == "*":
+                yield axes, unit, int(year), None, "Suppressed"
+            elif token:
+                if not token.isdecimal():
+                    raise ValueError("Unexpected eviction count")
+                yield axes, unit, int(year), int(token), None
+
+
 def enforcement(raw, spec):
+    if spec["report"] == "evictions":
+        yield from eviction_cells(raw, spec)
+        return
     if spec["report"] == "applications":
         yield from applications(raw, spec)
         return

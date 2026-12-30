@@ -8,6 +8,7 @@ from decimal import Decimal
 
 ROOT = "https://opendata-download-metobs.smhi.se/api/version"
 PARAMETERS = {
+    "22": ("Lufttemperatur", "medel, 1 gång per månad", "celsius"),
     "2": ("Lufttemperatur", "medelvärde 1 dygn, 1 gång/dygn, kl 00", "celsius"),
     "5": ("Nederbördsmängd", "summa 1 dygn, 1 gång/dygn, kl 06", "millimeter"),
     "10": ("Solskenstid", "summa 1 timme, 1 gång/tim", "sekund"),
@@ -61,6 +62,12 @@ def station_rows(raw, layout):
         if interval
         else ["Datum", "Tid (UTC)"]
     )
+    if parameter == "22":
+        columns = [
+            "Från Datum Tid (UTC)",
+            "Till Datum Tid (UTC)",
+            "Representativ månad",
+        ]
     if header[: len(columns) + 2] != [*columns, PARAMETERS[parameter][0], "Kvalitet"]:
         raise ValueError("Unexpected weather observation columns")
 
@@ -173,9 +180,33 @@ def sunshine_hours(rows, station):
             yield axes, "hours", year, sum(months) / 3600, "G"
 
 
+def monthly_temperatures(rows, station):
+    # The UTC interval can end in the following month. The reporting
+    # month in the archive determines the calendar year and selection.
+    seen = set()
+    for row in rows:
+        if not row:
+            continue
+        period, reading, quality = row[2:5]
+        start = date.fromisoformat(period + "-01")
+        if start in seen or quality not in ("G", "Y", "O"):
+            raise ValueError("Repeated month or unknown temperature quality")
+        seen.add(start)
+        if quality == "O":
+            continue
+        value = Decimal(reading)
+        if not value.is_finite():
+            raise ValueError("Invalid monthly temperature")
+        axes = station, ("Month", period[5:], period[5:])
+        yield axes, "°C", start.year, float(value), quality
+
+
 def observations(raw, layout):
     station = ("Station", layout["station"], layout["name"])
     rows = station_rows(raw, layout)
+    if layout["parameter"] == "22":
+        yield from monthly_temperatures(rows, station)
+        return
     if layout["parameter"] == "10":
         yield from sunshine_hours(rows, station)
         return

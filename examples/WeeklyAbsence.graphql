@@ -1,0 +1,13 @@
+query WeeklyAbsence {
+  discover(topic: "work", search: "frånvarotimmar sjuk semester") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      weeklyAbsence(year: 2020) {
+        wholeWeek { value unit source { publisher licence } }
+        hours { value unit }
+      }
+    }
+  }
+}

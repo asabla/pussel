@@ -1,0 +1,13 @@
+query HouseholdPurchases {
+  discover(topic: "householdEconomy", search: "konsumtionsutgifter varaktighet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      householdPurchases(year: 2013) {
+        food { value unit source { publisher licence } }
+        cars { value unit }
+      }
+    }
+  }
+}

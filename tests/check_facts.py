@@ -20,6 +20,23 @@ def run(query):
 
 
 cases = {
+    "weather.julyTemperatures": "lund gallivare lulea",
+    "business.foodServiceEntries": "restaurants cafes publicOnly",
+    "housing.evictionActivity": "applications completed atRisk",
+    "incomeSupport.decemberInjuryRecipients": "total women men",
+    "adultEducation.courseEntrants": "itSecurity marketing",
+    "adultEducation.drivingInstructorOutcomes": "graduates working income",
+    "education.schoolSupport": "women men",
+    "adultEducation.trainingSchedule": "women men",
+    "work.payByQualification": "upperSecondary doctoral",
+    "taxation.taxCapacity": "total perResident",
+    "housing.rentRevision": "monthly margin",
+    "householdEconomy.householdPurchases": "food cars",
+    "economy.housingInvestment": "current constant",
+    "economy.historicExpenditure": "total perPerson",
+    "work.studentUnemployment": "total students",
+    "work.availableWorkers": "women men",
+    "work.weeklyAbsence": "wholeWeek hours",
     "water.springDischarge": "niemisel morrum kukkola",
     "environment.waterMonitoringNetwork": "groundwater marine fish inland",
     "publicOpinion.libraryUncertainty": "print digital",

@@ -1,0 +1,13 @@
+query PayByQualification {
+  discover(topic: "work", search: "median månadslön utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      payByQualification(year: 2019) {
+        upperSecondary { value unit source { publisher licence } }
+        doctoral { value unit }
+      }
+    }
+  }
+}

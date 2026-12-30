@@ -1461,6 +1461,34 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Gross domestic product in 1991 prices from the 1980–1996 accounts."""
+  historicExpenditure(year: Int!): HistoricExpenditureFacts
+  """First-quarter fixed investment in dwellings under ESA 95."""
+  housingInvestment(year: Int!): HousingInvestmentFacts
+  """Gross domestic product per person in thousands of kronor at 1991 prices."""
+  historicRealOutputPerPerson: StatisticalSeries!
+  """Gross domestic product at 1991 prices in millions of kronor."""
+  historicRealOutput: StatisticalSeries!
+  """First-quarter investment in dwellings at 2013 prices."""
+  realFirstQuarterHousingInvestment: StatisticalSeries!
+  """First-quarter investment in dwellings at current prices."""
+  firstQuarterHousingInvestment: StatisticalSeries!
+  """Quarterly supply and use in current and 1991 prices under the 1968 national accounts."""
+  quarterlyExpenditureBalance: Measure!
+  """Annual supply and use under the 1968 national accounts. The editions overlap in 1980. Check units for supplementary population, per capita and deflator series."""
+  historicalExpenditureBalance: Measure!
+  """Public consumption expenditure by level of government and function under ESA 95. Select current or 2000 prices or volume change."""
+  governmentConsumptionByFunction: Measure!
+  """Quarterly investment at current and 1991 prices under the 1968 national accounts. Select one industry classification."""
+  historicalGrossInvestment: Measure!
+  """Fixed investment with year-on-year volume change. The 2002 classification uses 2010 reference prices and the 2007 classification uses 2013."""
+  quarterlyIndustryInvestment: Measure!
+  """Fixed investment by industry under the 2002 classification, in current and 2000 prices with volume change."""
+  historicIndustryInvestment: Measure!
+  """Gross fixed capital formation by asset under ESA 95, in current and 2013 prices with year-on-year volume change."""
+  assetInvestmentByQuarter: Measure!
+  """Annual gross fixed capital formation by asset type under ESA 95, in current and 2000 prices with volume change."""
+  assetInvestment: Measure!
   """Multifactor productivity contributions to growth in percentage points, 1993–2013."""
   productivityContributions(year: Int!): ProductivityContributionsFacts
   """Contribution to value added growth for market and own-use producers."""
@@ -2770,6 +2798,62 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Illness during the reference week among employed people aged 15–74 under the earlier survey definition."""
+  weeklyAbsence(year: Int!): WeeklyAbsenceFacts
+  """People aged 15–74 outside the labour force who wanted work and could work in the reference week."""
+  availableWorkers(year: Int!): AvailableWorkerFacts
+  """Fourth-quarter unemployment at ages 15–74, including the subset studying full time."""
+  studentUnemployment(year: Int!): StudentUnemploymentFacts
+  """Median monthly pay in current kronor by highest completed education."""
+  payByQualification(year: Int!): PayByQualificationFacts
+  """Hours lost to illness in the reference week, in thousands."""
+  weeklyIllnessHours: StatisticalSeries!
+  """People absent due to illness throughout the reference week, in thousands."""
+  wholeWeekIllness: StatisticalSeries!
+  """Men outside the labour force who wanted and could take work, in thousands."""
+  availableMenOutsideWorkforce: StatisticalSeries!
+  """Women outside the labour force who wanted and could take work, in thousands."""
+  availableWomenOutsideWorkforce: StatisticalSeries!
+  """Full-time students among unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  fourthQuarterUnemployedStudents: StatisticalSeries!
+  """Unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  fourthQuarterUnemployed: StatisticalSeries!
+  """Median monthly pay for employees with doctoral education."""
+  doctoralMedianPay: StatisticalSeries!
+  """Median monthly pay for employees with upper secondary education."""
+  upperSecondaryMedianPay: StatisticalSeries!
+  """People absent for the whole week or any part of it and total hours of absence. Hour units vary by survey population. Period selects an annual figure, a quarter or a month where available."""
+  absenceByReason: Measure!
+  """People absent for all or part of the week, with shares and margins. Survey populations overlap. Period selects an annual figure, a quarter or a month where available."""
+  absenceByBirthplace: Measure!
+  """Interest in work and ability to work during the reference week. Counts and margins in thousands. Keep survey definitions separate. Period selects an annual figure, a quarter or a month where available."""
+  availabilityOutsideLabourForce: Measure!
+  """People aged 16–64 outside the labour force by reason and sex. Counts and margins in thousands."""
+  quarterlyInactivityReasons: Measure!
+  """People aged 15–74 outside the labour force by reason under the earlier survey definition. Counts and margins in thousands. Period selects an annual figure, a quarter or a month where available."""
+  inactivityReasons: Measure!
+  """People outside the labour force in hundreds. Age coverage differs between the two historical surveys. Period selects an annual figure, a quarter or a month where available."""
+  historicalWorkAvailability: Measure!
+  """People outside the labour force in hundreds. Age coverage differs between the two historical surveys. Period selects an annual figure, a quarter or a month where available."""
+  historicalInactivityReasons: Measure!
+  """Employees aged 16–64 by full-time or part-time status and weekly hours in hundreds. Period selects an annual figure, a quarter or a month where available."""
+  employeeHoursBands: Measure!
+  """Unemployed people and the subset studying full time. Compare the same survey definition and age range. Counts are in thousands. Period selects an annual figure, a quarter or a month where available."""
+  unemployedStudents: Measure!
+  """Unemployed people aged 16–64 in hundreds by sex, age and duration. Some duration bands overlap. Period selects an annual figure, a quarter or a month where available."""
+  historicalUnemploymentDuration: Measure!
+  """Unemployed people aged 16–64 by previous status and sex, in hundreds. Period selects an annual figure, a quarter or a month where available."""
+  unemploymentEntry: Measure!
+  """Base and monthly pay, relative female pay and the private sector share by detailed education group."""
+  payByStudyGroup: Measure!
+  """Mean monthly pay in current and 2019 prices, plus percentiles in current kronor by education level and sex."""
+  monthlyPayByStudyLevel: Measure!
+  """Mean monthly pay in current and 2019 prices, plus percentiles in current kronor by education field and sex."""
+  monthlyPayByStudyField: Measure!
+  """Participants in thousands by course subject and sex."""
+  sexCourseParticipation: Measure!
+  """Participants in thousands by course subject and union confederation."""
+  unionCourseParticipation: Measure!
   """Weekly hours across all industries in units of 10,000 hours in the 2002 industry classification."""
   industryWorkVolume(year: Int!): IndustryWorkVolumeFacts
   """Fourth-quarter job openings across all sectors. Immediate openings are part of the total."""
@@ -4206,6 +4290,26 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Teachers rating access to pupil health staff as very good, by teacher sex."""
+  schoolSupport(year: Int!): SchoolSupportFacts
+  """Share of male teachers rating pupil health staff access as very good."""
+  menRatingPupilHealthAccess: StatisticalSeries!
+  """Share of female teachers rating pupil health staff access as very good."""
+  womenRatingPupilHealthAccess: StatisticalSeries!
+  """Residents aged 16–74 by sex, age, birthplace, educational level and field of study."""
+  populationByEducation: Measure!
+  """Credit bands among highly educated survey participants by subject, birthplace and sex."""
+  studyCreditsBySubject: Measure!
+  """Highly educated survey participants aged 25–64 by degree status, birthplace, age and sex."""
+  degreeStatusByAge: Measure!
+  """Survey estimates and uncertainty by teacher sex for access to specialist staff. Response margins are in percentage points."""
+  specialistAccess: Measure!
+  """Survey estimates and uncertainty by teacher sex for work on gender equality. Response margins are in percentage points."""
+  schoolEqualityWork: Measure!
+  """Survey estimates and uncertainty by teacher sex for equal opportunities for girls and boys. Response margins are in percentage points."""
+  equalLearningOpportunities: Measure!
+  """Pupils beginning English in Sami schools by grade and sex."""
+  samiEnglishStarts: Measure!
   """Higher education entry by upper secondary graduation year. Cumulative horizons overlap."""
   graduateTransitions(year: Int!): GraduateTransitionsFacts
   """Percentage starting higher education within three years of graduation."""
@@ -5061,6 +5165,16 @@ type SwedishTourism {
 }
 
 type SwedishWeather {
+  """July mean temperatures at individual stations. Inspect the series flag for quality."""
+  julyTemperatures(year: Int!): JulyTemperatureFacts
+  """Mean July air temperature at Luleå-Kallax airport."""
+  julyMeanLulea: StatisticalSeries!
+  """Mean July air temperature at Gällivare A."""
+  julyMeanGallivare: StatisticalSeries!
+  """Mean July air temperature at Lund."""
+  julyMeanLund: StatisticalSeries!
+  """Mean air temperature in degrees Celsius at a station. G denotes approved readings and Y aggregated or suspect readings. Locations can change."""
+  monthlyAirTemperature: Measure!
   """Sunshine hours in complete years of approved hourly readings. Gaps differ by station."""
   annualSunshine(year: Int!): AnnualSunshineFacts
   """Annual sunshine hours at Lund Sol."""
@@ -6134,6 +6248,14 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Gross domestic product per person in thousands of kronor at 1991 prices."""
+  historicRealOutputPerPerson: Reading!
+  """Gross domestic product at 1991 prices in millions of kronor."""
+  historicRealOutput: Reading!
+  """First-quarter investment in dwellings at 2013 prices."""
+  realFirstQuarterHousingInvestment: Reading!
+  """First-quarter investment in dwellings at current prices."""
+  firstQuarterHousingInvestment: Reading!
   """Contribution to value added growth for market and own-use producers."""
   productivityInValueAdded: Reading!
   """Contribution to gross output growth for market and own-use producers."""
@@ -6589,6 +6711,22 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Hours lost to illness in the reference week, in thousands."""
+  weeklyIllnessHours: Reading!
+  """People absent due to illness throughout the reference week, in thousands."""
+  wholeWeekIllness: Reading!
+  """Men outside the labour force who wanted and could take work, in thousands."""
+  availableMenOutsideWorkforce: Reading!
+  """Women outside the labour force who wanted and could take work, in thousands."""
+  availableWomenOutsideWorkforce: Reading!
+  """Full-time students among unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  fourthQuarterUnemployedStudents: Reading!
+  """Unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  fourthQuarterUnemployed: Reading!
+  """Median monthly pay for employees with doctoral education."""
+  doctoralMedianPay: Reading!
+  """Median monthly pay for employees with upper secondary education."""
+  upperSecondaryMedianPay: Reading!
   """Aggregate weekly hours worked by men across industries, 1987–2004."""
   historicalWeeklyHoursMen: Reading!
   """Aggregate weekly hours worked by women across industries, 1987–2004."""
@@ -7003,6 +7141,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Share of male teachers rating pupil health staff access as very good."""
+  menRatingPupilHealthAccess: Reading!
+  """Share of female teachers rating pupil health staff access as very good."""
+  womenRatingPupilHealthAccess: Reading!
   """Percentage starting higher education within three years of graduation."""
   higherEducationWithinThreeYears: Reading!
   """Percentage starting higher education within a year of graduation."""
@@ -7274,6 +7416,12 @@ type SwedishTourismYear {
 }
 
 type SwedishWeatherYear {
+  """Mean July air temperature at Luleå-Kallax airport."""
+  julyMeanLulea: Reading!
+  """Mean July air temperature at Gällivare A."""
+  julyMeanGallivare: Reading!
+  """Mean July air temperature at Lund."""
+  julyMeanLund: Reading!
   """Annual sunshine hours at Lund Sol."""
   lundSunshineHours: Reading!
   """Annual sunshine hours at Göteborg Sol."""
@@ -7675,6 +7823,84 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Mean July air temperature at Lund."""
+  JULY_MEAN_LUND
+  """Mean July air temperature at Gällivare A."""
+  JULY_MEAN_GALLIVARE
+  """Mean July air temperature at Luleå-Kallax airport."""
+  JULY_MEAN_LULEA
+  """Food register entries classified as restaurants."""
+  REGISTERED_RESTAURANT_ENTRIES
+  """Food register entries classified as cafés."""
+  REGISTERED_CAFE_ENTRIES
+  """Alcohol service entries limited to the public audience category."""
+  PUBLIC_ALCOHOL_SERVICE_ENTRIES
+  """Applications submitted during the year in Stockholm municipality."""
+  STOCKHOLM_EVICTION_APPLICATIONS
+  """Evictions carried out during the year in Stockholm municipality."""
+  STOCKHOLM_COMPLETED_EVICTIONS
+  """People at risk in applications to vacate premises in Stockholm municipality."""
+  STOCKHOLM_EVICTION_RISK
+  """Recipients of yrkesskadelivränta across all ages in December."""
+  INJURY_RECIPIENTS_DECEMBER
+  """Women receiving occupational injury annuities in December."""
+  WOMEN_INJURY_RECIPIENTS_DECEMBER
+  """Men receiving occupational injury annuities in December."""
+  MEN_INJURY_RECIPIENTS_DECEMBER
+  """Students starting higher vocational courses in IT security."""
+  SECURITY_COURSE_STARTS
+  """Students starting higher vocational courses in marketing."""
+  MARKETING_COURSE_STARTS
+  """Graduates of higher vocational driving instructor programmes."""
+  DRIVING_INSTRUCTOR_GRADUATES
+  """Graduates in work one year after finishing their driving instructor programme."""
+  DRIVING_INSTRUCTORS_WORKING
+  """Median income one year after graduation from driving instructor programmes."""
+  DRIVING_INSTRUCTOR_GRADUATE_INCOME
+  """Share of female teachers rating pupil health staff access as very good."""
+  WOMEN_RATING_PUPIL_HEALTH_ACCESS
+  """Share of male teachers rating pupil health staff access as very good."""
+  MEN_RATING_PUPIL_HEALTH_ACCESS
+  """Published share for women taking staff training during working hours."""
+  WOMEN_TRAINING_DURING_WORK
+  """Published share for men taking staff training during working hours."""
+  MEN_TRAINING_DURING_WORK
+  """Median monthly pay for employees with upper secondary education."""
+  UPPER_SECONDARY_MEDIAN_PAY
+  """Median monthly pay for employees with doctoral education."""
+  DOCTORAL_MEDIAN_PAY
+  """Total tax base in kronor for Sweden."""
+  NATIONAL_TAX_BASE
+  """Swedish tax capacity in kronor per resident."""
+  TAX_CAPACITY_PER_RESIDENT
+  """Revised monthly rent per apartment across all owners and dwelling sizes."""
+  REVISED_MONTHLY_RENT
+  """Margin of error in kronor for the revised monthly rent."""
+  REVISED_RENT_MARGIN
+  """Spending on food in current prices, in millions of kronor."""
+  HISTORIC_FOOD_SPENDING
+  """Spending on cars in current prices, in millions of kronor."""
+  HISTORIC_CAR_SPENDING
+  """First-quarter investment in dwellings at current prices."""
+  FIRST_QUARTER_HOUSING_INVESTMENT
+  """First-quarter investment in dwellings at 2013 prices."""
+  REAL_FIRST_QUARTER_HOUSING_INVESTMENT
+  """Gross domestic product at 1991 prices in millions of kronor."""
+  HISTORIC_REAL_OUTPUT
+  """Gross domestic product per person in thousands of kronor at 1991 prices."""
+  HISTORIC_REAL_OUTPUT_PER_PERSON
+  """Unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  FOURTH_QUARTER_UNEMPLOYED
+  """Full-time students among unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  FOURTH_QUARTER_UNEMPLOYED_STUDENTS
+  """Women outside the labour force who wanted and could take work, in thousands."""
+  AVAILABLE_WOMEN_OUTSIDE_WORKFORCE
+  """Men outside the labour force who wanted and could take work, in thousands."""
+  AVAILABLE_MEN_OUTSIDE_WORKFORCE
+  """People absent due to illness throughout the reference week, in thousands."""
+  WHOLE_WEEK_ILLNESS
+  """Hours lost to illness in the reference week, in thousands."""
+  WEEKLY_ILLNESS_HOURS
   """Mean May flow at Niemisel on the Råneälven."""
   MAY_FLOW_NIEMISEL
   """Mean May flow at Mörrum on the Mörrumsån."""
@@ -14439,6 +14665,22 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Quarterly supply and use in current and 1991 prices under the 1968 national accounts."""
+  quarterlyExpenditureBalance: QuarterlyExpenditureBalanceChoices
+  """Annual supply and use under the 1968 national accounts. The editions overlap in 1980. Check units for supplementary population, per capita and deflator series."""
+  historicalExpenditureBalance: HistoricalExpenditureBalanceChoices
+  """Public consumption expenditure by level of government and function under ESA 95. Select current or 2000 prices or volume change."""
+  governmentConsumptionByFunction: GovernmentConsumptionByFunctionChoices
+  """Quarterly investment at current and 1991 prices under the 1968 national accounts. Select one industry classification."""
+  historicalGrossInvestment: HistoricalGrossInvestmentChoices
+  """Fixed investment with year-on-year volume change. The 2002 classification uses 2010 reference prices and the 2007 classification uses 2013."""
+  quarterlyIndustryInvestment: QuarterlyIndustryInvestmentChoices
+  """Fixed investment by industry under the 2002 classification, in current and 2000 prices with volume change."""
+  historicIndustryInvestment: HistoricIndustryInvestmentChoices
+  """Gross fixed capital formation by asset under ESA 95, in current and 2013 prices with year-on-year volume change."""
+  assetInvestmentByQuarter: AssetInvestmentByQuarterChoices
+  """Annual gross fixed capital formation by asset type under ESA 95, in current and 2000 prices with volume change."""
+  assetInvestment: AssetInvestmentChoices
   """Historical national accounts. Hours are in tens of thousands for the earlier industry classification and millions for the later one. Changes are percentages."""
   adjustedQuarterlyHours: AdjustedQuarterlyHoursChoices
   """Calendar-adjusted and seasonally adjusted volumes. Annual and quarterly changes use different comparison periods."""
@@ -17032,6 +17274,38 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """People absent for the whole week or any part of it and total hours of absence. Hour units vary by survey population. Period selects an annual figure, a quarter or a month where available."""
+  absenceByReason: AbsenceByReasonChoices
+  """People absent for all or part of the week, with shares and margins. Survey populations overlap. Period selects an annual figure, a quarter or a month where available."""
+  absenceByBirthplace: AbsenceByBirthplaceChoices
+  """Interest in work and ability to work during the reference week. Counts and margins in thousands. Keep survey definitions separate. Period selects an annual figure, a quarter or a month where available."""
+  availabilityOutsideLabourForce: AvailabilityOutsideLabourForceChoices
+  """People aged 16–64 outside the labour force by reason and sex. Counts and margins in thousands."""
+  quarterlyInactivityReasons: QuarterlyInactivityReasonsChoices
+  """People aged 15–74 outside the labour force by reason under the earlier survey definition. Counts and margins in thousands. Period selects an annual figure, a quarter or a month where available."""
+  inactivityReasons: InactivityReasonsChoices
+  """People outside the labour force in hundreds. Age coverage differs between the two historical surveys. Period selects an annual figure, a quarter or a month where available."""
+  historicalWorkAvailability: HistoricalWorkAvailabilityChoices
+  """People outside the labour force in hundreds. Age coverage differs between the two historical surveys. Period selects an annual figure, a quarter or a month where available."""
+  historicalInactivityReasons: HistoricalInactivityReasonsChoices
+  """Employees aged 16–64 by full-time or part-time status and weekly hours in hundreds. Period selects an annual figure, a quarter or a month where available."""
+  employeeHoursBands: EmployeeHoursBandsChoices
+  """Unemployed people and the subset studying full time. Compare the same survey definition and age range. Counts are in thousands. Period selects an annual figure, a quarter or a month where available."""
+  unemployedStudents: UnemployedStudentsChoices
+  """Unemployed people aged 16–64 in hundreds by sex, age and duration. Some duration bands overlap. Period selects an annual figure, a quarter or a month where available."""
+  historicalUnemploymentDuration: HistoricalUnemploymentDurationChoices
+  """Unemployed people aged 16–64 by previous status and sex, in hundreds. Period selects an annual figure, a quarter or a month where available."""
+  unemploymentEntry: UnemploymentEntryChoices
+  """Base and monthly pay, relative female pay and the private sector share by detailed education group."""
+  payByStudyGroup: PayByStudyGroupChoices
+  """Mean monthly pay in current and 2019 prices, plus percentiles in current kronor by education level and sex."""
+  monthlyPayByStudyLevel: MonthlyPayByStudyLevelChoices
+  """Mean monthly pay in current and 2019 prices, plus percentiles in current kronor by education field and sex."""
+  monthlyPayByStudyField: MonthlyPayByStudyFieldChoices
+  """Participants in thousands by course subject and sex."""
+  sexCourseParticipation: SexCourseParticipationChoices
+  """Participants in thousands by course subject and union confederation."""
+  unionCourseParticipation: UnionCourseParticipationChoices
   """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
   weeklyHoursMonthlyByEmployment: WeeklyHoursMonthlyByEmploymentChoices
   """Weekly hours worked across all workers in units of 10,000 hours. Editions overlap and use different populations and industry classifications."""
@@ -18084,6 +18358,20 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Residents aged 16–74 by sex, age, birthplace, educational level and field of study."""
+  populationByEducation: PopulationByEducationChoices
+  """Credit bands among highly educated survey participants by subject, birthplace and sex."""
+  studyCreditsBySubject: StudyCreditsBySubjectChoices
+  """Highly educated survey participants aged 25–64 by degree status, birthplace, age and sex."""
+  degreeStatusByAge: DegreeStatusByAgeChoices
+  """Survey estimates and uncertainty by teacher sex for access to specialist staff. Response margins are in percentage points."""
+  specialistAccess: SpecialistAccessChoices
+  """Survey estimates and uncertainty by teacher sex for work on gender equality. Response margins are in percentage points."""
+  schoolEqualityWork: SchoolEqualityWorkChoices
+  """Survey estimates and uncertainty by teacher sex for equal opportunities for girls and boys. Response margins are in percentage points."""
+  equalLearningOpportunities: EqualLearningOpportunitiesChoices
+  """Pupils beginning English in Sami schools by grade and sex."""
+  samiEnglishStarts: SamiEnglishStartsChoices
   """Counts cover ages 25–64 until 2022 and 25–65 from 2023. Choose the edition covering the year of interest."""
   midCareerEducation: MidCareerEducationChoices
   """Population aged 20–74 by education, sex and overlapping migration characteristics."""
@@ -18799,6 +19087,8 @@ input AirTemperatureFilter {
 }
 
 input SwedishWeatherSelection {
+  """Mean air temperature in degrees Celsius at a station. G denotes approved readings and Y aggregated or suspect readings. Locations can change."""
+  monthlyAirTemperature: MonthlyAirTemperatureChoices
   """Sum of hourly sunshine duration. A missing, unapproved or physically impossible hour leaves its UTC month and full year unavailable."""
   sunshineHours: SunshineHoursChoices
   """Complete station years only. Count days with a daily mean below 0 °C or at least 20 °C. Y includes aggregated or suspect readings."""
@@ -19860,6 +20150,30 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Revised rent for all rental apartments and its margin in kronor."""
+  rentRevision(year: Int!): RentRevisionFacts
+  """Stockholm municipality proceedings in the reporting year. People and cases have different units."""
+  evictionActivity(year: Int!): EvictionActivityFacts
+  """Margin of error in kronor for the revised monthly rent."""
+  revisedRentMargin: StatisticalSeries!
+  """Revised monthly rent per apartment across all owners and dwelling sizes."""
+  revisedMonthlyRent: StatisticalSeries!
+  """People at risk in applications to vacate premises in Stockholm municipality."""
+  stockholmEvictionRisk: StatisticalSeries!
+  """Evictions carried out during the year in Stockholm municipality."""
+  stockholmCompletedEvictions: StatisticalSeries!
+  """Applications submitted during the year in Stockholm municipality."""
+  stockholmEvictionApplications: StatisticalSeries!
+  """Counts of houses and amounts per house by floor area and completion period. Total expenditure includes repayments."""
+  ownerHouseExpenses: Measure!
+  """Revised monthly rent per dwelling, annualised rent per square metre and change by owner, building period and dwelling size."""
+  revisedApartmentRent: Measure!
+  """January rent per dwelling, annualised rent per square metre and change by owner, building period and dwelling size."""
+  januaryApartmentRent: Measure!
+  """Rental dwellings by ownership, construction or assessment year and annual rent band. Historical editions use overlapping year bands."""
+  annualRentBands: Measure!
+  """Annual local counts. Cases can span years. People at risk are counted separately from applications. Small counts are withheld and unallocated records are excluded."""
+  evictionOutcomes: Measure!
   """Operating costs of apartment buildings in kronor per square metre of total floor area."""
   apartmentOperatingCosts(year: Int!): ApartmentOperatingCostsFacts
   """Annual operating costs per square metre of privately owned apartment buildings."""
@@ -20491,6 +20805,16 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Margin of error in kronor for the revised monthly rent."""
+  revisedRentMargin: Reading!
+  """Revised monthly rent per apartment across all owners and dwelling sizes."""
+  revisedMonthlyRent: Reading!
+  """People at risk in applications to vacate premises in Stockholm municipality."""
+  stockholmEvictionRisk: Reading!
+  """Evictions carried out during the year in Stockholm municipality."""
+  stockholmCompletedEvictions: Reading!
+  """Applications submitted during the year in Stockholm municipality."""
+  stockholmEvictionApplications: Reading!
   """Annual operating costs per square metre of privately owned apartment buildings."""
   privateApartmentOperatingCosts: Reading!
   """Annual operating costs per square metre in housing cooperatives."""
@@ -20684,6 +21008,16 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Counts of houses and amounts per house by floor area and completion period. Total expenditure includes repayments."""
+  ownerHouseExpenses: OwnerHouseExpensesChoices
+  """Revised monthly rent per dwelling, annualised rent per square metre and change by owner, building period and dwelling size."""
+  revisedApartmentRent: RevisedApartmentRentChoices
+  """January rent per dwelling, annualised rent per square metre and change by owner, building period and dwelling size."""
+  januaryApartmentRent: JanuaryApartmentRentChoices
+  """Rental dwellings by ownership, construction or assessment year and annual rent band. Historical editions use overlapping year bands."""
+  annualRentBands: AnnualRentBandsChoices
+  """Annual local counts. Cases can span years. People at risk are counted separately from applications. Small counts are withheld and unallocated records are excluded."""
+  evictionOutcomes: EvictionOutcomesChoices
   """Dwellings by procurement decision and contract cost adjustment. Counts and percentages are separate."""
   constructionCostAdjustment: ConstructionCostAdjustmentChoices
   """Assessed value, borrowing, interest and investment. Amounts in millions of kronor, kronor per square metre and percentages are separate items."""
@@ -22385,6 +22719,16 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """People receiving occupational injury annuities in December."""
+  decemberInjuryRecipients(year: Int!): DecemberInjuryRecipientFacts
+  """Men receiving occupational injury annuities in December."""
+  menInjuryRecipientsDecember: StatisticalSeries!
+  """Women receiving occupational injury annuities in December."""
+  womenInjuryRecipientsDecember: StatisticalSeries!
+  """Recipients of yrkesskadelivränta across all ages in December."""
+  injuryRecipientsDecember: StatisticalSeries!
+  """People receiving yrkesskadelivränta, including survivor annuities. A person can appear in several months."""
+  monthlyInjuryRecipients: Measure!
   """Gross days of sickness benefit per insured person."""
   grossSicknessBySex(year: Int!): GrossSicknessBySexFacts
   """Recipients by benefit in December across all payment levels."""
@@ -22624,6 +22968,12 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Men receiving occupational injury annuities in December."""
+  menInjuryRecipientsDecember: Reading!
+  """Women receiving occupational injury annuities in December."""
+  womenInjuryRecipientsDecember: Reading!
+  """Recipients of yrkesskadelivränta across all ages in December."""
+  injuryRecipientsDecember: Reading!
   """Gross sickness benefit days per insured man."""
   grossSicknessDaysMen: Reading!
   """Gross sickness benefit days per insured woman."""
@@ -22717,6 +23067,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """People receiving yrkesskadelivränta, including survivor annuities. A person can appear in several months."""
+  monthlyInjuryRecipients: MonthlyInjuryRecipientsChoices
   """Days per person over twelve months. Includes benefits for longer term loss of work capacity."""
   compensatedIllHealth: CompensatedIllHealthChoices
   """Gross days of sickness benefit per insured person. A partial day counts as one day."""
@@ -27512,6 +27864,18 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Gothenburg register entries at retrieval. The two registers may overlap."""
+  foodServiceEntries(year: Int!): FoodServiceEntryFacts
+  """Alcohol service entries limited to the public audience category."""
+  publicAlcoholServiceEntries: StatisticalSeries!
+  """Food register entries classified as cafés."""
+  registeredCafeEntries: StatisticalSeries!
+  """Food register entries classified as restaurants."""
+  registeredRestaurantEntries: StatisticalSeries!
+  """Entries by permitted audience at retrieval. Multiple entries may refer to one restaurant."""
+  alcoholServiceEntries: Measure!
+  """Food register entries by activity at retrieval. One operator may have several entries."""
+  foodActivities: Measure!
   """Enterprises, employees and finances of companies owned by regional authorities across Sweden."""
   regionOwnedEnterprises: Measure!
   """Enterprises, employees, output, assets and investment for overlapping economic groupings."""
@@ -27793,6 +28157,12 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Alcohol service entries limited to the public audience category."""
+  publicAlcoholServiceEntries: Reading!
+  """Food register entries classified as cafés."""
+  registeredCafeEntries: Reading!
+  """Food register entries classified as restaurants."""
+  registeredRestaurantEntries: Reading!
   """Industrial production adjusted for calendar and seasonal effects."""
   decemberIndustryAdjusted: Reading!
   """Industrial production before calendar or seasonal adjustment."""
@@ -27874,6 +28244,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Entries by permitted audience at retrieval. Multiple entries may refer to one restaurant."""
+  alcoholServiceEntries: AlcoholServiceEntriesChoices
+  """Food register entries by activity at retrieval. One operator may have several entries."""
+  foodActivities: FoodActivitiesChoices
   """Enterprises, employees and finances of companies owned by regional authorities across Sweden."""
   regionOwnedEnterprises: RegionOwnedEnterprisesChoices
   """Enterprises, employees, output, assets and investment for overlapping economic groupings."""
@@ -28122,6 +28496,16 @@ input SwedishCivilSocietySelection {
 }
 
 type SwedishTaxation {
+  """National tax base and tax capacity per resident."""
+  taxCapacity(year: Int!): TaxCapacityFacts
+  """Swedish tax capacity in kronor per resident."""
+  taxCapacityPerResident: StatisticalSeries!
+  """Total tax base in kronor for Sweden."""
+  nationalTaxBase: StatisticalSeries!
+  """Tax base in kronor, tax capacity per resident and share of the national mean for Sweden."""
+  taxableCapacity: Measure!
+  """National burial fee and church fee including the burial fee as percentages."""
+  burialAndChurchFees: Measure!
   """Personal tax amounts for all ages in million SEK. Final tax includes adjustments."""
   personalTaxes(year: Int!): PersonalTaxFacts
   """National tax on personal capital income across all ages."""
@@ -28189,6 +28573,10 @@ type SwedishTaxation {
 }
 
 type SwedishTaxationYear {
+  """Swedish tax capacity in kronor per resident."""
+  taxCapacityPerResident: Reading!
+  """Total tax base in kronor for Sweden."""
+  nationalTaxBase: Reading!
   """National tax on personal capital income across all ages."""
   nationalCapitalIncomeTax: Reading!
   """Total final tax assessed on individuals across all ages."""
@@ -28212,6 +28600,10 @@ type SwedishTaxationYear {
 }
 
 input SwedishTaxationSelection {
+  """Tax base in kronor, tax capacity per resident and share of the national mean for Sweden."""
+  taxableCapacity: TaxableCapacityChoices
+  """National burial fee and church fee including the burial fee as percentages."""
+  burialAndChurchFees: BurialAndChurchFeesChoices
   """Gross taxable benefits, tax withheld and annual statements. Overall amounts are in billion SEK and breakdowns by sex in million SEK. Statements can cover the same person."""
   taxableTransfers: TaxableTransfersChoices
   """Recipients, population, mean for recipients in thousand SEK and total in million SEK. All income bands combined. Age bands overlap."""
@@ -29244,6 +29636,20 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Household consumption in current prices from the historical accounts with 2005 volume indices."""
+  householdPurchases(year: Int!): HouseholdPurchaseFacts
+  """Spending on cars in current prices, in millions of kronor."""
+  historicCarSpending: StatisticalSeries!
+  """Spending on food in current prices, in millions of kronor."""
+  historicFoodSpending: StatisticalSeries!
+  """Private consumption by purpose in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
+  privateSpendingByPurpose: Measure!
+  """Private consumption by durability in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
+  privateSpendingByDurability: Measure!
+  """Household consumption expenditure by purpose under ESA 95. Compare price and volume changes within one edition. The older edition reports constant prices and the later one a volume index."""
+  historicalSpendingByPurpose: Measure!
+  """Household consumption expenditure by durability under ESA 95. Compare price and volume changes within one edition. The older edition reports constant prices and the later one a volume index."""
+  historicalSpendingByDurability: Measure!
   """Income classification of residents aged 20–64 across all education levels."""
   selfSufficiency(year: Int!): EconomicSelfSufficiencyFacts
   """Percentage of residents aged 20–64 classified as economically self-sufficient."""
@@ -29633,6 +30039,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Spending on cars in current prices, in millions of kronor."""
+  historicCarSpending: Reading!
+  """Spending on food in current prices, in millions of kronor."""
+  historicFoodSpending: Reading!
   """Percentage of residents aged 20–64 classified as economically self-sufficient."""
   selfSufficientResidentShare: Reading!
   """People aged 20–64 classified as economically self-sufficient."""
@@ -29744,6 +30154,14 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Private consumption by purpose in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
+  privateSpendingByPurpose: PrivateSpendingByPurposeChoices
+  """Private consumption by durability in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
+  privateSpendingByDurability: PrivateSpendingByDurabilityChoices
+  """Household consumption expenditure by purpose under ESA 95. Compare price and volume changes within one edition. The older edition reports constant prices and the later one a volume index."""
+  historicalSpendingByPurpose: HistoricalSpendingByPurposeChoices
+  """Household consumption expenditure by durability under ESA 95. Compare price and volume changes within one edition. The older edition reports constant prices and the later one a volume index."""
+  historicalSpendingByDurability: HistoricalSpendingByDurabilityChoices
   """Population and income classification across all labour market statuses."""
   selfSufficiencyByIncome: SelfSufficiencyByIncomeChoices
   """Foreign-born residents by region of birth and time in Sweden across all reasons for settlement."""
@@ -35892,6 +36310,8 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Students earning their first higher education degree by age and sex. Select the academic year ending in the given year."""
+  firstUniversityDegrees: Measure!
   """Selected professional degrees by academic end year across sexes."""
   professionalDegrees(year: Int!): ProfessionalDegreeFacts
   """Civilingenjör degrees or equivalent by academic end year."""
@@ -36002,6 +36422,8 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Students earning their first higher education degree by age and sex. Select the academic year ending in the given year."""
+  firstUniversityDegrees: FirstUniversityDegreesChoices
   """Degrees awarded by profession and sex. Year denotes the end of the academic year."""
   professionalQualifications: ProfessionalQualificationsChoices
   """University degrees by type and sex in the academic year ending in the selected year. One graduate can receive several degrees."""
@@ -36051,6 +36473,42 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Staff training during working hours across all sectors."""
+  trainingSchedule(year: Int!): TrainingScheduleFacts
+  """Driving instructor graduates and outcomes one year later. Choose the cohort end year."""
+  drivingInstructorOutcomes(year: Int!): DrivingInstructorOutcomeFacts
+  """People starting higher vocational courses by field. Published counts use random rounding."""
+  courseEntrants(year: Int!): CourseEntrantFacts
+  """Published share for men taking staff training during working hours."""
+  menTrainingDuringWork: StatisticalSeries!
+  """Published share for women taking staff training during working hours."""
+  womenTrainingDuringWork: StatisticalSeries!
+  """Median income one year after graduation from driving instructor programmes."""
+  drivingInstructorGraduateIncome: StatisticalSeries!
+  """Graduates in work one year after finishing their driving instructor programme."""
+  drivingInstructorsWorking: StatisticalSeries!
+  """Graduates of higher vocational driving instructor programmes."""
+  drivingInstructorGraduates: StatisticalSeries!
+  """Students starting higher vocational courses in marketing."""
+  marketingCourseStarts: StatisticalSeries!
+  """Students starting higher vocational courses in IT security."""
+  securityCourseStarts: StatisticalSeries!
+  """Learning methods and frequency among adults aged 20–74 by sex and education."""
+  independentLearning: Measure!
+  """Reasons for taking a course among participants aged 20–74 by sex."""
+  nonFormalCourseReasons: Measure!
+  """Fields studied by course participants aged 20–74. Select shares, uncertainty or numbers in thousands."""
+  nonFormalCourseFields: Measure!
+  """Participation counts, shares and uncertainty by training usefulness, sex and sector. Compare responses within a sector."""
+  staffLearningByUse: Measure!
+  """Participation counts, shares and uncertainty by training format, sex and sector. Compare responses within a sector."""
+  staffLearningByFormat: Measure!
+  """Participation counts, shares and uncertainty by training timing, sex and sector. Compare responses within a sector."""
+  staffLearningByTiming: Measure!
+  """Graduates, employed graduates and median income by follow-up interval and field. Select the end year of the graduating cohort. Some fields retain Swedish names."""
+  graduateWorkAndPay: Measure!
+  """Admitted students starting short courses by sex and field. Some fields retain Swedish names. Random rounding can affect totals."""
+  vocationalCourseEntrants: Measure!
   """Main source of funding among new adult upper secondary students in the 2003 survey. Shares, margins and counts are separate."""
   adultStudyFundingByEducation: Measure!
   """Main source of funding among new adult upper secondary students in the 2003 survey. Shares, margins and counts are separate."""
@@ -36426,6 +36884,20 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Published share for men taking staff training during working hours."""
+  menTrainingDuringWork: Reading!
+  """Published share for women taking staff training during working hours."""
+  womenTrainingDuringWork: Reading!
+  """Median income one year after graduation from driving instructor programmes."""
+  drivingInstructorGraduateIncome: Reading!
+  """Graduates in work one year after finishing their driving instructor programme."""
+  drivingInstructorsWorking: Reading!
+  """Graduates of higher vocational driving instructor programmes."""
+  drivingInstructorGraduates: Reading!
+  """Students starting higher vocational courses in marketing."""
+  marketingCourseStarts: Reading!
+  """Students starting higher vocational courses in IT security."""
+  securityCourseStarts: Reading!
   """Share in higher education after one year."""
   folkSchoolFurtherStudy: Reading!
   """Share in established employment after one year."""
@@ -36521,6 +36993,22 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Learning methods and frequency among adults aged 20–74 by sex and education."""
+  independentLearning: IndependentLearningChoices
+  """Reasons for taking a course among participants aged 20–74 by sex."""
+  nonFormalCourseReasons: NonFormalCourseReasonsChoices
+  """Fields studied by course participants aged 20–74. Select shares, uncertainty or numbers in thousands."""
+  nonFormalCourseFields: NonFormalCourseFieldsChoices
+  """Participation counts, shares and uncertainty by training usefulness, sex and sector. Compare responses within a sector."""
+  staffLearningByUse: StaffLearningByUseChoices
+  """Participation counts, shares and uncertainty by training format, sex and sector. Compare responses within a sector."""
+  staffLearningByFormat: StaffLearningByFormatChoices
+  """Participation counts, shares and uncertainty by training timing, sex and sector. Compare responses within a sector."""
+  staffLearningByTiming: StaffLearningByTimingChoices
+  """Graduates, employed graduates and median income by follow-up interval and field. Select the end year of the graduating cohort. Some fields retain Swedish names."""
+  graduateWorkAndPay: GraduateWorkAndPayChoices
+  """Admitted students starting short courses by sex and field. Some fields retain Swedish names. Random rounding can affect totals."""
+  vocationalCourseEntrants: VocationalCourseEntrantsChoices
   """Main source of funding among new adult upper secondary students in the 2003 survey. Shares, margins and counts are separate."""
   adultStudyFundingByEducation: AdultStudyFundingByEducationChoices
   """Main source of funding among new adult upper secondary students in the 2003 survey. Shares, margins and counts are separate."""
@@ -39176,6 +39664,10 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Full-time students and research effort among doctoral students without employment, by funding status and institution."""
+  doctoralEffortByInstitution: Measure!
+  """Full-time students and research effort among doctoral students without employment, by funding status and authority."""
+  doctoralEffortByAuthority: Measure!
   """In-house research and development expenditure by sector in millions of kronor through 2017."""
   historicalResearchByPerformer(year: Int!): HistoricalResearchByPerformerFacts
   """Public spending on external research and development in millions of kronor by objective."""
@@ -39618,6 +40110,10 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Full-time students and research effort among doctoral students without employment, by funding status and institution."""
+  doctoralEffortByInstitution: DoctoralEffortByInstitutionChoices
+  """Full-time students and research effort among doctoral students without employment, by funding status and authority."""
+  doctoralEffortByAuthority: DoctoralEffortByAuthorityChoices
   """Headcounts, full-time equivalents and spending in millions of kronor for local and regional organisations."""
   localResearchResourcesThrough2017: LocalResearchResourcesThrough2017Choices
   """Expenditure by local and regional organisations by cost type in millions of kronor."""
@@ -76933,4 +77429,558 @@ type YoungMemberTermFacts {
   completed: AnnualFact!
   """Elected members aged 18–29 who left parliament before the term ended."""
   resigned: AnnualFact!
+}
+
+"""Choose exact labels from monthlyAirTemperature.classifications. Omit a choice to browse."""
+input MonthlyAirTemperatureChoices {
+  station: String
+  month: String
+}
+
+"""Choose exact labels from foodActivities.classifications. Omit a choice to browse."""
+input FoodActivitiesChoices {
+  city: String
+  activity: String
+}
+
+"""Choose exact labels from alcoholServiceEntries.classifications. Omit a choice to browse."""
+input AlcoholServiceEntriesChoices {
+  city: String
+  audience: String
+}
+
+"""Choose exact labels from evictionOutcomes.classifications. Omit a choice to browse."""
+input EvictionOutcomesChoices {
+  county: String
+  municipality: String
+  outcome: String
+}
+
+"""Choose exact labels from annualRentBands.classifications. Omit a choice to browse."""
+input AnnualRentBandsChoices {
+  edition: String
+  owner: String
+  basis: String
+  period: String
+  rent: String
+}
+
+"""Choose exact labels from januaryApartmentRent.classifications. Omit a choice to browse."""
+input JanuaryApartmentRentChoices {
+  owner: String
+  basis: String
+  period: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from revisedApartmentRent.classifications. Omit a choice to browse."""
+input RevisedApartmentRentChoices {
+  owner: String
+  basis: String
+  period: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from ownerHouseExpenses.classifications. Omit a choice to browse."""
+input OwnerHouseExpensesChoices {
+  area: String
+  completion: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyInjuryRecipients.classifications. Omit a choice to browse."""
+input MonthlyInjuryRecipientsChoices {
+  month: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from firstUniversityDegrees.classifications. Omit a choice to browse."""
+input FirstUniversityDegreesChoices {
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from doctoralEffortByAuthority.classifications. Omit a choice to browse."""
+input DoctoralEffortByAuthorityChoices {
+  authority: String
+  funding: String
+  statistic: String
+}
+
+"""Choose exact labels from doctoralEffortByInstitution.classifications. Omit a choice to browse."""
+input DoctoralEffortByInstitutionChoices {
+  institution: String
+  funding: String
+  statistic: String
+}
+
+"""Choose exact labels from vocationalCourseEntrants.classifications. Omit a choice to browse."""
+input VocationalCourseEntrantsChoices {
+  sex: String
+  field: String
+}
+
+"""Choose exact labels from graduateWorkAndPay.classifications. Omit a choice to browse."""
+input GraduateWorkAndPayChoices {
+  followUp: String
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from staffLearningByTiming.classifications. Omit a choice to browse."""
+input StaffLearningByTimingChoices {
+  timing: String
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from staffLearningByFormat.classifications. Omit a choice to browse."""
+input StaffLearningByFormatChoices {
+  format: String
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from staffLearningByUse.classifications. Omit a choice to browse."""
+input StaffLearningByUseChoices {
+  use: String
+  sex: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from nonFormalCourseFields.classifications. Omit a choice to browse."""
+input NonFormalCourseFieldsChoices {
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from nonFormalCourseReasons.classifications. Omit a choice to browse."""
+input NonFormalCourseReasonsChoices {
+  reason: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from independentLearning.classifications. Omit a choice to browse."""
+input IndependentLearningChoices {
+  method: String
+  frequency: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from samiEnglishStarts.classifications. Omit a choice to browse."""
+input SamiEnglishStartsChoices {
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from equalLearningOpportunities.classifications. Omit a choice to browse."""
+input EqualLearningOpportunitiesChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from schoolEqualityWork.classifications. Omit a choice to browse."""
+input SchoolEqualityWorkChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from specialistAccess.classifications. Omit a choice to browse."""
+input SpecialistAccessChoices {
+  role: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from degreeStatusByAge.classifications. Omit a choice to browse."""
+input DegreeStatusByAgeChoices {
+  qualification: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyCreditsBySubject.classifications. Omit a choice to browse."""
+input StudyCreditsBySubjectChoices {
+  credits: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from populationByEducation.classifications. Omit a choice to browse."""
+input PopulationByEducationChoices {
+  sex: String
+  age: String
+  birthplace: String
+  education: String
+  field: String
+}
+
+"""Choose exact labels from unionCourseParticipation.classifications. Omit a choice to browse."""
+input UnionCourseParticipationChoices {
+  union: String
+  subject: String
+}
+
+"""Choose exact labels from sexCourseParticipation.classifications. Omit a choice to browse."""
+input SexCourseParticipationChoices {
+  sex: String
+  subject: String
+}
+
+"""Choose exact labels from monthlyPayByStudyField.classifications. Omit a choice to browse."""
+input MonthlyPayByStudyFieldChoices {
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyPayByStudyLevel.classifications. Omit a choice to browse."""
+input MonthlyPayByStudyLevelChoices {
+  level: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from payByStudyGroup.classifications. Omit a choice to browse."""
+input PayByStudyGroupChoices {
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unemploymentEntry.classifications. Omit a choice to browse."""
+input UnemploymentEntryChoices {
+  sex: String
+  status: String
+  period: String
+}
+
+"""Choose exact labels from historicalUnemploymentDuration.classifications. Omit a choice to browse."""
+input HistoricalUnemploymentDurationChoices {
+  sex: String
+  age: String
+  duration: String
+  period: String
+}
+
+"""Choose exact labels from unemployedStudents.classifications. Omit a choice to browse."""
+input UnemployedStudentsChoices {
+  definition: String
+  group: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from employeeHoursBands.classifications. Omit a choice to browse."""
+input EmployeeHoursBandsChoices {
+  sex: String
+  age: String
+  pattern: String
+  hours: String
+  period: String
+}
+
+"""Choose exact labels from historicalInactivityReasons.classifications. Omit a choice to browse."""
+input HistoricalInactivityReasonsChoices {
+  population: String
+  sex: String
+  age: String
+  reason: String
+  period: String
+}
+
+"""Choose exact labels from historicalWorkAvailability.classifications. Omit a choice to browse."""
+input HistoricalWorkAvailabilityChoices {
+  population: String
+  sex: String
+  age: String
+  availability: String
+  period: String
+}
+
+"""Choose exact labels from inactivityReasons.classifications. Omit a choice to browse."""
+input InactivityReasonsChoices {
+  reason: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from quarterlyInactivityReasons.classifications. Omit a choice to browse."""
+input QuarterlyInactivityReasonsChoices {
+  reason: String
+  sex: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from availabilityOutsideLabourForce.classifications. Omit a choice to browse."""
+input AvailabilityOutsideLabourForceChoices {
+  definition: String
+  availability: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from absenceByBirthplace.classifications. Omit a choice to browse."""
+input AbsenceByBirthplaceChoices {
+  population: String
+  duration: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from absenceByReason.classifications. Omit a choice to browse."""
+input AbsenceByReasonChoices {
+  population: String
+  reason: String
+  sex: String
+  age: String
+  statistic: String
+  period: String
+}
+
+"""Choose exact labels from burialAndChurchFees.classifications. Omit a choice to browse."""
+input BurialAndChurchFeesChoices {
+  fee: String
+}
+
+"""Choose exact labels from taxableCapacity.classifications. Omit a choice to browse."""
+input TaxableCapacityChoices {
+  statistic: String
+}
+
+"""Choose exact labels from historicalSpendingByDurability.classifications. Omit a choice to browse."""
+input HistoricalSpendingByDurabilityChoices {
+  edition: String
+  durability: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalSpendingByPurpose.classifications. Omit a choice to browse."""
+input HistoricalSpendingByPurposeChoices {
+  edition: String
+  purpose: String
+  statistic: String
+}
+
+"""Choose exact labels from privateSpendingByDurability.classifications. Omit a choice to browse."""
+input PrivateSpendingByDurabilityChoices {
+  durability: String
+  prices: String
+  quarter: String
+}
+
+"""Choose exact labels from privateSpendingByPurpose.classifications. Omit a choice to browse."""
+input PrivateSpendingByPurposeChoices {
+  purpose: String
+  prices: String
+  quarter: String
+}
+
+"""Choose exact labels from assetInvestment.classifications. Omit a choice to browse."""
+input AssetInvestmentChoices {
+  asset: String
+  statistic: String
+}
+
+"""Choose exact labels from assetInvestmentByQuarter.classifications. Omit a choice to browse."""
+input AssetInvestmentByQuarterChoices {
+  asset: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from historicIndustryInvestment.classifications. Omit a choice to browse."""
+input HistoricIndustryInvestmentChoices {
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyIndustryInvestment.classifications. Omit a choice to browse."""
+input QuarterlyIndustryInvestmentChoices {
+  classification: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from historicalGrossInvestment.classifications. Omit a choice to browse."""
+input HistoricalGrossInvestmentChoices {
+  classification: String
+  industry: String
+  prices: String
+  quarter: String
+}
+
+"""Choose exact labels from governmentConsumptionByFunction.classifications. Omit a choice to browse."""
+input GovernmentConsumptionByFunctionChoices {
+  authority: String
+  function: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalExpenditureBalance.classifications. Omit a choice to browse."""
+input HistoricalExpenditureBalanceChoices {
+  edition: String
+  component: String
+}
+
+"""Choose exact labels from quarterlyExpenditureBalance.classifications. Omit a choice to browse."""
+input QuarterlyExpenditureBalanceChoices {
+  prices: String
+  component: String
+  quarter: String
+}
+
+type JulyTemperatureFacts {
+  """Mean July air temperature at Lund."""
+  lund: AnnualFact!
+  """Mean July air temperature at Gällivare A."""
+  gallivare: AnnualFact!
+  """Mean July air temperature at Luleå-Kallax airport."""
+  lulea: AnnualFact!
+}
+
+type FoodServiceEntryFacts {
+  """Food register entries classified as restaurants."""
+  restaurants: AnnualFact!
+  """Food register entries classified as cafés."""
+  cafes: AnnualFact!
+  """Alcohol service entries limited to the public audience category."""
+  publicOnly: AnnualFact!
+}
+
+type EvictionActivityFacts {
+  """Applications submitted during the year in Stockholm municipality."""
+  applications: AnnualFact!
+  """Evictions carried out during the year in Stockholm municipality."""
+  completed: AnnualFact!
+  """People at risk in applications to vacate premises in Stockholm municipality."""
+  atRisk: AnnualFact!
+}
+
+type DecemberInjuryRecipientFacts {
+  """Recipients of yrkesskadelivränta across all ages in December."""
+  total: AnnualFact!
+  """Women receiving occupational injury annuities in December."""
+  women: AnnualFact!
+  """Men receiving occupational injury annuities in December."""
+  men: AnnualFact!
+}
+
+type CourseEntrantFacts {
+  """Students starting higher vocational courses in IT security."""
+  itSecurity: AnnualFact!
+  """Students starting higher vocational courses in marketing."""
+  marketing: AnnualFact!
+}
+
+type DrivingInstructorOutcomeFacts {
+  """Graduates of higher vocational driving instructor programmes."""
+  graduates: AnnualFact!
+  """Graduates in work one year after finishing their driving instructor programme."""
+  working: AnnualFact!
+  """Median income one year after graduation from driving instructor programmes."""
+  income: AnnualFact!
+}
+
+type SchoolSupportFacts {
+  """Share of female teachers rating pupil health staff access as very good."""
+  women: AnnualFact!
+  """Share of male teachers rating pupil health staff access as very good."""
+  men: AnnualFact!
+}
+
+type TrainingScheduleFacts {
+  """Published share for women taking staff training during working hours."""
+  women: AnnualFact!
+  """Published share for men taking staff training during working hours."""
+  men: AnnualFact!
+}
+
+type PayByQualificationFacts {
+  """Median monthly pay for employees with upper secondary education."""
+  upperSecondary: AnnualFact!
+  """Median monthly pay for employees with doctoral education."""
+  doctoral: AnnualFact!
+}
+
+type TaxCapacityFacts {
+  """Total tax base in kronor for Sweden."""
+  total: AnnualFact!
+  """Swedish tax capacity in kronor per resident."""
+  perResident: AnnualFact!
+}
+
+type RentRevisionFacts {
+  """Revised monthly rent per apartment across all owners and dwelling sizes."""
+  monthly: AnnualFact!
+  """Margin of error in kronor for the revised monthly rent."""
+  margin: AnnualFact!
+}
+
+type HouseholdPurchaseFacts {
+  """Spending on food in current prices, in millions of kronor."""
+  food: AnnualFact!
+  """Spending on cars in current prices, in millions of kronor."""
+  cars: AnnualFact!
+}
+
+type HousingInvestmentFacts {
+  """First-quarter investment in dwellings at current prices."""
+  current: AnnualFact!
+  """First-quarter investment in dwellings at 2013 prices."""
+  constant: AnnualFact!
+}
+
+type HistoricExpenditureFacts {
+  """Gross domestic product at 1991 prices in millions of kronor."""
+  total: AnnualFact!
+  """Gross domestic product per person in thousands of kronor at 1991 prices."""
+  perPerson: AnnualFact!
+}
+
+type StudentUnemploymentFacts {
+  """Unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  total: AnnualFact!
+  """Full-time students among unemployed people aged 15–74 in the fourth quarter, in thousands."""
+  students: AnnualFact!
+}
+
+type AvailableWorkerFacts {
+  """Women outside the labour force who wanted and could take work, in thousands."""
+  women: AnnualFact!
+  """Men outside the labour force who wanted and could take work, in thousands."""
+  men: AnnualFact!
+}
+
+type WeeklyAbsenceFacts {
+  """People absent due to illness throughout the reference week, in thousands."""
+  wholeWeek: AnnualFact!
+  """Hours lost to illness in the reference week, in thousands."""
+  hours: AnnualFact!
 }

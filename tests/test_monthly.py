@@ -201,6 +201,44 @@ class SunshineDuration(unittest.TestCase):
                 summary(self.leap_year().replace("00:00:00", slot, 1), "10")
 
 
+class MonthlyAirTemperature(unittest.TestCase):
+    def test_december_keeps_its_reporting_year_and_quality(self):
+        raw = """Stationsnamn;Stationsnummer
+Example;42
+
+Parameternamn;Beskrivning;Enhet
+Lufttemperatur;medel, 1 gång per månad;celsius
+
+Från Datum Tid (UTC);Till Datum Tid (UTC);Representativ månad;Lufttemperatur;Kvalitet
+2024-12-01 00:00:01;2025-01-01 00:00:00;2024-12;-2.3;Y
+2025-01-01 00:00:01;2025-02-01 00:00:00;2025-01;0;G
+2025-02-01 00:00:01;2025-03-01 00:00:00;2025-02;5;O"""
+        layout = dict(station="42", name="Example", parameter="22")
+        station = ("Station", "42", "Example")
+        self.assertEqual(
+            list(annual_weather.observations(raw.encode(), layout)),
+            [
+                ((station, ("Month", "12", "12")), "°C", 2024, -2.3, "Y"),
+                ((station, ("Month", "01", "01")), "°C", 2025, 0, "G"),
+            ],
+        )
+
+    def test_ambiguous_or_invalid_monthly_values_fail(self):
+        january = ["", "", "2025-01", "0", "G"]
+        for rows in [
+            [january, january],
+            [["", "", "2025-13", "1", "G"]],
+            [["", "", "2025-01", "NaN", "Y"]],
+            [["", "", "2025-01", "3", "?"]],
+        ]:
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                list(
+                    annual_weather.monthly_temperatures(
+                        rows, ("Station", "42", "Example")
+                    )
+                )
+
+
 class DailyMeanTemperature(unittest.TestCase):
     def days(self, count):
         header = RAIN.replace("Nederbördsmängd", "Lufttemperatur").replace(

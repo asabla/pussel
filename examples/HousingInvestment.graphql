@@ -1,0 +1,13 @@
+query HousingInvestment {
+  discover(topic: "economy", search: "investeringstyp kvartal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      housingInvestment(year: 2014) {
+        current { value unit source { publisher licence } }
+        constant { value unit }
+      }
+    }
+  }
+}
