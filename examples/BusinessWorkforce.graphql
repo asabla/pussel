@@ -1,0 +1,18 @@
+# Separate snapshots. The industry classifications and the two populations differ.
+query BusinessWorkforce {
+  discover(topic: "business", search: "företagsregister") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    employerSize: findSeries(selection: {
+      business: { enterprisesByWorkforce: { classification: "SNI 2007", industry: "All industries", employees: "0 employees" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    primary: findSeries(selection: {
+      business: { enterprisesByWorkforce: { classification: "SNI 2025", industry: "A Agriculture, forestry and fishing", employees: "0 employees" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

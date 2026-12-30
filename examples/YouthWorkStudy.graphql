@@ -1,0 +1,13 @@
+# The annual change in a share is expressed in percentage points.
+query YouthWorkStudy {
+  discover(topic: "work", search: "varken arbetar eller studerar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    change: findSeries(selection: {
+      work: { quarterlyWorkStudyStatus: { indicator: "Neither working nor studying share", statistic: "Annual change", sex: "All", age: "15–24", quarter: "Q4" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 """Approved Swedish annual series. Keep native units, category codes and flags."""
 
+import calendar
 import csv
 import hashlib
 import json
@@ -475,6 +476,10 @@ def describe_period(plan, source, cats, time_axis):
         source["method"] = (
             "Each series follows the same calendar half across years. Compare prices or holdings within a half."
         )
+    elif plan.get("period") == "daily":
+        source["method"] = (
+            "Compare the same calendar date across years. February 29 occurs only in leap years."
+        )
     elif plan.get("period") == "weekly":
         source["method"] = (
             "Compare the same ISO week across week-years. Week 53 occurs only in some years."
@@ -505,6 +510,8 @@ def time_dimension(key, plan, ids):
         "decemberToNovember",
     ):
         return "Period"
+    if provider == "FOHM" and plan.get("period") == "weekly":
+        return "År och vecka"
     if provider == "FOHM" and plan.get("period") in ("monthly", "quarterly"):
         expected = (
             {"År och kvartal"}
@@ -568,7 +575,7 @@ def time_columns(key, plan, axis, codes, categories):
             columns[match[2]].append((offset, int(match[1])))
         return columns
 
-    if period not in ("monthly", "quarterly", "halfYear", "weekly"):
+    if period not in ("monthly", "quarterly", "halfYear", "weekly", "daily"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
             len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
@@ -583,12 +590,13 @@ def calendar_columns(key, plan, axis, codes, categories):
     dimension, pattern = {
         "halfYear": ("Half", r"[0-9]{4}H[12]"),
         "quarterly": ("Quarter", r"[0-9]{4}[Kk][1-4]"),
+        "daily": ("CalendarDay", r"[0-9]{4}D(0[1-9]|1[0-2])[0-9]{2}"),
         "weekly": ("Week", r"[0-9]{4}V[0-9]{2}"),
         "monthly": ("Month", r"[0-9]{4}M(0[1-9]|1[0-2])"),
     }[period]
     health = (
         plan["provider"] == "FOHM"
-        and period in ("monthly", "quarterly")
+        and period in ("monthly", "quarterly", "weekly")
         and axis == time_dimension(key, plan, categories)
     )
     require(health or (plan["provider"] == "SCB" and axis == "Tid"), key)
@@ -599,13 +607,20 @@ def calendar_columns(key, plan, axis, codes, categories):
     )
     for offset, code in enumerate(codes):
         label = categories[axis]["label"][code]
-        if health:
+        if health and period == "weekly":
+            week = re.fullmatch(r"([0-9]{4})W([0-9]{2})", code)
+            valid = week and label == f"{week[1]} v {int(week[2])}"
+        elif health:
             valid = prescription_period(code, label, period == "quarterly")
         else:
             valid = re.fullmatch(pattern, code) and label == code
         require(valid, key + f" invalid {period} period")
         year = int(code[:4])
         require(1749 <= year <= 2100, key)
+        if period == "daily":
+            # Use month and day so March stays aligned across leap years.
+            last_day = calendar.monthrange(year, int(code[5:7]))[1]
+            require(1 <= int(code[7:]) <= last_day, key + " invalid calendar date")
         if period == "weekly":
             # The week containing 28 December is always the last ISO week.
             last_week = date(year, 12, 28).isocalendar().week
@@ -708,6 +723,7 @@ def jsonstat(key, plan, raw, source):
         dimension, prefix = {
             "halfYear": ("Half", "H"),
             "quarterly": ("Quarter", "Q"),
+            "daily": ("CalendarDay", "D"),
             "weekly": ("Week", "W"),
         }.get(plan.get("period"), ("Month", "M"))
         for slot, columns in periods.items():

@@ -1,0 +1,14 @@
+# People can recur across months. These are December counts.
+query BenefitLevels {
+  discover(topic: "incomeSupport", search: "handikappersättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      decemberDisabilityPayments(year: 2025) {
+        allowance { value unit source { publisher licence } }
+        additionalCosts { value unit }
+      }
+    }
+  }
+}

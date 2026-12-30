@@ -1,0 +1,13 @@
+query SatisfactionScores {
+  discover(topic: "health", search: "nöjd med livet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      satisfactionScores(year: 2025) {
+        life { value unit source { publisher licence } }
+        job { value unit }
+      }
+    }
+  }
+}

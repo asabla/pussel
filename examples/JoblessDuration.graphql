@@ -1,0 +1,13 @@
+query JoblessDuration {
+  discover(topic: "work", search: "arbetslöshetstid inrikes utrikes född") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      joblessWeeks(year: 2025) {
+        domestic { value unit source { publisher licence } }
+        foreign { value unit }
+      }
+    }
+  }
+}

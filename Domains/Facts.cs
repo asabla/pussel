@@ -794,6 +794,17 @@ public sealed partial class Discovery
         BindReceptionEmployment();
         BindNewResidentOutcomes();
         BindArtsCourseOutcomes();
+        BindDecemberDisabilityPayments();
+        BindGrossSicknessBySex();
+        BindWinterReports();
+        BindChristmasFoodSpending();
+        BindTwoYearInequality();
+        BindRecreationLand();
+        BindSatisfactionScores();
+        BindNationalPay();
+        BindParliamentaryTurnover();
+        BindContractedWeek();
+        BindJoblessWeeks();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5597,6 +5608,73 @@ public sealed partial class Discovery
     {
         Map("ArtsCourseOutcomeFacts.entrants", "artsEducation.artsProgrammeEntrants", "students");
         Map("ArtsCourseOutcomeFacts.completions", "artsEducation.artsProgrammeCompletions", "students");
+    }
+
+    private void BindDecemberDisabilityPayments()
+    {
+        Map("DecemberDisabilityPaymentsFacts.allowance", "incomeSupport.decemberDisabilityAllowanceRecipients", "persons");
+        Map("DecemberDisabilityPaymentsFacts.additionalCosts", "incomeSupport.decemberAdultCostRecipients", "persons");
+    }
+
+    private void BindGrossSicknessBySex()
+    {
+        Map("GrossSicknessBySexFacts.women", "incomeSupport.grossSicknessDaysWomen", "gross days per insured person");
+        Map("GrossSicknessBySexFacts.men", "incomeSupport.grossSicknessDaysMen", "gross days per insured person");
+    }
+
+    private void BindWinterReports()
+    {
+        Map("WinterReportFacts.influenza", "health.firstWeekInfluenza", "cases");
+        Map("WinterReportFacts.rsv", "health.firstWeekRsv", "cases");
+        Map("WinterReportFacts.covid", "health.firstWeekCovid", "cases");
+    }
+
+    private void BindChristmasFoodSpending()
+    {
+        Map("ChristmasFoodSpendingFacts.currentPrices", "householdEconomy.christmasFoodCurrent", "million SEK");
+        Map("ChristmasFoodSpendingFacts.constantPrices", "householdEconomy.christmasFoodConstant", "million SEK");
+    }
+
+    private void BindTwoYearInequality()
+    {
+        Map("TwoYearInequalityFacts.includingGains", "householdEconomy.twoYearGiniWithGains", "coefficient");
+        Map("TwoYearInequalityFacts.excludingGains", "householdEconomy.twoYearGiniWithoutGains", "coefficient");
+    }
+
+    private void BindRecreationLand()
+    {
+        Map("RecreationLandFacts.golf", "landUse.golfCourseHectares", "hectares");
+        Map("RecreationLandFacts.winterSports", "landUse.winterSportsHectares", "hectares");
+    }
+
+    private void BindSatisfactionScores()
+    {
+        Map("SatisfactionScoresFacts.life", "health.meanLifeSatisfaction", "mean score");
+        Map("SatisfactionScoresFacts.job", "health.meanJobSatisfaction", "mean score");
+    }
+
+    private void BindNationalPay()
+    {
+        Map("NationalPayFacts.women", "work.monthlyPayWomenAllEducation", "SEK/month");
+        Map("NationalPayFacts.men", "work.monthlyPayMenAllEducation", "SEK/month");
+    }
+
+    private void BindParliamentaryTurnover()
+    {
+        Map("ParliamentaryTurnoverFacts.resigned", "elections.parliamentaryResignations", "persons");
+        Map("ParliamentaryTurnoverFacts.completed", "elections.parliamentaryCompletions", "persons");
+    }
+
+    private void BindContractedWeek()
+    {
+        Map("ContractedWeekFacts.women", "work.agreedWeekWomen", "hours/week");
+        Map("ContractedWeekFacts.men", "work.agreedWeekMen", "hours/week");
+    }
+
+    private void BindJoblessWeeks()
+    {
+        Map("JoblessWeeksFacts.domestic", "work.joblessWeeksDomestic", "weeks");
+        Map("JoblessWeeksFacts.foreign", "work.joblessWeeksForeign", "weeks");
     }
 
     private void BindEcosystems()

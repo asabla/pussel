@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much did households spend on Christmas Eve? | [Choose a calendar date](#compare-spending-on-the-same-date) |
+| How many RSV cases were reported in infants? | [Select an age group and ISO week](#compare-weekly-respiratory-reports) |
+| How do capital gains affect measured inequality? | [Compare two income definitions](#compare-income-definitions) |
+| How do pay and agreed hours vary by sex? | [Check two publishers](#compare-pay-and-hours) |
 | How often did the daily mean fall below freezing? | [Compare stations](#compare-cold-days-across-stations) |
 | What share of goods exports went to Norway? | [Compare a partner with all destinations](#calculate-an-export-destinations-share) |
 | How much development occurred near water? | [Distinguish buildings and shoreline length](#compare-shoreline-development) |
@@ -146,6 +150,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare spending on the same date
+
+Run [DailyFood](../../examples/DailyFood.graphql). Change the year in `christmasFoodSpending` from 2025 to 2024. For food and non-alcoholic drinks on Christmas Eve, the indicator rose from **531 million to 601 million SEK** in 2025 prices. Use `constantPrices` for both years. At current prices the 2024 figure was 514 million SEK.
+
+To choose another date, edit `calendarDate` in the same example. February 29 has 931 million SEK in 2024 at 2025 prices. In 2025 that date does not exist, so the result has status `NO_OBSERVATION`. Leave the gap in your chart. Weekdays and moving holidays can change what a single date represents.
+
+## Compare weekly respiratory reports
+
+Run [RespiratoryWeeks](../../examples/RespiratoryWeeks.graphql) and compare `infants` with `winterReports.rsv`. In the first ISO week of 2025, **39 of 160 reported RSV cases** were in children under one year old. The infant series is part of the total. For a different week, select the same week under both `weeklyRsvReports` and `weeklyRsvByAge`. The `extraWeek` selection demonstrates week 53 in 2020.
+
+RSV reporting is voluntary. A lower case count can reflect differences in testing or reporting. These figures cannot tell you the proportion of all infants infected.
+
+## Compare income definitions
+
+Run [IncomeWindows](../../examples/IncomeWindows.graphql) with 2024 as the ending year. For 2023–2024 the Gini coefficient was **0.301 including capital gains and 0.280 excluding them**. Keep the same income definition when comparing periods. To avoid a shared year, compare 2024 with 2022.
+
+## Compare pay and hours
+
+Run [PayAndHours](../../examples/PayAndHours.graphql) and inspect the publisher and unit for each result. In 2025, Medlingsinstitutet reported average monthly pay of 40,600 SEK for women and 45,100 SEK for men. SCB reported 36.2 and 38.2 agreed hours per week respectively for employed people aged 15–74. The surveys cover different populations, so dividing these figures would give an unreliable hourly rate.
 
 ## Compare cold days across stations
 

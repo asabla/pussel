@@ -17,6 +17,24 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Calendar dates, reporting weeks and income windows
+
+Each path under `sweden` returns a measure. Query its `classifications` to see available labels. Use those labels in the corresponding `sweden.findSeries` selection. The year in `fact(year: …)` has the meaning below.
+
+| Measure | Selection fields | Time basis |
+| --- | --- | --- |
+| `householdEconomy.dailySpendingByPurpose` | `purpose`, `prices`, `calendarDate` | Same month and day across years, for example `"February 29"` |
+| `householdEconomy.dailySpendingByDurability` | `category`, `prices`, `calendarDate` | Calendar date in current or 2025 prices |
+| `householdEconomy.twoYearIncomeBands` | `income`, `band`, `statistic` | Second year of two consecutive years |
+| `health.weeklyRsvByAge` | `grouping`, `statistic`, `age`, `week` | ISO week-year, with weeks labelled `"W01"` through `"W53"` |
+| `health.weeklyRespiratoryOutcomesBySex` | `infection`, `outcome`, `sex`, `week` | ISO week-year for influenza or COVID-19 |
+| `incomeSupport.disabilityRecipientsByLevel` | `benefit`, `month`, `sex`, `level`, `statistic` | [Monthly recipient counts](../../examples/BenefitLevels.graphql) |
+| `work.quarterlyWorkStudyStatus` | `indicator`, `statistic`, `sex`, `age`, `quarter` | [Quarterly estimate or year-on-year change](../../examples/YouthWorkStudy.graphql) |
+| `business.enterprisesByWorkforce` | `classification`, `industry`, `employees` | [Business register year](../../examples/BusinessWorkforce.graphql) |
+| `elections.parliamentaryTermsByParty` | `sex`, `party`, `outcome`, `statistic` | [Year the term ended](../../examples/ParliamentaryTerms.graphql) |
+
+See also [gross sickness days](../../examples/SicknessBySex.graphql), [satisfaction scores](../../examples/SatisfactionScores.graphql), [unemployment duration](../../examples/JoblessDuration.graphql) and [land used for recreation](../../examples/LeisureLand.graphql).
+
 ## Station years, trade partners and cohorts
 
 Use these paths under `sweden` to inspect definitions. Under `sweden.findSeries(selection: …)`, the same paths take the listed filters. Omit a filter to browse matching series.
@@ -610,7 +628,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,496 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,594 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

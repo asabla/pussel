@@ -1,0 +1,13 @@
+query SicknessBySex {
+  discover(topic: "incomeSupport", search: "sjuktalet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      grossSicknessBySex(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

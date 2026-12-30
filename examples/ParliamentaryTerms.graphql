@@ -1,0 +1,14 @@
+# Choose the year the parliamentary term ended.
+query ParliamentaryTerms {
+  discover(topic: "elections", search: "riksdagsval avhopp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      parliamentaryTurnover(year: 2022) {
+        resigned { value unit source { publisher licence } }
+        completed { value unit }
+      }
+    }
+  }
+}

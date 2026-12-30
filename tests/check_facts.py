@@ -20,6 +20,17 @@ def run(query):
 
 
 cases = {
+    "incomeSupport.decemberDisabilityPayments": "allowance additionalCosts",
+    "incomeSupport.grossSicknessBySex": "women men",
+    "health.winterReports": "influenza rsv covid",
+    "householdEconomy.christmasFoodSpending": "currentPrices constantPrices",
+    "householdEconomy.twoYearInequality": "includingGains excludingGains",
+    "landUse.recreationLand": "golf winterSports",
+    "health.satisfactionScores": "life job",
+    "work.nationalPay": "women men",
+    "elections.parliamentaryTurnover": "resigned completed",
+    "work.contractedWeek": "women men",
+    "work.joblessWeeks": "domestic foreign",
     "weather.dailyMeanThresholds": "kiruna gothenburg lund",
     "incomeSupport.decemberAwardRates": "women men",
     "familySupport.decemberParentalBenefit": "recipients days",

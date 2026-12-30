@@ -82324,5 +82324,1380 @@
         "ContentsCode"
       ]
     }
+  },
+  "disabilityRecipientsByLevel": {
+    "dimensions": [
+      "Benefit",
+      "Month",
+      "Sex",
+      "Level",
+      "Statistic"
+    ],
+    "sources": {
+      "FK-disability-allowance": [
+        "=Disability allowance",
+        "manad",
+        "kon_kod",
+        "niva",
+        "Measure"
+      ],
+      "FK-adult-costs": [
+        "=Adult additional costs",
+        "manad",
+        "kon_kod",
+        "niva",
+        "Measure"
+      ]
+    }
+  },
+  "grossSicknessDays": {
+    "dimensions": [
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "FK-sickness-days": [
+        "kon_kod",
+        "Measure"
+      ]
+    }
+  },
+  "compensatedIllHealth": {
+    "dimensions": [
+      "Age",
+      "Sex"
+    ],
+    "sources": {
+      "FOHM-Ohalsa": [
+        "Ålder",
+        "Kön"
+      ]
+    }
+  },
+  "weeklyRespiratoryOutcomesBySex": {
+    "dimensions": [
+      "Infection",
+      "Outcome",
+      "Sex",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ycov19ivavkon": [
+        "=COVID-19",
+        "Mått",
+        "Kön",
+        "Week"
+      ],
+      "FOHM-iinflivavKon": [
+        "=Influenza",
+        "Mått",
+        "Kön",
+        "Week"
+      ]
+    }
+  },
+  "weeklyRespiratoryOutcomesByAge": {
+    "dimensions": [
+      "Infection",
+      "Outcome",
+      "Age",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ycov19ivavald": [
+        "=COVID-19",
+        "Mått",
+        "Åldersgrupp",
+        "Week"
+      ],
+      "FOHM-hinflivavAld": [
+        "=Influenza",
+        "Mått",
+        "Åldersgrupp",
+        "Week"
+      ]
+    }
+  },
+  "weeklyCovidInCare": {
+    "dimensions": [
+      "Statistic",
+      "Care setting",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-icov19sabotid": [
+        "Mått",
+        "Kategori",
+        "Week"
+      ]
+    }
+  },
+  "weeklyCovidBySex": {
+    "dimensions": [
+      "Statistic",
+      "Sex",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ccov19kontid": [
+        "Mått",
+        "Kön",
+        "Week"
+      ]
+    }
+  },
+  "weeklyCovidByAge": {
+    "dimensions": [
+      "Age",
+      "Statistic",
+      "Sex",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-gcov19aldtid": [
+        "Ålder",
+        "Mått",
+        "Kön",
+        "Week"
+      ]
+    }
+  },
+  "weeklyCovidOutcomes": {
+    "dimensions": [
+      "Outcome",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ecov19ivavtid": [
+        "Mått",
+        "Week"
+      ]
+    }
+  },
+  "weeklyInfantRsv": {
+    "dimensions": [
+      "Statistic",
+      "Age",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-frsvAld1": [
+        "Mått",
+        "Ålder",
+        "Week"
+      ]
+    }
+  },
+  "weeklyRsvByAge": {
+    "dimensions": [
+      "Grouping",
+      "Statistic",
+      "Age",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ersvAld5": [
+        "=Under five",
+        "Mått",
+        "Ålder",
+        "Week"
+      ],
+      "FOHM-grsvAld65": [
+        "=65 and over",
+        "Mått",
+        "Ålder",
+        "Week"
+      ],
+      "FOHM-drsvAld": [
+        "=Broad ages",
+        "Mått",
+        "Åldersgrupp",
+        "Week"
+      ]
+    }
+  },
+  "weeklyRsvReports": {
+    "dimensions": [
+      "Statistic",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-arsvReg": [
+        "Mått",
+        "Week"
+      ]
+    }
+  },
+  "weeklyRsvBySex": {
+    "dimensions": [
+      "Statistic",
+      "Age",
+      "Sex",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-crsvKon": [
+        "Mått",
+        "Åldersgrupp",
+        "Kön",
+        "Week"
+      ]
+    }
+  },
+  "weeklyFluOutcomes": {
+    "dimensions": [
+      "Type",
+      "Outcome",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-finflivavRiktid": [
+        "Typ av influensa",
+        "Mått",
+        "Week"
+      ]
+    }
+  },
+  "weeklyFluReports": {
+    "dimensions": [
+      "Type",
+      "Statistic",
+      "Sex",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-binflRegtid": [
+        "Typ av influensa",
+        "Mått",
+        "Kön",
+        "Week"
+      ]
+    }
+  },
+  "weeklyFluBySubtype": {
+    "dimensions": [
+      "Subtype",
+      "Outcome",
+      "Week"
+    ],
+    "sources": {
+      "FOHM-ainflivavLtyp": [
+        "Sub- eller linjetyp",
+        "Mått",
+        "Week"
+      ]
+    }
+  },
+  "mrsaByAge": {
+    "dimensions": [
+      "Statistic",
+      "Age"
+    ],
+    "sources": {
+      "FOHM-MRSAalder": [
+        "Infekterade personer",
+        "Ålder"
+      ]
+    }
+  },
+  "giardiasisByPresentation": {
+    "dimensions": [
+      "Place of infection",
+      "Presentation",
+      "Age",
+      "Statistic",
+      "Sex"
+    ],
+    "sources": {
+      "FOHM-GiardiasmilaTyp": [
+        "Smittland",
+        "Typ av infektion",
+        "Ålder",
+        "Mått",
+        "Kön"
+      ]
+    }
+  },
+  "weeklyIntestinalInfections": {
+    "dimensions": [
+      "Infection",
+      "Place of infection",
+      "Week",
+      "Statistic",
+      "Sex"
+    ],
+    "sources": {
+      "FOHM-CampsmilV": [
+        "=Campylobacter",
+        "Smittland",
+        "Vecka",
+        "Mått",
+        "Kön"
+      ],
+      "FOHM-CryptosmilV": [
+        "=Cryptosporidiosis",
+        "Smittland",
+        "Vecka",
+        "Mått",
+        "Kön"
+      ],
+      "FOHM-EHECsmilV": [
+        "=EHEC",
+        "Smittland",
+        "Vecka",
+        "Mått",
+        "Kön"
+      ],
+      "FOHM-GiardiasmilV": [
+        "=Giardiasis",
+        "Smittland",
+        "Vecka",
+        "Mått",
+        "Kön"
+      ]
+    }
+  },
+  "weeklyTularemia": {
+    "dimensions": [
+      "Week",
+      "Statistic",
+      "Sex"
+    ],
+    "sources": {
+      "FOHM-HarpV": [
+        "Vecka",
+        "Mått",
+        "Kön"
+      ]
+    }
+  },
+  "dailySpendingByPurpose": {
+    "dimensions": [
+      "Purpose",
+      "Prices",
+      "Calendar date"
+    ],
+    "sources": {
+      "TAB6931": [
+        "AndamalCOICOP",
+        "ContentsCode",
+        "CalendarDay"
+      ]
+    }
+  },
+  "dailySpendingByDurability": {
+    "dimensions": [
+      "Category",
+      "Prices",
+      "Calendar date"
+    ],
+    "sources": {
+      "TAB6933": [
+        "Varaktighet",
+        "ContentsCode",
+        "CalendarDay"
+      ]
+    }
+  },
+  "twoYearIncomeDistribution": {
+    "dimensions": [
+      "Income",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5652": [
+        "InkomstTyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "twoYearIncomeBands": {
+    "dimensions": [
+      "Income",
+      "Band",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5653": [
+        "InkomstTyp",
+        "Spridning",
+        "ContentsCode"
+      ]
+    }
+  },
+  "relativeIncomeBandsByActivity": {
+    "dimensions": [
+      "Activity",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB359": [
+        "Sysselsattning",
+        "ContentsCode"
+      ]
+    }
+  },
+  "incomeExtremesByActivity": {
+    "dimensions": [
+      "Activity",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB368": [
+        "Sysselsattning",
+        "ContentsCode"
+      ]
+    }
+  },
+  "relativeIncomeBandsByHousehold": {
+    "dimensions": [
+      "Age",
+      "Household",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB360": [
+        "Alder",
+        "Hushallstyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "incomeExtremesByHousehold": {
+    "dimensions": [
+      "Age",
+      "Household",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB362": [
+        "Alder",
+        "Hushallstyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "enterprisesByWorkforce": {
+    "dimensions": [
+      "Classification",
+      "Industry",
+      "Employees"
+    ],
+    "sources": {
+      "TAB5166": [
+        "=SNI 2007",
+        "SNI2007",
+        "Storleksklass"
+      ],
+      "TAB7071": [
+        "=SNI 2025",
+        "SNI2025",
+        "Storleksklass"
+      ]
+    }
+  },
+  "maritimeGoodsTrade": {
+    "dimensions": [
+      "Industry",
+      "Partner",
+      "Flow"
+    ],
+    "sources": {
+      "TAB4771": [
+        "Naringsgrupp",
+        "Handelspartner",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryGroupAccounts": {
+    "dimensions": [
+      "Grouping",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4968": [
+        "Aggregat",
+        "ContentsCode"
+      ]
+    }
+  },
+  "softwareDevelopmentWork": {
+    "dimensions": [
+      "Purpose",
+      "Group",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5465": [
+        "TypUtveckling",
+        "Redovisningsgrupp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "researchCostsByPurpose": {
+    "dimensions": [
+      "Organisation",
+      "Purpose",
+      "Activity"
+    ],
+    "sources": {
+      "TAB1335": [
+        "LoKEnheter",
+        "Andamal",
+        "ContentsCode"
+      ]
+    }
+  },
+  "researchCostsByFunder": {
+    "dimensions": [
+      "Organisation",
+      "Funder",
+      "Activity"
+    ],
+    "sources": {
+      "TAB1339": [
+        "LoKEnheter",
+        "Finansiering",
+        "ContentsCode"
+      ]
+    }
+  },
+  "developedLandUse": {
+    "dimensions": [
+      "Purpose",
+      "Use"
+    ],
+    "sources": {
+      "TAB5172": [
+        "=Extraction",
+        "Markanvandningsklass"
+      ],
+      "TAB5173": [
+        "=Allotment gardens",
+        "=All"
+      ],
+      "TAB5825": [
+        "=Housing",
+        "Markanvandning"
+      ],
+      "TAB5933": [
+        "=Recreation",
+        "Markanvandning"
+      ]
+    }
+  },
+  "sludgeBySubstance": {
+    "dimensions": [
+      "Plant size",
+      "Substance",
+      "Compliance"
+    ],
+    "sources": {
+      "TAB4427": [
+        "Storleksklass",
+        "Substans",
+        "Gransvarde"
+      ]
+    }
+  },
+  "sludgeCompliance": {
+    "dimensions": [
+      "Plant size",
+      "Compliance"
+    ],
+    "sources": {
+      "TAB4431": [
+        "Storleksklass",
+        "Gransvarde"
+      ]
+    }
+  },
+  "crowdingByTenure": {
+    "dimensions": [
+      "Household",
+      "Tenure",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB737": [
+        "Hushallstyp",
+        "Upplatelseform",
+        "ContentsCode"
+      ]
+    }
+  },
+  "qualityOfLifeIndicators": {
+    "dimensions": [
+      "Indicator",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1844": [
+        "NyckeltalSCB",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryPayLevels": {
+    "dimensions": [
+      "Industry",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4274": [
+        "SNI2007",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "payByEducationGroup": {
+    "dimensions": [
+      "Education",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5840": [
+        "Utbildningsgrupp",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "parliamentaryTermsByParty": {
+    "dimensions": [
+      "Sex",
+      "Party",
+      "Outcome",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2779": [
+        "Kon",
+        "Parti",
+        "Bestand",
+        "ContentsCode"
+      ]
+    }
+  },
+  "parliamentaryTermsByBirthplace": {
+    "dimensions": [
+      "Sex",
+      "Birthplace",
+      "Outcome",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2780": [
+        "Kon",
+        "InrikesUtrikes",
+        "Bestand",
+        "ContentsCode"
+      ]
+    }
+  },
+  "nonformalCourseSubjects": {
+    "dimensions": [
+      "Subject",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5343": [
+        "Kursinriktning",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "nonformalCourseReasons": {
+    "dimensions": [
+      "Reason",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5344": [
+        "AnlDeltKurs",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "studyParticipationByAttainment": {
+    "dimensions": [
+      "Participation",
+      "Sex",
+      "Education",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4076": [
+        "UtbForm",
+        "Kon",
+        "UtbNivaSUN2000",
+        "ContentsCode"
+      ]
+    }
+  },
+  "employerFundedTraining": {
+    "dimensions": [
+      "Participation",
+      "Sex",
+      "Sector",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3357": [
+        "PersUtb",
+        "Kon",
+        "ArbetsmSektor",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffCourseSubjects": {
+    "dimensions": [
+      "Subject",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3294": [
+        "Kursamne",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffTrainingByUnion": {
+    "dimensions": [
+      "Sex",
+      "Sector",
+      "Affiliation",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3298": [
+        "Kon",
+        "ArbetsmSektor",
+        "FackligOrg",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffTrainingBySize": {
+    "dimensions": [
+      "Sex",
+      "Employees",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3300": [
+        "Kon",
+        "StorlekForetag",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffTrainingByTenure": {
+    "dimensions": [
+      "Sex",
+      "Sector",
+      "Tenure",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3304": [
+        "Kon",
+        "ArbetsmSektor",
+        "AnstTid",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffTrainingByRoleDuration": {
+    "dimensions": [
+      "Sex",
+      "Sector",
+      "Duration",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3306": [
+        "Kon",
+        "ArbetsmSektor",
+        "NuvUppgift",
+        "ContentsCode"
+      ]
+    }
+  },
+  "quarterlyAbsenceByDuration": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Employment",
+      "Duration",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB170": [
+        "Kon",
+        "Alder",
+        "Yrkesstallning",
+        "Franvorandel",
+        "Quarter"
+      ]
+    }
+  },
+  "quarterlyAbsentHoursShare": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB171": [
+        "Kon",
+        "Alder",
+        "Quarter"
+      ]
+    }
+  },
+  "quarterlyActualHoursByContract": {
+    "dimensions": [
+      "Employment",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2938": [
+        "Anknytningsgrad",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "quarterlyAgreedHoursByAge": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2973": [
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "quarterlyAgreedHoursByIndustry": {
+    "dimensions": [
+      "Industry",
+      "Sex",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2982": [
+        "SNI2007",
+        "Kon",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "monthlyAbsenceByDuration": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Employment",
+      "Duration",
+      "Month"
+    ],
+    "sources": {
+      "TAB198": [
+        "Kon",
+        "Alder",
+        "Yrkesstallning",
+        "Franvorandel",
+        "Month"
+      ]
+    }
+  },
+  "monthlyAbsentHoursShare": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Month"
+    ],
+    "sources": {
+      "TAB199": [
+        "Kon",
+        "Alder",
+        "Month"
+      ]
+    }
+  },
+  "monthlyActualHoursByContract": {
+    "dimensions": [
+      "Employment",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB2939": [
+        "Anknytningsgrad",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "monthlyAgreedHoursByAge": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB2976": [
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "monthlyAgreedHoursByIndustry": {
+    "dimensions": [
+      "Industry",
+      "Sex",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB2983": [
+        "SNI2007",
+        "Kon",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "agreedHoursBySex": {
+    "dimensions": [
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2974": [
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "quarterlyAgreedHoursBySex": {
+    "dimensions": [
+      "Sex",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2975": [
+        "Kon",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "olderHoursByEmployment": {
+    "dimensions": [
+      "Employment",
+      "Statistic",
+      "Sex",
+      "Age"
+    ],
+    "sources": {
+      "TAB6769": [
+        "MedArbTidAnknGrad",
+        "TypData",
+        "Kon",
+        "Alder"
+      ]
+    }
+  },
+  "employeesByContractAndSector": {
+    "dimensions": [
+      "Coverage",
+      "Employment",
+      "Sector",
+      "Statistic",
+      "Sex",
+      "Age"
+    ],
+    "sources": {
+      "TAB6525": [
+        "=15–74",
+        "Anknytningsgrad",
+        "Sektor",
+        "TypData",
+        "Kon",
+        "Alder"
+      ],
+      "TAB6765": [
+        "=65–89",
+        "Anknytningsgrad",
+        "Sektor",
+        "TypData",
+        "Kon",
+        "Alder"
+      ]
+    }
+  },
+  "quarterlyWorkStudyStatus": {
+    "dimensions": [
+      "Indicator",
+      "Statistic",
+      "Sex",
+      "Age",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB6550": [
+        "Arbetarstuderar",
+        "TypData",
+        "Kon",
+        "Alder",
+        "Quarter"
+      ]
+    }
+  },
+  "quarterlyJoblessWeeks": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2905": [
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "joblessWeeksByBirthplace": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2911": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode"
+      ]
+    }
+  },
+  "agreedHoursByBirthplace": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2970": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryJobsByBirthplace": {
+    "dimensions": [
+      "Sex",
+      "Industry",
+      "Birthplace",
+      "Basis"
+    ],
+    "sources": {
+      "TAB3157": [
+        "Kon",
+        "SNI2007",
+        "Fodelseregion",
+        "ContentsCode"
+      ]
+    }
+  },
+  "sectorJobsByBirthplace": {
+    "dimensions": [
+      "Sector",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Basis"
+    ],
+    "sources": {
+      "TAB3176": [
+        "ArbetsSektor",
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode"
+      ]
+    }
+  },
+  "jobStatusByBirthplace": {
+    "dimensions": [
+      "Employment",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Basis"
+    ],
+    "sources": {
+      "TAB3166": [
+        "Yrkesstallning",
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode"
+      ]
+    }
+  },
+  "joblessWeeksByBirthplaceQuarterly": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2912": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "agreedHoursByBirthplaceQuarterly": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB2971": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "industryJobsByBirthplaceQuarterly": {
+    "dimensions": [
+      "Sex",
+      "Industry",
+      "Birthplace",
+      "Basis",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB3156": [
+        "Kon",
+        "SNI2007",
+        "Fodelseregion",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "sectorJobsByBirthplaceQuarterly": {
+    "dimensions": [
+      "Sector",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Basis",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB3172": [
+        "ArbetsSektor",
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "jobStatusByBirthplaceQuarterly": {
+    "dimensions": [
+      "Employment",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Basis",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB3165": [
+        "Yrkesstallning",
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "joblessWeeksByBirthplaceMonthly": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB2913": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "agreedHoursByBirthplaceMonthly": {
+    "dimensions": [
+      "Birthplace",
+      "Sex",
+      "Age",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB2972": [
+        "InrikesUtrikes",
+        "Kon",
+        "Alder",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "industryJobsByBirthplaceMonthly": {
+    "dimensions": [
+      "Sex",
+      "Industry",
+      "Birthplace",
+      "Basis",
+      "Month"
+    ],
+    "sources": {
+      "TAB3087": [
+        "Kon",
+        "SNI2007",
+        "Fodelseregion",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "jobStatusByBirthplaceMonthly": {
+    "dimensions": [
+      "Employment",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Basis",
+      "Month"
+    ],
+    "sources": {
+      "TAB3163": [
+        "Yrkesstallning",
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "labourStatusByBirthplace": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2921": [
+        "Kon",
+        "Alder",
+        "Fodelseregion",
+        "ContentsCode"
+      ]
+    }
+  },
+  "businessVacancySurvey": {
+    "dimensions": [
+      "Employees",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB4298": [
+        "Antanstallda",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "openingsPerPosition": {
+    "dimensions": [
+      "Opening",
+      "Employees",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB5163": [
+        "LedJobbTyp",
+        "Antanstallda",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
   }
 }

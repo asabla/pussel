@@ -1936,7 +1936,8 @@ def calendar_year(axis, labels, code, provider, period=None):
         return int(start) + 1
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
-        assert int(end) - int(start) in ((1, 3, 4) if provider == "FOHM" else (0, 1, 2))
+        spans = (1, 3, 4) if provider == "FOHM" else (0, 1, 2)
+        assert int(end) - int(start) in ((4,) if period == "fiveYear" else spans)
         return int(end)
     if provider in ("Courts", "SLU"):
         return int(labels[code])
@@ -1949,6 +1950,26 @@ def published_periods(key, time_labels):
         assert "2021 HALVÅR 2" not in periods
         periods["2021 HALVÅR 2"] = periods.pop("2021 HÁLVÅR 2")
     return periods
+
+
+def source_period(time, period, year, coords, periods, years):
+    """Reconstruct the original column independently of the importer's offsets."""
+    if period == "halfYear":
+        separator = "H" if time == "Tid" else " HALVÅR "
+        return periods[f"{year}{separator}{coords['Half']}"]
+    if time == "År och kvartal":
+        return periods[f"{year} KVARTAL {coords['Quarter']}"]
+    if period == "quarterly":
+        return periods[f"{year}K{coords['Quarter']}"]
+    if period == "daily":
+        return f"{year}D{coords['CalendarDay']}"
+    if time == "År och vecka":
+        return periods[f"{year} V {int(coords['Week'])}"]
+    if period == "weekly":
+        return f"{year}V{coords['Week']}"
+    if period == "monthly":
+        return f"{year}M{coords['Month']}"
+    return years[year]
 
 
 def check_table(source, raw, series, plan, migration):
@@ -1968,6 +1989,7 @@ def check_table(source, raw, series, plan, migration):
             "Studieår",
             "Läsår",
             "Skuldberäkningsdatum",
+            "År och vecka",
             "År och kvartal",
             "År och månad",
             "Månad",
@@ -1981,7 +2003,13 @@ def check_table(source, raw, series, plan, migration):
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
-    subannual = plan.get("period") in ("monthly", "quarterly", "halfYear", "weekly")
+    subannual = plan.get("period") in (
+        "monthly",
+        "quarterly",
+        "halfYear",
+        "weekly",
+        "daily",
+    )
     periods = published_periods(key, time_labels)
     years = (
         {}
@@ -2001,19 +2029,9 @@ def check_table(source, raw, series, plan, migration):
         for p in item["points"]:
             if "publication" in p:
                 continue
-            if plan.get("period") == "halfYear":
-                separator = "H" if time == "Tid" else " HALVÅR "
-                coords[time] = periods[f"{p['year']}{separator}{coords['Half']}"]
-            elif time == "År och kvartal":
-                coords[time] = periods[f"{p['year']} KVARTAL {coords['Quarter']}"]
-            elif plan.get("period") == "quarterly":
-                coords[time] = periods[f"{p['year']}K{coords['Quarter']}"]
-            elif plan.get("period") == "weekly":
-                coords[time] = f"{p['year']}V{coords['Week']}"
-            elif plan.get("period") == "monthly":
-                coords[time] = f"{p['year']}M{coords['Month']}"
-            else:
-                coords[time] = years[p["year"]]
+            coords[time] = source_period(
+                time, plan.get("period"), p["year"], coords, periods, years
+            )
             location = tuple(coords[d] for d in dims)
             assert location not in actual
             actual[location] = p["value"], p["flag"]

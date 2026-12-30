@@ -1,0 +1,20 @@
+# Pay and hours come from separate populations. Do not divide them to estimate hourly pay.
+query PayAndHours {
+  discover(topic: "work", search: "lön utbildningsgrupp lönegap") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      nationalPay(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    hours: work {
+      contractedWeek(year: 2025) {
+        women { value unit source { publisher } }
+        men { value unit }
+      }
+    }
+  }
+}

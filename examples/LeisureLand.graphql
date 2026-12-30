@@ -1,0 +1,13 @@
+query LeisureLand {
+  discover(topic: "landUse", search: "koloniområden") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      recreationLand(year: 2020) {
+        golf { value unit source { publisher licence } }
+        winterSports { value unit }
+      }
+    }
+  }
+}

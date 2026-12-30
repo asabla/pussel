@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,390 | 1,776,116 | 12,583,769 |
+| SCB PxWeb v2 | 2,460 | 1,854,555 | 13,154,002 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
@@ -17,14 +17,14 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 66 | 11,451 | 181,134 |
+| Försäkringskassan, social insurance | 69 | 11,814 | 186,068 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 8 | 556 | 4,829 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,574 | 478,935 | 2,148,410 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,599 | 501,391 | 2,320,269 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 109 | 270 | 12,705 |
@@ -101,9 +101,27 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,659** | **2,504,373** | **17,461,462** |
+| **Total** | **9,757** | **2,605,631** | **18,208,488** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,659 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,496 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,757 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,594 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Household spending, health, work and business
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Medlingsinstitutet and Naturvårdsverket | 70 | 78,439 | 570,233 | 1987–2026 | CC0 1.0 |
+| Folkhälsomyndigheten, including Försäkringskassan figures | 25 | 22,456 | 171,859 | 2000–2025 | CC0 1.0 |
+| Försäkringskassan, sickness and disability | 3 | 363 | 4,934 | 1955–2025 | CC BY 4.0 |
+| **Total** | **98** | **101,258** | **747,026** | | |
+
+These 98 portal datasets add 85 measures across 13 subjects. The year ranges cover each feed as a whole. Individual series can start later, end earlier or contain gaps.
+
+- **Households** can be compared on the same calendar date through 2025. The income distribution tables cover consecutive two-year windows from 2011–2012 through 2023–2024. The year is the second year of the window.
+- **Health** covers weekly notifications, age groups, intensive care and deaths. Reporting for RSV is voluntary. Changes in testing and reporting affect comparisons over time. Missing reports have no numeric value.
+- **Businesses** use sections and divisions of SNI 2007 for 2008–2025 and SNI 2025 for 2026. Industry totals can include divisions listed separately.
+- **Social insurance** includes annual sickness days. Monthly disability benefit series cover all ages by sex and payment level.
+- **Work** includes both survey estimates and register counts. Survey margins, changes and levels are separate choices. The two job vacancy surveys differ in scope and units.
+- **Water** includes sewage sludge quality. The values are shares of dry matter. The limits refer to concentrations in milligrams per kilogram of dry matter.
 
 ## Weather, trade, housing and social insurance
 

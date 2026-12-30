@@ -147,6 +147,37 @@ class ReportingBoundaries(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 self.weeks(code)
 
+    def calendar_days(self, *codes):
+        plan = dict(provider="SCB", period="daily")
+        categories = {"Tid": {"label": {code: code for code in codes}}}
+        return annual.time_columns("spending", plan, "Tid", codes, categories)
+
+    def test_leap_day_does_not_shift_march(self):
+        columns = self.calendar_days("2023D0301", "2024D0229", "2024D0301")
+        self.assertEqual(columns["0301"], [(0, 2023), (2, 2024)])
+        self.assertEqual(columns["0229"], [(1, 2024)])
+
+    def test_rejects_nonexistent_calendar_dates(self):
+        for code in ("2023D0229", "2024D0431", "2024D1301", "2024D0100"):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                self.calendar_days(code)
+
+    def surveillance_weeks(self, labels):
+        plan = dict(provider="FOHM", period="weekly")
+        axis = "År och vecka"
+        categories = {axis: {"label": labels}}
+        return annual.time_columns("cases", plan, axis, list(labels), categories)
+
+    def test_surveillance_weeks_keep_source_offsets(self):
+        periods = {"2020W53": "2020 v 53", "2021W01": "2021 v 1"}
+        columns = self.surveillance_weeks(periods)
+        self.assertEqual(columns, {"53": [(0, 2020)], "01": [(1, 2021)]})
+
+    def test_surveillance_requires_matching_iso_weeks(self):
+        for code in ("2021W53", "2020W52", "2020V53"):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                self.surveillance_weeks({code: "2021 v 53"})
+
     def test_dental_year_ends_in_november(self):
         period = "decemberToNovember"
         self.assertEqual(

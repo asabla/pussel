@@ -1,0 +1,25 @@
+# ISO week 1 can start in December. Coverage and testing differ by infection.
+query RespiratoryWeeks {
+  discover(topic: "health", search: "rs-virus fall vecka") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      winterReports(year: 2025) {
+        influenza { value unit source { publisher licence } }
+        rsv { value unit }
+        covid { value unit }
+      }
+    }
+    infants: findSeries(selection: {
+      health: { weeklyRsvByAge: { grouping: "Under five", statistic: "Cases", age: "0", week: "W01" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    extraWeek: findSeries(selection: {
+      health: { weeklyRsvReports: { statistic: "Cases", week: "W53" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

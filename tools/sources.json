@@ -305269,5 +305269,3509 @@
       "000003ZW": "students",
       "000003ZX": "percent"
     }
+  },
+  "FK-disability-allowance": {
+    "topic": "Disability support",
+    "provider": "FK",
+    "publisher": "Försäkringskassan",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/he-mottagare-belopp/meta.json",
+    "title": "Antal personer som har fått handikappersättning",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/he-mottagare-belopp/HEAntalMottagareBeloppManadAld.json",
+    "method": "National monthly observations. Each series follows the same calendar month across years. Recipients can recur across months.",
+    "notes": [
+      "Source: Försäkringskassan. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adapted for Pussel.",
+      "Suppressed cells have no numeric value."
+    ],
+    "layout": {
+      "axes": {
+        "manad": {
+          "01": "January",
+          "02": "February",
+          "03": "March",
+          "04": "April",
+          "05": "May",
+          "06": "June",
+          "07": "July",
+          "08": "August",
+          "09": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "niva": {
+          "ALL": "All",
+          "36": "36%",
+          "53": "53%",
+          "69": "69%"
+        }
+      },
+      "fixed": {
+        "aldersklass_kod": "ALL"
+      },
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ]
+      }
+    }
+  },
+  "FK-adult-costs": {
+    "topic": "Disability support",
+    "provider": "FK",
+    "publisher": "Försäkringskassan",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/mek-mottagare-manad/meta.json",
+    "title": "Antal personer som har fått merkostnadsersättning för vuxna",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/mek-mottagare-manad/MekVuxAntalMottBelManadAld.json",
+    "method": "National monthly observations. Each series follows the same calendar month across years. Recipients can recur across months.",
+    "notes": [
+      "Source: Försäkringskassan. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adapted for Pussel.",
+      "Suppressed cells have no numeric value."
+    ],
+    "layout": {
+      "axes": {
+        "manad": {
+          "01": "January",
+          "02": "February",
+          "03": "March",
+          "04": "April",
+          "05": "May",
+          "06": "June",
+          "07": "July",
+          "08": "August",
+          "09": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "niva": {
+          "ALL": "All",
+          "030": "30%",
+          "040": "40%",
+          "050": "50%",
+          "060": "60%",
+          "070": "70%"
+        }
+      },
+      "fixed": {
+        "aldersklass_kod": "ALL"
+      },
+      "measures": {
+        "antal": [
+          "Recipients",
+          "persons"
+        ]
+      }
+    }
+  },
+  "FK-sickness-days": {
+    "provider": "FK",
+    "publisher": "Försäkringskassan",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ohm-sjktal/meta.json",
+    "title": "Sjuktalet",
+    "topic": "Social insurance",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/ohm-sjktal/SJPsjktal.json",
+    "method": "Published annual sickness indicator in gross days per insured person.",
+    "notes": [
+      "Source: Försäkringskassan. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adapted for Pussel."
+    ],
+    "layout": {
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men",
+          "0": "Unknown"
+        }
+      },
+      "fixed": {},
+      "measures": {
+        "sjktal": [
+          "Sickness days",
+          "gross days per insured person"
+        ]
+      }
+    }
+  },
+  "FOHM-ycov19ivavkon": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet, Statistikmyndigheten SCB, Svenska Intensivvårdsregistret SIR",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/ycov19ivavkon.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ycov19ivavkon.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "3": "Antal nya intensivvårdade fall",
+        "4": "Antal nya intensivvårdade per 100 000 inv.",
+        "1": "Antal avlidna fall",
+        "2": "Antal avlidna per 100 000 inv."
+      },
+      "units": {
+        "3": "cases",
+        "4": "per 100,000 residents",
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-ycov19ivavald": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet, Statistikmyndigheten SCB, Svenska Intensivvårdsregistret SIR",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/ycov19ivavald.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Åldersgrupp",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ycov19ivavald.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Åldersgrupp",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal nya intensivvårdade fall",
+        "2": "Antal nya intensivvårdade per 100 000 inv.",
+        "3": "Antal avlidna fall",
+        "4": "Antal avlidna per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents",
+        "3": "cases",
+        "4": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-icov19sabotid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet, Socialstyrelsens register över insatser till äldre och personer med funktionsnedsättning",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/icov19sabotid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Mått",
+      "Kategori",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/icov19sabotid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kategori",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall"
+      },
+      "units": {
+        "1": "cases"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-ccov19kontid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/ccov19kontid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Mått",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ccov19kontid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "2": "Antal rapporterade fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-gcov19aldtid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/gcov19aldtid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Ålder",
+      "Mått",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/gcov19aldtid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "2": "Antal rapporterade fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-ecov19ivavtid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet, Statistikmyndigheten SCB, Svenska Intensivvårdsregistret SIR",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Covid19/falldata/ecov19ivavtid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Mått",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ecov19ivavtid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "11": "Antal fall per 100 000 inv.",
+        "2": "Antal nya intensivvårdade fall",
+        "21": "Antal nya intensivvårdade fall per 100 000 inv.",
+        "3": "Antal avlidna",
+        "31": "Antal avlidna per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "11": "per 100,000 residents",
+        "2": "cases",
+        "21": "per 100,000 residents",
+        "3": "cases",
+        "31": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-frsvAld1": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/frsvAld1.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Ålder",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/frsvAld1.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall"
+      },
+      "units": {
+        "1": "cases"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-ersvAld5": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/ersvAld5.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Ålder",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ersvAld5.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "2": "Antal fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-grsvAld65": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/grsvAld65.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Ålder",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/grsvAld65.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "2": "Antal fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-arsvReg": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/arsvReg.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Mått",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/arsvReg.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "11": "Antal fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "11": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-drsvAld": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/drsvAld.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Åldersgrupp",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/drsvAld.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Åldersgrupp",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "2": "Antal fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-crsvKon": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, frivillig rapportering",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/RSvirus/crsvKon.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Åldersgrupp",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/crsvKon.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Åldersgrupp",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "2": "Antal fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-finflivavRiktid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Influensa/finflivavRiktid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Typ av influensa",
+      "Mått",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/finflivavRiktid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Typ av influensa",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "2": "Antal nya intensivvårdade fall",
+        "21": "Antal nya intensivvårdade fall per 100 000 inv.",
+        "3": "Antal avlidna fall",
+        "31": "Antal avlidna fall per 100 000 inv."
+      },
+      "units": {
+        "2": "cases",
+        "21": "per 100,000 residents",
+        "3": "cases",
+        "31": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-iinflivavKon": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Influensa/iinflivavKon.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/iinflivavKon.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal nya intensivvårdade fall",
+        "2": "Antal nya intensivvårdade fall per 100 000 inv.",
+        "3": "Antal avlidna fall",
+        "4": "Antal avlidna fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents",
+        "3": "cases",
+        "4": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-hinflivavAld": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Influensa/hinflivavAld.px",
+    "dimensions": [
+      "ContentsCode",
+      "Mått",
+      "Åldersgrupp",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/hinflivavAld.px",
+    "body": {
+      "query": [
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Åldersgrupp",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal nya intensivvårdade fall",
+        "2": "Antal nya intensivvårdade fall per 100 000 inv.",
+        "3": "Antal avlidna fall",
+        "4": "Antal avlidna fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents",
+        "3": "cases",
+        "4": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-binflRegtid": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Influensa/binflRegtid.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Typ av influensa",
+      "Mått",
+      "Kön",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/binflRegtid.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Typ av influensa",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "2": "Antal rapporterade fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-ainflivavLtyp": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Influensa/ainflivavLtyp.px",
+    "dimensions": [
+      "ContentsCode",
+      "Sub- eller linjetyp",
+      "Mått",
+      "År och vecka"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/ainflivavLtyp.px",
+    "body": {
+      "query": [
+        {
+          "code": "Sub- eller linjetyp",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År och vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal fall",
+        "2": "Antal nya intensivvårdade fall",
+        "3": "Antal avlidna fall"
+      },
+      "units": {
+        "1": "cases",
+        "2": "cases",
+        "3": "cases"
+      }
+    },
+    "surveyMethod": "Weekly surveillance. Reporting and testing practices can change.",
+    "period": "weekly"
+  },
+  "FOHM-Ohalsa": {
+    "topic": "Social insurance",
+    "provider": "FOHM",
+    "publisher": "Försäkringskassan, Statistikenheten",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/Z_ovrigdata/Ekonomi/Ohalsa.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Ålder",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/Ohalsa.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "measureUnits": {
+      "EliminatedValue": "days per person"
+    }
+  },
+  "FOHM-MRSAalder": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/D_Antibiotika/Resistens/MRSA/MRSAalder.px",
+    "dimensions": [
+      "ContentsCode",
+      "Region",
+      "Infekterade personer",
+      "Ålder",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/MRSAalder.px",
+    "body": {
+      "query": [
+        {
+          "code": "Region",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "00"
+            ]
+          }
+        },
+        {
+          "code": "Infekterade personer",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Infekterade personer",
+      "labels": {
+        "1": "Antal",
+        "5": "Antal per 10 000 inv."
+      },
+      "units": {
+        "1": "persons",
+        "5": "per 10,000 residents"
+      }
+    },
+    "surveyMethod": "Reported persons by age."
+  },
+  "FOHM-GiardiasmilaTyp": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Giardia/GiardiasmilaTyp.px",
+    "dimensions": [
+      "ContentsCode",
+      "Smittland",
+      "Typ av infektion",
+      "Ålder",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/GiardiasmilaTyp.px",
+    "body": {
+      "query": [
+        {
+          "code": "Smittland",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Typ av infektion",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Ålder",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "2": "Antal rapporterade fall per 100 000 inv."
+      },
+      "units": {
+        "1": "cases",
+        "2": "per 100,000 residents"
+      }
+    },
+    "surveyMethod": "Reported cases by place and type of infection."
+  },
+  "FOHM-CampsmilV": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Campylobacter/CampsmilV.px",
+    "dimensions": [
+      "ContentsCode",
+      "Smittland",
+      "Vecka",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/CampsmilV.px",
+    "body": {
+      "query": [
+        {
+          "code": "Smittland",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "3": "Medelvärde (föregående 5 år) för antal rapporterade fall",
+        "4": "Medelvärde (föregående 10 år) för antal rapporterade fall"
+      },
+      "units": {
+        "1": "cases",
+        "3": "cases",
+        "4": "cases"
+      }
+    },
+    "surveyMethod": "Compare reported weekly cases with published means for the same week over preceding years."
+  },
+  "FOHM-CryptosmilV": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Cryptosporidium/CryptosmilV.px",
+    "dimensions": [
+      "ContentsCode",
+      "Smittland",
+      "Vecka",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/CryptosmilV.px",
+    "body": {
+      "query": [
+        {
+          "code": "Smittland",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "3": "Medelvärde (föregående 5 år) för antal rapporterade fall",
+        "4": "Medelvärde (föregående 10 år) för antal rapporterade fall"
+      },
+      "units": {
+        "1": "cases",
+        "3": "cases",
+        "4": "cases"
+      }
+    },
+    "surveyMethod": "Compare reported weekly cases with published means for the same week over preceding years."
+  },
+  "FOHM-EHECsmilV": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/EHEC/EHECsmilV.px",
+    "dimensions": [
+      "ContentsCode",
+      "Smittland",
+      "Vecka",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/EHECsmilV.px",
+    "body": {
+      "query": [
+        {
+          "code": "Smittland",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "3": "Medelvärde (föregående 5 år) för antal rapporterade fall",
+        "4": "Medelvärde (föregående 10 år) för antal rapporterade fall"
+      },
+      "units": {
+        "1": "cases",
+        "3": "cases",
+        "4": "cases"
+      }
+    },
+    "surveyMethod": "Compare reported weekly cases with published means for the same week over preceding years."
+  },
+  "FOHM-GiardiasmilV": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Giardia/GiardiasmilV.px",
+    "dimensions": [
+      "ContentsCode",
+      "Smittland",
+      "Vecka",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/GiardiasmilV.px",
+    "body": {
+      "query": [
+        {
+          "code": "Smittland",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "3": "Medelvärde (föregående 5 år) för antal rapporterade fall",
+        "4": "Medelvärde (föregående 10 år) för antal rapporterade fall"
+      },
+      "units": {
+        "1": "cases",
+        "3": "cases",
+        "4": "cases"
+      }
+    },
+    "surveyMethod": "Compare reported weekly cases with published means for the same week over preceding years."
+  },
+  "FOHM-HarpV": {
+    "topic": "Health",
+    "provider": "FOHM",
+    "publisher": "Folkhälsomyndigheten, Sminet",
+    "url": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/api/v1/sv/A_Folkhalsodata/H_Sminet/Harpest/HarpV.px",
+    "dimensions": [
+      "ContentsCode",
+      "Vecka",
+      "Mått",
+      "Kön",
+      "År"
+    ],
+    "portalUri": "https://fohm-app.folkhalsomyndigheten.se/Folkhalsodata/dataset/HarpV.px",
+    "body": {
+      "query": [
+        {
+          "code": "Vecka",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Mått",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "Kön",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "År",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "metric": {
+      "axis": "Mått",
+      "labels": {
+        "1": "Antal rapporterade fall",
+        "3": "Medelvärde (föregående 5 år) för antal rapporterade fall",
+        "4": "Medelvärde (föregående 10 år) för antal rapporterade fall"
+      },
+      "units": {
+        "1": "cases",
+        "3": "cases",
+        "4": "cases"
+      }
+    },
+    "surveyMethod": "Compare reported weekly cases with published means for the same week over preceding years."
+  },
+  "TAB6931": {
+    "topic": "Consumption",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6931/data?lang=sv&valueCodes%5BAndamalCOICOP%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "AndamalCOICOP",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008R4": "mnkr",
+      "000008R3": "mnkr"
+    },
+    "measureUnits": {
+      "000008R4": "million SEK",
+      "000008R3": "million SEK"
+    },
+    "period": "daily"
+  },
+  "TAB6933": {
+    "topic": "Consumption",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6933/data?lang=sv&valueCodes%5BVaraktighet%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Varaktighet",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008RC": "mnkr",
+      "000008RB": "mnkr"
+    },
+    "measureUnits": {
+      "000008RC": "million SEK",
+      "000008RB": "million SEK"
+    },
+    "period": "daily"
+  },
+  "TAB5652": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5652/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BInkomstTyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2011-2012%2C2012-2013%2C2013-2014%2C2014-2015%2C2015-2016%2C2016-2017%2C2017-2018%2C2018-2019%2C2019-2020%2C2020-2021%2C2021-2022%2C2022-2023%2C2023-2024",
+    "dimensions": [
+      "Region",
+      "InkomstTyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004DZ": "tkr",
+      "000004DY": "tkr",
+      "000004DV": "koefficient",
+      "000004E9": "index",
+      "000004DX": "procent",
+      "000004DW": "procent",
+      "000004E3": "kvot",
+      "000004E5": "kvot",
+      "000004E7": "kvot",
+      "000004E0": "kvot",
+      "000004E1": "kvot",
+      "000004E2": "kvot",
+      "000004E4": "kvot",
+      "000004E6": "kvot",
+      "000004E8": "kvot",
+      "000004DT": "antal"
+    },
+    "measureUnits": {
+      "000004DZ": "thousand SEK",
+      "000004DY": "thousand SEK",
+      "000004DV": "coefficient",
+      "000004E9": "index",
+      "000004DX": "percent",
+      "000004DW": "percent",
+      "000004E3": "ratio",
+      "000004E5": "ratio",
+      "000004E7": "ratio",
+      "000004E0": "ratio",
+      "000004E1": "ratio",
+      "000004E2": "ratio",
+      "000004E4": "ratio",
+      "000004E6": "ratio",
+      "000004E8": "ratio",
+      "000004DT": "persons"
+    },
+    "period": "biennial"
+  },
+  "TAB5653": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5653/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BInkomstTyp%5D=*&valueCodes%5BSpridning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2011-2012%2C2012-2013%2C2013-2014%2C2014-2015%2C2015-2016%2C2016-2017%2C2017-2018%2C2018-2019%2C2019-2020%2C2020-2021%2C2021-2022%2C2022-2023%2C2023-2024",
+    "dimensions": [
+      "Region",
+      "InkomstTyp",
+      "Spridning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004EA": "tkr",
+      "000004EB": "tkr",
+      "000004DU": "procent"
+    },
+    "measureUnits": {
+      "000004EA": "thousand SEK",
+      "000004EB": "thousand SEK",
+      "000004DU": "percent"
+    },
+    "period": "biennial"
+  },
+  "TAB359": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB359/data?lang=sv&valueCodes%5BSysselsattning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Sysselsattning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0103AG": "procent",
+      "HE0103AH": "procent",
+      "HE0103AI": "procent",
+      "HE0103AJ": "procent",
+      "HE0103AK": "procent",
+      "HE0103AL": "procent",
+      "HE0103AM": "procent",
+      "HE0103AN": "antal",
+      "HE0103AO": "antal"
+    },
+    "measureUnits": {
+      "HE0103AG": "percent",
+      "HE0103AH": "percent",
+      "HE0103AI": "percent",
+      "HE0103AJ": "percent",
+      "HE0103AK": "percent",
+      "HE0103AL": "percent",
+      "HE0103AM": "percent",
+      "HE0103AN": "persons",
+      "HE0103AO": "persons"
+    }
+  },
+  "TAB360": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB360/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Hushallstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0103AV": "procent",
+      "HE0103AX": "procent",
+      "HE0103AY": "procent",
+      "HE0103AZ": "procent",
+      "HE0103A9": "procent",
+      "HE0103A0": "procent",
+      "HE0103BA": "procent",
+      "HE0103BB": "antal",
+      "HE0103BC": "antal"
+    },
+    "measureUnits": {
+      "HE0103AV": "percent",
+      "HE0103AX": "percent",
+      "HE0103AY": "percent",
+      "HE0103AZ": "percent",
+      "HE0103A9": "percent",
+      "HE0103A0": "percent",
+      "HE0103BA": "percent",
+      "HE0103BB": "persons",
+      "HE0103BC": "persons"
+    }
+  },
+  "TAB362": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB362/data?lang=sv&valueCodes%5BAlder%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Alder",
+      "Hushallstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0103CF": "procent",
+      "HE0103CG": "procent",
+      "HE0103CH": "antal",
+      "HE0103CI": "antal"
+    },
+    "measureUnits": {
+      "HE0103CF": "percent",
+      "HE0103CG": "percent",
+      "HE0103CH": "persons",
+      "HE0103CI": "persons"
+    }
+  },
+  "TAB368": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB368/data?lang=sv&valueCodes%5BSysselsattning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Sysselsattning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0103BQ": "procent",
+      "HE0103BR": "procent",
+      "HE0103BS": "antal",
+      "HE0103BT": "antal"
+    },
+    "measureUnits": {
+      "HE0103BQ": "percent",
+      "HE0103BR": "percent",
+      "HE0103BS": "persons",
+      "HE0103BT": "persons"
+    }
+  },
+  "TAB5166": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5166/data?lang=sv&valueCodes%5BSNI2007%5D=A-U%2CA%2C01%2C02%2C03%2CB%2C05%2C06%2C07%2C08%2C09%2CC%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2CD%2C35%2CE%2C36%2C37%2C38%2C39%2CF%2C41%2C42%2C43%2CG%2C45%2C46%2C47%2CH%2C49%2C50%2C51%2C52%2C53%2CI%2C55%2C56%2CJ%2C58%2C59%2C60%2C61%2C62%2C63%2CK%2C64%2C65%2C66%2CL%2C68%2CM%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2CN%2C77%2C78%2C79%2C80%2C81%2C82%2CO%2C84%2CP%2C85%2CQ%2C86%2C87%2C88%2CR%2C90%2C91%2C92%2C93%2CS%2C94%2C95%2C96%2CT%2C97%2C98%2CU%2C99%2C0%2C00&valueCodes%5BStorleksklass%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "Storleksklass",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002YB": "antal"
+    },
+    "measureUnits": {
+      "000002YB": "enterprises"
+    }
+  },
+  "TAB7071": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB7071/data?lang=sv&valueCodes%5BSNI2025%5D=A%2C01%2C02%2C03%2CB%2C05%2C06%2C07%2C08%2C09%2CC%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2CD%2C35%2CE%2C36%2C37%2C38%2C39%2CF%2C41%2C42%2C43%2CG%2C46%2C47%2CH%2C49%2C50%2C51%2C52%2C53%2CI%2C55%2C56%2CJ%2C58%2C59%2C60%2CK%2C61%2C62%2C63%2CL%2C64%2C65%2C66%2CM%2C68%2CN%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2CO%2C77%2C78%2C79%2C80%2C81%2C82%2CP%2C84%2CQ%2C85%2CR%2C86%2C87%2C88%2CS%2C90%2C91%2C92%2C93%2CT%2C94%2C95%2C96%2CU%2C97%2C98%2CV%2C99%2C0%2C00&valueCodes%5BStorleksklass%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2025",
+      "Storleksklass",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000092Y": "antal"
+    },
+    "measureUnits": {
+      "0000092Y": "enterprises"
+    },
+    "throughYear": 2026
+  },
+  "TAB4771": {
+    "topic": "Trade",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4771/data?lang=sv&valueCodes%5BNaringsgrupp%5D=*&valueCodes%5BHandelspartner%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Naringsgrupp",
+      "Handelspartner",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001H8": "mnkr",
+      "000001HR": "mnkr"
+    },
+    "measureUnits": {
+      "000001H8": "million SEK",
+      "000001HR": "million SEK"
+    }
+  },
+  "TAB4968": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4968/data?lang=sv&valueCodes%5BAggregat%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Aggregat",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000029U": "antal",
+      "000001R7": "antal",
+      "00000275": "mnkr",
+      "0000029S": "mnkr",
+      "0000026H": "mnkr",
+      "0000029T": "mnkr",
+      "00000258": "mnkr",
+      "0000026T": "mnkr"
+    },
+    "measureUnits": {
+      "0000029U": "enterprises",
+      "000001R7": "persons",
+      "00000275": "million SEK",
+      "0000029S": "million SEK",
+      "0000026H": "million SEK",
+      "0000029T": "million SEK",
+      "00000258": "million SEK",
+      "0000026T": "million SEK"
+    }
+  },
+  "TAB5465": {
+    "topic": "Technology",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5465/data?lang=sv&valueCodes%5BTypUtveckling%5D=*&valueCodes%5BRedovisningsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "TypUtveckling",
+      "Redovisningsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003SJ": "antal",
+      "000003OI": "antal",
+      "000003PW": "andel",
+      "000003PX": "andel"
+    },
+    "measureUnits": {
+      "000003SJ": "full-time equivalents",
+      "000003OI": "full-time equivalents",
+      "000003PW": "percent",
+      "000003PX": "percentage points"
+    }
+  },
+  "TAB1335": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1335/data?lang=sv&valueCodes%5BLoKEnheter%5D=*&valueCodes%5BAndamal%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "LoKEnheter",
+      "Andamal",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002IS": "mnkr",
+      "000002IT": "mnkr"
+    },
+    "measureUnits": {
+      "000002IS": "million SEK",
+      "000002IT": "million SEK"
+    }
+  },
+  "TAB1339": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1339/data?lang=sv&valueCodes%5BLoKEnheter%5D=*&valueCodes%5BFinansiering%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "LoKEnheter",
+      "Finansiering",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002IQ": "mnkr",
+      "000002IR": "mnkr"
+    },
+    "measureUnits": {
+      "000002IQ": "million SEK",
+      "000002IR": "million SEK"
+    }
+  },
+  "TAB5172": {
+    "topic": "Land use",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5172/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BMarkanvandningsklass%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Markanvandningsklass",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002ZD": "areal i hektar"
+    },
+    "measureUnits": {
+      "000002ZD": "hectares"
+    }
+  },
+  "TAB5173": {
+    "topic": "Land use",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5173/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002ZE": "areal i hektar"
+    },
+    "measureUnits": {
+      "000002ZE": "hectares"
+    }
+  },
+  "TAB5825": {
+    "topic": "Land use",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5825/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BMarkanvandning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Markanvandning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006O7": "areal i hektar"
+    },
+    "measureUnits": {
+      "000006O7": "hectares"
+    }
+  },
+  "TAB5933": {
+    "topic": "Land use",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5933/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BMarkanvandning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Markanvandning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006O8": "areal i hektar"
+    },
+    "measureUnits": {
+      "000006O8": "hectares"
+    }
+  },
+  "TAB4427": {
+    "topic": "Environment",
+    "provider": "SCB",
+    "publisher": "Naturvårdsverket",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4427/data?lang=sv&valueCodes%5BStorleksklass%5D=*&valueCodes%5BSubstans%5D=*&valueCodes%5BGransvarde%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Storleksklass",
+      "Substans",
+      "Gransvarde",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000PE": "mg/kg ts"
+    },
+    "measureUnits": {
+      "000000PE": "percent"
+    }
+  },
+  "TAB4431": {
+    "topic": "Environment",
+    "provider": "SCB",
+    "publisher": "Naturvårdsverket",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4431/data?lang=sv&valueCodes%5BStorleksklass%5D=*&valueCodes%5BGransvarde%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Storleksklass",
+      "Gransvarde",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000ON": "mg/kg ts"
+    },
+    "measureUnits": {
+      "000000ON": "percent"
+    }
+  },
+  "TAB737": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB737/data?lang=sv&valueCodes%5BHushallstyp%5D=*&valueCodes%5BUpplatelseform%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Hushallstyp",
+      "Upplatelseform",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0103I8": "antal i tusental",
+      "HE0103I9": "antal i tusental",
+      "HE0103J1": "procent",
+      "HE0103J2": "procent"
+    },
+    "measureUnits": {
+      "HE0103I8": "thousand households",
+      "HE0103I9": "thousand households",
+      "HE0103J1": "percent",
+      "HE0103J2": "percentage points"
+    }
+  },
+  "TAB1844": {
+    "topic": "Living conditions",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1844/data?lang=sv&valueCodes%5BNyckeltalSCB%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "NyckeltalSCB",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000071L": "andel",
+      "0000070H": "medelvärde"
+    },
+    "measureUnits": {
+      "0000071L": "percent",
+      "0000070H": "mean score"
+    }
+  },
+  "TAB4274": {
+    "topic": "Wages",
+    "provider": "SCB",
+    "publisher": "Medlingsinstitutet",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4274/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000DD": "kronor",
+      "000000DF": "kronor",
+      "000000DE": "procent",
+      "000000DB": "procent"
+    },
+    "measureUnits": {
+      "000000DD": "SEK/month",
+      "000000DF": "SEK/month",
+      "000000DE": "percent",
+      "000000DB": "percent"
+    }
+  },
+  "TAB5840": {
+    "topic": "Wages",
+    "provider": "SCB",
+    "publisher": "Medlingsinstitutet",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5840/data?lang=sv&valueCodes%5BUtbildningsgrupp%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Utbildningsgrupp",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007B9": "kronor",
+      "000007BB": "kronor",
+      "000007BA": "procent",
+      "000007B8": "procent",
+      "000007BC": "kronor",
+      "000007BD": "kronor"
+    },
+    "measureUnits": {
+      "000007B9": "SEK/month",
+      "000007BB": "SEK/month",
+      "000007BA": "percent",
+      "000007B8": "percent",
+      "000007BC": "SEK/month",
+      "000007BD": "SEK/month"
+    }
+  },
+  "TAB2779": {
+    "topic": "Democracy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2779/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BParti%5D=*&valueCodes%5BBestand%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Parti",
+      "Bestand",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0107BB": "antal",
+      "ME0107BC": "procent"
+    },
+    "measureUnits": {
+      "ME0107BB": "persons",
+      "ME0107BC": "percent"
+    },
+    "period": "fiveYear"
+  },
+  "TAB2780": {
+    "topic": "Democracy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2780/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BBestand%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "InrikesUtrikes",
+      "Bestand",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0107BD": "antal",
+      "ME0107BE": "procent"
+    },
+    "measureUnits": {
+      "ME0107BD": "persons",
+      "ME0107BE": "percent"
+    },
+    "period": "fiveYear"
+  },
+  "TAB5343": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5343/data?lang=sv&valueCodes%5BKursinriktning%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kursinriktning",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003DQ": "antal",
+      "000003X8": "antal",
+      "000003X9": "procent",
+      "000003XA": "procent",
+      "000003DP": "procent",
+      "000003X7": "procent"
+    },
+    "measureUnits": {
+      "000003DQ": "persons",
+      "000003X8": "persons",
+      "000003X9": "percent",
+      "000003XA": "percentage points",
+      "000003DP": "percent",
+      "000003X7": "percentage points"
+    }
+  },
+  "TAB5344": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5344/data?lang=sv&valueCodes%5BAnlDeltKurs%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "AnlDeltKurs",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003DS": "antal",
+      "000003XD": "antal",
+      "000003DT": "procent",
+      "000003XC": "procent",
+      "000003DR": "procent",
+      "000003XB": "procent"
+    },
+    "measureUnits": {
+      "000003DS": "persons",
+      "000003XD": "persons",
+      "000003DT": "percent",
+      "000003XC": "percentage points",
+      "000003DR": "percent",
+      "000003XB": "percentage points"
+    }
+  },
+  "TAB3298": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3298/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BArbetsmSektor%5D=*&valueCodes%5BFackligOrg%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "ArbetsmSektor",
+      "FackligOrg",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0502D5": "procent",
+      "UF0502D6": "procent",
+      "UF0502D7": "procent"
+    },
+    "measureUnits": {
+      "UF0502D5": "percent",
+      "UF0502D6": "percent",
+      "UF0502D7": "days"
+    }
+  },
+  "TAB3300": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3300/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BStorlekForetag%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "StorlekForetag",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0502D8": "procent",
+      "UF0502D9": "procent",
+      "UF0502E1": "procent"
+    },
+    "measureUnits": {
+      "UF0502D8": "percent",
+      "UF0502D9": "percent",
+      "UF0502E1": "days"
+    }
+  },
+  "TAB3304": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3304/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BArbetsmSektor%5D=*&valueCodes%5BAnstTid%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "ArbetsmSektor",
+      "AnstTid",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0502E2": "procent",
+      "UF0502E3": "procent",
+      "UF0502E4": "procent"
+    },
+    "measureUnits": {
+      "UF0502E2": "percent",
+      "UF0502E3": "percent",
+      "UF0502E4": "days"
+    }
+  },
+  "TAB3306": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3306/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BArbetsmSektor%5D=*&valueCodes%5BNuvUppgift%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "ArbetsmSektor",
+      "NuvUppgift",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0502E5": "procent",
+      "UF0502E6": "procent",
+      "UF0502E7": "procent"
+    },
+    "measureUnits": {
+      "UF0502E5": "percent",
+      "UF0502E6": "percent",
+      "UF0502E7": "days"
+    }
+  },
+  "TAB3294": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3294/data?lang=sv&valueCodes%5BKursamne%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kursamne",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0502C7": "1000-tal",
+      "UF0502C8": "1000-tal",
+      "UF0502C9": "dagar",
+      "UF0502D1": "dagar"
+    },
+    "measureUnits": {
+      "UF0502C7": "thousand persons",
+      "UF0502C8": "thousand participants",
+      "UF0502C9": "days",
+      "UF0502D1": "days"
+    }
+  },
+  "TAB3357": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3357/data?lang=sv&valueCodes%5BPersUtb%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BArbetsmSektor%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "PersUtb",
+      "Kon",
+      "ArbetsmSektor",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001JQ": "procent",
+      "000001JP": "procent",
+      "000001JR": "tusental"
+    },
+    "measureUnits": {
+      "000001JQ": "percent",
+      "000001JP": "percentage points",
+      "000001JR": "thousand persons"
+    }
+  },
+  "TAB4076": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4076/data?lang=sv&valueCodes%5BUtbForm%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BUtbNivaSUN2000%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "UtbForm",
+      "Kon",
+      "UtbNivaSUN2000",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001JN": "procent",
+      "000001JM": "procent",
+      "000001JO": "tusental"
+    },
+    "measureUnits": {
+      "000001JN": "percent",
+      "000001JM": "percentage points",
+      "000001JO": "thousand persons"
+    }
+  },
+  "TAB170": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB170/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BYrkesstallning%5D=*&valueCodes%5BFranvorandel%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "Yrkesstallning",
+      "Franvorandel",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0402G3": "procent"
+    },
+    "measureUnits": {
+      "AM0402G3": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB198": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB198/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BYrkesstallning%5D=*&valueCodes%5BFranvorandel%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "Yrkesstallning",
+      "Franvorandel",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0402GA": "procent"
+    },
+    "measureUnits": {
+      "AM0402GA": "percent"
+    },
+    "period": "monthly"
+  },
+  "TAB171": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB171/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0402G4": "procent"
+    },
+    "measureUnits": {
+      "AM0402G4": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB199": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB199/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0402GB": "procent"
+    },
+    "measureUnits": {
+      "AM0402GB": "percent"
+    },
+    "period": "monthly"
+  },
+  "TAB6525": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6525/data?lang=sv&valueCodes%5BAnknytningsgrad%5D=*&valueCodes%5BSektor%5D=*&valueCodes%5BTypData%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Anknytningsgrad",
+      "Sektor",
+      "TypData",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007VC": "tusental/procent"
+    },
+    "measureUnits": {
+      "000007VC": "thousand persons"
+    }
+  },
+  "TAB6765": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6765/data?lang=sv&valueCodes%5BAnknytningsgrad%5D=*&valueCodes%5BSektor%5D=*&valueCodes%5BTypData%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Anknytningsgrad",
+      "Sektor",
+      "TypData",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008FZ": "tusental/procent"
+    },
+    "measureUnits": {
+      "000008FZ": "thousand persons"
+    }
+  },
+  "TAB6550": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6550/data?lang=sv&valueCodes%5BArbetarstuderar%5D=*&valueCodes%5BTypData%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Arbetarstuderar",
+      "TypData",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007XC": "1000-tal/procent"
+    },
+    "measureUnits": {
+      "000007XC": "thousand persons"
+    },
+    "period": "quarterly",
+    "metric": {
+      "axis": "Arbetarstuderar",
+      "labels": {
+        "VARKENARBSTU": "personer som varken arbetar eller studerar, 1 000-tal",
+        "VARKENARBSTUP": "personer som varken arbetar eller studerar, procent",
+        "ÖVRIG": "övriga, 1 000-tal",
+        "USS": "uppgift om studier saknas, 1 000-tal",
+        "TOTALT": "totalt, 1 000-tal"
+      },
+      "units": {
+        "VARKENARBSTU": "thousand persons",
+        "VARKENARBSTUP": "percent",
+        "ÖVRIG": "thousand persons",
+        "USS": "thousand persons",
+        "TOTALT": "thousand persons"
+      },
+      "labourSurvey": true
+    }
+  },
+  "TAB6769": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6769/data?lang=sv&valueCodes%5BMedArbTidAnknGrad%5D=*&valueCodes%5BTypData%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "MedArbTidAnknGrad",
+      "TypData",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008G8": "antal timmar"
+    },
+    "measureUnits": {
+      "000008G8": "hours/week"
+    }
+  },
+  "TAB2938": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2938/data?lang=sv&valueCodes%5BAnknytningsgrad%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Anknytningsgrad",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401PL": "antal timmar",
+      "AM0401PM": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401PL": "hours/week",
+      "AM0401PM": "hours/week"
+    },
+    "period": "quarterly"
+  },
+  "TAB2939": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2939/data?lang=sv&valueCodes%5BAnknytningsgrad%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Anknytningsgrad",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401PJ": "antal timmar",
+      "AM0401PK": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401PJ": "hours/week",
+      "AM0401PK": "hours/week"
+    },
+    "period": "monthly"
+  },
+  "TAB2973": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2973/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401KC": "antal timmar",
+      "AM0401KD": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401KC": "hours/week",
+      "AM0401KD": "hours/week"
+    },
+    "period": "quarterly"
+  },
+  "TAB2974": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2974/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401VO": "antal timmar",
+      "AM0401VN": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401VO": "hours/week",
+      "AM0401VN": "hours/week"
+    }
+  },
+  "TAB2975": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2975/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401VL": "antal timmar",
+      "AM0401VM": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401VL": "hours/week",
+      "AM0401VM": "hours/week"
+    },
+    "period": "quarterly"
+  },
+  "TAB2976": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2976/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401JY": "antal timmar",
+      "AM0401JZ": "antal timmar"
+    },
+    "measureUnits": {
+      "AM0401JY": "hours/week",
+      "AM0401JZ": "hours/week"
+    },
+    "period": "monthly"
+  },
+  "TAB2982": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2982/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM04013A": "antal timmar",
+      "AM04013B": "antal timmar"
+    },
+    "measureUnits": {
+      "AM04013A": "hours/week",
+      "AM04013B": "hours/week"
+    },
+    "period": "quarterly"
+  },
+  "TAB2983": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2983/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM04013C": "antal timmar",
+      "AM04013D": "antal timmar"
+    },
+    "measureUnits": {
+      "AM04013C": "hours/week",
+      "AM04013D": "hours/week"
+    },
+    "period": "monthly"
+  },
+  "TAB2905": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2905/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401IV": "veckor",
+      "AM0401I0": "veckor",
+      "AM0401J0": "1000-tal",
+      "AM0401K0": "1000-tal"
+    },
+    "measureUnits": {
+      "AM0401IV": "weeks",
+      "AM0401I0": "weeks",
+      "AM0401J0": "thousand persons",
+      "AM0401K0": "thousand persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB2911": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2911/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM04012A": "veckor",
+      "AM04012B": "veckor",
+      "AM04012C": "1000-tal",
+      "AM04012D": "1000-tal"
+    },
+    "measureUnits": {
+      "AM04012A": "weeks",
+      "AM04012B": "weeks",
+      "AM04012C": "thousand persons",
+      "AM04012D": "thousand persons"
+    }
+  },
+  "TAB2912": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2912/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM04011W": "veckor",
+      "AM04011X": "veckor",
+      "AM04011Y": "1000-tal",
+      "AM04011Z": "1000-tal"
+    },
+    "measureUnits": {
+      "AM04011W": "weeks",
+      "AM04011X": "weeks",
+      "AM04011Y": "thousand persons",
+      "AM04011Z": "thousand persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB2913": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2913/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM04011S": "veckor",
+      "AM04011T": "veckor",
+      "AM04011U": "1000-tal",
+      "AM04011V": "1000-tal"
+    },
+    "measureUnits": {
+      "AM04011S": "weeks",
+      "AM04011T": "weeks",
+      "AM04011U": "thousand persons",
+      "AM04011V": "thousand persons"
+    },
+    "period": "monthly"
+  },
+  "TAB2970": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2970/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401ZI": "antal timmar",
+      "AM0401ZJ": "antal timmar",
+      "AM0401ZK": "antal ",
+      "AM0401ZL": "antal "
+    },
+    "measureUnits": {
+      "AM0401ZI": "hours/week",
+      "AM0401ZJ": "hours/week",
+      "AM0401ZK": "thousand persons",
+      "AM0401ZL": "thousand persons"
+    }
+  },
+  "TAB2971": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2971/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401ZE": "antal timmar",
+      "AM0401ZF": "antal timmar",
+      "AM0401ZG": "antal ",
+      "AM0401ZH": "antal "
+    },
+    "measureUnits": {
+      "AM0401ZE": "hours/week",
+      "AM0401ZF": "hours/week",
+      "AM0401ZG": "thousand persons",
+      "AM0401ZH": "thousand persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB2972": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2972/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0401ZA": "antal timmar",
+      "AM0401ZB": "antal timmar",
+      "AM0401ZC": "antal ",
+      "AM0401ZD": "antal "
+    },
+    "measureUnits": {
+      "AM0401ZA": "hours/week",
+      "AM0401ZB": "hours/week",
+      "AM0401ZC": "thousand persons",
+      "AM0401ZD": "thousand persons"
+    },
+    "period": "monthly"
+  },
+  "TAB3156": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3156/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BSNI2007%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "SNI2007",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BI": "antal",
+      "000002BJ": "antal"
+    },
+    "measureUnits": {
+      "000002BI": "persons",
+      "000002BJ": "persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB3087": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3087/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BSNI2007%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "SNI2007",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BG": "antal",
+      "000002BH": "antal"
+    },
+    "measureUnits": {
+      "000002BG": "persons",
+      "000002BH": "persons"
+    },
+    "period": "monthly"
+  },
+  "TAB3157": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3157/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BSNI2007%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "SNI2007",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BN": "antal",
+      "000002BO": "antal"
+    },
+    "measureUnits": {
+      "000002BN": "persons",
+      "000002BO": "persons"
+    }
+  },
+  "TAB3172": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3172/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BArbetsSektor%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ArbetsSektor",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002M1": "antal",
+      "000002NH": "antal"
+    },
+    "measureUnits": {
+      "000002M1": "persons",
+      "000002NH": "persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB3176": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3176/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BArbetsSektor%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ArbetsSektor",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002NI": "antal",
+      "000002NJ": "antal"
+    },
+    "measureUnits": {
+      "000002NI": "persons",
+      "000002NJ": "persons"
+    }
+  },
+  "TAB3165": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3165/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BYrkesstallning%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Yrkesstallning",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BR": "antal",
+      "000002BT": "antal"
+    },
+    "measureUnits": {
+      "000002BR": "persons",
+      "000002BT": "persons"
+    },
+    "period": "quarterly"
+  },
+  "TAB3163": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3163/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BYrkesstallning%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Yrkesstallning",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BP": "antal",
+      "000002BQ": "antal"
+    },
+    "measureUnits": {
+      "000002BP": "persons",
+      "000002BQ": "persons"
+    },
+    "period": "monthly"
+  },
+  "TAB3166": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3166/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BYrkesstallning%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Yrkesstallning",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002BV": "antal",
+      "000002LY": "antal"
+    },
+    "measureUnits": {
+      "000002BV": "persons",
+      "000002LY": "persons"
+    }
+  },
+  "TAB2921": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2921/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BFodelseregion%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "Alder",
+      "Fodelseregion",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001PM": "antal",
+      "000001PA": "antal",
+      "000001OZ": "antal",
+      "000001PK": "antal",
+      "000001PI": "antal",
+      "000001PJ": "antal",
+      "000001PH": "antal",
+      "000001PN": "antal",
+      "000001PB": "procent",
+      "000001OX": "procent",
+      "000001PL": "procent"
+    },
+    "measureUnits": {
+      "000001PM": "persons",
+      "000001PA": "persons",
+      "000001OZ": "persons",
+      "000001PK": "persons",
+      "000001PI": "persons",
+      "000001PJ": "persons",
+      "000001PH": "persons",
+      "000001PN": "persons",
+      "000001PB": "percent",
+      "000001OX": "percent",
+      "000001PL": "percent"
+    }
+  },
+  "TAB4298": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4298/data?lang=sv&valueCodes%5BAntanstallda%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Antanstallda",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000GD": "antal",
+      "000000GC": "antal",
+      "000000GE": "antal",
+      "000000GB": "antal"
+    },
+    "measureUnits": {
+      "000000GD": "jobs",
+      "000000GC": "jobs",
+      "000000GE": "jobs",
+      "000000GB": "jobs"
+    },
+    "period": "quarterly"
+  },
+  "TAB5163": {
+    "topic": "Labour",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5163/data?lang=sv&valueCodes%5BLedJobbTyp%5D=*&valueCodes%5BAntanstallda%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "LedJobbTyp",
+      "Antanstallda",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002Y6": "procent",
+      "000007MP": "procent"
+    },
+    "measureUnits": {
+      "000002Y6": "percent",
+      "000007MP": "percentage points"
+    },
+    "period": "quarterly"
   }
 }
