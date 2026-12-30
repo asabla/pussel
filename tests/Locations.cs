@@ -14,8 +14,10 @@ public sealed partial class Pilot
 
         var response = await Send(client, Example("MonitoringSites"));
         Assert.Null(response["errors"]);
-        var measure = response["data"]!["discover"]!["edges"]!.AsArray().Single()!["node"]!;
-        Assert.Equal("sweden.environment.monitoringSites", (string)measure["path"]!);
+        var hits = response["data"]!["discover"]!["edges"]!.AsArray().Select(edge => edge!["node"]!);
+        var wildlife = Assert.Single(hits, hit => (string)hit["path"]! == "sweden.environment.wildlifeSurveySites");
+        Assert.Empty(wildlife["series"]!["edges"]!.AsArray());
+        var measure = Assert.Single(hits, hit => (string)hit["path"]! == "sweden.environment.monitoringSites");
         Assert.Equal("environmentalMonitoring", (string)measure["concept"]!["key"]!);
         var series = measure["series"]!["edges"]!.AsArray().Single()!["node"]!;
         Assert.Equal("Naturvårdsverket", (string)series["source"]!["publisher"]!);
@@ -28,6 +30,18 @@ public sealed partial class Pilot
         Assert.Equal("Stockholm Sveavägen 88 Gata", (string)first["name"]!);
         Assert.Equal(18.058494, (double)first["longitude"]!);
         Assert.Equal(59.341076, (double)first["latitude"]!);
+    }
+
+    [Fact]
+    public async Task DiscoveryRejectsAnUnknownProgrammeAcrossMonitoringMeasures()
+    {
+        await using var app = Graph.Build([], store, builder => builder.UseTestServer());
+        await app.StartAsync();
+        using var client = app.GetTestClient();
+
+        var query = Example("MonitoringSites").Replace("Air quality", "Unknown programme", StringComparison.Ordinal);
+        var response = await Send(client, query);
+        Assert.Contains("INVALID_FILTER", response["errors"]!.ToString());
     }
 
     [Fact]

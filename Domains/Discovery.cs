@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Collections;
 using System.Text;
@@ -98,9 +99,25 @@ public record StatisticalSeriesEdge(string Cursor, StatisticalSeries Node);
 public record StatisticalSeriesConnection(int TotalCount, StatisticalSeriesEdge[] Edges, PageInfo PageInfo,
     Breakdown[] Breakdowns);
 
+// Each discovery connection shares one filter check across its nested series resolvers.
+// Scan the full match set once so validation is independent of page size and cursor.
+internal sealed class DiscoveryFilters(Measure[] matches)
+{
+    private readonly ConcurrentDictionary<string, Lazy<bool>> supported = new();
+
+    internal bool Accepts(BreakdownFilter[] filters) =>
+        supported.GetOrAdd(JsonSerializer.Serialize(filters),
+            _ => new Lazy<bool>(() => matches.Any(measure => filters.All(measure.Supports)))).Value;
+}
+
 public record Measure(string Name, string Description, string Topic, string Path, string Search,
     StatisticalSeries[] Items, string Scope)
 {
+    internal DiscoveryFilters? SharedFilters
+    {
+        get; init;
+    }
+
     public int SeriesCount => Items.Length;
     public int FirstYear => Items.Min(s => s.FirstYear);
     public int LastYear => Items.Max(s => s.LastYear);
@@ -144,9 +161,14 @@ public record Measure(string Name, string Description, string Topic, string Path
             throw Errors.Field("INVALID_FILTER", "Choose at most one value per breakdown and up to ten breakdowns.");
         }
 
+        if (filters.Length > 0 && SharedFilters?.Accepts(filters) == true)
+        {
+            return;
+        }
+
         foreach (var filter in filters)
         {
-            if (!Items[0].Categories.Any(c => c.Dimension.Equals(filter.Dimension, StringComparison.OrdinalIgnoreCase)))
+            if (!HasDimension(filter))
             {
                 throw Errors.Field("INVALID_FILTER", "Unknown breakdown. Select a dimension from breakdowns.");
             }
@@ -157,6 +179,11 @@ public record Measure(string Name, string Description, string Topic, string Path
             }
         }
     }
+
+    private bool HasDimension(BreakdownFilter filter) => Items[0].Categories.Any(c =>
+        c.Dimension.Equals(filter.Dimension, StringComparison.OrdinalIgnoreCase));
+
+    internal bool Supports(BreakdownFilter filter) => HasDimension(filter) && Items.Any(s => Matches(s, filter));
 
     private static bool Matches(StatisticalSeries s, BreakdownFilter f) => s.Categories.Any(c =>
         c.Dimension.Equals(f.Dimension, StringComparison.OrdinalIgnoreCase) && c.Value.Replace('–', '-').Equals(f.Value.Replace('–', '-'), StringComparison.OrdinalIgnoreCase));
@@ -447,12 +474,17 @@ public sealed partial class Discovery
             topic
         });
         var patterns = Patterns(words);
+        var phrase = " " + string.Join(' ', words) + " ";
         var groups = Matching(words, topic).Select(g => g with { Scope = g.Scope + scope });
         var rows = groups.OrderByDescending(g => words.Length > 0 && g.Items.Any(s => s.Path != null && MatchesAll(s, patterns)))
             .ThenByDescending(g => words.Count(w => MatchesWord(Normalize(g.Name), w)))
+            // A reviewed phrase outweighs incidental matches in individual categories.
+            .ThenByDescending(g => words.Length > 1 && g.Search.Contains(phrase, StringComparison.Ordinal))
             // Prefer a general heading to its qualified variants when scores tie.
             .ThenBy(g => words.Length == 0 ? 0 : g.Name.Length).ToArray();
-        var page = Paging.Page(rows, first, after, scope, (g, c) => new MeasureEdge(c, g), indexed: true);
+        var filters = new DiscoveryFilters(rows);
+        var page = Paging.Page(rows, first, after, scope,
+            (g, c) => new MeasureEdge(c, g with { SharedFilters = filters }), indexed: true);
         return new(rows.Length, page.Edges, page.PageInfo);
     }
 

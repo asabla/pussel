@@ -11,6 +11,12 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Filtering discovery results
+
+A phrase in a measure’s description or aliases ranks ahead of matches in individual categories when direct series and heading scores tie. A nested `series(filters: ...)` selection applies to every measure in the result. At least one measure across all pages must recognise all the requested dimensions and values. Otherwise Pussel returns `INVALID_FILTER`.
+
+For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
+
 ## Election surveys, work, transport and public records
 
 | Field under `sweden` | Returned facts |
