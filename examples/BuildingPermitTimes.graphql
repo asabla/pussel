@@ -1,0 +1,20 @@
+# Decisions can concern earlier registrations. The sample counts dated decisions.
+query BuildingPermitTimes {
+  discover(topic: "housing", search: "bygglov handläggningstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      buildingPermits(year: 2023) {
+        registered { value unit source { publisher licence } }
+        medianDays { value unit }
+        sample { value unit }
+      }
+    }
+    notifications: findSeries(selection: {
+      housing: { planningTimes: { area: "Umeå", kind: "Notification", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

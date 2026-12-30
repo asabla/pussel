@@ -150,7 +150,7 @@ READERS = {
     "Habo": annual_local.local_history,
     "UmeaEnergi": annual_local.utility_months,
     "OpenKnowledge": annual_regions.data_scores,
-    "Umea": annual_regions.branch_activity,
+    "Umea": annual_regions.local_records,
     "Vakin": annual_regions.waste_services,
     "VGR": annual_regions.county_bounds,
     "RegionSkane": annual_regions.population_projection,

@@ -1,0 +1,13 @@
+query LocalDwellingStock {
+  discover(topic: "housing", search: "bostadsbestånd upplåtelseform") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      localDwellingStock(year: 2025) {
+        rental { value unit source { publisher licence } }
+        cooperative { value unit }
+      }
+    }
+  }
+}

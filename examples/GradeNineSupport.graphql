@@ -1,0 +1,20 @@
+# 2020 identifies the 2014–2020 cohort. A pupil can receive multiple kinds of support.
+query GradeNineSupport {
+  discover(topic: "education", search: "stödundervisning nationell bakgrund") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      gradeNineSupport(year: 2020) {
+        swedish { value unit source { publisher licence } }
+        motherTongue { value unit }
+        support { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      education: { secondLanguageByBirth: { sex: "All", birthplace: "All", swedish: "Yes", grade: "Grade 9", statistic: "Margin" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

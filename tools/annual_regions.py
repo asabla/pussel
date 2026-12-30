@@ -2,9 +2,11 @@
 
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import date
 from decimal import Decimal
 from itertools import product
+from statistics import median
 
 
 def county_vertices(geometry):
@@ -103,6 +105,64 @@ def waste_services(raw, layout):
             raise ValueError("Invalid waste statistic")
         axes = (("Area", area, area), ("Indicator", indicator, indicator))
         yield axes, unit, int(year), float(value), None
+
+
+def local_axes(record, layout):
+    axes = [("Area", layout["area"], layout["area"])]
+    for dimension, column in layout["categories"].items():
+        label = record[column]
+        axes.append((dimension, label, label))
+    return tuple(axes)
+
+
+def local_records(raw, layout):
+    if "years" in layout:
+        yield from branch_activity(raw, layout)
+        return
+    records = json.loads(raw)
+    if "count" in layout:
+        for record in records:
+            axes = local_axes(record, layout)
+            count = record[layout["count"]]
+            if type(count) is not int or count < 0:
+                raise ValueError("Invalid local stock count")
+            yield axes, layout["unit"], int(record[layout["year"]]), count, None
+        return
+    yield from planning_events(records, layout)
+
+
+def planning_events(records, layout):
+    # A building project can generate several decisions or visits. Count each
+    # published event on its own date and keep the timing samples separate.
+    events = Counter()
+    durations = defaultdict(list)
+    for record in records:
+        stamp = record[layout["date"]]
+        if (
+            stamp is None
+            and layout.get("duration")
+            and record[layout["duration"]] is None
+        ):
+            continue
+        year = date.fromisoformat(stamp).year
+        key = local_axes(record, layout), year
+        events[key] += 1
+        if "duration" in layout:
+            days = record[layout["duration"]]
+            if type(days) is not int or days < 0:
+                raise ValueError("Invalid processing time")
+            durations[key].append(days)
+    for (axes, year), count in sorted(events.items()):
+        if "duration" in layout:
+            yield (
+                (*axes, ("Statistic", "Median", "Median")),
+                "days",
+                year,
+                median(durations[axes, year]),
+                None,
+            )
+            axes = (*axes, ("Statistic", "Sample", "Sample"))
+        yield axes, layout["unit"], year, count, None
 
 
 def branch_activity(raw, layout):

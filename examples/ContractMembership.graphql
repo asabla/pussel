@@ -1,0 +1,13 @@
+query ContractMembership {
+  discover(topic: "work", search: "facklig anslutning anställningsform") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      contractMembership(year: 2020) {
+        permanent { value unit source { publisher licence } }
+        temporary { value unit }
+      }
+    }
+  }
+}

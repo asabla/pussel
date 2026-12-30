@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,703 | 2,074,122 | 15,271,711 |
+| SCB PxWeb v2 | 2,828 | 2,155,255 | 15,719,669 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -21,7 +21,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Försäkringskassan, social insurance | 70 | 12,102 | 192,812 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
-| Kronofogden, debt enforcement | 10 | 1,426 | 14,144 |
+| Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
@@ -66,7 +66,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Vakin, waste collection and treatment | 5 | 48 | 367 |
 | Malmö stad, mapped transit and education services | 2 | 7 | 7 |
 | Open Knowledge Sverige, public data scores | 1 | 136 | 136 |
-| Umeå kommun, libraries and recreation | 5 | 26 | 380 |
+| Umeå kommun, libraries, recreation, housing and transport | 13 | 120 | 1,339 |
 | Skövde kommun, mapped public facilities | 10 | 10 | 10 |
 | Södertälje kommun, local facilities and attractions | 37 | 37 | 37 |
 | Umeå Energi, consumption | 2 | 48 | 286 |
@@ -102,9 +102,28 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,141** | **2,827,680** | **20,422,190** |
+| **Total** | **10,276** | **2,911,536** | **20,887,470** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,141 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,879 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,276 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,014 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Work, education, production and public decisions
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 125 | 81,133 | 447,958 | 1950–2025 | CC0 1.0 |
+| Kronofogden | 2 | 2,629 | 16,363 | 2018–2025 | CC0 1.0 |
+| Umeå kommun | 8 | 94 | 959 | 1990–2025 | CC0 1.0 |
+| **Total** | **135** | **83,856** | **465,280** | | |
+
+All 135 inputs link to previously uncovered catalogue records. SCB serves 119 of its own datasets, three from Jordbruksverket and three from Medlingsinstitutet. See the [query paths and examples](graphql.md#work-and-study).
+
+**National series.** Monthly and quarterly selections follow the same period across years. Older labour surveys cover different age ranges. Historical national accounts use different price bases and industry classifications. Keep the edition fixed when measuring changes. Agricultural production uses only calendar years where the archive also publishes overlapping crop years.
+
+**Education.** The grades 3–9 tables follow a cohort for seven years. The observation year is the final year of that interval. One pupil can receive several kinds of instruction. Course survey results cover all counties and count registrations. Percentages for multiple-response questions can sum to more than 100%.
+
+**County collection.** Kronofogden reports public claims exempt from the basic fee and enforcement of tax refunds. Both series cover named counties only. An asterisk withholds the affected figure. An amount can still be available when a count is suppressed.
+
+**Local coverage.** Umeå reports vehicle and dwelling stocks, registered planning cases, decisions, visits and consultations. The processing time series uses the median of reported days and counts dated decisions, including same-day cases. Cases without a decision date and duration contribute to neither. The decision files extend into January 2024, so use 2023 for the last full calendar year of decisions.
 
 ## Monthly temperatures, household costs and education
 

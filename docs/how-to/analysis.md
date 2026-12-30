@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much overtime was unpaid? | [Check the published total](#compare-overtime-hours) |
+| How did course completion differ by study mode? | [Compare shares and margins](#compare-course-completion) |
+| How long did building permits take in Umeå? | [Check the decision sample](#read-permit-processing-times) |
 | How warm was July in Lund and Gällivare? | [Read station temperatures](#compare-the-same-month-across-stations) |
 | How many driving instructor graduates were working a year later? | [Choose a cohort](#follow-driving-instructor-graduates) |
 | How many eviction applications were filed? | [Separate cases and people](#compare-eviction-proceedings) |
@@ -153,6 +156,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare overtime hours
+
+Run [ExtraWork](../../examples/ExtraWork.graphql). Search for **övertid ersättning** to find paid and unpaid overtime. The 2020 survey estimates 2,699 thousand paid and 1,115 thousand unpaid hours in the reference week for employees aged 15–74.
+
+Use the published total of 3,815 thousand hours as the denominator. The estimates are rounded separately, so adding the displayed components gives 3,814. The unpaid share is about **29.2%**. To compare years, change both year arguments and keep the age range and survey population fixed.
+
+## Compare course completion
+
+Run [CourseCredits](../../examples/CourseCredits.graphql). In the 2010 survey, 57% of distance registrations and 82% of campus registrations had all credits completed. Subtract the shares to get a **25 percentage point** gap.
+
+The reported distance margin is 2 percentage points. Change the statistic to `Campus share margin` to see the other margin. Each applies to a single estimate. The survey counts registrations, so a student taking several courses can contribute several times.
+
+## Read permit processing times
+
+Run [BuildingPermitTimes](../../examples/BuildingPermitTimes.graphql). In 2023 Umeå registered 664 building permit cases. The median processing time was **27 days** among 635 dated decisions. Registration and decision can occur in different years. Dividing 635 by 664 would therefore give a misleading completion rate.
+
+Use the separate notification selection to compare processing times for work requiring a start decision. For 2023 the notification median was 5 days. The file covering building permit decisions has only four observations in 2024.
 
 ## Compare the same month across stations
 

@@ -1,0 +1,19 @@
+# A decision counts an enforcement action. Amounts are in SEK.
+query RefundSeizures {
+  discover(topic: "debtEnforcement", search: "utmätning skatt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    debtEnforcement {
+      refundSeizures(year: 2025) {
+        decisions { value unit source { publisher licence } }
+        amount { value unit }
+      }
+    }
+    april: findSeries(selection: {
+      debtEnforcement: { seizedRefunds: { county: "Stockholm", month: "April", statistic: "Amount" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

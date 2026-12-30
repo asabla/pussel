@@ -1,0 +1,13 @@
+query HistoricalPaySpread {
+  discover(topic: "work", search: "lönespridning medianlön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      historicalPaySpread(year: 2015) {
+        median { value unit source { publisher licence } }
+        upper { value unit }
+      }
+    }
+  }
+}

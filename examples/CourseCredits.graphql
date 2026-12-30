@@ -1,0 +1,19 @@
+# The denominator is registrations. One student can register for several courses.
+query CourseCredits {
+  discover(topic: "higherEducation", search: "slutfört kurs poäng") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      courseCredits(year: 2010) {
+        distance { value unit source { publisher licence } }
+        campus { value unit }
+      }
+    }
+    distanceMargin: findSeries(selection: {
+      higherEducation: { courseCreditsEarned: { studyType: "All", response: "Completed", coverage: "All counties", sex: "All", statistic: "Distance share margin" } }
+    }) {
+      edges { node { fact(year: 2010) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query MainJobAbsence {
+  discover(topic: "work", search: "frånvaro huvudsyssla") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      absenceProfile(year: 2020) {
+        absent { value unit source { publisher licence } }
+        hours { value unit }
+      }
+    }
+  }
+}

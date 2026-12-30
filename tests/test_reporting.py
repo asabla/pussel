@@ -28,6 +28,101 @@ import wildlife
 import work_registers
 
 
+class HistoricalPeriods(unittest.TestCase):
+    def test_calendar_figures_exclude_overlapping_crop_years(self):
+        self.assertEqual(
+            annual.period_end("calendarSuffix", "1960/60", "1960/60"), 1960
+        )
+        with self.assertRaises(ValueError):
+            annual.period_end("calendarSuffix", "1959/60", "1959/60")
+
+    def test_grades_three_through_nine_form_a_single_seven_year_cohort(self):
+        self.assertEqual(annual.period_end("sevenYear", "2014-2020", "2014-2020"), 2020)
+        with self.assertRaises(ValueError):
+            annual.period_end("sevenYear", "2015-2020", "2015-2020")
+
+
+class LocalDecisions(unittest.TestCase):
+    def test_suppressed_count_preserves_reported_amount_and_zero(self):
+        spec = dict(
+            report="exempt",
+            encoding="cp1252",
+            header=[
+                "Year",
+                "Month",
+                "County",
+                "Party",
+                "Sex",
+                "Debtors",
+                "Cases",
+                "Amount",
+            ],
+            months={"jan.": "01"},
+            metrics=[("Debtors", "debtors"), ("Cases", "cases"), ("Amount", "SEK")],
+        )
+        raw = (
+            "Year;Month;County;Party;Sex;Debtors;Cases;Amount\n"
+            "2024;jan.;SAKNAS;Fysisk;Man;4;6;1000\n"
+            "2024;jan.;ÖREBRO;Fysisk;Man;*;5;0\n"
+        ).encode("cp1252")
+        cells = list(annual_cases.enforcement(raw, spec))
+        self.assertEqual(
+            [cell[1:] for cell in cells],
+            [
+                ("debtors", 2024, None, "Suppressed"),
+                ("cases", 2024, 5, None),
+                ("SEK", 2024, 0, None),
+            ],
+        )
+        self.assertEqual(
+            cells[0][0][:2], (("County", "ÖREBRO", "Örebro"), ("Month", "01", "01"))
+        )
+
+    def test_median_uses_completed_decisions_including_same_day_cases(self):
+        layout = dict(
+            area="Town",
+            date="decision",
+            duration="days",
+            unit="cases",
+            categories={"Kind": "kind"},
+        )
+        rows = [
+            dict(kind="Permit", decision="2023-12-31", days=0),
+            dict(kind="Permit", decision="2023-12-31", days=7),
+            dict(kind="Permit", decision=None, days=None),
+            dict(kind="Permit", decision="2024-01-01", days=10),
+        ]
+        cells = annual_regions.local_records(json.dumps(rows).encode(), layout)
+        self.assertEqual(
+            [cell[1:4] for cell in cells],
+            [
+                ("days", 2023, 3.5),
+                ("cases", 2023, 2),
+                ("days", 2024, 10),
+                ("cases", 2024, 1),
+            ],
+        )
+        rows[0]["days"] = -1
+        with self.assertRaisesRegex(ValueError, "processing time"):
+            list(annual_regions.local_records(json.dumps(rows).encode(), layout))
+
+    def test_stock_count_requires_a_nonnegative_integer(self):
+        layout = dict(
+            area="Town",
+            categories={"Fuel": "fuel"},
+            year="year",
+            count="value",
+            unit="vehicles",
+        )
+        for value in (True, -1, 0.5):
+            raw = json.dumps([dict(fuel="Electric", year=2025, value=value)]).encode()
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "stock count"),
+            ):
+                list(annual_regions.local_records(raw, layout))
+
+
 def half_year_rows(periods, values):
     # Ordinals only describe storage order. An autumn-only table also starts at zero.
     labels = {str(i): label for i, label in enumerate(periods)}

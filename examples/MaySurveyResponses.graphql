@@ -1,0 +1,13 @@
+query MaySurveyResponses {
+  discover(topic: "publicOpinion", search: "partisympati nettourval") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      mayResponses(year: 2010) {
+        preference { value unit source { publisher licence } }
+        unreachable { value unit }
+      }
+    }
+  }
+}

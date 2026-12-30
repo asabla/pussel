@@ -83,7 +83,38 @@ def eviction_cells(raw, spec):
                 yield axes, unit, int(year), int(token), None
 
 
+def county_enforcement(raw, spec):
+    # Unallocated rows can repeat within a month. Restrict comparisons to
+    # named counties and keep each suppressed count independent of the amount.
+    for row in table(raw, spec):
+        if spec["report"] == "refunds":
+            county, year, month, *values = row
+            categories = ()
+        else:
+            year, month, county, party, sex, *values = row
+            categories = (("Party", party, party), ("Sex", sex, sex))
+        if county == "SAKNAS":
+            continue
+        period = spec["months"][month]
+        base = (
+            ("County", county, county.title()),
+            ("Month", period, period),
+            *categories,
+        )
+        for token, (label, unit) in zip(values, spec["metrics"], strict=True):
+            axes = (*base, ("Statistic", label, label))
+            if token == "*":
+                yield axes, unit, int(year), None, "Suppressed"
+            elif token.isdecimal():
+                yield axes, unit, int(year), int(token), None
+            else:
+                raise ValueError("Invalid county enforcement figure")
+
+
 def enforcement(raw, spec):
+    if spec["report"] in ("refunds", "exempt"):
+        yield from county_enforcement(raw, spec)
+        return
     if spec["report"] == "evictions":
         yield from eviction_cells(raw, spec)
         return

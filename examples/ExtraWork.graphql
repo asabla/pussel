@@ -1,0 +1,19 @@
+# Hours describe the reference week. Estimates are rounded independently.
+query ExtraWork {
+  discover(topic: "work", search: "övertid ersättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      extraWork(year: 2020) {
+        paid { value unit source { publisher licence } }
+        unpaid { value unit }
+      }
+    }
+    total: findSeries(selection: {
+      work: { annualExtraWork: { population: "Ages 15–74", compensation: "Total", sex: "All", age: "15–74", statistic: "Hours" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

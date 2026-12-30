@@ -1,0 +1,13 @@
+query StaffCourseTiming {
+  discover(topic: "work", search: "kursdeltagare arbetstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      staffCourseTiming(year: 2003) {
+        atWork { value unit source { publisher licence } }
+        leisure { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+query HistoricalOutput {
+  discover(topic: "economy", search: "historical GDP by use") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      historicalOutput(year: 2013) {
+        currentPrices { value unit source { publisher licence } }
+        volume { value unit }
+        growth { value unit }
+      }
+    }
+  }
+}

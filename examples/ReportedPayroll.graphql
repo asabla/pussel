@@ -1,0 +1,13 @@
+query ReportedPayroll {
+  discover(topic: "taxation", search: "lönesummor kontrolluppgifter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      reportedPayroll(year: 2021) {
+        pay { value unit source { publisher licence } }
+        withheld { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query YouthExperience {
+  discover(topic: "work", search: "unga arbetslivserfarenhet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      youthExperience(year: 2020) {
+        previous { value unit source { publisher licence } }
+        never { value unit }
+      }
+    }
+  }
+}

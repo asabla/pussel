@@ -1,0 +1,13 @@
+query ResearchResources {
+  discover(topic: "researchAndDevelopment", search: "årsverken personal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      researchResources(year: 2017) {
+        staff { value unit source { publisher licence } }
+        equivalents { value unit }
+      }
+    }
+  }
+}

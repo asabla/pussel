@@ -1461,6 +1461,32 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """GDP at market prices under the 1995 framework with a 2005 volume reference."""
+  historicalOutput(year: Int!): HistoricalOutputFacts
+  """Annual percentage change in GDP volume in the historical expenditure accounts."""
+  historicalOutputGrowth: StatisticalSeries!
+  """GDP volume relative to 2005 set to 100."""
+  historicalOutputVolume: StatisticalSeries!
+  """GDP at current market prices in the historical expenditure accounts."""
+  historicalMarketOutput: StatisticalSeries!
+  """Employment, hours and year-on-year changes. Compare within the same edition and unit."""
+  quarterlyLabourHistory: Measure!
+  """Average employment, hours worked and annual changes. Units vary with the industry classification."""
+  industryLabourHistory: Measure!
+  """Quarterly spending at current prices under the 1995 framework."""
+  adjustedSpendingHistory: Measure!
+  """Quarterly expenditure in 2013 prices and change from the preceding quarter under the 1995 framework."""
+  adjustedVolumeHistory: Measure!
+  """Quarterly supply, expenditure and year-on-year change under the 1995 framework."""
+  quarterlyExpenditureHistory: Measure!
+  """Annual supply and expenditure in the 1995 framework. Compare components within an edition."""
+  expenditureHistory: Measure!
+  """Output, volume and annual change under the 1995 framework. Each edition has its own price or volume reference."""
+  producerOutputHistory: Measure!
+  """Output and value added by producer and transaction in current prices under the 1995 framework."""
+  currentValueAdded: Measure!
+  """GDP at market prices by production sector in the 1968 framework."""
+  sectorOutputHistory: Measure!
   """Gross domestic product in 1991 prices from the 1980–1996 accounts."""
   historicExpenditure(year: Int!): HistoricExpenditureFacts
   """First-quarter fixed investment in dwellings under ESA 95."""
@@ -2798,6 +2824,148 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Reported match between work and university education at ages 25–64."""
+  graduateJobFit(year: Int!): GraduateJobFitFacts
+  """Training schedules of private sector course participants."""
+  staffCourseTiming(year: Int!): StaffCourseTimingFacts
+  """Work history of young people aged 15–24 outside employment and study under earlier definitions."""
+  youthExperience(year: Int!): YouthExperienceFacts
+  """Main job absence in the reference week at ages 15–74 under earlier definitions."""
+  absenceProfile(year: Int!): MainJobAbsenceFacts
+  """Reference-week overtime in the main job at ages 15–74 under earlier survey definitions."""
+  extraWork(year: Int!): ExtraWorkFacts
+  """Share of employees aged 15–74 without union affiliation under earlier survey definitions."""
+  contractMembership(year: Int!): ContractMembershipFacts
+  """Monthly pay across all occupations in the 2014–2015 series."""
+  historicalPaySpread(year: Int!): HistoricalPaySpreadFacts
+  """Central government pay and employment in January across all industries."""
+  statePay(year: Int!): StateMonthlyPayFacts
+  """Share of highly educated foreign-born respondents reporting a match."""
+  foreignGraduateJobFit: StatisticalSeries!
+  """Share of highly educated Swedish-born respondents reporting a match."""
+  domesticGraduateJobFit: StatisticalSeries!
+  """Private sector participants training entirely in leisure time."""
+  privateSectorLeisureTraining: StatisticalSeries!
+  """Private sector participants training entirely in working hours."""
+  privateSectorAtWorkTraining: StatisticalSeries!
+  """Young people outside work and study who had never worked."""
+  youthWithoutExperience: StatisticalSeries!
+  """Young people outside work and study who had worked before."""
+  youthWithExperience: StatisticalSeries!
+  """Thousands of hours absent from the main job."""
+  mainJobHoursMissed: StatisticalSeries!
+  """Employees absent from the main job for at least part of the reference week."""
+  mainJobAbsentees: StatisticalSeries!
+  """Unpaid overtime in the main job in thousands of hours."""
+  unpaidMainJobHours: StatisticalSeries!
+  """Paid overtime in the main job in thousands of hours."""
+  paidMainJobHours: StatisticalSeries!
+  """Share of temporary employees without union affiliation."""
+  temporaryWithoutUnion: StatisticalSeries!
+  """Share of permanent employees without union affiliation."""
+  permanentWithoutUnion: StatisticalSeries!
+  """Upper quartile of monthly pay in the 2014–2015 series."""
+  occupationUpperHistory: StatisticalSeries!
+  """Median monthly pay across all occupations in the 2014–2015 series."""
+  occupationMedianHistory: StatisticalSeries!
+  """Number employed in central government in January."""
+  januaryGovernmentEmployment: StatisticalSeries!
+  """Mean salary of monthly paid central government staff in January."""
+  januaryGovernmentSalary: StatisticalSeries!
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersByOrigin: Measure!
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersBySubject: Measure!
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersByAge: Measure!
+  """Job satisfaction among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  graduateJobRatingByOrigin: Measure!
+  """Job satisfaction among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  graduateJobRatingBySubject: Measure!
+  """Job satisfaction among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  graduateJobRatingByAge: Measure!
+  """Education considered sufficient for job tasks among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  sufficientEducationByOrigin: Measure!
+  """Education considered sufficient for job tasks among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  sufficientEducationBySubject: Measure!
+  """Education considered sufficient for job tasks among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  sufficientEducationByAge: Measure!
+  """Job match among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  degreeFitByOrigin: Measure!
+  """Job match among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  degreeFitBySubject: Measure!
+  """Job match among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  degreeFitByAge: Measure!
+  """Participants in staff training by timing and union affiliation. A participant can attend several courses."""
+  courseScheduleByAffiliation: Measure!
+  """Participants in staff training by company focus and union affiliation. A participant can attend several courses."""
+  courseFocusByAffiliation: Measure!
+  """Participants in staff training by learning format and union affiliation. A participant can attend several courses."""
+  courseFormatByAffiliation: Measure!
+  """Participants in staff training by timing and employment sector. A participant can attend several courses."""
+  courseScheduleBySector: Measure!
+  """Participants in staff training by company focus and employment sector. A participant can attend several courses."""
+  courseFocusBySector: Measure!
+  """Participants in staff training by learning format and employment sector. A participant can attend several courses."""
+  courseFormatBySector: Measure!
+  """Staff training participants by subject and employment sector in thousands."""
+  courseSubjectsBySector: Measure!
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByQuarterStatus: Measure!
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByStatus: Measure!
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByBirthplace: Measure!
+  """Prior work experience of people aged 15–24 outside employment and study under earlier definitions."""
+  youthWorkHistoryQuarterly: Measure!
+  """Prior work experience of people aged 15–24 outside employment and study under earlier definitions."""
+  youthWorkHistoryAnnual: Measure!
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  monthlyUnusedCapacityByBirth: Measure!
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions for ages 16–64."""
+  monthlyUnusedCapacity: Measure!
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  monthlyParentAdditionalHours: Measure!
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  monthlyAdditionalHours: Measure!
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  monthlyExtraWork: Measure!
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  monthlyMainJobAbsence: Measure!
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions."""
+  monthlyContractMembership: Measure!
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyUnusedCapacityByBirth: Measure!
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions."""
+  quarterlyUnusedCapacity: Measure!
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  quarterlyParentAdditionalHours: Measure!
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyAdditionalHours: Measure!
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  quarterlyExtraWork: Measure!
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  quarterlyMainJobAbsence: Measure!
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyContractMembership: Measure!
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  annualUnusedCapacityByBirth: Measure!
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions."""
+  annualUnusedCapacity: Measure!
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  annualParentAdditionalHours: Measure!
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  annualAdditionalHours: Measure!
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  annualExtraWork: Measure!
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  annualMainJobAbsence: Measure!
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions."""
+  annualContractMembership: Measure!
+  """Monthly pay, real pay and percentiles by occupation. The editions use different occupation groups and reference prices."""
+  occupationPayHistory: Measure!
+  """Average pay for monthly salaried staff and numbers employed in central government by industry and working time."""
+  governmentMonthlyPay: Measure!
   """Illness during the reference week among employed people aged 15–74 under the earlier survey definition."""
   weeklyAbsence(year: Int!): WeeklyAbsenceFacts
   """People aged 15–74 outside the labour force who wanted work and could work in the reference week."""
@@ -4043,6 +4211,14 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Passenger cars in traffic in Umeå by fuel."""
+  localFleet(year: Int!): LocalVehicleFacts
+  """Passenger cars powered by petrol in Umeå."""
+  umeaPetrolCars: StatisticalSeries!
+  """Passenger cars powered by electricity in Umeå."""
+  umeaBatteryCars: StatisticalSeries!
+  """Vehicles in traffic by vehicle class and fuel in the reporting area."""
+  localVehiclesByFuel: Measure!
   """New type-approved passenger cars and average WLTP emissions from 2020."""
   newPassengerCars(year: Int!): NewPassengerCarFacts
   """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
@@ -4290,6 +4466,40 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Grade nine participation by cohort end year. A pupil can receive more than one type of support."""
+  gradeNineSupport(year: Int!): GradeNineSupportFacts
+  """Estimated pupils receiving learning support in grade nine."""
+  gradeNineLearningSupport: StatisticalSeries!
+  """Estimated pupils attending mother tongue instruction in grade nine."""
+  gradeNineMotherTongue: StatisticalSeries!
+  """Estimated pupils studying Swedish as a second language in grade nine."""
+  gradeNineSecondLanguage: StatisticalSeries!
+  """Learning support by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  learningSupportByBirth: Measure!
+  """Mother tongue teaching by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  motherTongueByBirth: Measure!
+  """Second-language Swedish by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  secondLanguageByBirth: Measure!
+  """Second-language Swedish in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeSwedish: Measure!
+  """Mother tongue in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeLanguages: Measure!
+  """Learning support in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeSupport: Measure!
+  """Mother tongue and learning support in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportAndMotherTongue: Measure!
+  """Learning support and second-language Swedish in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportAndSwedish: Measure!
+  """Support by school operator in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportByOperator: Measure!
+  """Support plans by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  plansByBirth: Measure!
+  """Support plans by sex in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  plansBySex: Measure!
+  """Combined language and learning support in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportCombination: Measure!
+  """Mother tongue and second-language Swedish in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  languageCombination: Measure!
   """Teachers rating access to pupil health staff as very good, by teacher sex."""
   schoolSupport(year: Int!): SchoolSupportFacts
   """Share of male teachers rating pupil health staff access as very good."""
@@ -4829,6 +5039,20 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """Calendar year deliveries and estimated production. Check the different mass units."""
+  dairyAndEggs(year: Int!): DairyAndEggFacts
+  """Eggs weighed in by wholesalers in tonnes."""
+  wholesaleEggReceipts: StatisticalSeries!
+  """Estimated calendar year egg production in tonnes."""
+  estimatedEggOutput: StatisticalSeries!
+  """Milk delivered to dairies in thousands of tonnes."""
+  milkWeighedAtDairies: StatisticalSeries!
+  """Estimated production and eggs received by wholesalers in tonnes."""
+  eggOutput: Measure!
+  """Milk weighed in at dairies in thousands of tonnes."""
+  dairyDeliveries: Measure!
+  """Meat production by livestock category in thousands of tonnes."""
+  meatOutput: Measure!
   """Historical farm production at basic prices in millions of kronor."""
   historicalFarmOutput(year: Int!): HistoricalFarmOutputFacts
   """Machinery in the southern plains of Götaland in survey years."""
@@ -6248,6 +6472,12 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Annual percentage change in GDP volume in the historical expenditure accounts."""
+  historicalOutputGrowth: Reading!
+  """GDP volume relative to 2005 set to 100."""
+  historicalOutputVolume: Reading!
+  """GDP at current market prices in the historical expenditure accounts."""
+  historicalMarketOutput: Reading!
   """Gross domestic product per person in thousands of kronor at 1991 prices."""
   historicRealOutputPerPerson: Reading!
   """Gross domestic product at 1991 prices in millions of kronor."""
@@ -6711,6 +6941,38 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Share of highly educated foreign-born respondents reporting a match."""
+  foreignGraduateJobFit: Reading!
+  """Share of highly educated Swedish-born respondents reporting a match."""
+  domesticGraduateJobFit: Reading!
+  """Private sector participants training entirely in leisure time."""
+  privateSectorLeisureTraining: Reading!
+  """Private sector participants training entirely in working hours."""
+  privateSectorAtWorkTraining: Reading!
+  """Young people outside work and study who had never worked."""
+  youthWithoutExperience: Reading!
+  """Young people outside work and study who had worked before."""
+  youthWithExperience: Reading!
+  """Thousands of hours absent from the main job."""
+  mainJobHoursMissed: Reading!
+  """Employees absent from the main job for at least part of the reference week."""
+  mainJobAbsentees: Reading!
+  """Unpaid overtime in the main job in thousands of hours."""
+  unpaidMainJobHours: Reading!
+  """Paid overtime in the main job in thousands of hours."""
+  paidMainJobHours: Reading!
+  """Share of temporary employees without union affiliation."""
+  temporaryWithoutUnion: Reading!
+  """Share of permanent employees without union affiliation."""
+  permanentWithoutUnion: Reading!
+  """Upper quartile of monthly pay in the 2014–2015 series."""
+  occupationUpperHistory: Reading!
+  """Median monthly pay across all occupations in the 2014–2015 series."""
+  occupationMedianHistory: Reading!
+  """Number employed in central government in January."""
+  januaryGovernmentEmployment: Reading!
+  """Mean salary of monthly paid central government staff in January."""
+  januaryGovernmentSalary: Reading!
   """Hours lost to illness in the reference week, in thousands."""
   weeklyIllnessHours: Reading!
   """People absent due to illness throughout the reference week, in thousands."""
@@ -7038,6 +7300,10 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Passenger cars powered by petrol in Umeå."""
+  umeaPetrolCars: Reading!
+  """Passenger cars powered by electricity in Umeå."""
+  umeaBatteryCars: Reading!
   """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
   newCarMeanEmissions: Reading!
   """New electric passenger cars covered by the emissions report."""
@@ -7141,6 +7407,12 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Estimated pupils receiving learning support in grade nine."""
+  gradeNineLearningSupport: Reading!
+  """Estimated pupils attending mother tongue instruction in grade nine."""
+  gradeNineMotherTongue: Reading!
+  """Estimated pupils studying Swedish as a second language in grade nine."""
+  gradeNineSecondLanguage: Reading!
   """Share of male teachers rating pupil health staff access as very good."""
   menRatingPupilHealthAccess: Reading!
   """Share of female teachers rating pupil health staff access as very good."""
@@ -7298,6 +7570,12 @@ type SwedishEducationYear {
 }
 
 type SwedishAgricultureYear {
+  """Eggs weighed in by wholesalers in tonnes."""
+  wholesaleEggReceipts: Reading!
+  """Estimated calendar year egg production in tonnes."""
+  estimatedEggOutput: Reading!
+  """Milk delivered to dairies in thousands of tonnes."""
+  milkWeighedAtDairies: Reading!
   """Value of animals and animal products at basic prices."""
   animalOutputValue: Reading!
   """Value of crop production including horticulture at basic prices."""
@@ -7823,6 +8101,102 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Enforcement decisions on excess tax in Stockholm County in April."""
+  APRIL_REFUND_DECISIONS
+  """Amount seized from tax refunds in Stockholm County in April."""
+  APRIL_REFUND_AMOUNT
+  """Passenger cars powered by electricity in Umeå."""
+  UMEA_BATTERY_CARS
+  """Passenger cars powered by petrol in Umeå."""
+  UMEA_PETROL_CARS
+  """Dwellings with rental tenure in Umeå."""
+  UMEA_RENTAL_STOCK
+  """Dwellings with cooperative tenure in Umeå."""
+  UMEA_COOPERATIVE_STOCK
+  """Building permit cases registered in Umeå in the year."""
+  UMEA_PERMIT_REGISTRATIONS
+  """Median reported processing days in the Umeå building permit sample."""
+  UMEA_PERMIT_DAYS
+  """Dated Umeå building permit decisions in the processing time report."""
+  UMEA_PERMIT_SAMPLE
+  """Milk delivered to dairies in thousands of tonnes."""
+  MILK_WEIGHED_AT_DAIRIES
+  """Estimated calendar year egg production in tonnes."""
+  ESTIMATED_EGG_OUTPUT
+  """Eggs weighed in by wholesalers in tonnes."""
+  WHOLESALE_EGG_RECEIPTS
+  """GDP at current market prices in the historical expenditure accounts."""
+  HISTORICAL_MARKET_OUTPUT
+  """GDP volume relative to 2005 set to 100."""
+  HISTORICAL_OUTPUT_VOLUME
+  """Annual percentage change in GDP volume in the historical expenditure accounts."""
+  HISTORICAL_OUTPUT_GROWTH
+  """People working on internal research and development in higher education."""
+  HISTORICAL_RESEARCH_STAFF_COUNT
+  """Full-time equivalents in internal research and development in higher education."""
+  UNIVERSITY_RESEARCH_YEARS
+  """Share of the May net sample with a party preference."""
+  MAY_PREFERENCE_SHARE
+  """Share of the May net sample that could not be contacted."""
+  MAY_UNREACHABLE_SHARE
+  """Mean salary of monthly paid central government staff in January."""
+  JANUARY_GOVERNMENT_SALARY
+  """Number employed in central government in January."""
+  JANUARY_GOVERNMENT_EMPLOYMENT
+  """Median monthly pay across all occupations in the 2014–2015 series."""
+  OCCUPATION_MEDIAN_HISTORY
+  """Upper quartile of monthly pay in the 2014–2015 series."""
+  OCCUPATION_UPPER_HISTORY
+  """Share of permanent employees without union affiliation."""
+  PERMANENT_WITHOUT_UNION
+  """Share of temporary employees without union affiliation."""
+  TEMPORARY_WITHOUT_UNION
+  """Paid overtime in the main job in thousands of hours."""
+  PAID_MAIN_JOB_HOURS
+  """Unpaid overtime in the main job in thousands of hours."""
+  UNPAID_MAIN_JOB_HOURS
+  """Employees absent from the main job for at least part of the reference week."""
+  MAIN_JOB_ABSENTEES
+  """Thousands of hours absent from the main job."""
+  MAIN_JOB_HOURS_MISSED
+  """Young people outside work and study who had worked before."""
+  YOUTH_WITH_EXPERIENCE
+  """Young people outside work and study who had never worked."""
+  YOUTH_WITHOUT_EXPERIENCE
+  """Wages reported by central government employers in billions of SEK."""
+  CENTRAL_GOVERNMENT_WAGE_BILL
+  """Preliminary income tax withheld by central government employers in billions of SEK."""
+  CENTRAL_GOVERNMENT_WITHHELD
+  """Estimated pupils studying Swedish as a second language in grade nine."""
+  GRADE_NINE_SECOND_LANGUAGE
+  """Estimated pupils attending mother tongue instruction in grade nine."""
+  GRADE_NINE_MOTHER_TONGUE
+  """Estimated pupils receiving learning support in grade nine."""
+  GRADE_NINE_LEARNING_SUPPORT
+  """Private sector participants training entirely in working hours."""
+  PRIVATE_SECTOR_AT_WORK_TRAINING
+  """Private sector participants training entirely in leisure time."""
+  PRIVATE_SECTOR_LEISURE_TRAINING
+  """Share of respondents very satisfied with their education."""
+  LONG_COURSE_TOP_RATING
+  """Share of employed respondents whose work mostly or fully matched their course."""
+  LONG_COURSE_MATCH_SHARE
+  """Share of entrants aged 18–60 seeking additional courses."""
+  ADULT_EXTRA_COURSE_SHARE
+  """Share of entrants aged 18–60 seeking a complete qualification."""
+  ADULT_QUALIFICATION_SHARE
+  """Share of highly educated Swedish-born respondents reporting a match."""
+  DOMESTIC_GRADUATE_JOB_FIT
+  """Share of highly educated foreign-born respondents reporting a match."""
+  FOREIGN_GRADUATE_JOB_FIT
+  """Share fully agreeing that financial circumstances affected study negatively."""
+  FINANCIAL_STUDY_PRESSURE
+  """Share fully agreeing that social circumstances affected study negatively."""
+  SOCIAL_STUDY_PRESSURE
+  """Share of distance registrations with all credits completed."""
+  DISTANCE_COMPLETION_SHARE
+  """Share of campus registrations with all credits completed."""
+  CAMPUS_COMPLETION_SHARE
   """Mean July air temperature at Lund."""
   JULY_MEAN_LUND
   """Mean July air temperature at Gällivare A."""
@@ -14665,6 +15039,24 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Employment, hours and year-on-year changes. Compare within the same edition and unit."""
+  quarterlyLabourHistory: QuarterlyLabourHistoryChoices
+  """Average employment, hours worked and annual changes. Units vary with the industry classification."""
+  industryLabourHistory: IndustryLabourHistoryChoices
+  """Quarterly spending at current prices under the 1995 framework."""
+  adjustedSpendingHistory: AdjustedSpendingHistoryChoices
+  """Quarterly expenditure in 2013 prices and change from the preceding quarter under the 1995 framework."""
+  adjustedVolumeHistory: AdjustedVolumeHistoryChoices
+  """Quarterly supply, expenditure and year-on-year change under the 1995 framework."""
+  quarterlyExpenditureHistory: QuarterlyExpenditureHistoryChoices
+  """Annual supply and expenditure in the 1995 framework. Compare components within an edition."""
+  expenditureHistory: ExpenditureHistoryChoices
+  """Output, volume and annual change under the 1995 framework. Each edition has its own price or volume reference."""
+  producerOutputHistory: ProducerOutputHistoryChoices
+  """Output and value added by producer and transaction in current prices under the 1995 framework."""
+  currentValueAdded: CurrentValueAddedChoices
+  """GDP at market prices by production sector in the 1968 framework."""
+  sectorOutputHistory: SectorOutputHistoryChoices
   """Quarterly supply and use in current and 1991 prices under the 1968 national accounts."""
   quarterlyExpenditureBalance: QuarterlyExpenditureBalanceChoices
   """Annual supply and use under the 1968 national accounts. The editions overlap in 1980. Check units for supplementary population, per capita and deflator series."""
@@ -17274,6 +17666,100 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersByOrigin: MatchingBarriersByOriginChoices
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersBySubject: MatchingBarriersBySubjectChoices
+  """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  matchingBarriersByAge: MatchingBarriersByAgeChoices
+  """Job satisfaction among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  graduateJobRatingByOrigin: GraduateJobRatingByOriginChoices
+  """Job satisfaction among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  graduateJobRatingBySubject: GraduateJobRatingBySubjectChoices
+  """Job satisfaction among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  graduateJobRatingByAge: GraduateJobRatingByAgeChoices
+  """Education considered sufficient for job tasks among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  sufficientEducationByOrigin: SufficientEducationByOriginChoices
+  """Education considered sufficient for job tasks among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  sufficientEducationBySubject: SufficientEducationBySubjectChoices
+  """Education considered sufficient for job tasks among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  sufficientEducationByAge: SufficientEducationByAgeChoices
+  """Job match among highly educated foreign-born respondents and sex. Margins apply to shares."""
+  degreeFitByOrigin: DegreeFitByOriginChoices
+  """Job match among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  degreeFitBySubject: DegreeFitBySubjectChoices
+  """Job match among highly educated respondents by birthplace and sex. Margins apply to shares."""
+  degreeFitByAge: DegreeFitByAgeChoices
+  """Participants in staff training by timing and union affiliation. A participant can attend several courses."""
+  courseScheduleByAffiliation: CourseScheduleByAffiliationChoices
+  """Participants in staff training by company focus and union affiliation. A participant can attend several courses."""
+  courseFocusByAffiliation: CourseFocusByAffiliationChoices
+  """Participants in staff training by learning format and union affiliation. A participant can attend several courses."""
+  courseFormatByAffiliation: CourseFormatByAffiliationChoices
+  """Participants in staff training by timing and employment sector. A participant can attend several courses."""
+  courseScheduleBySector: CourseScheduleBySectorChoices
+  """Participants in staff training by company focus and employment sector. A participant can attend several courses."""
+  courseFocusBySector: CourseFocusBySectorChoices
+  """Participants in staff training by learning format and employment sector. A participant can attend several courses."""
+  courseFormatBySector: CourseFormatBySectorChoices
+  """Staff training participants by subject and employment sector in thousands."""
+  courseSubjectsBySector: CourseSubjectsBySectorChoices
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByQuarterStatus: YouthInactivityByQuarterStatusChoices
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByStatus: YouthInactivityByStatusChoices
+  """Work and study status at ages 15–24 under earlier definitions. Unknown study status is separate."""
+  youthInactivityByBirthplace: YouthInactivityByBirthplaceChoices
+  """Prior work experience of people aged 15–24 outside employment and study under earlier definitions."""
+  youthWorkHistoryQuarterly: YouthWorkHistoryQuarterlyChoices
+  """Prior work experience of people aged 15–24 outside employment and study under earlier definitions."""
+  youthWorkHistoryAnnual: YouthWorkHistoryAnnualChoices
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  monthlyUnusedCapacityByBirth: MonthlyUnusedCapacityByBirthChoices
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions for ages 16–64."""
+  monthlyUnusedCapacity: MonthlyUnusedCapacityChoices
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  monthlyParentAdditionalHours: MonthlyParentAdditionalHoursChoices
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  monthlyAdditionalHours: MonthlyAdditionalHoursChoices
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  monthlyExtraWork: MonthlyExtraWorkChoices
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  monthlyMainJobAbsence: MonthlyMainJobAbsenceChoices
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions."""
+  monthlyContractMembership: MonthlyContractMembershipChoices
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyUnusedCapacityByBirth: QuarterlyUnusedCapacityByBirthChoices
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions."""
+  quarterlyUnusedCapacity: QuarterlyUnusedCapacityChoices
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  quarterlyParentAdditionalHours: QuarterlyParentAdditionalHoursChoices
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyAdditionalHours: QuarterlyAdditionalHoursChoices
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  quarterlyExtraWork: QuarterlyExtraWorkChoices
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  quarterlyMainJobAbsence: QuarterlyMainJobAbsenceChoices
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions for ages 16–64."""
+  quarterlyContractMembership: QuarterlyContractMembershipChoices
+  """Unused labour supply by birthplace, age and sex. Earlier survey definitions for ages 16–64."""
+  annualUnusedCapacityByBirth: AnnualUnusedCapacityByBirthChoices
+  """Estimated people and hours by component of unused labour supply. Earlier survey definitions."""
+  annualUnusedCapacity: AnnualUnusedCapacityChoices
+  """Overtime and additional hours of employees with children under seven. Earlier survey definitions for ages 16–64."""
+  annualParentAdditionalHours: AnnualParentAdditionalHoursChoices
+  """Extra hours worked by employees by age and sex. Earlier survey definitions for ages 16–64."""
+  annualAdditionalHours: AnnualAdditionalHoursChoices
+  """Employees and hours by compensation in the reference week. Paid and unpaid groups can overlap. Earlier survey definitions."""
+  annualExtraWork: AnnualExtraWorkChoices
+  """Employees absent, hours missed and total employees in the reference week. Earlier survey definitions."""
+  annualMainJobAbsence: AnnualMainJobAbsenceChoices
+  """Employees and shares by contract, union affiliation and sex. Earlier survey definitions."""
+  annualContractMembership: AnnualContractMembershipChoices
+  """Monthly pay, real pay and percentiles by occupation. The editions use different occupation groups and reference prices."""
+  occupationPayHistory: OccupationPayHistoryChoices
+  """Average pay for monthly salaried staff and numbers employed in central government by industry and working time."""
+  governmentMonthlyPay: GovernmentMonthlyPayChoices
   """People absent for the whole week or any part of it and total hours of absence. Hour units vary by survey population. Period selects an annual figure, a quarter or a month where available."""
   absenceByReason: AbsenceByReasonChoices
   """People absent for all or part of the week, with shares and margins. Survey populations overlap. Period selects an annual figure, a quarter or a month where available."""
@@ -18128,6 +18614,8 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Vehicles in traffic by vehicle class and fuel in the reporting area."""
+  localVehiclesByFuel: LocalVehiclesByFuelChoices
   """New type-approved cars by fuel under the WLTP test cycle from 2020. Excludes special-purpose and nationally approved vehicles."""
   registrationsAndEmissions: RegistrationsAndEmissionsChoices
   """New and renewed personalised plate rights issued during the year."""
@@ -18358,6 +18846,32 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Learning support by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  learningSupportByBirth: LearningSupportByBirthChoices
+  """Mother tongue teaching by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  motherTongueByBirth: MotherTongueByBirthChoices
+  """Second-language Swedish by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  secondLanguageByBirth: SecondLanguageByBirthChoices
+  """Second-language Swedish in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeSwedish: MixedGradeSwedishChoices
+  """Mother tongue in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeLanguages: MixedGradeLanguagesChoices
+  """Learning support in mixed grades in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  mixedGradeSupport: MixedGradeSupportChoices
+  """Mother tongue and learning support in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportAndMotherTongue: SupportAndMotherTongueChoices
+  """Learning support and second-language Swedish in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportAndSwedish: SupportAndSwedishChoices
+  """Support by school operator in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportByOperator: SupportByOperatorChoices
+  """Support plans by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  plansByBirth: PlansByBirthChoices
+  """Support plans by sex in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  plansBySex: PlansBySexChoices
+  """Combined language and learning support in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  supportCombination: SupportCombinationChoices
+  """Mother tongue and second-language Swedish in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
+  languageCombination: LanguageCombinationChoices
   """Residents aged 16–74 by sex, age, birthplace, educational level and field of study."""
   populationByEducation: PopulationByEducationChoices
   """Credit bands among highly educated survey participants by subject, birthplace and sex."""
@@ -18739,6 +19253,12 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Estimated production and eggs received by wholesalers in tonnes."""
+  eggOutput: EggOutputChoices
+  """Milk weighed in at dairies in thousands of tonnes."""
+  dairyDeliveries: DairyDeliveriesChoices
+  """Meat production by livestock category in thousands of tonnes."""
+  meatOutput: MeatOutputChoices
   """Production at basic prices, intermediate costs and farm income through 2007 in millions of kronor. Components and subtotals overlap."""
   historicalFarmAccounts: HistoricalFarmAccountsChoices
   """Tonnes of ammonia from animal manure by production area, animal, manure type and emission process."""
@@ -20150,6 +20670,32 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Building permit cases in Umeå. Registrations and decisions can fall in different years. The final year is partial."""
+  buildingPermits(year: Int!): BuildingPermitFacts
+  """Selected tenure categories in Umeå."""
+  localDwellingStock(year: Int!): LocalDwellingFacts
+  """Dated Umeå building permit decisions in the processing time report."""
+  umeaPermitSample: StatisticalSeries!
+  """Median reported processing days in the Umeå building permit sample."""
+  umeaPermitDays: StatisticalSeries!
+  """Building permit cases registered in Umeå in the year."""
+  umeaPermitRegistrations: StatisticalSeries!
+  """Dwellings with cooperative tenure in Umeå."""
+  umeaCooperativeStock: StatisticalSeries!
+  """Dwellings with rental tenure in Umeå."""
+  umeaRentalStock: StatisticalSeries!
+  """Median reported days and sample size for dated permit or notification decisions by decision year."""
+  planningTimes: Measure!
+  """Decisions by event year and outcome. Several decisions can relate to one project."""
+  planningDecisions: Measure!
+  """Events by year and kind of case. A case can have several visits."""
+  planningVisits: Measure!
+  """Applications and other cases by registration year. Includes supervision."""
+  planningCases: Measure!
+  """Dwellings in the reporting area by tenure, including unknown tenure."""
+  localTenureStock: Measure!
+  """Dwellings in the reporting area by type of building."""
+  localBuildingStock: Measure!
   """Revised rent for all rental apartments and its margin in kronor."""
   rentRevision(year: Int!): RentRevisionFacts
   """Stockholm municipality proceedings in the reporting year. People and cases have different units."""
@@ -20805,6 +21351,16 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Dated Umeå building permit decisions in the processing time report."""
+  umeaPermitSample: Reading!
+  """Median reported processing days in the Umeå building permit sample."""
+  umeaPermitDays: Reading!
+  """Building permit cases registered in Umeå in the year."""
+  umeaPermitRegistrations: Reading!
+  """Dwellings with cooperative tenure in Umeå."""
+  umeaCooperativeStock: Reading!
+  """Dwellings with rental tenure in Umeå."""
+  umeaRentalStock: Reading!
   """Margin of error in kronor for the revised monthly rent."""
   revisedRentMargin: Reading!
   """Revised monthly rent per apartment across all owners and dwelling sizes."""
@@ -21008,6 +21564,18 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Median reported days and sample size for dated permit or notification decisions by decision year."""
+  planningTimes: PlanningTimesChoices
+  """Decisions by event year and outcome. Several decisions can relate to one project."""
+  planningDecisions: PlanningDecisionsChoices
+  """Events by year and kind of case. A case can have several visits."""
+  planningVisits: PlanningVisitsChoices
+  """Applications and other cases by registration year. Includes supervision."""
+  planningCases: PlanningCasesChoices
+  """Dwellings in the reporting area by tenure, including unknown tenure."""
+  localTenureStock: LocalTenureStockChoices
+  """Dwellings in the reporting area by type of building."""
+  localBuildingStock: LocalBuildingStockChoices
   """Counts of houses and amounts per house by floor area and completion period. Total expenditure includes repayments."""
   ownerHouseExpenses: OwnerHouseExpensesChoices
   """Revised monthly rent per dwelling, annualised rent per square metre and change by owner, building period and dwelling size."""
@@ -23178,6 +23746,16 @@ input SwedishIncomeSupportSelection {
 }
 
 type SwedishDebtEnforcement {
+  """Tax refund enforcement in Stockholm County in April."""
+  refundSeizures(year: Int!): RefundSeizureFacts
+  """Amount seized from tax refunds in Stockholm County in April."""
+  aprilRefundAmount: StatisticalSeries!
+  """Enforcement decisions on excess tax in Stockholm County in April."""
+  aprilRefundDecisions: StatisticalSeries!
+  """Decisions and amounts taken from excess tax by county and month. Small figures can be withheld."""
+  seizedRefunds: Measure!
+  """Debtors, public claims and amounts filed without a basic fee. A suppressed count can accompany a published amount."""
+  feeExemptClaims: Measure!
   """Vehicle tax debt assigned to named municipalities. Excludes cases with unknown municipality."""
   vehicleTaxDebt(year: Int!): VehicleTaxDebtFacts
   """Vehicle tax debt in kronor with a known municipality."""
@@ -23231,6 +23809,10 @@ type SwedishDebtEnforcement {
 }
 
 type SwedishDebtEnforcementYear {
+  """Amount seized from tax refunds in Stockholm County in April."""
+  aprilRefundAmount: Reading!
+  """Enforcement decisions on excess tax in Stockholm County in April."""
+  aprilRefundDecisions: Reading!
   """Vehicle tax debt in kronor with a known municipality."""
   vehicleTaxAmount: Reading!
   """Vehicle tax cases with a known municipality. A person may have multiple cases."""
@@ -23256,6 +23838,10 @@ type SwedishDebtEnforcementYear {
 }
 
 input SwedishDebtEnforcementSelection {
+  """Decisions and amounts taken from excess tax by county and month. Small figures can be withheld."""
+  seizedRefunds: SeizedRefundsChoices
+  """Debtors, public claims and amounts filed without a basic fee. A suppressed count can accompany a published amount."""
+  feeExemptClaims: FeeExemptClaimsChoices
   """Cases and amounts in kronor assigned to named municipalities. Excludes unlocated cases and published subtotals. Several cases can concern one debtor."""
   vehicleLiabilities: VehicleLiabilitiesChoices
   """Standard amounts in kronor used when attaching earnings. Each payment period has its own published amount."""
@@ -28496,6 +29082,20 @@ input SwedishCivilSocietySelection {
 }
 
 type SwedishTaxation {
+  """Central government annual employer reports."""
+  reportedPayroll(year: Int!): ReportedPayrollFacts
+  """Preliminary income tax withheld by central government employers in billions of SEK."""
+  centralGovernmentWithheld: StatisticalSeries!
+  """Wages reported by central government employers in billions of SEK."""
+  centralGovernmentWageBill: StatisticalSeries!
+  """Historical wages, preliminary tax and statements by industry and sex."""
+  industryWithholdingBySex: Measure!
+  """Historical wages, preliminary income tax, workplaces and statements by industry."""
+  industryWithholding: Measure!
+  """Annual employer reports, wages and preliminary taxes by sector and sex. Unknown sex is separate."""
+  sectorWithholdingBySex: Measure!
+  """Payroll, preliminary income tax, workplaces and statements by sector. The two reporting systems overlap."""
+  sectorWithholding: Measure!
   """National tax base and tax capacity per resident."""
   taxCapacity(year: Int!): TaxCapacityFacts
   """Swedish tax capacity in kronor per resident."""
@@ -28573,6 +29173,10 @@ type SwedishTaxation {
 }
 
 type SwedishTaxationYear {
+  """Preliminary income tax withheld by central government employers in billions of SEK."""
+  centralGovernmentWithheld: Reading!
+  """Wages reported by central government employers in billions of SEK."""
+  centralGovernmentWageBill: Reading!
   """Swedish tax capacity in kronor per resident."""
   taxCapacityPerResident: Reading!
   """Total tax base in kronor for Sweden."""
@@ -28600,6 +29204,14 @@ type SwedishTaxationYear {
 }
 
 input SwedishTaxationSelection {
+  """Historical wages, preliminary tax and statements by industry and sex."""
+  industryWithholdingBySex: IndustryWithholdingBySexChoices
+  """Historical wages, preliminary income tax, workplaces and statements by industry."""
+  industryWithholding: IndustryWithholdingChoices
+  """Annual employer reports, wages and preliminary taxes by sector and sex. Unknown sex is separate."""
+  sectorWithholdingBySex: SectorWithholdingBySexChoices
+  """Payroll, preliminary income tax, workplaces and statements by sector. The two reporting systems overlap."""
+  sectorWithholding: SectorWithholdingChoices
   """Tax base in kronor, tax capacity per resident and share of the national mean for Sweden."""
   taxableCapacity: TaxableCapacityChoices
   """National burial fee and church fee including the burial fee as percentages."""
@@ -36310,6 +36922,56 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Share of course registrations with all credits completed in the 2010 survey."""
+  courseCredits(year: Int!): CourseCreditFacts
+  """University students aged 19–64 in spring 2007 who fully agreed that circumstances harmed their studies."""
+  studentPressures(year: Int!): StudentPressureFacts
+  """Share of campus registrations with all credits completed."""
+  campusCompletionShare: StatisticalSeries!
+  """Share of distance registrations with all credits completed."""
+  distanceCompletionShare: StatisticalSeries!
+  """Share fully agreeing that social circumstances affected study negatively."""
+  socialStudyPressure: StatisticalSeries!
+  """Share fully agreeing that financial circumstances affected study negatively."""
+  financialStudyPressure: StatisticalSeries!
+  """Sources of support during study in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  studentLivelihood: Measure!
+  """Student activities in autumn in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  studentActivities: Measure!
+  """Overall course satisfaction in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  overallCourseRating: Measure!
+  """Ratings of teacher availability in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  teacherAvailability: Measure!
+  """Learning centre visits in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  learningCentreVisits: Measure!
+  """Ratings of learning technology in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  platformRatings: Measure!
+  """Ratings of course features in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseRatings: Measure!
+  """Weekly time spent studying in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseStudyTime: Measure!
+  """Reasons for choosing distance study in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  distanceReasons: Measure!
+  """Reasons for applying to a course in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseApplicationReasons: Measure!
+  """Reasons for incomplete courses in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  unfinishedCourseReasons: Measure!
+  """Completion of all course credits in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseCreditsEarned: Measure!
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByAge: Measure!
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByBirthplace: Measure!
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByField: Measure!
+  """Education satisfaction by degree type for graduates by field of education in the follow-up survey. Values count individuals."""
+  degreeSatisfaction: Measure!
+  """Satisfaction with completed education for the 2000/01 graduating class in the follow-up survey. Values count individuals."""
+  graduateStudyRating: Measure!
+  """Job match by degree type for graduates by field of education in the follow-up survey. Values count individuals."""
+  degreeMatch: Measure!
+  """Job match after graduation for the 2000/01 graduating class in the follow-up survey. Values count individuals."""
+  graduateMatch: Measure!
   """Students earning their first higher education degree by age and sex. Select the academic year ending in the given year."""
   firstUniversityDegrees: Measure!
   """Selected professional degrees by academic end year across sexes."""
@@ -36395,6 +37057,14 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Share of campus registrations with all credits completed."""
+  campusCompletionShare: Reading!
+  """Share of distance registrations with all credits completed."""
+  distanceCompletionShare: Reading!
+  """Share fully agreeing that social circumstances affected study negatively."""
+  socialStudyPressure: Reading!
+  """Share fully agreeing that financial circumstances affected study negatively."""
+  financialStudyPressure: Reading!
   """Civilingenjör degrees or equivalent by academic end year."""
   engineeringDegrees: Reading!
   """Medical degrees or equivalent awarded in the academic year ending in the selected year."""
@@ -36422,6 +37092,44 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Sources of support during study in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  studentLivelihood: StudentLivelihoodChoices
+  """Student activities in autumn in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  studentActivities: StudentActivitiesChoices
+  """Overall course satisfaction in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  overallCourseRating: OverallCourseRatingChoices
+  """Ratings of teacher availability in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  teacherAvailability: TeacherAvailabilityChoices
+  """Learning centre visits in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  learningCentreVisits: LearningCentreVisitsChoices
+  """Ratings of learning technology in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  platformRatings: PlatformRatingsChoices
+  """Ratings of course features in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseRatings: CourseRatingsChoices
+  """Weekly time spent studying in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseStudyTime: CourseStudyTimeChoices
+  """Reasons for choosing distance study in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  distanceReasons: DistanceReasonsChoices
+  """Reasons for applying to a course in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseApplicationReasons: CourseApplicationReasonsChoices
+  """Reasons for incomplete courses in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  unfinishedCourseReasons: UnfinishedCourseReasonsChoices
+  """Completion of all course credits in the 2010 survey across all counties. Counts and shares refer to course registrations."""
+  courseCreditsEarned: CourseCreditsEarnedChoices
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByAge: StudyPressuresByAgeChoices
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByBirthplace: StudyPressuresByBirthplaceChoices
+  """Agreement that financial or social circumstances negatively affected university studies in spring 2007."""
+  studyPressuresByField: StudyPressuresByFieldChoices
+  """Education satisfaction by degree type for graduates by field of education in the follow-up survey. Values count individuals."""
+  degreeSatisfaction: DegreeSatisfactionChoices
+  """Satisfaction with completed education for the 2000/01 graduating class in the follow-up survey. Values count individuals."""
+  graduateStudyRating: GraduateStudyRatingChoices
+  """Job match by degree type for graduates by field of education in the follow-up survey. Values count individuals."""
+  degreeMatch: DegreeMatchChoices
+  """Job match after graduation for the 2000/01 graduating class in the follow-up survey. Values count individuals."""
+  graduateMatch: GraduateMatchChoices
   """Students earning their first higher education degree by age and sex. Select the academic year ending in the given year."""
   firstUniversityDegrees: FirstUniversityDegreesChoices
   """Degrees awarded by profession and sex. Year denotes the end of the academic year."""
@@ -36473,6 +37181,32 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Reasons given in 2003 for entering adult education in autumn 2000. Responses can overlap."""
+  adultStudyMotives(year: Int!): AdultStudyMotiveFacts
+  """Follow-up of the 2002/03 long folk high school course cohort in 2006."""
+  longCourseFollowUp(year: Int!): LongCourseFollowUpFacts
+  """Share of entrants aged 18–60 seeking a complete qualification."""
+  adultQualificationShare: StatisticalSeries!
+  """Share of entrants aged 18–60 seeking additional courses."""
+  adultExtraCourseShare: StatisticalSeries!
+  """Share of employed respondents whose work mostly or fully matched their course."""
+  longCourseMatchShare: StatisticalSeries!
+  """Share of respondents very satisfied with their education."""
+  longCourseTopRating: StatisticalSeries!
+  """Main activity of municipal adult education entrants by semester, reported in 2003."""
+  adultStudentTerms: Measure!
+  """Main activity of municipal adult education entrants in week 15 of 2003."""
+  adultStudentActivity: Measure!
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByEducation: Measure!
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByBirthplace: Measure!
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByAge: Measure!
+  """How participants who completed long folk high school courses in 2002/03 rated their education in 2006."""
+  folkCourseSatisfaction: Measure!
+  """How employed participants in the 2002/03 folk high school cohort rated their job match in April 2006."""
+  folkCourseMatch: Measure!
   """Staff training during working hours across all sectors."""
   trainingSchedule(year: Int!): TrainingScheduleFacts
   """Driving instructor graduates and outcomes one year later. Choose the cohort end year."""
@@ -36884,6 +37618,14 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Share of entrants aged 18–60 seeking a complete qualification."""
+  adultQualificationShare: Reading!
+  """Share of entrants aged 18–60 seeking additional courses."""
+  adultExtraCourseShare: Reading!
+  """Share of employed respondents whose work mostly or fully matched their course."""
+  longCourseMatchShare: Reading!
+  """Share of respondents very satisfied with their education."""
+  longCourseTopRating: Reading!
   """Published share for men taking staff training during working hours."""
   menTrainingDuringWork: Reading!
   """Published share for women taking staff training during working hours."""
@@ -36993,6 +37735,20 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Main activity of municipal adult education entrants by semester, reported in 2003."""
+  adultStudentTerms: AdultStudentTermsChoices
+  """Main activity of municipal adult education entrants in week 15 of 2003."""
+  adultStudentActivity: AdultStudentActivityChoices
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByEducation: StudyMotivesByEducationChoices
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByBirthplace: StudyMotivesByBirthplaceChoices
+  """Reasons for starting municipal adult education in autumn 2000, reported in 2003."""
+  studyMotivesByAge: StudyMotivesByAgeChoices
+  """How participants who completed long folk high school courses in 2002/03 rated their education in 2006."""
+  folkCourseSatisfaction: FolkCourseSatisfactionChoices
+  """How employed participants in the 2002/03 folk high school cohort rated their job match in April 2006."""
+  folkCourseMatch: FolkCourseMatchChoices
   """Learning methods and frequency among adults aged 20–74 by sex and education."""
   independentLearning: IndependentLearningChoices
   """Reasons for taking a course among participants aged 20–74 by sex."""
@@ -37723,6 +38479,16 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Party preference survey responses in the May net sample."""
+  mayResponses(year: Int!): MayResponseFacts
+  """Share of the May net sample that could not be contacted."""
+  mayUnreachableShare: StatisticalSeries!
+  """Share of the May net sample with a party preference."""
+  mayPreferenceShare: StatisticalSeries!
+  """Net sample shares by age and response, separating first-time voters."""
+  surveyContactByAge: Measure!
+  """Shares of the full net sample by response status, including refusals and unsuccessful contacts."""
+  surveyContact: Measure!
   """Survey uncertainty in percentage points for positive assessments of library services."""
   libraryUncertainty(year: Int!): LibraryUncertaintyFacts
   """Uncertainty of the share reporting a good digital library collection."""
@@ -38116,6 +38882,10 @@ type SwedishPublicOpinion {
 }
 
 type SwedishPublicOpinionYear {
+  """Share of the May net sample that could not be contacted."""
+  mayUnreachableShare: Reading!
+  """Share of the May net sample with a party preference."""
+  mayPreferenceShare: Reading!
   """Uncertainty of the share reporting a good digital library collection."""
   digitalCollectionUncertainty: Reading!
   """Uncertainty of the share reporting a good supply of books and periodicals."""
@@ -38197,6 +38967,10 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Net sample shares by age and response, separating first-time voters."""
+  surveyContactByAge: SurveyContactByAgeChoices
+  """Shares of the full net sample by response status, including refusals and unsuccessful contacts."""
+  surveyContact: SurveyContactChoices
   """Published uncertainty in percentage points for positive assessments of public services, low concern about online threats and confidence in staff. Select the same subject and sex as the estimate."""
   serviceSurveyUncertainty: ServiceSurveyUncertaintyChoices
   """Percent of the net sample by response status with margins through 2010. Includes refusals and people who could not be contacted."""
@@ -39664,6 +40438,14 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Research staff and expenditure at higher education institutions."""
+  researchResources(year: Int!): ResearchResourceFacts
+  """Full-time equivalents in internal research and development in higher education."""
+  universityResearchYears: StatisticalSeries!
+  """People working on internal research and development in higher education."""
+  historicalResearchStaffCount: StatisticalSeries!
+  """People and full-time equivalents in internal research and spending on internal and external work by sector."""
+  sectorResearchInputs: Measure!
   """Full-time students and research effort among doctoral students without employment, by funding status and institution."""
   doctoralEffortByInstitution: Measure!
   """Full-time students and research effort among doctoral students without employment, by funding status and authority."""
@@ -40035,6 +40817,10 @@ type SwedishResearchAndDevelopment {
 }
 
 type SwedishResearchAndDevelopmentYear {
+  """Full-time equivalents in internal research and development in higher education."""
+  universityResearchYears: Reading!
+  """People working on internal research and development in higher education."""
+  historicalResearchStaffCount: Reading!
   """In-house research and development by universities through 2017."""
   historicalAcademicResearchSpending: Reading!
   """In-house research and development by businesses through 2017."""
@@ -40110,6 +40896,8 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """People and full-time equivalents in internal research and spending on internal and external work by sector."""
+  sectorResearchInputs: SectorResearchInputsChoices
   """Full-time students and research effort among doctoral students without employment, by funding status and institution."""
   doctoralEffortByInstitution: DoctoralEffortByInstitutionChoices
   """Full-time students and research effort among doctoral students without employment, by funding status and authority."""
@@ -77983,4 +78771,1074 @@ type WeeklyAbsenceFacts {
   wholeWeek: AnnualFact!
   """Hours lost to illness in the reference week, in thousands."""
   hours: AnnualFact!
+}
+
+"""Choose exact labels from feeExemptClaims.classifications. Omit a choice to browse."""
+input FeeExemptClaimsChoices {
+  county: String
+  month: String
+  party: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from seizedRefunds.classifications. Omit a choice to browse."""
+input SeizedRefundsChoices {
+  county: String
+  month: String
+  statistic: String
+}
+
+"""Choose exact labels from localVehiclesByFuel.classifications. Omit a choice to browse."""
+input LocalVehiclesByFuelChoices {
+  area: String
+  vehicle: String
+  fuel: String
+}
+
+"""Choose exact labels from localBuildingStock.classifications. Omit a choice to browse."""
+input LocalBuildingStockChoices {
+  area: String
+  building: String
+}
+
+"""Choose exact labels from localTenureStock.classifications. Omit a choice to browse."""
+input LocalTenureStockChoices {
+  area: String
+  tenure: String
+}
+
+"""Choose exact labels from planningCases.classifications. Omit a choice to browse."""
+input PlanningCasesChoices {
+  area: String
+  kind: String
+}
+
+"""Choose exact labels from planningVisits.classifications. Omit a choice to browse."""
+input PlanningVisitsChoices {
+  area: String
+  kind: String
+  event: String
+}
+
+"""Choose exact labels from planningDecisions.classifications. Omit a choice to browse."""
+input PlanningDecisionsChoices {
+  area: String
+  kind: String
+  outcome: String
+}
+
+"""Choose exact labels from planningTimes.classifications. Omit a choice to browse."""
+input PlanningTimesChoices {
+  area: String
+  kind: String
+  statistic: String
+}
+
+"""Choose exact labels from meatOutput.classifications. Omit a choice to browse."""
+input MeatOutputChoices {
+  livestock: String
+}
+
+"""Choose exact labels from dairyDeliveries.classifications. Omit a choice to browse."""
+input DairyDeliveriesChoices {
+  product: String
+}
+
+"""Choose exact labels from eggOutput.classifications. Omit a choice to browse."""
+input EggOutputChoices {
+  flow: String
+}
+
+"""Choose exact labels from sectorOutputHistory.classifications. Omit a choice to browse."""
+input SectorOutputHistoryChoices {
+  sector: String
+}
+
+"""Choose exact labels from currentValueAdded.classifications. Omit a choice to browse."""
+input CurrentValueAddedChoices {
+  transaction: String
+}
+
+"""Choose exact labels from producerOutputHistory.classifications. Omit a choice to browse."""
+input ProducerOutputHistoryChoices {
+  edition: String
+  transaction: String
+  statistic: String
+}
+
+"""Choose exact labels from expenditureHistory.classifications. Omit a choice to browse."""
+input ExpenditureHistoryChoices {
+  edition: String
+  component: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyExpenditureHistory.classifications. Omit a choice to browse."""
+input QuarterlyExpenditureHistoryChoices {
+  component: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedVolumeHistory.classifications. Omit a choice to browse."""
+input AdjustedVolumeHistoryChoices {
+  component: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedSpendingHistory.classifications. Omit a choice to browse."""
+input AdjustedSpendingHistoryChoices {
+  component: String
+  quarter: String
+}
+
+"""Choose exact labels from industryLabourHistory.classifications. Omit a choice to browse."""
+input IndustryLabourHistoryChoices {
+  edition: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyLabourHistory.classifications. Omit a choice to browse."""
+input QuarterlyLabourHistoryChoices {
+  edition: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from sectorResearchInputs.classifications. Omit a choice to browse."""
+input SectorResearchInputsChoices {
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from surveyContact.classifications. Omit a choice to browse."""
+input SurveyContactChoices {
+  status: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from surveyContactByAge.classifications. Omit a choice to browse."""
+input SurveyContactByAgeChoices {
+  age: String
+  status: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from governmentMonthlyPay.classifications. Omit a choice to browse."""
+input GovernmentMonthlyPayChoices {
+  industry: String
+  sex: String
+  schedule: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from occupationPayHistory.classifications. Omit a choice to browse."""
+input OccupationPayHistoryChoices {
+  edition: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualContractMembership.classifications. Omit a choice to browse."""
+input AnnualContractMembershipChoices {
+  population: String
+  contract: String
+  affiliation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualMainJobAbsence.classifications. Omit a choice to browse."""
+input AnnualMainJobAbsenceChoices {
+  population: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from annualExtraWork.classifications. Omit a choice to browse."""
+input AnnualExtraWorkChoices {
+  population: String
+  compensation: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from annualAdditionalHours.classifications. Omit a choice to browse."""
+input AnnualAdditionalHoursChoices {
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from annualParentAdditionalHours.classifications. Omit a choice to browse."""
+input AnnualParentAdditionalHoursChoices {
+  sex: String
+}
+
+"""Choose exact labels from annualUnusedCapacity.classifications. Omit a choice to browse."""
+input AnnualUnusedCapacityChoices {
+  population: String
+  component: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from annualUnusedCapacityByBirth.classifications. Omit a choice to browse."""
+input AnnualUnusedCapacityByBirthChoices {
+  component: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyContractMembership.classifications. Omit a choice to browse."""
+input QuarterlyContractMembershipChoices {
+  contract: String
+  affiliation: String
+  sex: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyMainJobAbsence.classifications. Omit a choice to browse."""
+input QuarterlyMainJobAbsenceChoices {
+  population: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyExtraWork.classifications. Omit a choice to browse."""
+input QuarterlyExtraWorkChoices {
+  population: String
+  compensation: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyAdditionalHours.classifications. Omit a choice to browse."""
+input QuarterlyAdditionalHoursChoices {
+  sex: String
+  age: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyParentAdditionalHours.classifications. Omit a choice to browse."""
+input QuarterlyParentAdditionalHoursChoices {
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyUnusedCapacity.classifications. Omit a choice to browse."""
+input QuarterlyUnusedCapacityChoices {
+  population: String
+  component: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyUnusedCapacityByBirth.classifications. Omit a choice to browse."""
+input QuarterlyUnusedCapacityByBirthChoices {
+  component: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyContractMembership.classifications. Omit a choice to browse."""
+input MonthlyContractMembershipChoices {
+  population: String
+  contract: String
+  affiliation: String
+  sex: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyMainJobAbsence.classifications. Omit a choice to browse."""
+input MonthlyMainJobAbsenceChoices {
+  population: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyExtraWork.classifications. Omit a choice to browse."""
+input MonthlyExtraWorkChoices {
+  population: String
+  compensation: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyAdditionalHours.classifications. Omit a choice to browse."""
+input MonthlyAdditionalHoursChoices {
+  sex: String
+  age: String
+  month: String
+}
+
+"""Choose exact labels from monthlyParentAdditionalHours.classifications. Omit a choice to browse."""
+input MonthlyParentAdditionalHoursChoices {
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from monthlyUnusedCapacity.classifications. Omit a choice to browse."""
+input MonthlyUnusedCapacityChoices {
+  component: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyUnusedCapacityByBirth.classifications. Omit a choice to browse."""
+input MonthlyUnusedCapacityByBirthChoices {
+  component: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from youthWorkHistoryAnnual.classifications. Omit a choice to browse."""
+input YouthWorkHistoryAnnualChoices {
+  sex: String
+  experience: String
+  statistic: String
+}
+
+"""Choose exact labels from youthWorkHistoryQuarterly.classifications. Omit a choice to browse."""
+input YouthWorkHistoryQuarterlyChoices {
+  sex: String
+  experience: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from youthInactivityByBirthplace.classifications. Omit a choice to browse."""
+input YouthInactivityByBirthplaceChoices {
+  sex: String
+  birthplace: String
+  participation: String
+  statistic: String
+}
+
+"""Choose exact labels from youthInactivityByStatus.classifications. Omit a choice to browse."""
+input YouthInactivityByStatusChoices {
+  sex: String
+  status: String
+  participation: String
+  statistic: String
+}
+
+"""Choose exact labels from youthInactivityByQuarterStatus.classifications. Omit a choice to browse."""
+input YouthInactivityByQuarterStatusChoices {
+  sex: String
+  status: String
+  participation: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from courseSubjectsBySector.classifications. Omit a choice to browse."""
+input CourseSubjectsBySectorChoices {
+  sector: String
+  subject: String
+}
+
+"""Choose exact labels from courseFormatBySector.classifications. Omit a choice to browse."""
+input CourseFormatBySectorChoices {
+  sector: String
+  format: String
+}
+
+"""Choose exact labels from courseFocusBySector.classifications. Omit a choice to browse."""
+input CourseFocusBySectorChoices {
+  sector: String
+  focus: String
+}
+
+"""Choose exact labels from courseScheduleBySector.classifications. Omit a choice to browse."""
+input CourseScheduleBySectorChoices {
+  sector: String
+  schedule: String
+}
+
+"""Choose exact labels from courseFormatByAffiliation.classifications. Omit a choice to browse."""
+input CourseFormatByAffiliationChoices {
+  affiliation: String
+  format: String
+}
+
+"""Choose exact labels from courseFocusByAffiliation.classifications. Omit a choice to browse."""
+input CourseFocusByAffiliationChoices {
+  affiliation: String
+  focus: String
+}
+
+"""Choose exact labels from courseScheduleByAffiliation.classifications. Omit a choice to browse."""
+input CourseScheduleByAffiliationChoices {
+  affiliation: String
+  schedule: String
+}
+
+"""Choose exact labels from degreeFitByAge.classifications. Omit a choice to browse."""
+input DegreeFitByAgeChoices {
+  match: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from degreeFitBySubject.classifications. Omit a choice to browse."""
+input DegreeFitBySubjectChoices {
+  match: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from degreeFitByOrigin.classifications. Omit a choice to browse."""
+input DegreeFitByOriginChoices {
+  match: String
+  origin: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sufficientEducationByAge.classifications. Omit a choice to browse."""
+input SufficientEducationByAgeChoices {
+  level: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sufficientEducationBySubject.classifications. Omit a choice to browse."""
+input SufficientEducationBySubjectChoices {
+  level: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sufficientEducationByOrigin.classifications. Omit a choice to browse."""
+input SufficientEducationByOriginChoices {
+  level: String
+  origin: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from graduateJobRatingByAge.classifications. Omit a choice to browse."""
+input GraduateJobRatingByAgeChoices {
+  rating: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from graduateJobRatingBySubject.classifications. Omit a choice to browse."""
+input GraduateJobRatingBySubjectChoices {
+  rating: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from graduateJobRatingByOrigin.classifications. Omit a choice to browse."""
+input GraduateJobRatingByOriginChoices {
+  rating: String
+  origin: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from matchingBarriersByAge.classifications. Omit a choice to browse."""
+input MatchingBarriersByAgeChoices {
+  barrier: String
+  agreement: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from matchingBarriersBySubject.classifications. Omit a choice to browse."""
+input MatchingBarriersBySubjectChoices {
+  barrier: String
+  agreement: String
+  subject: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from matchingBarriersByOrigin.classifications. Omit a choice to browse."""
+input MatchingBarriersByOriginChoices {
+  barrier: String
+  agreement: String
+  origin: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sectorWithholding.classifications. Omit a choice to browse."""
+input SectorWithholdingChoices {
+  edition: String
+  sector: String
+  statistic: String
+}
+
+"""Choose exact labels from sectorWithholdingBySex.classifications. Omit a choice to browse."""
+input SectorWithholdingBySexChoices {
+  sector: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from industryWithholding.classifications. Omit a choice to browse."""
+input IndustryWithholdingChoices {
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from industryWithholdingBySex.classifications. Omit a choice to browse."""
+input IndustryWithholdingBySexChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from languageCombination.classifications. Omit a choice to browse."""
+input LanguageCombinationChoices {
+  sex: String
+  motherTongue: String
+  swedish: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from supportCombination.classifications. Omit a choice to browse."""
+input SupportCombinationChoices {
+  birthplace: String
+  support: String
+  motherTongue: String
+  swedish: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from plansBySex.classifications. Omit a choice to browse."""
+input PlansBySexChoices {
+  sex: String
+  support: String
+  plan: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from plansByBirth.classifications. Omit a choice to browse."""
+input PlansByBirthChoices {
+  birthplace: String
+  support: String
+  plan: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from supportByOperator.classifications. Omit a choice to browse."""
+input SupportByOperatorChoices {
+  sex: String
+  operator: String
+  grade: String
+  support: String
+  statistic: String
+}
+
+"""Choose exact labels from supportAndSwedish.classifications. Omit a choice to browse."""
+input SupportAndSwedishChoices {
+  sex: String
+  support: String
+  swedish: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from supportAndMotherTongue.classifications. Omit a choice to browse."""
+input SupportAndMotherTongueChoices {
+  sex: String
+  motherTongue: String
+  support: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from mixedGradeSupport.classifications. Omit a choice to browse."""
+input MixedGradeSupportChoices {
+  sex: String
+  support: String
+  mixedGrades: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from mixedGradeLanguages.classifications. Omit a choice to browse."""
+input MixedGradeLanguagesChoices {
+  sex: String
+  motherTongue: String
+  mixedGrades: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from mixedGradeSwedish.classifications. Omit a choice to browse."""
+input MixedGradeSwedishChoices {
+  sex: String
+  swedish: String
+  mixedGrades: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from secondLanguageByBirth.classifications. Omit a choice to browse."""
+input SecondLanguageByBirthChoices {
+  sex: String
+  birthplace: String
+  swedish: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from motherTongueByBirth.classifications. Omit a choice to browse."""
+input MotherTongueByBirthChoices {
+  sex: String
+  birthplace: String
+  motherTongue: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from learningSupportByBirth.classifications. Omit a choice to browse."""
+input LearningSupportByBirthChoices {
+  sex: String
+  birthplace: String
+  support: String
+  grade: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseMatch.classifications. Omit a choice to browse."""
+input FolkCourseMatchChoices {
+  match: String
+  sex: String
+  course: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseSatisfaction.classifications. Omit a choice to browse."""
+input FolkCourseSatisfactionChoices {
+  rating: String
+  sex: String
+  course: String
+  statistic: String
+}
+
+"""Choose exact labels from studyMotivesByAge.classifications. Omit a choice to browse."""
+input StudyMotivesByAgeChoices {
+  motive: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyMotivesByBirthplace.classifications. Omit a choice to browse."""
+input StudyMotivesByBirthplaceChoices {
+  motive: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyMotivesByEducation.classifications. Omit a choice to browse."""
+input StudyMotivesByEducationChoices {
+  motive: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultStudentActivity.classifications. Omit a choice to browse."""
+input AdultStudentActivityChoices {
+  activity: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultStudentTerms.classifications. Omit a choice to browse."""
+input AdultStudentTermsChoices {
+  activity: String
+  semester: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from graduateMatch.classifications. Omit a choice to browse."""
+input GraduateMatchChoices {
+  field: String
+  sex: String
+  match: String
+}
+
+"""Choose exact labels from degreeMatch.classifications. Omit a choice to browse."""
+input DegreeMatchChoices {
+  degree: String
+  field: String
+  sex: String
+  match: String
+}
+
+"""Choose exact labels from graduateStudyRating.classifications. Omit a choice to browse."""
+input GraduateStudyRatingChoices {
+  field: String
+  sex: String
+  rating: String
+}
+
+"""Choose exact labels from degreeSatisfaction.classifications. Omit a choice to browse."""
+input DegreeSatisfactionChoices {
+  degree: String
+  field: String
+  sex: String
+  rating: String
+}
+
+"""Choose exact labels from studyPressuresByField.classifications. Omit a choice to browse."""
+input StudyPressuresByFieldChoices {
+  circumstance: String
+  agreement: String
+  field: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyPressuresByBirthplace.classifications. Omit a choice to browse."""
+input StudyPressuresByBirthplaceChoices {
+  circumstance: String
+  agreement: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyPressuresByAge.classifications. Omit a choice to browse."""
+input StudyPressuresByAgeChoices {
+  circumstance: String
+  agreement: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from courseCreditsEarned.classifications. Omit a choice to browse."""
+input CourseCreditsEarnedChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unfinishedCourseReasons.classifications. Omit a choice to browse."""
+input UnfinishedCourseReasonsChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from courseApplicationReasons.classifications. Omit a choice to browse."""
+input CourseApplicationReasonsChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from distanceReasons.classifications. Omit a choice to browse."""
+input DistanceReasonsChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from courseStudyTime.classifications. Omit a choice to browse."""
+input CourseStudyTimeChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from courseRatings.classifications. Omit a choice to browse."""
+input CourseRatingsChoices {
+  studyType: String
+  aspect: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from platformRatings.classifications. Omit a choice to browse."""
+input PlatformRatingsChoices {
+  studyType: String
+  aspect: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from learningCentreVisits.classifications. Omit a choice to browse."""
+input LearningCentreVisitsChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from teacherAvailability.classifications. Omit a choice to browse."""
+input TeacherAvailabilityChoices {
+  studyType: String
+  aspect: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from overallCourseRating.classifications. Omit a choice to browse."""
+input OverallCourseRatingChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentActivities.classifications. Omit a choice to browse."""
+input StudentActivitiesChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studentLivelihood.classifications. Omit a choice to browse."""
+input StudentLivelihoodChoices {
+  studyType: String
+  response: String
+  coverage: String
+  sex: String
+  statistic: String
+}
+
+type RefundSeizureFacts {
+  """Enforcement decisions on excess tax in Stockholm County in April."""
+  decisions: AnnualFact!
+  """Amount seized from tax refunds in Stockholm County in April."""
+  amount: AnnualFact!
+}
+
+type LocalVehicleFacts {
+  """Passenger cars powered by electricity in Umeå."""
+  electric: AnnualFact!
+  """Passenger cars powered by petrol in Umeå."""
+  petrol: AnnualFact!
+}
+
+type LocalDwellingFacts {
+  """Dwellings with rental tenure in Umeå."""
+  rental: AnnualFact!
+  """Dwellings with cooperative tenure in Umeå."""
+  cooperative: AnnualFact!
+}
+
+type BuildingPermitFacts {
+  """Building permit cases registered in Umeå in the year."""
+  registered: AnnualFact!
+  """Median reported processing days in the Umeå building permit sample."""
+  medianDays: AnnualFact!
+  """Dated Umeå building permit decisions in the processing time report."""
+  sample: AnnualFact!
+}
+
+type DairyAndEggFacts {
+  """Milk delivered to dairies in thousands of tonnes."""
+  milk: AnnualFact!
+  """Estimated calendar year egg production in tonnes."""
+  eggs: AnnualFact!
+  """Eggs weighed in by wholesalers in tonnes."""
+  wholesale: AnnualFact!
+}
+
+type HistoricalOutputFacts {
+  """GDP at current market prices in the historical expenditure accounts."""
+  currentPrices: AnnualFact!
+  """GDP volume relative to 2005 set to 100."""
+  volume: AnnualFact!
+  """Annual percentage change in GDP volume in the historical expenditure accounts."""
+  growth: AnnualFact!
+}
+
+type ResearchResourceFacts {
+  """People working on internal research and development in higher education."""
+  staff: AnnualFact!
+  """Full-time equivalents in internal research and development in higher education."""
+  equivalents: AnnualFact!
+}
+
+type MayResponseFacts {
+  """Share of the May net sample with a party preference."""
+  preference: AnnualFact!
+  """Share of the May net sample that could not be contacted."""
+  unreachable: AnnualFact!
+}
+
+type StateMonthlyPayFacts {
+  """Mean salary of monthly paid central government staff in January."""
+  salary: AnnualFact!
+  """Number employed in central government in January."""
+  employed: AnnualFact!
+}
+
+type HistoricalPaySpreadFacts {
+  """Median monthly pay across all occupations in the 2014–2015 series."""
+  median: AnnualFact!
+  """Upper quartile of monthly pay in the 2014–2015 series."""
+  upper: AnnualFact!
+}
+
+type ContractMembershipFacts {
+  """Share of permanent employees without union affiliation."""
+  permanent: AnnualFact!
+  """Share of temporary employees without union affiliation."""
+  temporary: AnnualFact!
+}
+
+type ExtraWorkFacts {
+  """Paid overtime in the main job in thousands of hours."""
+  paid: AnnualFact!
+  """Unpaid overtime in the main job in thousands of hours."""
+  unpaid: AnnualFact!
+}
+
+type MainJobAbsenceFacts {
+  """Employees absent from the main job for at least part of the reference week."""
+  absent: AnnualFact!
+  """Thousands of hours absent from the main job."""
+  hours: AnnualFact!
+}
+
+type YouthExperienceFacts {
+  """Young people outside work and study who had worked before."""
+  previous: AnnualFact!
+  """Young people outside work and study who had never worked."""
+  never: AnnualFact!
+}
+
+type ReportedPayrollFacts {
+  """Wages reported by central government employers in billions of SEK."""
+  pay: AnnualFact!
+  """Preliminary income tax withheld by central government employers in billions of SEK."""
+  withheld: AnnualFact!
+}
+
+type GradeNineSupportFacts {
+  """Estimated pupils studying Swedish as a second language in grade nine."""
+  swedish: AnnualFact!
+  """Estimated pupils attending mother tongue instruction in grade nine."""
+  motherTongue: AnnualFact!
+  """Estimated pupils receiving learning support in grade nine."""
+  support: AnnualFact!
+}
+
+type StaffCourseTimingFacts {
+  """Private sector participants training entirely in working hours."""
+  atWork: AnnualFact!
+  """Private sector participants training entirely in leisure time."""
+  leisure: AnnualFact!
+}
+
+type LongCourseFollowUpFacts {
+  """Share of respondents very satisfied with their education."""
+  satisfied: AnnualFact!
+  """Share of employed respondents whose work mostly or fully matched their course."""
+  match: AnnualFact!
+}
+
+type AdultStudyMotiveFacts {
+  """Share of entrants aged 18–60 seeking additional courses."""
+  extraCourses: AnnualFact!
+  """Share of entrants aged 18–60 seeking a complete qualification."""
+  qualification: AnnualFact!
+}
+
+type GraduateJobFitFacts {
+  """Share of highly educated Swedish-born respondents reporting a match."""
+  domestic: AnnualFact!
+  """Share of highly educated foreign-born respondents reporting a match."""
+  abroad: AnnualFact!
+}
+
+type StudentPressureFacts {
+  """Share fully agreeing that financial circumstances affected study negatively."""
+  financial: AnnualFact!
+  """Share fully agreeing that social circumstances affected study negatively."""
+  social: AnnualFact!
+}
+
+type CourseCreditFacts {
+  """Share of distance registrations with all credits completed."""
+  distance: AnnualFact!
+  """Share of campus registrations with all credits completed."""
+  campus: AnnualFact!
 }

@@ -1,0 +1,13 @@
+query GraduateJobFit {
+  discover(topic: "work", search: "överensstämmelse högskoleutbildning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      graduateJobFit(year: 2009) {
+        domestic { value unit source { publisher licence } }
+        abroad { value unit }
+      }
+    }
+  }
+}

@@ -155,6 +155,15 @@ def period_end(period, code, label):
         return int(end)
 
     require(code == label, "Unexpected reporting period label")
+    # Historical production tables mix crop years and calendar years. A
+    # repeated suffix identifies the latter and avoids two values for one year.
+    if period == "calendarSuffix":
+        require(
+            re.fullmatch(r"[0-9]{4}/[0-9]{2}", code) and code[2:4] == code[-2:],
+            "Expected a calendar year",
+        )
+        return int(code[:4])
+
     if period == "academic":
         require(re.fullmatch(r"[0-9]{4}/[0-9]{2}", code), "Invalid academic year")
         end = int(code[:4]) + 1
@@ -176,9 +185,14 @@ def period_end(period, code, label):
         require(end - start in (0, 1), "Unexpected survey wave")
         return end
 
-    span = {"biennial": 1, "school": 1, "triennial": 2, "fourYear": 3, "fiveYear": 4}[
-        period
-    ]
+    span = {
+        "biennial": 1,
+        "school": 1,
+        "triennial": 2,
+        "fourYear": 3,
+        "fiveYear": 4,
+        "sevenYear": 6,
+    }[period]
     require(end == start + span, "Unexpected reporting period length")
     return end
 

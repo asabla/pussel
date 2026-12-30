@@ -1,0 +1,13 @@
+query StudentPressures {
+  discover(topic: "higherEducation", search: "ekonomisk social situation") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      studentPressures(year: 2007) {
+        financial { value unit source { publisher licence } }
+        social { value unit }
+      }
+    }
+  }
+}

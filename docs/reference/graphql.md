@@ -17,6 +17,35 @@ A phrase in a measure’s description or aliases ranks ahead of matches in indiv
 
 For example, [environmental monitoring](../../examples/MonitoringSites.graphql) finds both air monitoring and wildlife surveys. Selecting `Air quality` returns the air series with its map points and an empty series list for wildlife. When querying a measure directly, only that measure’s breakdowns are valid.
 
+## Work and study
+
+Each path below starts under `sweden` and accepts `year`. Use `discover` to find related measures and `findSeries` for another classification. The examples include Swedish search terms.
+
+| Path | Selection | Example |
+| --- | --- | --- |
+| `work.extraWork` | Paid and unpaid overtime in the reference week | [ExtraWork](../../examples/ExtraWork.graphql) |
+| `work.absenceProfile` | Employees absent and hours missed | [MainJobAbsence](../../examples/MainJobAbsence.graphql) |
+| `work.contractMembership` | Share outside unions by contract | [ContractMembership](../../examples/ContractMembership.graphql) |
+| `work.youthExperience` | Prior work among young people outside work and study | [YouthExperience](../../examples/YouthExperience.graphql) |
+| `work.staffCourseTiming` | Private sector training during work and leisure | [StaffCourseTiming](../../examples/StaffCourseTiming.graphql) |
+| `work.statePay` | Central government pay and employment in January | [GovernmentJanuaryPay](../../examples/GovernmentJanuaryPay.graphql) |
+| `work.historicalPaySpread` | Median and upper quartile in the 2014–2015 series | [HistoricalPaySpread](../../examples/HistoricalPaySpread.graphql) |
+| `work.graduateJobFit` | Job match by birthplace at ages 25–64 | [GraduateJobFit](../../examples/GraduateJobFit.graphql) |
+| `education.gradeNineSupport` | Pupil counts and a margin by cohort end year | [GradeNineSupport](../../examples/GradeNineSupport.graphql) |
+| `adultEducation.adultStudyMotives` | Reasons for entering adult education | [AdultStudyMotives](../../examples/AdultStudyMotives.graphql) |
+| `adultEducation.longCourseFollowUp` | Satisfaction and job match after long courses | [LongCourseFollowUp](../../examples/LongCourseFollowUp.graphql) |
+| `higherEducation.studentPressures` | Financial and social circumstances in 2007 | [StudentPressures](../../examples/StudentPressures.graphql) |
+| `higherEducation.courseCredits` | All credits completed by study mode in 2010 | [CourseCredits](../../examples/CourseCredits.graphql) |
+| `researchAndDevelopment.researchResources` | Research staff and full-time equivalents | [ResearchResources](../../examples/ResearchResources.graphql) |
+| `taxation.reportedPayroll` | Central government wages and withholding | [ReportedPayroll](../../examples/ReportedPayroll.graphql) |
+| `publicOpinion.mayResponses` | Preference and non-contact shares in May | [MaySurveyResponses](../../examples/MaySurveyResponses.graphql) |
+| `economy.historicalOutput` | GDP levels, volume and growth in the 1995 framework | [HistoricalOutput](../../examples/HistoricalOutput.graphql) |
+| `agriculture.dairyAndEggs` | Milk deliveries, egg production and wholesale receipts | [DairyAndEggs](../../examples/DairyAndEggs.graphql) |
+| `debtEnforcement.refundSeizures` | April decisions and amounts seized in Stockholm County | [RefundSeizures](../../examples/RefundSeizures.graphql) |
+| `housing.buildingPermits` | Registrations and the processing time sample in Umeå | [BuildingPermitTimes](../../examples/BuildingPermitTimes.graphql) |
+| `housing.localDwellingStock` | Rental and cooperative dwellings in Umeå | [LocalDwellingStock](../../examples/LocalDwellingStock.graphql) |
+| `transport.localFleet` | Electric and petrol passenger cars in Umeå | [LocalFleet](../../examples/LocalFleet.graphql) |
+
 ## Temperatures, education and household finances
 
 Each field below accepts `year` under `sweden`. The examples include a Swedish discovery phrase. Use the measure’s `classifications` for exact category labels.
@@ -690,7 +719,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,879 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,014 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

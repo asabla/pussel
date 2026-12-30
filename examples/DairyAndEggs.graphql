@@ -1,0 +1,20 @@
+# The milk and egg series use different mass units.
+query DairyAndEggs {
+  discover(topic: "agriculture", search: "mjölk mejeri") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      dairyAndEggs(year: 2007) {
+        milk { value unit source { publisher licence } }
+        eggs { value unit }
+        wholesale { value unit }
+      }
+    }
+    pigs: findSeries(selection: {
+      agriculture: { meatOutput: { livestock: "Pigs" } }
+    }) {
+      edges { node { fact(year: 2007) { value unit } } }
+    }
+  }
+}

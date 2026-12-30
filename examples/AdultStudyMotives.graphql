@@ -1,0 +1,13 @@
+query AdultStudyMotives {
+  discover(topic: "adultEducation", search: "komvux motiv") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      adultStudyMotives(year: 2003) {
+        extraCourses { value unit source { publisher licence } }
+        qualification { value unit }
+      }
+    }
+  }
+}

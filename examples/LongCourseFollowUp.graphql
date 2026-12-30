@@ -1,0 +1,13 @@
+query LongCourseFollowUp {
+  discover(topic: "adultEducation", search: "folkhögskola långa kurser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      longCourseFollowUp(year: 2006) {
+        satisfied { value unit source { publisher licence } }
+        match { value unit }
+      }
+    }
+  }
+}

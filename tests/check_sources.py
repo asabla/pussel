@@ -905,6 +905,32 @@ def score_cells(layout, raw):
             yield (row[0], score), layout["edition"], int(row[column])
 
 
+def city_cells(layout, raw):
+    if "years" in layout:
+        yield from branch_cells(layout, raw)
+        return
+    groups = defaultdict(list)
+    for row in json.loads(raw):
+        labels = (
+            layout["area"],
+            *(row[name] for name in layout["categories"].values()),
+        )
+        if "count" in layout:
+            yield labels, int(row[layout["year"]]), row[layout["count"]]
+            continue
+        if stamp := row[layout["date"]]:
+            groups[labels, int(stamp[:4])].append(row.get("handlaggningstid_i_dagar"))
+    for (labels, year), values in groups.items():
+        size = len(values)
+        if "duration" in layout:
+            values.sort()
+            middle = (values[(size - 1) // 2] + values[size // 2]) / 2
+            yield (*labels, "Median"), year, middle
+            yield (*labels, "Sample"), year, size
+        else:
+            yield labels, year, size
+
+
 def branch_cells(layout, raw):
     for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";"):
         name = row.pop("Bibliotek")
@@ -1217,7 +1243,28 @@ def vehicle_debt_cells(spec, raw):
         yield axes, year, total
 
 
+def monthly_enforcement_cells(spec, raw):
+    for row in csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";"):
+        if row["Län"] == "SAKNAS":
+            continue
+        axes = (row["Län"], spec["months"][row["Månad"]])
+        columns = {"Decisions": "Antal beslut", "Amount": "Belopp i kronor"}
+        if "Persontyp" in row:
+            axes += (row["Persontyp"], row["Kön"])
+            columns = {
+                "Debtors": "Summa av Antal gäldenärer",
+                "Cases": "Summa av Antal A-mål",
+                "Amount": "Summa av Skuldbelopp",
+            }
+        for metric, column in columns.items():
+            if row[column] != "*":
+                yield (*axes, metric), int(row["År"]), int(row[column])
+
+
 def enforcement_cells(spec, raw):
+    if spec["report"] in ("refunds", "exempt"):
+        yield from monthly_enforcement_cells(spec, raw)
+        return
     if spec["report"] == "evictions":
         for row in csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";"):
             if row["Kommun"] == "SAKNAS":
@@ -1356,7 +1403,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "SMHI": weather_cells,
         "UmeaEnergi": utility_cells,
         "Habo": local_cells,
-        "Umea": branch_cells,
+        "Umea": city_cells,
         "OpenKnowledge": score_cells,
         "Vakin": waste_cells,
         "VGR": boundary_cells,
@@ -2012,13 +2059,17 @@ def calendar_year(axis, labels, code, provider, period=None):
         return int(end)
 
     if provider == "SCB" and "/" in labels[code]:
+        if period == "calendarSuffix":
+            year = int(code.split("/")[0])
+            assert labels[code] == f"{year}/{year % 100:02d}"
+            return year
         start, end = labels[code].split("/")
         assert str(int(start) + 1)[-len(end) :] == end and len(end) in (2, 4)
         return int(start) + 1
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
         spans = (1, 3, 4) if provider == "FOHM" else (0, 1, 2)
-        expected = {"fourYear": (3,), "fiveYear": (4,)}
+        expected = {"fourYear": (3,), "fiveYear": (4,), "sevenYear": (6,)}
         assert int(end) - int(start) in expected.get(period, spans)
         return int(end)
     if provider in ("Courts", "SLU"):

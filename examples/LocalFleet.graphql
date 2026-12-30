@@ -1,0 +1,13 @@
+query LocalFleet {
+  discover(topic: "transport", search: "fordon drivmedel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      localFleet(year: 2025) {
+        electric { value unit source { publisher licence } }
+        petrol { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query GovernmentJanuaryPay {
+  discover(topic: "work", search: "statlig månadslön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      statePay(year: 2025) {
+        salary { value unit source { publisher licence } }
+        employed { value unit }
+      }
+    }
+  }
+}
