@@ -14,6 +14,7 @@ import sys
 from bisect import bisect_left
 from calendar import monthrange
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from decimal import Decimal
 from itertools import product
 from pathlib import Path
@@ -23,6 +24,26 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import annual_public
 import packages
+
+
+def wildlife_counts(layout, raw):
+    counts = Counter()
+    for index, row in annual_public.sheet(raw, 1):
+        if index == 1:
+            continue
+        species = (
+            layout.get("singleSpecies") or layout["species"][row[layout["animal"]]]
+        )
+        if "identifier" in layout:
+            year = int(row["C"])
+        else:
+            year = (
+                date(1900, 1, 1) + timedelta(days=int(row[layout["date"]]) - 2)
+            ).year
+        if year <= 2025:
+            counts[(species,), year] += 1
+    for (coords, year), count in counts.items():
+        yield coords, year, count
 
 
 def examination_counts(layout, raw):
@@ -1026,6 +1047,8 @@ def service_cells(plan, raw, source, cache, overrides):
     }
     if plan["provider"] == "MPA":
         yield from medicine_cells(cache, key, raw)
+    elif plan["provider"] == "SVA" and layout.get("survey") == "wildlife":
+        yield from wildlife_counts(layout, raw)
     elif plan["provider"] in counts:
         yield from counts[plan["provider"]](layout, raw)
     elif plan["provider"] == "HaV" and layout.get("survey") == "lakeFish":
@@ -1422,6 +1445,29 @@ def check_food(raw, series, captured):
     return len(series)
 
 
+def check_climate_factors(raw, series, captured):
+    columns = {
+        "Production typical": "J",
+        "Production conservative": "F",
+        "Transport": "G",
+        "Construction waste conservative": "H",
+        "Energy typical": "K",
+    }
+    products = {
+        (row["C"], row["B"]): row
+        for index, row in annual_public.sheet(raw, 1)
+        if index > 1
+    }
+    for item in series:
+        category, product, stage = (axis["label"] for axis in item["axes"])
+        row = products[category, product]
+        assert item["unit"] == row["I"] and item["snapshot"] == captured
+        value = numeric(row.pop(columns[stage]))
+        assert item["points"] == [dict(year=int(captured[:4]), value=value)]
+    assert not any(row.get(c) for row in products.values() for c in columns.values())
+    return len(series)
+
+
 def check_training(raw, series, captured):
     pairs = {
         (
@@ -1465,6 +1511,8 @@ def check_register(raw, series, plan, captured):
         "CivicTech": check_recycling,
         "Malmo": check_transit,
     }
+    if series[0]["sourceId"] == "Boverket-climate":
+        return check_climate_factors(raw, series, captured)
     if series[0]["sourceId"] == "CivicTech-aircraft":
         return check_register_counts(
             raw, series, "CivicTech-aircraft", int(captured[:4])

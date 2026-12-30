@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Were more graduates working after training? | [Compare two periods](#compare-work-before-and-after-training) |
+| How do production and transport contribute to emissions? | [Choose an emissions factor](#choose-an-emissions-factor) |
+| What share of spending went to food? | [Compare income deciles](#compare-household-budgets) |
 | How much of the diesel blend was HVO? | [Calculate a fuel component share](#calculate-a-fuel-component-share) |
 | How common were expected housing allowance repayments? | [Choose a household group](#choose-a-household-group) |
 | How many businesses used AI? | [Read a survey percentage](#read-a-survey-percentage) |
@@ -119,6 +122,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare work before and after training
+
+Run [VocationalEmployment](../../examples/VocationalEmployment.graphql). In the 2026 follow-up covering 23,362 graduates, 75% reported work as their main activity before training and 81% in the year after graduation. The difference is 6 percentage points. The published margin of 1 percentage point belongs to the later estimate. The survey alone cannot tell you how much of the difference training caused.
+
+To narrow the results, change `field` in the detailed selection to `"computers/IT"` and `statistic` to `"Working"`. Apply the same filters to `activityBeforeTraining` for the earlier period.
+
+## Choose an emissions factor
+
+Run [ConstructionFactors](../../examples/ConstructionFactors.graphql). For one kilogram of particle board, use either 0.39 kg CO₂e for typical production or 0.488 kg CO₂e for conservative production. Adding transport of 0.0629 kg CO₂e gives 0.4529 kg CO₂e with the typical assumption. This covers stages A1–A4. For another material, check its unit before multiplying by the quantity.
+
+## Compare household budgets
+
+Run [HouseholdFood](../../examples/HouseholdFood.graphql). In 2009, food accounted for 15.2% of expenditure in the lowest disposable income decile and 12.8% in the highest. Change `statistic` to `"Expenditure"` in both selections to compare amounts in SEK per household.
+
+## Check the population being counted
+
+- [OnlineForms](../../examples/OnlineForms.graphql) keeps the age band at 16–74. The estimated share downloading government forms went from 50% in 2025 to 46% in 2026.
+- [SettlementPopulation](../../examples/SettlementPopulation.graphql) compares residents inside and outside statistical localities with a published national total for 2025.
+- [WildlifeRecords](../../examples/WildlifeRecords.graphql) counts pathology samples for seals and analyses for mussels. Read the [survey coverage notes](../reference/coverage.md#education-climate-factors-and-wildlife-surveys) before comparing years.
 
 ## Calculate a fuel component share
 

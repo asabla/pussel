@@ -695,6 +695,13 @@ public sealed partial class Discovery
         BindDecemberCareAllowance();
         BindDecemberFuelDeliveries();
         BindDisposableIncomeShares();
+        BindBoardProduction();
+        BindSealSamples();
+        BindGraduateEmployment();
+        BindSettlementPopulation();
+        BindOnlineForms();
+        BindServiceMargins();
+        BindLivestockTotals();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4875,6 +4882,52 @@ public sealed partial class Discovery
     {
         Map("DisposableIncomeSharesFacts.topTen", "householdEconomy.topDecileDisposableShare", "%");
         Map("DisposableIncomeSharesFacts.topOne", "householdEconomy.topPercentileDisposableShare", "%");
+    }
+
+    private void BindBoardProduction()
+    {
+        Map("BoardProductionFacts.typical", "environment.particleBoardTypical", "kg CO₂e/kg");
+        Map("BoardProductionFacts.conservative", "environment.particleBoardConservative", "kg CO₂e/kg");
+    }
+
+    private void BindSealSamples()
+    {
+        Map("SealSampleFacts.grey", "marineWildlife.greySealSamples", "records");
+        Map("SealSampleFacts.harbour", "marineWildlife.harbourSealSamples", "records");
+        Map("SealSampleFacts.ringed", "marineWildlife.ringedSealSamples", "records");
+    }
+
+    private void BindGraduateEmployment()
+    {
+        Map("VocationalEmploymentFacts.graduates", "adultEducation.vocationalFollowUpCount", "graduates");
+        Map("VocationalEmploymentFacts.before", "adultEducation.workingBeforeTraining", "%");
+        Map("VocationalEmploymentFacts.after", "adultEducation.workingAfterTraining", "%");
+    }
+
+    private void BindSettlementPopulation()
+    {
+        Map("SettlementPopulationFacts.urban", "landUse.urbanResidents", "persons");
+        Map("SettlementPopulationFacts.rural", "landUse.ruralResidents", "persons");
+    }
+
+    private void BindOnlineForms()
+    {
+        Map("OnlineFormsFacts.share", "digitalInclusion.downloadedPublicForms", "%");
+        Map("OnlineFormsFacts.margin", "digitalInclusion.publicFormsMargin", "percentage points");
+    }
+
+    private void BindServiceMargins()
+    {
+        Map("ServiceMarginFacts.lowerQuartile", "business.serviceMarginLowerQuartile", "%");
+        Map("ServiceMarginFacts.median", "business.serviceMarginMedian", "%");
+        Map("ServiceMarginFacts.upperQuartile", "business.serviceMarginUpperQuartile", "%");
+    }
+
+    private void BindLivestockTotals()
+    {
+        Map("LivestockTotalFacts.cattle", "agriculture.historicalCattle", "animals");
+        Map("LivestockTotalFacts.sheep", "agriculture.historicalSheep", "animals");
+        Map("LivestockTotalFacts.pigs", "agriculture.historicalPigs", "animals");
     }
 
     private void BindEcosystems()

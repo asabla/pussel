@@ -1,0 +1,19 @@
+query WildlifeRecords {
+  discover(topic: "marineWildlife", search: "sälpatologi") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    marineWildlife {
+      sealSamples(year: 2024) {
+        grey { value unit source { publisher licence } }
+        harbour { value unit }
+        ringed { value unit }
+      }
+    }
+    shellfish: findSeries(selection: {
+      marineWildlife: { wildlifeSurveyRecords: { species: "Blue mussel" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

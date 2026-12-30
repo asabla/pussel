@@ -1,0 +1,18 @@
+query ConstructionFactors {
+  discover(topic: "environment", search: "klimatpåverkan spånskiva") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environment {
+      boardProduction(year: 2026) {
+        typical { value unit source { publisher licence } }
+        conservative { value unit }
+      }
+    }
+    transport: findSeries(selection: {
+      environment: { constructionFactors: { product: "Particle board", stage: "Transport" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

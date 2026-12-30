@@ -1,0 +1,18 @@
+query SettlementPopulation {
+  discover(topic: "landUse", search: "urban rural") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      settlementPopulation(year: 2025) {
+        urban { value unit }
+        rural { value unit }
+      }
+    }
+    total: findSeries(selection: {
+      demography: { protectedAgeCounts: { age: "All", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

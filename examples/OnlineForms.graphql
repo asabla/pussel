@@ -1,0 +1,11 @@
+query OnlineForms {
+  discover(topic: "digitalInclusion", search: "myndigheter blanketter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    digitalInclusion {
+      previous: onlineForms(year: 2025) { share { value unit } margin { value unit } }
+      current: onlineForms(year: 2026) { share { value unit } margin { value unit } }
+    }
+  }
+}

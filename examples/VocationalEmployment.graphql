@@ -1,0 +1,21 @@
+query VocationalEmployment {
+  discover(topic: "adultEducation", search: "yrkeshögskola sysselsättning") {
+    edges { node { path description concept { key related { key } } } }
+  }
+  sweden {
+    adultEducation {
+      graduateEmployment(year: 2026) {
+        graduates { value unit }
+        before { value unit }
+        after { value unit source { publisher licence } }
+      }
+    }
+    margin: findSeries(selection: {
+      adultEducation: { activityAfterTraining: {
+        sex: "All", field: "All", statistic: "Working margin"
+      } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

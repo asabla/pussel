@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "environment.boardProduction": "typical conservative",
+    "marineWildlife.sealSamples": "grey harbour ringed",
+    "adultEducation.graduateEmployment": "graduates before after",
+    "landUse.settlementPopulation": "urban rural",
+    "digitalInclusion.onlineForms": "share margin",
+    "business.serviceMargins": "lowerQuartile median upperQuartile",
+    "agriculture.livestockTotals": "cattle sheep pigs",
     "incomeSupport.housingReviews": "households repaymentShare",
     "incomeSupport.occupationalAbsence": "newSpells meanDays",
     "incomeSupport.decemberAnnuities": "recipients payments",

@@ -4,11 +4,11 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,775 | 1,183,123 | 7,977,669 |
+| SCB PxWeb v2 | 1,826 | 1,215,652 | 8,199,546 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
-| Boverket, construction and building design | 2 | 9,345 | 9,975 |
+| Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
 | Försäkringskassan, social insurance | 58 | 9,105 | 135,644 |
@@ -29,7 +29,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Svenska kraftnät, electricity prices | 1 | 24 | 144 |
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
-| Statens veterinärmedicinska anstalt, marine mammals | 2 | 36 | 130 |
+| Statens veterinärmedicinska anstalt, marine wildlife | 6 | 43 | 199 |
 | Länsstyrelserna gemensamt, administrative cases | 1 | 90 | 360 |
 | Vårdbetyg, primary care patient survey | 1 | 12 | 12 |
 | Barnsakert.se (Colombos AB), child car seat tests | 1 | 42 | 252 |
@@ -95,9 +95,28 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **8,932** | **1,906,011** | **12,781,122** |
+| **Total** | **8,988** | **1,939,401** | **13,003,922** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,932 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,781 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,988 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,837 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Education, climate factors and wildlife surveys
+
+Revision 7 adds 56 linked datasets across 14 subjects. The additions map to 47 measures under 26 concepts. The 2026 releases include vocational graduate outcomes, online public services and construction climate factors. Historical tables end at different dates.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Jordbruksverket and Arbetsmiljöverket | 51 | 32,529 | 221,877 | 1950–2026 | CC0 1.0 |
+| Boverket, construction climate factors | 1 | 854 | 854 | 2026 snapshot | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Statens veterinärmedicinska anstalt, wildlife monitoring | 4 | 7 | 69 | 2008–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| **Total** | **56** | **33,390** | **222,800** | | |
+
+**Construction.** Pussel adapts Boverket’s climate database version 02.07.000. All 230 products use the retrieval year. The factors describe generic materials and energy products, with denominators of kg, m², MJ or kWh. Keep the product unit, stage and version with any result.
+
+**Wildlife.** Pussel groups records from Statens veterinärmedicinska anstalt by species and year. Seal counts use sample identifiers and visit year. Fish counts use collection dates. The salmon workbook covers 2020–2025 despite the shorter catalogue title. Shellfish counts use receipt dates and exclude 61 later analyses from 2026. A single animal can contribute several records. Changes in survey effort can change counts. They cannot establish abundance or disease prevalence. Preserve the publisher, source link, licence and description of changes when reusing the attributed data.
+
+**Population.** The 1950–2024 series covers single ages 0–94. Above that range the open age interval varies, and historical zeros can mean unknown. From 2025 the published population counts include controlled random adjustments for privacy. Use published totals. Pussel retains one copy of repeated totals shared by overlapping age classifications.
+
+**Households and work.** Household budget tables describe the historical survey of households aged 0–79. The available years differ by breakdown. Higher vocational outcomes use the follow-up year. The employer surveys measure assessments of skills supply and hiring expectations, so their percentages describe employers.
 
 ## Fuel, business surveys, social insurance and biodiversity
 
@@ -544,7 +563,7 @@ This expansion adds 97 measures in 25 subjects. International awards and quality
 
 **Research, prices and work.** Statistics Sweden (CC0 1.0) publishes research activity, demographic and economic statistics and distributes National Mediation Office pay tables. The business research classification changed in 2025. Consumer price classes use COICOP 2018, with partly modelled historical values. The same product name can occur at several classification levels. Weights are parts per thousand. Manual worker pay refers to total hourly earnings. Education, residence and housing breakdowns retain one copy of matching foreign-born totals where the same history appears under multiple codes.
 
-**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,539 statistical areas even for earlier years.
+**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,586 statistical areas even for earlier years.
 
 **National indicators.** Kolada ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) supplies the published Sweden observations. Pussel translates the categories and selects annual values. The quality of life and sustainability indices describe national scores in the regional and municipal frameworks. Components differ by framework and population, so the published total should be used instead of averaging subgroup scores. Resident surveys measure perceptions. Coverage varies across questions and years.
 

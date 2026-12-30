@@ -4,12 +4,15 @@ import json
 import unittest
 from datetime import date
 from io import BytesIO
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import annual
 import annual_regions
+import climate_factors
 import registers
 import species
+import wildlife
 import work_registers
 
 
@@ -283,6 +286,95 @@ class MapCoverage(unittest.TestCase):
         for extra in (b"1;B;61;18", b"2;B;;18", b"2;B;18;60"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 self.project(b"1;A;60;18\n" + extra)
+
+
+class SurveyWorkbooks(unittest.TestCase):
+    def climate_rows(self, product):
+        header = [
+            "Resource ID",
+            "Product name",
+            "Category",
+            "Version",
+            "Updated",
+            "A1-A3 resources climate impact, conservative value",
+            "A4 transport climate impact GWP-GHG",
+            "A5 average waste climate impact GWP-GHG, conservative value",
+            "Unit for climate impact",
+            "A1-A3 building product's climate impact GWP-GHG, typical value",
+            "Energy product's climate impact GWP-GHG, typical value",
+        ]
+        rows = [(1, dict(zip("ABCDEFGHIJK", header, strict=True))), (2, product)]
+        with patch.object(climate_factors, "sheet", return_value=iter(rows)):
+            return list(climate_factors.factors(b"", "version"))
+
+    def test_zero_waste_and_missing_energy_are_distinct(self):
+        board = dict(
+            A="one",
+            B="Board",
+            C="Boards",
+            D="version",
+            F="1.1",
+            G="0.05",
+            H="0",
+            I="kg CO₂e/kg",
+            J="1",
+        )
+        cells = {axes["Stage"]: v for axes, _, v in self.climate_rows(board)}
+        self.assertEqual(cells["Construction waste conservative"], 0)
+        self.assertNotIn("Energy typical", cells)
+        with self.assertRaisesRegex(ValueError, "stages"):
+            self.climate_rows(dict(board, K="1"))
+        with self.assertRaisesRegex(ValueError, "denominator"):
+            self.climate_rows(dict(board, I="kg"))
+
+    def test_energy_factors_keep_the_published_basis(self):
+        energy = dict(
+            A="one", B="Power", C="Energy", D="version", I="kg CO₂e/kWh", K="0.04"
+        )
+        ((axes, unit, value),) = self.climate_rows(energy)
+        self.assertEqual(
+            (axes["Stage"], unit, value), ("Energy typical", "kg CO₂e/kWh", 0.04)
+        )
+
+    def test_receipt_year_excludes_later_analyses(self):
+        layout = dict(
+            columns={"F": "Date"},
+            date="F",
+            first=2021,
+            last=2026,
+            singleSpecies="Mussel",
+        )
+        # Two analyses received on 31 December 2025 and one received the next day.
+        rows = [
+            (1, {"F": "Date"}),
+            (2, {"F": "46022"}),
+            (3, {"F": "46022"}),
+            (4, {"F": "46023"}),
+        ]
+        with patch.object(wildlife, "sheet", return_value=iter(rows)):
+            (cell,) = wildlife.records(b"", layout)
+        self.assertEqual(cell[2:4], (2025, 2))
+
+    def test_seal_samples_require_distinct_identifiers(self):
+        layout = dict(
+            columns={"O": "ID"},
+            identifier="O",
+            visitYear=True,
+            date="C",
+            first=2008,
+            last=2025,
+            singleSpecies="Seal",
+        )
+        rows = [
+            (1, {"O": "ID"}),
+            (2, {"C": "2020", "O": "one"}),
+            (3, {"C": "2021", "O": "one"}),
+        ]
+        with (
+            patch.object(wildlife, "sheet", return_value=iter(rows)),
+            self.assertRaisesRegex(ValueError, "repeated sample"),
+        ):
+            list(wildlife.records(b"", layout))
 
 
 if __name__ == "__main__":

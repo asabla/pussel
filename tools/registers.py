@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 import annual_registers
 import catalogue_counts
+import climate_factors
 import food
 import work_registers
 
@@ -463,6 +464,14 @@ def snapshot(key, raw, source, captured, layout=None):
         return (
             reading(key, dict(Food=name, Nutrient=nutrient), captured, unit, value)
             for name, nutrient, unit, value in food.observations(raw, layout)
+        )
+    if key == "Boverket-climate":
+        source["licence"] = "CC BY 4.0"
+        return (
+            dict(
+                reading(key, axes, captured, unit, value), snapshot=captured.isoformat()
+            )
+            for axes, unit, value in climate_factors.factors(raw, layout["version"])
         )
     if key == "Boverket-winter":
         source["licence"] = "CC BY 4.0"

@@ -11,6 +11,22 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Education, services, construction and wildlife
+
+Each view takes `year: Int!`. For more detail, pass its measure under the same subject in `sweden.findSeries(selection:)`. Use `classifications` on the measure for exact choices.
+
+| View under `sweden` | Measure | Scope |
+| --- | --- | --- |
+| `adultEducation.graduateEmployment` | `activityBeforeTraining`, `activityAfterTraining` | Graduates and shares mainly working, by follow-up year |
+| `digitalInclusion.onlineForms` | `publicServiceUse` | People aged 16–74 downloading forms, with survey margin |
+| `environment.boardProduction` | `constructionFactors` | Typical and conservative production factors for particle board |
+| `marineWildlife.sealSamples` | `wildlifeSurveyRecords` | Grey, harbour and ringed seal samples by visit year |
+| `landUse.settlementPopulation` | `urbanRuralPopulation` | Residents inside and outside statistical localities |
+| `business.serviceMargins` | `serviceIndustryRatios` | Lower quartile, median and upper quartile of operating margins |
+| `agriculture.livestockTotals` | `livestockNumbers` | National cattle, sheep and pig counts through 2007 |
+
+Use `householdEconomy.spendingByIncome` with `income`, `category` and `statistic` to compare income deciles. For household composition use `spendingByFamily`. [Coverage and licences](coverage.md#education-climate-factors-and-wildlife-surveys) lists year and unit constraints.
+
 ## Fuels, insurance and household income
 
 The annual views below take `year: Int!`. For monthly measures, select one month to compare across years. Use the same subject and the measure in the second column under `sweden.findSeries(selection:)`.
@@ -447,7 +463,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,781 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,837 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

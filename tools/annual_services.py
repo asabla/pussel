@@ -24,6 +24,7 @@ import annual_weather
 import groundwater
 import lake_fish
 import species
+import wildlife
 
 
 def kolada(raw, spec):
@@ -174,6 +175,8 @@ def project(key, plan, raw, source, cache=None):
             "Transportstyrelsen": annual_activity.airport_traffic,
         }[provider]
         cells = reader(cache, key, spec)
+    elif provider == "SVA" and spec.get("survey") == "wildlife":
+        cells = wildlife.records(raw, spec)
     elif provider == "HaV" and spec.get("survey") == "lakeFish":
         cells = lake_fish.assessments(raw, spec)
     elif provider == "HaV" and "heading" in spec:

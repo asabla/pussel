@@ -1,0 +1,17 @@
+query HouseholdFood {
+  discover(topic: "householdEconomy", search: "utgifter decil") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    lowest: findSeries(selection: {
+      householdEconomy: { spendingByIncome: { income: "Decile 1", category: "food", statistic: "Share" } }
+    }) {
+      edges { node { fact(year: 2009) { value unit } } }
+    }
+    highest: findSeries(selection: {
+      householdEconomy: { spendingByIncome: { income: "Decile 10", category: "food", statistic: "Share" } }
+    }) {
+      edges { node { fact(year: 2009) { value unit } } }
+    }
+  }
+}
