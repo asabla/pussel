@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,260 | 1,606,001 | 11,653,956 |
+| SCB PxWeb v2 | 2,318 | 1,718,717 | 12,015,905 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
@@ -21,10 +21,10 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 8 | 556 | 4,829 |
-| Transportstyrelsen, transport | 12 | 629 | 11,082 |
+| Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,566 | 478,129 | 2,135,554 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,574 | 478,935 | 2,148,410 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation and snow depth | 96 | 218 | 9,845 |
@@ -101,9 +101,22 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,503** | **2,331,924** | **16,483,503** |
+| **Total** | **9,570** | **2,445,464** | **16,858,414** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,503 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,352 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,570 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,419 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Household spending, work, health and transport
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Finansinspektionen, Sveriges riksbank and Medlingsinstitutet | 58 | 112,716 | 361,949 | 1980–2025 | CC0 1.0 |
+| Folkhälsomyndigheten, including Försäkringskassan and E-hälsomyndigheten | 8 | 806 | 12,856 | 1998–2025 | CC0 1.0 |
+| Transportstyrelsen, new passenger cars | 1 | 18 | 106 | 2020–2025 | CC0 1.0 |
+| **Total** | **67** | **113,540** | **374,911** | | |
+
+These datasets add 65 measures across 19 subjects. Their date ranges vary. Weekly consumption begins in 2019. The household budget survey for single adults and couples covers 1999–2001. Monthly individual disposable income excludes capital income and is experimental. The residence breakdowns for education, income and labour status by income use the national total and Swedish-born and foreign-born groups.
+
+The passenger car figures use the WLTP test cycle. They exclude special-purpose and nationally approved vehicles. The 2021 fuel groups sum to 293,154 cars while the published total is 293,155. The total and mean emissions come directly from the publication. An absent fuel row has no observation.
 
 ## Labour, credit, trade and public opinion
 

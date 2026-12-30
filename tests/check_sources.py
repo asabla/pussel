@@ -1104,7 +1104,26 @@ def check_heritage(raw, series, layer, captured):
     return len(series)
 
 
+def emission_cells(layout, raw):
+    text = re.sub("<[^>]+>", "\n", raw.decode()).replace("&nbsp;", " ")
+    lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+    for year in range(2020, layout["through"] + 1):
+        title = f"Statistik över koldioxidutsläpp från personbilstrafiken {year}"
+        start = next(i for i, line in enumerate(lines) if line.rstrip(".") == title)
+        index = start + 4
+        while lines[index] in layout["fuels"]:
+            fuel = layout["fuels"][lines[index]]
+            yield (fuel, "Registrations"), year, int(lines[index + 1].replace(" ", ""))
+            grams, unit = lines[index + 2].split()
+            assert unit == "gram/km"
+            yield (fuel, "Mean CO₂"), year, float(grams.replace(",", "."))
+            index += 3
+
+
 def vehicle_cells(layout, raw):
+    if layout.get("report") == "newCarEmissions":
+        yield from emission_cells(layout, raw)
+        return
     body = raw.decode().split("<tbody>")[1].split("</tbody>")[0]
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
         numbers = re.findall(r"<t[dh][^>]*>([^<]*)</t[dh]>", row)
@@ -1881,7 +1900,11 @@ def calendar_year(axis, labels, code, provider, period=None):
     if axis == "Period":
         start, end = code.split("-")
         assert provider == "FOHM" and int(end) == int(start) + 1
-        assert labels[code] == f"1 juli {start} - 30 juni {end}"
+        if period == "decemberToNovember":
+            assert labels[code] == f"1 dec {start} - 30 nov {end}"
+        else:
+            assert period == "julyToJune"
+            assert labels[code] == f"1 juli {start} - 30 juni {end}"
         return int(end)
 
     if provider == "SCB" and "/" in labels[code]:
@@ -1935,7 +1958,7 @@ def check_table(source, raw, series, plan, migration):
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
-    subannual = plan.get("period") in ("monthly", "quarterly", "halfYear")
+    subannual = plan.get("period") in ("monthly", "quarterly", "halfYear", "weekly")
     periods = published_periods(key, time_labels)
     years = (
         {}
@@ -1962,6 +1985,8 @@ def check_table(source, raw, series, plan, migration):
                 coords[time] = periods[f"{p['year']} KVARTAL {coords['Quarter']}"]
             elif plan.get("period") == "quarterly":
                 coords[time] = periods[f"{p['year']}K{coords['Quarter']}"]
+            elif plan.get("period") == "weekly":
+                coords[time] = f"{p['year']}V{coords['Week']}"
             elif plan.get("period") == "monthly":
                 coords[time] = f"{p['year']}M{coords['Month']}"
             else:

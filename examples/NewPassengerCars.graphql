@@ -1,0 +1,20 @@
+# The WLTP series starts in 2020 and covers eligible new cars only.
+query NewPassengerCars {
+  discover(topic: "transport", search: "koldioxidutsläpp personbilar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      newPassengerCars(year: 2025) {
+        registrations { value unit source { publisher licence } }
+        electric { value unit }
+        meanEmissions { value unit }
+      }
+    }
+    petrol: findSeries(selection: {
+      transport: { registrationsAndEmissions: { fuel: "Petrol", statistic: "Mean CO₂" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

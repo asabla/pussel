@@ -1,0 +1,21 @@
+# Compare loan growth with job growth over the same period.
+query DecemberLending {
+  discover(topic: "finance", search: "bolåneränta nya avtal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      decemberCredit(year: 2025) {
+        householdGrowth { value unit source { publisher licence } }
+        businessGrowth { value unit }
+        mortgageRate { value unit }
+      }
+    }
+    work {
+      decemberJobs(year: 2025) {
+        jobs { value unit source { publisher } }
+        growth { value unit }
+      }
+    }
+  }
+}

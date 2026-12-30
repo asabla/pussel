@@ -20,6 +20,21 @@ def run(query):
 
 
 cases = {
+    "householdEconomy.weeklyFoodSpending": "currentPrices constantPrices",
+    "householdEconomy.incomeTotals": "wages disposable",
+    "demography.birthplaceTotals": "sweden otherNordic",
+    "work.decemberJobs": "jobs growth",
+    "work.industrySalaries": "women men",
+    "finance.decemberCredit": "householdGrowth businessGrowth mortgageRate",
+    "finance.decemberPortfolios": "owners meanValue",
+    "housing.housingCostPressure": "share margin",
+    "adultEducation.folkSchoolTransitions": "qualified established higherEducation",
+    "digital.technologyPurchases": "services equipmentAndSoftware",
+    "incomeSupport.compensationBySex": "women men",
+    "healthEquity.weightPrevalence": "overweightOrObese obesity",
+    "medicineSupply.dentalAntibioticYear": "total penicillin",
+    "health.decemberAntibiotics": "prescriptions childPenicillin",
+    "transport.newPassengerCars": "registrations electric meanEmissions",
     "transport.registrationEvents": "scrapped plateRights",
     "debtEnforcement.vehicleTaxDebt": "cases amount",
     "publicOpinion.preferenceParticipation": "women men",

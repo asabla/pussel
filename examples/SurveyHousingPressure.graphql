@@ -1,0 +1,13 @@
+query SurveyHousingPressure {
+  discover(topic: "housing", search: "läckande tak") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      housingCostPressure(year: 2020) {
+        share { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

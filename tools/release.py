@@ -162,6 +162,7 @@ def download(cache, plans):
             ):
                 host = "opendata.arcgis.com"
             if provider == "Transportstyrelsen" and key in (
+                "Transportstyrelsen-emissions",
                 "Transportstyrelsen-plates",
                 "Transportstyrelsen-scrapping",
             ):

@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-30.14) covers **89 subjects**, **2,331,924 annual series** and **16,483,503 numeric observations** from 97 provider feeds. The searchable catalogue contains 27,085 records. Of those, 9,352 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-30.15) covers **89 subjects**, **2,445,464 annual series** and **16,858,414 numeric observations** from 97 provider feeds. The searchable catalogue contains 27,085 records. Of those, 9,419 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ Install Docker with Compose v2. From the repository root or an unpacked Compose 
 docker compose up --build
 ```
 
-The first build downloads images and, from source, .NET packages. Compose installs the reviewed catalogue and all subjects in PostgreSQL before starting the API. The data download is about 124 MiB. Allow several minutes for indexing. To start with only the water data for this example, run `PUSSEL_SUBJECTS=water docker compose up --build`.
+The first build downloads images and, from source, .NET packages. Compose installs the reviewed catalogue and all subjects in PostgreSQL before starting the API. The data download is about 128 MiB. Allow several minutes for indexing. To start with only the water data for this example, run `PUSSEL_SUBJECTS=water docker compose up --build`.
 
 GraphQL clients need only the API URL. See [selective installs, offline use and Parquet exports](docs/how-to/data.md) for other ways to work with the data.
 
@@ -40,6 +40,8 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 | I want to… | Start here |
 | --- | --- |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
+| Compare food spending across years | [Choose an ISO week and price basis](docs/how-to/analysis.md#compare-food-spending-by-week) |
+| Track emissions from newly registered cars | [Compare fuel types](docs/how-to/analysis.md#compare-new-car-emissions) |
 | Compare Sweden’s trade in services across years | [Check the first-quarter balance](docs/how-to/analysis.md#compare-first-quarter-services-trade) |
 | Explore employment after vocational education | [Read the survey margin](docs/how-to/analysis.md#interpret-graduate-employment) |
 | Check electricity balancing in a bidding zone | [Read signed energy and reported hours](docs/how-to/analysis.md#check-balancing-energy-in-a-bidding-zone) |

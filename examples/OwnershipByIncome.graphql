@@ -1,0 +1,13 @@
+query OwnershipByIncome {
+  discover(topic: "finance", search: "aktieägande förvärvsinkomst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      decemberPortfolios(year: 2025) {
+        owners { value unit source { publisher licence } }
+        meanValue { value unit }
+      }
+    }
+  }
+}

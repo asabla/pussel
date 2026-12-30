@@ -11,10 +11,65 @@ from xml.etree import ElementTree
 import annual_public
 
 
+def new_car_emissions(page, spec):
+    # The same page also reports vans and earlier, incompatible driving cycles.
+    tables = re.findall(
+        r"Statistik över koldioxidutsläpp från personbilstrafiken (\d{4})\.?\s*"
+        r"</(?:p|h2)>\s*(<table\b.*?</table>)",
+        page,
+        re.S,
+    )
+    remaining = set(range(2020, spec["through"] + 1))
+    for label, fragment in tables:
+        year = int(label)
+        if not 2020 <= year <= spec["through"]:
+            continue
+        if year not in remaining:
+            raise ValueError("Repeated passenger car year")
+        remaining.remove(year)
+        rows = ElementTree.fromstring(fragment.replace("&nbsp;", " ")).iter("tr")
+        headings = [" ".join("".join(c.itertext()).split()) for c in next(rows)]
+        expected = ["Typ av bil", "Antal", "Genomsnittligt koldioxidutsläpp"]
+        if year >= 2023:
+            expected[1] = f"Registrerade personbilar {year}"
+            expected[2] += f" {year}"
+        if headings != expected:
+            raise ValueError("Unexpected registration or CO₂ heading")
+        seen = set()
+        for row in rows:
+            name, count, rate = [" ".join("".join(c.itertext()).split()) for c in row]
+            fuel = spec["fuels"][name]
+            if fuel in seen or not re.fullmatch(r"\d+(?: \d{3})*", count):
+                raise ValueError("Invalid vehicle registration row")
+            seen.add(fuel)
+            if not re.fullmatch(r"\d+(?:,\d+)? gram/km", rate):
+                raise ValueError("Unexpected CO₂ unit or value")
+            yield annual_public.cell(
+                dict(Fuel=fuel, Statistic="Registrations"),
+                year,
+                "cars",
+                int(count.replace(" ", "")),
+            )
+            yield annual_public.cell(
+                dict(Fuel=fuel, Statistic="Mean CO₂"),
+                year,
+                "g CO₂/km",
+                float(rate.split()[0].replace(",", ".")),
+            )
+        # The 2021 fuel counts differ by one car from the published total.
+        if "All" not in seen or len(seen) < 2:
+            raise ValueError("Missing vehicle breakdown or total")
+    if remaining:
+        raise ValueError("Missing WLTP year")
+
+
 def vehicle_records(raw, spec):
     # The published annual scrappage totals sometimes differ from the sum of
     # the quarters. Keep the reported total and exclude incomplete years.
     page = raw.decode("utf-8")
+    if spec.get("report") == "newCarEmissions":
+        yield from new_car_emissions(page, spec)
+        return
     if page.count("<table") != 1:
         raise ValueError("Expected one vehicle statistics table")
     start = page.index("<table")

@@ -1,0 +1,20 @@
+# Keep the qualification year fixed when comparing follow-up periods.
+query FolkSchoolTransitions {
+  discover(topic: "adultEducation", search: "folkhögskola etableringsstatus") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      folkSchoolTransitions(year: 2020) {
+        qualified { value unit source { publisher licence } }
+        established { value unit }
+        higherEducation { value unit }
+      }
+    }
+    thirdYear: findSeries(selection: {
+      adultEducation: { folkSchoolDestinations: { followUp: "Three years", sex: "All", age: "All", birthplace: "All", disability: "All", statistic: "Established employment" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# The 2025 period runs from December 2024 through November 2025.
+query DentalAntibioticYear {
+  discover(topic: "medicineSupply", search: "antibiotika tandvård recept preparat") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    medicineSupply {
+      dentalAntibioticYear(year: 2025) {
+        total { value unit source { publisher licence } }
+        penicillin { value unit }
+      }
+    }
+  }
+}

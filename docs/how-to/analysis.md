@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much did households spend on food in a particular week? | [Choose a week](#compare-food-spending-by-week) |
+| How do new cars compare by fuel? | [Read tested emissions](#compare-new-car-emissions) |
+| How did employment change after folk high school? | [Follow a cohort](#follow-a-folk-high-school-cohort) |
+| How fast did jobs and lending grow? | [Compare December growth](#compare-december-growth) |
 | How did trade in services change? | [Compare first-quarter balances](#compare-first-quarter-services-trade) |
 | How many vocational graduates found work? | [Interpret graduate employment](#interpret-graduate-employment) |
 | How do rates on new and outstanding loans compare? | [Compare loan agreements](#compare-household-loan-agreements) |
@@ -137,6 +141,24 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare food spending by week
+
+Run [WeeklyFoodSpending](../../examples/WeeklyFoodSpending.graphql). The first week of 2025 shows **6,342 million SEK** at current prices and **6,511 million SEK** at constant 2025 prices. To compare volumes across years, keep the constant price basis and change the year to 2024. The corresponding figure is 5,633 million SEK.
+
+For another week, edit the `extraWeek` selection. Set `week` to `"W02"`, leave `statistic` at `"Current prices"` and set the fact year to 2025. Expect 5,900 million SEK. Week numbers follow ISO week-years, so the first week can begin in December and many years have no week 53.
+
+## Compare new car emissions
+
+Run [NewPassengerCars](../../examples/NewPassengerCars.graphql). In 2025, the report covered 257,778 cars, including 98,315 electric cars. Mean emissions were **53.92 g CO₂/km** overall and **129.56 g CO₂/km** for petrol cars. Change both years to 2024 for the previous comparison. Use the published overall mean because fuel groups differ in size. The figures describe test results for new cars and exclude emissions from manufacturing and electricity generation.
+
+## Follow a folk high school cohort
+
+Run [FolkSchoolTransitions](../../examples/FolkSchoolTransitions.graphql). Keep both years at 2020. Among participants who qualified for post-secondary education that year, the share in established employment was **13.8% after one year** and **28.6% after three years**. Change `followUp` to `"Two years"` to see the intermediate result. A later cohort may have only a short follow-up available.
+
+## Compare December growth
+
+Run [DecemberLending](../../examples/DecemberLending.graphql) to read lending and employment figures together. In December 2025, household lending grew by 2.9% and the number of active jobs grew by 0.6% year on year. The 2.69% mortgage figure measures the interest rate on new agreements. Use the growth fields for the comparison and keep the rate separate.
 
 ## Compare first-quarter services trade
 

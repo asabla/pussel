@@ -1740,6 +1740,26 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Household ownership of listed shares on Swedish marketplaces at year end."""
+  decemberPortfolios(year: Int!): DecemberPortfolioFacts
+  """Lending growth and new mortgage rates in December."""
+  decemberCredit(year: Int!): DecemberCreditFacts
+  """Mean value of listed share portfolios across all household income bands in December."""
+  decemberPortfolioMean: StatisticalSeries!
+  """Share owners across all household income bands in December."""
+  decemberShareOwners: StatisticalSeries!
+  """Average rate on new household mortgage agreements in December."""
+  decemberMortgageRate: StatisticalSeries!
+  """Loan growth for non-financial firms in December."""
+  decemberBusinessLending: StatisticalSeries!
+  """Household loan growth reported in December."""
+  decemberHouseholdLending: StatisticalSeries!
+  """Seasonally adjusted national accounts by institutional sector at current prices."""
+  adjustedSectorTransactions: Measure!
+  """Household owners, mean portfolio value and share of total holdings by earned plus capital income. Swedish marketplaces only."""
+  shareholdingsByIncome: Measure!
+  """Lending growth for households and non-financial firms alongside the mean rate on new household mortgage agreements."""
+  monthlyCreditIndicators: Measure!
   """December rates on outstanding loans across all fixation periods."""
   decemberLoanRates(year: Int!): DecemberLoanRateFacts
   """December interest rate on outstanding loans to non-financial companies."""
@@ -2089,6 +2109,16 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Outpatient antibiotic use and treatment choices in December."""
+  decemberAntibiotics(year: Int!): DecemberAntibioticFacts
+  """Penicillin V as a share of respiratory antibiotics for children aged 0–6 in December."""
+  decemberChildPenicillin: StatisticalSeries!
+  """December prescriptions per 1,000 residents excluding methenamine."""
+  decemberPrescriptionRate: StatisticalSeries!
+  """Monthly prescriptions per 1,000 residents and treatment shares for urinary infections in women and respiratory infections in children."""
+  monthlyAntibioticIndicators: Measure!
+  """Survey estimates over four-year periods ending in the given year, with confidence bounds and response counts."""
+  severeMusculoskeletalPain: Measure!
   """Listed care locations in Västra Götaland at capture."""
   careLocations(year: Int!): CareLocationsFacts
   """Mapped primary care centres in Västra Götaland."""
@@ -2582,6 +2612,40 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Average monthly pay across all industries."""
+  industrySalaries(year: Int!): IndustrySalaryFacts
+  """Active jobs in December. People can have more than one job."""
+  decemberJobs(year: Int!): DecemberJobFacts
+  """Average monthly pay of men across all industries."""
+  industryPayMen: StatisticalSeries!
+  """Average monthly pay of women across all industries."""
+  industryPayWomen: StatisticalSeries!
+  """Percentage change in jobs since the previous December."""
+  decemberJobGrowth: StatisticalSeries!
+  """Number of active jobs in December."""
+  activeDecemberJobs: StatisticalSeries!
+  """Annual estimates of base and monthly pay, relative pay, private sector shares and confidence intervals."""
+  industryPayBySex: Measure!
+  """Quarterly business absence shares for sickness, holiday or other reasons with separate margins of error."""
+  businessAbsence: Measure!
+  """National accounts employment and actual hours worked by industry with volume changes."""
+  quarterlyLabourInput: Measure!
+  """Calendar and seasonally adjusted quarterly employment and volume change."""
+  adjustedEmploymentByIndustry: Measure!
+  """National count of active jobs and percentage change from the same month a year earlier."""
+  monthlyActiveJobs: Measure!
+  """Monthly jobs and annual changes. A person can hold multiple jobs."""
+  jobsBySexAndIndustry: Measure!
+  """Monthly jobs and annual changes by employer sector, industry and six-month tenure threshold."""
+  sectorJobsByTenure: Measure!
+  """Monthly jobs and annual changes by duration above or up to six months. Industry counts are modelled from employer information."""
+  jobsByTenure: Measure!
+  """People aged 20–65 by work income level, time in Sweden and birthplace."""
+  residentActivityByIncomeLevel: Measure!
+  """People aged 20–65 by main income source, time in Sweden and birthplace."""
+  residentActivityByIncomeSource: Measure!
+  """People aged 20–65 by labour status, time in Sweden and background. Settlement grounds and birth regions overlap."""
+  activityByResidence: Measure!
   """Working conditions across all occupations in the work environment survey."""
   employmentConditions(year: Int!): EmploymentConditionFacts
   """Business recruitment and vacancy rates across employer sizes in the first quarter."""
@@ -3543,6 +3607,16 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """New type-approved passenger cars and average WLTP emissions from 2020."""
+  newPassengerCars(year: Int!): NewPassengerCarFacts
+  """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
+  newCarMeanEmissions: StatisticalSeries!
+  """New electric passenger cars covered by the emissions report."""
+  newElectricCars: StatisticalSeries!
+  """Published total of new passenger cars covered by the emissions report."""
+  newCarRegistrations: StatisticalSeries!
+  """New type-approved cars by fuel under the WLTP test cycle from 2020. Excludes special-purpose and nationally approved vehicles."""
+  registrationsAndEmissions: Measure!
   """Vehicle registration events during complete calendar years."""
   registrationEvents(year: Int!): RegistrationEventFacts
   """New and renewed personalised plate rights issued in the year."""
@@ -3780,6 +3854,10 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Residents aged 25 and older by education. Long and short age bands overlap."""
+  attainmentByAdultAge: Measure!
+  """Population aged 20–74 by education, sex, age, residence duration and birthplace."""
+  attainmentByResidence: Measure!
   """Upper secondary leavers by programme gender composition and sex, indexed by school year end."""
   programmeGenderBalance: Measure!
   """Completion and distribution for pupils who started upper secondary studies in 2000, followed up in 2007."""
@@ -5755,6 +5833,16 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Mean value of listed share portfolios across all household income bands in December."""
+  decemberPortfolioMean: Reading!
+  """Share owners across all household income bands in December."""
+  decemberShareOwners: Reading!
+  """Average rate on new household mortgage agreements in December."""
+  decemberMortgageRate: Reading!
+  """Loan growth for non-financial firms in December."""
+  decemberBusinessLending: Reading!
+  """Household loan growth reported in December."""
+  decemberHouseholdLending: Reading!
   """December interest rate on outstanding loans to non-financial companies."""
   companyDecemberRate: Reading!
   """December interest rate on outstanding household loans for all fixation periods."""
@@ -5870,6 +5958,10 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Penicillin V as a share of respiratory antibiotics for children aged 0–6 in December."""
+  decemberChildPenicillin: Reading!
+  """December prescriptions per 1,000 residents excluding methenamine."""
+  decemberPrescriptionRate: Reading!
   """Mapped primary care centres in Västra Götaland."""
   listedRegionalCareCentres: Reading!
   """Mapped hospital entries in Västra Götaland."""
@@ -6059,6 +6151,14 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Average monthly pay of men across all industries."""
+  industryPayMen: Reading!
+  """Average monthly pay of women across all industries."""
+  industryPayWomen: Reading!
+  """Percentage change in jobs since the previous December."""
+  decemberJobGrowth: Reading!
+  """Number of active jobs in December."""
+  activeDecemberJobs: Reading!
   """Share of employed respondents reporting temporary employment."""
   temporaryWorkShare: Reading!
   """Share of employed respondents reporting permanent employment."""
@@ -6330,6 +6430,12 @@ type SwedishWorkYear {
 }
 
 type SwedishTransportYear {
+  """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
+  newCarMeanEmissions: Reading!
+  """New electric passenger cars covered by the emissions report."""
+  newElectricCars: Reading!
+  """Published total of new passenger cars covered by the emissions report."""
+  newCarRegistrations: Reading!
   """New and renewed personalised plate rights issued in the year."""
   personalisedPlateRights: Reading!
   """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
@@ -7083,6 +7189,72 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Food and non-alcoholic beverages in week one at current prices."""
+  FIRST_WEEK_FOOD_CURRENT
+  """Food and non-alcoholic beverages in week one at 2025 prices."""
+  FIRST_WEEK_FOOD_CONSTANT
+  """Wage income across all households."""
+  AGGREGATE_WAGE_INCOME
+  """Disposable income across all households."""
+  AGGREGATE_DISPOSABLE_INCOME
+  """Residents born in Sweden, both sexes."""
+  BORN_IN_SWEDEN_RESIDENTS
+  """Residents born in Nordic countries outside Sweden, both sexes."""
+  OTHER_NORDIC_RESIDENTS
+  """Number of active jobs in December."""
+  ACTIVE_DECEMBER_JOBS
+  """Percentage change in jobs since the previous December."""
+  DECEMBER_JOB_GROWTH
+  """Average monthly pay of women across all industries."""
+  INDUSTRY_PAY_WOMEN
+  """Average monthly pay of men across all industries."""
+  INDUSTRY_PAY_MEN
+  """Household loan growth reported in December."""
+  DECEMBER_HOUSEHOLD_LENDING
+  """Loan growth for non-financial firms in December."""
+  DECEMBER_BUSINESS_LENDING
+  """Average rate on new household mortgage agreements in December."""
+  DECEMBER_MORTGAGE_RATE
+  """Share owners across all household income bands in December."""
+  DECEMBER_SHARE_OWNERS
+  """Mean value of listed share portfolios across all household income bands in December."""
+  DECEMBER_PORTFOLIO_MEAN
+  """Share of people above the housing cost threshold."""
+  HIGH_HOUSING_COST_SHARE
+  """Margin of error for the share above the housing cost threshold."""
+  HIGH_HOUSING_COST_MARGIN
+  """Participants gaining eligibility in the cohort followed for one year."""
+  FOLK_SCHOOL_QUALIFIED
+  """Share in established employment after one year."""
+  FOLK_SCHOOL_ESTABLISHED
+  """Share in higher education after one year."""
+  FOLK_SCHOOL_FURTHER_STUDY
+  """Spending on IT services for enterprises with at least ten employees."""
+  ENTERPRISE_SERVICE_PURCHASES
+  """Equipment and software expenditure and investment excluding leasing."""
+  ENTERPRISE_EQUIPMENT_COSTS
+  """Women aged 20–64 receiving sickness or activity compensation."""
+  WOMEN_RECEIVING_COMPENSATION
+  """Men aged 20–64 receiving sickness or activity compensation."""
+  MEN_RECEIVING_COMPENSATION
+  """Share with a body mass index of 25 or more."""
+  OVERWEIGHT_OR_OBESE_SHARE
+  """Share with a body mass index of 30 or more."""
+  OBESITY_SURVEY_SHARE
+  """All dental antibiotics including metronidazole per 1,000 residents."""
+  DENTAL_YEAR_PRESCRIPTIONS
+  """Dental penicillin V prescriptions per 1,000 residents."""
+  DENTAL_YEAR_PENICILLIN
+  """December prescriptions per 1,000 residents excluding methenamine."""
+  DECEMBER_PRESCRIPTION_RATE
+  """Penicillin V as a share of respiratory antibiotics for children aged 0–6 in December."""
+  DECEMBER_CHILD_PENICILLIN
+  """Published total of new passenger cars covered by the emissions report."""
+  NEW_CAR_REGISTRATIONS
+  """New electric passenger cars covered by the emissions report."""
+  NEW_ELECTRIC_CARS
+  """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
+  NEW_CAR_MEAN_EMISSIONS
   """Reported annual total for passenger cars, light trucks and light buses scrapped with certificates."""
   VEHICLES_SCRAPPED
   """New and renewed personalised plate rights issued in the year."""
@@ -13984,6 +14156,12 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Seasonally adjusted national accounts by institutional sector at current prices."""
+  adjustedSectorTransactions: AdjustedSectorTransactionsChoices
+  """Household owners, mean portfolio value and share of total holdings by earned plus capital income. Swedish marketplaces only."""
+  shareholdingsByIncome: ShareholdingsByIncomeChoices
+  """Lending growth for households and non-financial firms alongside the mean rate on new household mortgage agreements."""
+  monthlyCreditIndicators: MonthlyCreditIndicatorsChoices
   """Monthly rates for businesses and households. Includes monetary financial institutions, housing credit institutions and alternative investment funds. Select outstanding or new and renegotiated loans."""
   lendingRateByTerm: LendingRateByTermChoices
   """Monthly outstanding amounts by lender, counterpart sector and collateral in millions of kronor."""
@@ -15356,6 +15534,10 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Monthly prescriptions per 1,000 residents and treatment shares for urinary infections in women and respiratory infections in children."""
+  monthlyAntibioticIndicators: MonthlyAntibioticIndicatorsChoices
+  """Survey estimates over four-year periods ending in the given year, with confidence bounds and response counts."""
+  severeMusculoskeletalPain: SevereMusculoskeletalPainChoices
   """Mapped hospital and primary care directory entries at capture. Co-located providers remain separate listings."""
   careSiteListings: CareSiteListingsChoices
   """Recipients and percentage of the population by sex, income group and age. Each year ends a 24-month period in June. Adjacent windows overlap."""
@@ -16046,6 +16228,28 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Annual estimates of base and monthly pay, relative pay, private sector shares and confidence intervals."""
+  industryPayBySex: IndustryPayBySexChoices
+  """Quarterly business absence shares for sickness, holiday or other reasons with separate margins of error."""
+  businessAbsence: BusinessAbsenceChoices
+  """National accounts employment and actual hours worked by industry with volume changes."""
+  quarterlyLabourInput: QuarterlyLabourInputChoices
+  """Calendar and seasonally adjusted quarterly employment and volume change."""
+  adjustedEmploymentByIndustry: AdjustedEmploymentByIndustryChoices
+  """National count of active jobs and percentage change from the same month a year earlier."""
+  monthlyActiveJobs: MonthlyActiveJobsChoices
+  """Monthly jobs and annual changes. A person can hold multiple jobs."""
+  jobsBySexAndIndustry: JobsBySexAndIndustryChoices
+  """Monthly jobs and annual changes by employer sector, industry and six-month tenure threshold."""
+  sectorJobsByTenure: SectorJobsByTenureChoices
+  """Monthly jobs and annual changes by duration above or up to six months. Industry counts are modelled from employer information."""
+  jobsByTenure: JobsByTenureChoices
+  """People aged 20–65 by work income level, time in Sweden and birthplace."""
+  residentActivityByIncomeLevel: ResidentActivityByIncomeLevelChoices
+  """People aged 20–65 by main income source, time in Sweden and birthplace."""
+  residentActivityByIncomeSource: ResidentActivityByIncomeSourceChoices
+  """People aged 20–65 by labour status, time in Sweden and background. Settlement grounds and birth regions overlap."""
+  activityByResidence: ActivityByResidenceChoices
   """Selected conditions across all occupations, with confidence margins. Respondents can report several conditions."""
   employmentConditionsSurvey: EmploymentConditionsSurveyChoices
   """Employed people aged 16–74 reporting threats or violence at work. Shares and estimated counts in thousands with margins. Reporting groups overlap."""
@@ -16700,6 +16904,8 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """New type-approved cars by fuel under the WLTP test cycle from 2020. Excludes special-purpose and nationally approved vehicles."""
+  registrationsAndEmissions: RegistrationsAndEmissionsChoices
   """New and renewed personalised plate rights issued during the year."""
   plateRights: PlateRightsChoices
   """Annual published total for passenger cars, light trucks and light buses. Some totals differ from the sum of quarters."""
@@ -16928,6 +17134,10 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Residents aged 25 and older by education. Long and short age bands overlap."""
+  attainmentByAdultAge: AttainmentByAdultAgeChoices
+  """Population aged 20–74 by education, sex, age, residence duration and birthplace."""
+  attainmentByResidence: AttainmentByResidenceChoices
   """Upper secondary leavers by programme gender composition and sex, indexed by school year end."""
   programmeGenderBalance: ProgrammeGenderBalanceChoices
   """Completion and distribution for pupils who started upper secondary studies in 2000, followed up in 2007."""
@@ -18684,6 +18894,28 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Survey estimates of people spending over 40% of disposable income on housing."""
+  housingCostPressure(year: Int!): HousingCostPressureFacts
+  """Margin of error for the share above the housing cost threshold."""
+  highHousingCostMargin: StatisticalSeries!
+  """Share of people above the housing cost threshold."""
+  highHousingCostShare: StatisticalSeries!
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByOccupation: Measure!
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByEducation: Measure!
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByHousehold: Measure!
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByAge: Measure!
+  """Number and share of unlet dwellings in publicly owned apartment buildings by reason and construction period. Survey month varies."""
+  unletPublicApartments: Measure!
+  """National income statement items for tenant-owned housing associations in the non-financial corporate sector."""
+  associationIncomeStatement: Measure!
+  """People by household type, household role and sex. Published age bands overlap."""
+  householdRoleByAge: Measure!
+  """People by position in the household, Swedish or foreign background and sex."""
+  householdRoleByBackground: Measure!
   """Mean and median rents per square metre with margins. Select annual rent or new monthly rent. District boundaries change."""
   districtRents: Measure!
   """National property price index and published annual percentage change."""
@@ -19205,6 +19437,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Margin of error for the share above the housing cost threshold."""
+  highHousingCostMargin: Reading!
+  """Share of people above the housing cost threshold."""
+  highHousingCostShare: Reading!
   """Published percentage of flats in multi-dwelling buildings built in 1961–1980."""
   expansionCohortShare: Reading!
   """Flats in multi-dwelling buildings built in 1961–1980."""
@@ -19374,6 +19610,22 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByOccupation: HousingHardshipByOccupationChoices
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByEducation: HousingHardshipByEducationChoices
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByHousehold: HousingHardshipByHouseholdChoices
+  """People facing costs above 40% of disposable income, housing damage or poor light. Survey estimates and margins of error."""
+  housingHardshipByAge: HousingHardshipByAgeChoices
+  """Number and share of unlet dwellings in publicly owned apartment buildings by reason and construction period. Survey month varies."""
+  unletPublicApartments: UnletPublicApartmentsChoices
+  """National income statement items for tenant-owned housing associations in the non-financial corporate sector."""
+  associationIncomeStatement: AssociationIncomeStatementChoices
+  """People by household type, household role and sex. Published age bands overlap."""
+  householdRoleByAge: HouseholdRoleByAgeChoices
+  """People by position in the household, Swedish or foreign background and sex."""
+  householdRoleByBackground: HouseholdRoleByBackgroundChoices
   """Mean and median rents per square metre with margins. Select annual rent or new monthly rent. District boundaries change."""
   districtRents: DistrictRentsChoices
   """National property price index and published annual percentage change."""
@@ -20141,6 +20393,16 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Reported technology costs for enterprises with at least ten employees."""
+  technologyPurchases(year: Int!): TechnologyPurchaseFacts
+  """Equipment and software expenditure and investment excluding leasing."""
+  enterpriseEquipmentCosts: StatisticalSeries!
+  """Spending on IT services for enterprises with at least ten employees."""
+  enterpriseServicePurchases: StatisticalSeries!
+  """Expenditure and investment excluding leasing, by product and enterprise group."""
+  equipmentAndSoftware: Measure!
+  """Spending on IT services by service type and enterprise group with margins of error."""
+  purchasedItServices: Measure!
   """Enterprises with ten or more employees buying or selling access to big data in 2019."""
   dataTransactions(year: Int!): DataTransactionFacts
   """Percentage of enterprises with at least ten employees that sold access to their own big data."""
@@ -20416,6 +20678,10 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Equipment and software expenditure and investment excluding leasing."""
+  enterpriseEquipmentCosts: Reading!
+  """Spending on IT services for enterprises with at least ten employees."""
+  enterpriseServicePurchases: Reading!
   """Percentage of enterprises with at least ten employees that sold access to their own big data."""
   bigDataSellers: Reading!
   """Percentage of enterprises with at least ten employees that bought access to big data."""
@@ -20483,6 +20749,10 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Expenditure and investment excluding leasing, by product and enterprise group."""
+  equipmentAndSoftware: EquipmentAndSoftwareChoices
+  """Spending on IT services by service type and enterprise group with margins of error."""
+  purchasedItServices: PurchasedItServicesChoices
   """Share of enterprises accepting online or offline payments and corresponding margins. Methods can overlap."""
   webPaymentOptions: WebPaymentOptionsChoices
   """Share of enterprises buying access to big data or selling access to their own data in 2019, with margins."""
@@ -20967,6 +21237,14 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Sickness and activity compensation recipients aged 20–64."""
+  compensationBySex(year: Int!): CompensationSexFacts
+  """Men aged 20–64 receiving sickness or activity compensation."""
+  menReceivingCompensation: StatisticalSeries!
+  """Women aged 20–64 receiving sickness or activity compensation."""
+  womenReceivingCompensation: StatisticalSeries!
+  """National recipient counts for ages 20–64 and selected older age bands."""
+  compensationByAge: Measure!
   """National sickness figures across employer groups. The rate and average days use different units."""
   sicknessAtWork(year: Int!): SicknessAtWorkFacts
   """Published average number of sickness days across employer groups."""
@@ -21168,6 +21446,10 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Men aged 20–64 receiving sickness or activity compensation."""
+  menReceivingCompensation: Reading!
+  """Women aged 20–64 receiving sickness or activity compensation."""
+  womenReceivingCompensation: Reading!
   """Published average number of sickness days across employer groups."""
   averageSicknessDays: Reading!
   """New sickness spells per thousand in the reference population."""
@@ -21245,6 +21527,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """National recipient counts for ages 20–64 and selected older age bands."""
+  compensationByAge: CompensationByAgeChoices
   """New spells in diagnosis group F43 by month and sex. A person can start several spells."""
   stressRelatedStarts: StressRelatedStartsChoices
   """National new spells per thousand people, population and average days by sex and employer sector or size."""
@@ -22263,6 +22547,16 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Residents by broad birth area from public health statistics."""
+  birthplaceTotals(year: Int!): BirthplaceTotalFacts
+  """Residents born in Nordic countries outside Sweden, both sexes."""
+  otherNordicResidents: StatisticalSeries!
+  """Residents born in Sweden, both sexes."""
+  bornInSwedenResidents: StatisticalSeries!
+  """National counts by birthplace and sex from the public health population series. Figures can differ from other population releases from 2018."""
+  residentsByBirthArea: Measure!
+  """Population size and change since the preceding month and the same month a year earlier."""
+  monthlyPopulationChange: Measure!
   """Final monthly population, births, deaths, migration, marriages and divorces through 2024. The unknown month remains separate."""
   historicalMonthlyPopulation: Measure!
   """Crude annual birth and death rates per thousand residents."""
@@ -22586,6 +22880,10 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Residents born in Nordic countries outside Sweden, both sexes."""
+  otherNordicResidents: Reading!
+  """Residents born in Sweden, both sexes."""
+  bornInSwedenResidents: Reading!
   """Deaths per thousand residents across all ages."""
   deathsPerThousand: Reading!
   """Live births per thousand residents."""
@@ -22683,6 +22981,10 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """National counts by birthplace and sex from the public health population series. Figures can differ from other population releases from 2018."""
+  residentsByBirthArea: ResidentsByBirthAreaChoices
+  """Population size and change since the preceding month and the same month a year earlier."""
+  monthlyPopulationChange: MonthlyPopulationChangeChoices
   """Final monthly population, births, deaths, migration, marriages and divorces through 2024. The unknown month remains separate."""
   historicalMonthlyPopulation: HistoricalMonthlyPopulationChoices
   """Deaths per thousand by sex and age. For infants the denominator is live births."""
@@ -25800,6 +26102,10 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Assets, equity and liabilities by industry and enterprise size class."""
+  balanceSheetBySize: Measure!
+  """Enterprise income statement items by industry and size class."""
+  incomeStatementBySize: Measure!
   """Enterprises, staffing and turnover by industry. Select one industry classification. The 2025 release measures staffing in full-time equivalents."""
   preliminaryBusinessFigures: Measure!
   """Activity counts and economic values in millions of kronor, with percentages of the business sector. Includes education, health and care."""
@@ -26132,6 +26438,10 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Assets, equity and liabilities by industry and enterprise size class."""
+  balanceSheetBySize: BalanceSheetBySizeChoices
+  """Enterprise income statement items by industry and size class."""
+  incomeStatementBySize: IncomeStatementBySizeChoices
   """Enterprises, staffing and turnover by industry. Select one industry classification. The 2025 release measures staffing in full-time equivalents."""
   preliminaryBusinessFigures: PreliminaryBusinessFiguresChoices
   """Activity counts and economic values in millions of kronor, with percentages of the business sector. Includes education, health and care."""
@@ -26279,6 +26589,10 @@ input SwedishBusinessSelection {
 }
 
 type SwedishCivilSociety {
+  """Membership and active participation by group, sex, age and background. Survey estimates and margins of error."""
+  civicMembership: Measure!
+  """Membership and active participation among people aged 65 or older. Survey estimates and margins of error."""
+  pensionerMembership: Measure!
   """Party membership, meetings and participation in political discussions. Population groups overlap. Use the survey end year and match margins to estimates."""
   politicalParticipationByGroup: Measure!
   """Membership and participation among people aged 65 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -26327,6 +26641,10 @@ type SwedishCivilSocietyYear {
 }
 
 input SwedishCivilSocietySelection {
+  """Membership and active participation by group, sex, age and background. Survey estimates and margins of error."""
+  civicMembership: CivicMembershipChoices
+  """Membership and active participation among people aged 65 or older. Survey estimates and margins of error."""
+  pensionerMembership: PensionerMembershipChoices
   """Party membership, meetings and participation in political discussions. Population groups overlap. Use the survey end year and match margins to estimates."""
   politicalParticipationByGroup: PoliticalParticipationByGroupChoices
   """Membership and participation among people aged 65 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -27474,6 +27792,56 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Aggregate income of all households by component."""
+  incomeTotals(year: Int!): HouseholdIncomeTotalFacts
+  """Household food and non-alcoholic beverage spending in ISO week one."""
+  weeklyFoodSpending(year: Int!): WeeklyFoodSpendingFacts
+  """Disposable income across all households."""
+  aggregateDisposableIncome: StatisticalSeries!
+  """Wage income across all households."""
+  aggregateWageIncome: StatisticalSeries!
+  """Food and non-alcoholic beverages in week one at 2025 prices."""
+  firstWeekFoodConstant: StatisticalSeries!
+  """Food and non-alcoholic beverages in week one at current prices."""
+  firstWeekFoodCurrent: StatisticalSeries!
+  """Experimental individual income excluding capital income. Means, population shares and counts by income source."""
+  monthlyIncomeComposition: Measure!
+  """Experimental individual income excluding capital income. Distinguish all people from income recipients."""
+  monthlyIncomeDistribution: Measure!
+  """Household income components per consumption unit and their shares, by age, residence duration and birthplace."""
+  equivalisedIncomeByResidence: Measure!
+  """Income totals for all households. Transfer and income subtotals overlap."""
+  aggregateHouseholdIncome: Measure!
+  """Earlier household income components for people aged 20–64 by activity."""
+  incomeMixByOccupation: Measure!
+  """Means and shares for household types in the 2009–2013 series."""
+  incomeMixByFamily: Measure!
+  """Earlier component means and shares by equivalised income decile."""
+  incomeMixByDecile: Measure!
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  coupleBudgetByChildren: Measure!
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  coupleBudgetByAge: Measure!
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  singleAdultBudget: Measure!
+  """Survey estimates per person and margins of error by sex and age, 1999–2001."""
+  personalClothingBudget: Measure!
+  """Earlier national accounts at current and constant 2015 prices with price and volume changes."""
+  earlierConsumptionByDurability: Measure!
+  """Seasonally adjusted household consumption at current prices."""
+  adjustedNominalSpendingByDurability: Measure!
+  """Seasonally adjusted household consumption at 2025 prices and volume change from the previous quarter."""
+  adjustedRealSpendingByDurability: Measure!
+  """Earlier national accounts at current and constant 2015 prices with price and volume changes."""
+  earlierConsumptionByPurpose: Measure!
+  """Seasonally adjusted household consumption at current prices."""
+  adjustedNominalSpendingByPurpose: Measure!
+  """Seasonally adjusted household consumption at 2022 prices and volume change from the previous quarter."""
+  adjustedRealSpendingByPurpose: Measure!
+  """Compare goods and services in the same ISO week at current or constant 2025 prices. Week 53 is occasional."""
+  weeklySpendingByDurability: Measure!
+  """Weekly consumption indicator at current and 2025 prices. Adjusted volume growth compares four weeks with the previous four. Select the same ISO week across years."""
+  weeklySpendingByPurpose: Measure!
   """Unadjusted spending by durability in current and reference prices with year-on-year volume change. Editions have different reference years."""
   quarterlySpendingDurability: Measure!
   """Select an edition before comparing current values, volume and volume changes. Adjusted changes compare adjacent quarters. Unadjusted changes compare the same quarter a year earlier."""
@@ -27765,6 +28133,14 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Disposable income across all households."""
+  aggregateDisposableIncome: Reading!
+  """Wage income across all households."""
+  aggregateWageIncome: Reading!
+  """Food and non-alcoholic beverages in week one at 2025 prices."""
+  firstWeekFoodConstant: Reading!
+  """Food and non-alcoholic beverages in week one at current prices."""
+  firstWeekFoodCurrent: Reading!
   """Mean annual disposable income per household in the expenditure survey."""
   meanHouseholdDisposableIncome: Reading!
   """Mean annual expenditure per household across all household types."""
@@ -27856,6 +28232,44 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Experimental individual income excluding capital income. Means, population shares and counts by income source."""
+  monthlyIncomeComposition: MonthlyIncomeCompositionChoices
+  """Experimental individual income excluding capital income. Distinguish all people from income recipients."""
+  monthlyIncomeDistribution: MonthlyIncomeDistributionChoices
+  """Household income components per consumption unit and their shares, by age, residence duration and birthplace."""
+  equivalisedIncomeByResidence: EquivalisedIncomeByResidenceChoices
+  """Income totals for all households. Transfer and income subtotals overlap."""
+  aggregateHouseholdIncome: AggregateHouseholdIncomeChoices
+  """Earlier household income components for people aged 20–64 by activity."""
+  incomeMixByOccupation: IncomeMixByOccupationChoices
+  """Means and shares for household types in the 2009–2013 series."""
+  incomeMixByFamily: IncomeMixByFamilyChoices
+  """Earlier component means and shares by equivalised income decile."""
+  incomeMixByDecile: IncomeMixByDecileChoices
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  coupleBudgetByChildren: CoupleBudgetByChildrenChoices
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  coupleBudgetByAge: CoupleBudgetByAgeChoices
+  """Household budget survey, 1999–2001. Separate spending per household from margins of error and household characteristics."""
+  singleAdultBudget: SingleAdultBudgetChoices
+  """Survey estimates per person and margins of error by sex and age, 1999–2001."""
+  personalClothingBudget: PersonalClothingBudgetChoices
+  """Earlier national accounts at current and constant 2015 prices with price and volume changes."""
+  earlierConsumptionByDurability: EarlierConsumptionByDurabilityChoices
+  """Seasonally adjusted household consumption at current prices."""
+  adjustedNominalSpendingByDurability: AdjustedNominalSpendingByDurabilityChoices
+  """Seasonally adjusted household consumption at 2025 prices and volume change from the previous quarter."""
+  adjustedRealSpendingByDurability: AdjustedRealSpendingByDurabilityChoices
+  """Earlier national accounts at current and constant 2015 prices with price and volume changes."""
+  earlierConsumptionByPurpose: EarlierConsumptionByPurposeChoices
+  """Seasonally adjusted household consumption at current prices."""
+  adjustedNominalSpendingByPurpose: AdjustedNominalSpendingByPurposeChoices
+  """Seasonally adjusted household consumption at 2022 prices and volume change from the previous quarter."""
+  adjustedRealSpendingByPurpose: AdjustedRealSpendingByPurposeChoices
+  """Compare goods and services in the same ISO week at current or constant 2025 prices. Week 53 is occasional."""
+  weeklySpendingByDurability: WeeklySpendingByDurabilityChoices
+  """Weekly consumption indicator at current and 2025 prices. Adjusted volume growth compares four weeks with the previous four. Select the same ISO week across years."""
+  weeklySpendingByPurpose: WeeklySpendingByPurposeChoices
   """Unadjusted spending by durability in current and reference prices with year-on-year volume change. Editions have different reference years."""
   quarterlySpendingDurability: QuarterlySpendingDurabilityChoices
   """Select an edition before comparing current values, volume and volume changes. Adjusted changes compare adjacent quarters. Unadjusted changes compare the same quarter a year earlier."""
@@ -29901,6 +30315,14 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Self-reported body mass index over the four years ending in the selected year."""
+  weightPrevalence(year: Int!): WeightPrevalenceFacts
+  """Share with a body mass index of 30 or more."""
+  obesitySurveyShare: StatisticalSeries!
+  """Share with a body mass index of 25 or more."""
+  overweightOrObeseShare: StatisticalSeries!
+  """Self-reported height and weight over four-year periods ending in the given year. Combined BMI categories overlap."""
+  bodyMassBySex: Measure!
   """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
   childWeightByCountyAge: Measure!
   """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
@@ -30152,6 +30574,10 @@ type SwedishHealthEquity {
 }
 
 type SwedishHealthEquityYear {
+  """Share with a body mass index of 30 or more."""
+  obesitySurveyShare: Reading!
+  """Share with a body mass index of 25 or more."""
+  overweightOrObeseShare: Reading!
   """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
   dailyDifficultiesWalking: Reading!
   """Seeing. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
@@ -30227,6 +30653,8 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Self-reported height and weight over four-year periods ending in the given year. Combined BMI categories overlap."""
+  bodyMassBySex: BodyMassBySexChoices
   """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
   childWeightByCountyAge: ChildWeightByCountyAgeChoices
   """Shares from school health measurements among children aged 6–9. Select one WHO or IOTF classification. Combined categories overlap their parts."""
@@ -32487,6 +32915,8 @@ input SwedishLifeExpectancySelection {
 }
 
 type SwedishImmunisation {
+  """Coverage among girls and boys by dose and year of birth. Observation year is distinct from birth year."""
+  hpvByBirthYear: Measure!
   """National register coverage by vaccine. Eligible child cohorts differ."""
   registerCoverage(year: Int!): ImmunisationRegisterCoverageFacts
   """Measles mumps and rubella. National register coverage by vaccine. Eligible child cohorts differ."""
@@ -32547,6 +32977,8 @@ type SwedishImmunisationYear {
 }
 
 input SwedishImmunisationSelection {
+  """Coverage among girls and boys by dose and year of birth. Observation year is distinct from birth year."""
+  hpvByBirthYear: HpvByBirthYearChoices
   """Recorded coverage by vaccine and sex since 2021. Vaccinations abroad and missing reports can lower measured coverage. Cohorts differ by vaccine."""
   childVaccinationCoverage: ChildVaccinationCoverageChoices
   """Register coverage by sex and milestone from 2024. The figures overlap the combined register series."""
@@ -34003,6 +34435,16 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Outcomes one year after eligibility for post-secondary study. Select the qualification year."""
+  folkSchoolTransitions(year: Int!): FolkSchoolTransitionFacts
+  """Share in higher education after one year."""
+  folkSchoolFurtherStudy: StatisticalSeries!
+  """Share in established employment after one year."""
+  folkSchoolEstablished: StatisticalSeries!
+  """Participants gaining eligibility in the cohort followed for one year."""
+  folkSchoolQualified: StatisticalSeries!
+  """Select one, two or three years after qualification. Each observation follows the cohort that qualified in the given year."""
+  folkSchoolDestinations: Measure!
   """Follow-up of higher vocational graduates registered in Sweden one year after programme completion."""
   graduateSurvey(year: Int!): GraduateSurveyFacts
   """Margin of error for the employment share in percentage points."""
@@ -34328,6 +34770,12 @@ type SwedishAdultEducation {
 }
 
 type SwedishAdultEducationYear {
+  """Share in higher education after one year."""
+  folkSchoolFurtherStudy: Reading!
+  """Share in established employment after one year."""
+  folkSchoolEstablished: Reading!
+  """Participants gaining eligibility in the cohort followed for one year."""
+  folkSchoolQualified: Reading!
   """Margin of error for the employment share in percentage points."""
   employedGraduateMargin: Reading!
   """Share in employment one year after completion."""
@@ -34417,6 +34865,8 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Select one, two or three years after qualification. Each observation follows the cohort that qualified in the given year."""
+  folkSchoolDestinations: FolkSchoolDestinationsChoices
   """Graduates registered in Sweden in the follow-up year, one year after programme completion. Employment, job match, placement and satisfaction estimates include margins."""
   graduateFollowUp: GraduateFollowUpChoices
   """Graduates by cohort end year. Select years since graduation for follow-up. Counts are rounded to multiples of five. Income bands in thousands of kronor."""
@@ -35844,6 +36294,10 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Owners and assessed value of owned shares in small houses by property class, age and sex."""
+  houseOwnershipByValue: Measure!
+  """Owners and assessed value of owned shares in agricultural property by age and sex at general assessments."""
+  farmOwnershipByValue: Measure!
   """Annual purchases of holiday homes across Sweden."""
   holidayHomesSold(year: Int!): HolidayHomeSalesFacts
   """Mean purchase price of holiday homes in thousands of SEK."""
@@ -36050,6 +36504,10 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Owners and assessed value of owned shares in small houses by property class, age and sex."""
+  houseOwnershipByValue: HouseOwnershipByValueChoices
+  """Owners and assessed value of owned shares in agricultural property by age and sex at general assessments."""
+  farmOwnershipByValue: FarmOwnershipByValueChoices
   """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
   farmBuildingCounts: FarmBuildingCountsChoices
   """National property tax register. Assessment units can include multiple buildings. Compare the same classification and assessment basis across years."""
@@ -36978,6 +37436,12 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Earlier personnel counts in government agencies’ own research and development by sex."""
+  agencyResearchersBySex: Measure!
+  """Earlier personnel counts in government agencies’ own research and development by education."""
+  agencyResearchersByEducation: Measure!
+  """Earlier financing of government agencies’ in-house research and development."""
+  agencyResearchFinancing: Measure!
   """Operating costs by institution and research field, across funding sources in current prices. The two classifications overlap in 2011."""
   universityOperatingExpenditure: Measure!
   """People in internal research and development by type of public body, sex and discipline. Researchers are a subset."""
@@ -37346,6 +37810,12 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Earlier personnel counts in government agencies’ own research and development by sex."""
+  agencyResearchersBySex: AgencyResearchersBySexChoices
+  """Earlier personnel counts in government agencies’ own research and development by education."""
+  agencyResearchersByEducation: AgencyResearchersByEducationChoices
+  """Earlier financing of government agencies’ in-house research and development."""
+  agencyResearchFinancing: AgencyResearchFinancingChoices
   """Operating costs by institution and research field, across funding sources in current prices. The two classifications overlap in 2011."""
   universityOperatingExpenditure: UniversityOperatingExpenditureChoices
   """People in internal research and development by type of public body, sex and discipline. Researchers are a subset."""
@@ -38072,6 +38542,8 @@ type ResearchExpenditure {
 }
 
 type SwedishEducationFinance {
+  """Costs per child or pupil by cost item in current and constant prices. Year denotes the end of the academic year."""
+  overseasSchoolCosts: Measure!
   """National cost components for compulsory schools in thousands of SEK."""
   schoolExpenditure(year: Int!): CompulsorySchoolExpenditureFacts
   """Annual spending on compulsory school meals in thousands of SEK."""
@@ -38210,6 +38682,8 @@ type SwedishEducationFinanceYear {
 }
 
 input SwedishEducationFinanceSelection {
+  """Costs per child or pupil by cost item in current and constant prices. Year denotes the end of the academic year."""
+  overseasSchoolCosts: OverseasSchoolCostsChoices
   """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
   adultSchoolCosts: AdultSchoolCostsChoices
   """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
@@ -47250,6 +47724,14 @@ type SafetySurveyFacts {
 }
 
 type SwedishMedicineSupply {
+  """Dental prescriptions per 1,000 residents from December through November of the selected ending year."""
+  dentalAntibioticYear(year: Int!): DentalAntibioticYearFacts
+  """Dental penicillin V prescriptions per 1,000 residents."""
+  dentalYearPenicillin: StatisticalSeries!
+  """All dental antibiotics including metronidazole per 1,000 residents."""
+  dentalYearPrescriptions: StatisticalSeries!
+  """Prescriptions per 1,000 residents from December through November by ending year. One dispensed item counts as one prescription."""
+  dentalAntibioticSeasons: Measure!
   """Safety letters to healthcare professionals in the published list at retrieval."""
   safetyLetters(year: Int!): MedicineSafetyLetterFacts
   """Distinct pairs of medicinal products and listed letters."""
@@ -47291,6 +47773,10 @@ type SwedishMedicineSupply {
 }
 
 type SwedishMedicineSupplyYear {
+  """Dental penicillin V prescriptions per 1,000 residents."""
+  dentalYearPenicillin: Reading!
+  """All dental antibiotics including metronidazole per 1,000 residents."""
+  dentalYearPrescriptions: Reading!
   """Distinct pairs of medicinal products and listed letters."""
   safetyLetterLinks: Reading!
   """Distinct medicinal products covered by at least one listed letter."""
@@ -47312,6 +47798,8 @@ type SwedishMedicineSupplyYear {
 }
 
 input SwedishMedicineSupplySelection {
+  """Prescriptions per 1,000 residents from December through November by ending year. One dispensed item counts as one prescription."""
+  dentalAntibioticSeasons: DentalAntibioticSeasonsChoices
   """Distinct letters, products and links in the published list at retrieval. A letter can cover several products and one product can have several letters."""
   safetyCommunications: SafetyCommunicationsChoices
   """Antibiotics prescribed by dentists and dispensed per 1,000 residents in each calendar month. The combined category includes metronidazole."""
@@ -71471,4 +71959,589 @@ type EmploymentConditionFacts {
   permanent: AnnualFact!
   """Share of employed respondents reporting temporary employment."""
   temporary: AnnualFact!
+}
+
+"""Choose exact labels from weeklySpendingByPurpose.classifications. Omit a choice to browse."""
+input WeeklySpendingByPurposeChoices {
+  purpose: String
+  statistic: String
+  week: String
+}
+
+"""Choose exact labels from weeklySpendingByDurability.classifications. Omit a choice to browse."""
+input WeeklySpendingByDurabilityChoices {
+  durability: String
+  statistic: String
+  week: String
+}
+
+"""Choose exact labels from adjustedRealSpendingByPurpose.classifications. Omit a choice to browse."""
+input AdjustedRealSpendingByPurposeChoices {
+  purpose: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedNominalSpendingByPurpose.classifications. Omit a choice to browse."""
+input AdjustedNominalSpendingByPurposeChoices {
+  purpose: String
+  quarter: String
+}
+
+"""Choose exact labels from earlierConsumptionByPurpose.classifications. Omit a choice to browse."""
+input EarlierConsumptionByPurposeChoices {
+  purpose: String
+  statistic: String
+}
+
+"""Choose exact labels from adjustedRealSpendingByDurability.classifications. Omit a choice to browse."""
+input AdjustedRealSpendingByDurabilityChoices {
+  durability: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from adjustedNominalSpendingByDurability.classifications. Omit a choice to browse."""
+input AdjustedNominalSpendingByDurabilityChoices {
+  durability: String
+  quarter: String
+}
+
+"""Choose exact labels from earlierConsumptionByDurability.classifications. Omit a choice to browse."""
+input EarlierConsumptionByDurabilityChoices {
+  durability: String
+  statistic: String
+}
+
+"""Choose exact labels from personalClothingBudget.classifications. Omit a choice to browse."""
+input PersonalClothingBudgetChoices {
+  sex: String
+  age: String
+  item: String
+  statistic: String
+}
+
+"""Choose exact labels from singleAdultBudget.classifications. Omit a choice to browse."""
+input SingleAdultBudgetChoices {
+  sex: String
+  purpose: String
+  statistic: String
+}
+
+"""Choose exact labels from coupleBudgetByAge.classifications. Omit a choice to browse."""
+input CoupleBudgetByAgeChoices {
+  age: String
+  purpose: String
+  statistic: String
+}
+
+"""Choose exact labels from coupleBudgetByChildren.classifications. Omit a choice to browse."""
+input CoupleBudgetByChildrenChoices {
+  children: String
+  purpose: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeMixByDecile.classifications. Omit a choice to browse."""
+input IncomeMixByDecileChoices {
+  component: String
+  decile: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeMixByFamily.classifications. Omit a choice to browse."""
+input IncomeMixByFamilyChoices {
+  age: String
+  household: String
+  component: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeMixByOccupation.classifications. Omit a choice to browse."""
+input IncomeMixByOccupationChoices {
+  component: String
+  activity: String
+  statistic: String
+}
+
+"""Choose exact labels from aggregateHouseholdIncome.classifications. Omit a choice to browse."""
+input AggregateHouseholdIncomeChoices {
+  component: String
+}
+
+"""Choose exact labels from equivalisedIncomeByResidence.classifications. Omit a choice to browse."""
+input EquivalisedIncomeByResidenceChoices {
+  age: String
+  duration: String
+  component: String
+  birthplace: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyIncomeDistribution.classifications. Omit a choice to browse."""
+input MonthlyIncomeDistributionChoices {
+  distribution: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyIncomeComposition.classifications. Omit a choice to browse."""
+input MonthlyIncomeCompositionChoices {
+  sex: String
+  age: String
+  component: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from householdRoleByBackground.classifications. Omit a choice to browse."""
+input HouseholdRoleByBackgroundChoices {
+  role: String
+  background: String
+  sex: String
+}
+
+"""Choose exact labels from householdRoleByAge.classifications. Omit a choice to browse."""
+input HouseholdRoleByAgeChoices {
+  household: String
+  role: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from associationIncomeStatement.classifications. Omit a choice to browse."""
+input AssociationIncomeStatementChoices {
+  item: String
+}
+
+"""Choose exact labels from unletPublicApartments.classifications. Omit a choice to browse."""
+input UnletPublicApartmentsChoices {
+  reason: String
+  completion: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from housingHardshipByAge.classifications. Omit a choice to browse."""
+input HousingHardshipByAgeChoices {
+  indicator: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from housingHardshipByHousehold.classifications. Omit a choice to browse."""
+input HousingHardshipByHouseholdChoices {
+  indicator: String
+  household: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from housingHardshipByEducation.classifications. Omit a choice to browse."""
+input HousingHardshipByEducationChoices {
+  indicator: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from housingHardshipByOccupation.classifications. Omit a choice to browse."""
+input HousingHardshipByOccupationChoices {
+  indicator: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyPopulationChange.classifications. Omit a choice to browse."""
+input MonthlyPopulationChangeChoices {
+  population: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from residentsByBirthArea.classifications. Omit a choice to browse."""
+input ResidentsByBirthAreaChoices {
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from activityByResidence.classifications. Omit a choice to browse."""
+input ActivityByResidenceChoices {
+  sex: String
+  age: String
+  duration: String
+  background: String
+  status: String
+}
+
+"""Choose exact labels from residentActivityByIncomeSource.classifications. Omit a choice to browse."""
+input ResidentActivityByIncomeSourceChoices {
+  sex: String
+  age: String
+  duration: String
+  incomeSource: String
+  birthplace: String
+  status: String
+}
+
+"""Choose exact labels from residentActivityByIncomeLevel.classifications. Omit a choice to browse."""
+input ResidentActivityByIncomeLevelChoices {
+  sex: String
+  age: String
+  duration: String
+  incomeLevel: String
+  birthplace: String
+  status: String
+}
+
+"""Choose exact labels from jobsByTenure.classifications. Omit a choice to browse."""
+input JobsByTenureChoices {
+  industry: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from sectorJobsByTenure.classifications. Omit a choice to browse."""
+input SectorJobsByTenureChoices {
+  sector: String
+  industry: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from jobsBySexAndIndustry.classifications. Omit a choice to browse."""
+input JobsBySexAndIndustryChoices {
+  sex: String
+  industry: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyActiveJobs.classifications. Omit a choice to browse."""
+input MonthlyActiveJobsChoices {
+  indicator: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from adjustedEmploymentByIndustry.classifications. Omit a choice to browse."""
+input AdjustedEmploymentByIndustryChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyLabourInput.classifications. Omit a choice to browse."""
+input QuarterlyLabourInputChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from businessAbsence.classifications. Omit a choice to browse."""
+input BusinessAbsenceChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from industryPayBySex.classifications. Omit a choice to browse."""
+input IndustryPayBySexChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyCreditIndicators.classifications. Omit a choice to browse."""
+input MonthlyCreditIndicatorsChoices {
+  indicator: String
+  month: String
+}
+
+"""Choose exact labels from shareholdingsByIncome.classifications. Omit a choice to browse."""
+input ShareholdingsByIncomeChoices {
+  income: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from adjustedSectorTransactions.classifications. Omit a choice to browse."""
+input AdjustedSectorTransactionsChoices {
+  sector: String
+  transaction: String
+  quarter: String
+}
+
+"""Choose exact labels from incomeStatementBySize.classifications. Omit a choice to browse."""
+input IncomeStatementBySizeChoices {
+  item: String
+  industry: String
+  size: String
+}
+
+"""Choose exact labels from balanceSheetBySize.classifications. Omit a choice to browse."""
+input BalanceSheetBySizeChoices {
+  item: String
+  industry: String
+  size: String
+}
+
+"""Choose exact labels from farmOwnershipByValue.classifications. Omit a choice to browse."""
+input FarmOwnershipByValueChoices {
+  value: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from houseOwnershipByValue.classifications. Omit a choice to browse."""
+input HouseOwnershipByValueChoices {
+  property: String
+  value: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from pensionerMembership.classifications. Omit a choice to browse."""
+input PensionerMembershipChoices {
+  participation: String
+  group: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from civicMembership.classifications. Omit a choice to browse."""
+input CivicMembershipChoices {
+  participation: String
+  group: String
+  sex: String
+  age: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from folkSchoolDestinations.classifications. Omit a choice to browse."""
+input FolkSchoolDestinationsChoices {
+  followUp: String
+  sex: String
+  age: String
+  birthplace: String
+  disability: String
+  statistic: String
+}
+
+"""Choose exact labels from attainmentByResidence.classifications. Omit a choice to browse."""
+input AttainmentByResidenceChoices {
+  education: String
+  sex: String
+  age: String
+  duration: String
+  birthplace: String
+}
+
+"""Choose exact labels from attainmentByAdultAge.classifications. Omit a choice to browse."""
+input AttainmentByAdultAgeChoices {
+  statistic: String
+  education: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from overseasSchoolCosts.classifications. Omit a choice to browse."""
+input OverseasSchoolCostsChoices {
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from purchasedItServices.classifications. Omit a choice to browse."""
+input PurchasedItServicesChoices {
+  service: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from equipmentAndSoftware.classifications. Omit a choice to browse."""
+input EquipmentAndSoftwareChoices {
+  spending: String
+  product: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyResearchFinancing.classifications. Omit a choice to browse."""
+input AgencyResearchFinancingChoices {
+  agency: String
+  funding: String
+}
+
+"""Choose exact labels from agencyResearchersByEducation.classifications. Omit a choice to browse."""
+input AgencyResearchersByEducationChoices {
+  agency: String
+  education: String
+}
+
+"""Choose exact labels from agencyResearchersBySex.classifications. Omit a choice to browse."""
+input AgencyResearchersBySexChoices {
+  agency: String
+  sex: String
+}
+
+"""Choose exact labels from hpvByBirthYear.classifications. Omit a choice to browse."""
+input HpvByBirthYearChoices {
+  doseAndSex: String
+  birthYear: String
+}
+
+"""Choose exact labels from compensationByAge.classifications. Omit a choice to browse."""
+input CompensationByAgeChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from bodyMassBySex.classifications. Omit a choice to browse."""
+input BodyMassBySexChoices {
+  weight: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from severeMusculoskeletalPain.classifications. Omit a choice to browse."""
+input SevereMusculoskeletalPainChoices {
+  symptom: String
+  statistic: String
+  sex: String
+}
+
+"""Choose exact labels from monthlyAntibioticIndicators.classifications. Omit a choice to browse."""
+input MonthlyAntibioticIndicatorsChoices {
+  indicator: String
+  month: String
+}
+
+"""Choose exact labels from dentalAntibioticSeasons.classifications. Omit a choice to browse."""
+input DentalAntibioticSeasonsChoices {
+  medicine: String
+}
+
+"""Choose exact labels from registrationsAndEmissions.classifications. Omit a choice to browse."""
+input RegistrationsAndEmissionsChoices {
+  fuel: String
+  statistic: String
+}
+
+type WeeklyFoodSpendingFacts {
+  """Food and non-alcoholic beverages in week one at current prices."""
+  currentPrices: AnnualFact!
+  """Food and non-alcoholic beverages in week one at 2025 prices."""
+  constantPrices: AnnualFact!
+}
+
+type HouseholdIncomeTotalFacts {
+  """Wage income across all households."""
+  wages: AnnualFact!
+  """Disposable income across all households."""
+  disposable: AnnualFact!
+}
+
+type BirthplaceTotalFacts {
+  """Residents born in Sweden, both sexes."""
+  sweden: AnnualFact!
+  """Residents born in Nordic countries outside Sweden, both sexes."""
+  otherNordic: AnnualFact!
+}
+
+type DecemberJobFacts {
+  """Number of active jobs in December."""
+  jobs: AnnualFact!
+  """Percentage change in jobs since the previous December."""
+  growth: AnnualFact!
+}
+
+type IndustrySalaryFacts {
+  """Average monthly pay of women across all industries."""
+  women: AnnualFact!
+  """Average monthly pay of men across all industries."""
+  men: AnnualFact!
+}
+
+type DecemberCreditFacts {
+  """Household loan growth reported in December."""
+  householdGrowth: AnnualFact!
+  """Loan growth for non-financial firms in December."""
+  businessGrowth: AnnualFact!
+  """Average rate on new household mortgage agreements in December."""
+  mortgageRate: AnnualFact!
+}
+
+type DecemberPortfolioFacts {
+  """Share owners across all household income bands in December."""
+  owners: AnnualFact!
+  """Mean value of listed share portfolios across all household income bands in December."""
+  meanValue: AnnualFact!
+}
+
+type HousingCostPressureFacts {
+  """Share of people above the housing cost threshold."""
+  share: AnnualFact!
+  """Margin of error for the share above the housing cost threshold."""
+  margin: AnnualFact!
+}
+
+type FolkSchoolTransitionFacts {
+  """Participants gaining eligibility in the cohort followed for one year."""
+  qualified: AnnualFact!
+  """Share in established employment after one year."""
+  established: AnnualFact!
+  """Share in higher education after one year."""
+  higherEducation: AnnualFact!
+}
+
+type TechnologyPurchaseFacts {
+  """Spending on IT services for enterprises with at least ten employees."""
+  services: AnnualFact!
+  """Equipment and software expenditure and investment excluding leasing."""
+  equipmentAndSoftware: AnnualFact!
+}
+
+type CompensationSexFacts {
+  """Women aged 20–64 receiving sickness or activity compensation."""
+  women: AnnualFact!
+  """Men aged 20–64 receiving sickness or activity compensation."""
+  men: AnnualFact!
+}
+
+type WeightPrevalenceFacts {
+  """Share with a body mass index of 25 or more."""
+  overweightOrObese: AnnualFact!
+  """Share with a body mass index of 30 or more."""
+  obesity: AnnualFact!
+}
+
+type DentalAntibioticYearFacts {
+  """All dental antibiotics including metronidazole per 1,000 residents."""
+  total: AnnualFact!
+  """Dental penicillin V prescriptions per 1,000 residents."""
+  penicillin: AnnualFact!
+}
+
+type DecemberAntibioticFacts {
+  """December prescriptions per 1,000 residents excluding methenamine."""
+  prescriptions: AnnualFact!
+  """Penicillin V as a share of respiratory antibiotics for children aged 0–6 in December."""
+  childPenicillin: AnnualFact!
+}
+
+type NewPassengerCarFacts {
+  """Published total of new passenger cars covered by the emissions report."""
+  registrations: AnnualFact!
+  """New electric passenger cars covered by the emissions report."""
+  electric: AnnualFact!
+  """Published mean WLTP carbon dioxide emissions per kilometre across all fuels."""
+  meanEmissions: AnnualFact!
 }

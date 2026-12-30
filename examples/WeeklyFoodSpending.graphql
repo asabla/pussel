@@ -1,0 +1,19 @@
+# ISO week 53 occurs in 2020. Change the week filter to compare other weeks.
+query WeeklyFoodSpending {
+  discover(topic: "householdEconomy", search: "konsumtionsindikator ändamål") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      weeklyFoodSpending(year: 2025) {
+        currentPrices { value unit source { publisher licence } }
+        constantPrices { value unit }
+      }
+    }
+    extraWeek: findSeries(selection: {
+      householdEconomy: { weeklySpendingByPurpose: { purpose: "Food and non-alcoholic beverages", statistic: "Current prices", week: "W53" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

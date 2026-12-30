@@ -130,6 +130,32 @@ class BenefitPeriods(unittest.TestCase):
         self.assertEqual(point[2:], (2023, None, "Suppressed"))
 
 
+class ReportingBoundaries(unittest.TestCase):
+    def weeks(self, *codes):
+        plan = dict(provider="SCB", period="weekly")
+        categories = {"Tid": {"label": {code: code for code in codes}}}
+        return annual.time_columns("spending", plan, "Tid", codes, categories)
+
+    def test_week_53_keeps_its_own_offset(self):
+        self.assertEqual(
+            self.weeks("2020V01", "2020V53", "2021V01"),
+            {"01": [(0, 2020), (2, 2021)], "53": [(1, 2020)]},
+        )
+
+    def test_rejects_nonexistent_weeks(self):
+        for code in ("2021V53", "2020V00", "2020V54", "2020V1"):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                self.weeks(code)
+
+    def test_dental_year_ends_in_november(self):
+        period = "decemberToNovember"
+        self.assertEqual(
+            annual.period_end(period, "2021-2022", "1 dec 2021 - 30 nov 2022"), 2022
+        )
+        with self.assertRaises(ValueError):
+            annual.period_end(period, "2021-2022", "1 juli 2021 - 30 juni 2022")
+
+
 class CalendarHalves(unittest.TestCase):
     def columns(self, labels):
         plan = dict(provider="SCB", period="halfYear")
@@ -575,6 +601,31 @@ class PublicRecords(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "headings"):
             list(
                 annual_activity.vehicle_records(raw.replace(b"Total", b"Mean"), layout)
+            )
+
+    def test_car_emissions_keep_reported_totals_and_zeroes(self):
+        layout = dict(
+            report="newCarEmissions",
+            through=2020,
+            fuels={"El": "Electric", "Summa": "All"},
+        )
+        page = """
+        <p>Statistik över koldioxidutsläpp från personbilstrafiken 2020.</p>
+        <table>
+          <tr><th>Typ av bil</th><th>Antal</th><th>Genomsnittligt koldioxidutsläpp</th></tr>
+          <tr><td>El</td><td>1&nbsp;005</td><td>0,00 gram/km</td></tr>
+          <tr><th>Summa</th><td>1 300</td><td>21,15 gram/km</td></tr>
+        </table>
+        """.encode()
+        rows = list(annual_activity.vehicle_records(page, layout))
+        self.assertEqual([row[3] for row in rows], [1005, 0, 1300, 21.15])
+        with self.assertRaisesRegex(ValueError, "unit"):
+            list(
+                annual_activity.vehicle_records(page.replace(b"gram/km", b"kg"), layout)
+            )
+        with self.assertRaisesRegex(ValueError, "Missing WLTP"):
+            list(
+                annual_activity.vehicle_records(page.replace(b"2020", b"2019"), layout)
             )
 
     def test_vehicle_debt_excludes_subtotals_and_unlocated_cases(self):

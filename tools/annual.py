@@ -138,12 +138,17 @@ def period_end(period, code, label):
         )
         return int(code)
 
-    if period == "julyToJune":
+    if period in ("julyToJune", "decemberToNovember"):
         require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid season")
         start, end = code.split("-")
+        expected = (
+            f"1 juli {start} - 30 juni {end}"
+            if period == "julyToJune"
+            else f"1 dec {start} - 30 nov {end}"
+        )
         require(
-            int(end) == int(start) + 1 and label == f"1 juli {start} - 30 juni {end}",
-            "Unexpected respiratory season",
+            int(end) == int(start) + 1 and label == expected,
+            "Unexpected reporting season",
         )
         return int(end)
 
@@ -437,29 +442,7 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
-    if plan.get("period") == "halfYear" and provider == "CSN":
-        source["method"] = (
-            "Published half years. Compare the same half across years. Study periods and payment dates can differ."
-        )
-        source["notes"].append(
-            "A student can appear in both halves. Do not sum recipient counts across halves."
-        )
-    elif plan.get("period") == "halfYear":
-        source["method"] = (
-            "Each series follows the same calendar half across years. Compare prices or holdings within a half."
-        )
-    elif plan.get("period") == "monthly":
-        source["method"] = (
-            plan.get("surveyMethod")
-            or "Published monthly observations. Each series follows one calendar month across years."
-        )
-    elif plan.get("period") == "quarterly":
-        source["method"] = (
-            "Published quarterly observations. Each series follows one calendar quarter across years."
-        )
-    elif plan.get("period") or time_axis == "Läsår":
-        periods = ", ".join(cats[time_axis]["label"].values())
-        source["notes"].append("Published periods by ending year: " + periods + ".")
+    describe_period(plan, source, cats, time_axis)
     if provider == "SCB":
         source["portalUri"] = "https://statistikdatabasen.scb.se/dataset/" + key
 
@@ -479,6 +462,37 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         )
 
 
+def describe_period(plan, source, cats, time_axis):
+    provider = plan["provider"]
+    if plan.get("period") == "halfYear" and provider == "CSN":
+        source["method"] = (
+            "Published half years. Compare the same half across years. Study periods and payment dates can differ."
+        )
+        source["notes"].append(
+            "A student can appear in both halves. Do not sum recipient counts across halves."
+        )
+    elif plan.get("period") == "halfYear":
+        source["method"] = (
+            "Each series follows the same calendar half across years. Compare prices or holdings within a half."
+        )
+    elif plan.get("period") == "weekly":
+        source["method"] = (
+            "Compare the same ISO week across week-years. Week 53 occurs only in some years."
+        )
+    elif plan.get("period") == "monthly":
+        source["method"] = (
+            plan.get("surveyMethod")
+            or "Published monthly observations. Each series follows one calendar month across years."
+        )
+    elif plan.get("period") == "quarterly":
+        source["method"] = (
+            "Published quarterly observations. Each series follows one calendar quarter across years."
+        )
+    elif plan.get("period") or time_axis == "Läsår":
+        periods = ", ".join(cats[time_axis]["label"].values())
+        source["notes"].append("Published periods by ending year: " + periods + ".")
+
+
 def time_dimension(key, plan, ids):
     provider = plan["provider"]
     if plan.get("debt") or plan.get("period") == "repaymentReview":
@@ -486,7 +500,10 @@ def time_dimension(key, plan, ids):
         return "Skuldberäkningsdatum"
     if provider == "SLU":
         return annual_land.inventory_period(ids)
-    if provider == "FOHM" and plan.get("period") == "julyToJune":
+    if provider == "FOHM" and plan.get("period") in (
+        "julyToJune",
+        "decemberToNovember",
+    ):
         return "Period"
     if provider == "FOHM" and plan.get("period") in ("monthly", "quarterly"):
         expected = (
@@ -551,7 +568,7 @@ def time_columns(key, plan, axis, codes, categories):
             columns[match[2]].append((offset, int(match[1])))
         return columns
 
-    if period not in ("monthly", "quarterly", "halfYear"):
+    if period not in ("monthly", "quarterly", "halfYear", "weekly"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
             len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
@@ -566,11 +583,12 @@ def calendar_columns(key, plan, axis, codes, categories):
     dimension, pattern = {
         "halfYear": ("Half", r"[0-9]{4}H[12]"),
         "quarterly": ("Quarter", r"[0-9]{4}[Kk][1-4]"),
+        "weekly": ("Week", r"[0-9]{4}V[0-9]{2}"),
         "monthly": ("Month", r"[0-9]{4}M(0[1-9]|1[0-2])"),
     }[period]
     health = (
         plan["provider"] == "FOHM"
-        and period != "halfYear"
+        and period in ("monthly", "quarterly")
         and axis == time_dimension(key, plan, categories)
     )
     require(health or (plan["provider"] == "SCB" and axis == "Tid"), key)
@@ -588,6 +606,10 @@ def calendar_columns(key, plan, axis, codes, categories):
         require(valid, key + f" invalid {period} period")
         year = int(code[:4])
         require(1749 <= year <= 2100, key)
+        if period == "weekly":
+            # The week containing 28 December is always the last ISO week.
+            last_week = date(year, 12, 28).isocalendar().week
+            require(1 <= int(code[5:]) <= last_week, key + " invalid ISO week")
         columns[code[5:]].append((offset, year))
     return columns
 
@@ -686,6 +708,7 @@ def jsonstat(key, plan, raw, source):
         dimension, prefix = {
             "halfYear": ("Half", "H"),
             "quarterly": ("Quarter", "Q"),
+            "weekly": ("Week", "W"),
         }.get(plan.get("period"), ("Month", "M"))
         for slot, columns in periods.items():
             points = published_points(

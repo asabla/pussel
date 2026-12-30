@@ -1,0 +1,14 @@
+# The series cover enterprises with ten or more employees.
+query FirmsAndTechnology {
+  discover(topic: "digital", search: "mjukvara investering") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    digital {
+      technologyPurchases(year: 2021) {
+        services { value unit source { publisher licence } }
+        equipmentAndSoftware { value unit }
+      }
+    }
+  }
+}
