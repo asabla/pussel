@@ -35,6 +35,18 @@ public sealed partial class Pilot
             ["water"] = subject
         });
         using var client = new HttpClient(new Fake());
+        // Coverage is checked after COPY completes. A retry with the same digest
+        // must rebuild the catalogue and its search terms from scratch.
+        var invalid = manifest with
+        {
+            Catalogue = catalogue with
+            {
+                Series = 2
+            }
+        };
+        var failed = new DataInstaller(invalid, new PackageCache(invalid, client, folder.FullName), database);
+        await Assert.ThrowsAsync<InvalidDataException>(() => failed.Install(["minimal"], false, default));
+
         var installer = new DataInstaller(manifest, new PackageCache(manifest, client, folder.FullName), database);
         await installer.Install(["minimal"], false, default);
         var original = new PostgresStatistics(manifest, database);

@@ -67,7 +67,7 @@ internal sealed class PackageImport
 
     private void SaveTerms(NpgsqlConnection db, int package)
     {
-        using var writer = db.BeginBinaryImport("COPY pussel_data.term FROM STDIN (FORMAT BINARY)");
+        using var writer = BeginPackageCopy(db, "COPY pussel_data.term FROM STDIN (FORMAT BINARY)");
         foreach (var (word, entries) in members)
         {
             writer.StartRow();
@@ -84,10 +84,15 @@ internal sealed class PackageImport
         var header = reader.ReadLine() ?? throw new InvalidDataException("Missing catalogue.");
         ReadVocabulary(header);
         Execute(db, "UPDATE pussel_data.package SET header=$1::json WHERE id=$2", header, package);
-        using (var writer = db.BeginBinaryImport("COPY pussel_data.series FROM STDIN (FORMAT BINARY)"))
+        // PostgreSQL checks foreign keys at the end of each COPY. Bound that work
+        // while keeping ordinals and discovery postings continuous across batches.
+        const int batchSize = 100_000;
+        int ordinal = 0, count = 0;
+        while (!reader.EndOfStream)
         {
-            int ordinal = 0, count = 0;
-            while (reader.ReadLine() is { } line)
+            using var writer = BeginPackageCopy(db, "COPY pussel_data.series FROM STDIN (FORMAT BINARY)");
+            var limit = ordinal + batchSize;
+            while (ordinal < limit && reader.ReadLine() is { } line)
             {
                 var row = JsonSerializer.Deserialize<SeriesSummary>(line, JsonSerializerOptions.Web)!;
                 Index(row, ordinal);
@@ -101,10 +106,10 @@ internal sealed class PackageImport
                 count += row.Years.Length;
             }
 
-            CheckTotals(expected, ordinal, count);
             writer.Complete();
         }
 
+        CheckTotals(expected, ordinal, count);
         SaveTerms(db, package);
     }
 
@@ -146,13 +151,13 @@ internal sealed class PackageImport
     internal static void Subject(NpgsqlConnection db, int package, StreamReader reader, Package expected)
     {
         var sites = new Dictionary<string, MappedSite[]>();
-        using (var writer = db.BeginBinaryImport("COPY pussel_data.observations FROM STDIN (FORMAT BINARY)"))
+        using (var writer = BeginPackageCopy(db, "COPY pussel_data.observations FROM STDIN (FORMAT BINARY)"))
         {
             CopyRows(writer, reader, package, sites, expected);
             writer.Complete();
         }
 
-        using var spatial = db.BeginBinaryImport("""
+        using var spatial = BeginPackageCopy(db, """
             COPY pussel_data.site(package, series_id, site_id, name, longitude, latitude)
             FROM STDIN (FORMAT BINARY)
             """);

@@ -130,6 +130,8 @@ internal sealed class PackageCache(PackageManifest manifest, HttpClient client, 
 
 internal static class PackageDatabase
 {
+    private const int CommandTimeoutSeconds = 600;
+
     internal static NpgsqlConnection Open(string? connectionString = null)
     {
         var connection = new NpgsqlConnection(connectionString ?? Program.ConnectionString());
@@ -139,13 +141,21 @@ internal static class PackageDatabase
 
     internal static NpgsqlCommand Command(NpgsqlConnection db, string sql, params object[] values)
     {
-        var command = new NpgsqlCommand(sql, db) { CommandTimeout = 600 };
+        var command = new NpgsqlCommand(sql, db) { CommandTimeout = CommandTimeoutSeconds };
         foreach (var value in values)
         {
             command.Parameters.Add(new NpgsqlParameter { Value = value });
         }
 
         return command;
+    }
+
+    internal static NpgsqlBinaryImporter BeginPackageCopy(NpgsqlConnection db, string sql)
+    {
+        // Binary COPY bypasses NpgsqlCommand, including its timeout for the server response.
+        var writer = db.BeginBinaryImport(sql);
+        writer.Timeout = TimeSpan.FromSeconds(CommandTimeoutSeconds);
+        return writer;
     }
 
     internal static void Execute(NpgsqlConnection db, string sql, params object[] values)
