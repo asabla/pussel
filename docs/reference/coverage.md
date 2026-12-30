@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,559 | 964,839 | 7,212,657 |
+| SCB PxWeb v2 | 1,621 | 1,031,560 | 7,622,442 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
@@ -73,24 +73,48 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Heby kommun, digital library loans | 1 | 2 | 10 |
 | Lidingö stad, public facilities and cultural sites | 11 | 11 | 11 |
 | Lomma kommun, public facilities | 6 | 6 | 6 |
-| Borås stad, bathing sites and dog parks | 2 | 2 | 2 |
+| Borås stad, bathing sites, dog parks, playgrounds and parks | 4 | 4 | 4 |
+| Botkyrka kommun, playgrounds and parks | 1 | 1 | 1 |
+| Kungsbacka kommun, barbecue sites | 1 | 1 | 1 |
 | Eslövs kommun, bathing sites | 1 | 1 | 1 |
 | Essunga kommun, bathing sites | 1 | 1 | 1 |
 | Gullspångs kommun, bathing sites | 1 | 1 | 1 |
-| Gävle kommun, school sites | 1 | 1 | 1 |
+| Gävle kommun, school sites and parking meters | 2 | 2 | 2 |
 | Götene kommun, bathing sites | 1 | 1 | 1 |
 | Härryda kommun, bathing sites | 1 | 1 | 1 |
 | Mariestads kommun, bathing sites | 1 | 1 | 1 |
 | Mölndals stad, bathing sites | 1 | 1 | 1 |
-| Skara kommun, bathing sites and dog parks | 2 | 2 | 2 |
+| Skara kommun, bathing sites, dog parks, public toilets and outdoor gyms | 4 | 4 | 4 |
 | Stenungsunds kommun, bathing sites | 1 | 1 | 1 |
-| Tjörns kommun, bathing sites and compulsory schools | 2 | 2 | 2 |
-| Tomelilla kommun, sports halls | 1 | 1 | 1 |
+| Tjörns kommun, bathing sites, compulsory schools and parking areas | 3 | 3 | 3 |
+| Tomelilla kommun, sports halls, schools and residential care | 3 | 3 | 3 |
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **8,625** | **1,664,876** | **11,737,963** |
+| **Total** | **8,697** | **1,731,607** | **12,147,758** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,625 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,474 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,697 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,546 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Energy prices, living conditions and public services
+
+The 72 additions in revision 4 cover 34 concepts across 18 subjects. They add 65 measures and extend five existing location measures. All 72 datasets carry CC0 1.0.
+
+| Publisher | Inputs | Scope |
+| --- | ---: | --- |
+| Statistics Sweden | 53 | Living conditions, energy prices, trade in goods, construction costs and public service accounts |
+| Sveriges Riksbank | 4 | Swedish portfolio holdings abroad by destination, holder, currency and issuer |
+| Swedish Energy Agency | 3 | Fuel deliveries and historical quarterly energy balances |
+| Swedish Environmental Protection Agency | 2 | Wastewater treatment plants, pollutant loads, concentrations and removal rates |
+| Seven local publishers listed above | 10 | 368 mapped listings on 30 December 2026 |
+
+The first four publishers supply **66,721 series and 409,785 numeric observations** through Statistics Sweden. Their observations span 1984–2025. The ten map snapshots each contribute one series and one listing count. Botkyrka and Kungsbacka are new feeds.
+
+**Living conditions.** The 25 surveys cover selected groups by background, place of birth, time in Sweden, education and income fifth. Availability varies by question. These classifications overlap. For example, someone born abroad can also appear in an education group. Each series follows one group and sex. Check the survey population, question dates and final year of each wave. Share margins use percentage points. Count estimates and their margins use thousands of people. Satisfaction ratings and their margins use points on a 0–10 scale.
+
+**Prices and holdings.** Energy prices use öre per kWh. Consumption bands can use either kWh or MWh. Total prices and tax coverage vary by product and customer category. Portfolio holdings are half-year balances in billions of SEK. Currency indicates the denomination of the security. The historical quarterly energy balances end in 2017.
+
+**Treatment and costs.** Wastewater load series cover phosphorus, nitrogen, BOD7 and CODCr in tonnes. Water volume is excluded. Removal rates use percent and mean concentrations use mg/l. Population equivalents measure treatment load. New construction series distinguish gross and net costs, costs per dwelling and costs per square metre. Costs in the regional service accounts use millions of SEK while municipal accounts use thousands.
+
+**Mapped directories.** Each point represents a listing. Parking meters, parking areas and individual parking spaces have different meanings. The combined playground and park register in Botkyrka covers both kinds of site. Borås publishes separate registers. Use the snapshot date when reporting any count.
 
 ## Trade, working life, education and health
 

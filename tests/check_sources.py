@@ -1559,6 +1559,14 @@ def calendar_year(axis, labels, code, provider, period=None):
     return int(code)
 
 
+def published_periods(key, time_labels):
+    periods = {label.upper(): code for code, label in time_labels.items()}
+    if key == "CSN-SURGSVA01a" and "2021 HÁLVÅR 2" in periods:
+        assert "2021 HALVÅR 2" not in periods
+        periods["2021 HALVÅR 2"] = periods.pop("2021 HÁLVÅR 2")
+    return periods
+
+
 def check_table(source, raw, series, plan, migration):
     key = source["id"]
     table = json.loads(raw)
@@ -1588,10 +1596,7 @@ def check_table(source, raw, series, plan, migration):
     )
     time_labels = table["dimension"][time]["category"]["label"]
     subannual = plan.get("period") in ("monthly", "quarterly", "halfYear")
-    periods = {label.upper(): code for code, label in time_labels.items()}
-    if key == "CSN-SURGSVA01a" and "2021 HÁLVÅR 2" in periods:
-        assert "2021 HALVÅR 2" not in periods
-        periods["2021 HALVÅR 2"] = periods.pop("2021 HÁLVÅR 2")
+    periods = published_periods(key, time_labels)
     years = (
         {}
         if subannual
@@ -1611,7 +1616,8 @@ def check_table(source, raw, series, plan, migration):
             if "publication" in p:
                 continue
             if plan.get("period") == "halfYear":
-                coords[time] = periods[f"{p['year']} HALVÅR {coords['Half']}"]
+                separator = "H" if time == "Tid" else " HALVÅR "
+                coords[time] = periods[f"{p['year']}{separator}{coords['Half']}"]
             elif time == "År och kvartal":
                 coords[time] = periods[f"{p['year']} KVARTAL {coords['Quarter']}"]
             elif plan.get("period") == "quarterly":

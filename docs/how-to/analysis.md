@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How did household electricity prices change during 2025? | [Compare half-year electricity prices](#compare-half-year-electricity-prices) |
+| How precise is a poverty risk estimate? | [Match an estimate to its margin](#match-an-estimate-to-its-margin) |
+| How much nitrogen leaves treatment plants? | [Check discharge and removal](#check-discharge-and-removal) |
 | How much food did Sweden export to Norway? | [Compare a partner with total exports](#compare-a-partner-with-total-exports) |
 | How did the share of young people outside work and study change? | [Read a survey change](#read-a-survey-change) |
 | How do prescriptions differ by time period? | [Compare months and quarters](#compare-months-and-quarters) |
@@ -106,6 +109,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare half-year electricity prices
+
+Run [HouseholdEnergy](../../examples/HouseholdEnergy.graphql). Search for `elpris` and open `householdElectricityPrices`. The shortcut holds consumption at 2,500–4,999 kWh per year and selects the total price. In 2025 the price rose from 294.45 to 299.20 öre per kWh, a difference of **4.75 öre per kWh**. To compare another band, copy its label from `classifications` into `consumptionBand` and run the detailed selection for each half. Keep the component fixed.
+
+## Match an estimate to its margin
+
+Run [PovertyByBirthplace](../../examples/PovertyByBirthplace.graphql). The 2025 survey estimates that 31.5% of people born abroad were at risk of poverty. Its margin of error is **2 percentage points**. The result for people born in Sweden is 11.4%. To look up its margin, change the group to `Swedish born` and keep the indicator, sex, year and statistic fixed. Each share uses its own population as the denominator.
+
+## Check discharge and removal
+
+Run [WaterTreatment](../../examples/WaterTreatment.graphql). In 2022 the plants removed 65% of incoming nitrogen and 95% of incoming phosphorus. The reported outgoing nitrogen load was **14,844 tonnes**. For a regional comparison, select a receiving area from `wastewaterPollutants.classifications` and use the same pollutant and statistic for each area. The coverage choices also include plant sizes and treatment methods that overlap the geographic groups.
 
 ## Compare a partner with total exports
 

@@ -1,0 +1,20 @@
+query HouseholdEnergy {
+  discover(topic: "energy", search: "elpris") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      householdPowerCosts(year: 2025) {
+        firstHalf { value unit source { publisher licence } }
+        secondHalf { value unit }
+      }
+    }
+    price: findSeries(selection: {
+      energy: { householdElectricityPrices: {
+        consumptionBand: "2 500–4 999 kWh", component: "Total price", half: "H2"
+      } }
+    }) {
+      edges { node { latest { year value unit } } }
+    }
+  }
+}

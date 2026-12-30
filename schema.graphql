@@ -739,6 +739,26 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Half-year electricity prices for households using 2,500–4,999 kWh per year."""
+  householdPowerCosts(year: Int!): HouseholdPowerCostFacts
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
+  secondHalfHouseholdPowerPrice: StatisticalSeries!
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
+  firstHalfHouseholdPowerPrice: StatisticalSeries!
+  """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
+  energyConversionByQuarter: Measure!
+  """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
+  energyFlowsByQuarter: Measure!
+  """Fuel delivered to final users in thousands of cubic metres. Product groups include overlapping grades and industry exclusions."""
+  liquidFuelDeliveries: Measure!
+  """Half-year natural gas prices in öre per kWh for non-household customers. Use the same consumption band and tax basis across periods. Totals include components."""
+  businessGasPrices: Measure!
+  """Half-year natural gas prices in öre per kWh for households. Use the same consumption band and tax basis across periods. Totals include components."""
+  householdGasPrices: Measure!
+  """Half-year electricity prices in öre per kWh for non-household customers. Use the same consumption band and tax basis across periods. Totals include components."""
+  businessElectricityPrices: Measure!
+  """Half-year electricity prices in öre per kWh for households. Use the same consumption band and tax basis across periods. Totals include components."""
+  householdElectricityPrices: Measure!
   """District heat output in MWh from selected production methods."""
   heatSources(year: Int!): HeatSourceFacts
   """Historical cross-border electricity flows in terajoules from the annual energy balance."""
@@ -1630,6 +1650,20 @@ type SwedishEconomy {
 }
 
 type SwedishFinance {
+  """Swedish portfolio assets abroad in billions of SEK at year end."""
+  portfolioHoldings(year: Int!): ForeignPortfolioFacts
+  """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
+  foreignPortfolioShares: StatisticalSeries!
+  """Swedish holdings of foreign portfolio securities at year end in billions of SEK."""
+  foreignPortfolioTotal: StatisticalSeries!
+  """Swedish holdings abroad by issuer in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  foreignDebtIssuers: Measure!
+  """Swedish holdings abroad by currency in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  foreignDebtCurrencies: Measure!
+  """Swedish holdings abroad by holder in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  portfolioInvestors: Measure!
+  """Swedish holdings abroad by destination in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  portfolioDestinations: Measure!
   """Foreign holdings at market value in million SEK and percentage shares in June or December. Countries and regions overlap."""
   foreignEquityPositions: Measure!
   """Counts of listed companies at the end of June or December by Swedish trading venue."""
@@ -2388,6 +2422,22 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Full-time and part-time work and employment status among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  workExtent: Measure!
+  """Contract type, shift and evening or night work among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  employmentSchedules: Measure!
+  """Threats or violence at work and concern about job loss among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  workplaceInsecurity: Measure!
+  """Self-reported main activity among people aged 16–74. Survey definitions differ from labour force statistics. Population groups overlap. Use the survey end year and match margins to estimates."""
+  mainActivityByGroup: Measure!
+  """Membership, meetings and activity among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  unionInvolvementByGroup: Measure!
+  """Mean satisfaction score from 0 to 10 for workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  jobSatisfactionByGroup: Measure!
+  """Job demands and exposures among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  jobDemandsByGroup: Measure!
+  """Influence over planning, pace and hours and access to support among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  employeeInfluence: Measure!
   """People aged 15–24 outside both employment and education. Unadjusted labour force survey."""
   youthExclusion(year: Int!): YouthExclusionFacts
   """Annual change in the share aged 15–24 outside employment and education in percentage points."""
@@ -3137,6 +3187,8 @@ type SwedishWork {
 }
 
 type SwedishTransport {
+  """Mapped payment machines at retrieval. A meter can serve multiple spaces."""
+  parkingMeters: Measure!
   """Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
   parkingMap(year: Int!): TransportParkingMapFacts
   """Accessible parking listings. Parking locations in Skövde at retrieval. The accessible list overlaps the general list. Values count listings."""
@@ -4739,6 +4791,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
+  secondHalfHouseholdPowerPrice: Reading!
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
+  firstHalfHouseholdPowerPrice: Reading!
   """District heat from recovered waste heat in MWh."""
   recoveredHeat: Reading!
   """District heat from heat pumps in MWh."""
@@ -5113,6 +5169,10 @@ type SwedishEconomyYear {
 }
 
 type SwedishFinanceYear {
+  """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
+  foreignPortfolioShares: Reading!
+  """Swedish holdings of foreign portfolio securities at year end in billions of SEK."""
+  foreignPortfolioTotal: Reading!
   """Non-life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
   fourthQuarterPremiumsNonLife: Reading!
   """Life insurers. Direct insurance premium income during the fourth quarter in million SEK by company type."""
@@ -6335,6 +6395,34 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
+  FIRST_HALF_HOUSEHOLD_POWER_PRICE
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
+  SECOND_HALF_HOUSEHOLD_POWER_PRICE
+  """Swedish holdings of foreign portfolio securities at year end in billions of SEK."""
+  FOREIGN_PORTFOLIO_TOTAL
+  """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
+  FOREIGN_PORTFOLIO_SHARES
+  """Percentage of incoming total phosphorus removed by wastewater treatment plants."""
+  PHOSPHORUS_REMOVAL_RATE
+  """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
+  NITROGEN_REMOVAL_RATE
+  """Survey share at risk of poverty among people born in Sweden, all ages."""
+  POVERTY_RISK_SWEDISH_BORN
+  """Survey share at risk of poverty among people born abroad, all ages."""
+  POVERTY_RISK_FOREIGN_BORN
+  """Annual spending on teaching in compulsory schools in thousands of SEK."""
+  COMPULSORY_TEACHING_COSTS
+  """Annual spending on compulsory school meals in thousands of SEK."""
+  COMPULSORY_MEAL_COSTS
+  """Gross costs of primary care in millions of SEK across all regions."""
+  PRIMARY_CARE_GROSS_COSTS
+  """Gross costs of specialist psychiatric care in millions of SEK across all regions."""
+  PSYCHIATRIC_GROSS_COSTS
+  """Gross land cost per dwelling in newly built apartment buildings, in SEK."""
+  APARTMENT_LAND_COST
+  """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
+  APARTMENT_BUILDING_COST
   """People with reduced annual student loan payments on 31 December."""
   REDUCED_PAYMENT_RECIPIENTS
   """People with student loan payment reductions based on income at year end."""
@@ -10643,6 +10731,20 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
+  energyConversionByQuarter: EnergyConversionByQuarterChoices
+  """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
+  energyFlowsByQuarter: EnergyFlowsByQuarterChoices
+  """Fuel delivered to final users in thousands of cubic metres. Product groups include overlapping grades and industry exclusions."""
+  liquidFuelDeliveries: LiquidFuelDeliveriesChoices
+  """Half-year natural gas prices in öre per kWh for non-household customers. Use the same consumption band and tax basis across periods. Totals include components."""
+  businessGasPrices: BusinessGasPricesChoices
+  """Half-year natural gas prices in öre per kWh for households. Use the same consumption band and tax basis across periods. Totals include components."""
+  householdGasPrices: HouseholdGasPricesChoices
+  """Half-year electricity prices in öre per kWh for non-household customers. Use the same consumption band and tax basis across periods. Totals include components."""
+  businessElectricityPrices: BusinessElectricityPricesChoices
+  """Half-year electricity prices in öre per kWh for households. Use the same consumption band and tax basis across periods. Totals include components."""
+  householdElectricityPrices: HouseholdElectricityPricesChoices
   """Heat output and fuel inputs by production method in MWh. Production and fuel consumption must be compared separately."""
   districtHeatingMethods: DistrictHeatingMethodsChoices
   """Use in mining, manufacturing and utilities by industry and fuel in terajoules. Select the same calendar quarter across years."""
@@ -12762,6 +12864,14 @@ input ExchangeRatesFilter {
 }
 
 input SwedishFinanceSelection {
+  """Swedish holdings abroad by issuer in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  foreignDebtIssuers: ForeignDebtIssuersChoices
+  """Swedish holdings abroad by currency in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  foreignDebtCurrencies: ForeignDebtCurrenciesChoices
+  """Swedish holdings abroad by holder in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  portfolioInvestors: PortfolioInvestorsChoices
+  """Swedish holdings abroad by destination in billions of SEK. Half-year positions include totals. Do not sum successive positions."""
+  portfolioDestinations: PortfolioDestinationsChoices
   """Foreign holdings at market value in million SEK and percentage shares in June or December. Countries and regions overlap."""
   foreignEquityPositions: ForeignEquityPositionsChoices
   """Counts of listed companies at the end of June or December by Swedish trading venue."""
@@ -14784,6 +14894,22 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Full-time and part-time work and employment status among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  workExtent: WorkExtentChoices
+  """Contract type, shift and evening or night work among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  employmentSchedules: EmploymentSchedulesChoices
+  """Threats or violence at work and concern about job loss among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  workplaceInsecurity: WorkplaceInsecurityChoices
+  """Self-reported main activity among people aged 16–74. Survey definitions differ from labour force statistics. Population groups overlap. Use the survey end year and match margins to estimates."""
+  mainActivityByGroup: MainActivityByGroupChoices
+  """Membership, meetings and activity among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  unionInvolvementByGroup: UnionInvolvementByGroupChoices
+  """Mean satisfaction score from 0 to 10 for workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  jobSatisfactionByGroup: JobSatisfactionByGroupChoices
+  """Job demands and exposures among workers aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  jobDemandsByGroup: JobDemandsByGroupChoices
+  """Influence over planning, pace and hours and access to support among employees aged 16–74. Population groups overlap. Use the survey end year and match margins to estimates."""
+  employeeInfluence: EmployeeInfluenceChoices
   """Reports of discrimination among people with disabilities aged 16–65 in 2024. Estimated thousands and percentages with separate margins. Categories overlap."""
   disabilityDiscrimination: DisabilityDiscriminationChoices
   """Average hours worked per week among employed people aged 15–74 and the survey margin of error in hours."""
@@ -15280,6 +15406,8 @@ input RoadSafetyFilter {
 }
 
 input SwedishTransportSelection {
+  """Mapped payment machines at retrieval. A meter can serve multiple spaces."""
+  parkingMeters: ParkingMetersChoices
   """Drivers injured or killed in single-vehicle crashes from 22:00 to 05:59 per 100,000 residents aged 15 and over by county."""
   nightCrashes: NightCrashesChoices
   """Accessible locations overlap the wider list. Counts refer to listings, regardless of spaces or availability. Mapped listings on the retrieval date."""
@@ -17110,6 +17238,42 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Historical gross costs per new apartment."""
+  apartmentProduction(year: Int!): ApartmentProductionFacts
+  """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
+  apartmentBuildingCost: StatisticalSeries!
+  """Gross land cost per dwelling in newly built apartment buildings, in SEK."""
+  apartmentLandCost: StatisticalSeries!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCostsByTenure: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCostsByDeveloper: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCosts: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsByTenure: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsByDeveloper: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCosts: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsBySite: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCostsByTenure: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCostsByDeveloper: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCosts: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsByTenure: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsByDeveloper: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCosts: Measure!
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsBySite: Measure!
+  """Reported housing type, tenure and crowding under different standards. Population groups overlap. Use the survey end year and match margins to estimates."""
+  housingConditions: Measure!
   """Residents by housing type, age and sex at year end. Counts refer to people. Some residents lack a known housing type."""
   residentsByDwelling: Measure!
   """Annual and monthly fees, initial contributions and dwelling sizes by room count for new cooperative housing in the price statistics."""
@@ -17507,6 +17671,10 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
+  apartmentBuildingCost: Reading!
+  """Gross land cost per dwelling in newly built apartment buildings, in SEK."""
+  apartmentLandCost: Reading!
   """Completions. Dwellings in apartment buildings during the fourth quarter, including special housing."""
   yearEndConstructionCompletions: Reading!
   """Starts. Dwellings in apartment buildings during the fourth quarter, including special housing."""
@@ -17652,6 +17820,36 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCostsByTenure: GroupHouseUnitCostsByTenureChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCostsByDeveloper: GroupHouseUnitCostsByDeveloperChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseUnitCosts: GroupHouseUnitCostsChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsByTenure: ApartmentUnitCostsByTenureChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsByDeveloper: ApartmentUnitCostsByDeveloperChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCosts: ApartmentUnitCostsChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentUnitCostsBySite: ApartmentUnitCostsBySiteChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCostsByTenure: GroupHouseAreaCostsByTenureChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCostsByDeveloper: GroupHouseAreaCostsByDeveloperChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  groupHouseAreaCosts: GroupHouseAreaCostsChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsByTenure: ApartmentAreaCostsByTenureChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsByDeveloper: ApartmentAreaCostsByDeveloperChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCosts: ApartmentAreaCostsChoices
+  """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
+  apartmentAreaCostsBySite: ApartmentAreaCostsBySiteChoices
+  """Reported housing type, tenure and crowding under different standards. Population groups overlap. Use the survey end year and match margins to estimates."""
+  housingConditions: HousingConditionsChoices
   """Residents by housing type, age and sex at year end. Counts refer to people. Some residents lack a known housing type."""
   residentsByDwelling: ResidentsByDwellingChoices
   """Annual and monthly fees, initial contributions and dwelling sizes by room count for new cooperative housing in the price statistics."""
@@ -19756,6 +19954,8 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Imports, exports and trade balance in billions of SEK with percentage changes from the preceding month and the same month a year earlier."""
+  goodsTradeChanges: Measure!
   """Food and live animals across all partners in thousand SEK. No adjustment for nonresponse."""
   foodTrade(year: Int!): FoodTradeFacts
   """Exports of food and live animals across all partners in thousand SEK."""
@@ -19944,6 +20144,8 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Imports, exports and trade balance in billions of SEK with percentage changes from the preceding month and the same month a year earlier."""
+  goodsTradeChanges: GoodsTradeChangesChoices
   """Seventeen selected product groups in thousand SEK by dispatch country for imports and destination for exports. Confidentiality rules apply. No adjustment for nonresponse."""
   productsByPartner: ProductsByPartnerChoices
   """Food, mineral fuels, chemicals and machinery groups by dispatch country for imports and destination for exports. Tonnes and thousand SEK. Confidentiality rules apply. No adjustment for nonresponse."""
@@ -20863,6 +21065,10 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Participation by activity and frequency. Match the reference period in each question. Population groups overlap. Use the survey end year and match margins to estimates."""
+  leisureParticipation: Measure!
+  """Public parks and combined play area directories at retrieval. Listings can overlap dedicated playground maps."""
+  parkLocations: Measure!
   """Directory entries by type. Categories may overlap. Local listings at retrieval with coordinates."""
   heritageLocations: Measure!
   """Local sports facilities. Multiple activities can share a facility. Local listings at retrieval with coordinates."""
@@ -21125,6 +21331,10 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Participation by activity and frequency. Match the reference period in each question. Population groups overlap. Use the survey end year and match margins to estimates."""
+  leisureParticipation: LeisureParticipationChoices
+  """Public parks and combined play area directories at retrieval. Listings can overlap dedicated playground maps."""
+  parkLocations: ParkLocationsChoices
   """Directory entries by type. Categories may overlap. Local listings at retrieval with coordinates."""
   heritageLocations: HeritageLocationsChoices
   """Local sports facilities. Multiple activities can share a facility. Local listings at retrieval with coordinates."""
@@ -21582,6 +21792,16 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Reported removal rates at wastewater treatment plants across Sweden."""
+  nutrientRemoval(year: Int!): NutrientRemovalFacts
+  """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
+  nitrogenRemovalRate: StatisticalSeries!
+  """Percentage of incoming total phosphorus removed by wastewater treatment plants."""
+  phosphorusRemovalRate: StatisticalSeries!
+  """Incoming and outgoing loads, removal rates and mean concentrations by pollutant. Choose one receiving area, plant size or treatment method."""
+  wastewaterPollutants: Measure!
+  """Plants and connected population equivalents by treatment method and geography or size. Coastal counts are subsets."""
+  sewageWorks: Measure!
   """Fish assessments in trend lakes under the EQR8 index. Sampling varies by year."""
   lakeFish(year: Int!): LakeFishFacts
   """Lakes with good ecological status under EQR8, excluding high status."""
@@ -21737,6 +21957,10 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
+  nitrogenRemovalRate: Reading!
+  """Percentage of incoming total phosphorus removed by wastewater treatment plants."""
+  phosphorusRemovalRate: Reading!
   """Lakes with good ecological status under EQR8, excluding high status."""
   goodFishStatus: Reading!
   """Lakes with high ecological status under EQR8."""
@@ -21800,6 +22024,10 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Incoming and outgoing loads, removal rates and mean concentrations by pollutant. Choose one receiving area, plant size or treatment method."""
+  wastewaterPollutants: WastewaterPollutantsChoices
+  """Plants and connected population equivalents by treatment method and geography or size. Coastal counts are subsets."""
+  sewageWorks: SewageWorksChoices
   """Number of trend lakes by fish index and status. Assessed is the denominator for each year and index. Samples vary."""
   lakeFishStatus: LakeFishStatusChoices
   """Oxygen concentration in millilitres per litre. Select the station and sensor depth. Means weight observed UTC days equally. Extremes use individual readings. Observed days can cover only part of a year."""
@@ -22351,6 +22579,8 @@ type CoastalNutrients {
 }
 
 type SwedishPublicSafety {
+  """Reported threats, violence and worries. One experience may fall in several categories. Population groups overlap. Use the survey end year and match margins to estimates."""
+  personalSafety: Measure!
   """Reported outdoor assaults against people aged 15 or older per 100,000 residents of those ages. National figures by victim sex."""
   outdoorAssaults: Measure!
   """Published uncertainty in percentage points for self-reported property crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -22491,6 +22721,8 @@ type SwedishPublicSafetyYear {
 }
 
 input SwedishPublicSafetySelection {
+  """Reported threats, violence and worries. One experience may fall in several categories. Population groups overlap. Use the survey end year and match margins to estimates."""
+  personalSafety: PersonalSafetyChoices
   """Reported outdoor assaults against people aged 15 or older per 100,000 residents of those ages. National figures by victim sex."""
   outdoorAssaults: OutdoorAssaultsChoices
   """Published uncertainty in percentage points for self-reported property crime. Match the estimate by year and all categories. Only questions with a published margin appear here."""
@@ -22562,6 +22794,8 @@ input SwedishPublicSafetySelection {
 }
 
 type SwedishElderCare {
+  """Mapped residential care homes at retrieval. Each listing can include multiple units and apartments."""
+  residentialCareLocations: Measure!
   """Residential care survey by treatment site. Prescriptions, samples, share sampled and confidence limits are distinct statistics."""
   samplingByTreatmentSite: Measure!
   """Municipal participation in the residential care survey in percent."""
@@ -22984,6 +23218,8 @@ type SwedishElderCareYear {
 }
 
 input SwedishElderCareSelection {
+  """Mapped residential care homes at retrieval. Each listing can include multiple units and apartments."""
+  residentialCareLocations: ResidentialCareLocationsChoices
   """Residential care survey by treatment site. Prescriptions, samples, share sampled and confidence limits are distinct statistics."""
   samplingByTreatmentSite: SamplingByTreatmentSiteChoices
   """Staff costs per service user in municipally managed residential elder care."""
@@ -23663,6 +23899,12 @@ input SwedishBusinessSelection {
 }
 
 type SwedishCivilSociety {
+  """Party membership, meetings and participation in political discussions. Population groups overlap. Use the survey end year and match margins to estimates."""
+  politicalParticipationByGroup: Measure!
+  """Membership and participation among people aged 65 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
+  retirementAssociations: Measure!
+  """Membership and active participation by type of association. Population groups overlap. Use the survey end year and match margins to estimates."""
+  associationActivity: Measure!
   """Organisations, people and full-time equivalents in civil society by legal form. Subsets overlap."""
   nonprofitEmployment: Measure!
   """Political activity among people aged 16 and over by survey ending year."""
@@ -23705,6 +23947,12 @@ type SwedishCivilSocietyYear {
 }
 
 input SwedishCivilSocietySelection {
+  """Party membership, meetings and participation in political discussions. Population groups overlap. Use the survey end year and match margins to estimates."""
+  politicalParticipationByGroup: PoliticalParticipationByGroupChoices
+  """Membership and participation among people aged 65 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
+  retirementAssociations: RetirementAssociationsChoices
+  """Membership and active participation by type of association. Population groups overlap. Use the survey end year and match margins to estimates."""
+  associationActivity: AssociationActivityChoices
   """Organisations, people and full-time equivalents in civil society by legal form. Subsets overlap."""
   nonprofitEmployment: NonprofitEmploymentChoices
   """Reported membership and participation in political discussions. Survey waves use the ending year. Counts and their margins are in thousands."""
@@ -24824,6 +25072,14 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Survey shares at risk of poverty by place of birth, all ages and sexes."""
+  povertyRiskByBirthplace(year: Int!): PovertyRiskFacts
+  """Survey share at risk of poverty among people born abroad, all ages."""
+  povertyRiskForeignBorn: StatisticalSeries!
+  """Survey share at risk of poverty among people born in Sweden, all ages."""
+  povertyRiskSwedishBorn: StatisticalSeries!
+  """Risk of poverty or exclusion and material and social deprivation across all ages. Population groups overlap. Use the survey end year and match margins to estimates."""
+  povertyExposure: Measure!
   """Assets and liabilities by sex in 2004–2007. Statistics distinguish totals, holders and averages. Categories include subtotals."""
   wealthComponents: Measure!
   """Wealth in 2004–2007 by sex and age. Totals in million SEK and averages in thousand SEK. Select the denominator explicitly."""
@@ -25047,6 +25303,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Survey share at risk of poverty among people born abroad, all ages."""
+  povertyRiskForeignBorn: Reading!
+  """Survey share at risk of poverty among people born in Sweden, all ages."""
+  povertyRiskSwedishBorn: Reading!
   """Persistent relative poverty at ages 0 to 24. Unadjusted shares below the relative income threshold this year and in at least two of the previous three years."""
   hardshipTrendsYoung: Reading!
   """Persistent relative poverty at age 25 or older. Unadjusted shares below the relative income threshold this year and in at least two of the previous three years."""
@@ -25126,6 +25386,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Risk of poverty or exclusion and material and social deprivation across all ages. Population groups overlap. Use the survey end year and match margins to estimates."""
+  povertyExposure: PovertyExposureChoices
   """Assets and liabilities by sex in 2004–2007. Statistics distinguish totals, holders and averages. Categories include subtotals."""
   wealthComponents: WealthComponentsChoices
   """Wealth in 2004–2007 by sex and age. Totals in million SEK and averages in thousand SEK. Select the denominator explicitly."""
@@ -25737,6 +25999,22 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Regional gross health service costs in millions of SEK."""
+  regionalExpenditure(year: Int!): RegionalExpenditureFacts
+  """Gross costs of specialist psychiatric care in millions of SEK across all regions."""
+  psychiatricGrossCosts: StatisticalSeries!
+  """Gross costs of primary care in millions of SEK across all regions."""
+  primaryCareGrossCosts: StatisticalSeries!
+  """National municipal grants by activity and recipient in thousands of SEK. Activities include totals and their components."""
+  serviceGrants: Measure!
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  longTermCareFinances: Measure!
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  familyServiceFinances: Measure!
+  """National costs and revenues by service in millions of SEK. Compare like accounting categories. Subtotals overlap."""
+  regionalServiceFinances: Measure!
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  municipalActivityAccounts: Measure!
   """Regional purchases in million SEK by service and provider. Totals include component categories."""
   regionalPurchaseAmounts: Measure!
   """Municipal purchases in million SEK by service and provider. Totals include component categories."""
@@ -25976,6 +26254,10 @@ type SwedishPublicAdministration {
 }
 
 type SwedishPublicAdministrationYear {
+  """Gross costs of specialist psychiatric care in millions of SEK across all regions."""
+  psychiatricGrossCosts: Reading!
+  """Gross costs of primary care in millions of SEK across all regions."""
+  primaryCareGrossCosts: Reading!
   """Auditing share. Net municipal auditing costs as a share of total operating costs in parts per thousand."""
   localAuditCost: Reading!
   """Entries dated outside the report year. Annual supplier reports from Landskrona. The signed sum in SEK includes all entries regardless of their dates."""
@@ -26055,6 +26337,16 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """National municipal grants by activity and recipient in thousands of SEK. Activities include totals and their components."""
+  serviceGrants: ServiceGrantsChoices
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  longTermCareFinances: LongTermCareFinancesChoices
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  familyServiceFinances: FamilyServiceFinancesChoices
+  """National costs and revenues by service in millions of SEK. Compare like accounting categories. Subtotals overlap."""
+  regionalServiceFinances: RegionalServiceFinancesChoices
+  """National costs and revenues by service in thousands of SEK. Compare like accounting categories. Subtotals overlap."""
+  municipalActivityAccounts: MunicipalActivityAccountsChoices
   """Regional purchases in million SEK by service and provider. Totals include component categories."""
   regionalPurchaseAmounts: RegionalPurchaseAmountsChoices
   """Municipal purchases in million SEK by service and provider. Totals include component categories."""
@@ -26939,6 +27231,16 @@ input SwedishDigitalInclusionSelection {
 }
 
 type SwedishHealthEquity {
+  """Reported pain by severity, site and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
+  reportedPain: Measure!
+  """Reported sleep difficulties by severity and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
+  sleepByGroup: Measure!
+  """Self-rated health and reported physical and psychological symptoms. Population groups overlap. Use the survey end year and match margins to estimates."""
+  reportedHealth: Measure!
+  """Reported disabilities and limitations. Definitions and question wording vary between waves. Population groups overlap. Use the survey end year and match margins to estimates."""
+  disabilityByGroup: Measure!
+  """Body mass index categories for people aged 16 and over. Combined categories overlap individual ranges. Population groups overlap. Use the survey end year and match margins to estimates."""
+  bodyMassGroups: Measure!
   """Residents aged 16 and over reporting severe difficulty, percent across sexes."""
   dailyDifficulties(year: Int!): HealthEquityDailyDifficultiesFacts
   """Walking or using stairs. Residents aged 16 and over reporting severe difficulty, percent across sexes."""
@@ -27251,6 +27553,16 @@ type SwedishHealthEquityYear {
 }
 
 input SwedishHealthEquitySelection {
+  """Reported pain by severity, site and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
+  reportedPain: ReportedPainChoices
+  """Reported sleep difficulties by severity and question period. Population groups overlap. Use the survey end year and match margins to estimates."""
+  sleepByGroup: SleepByGroupChoices
+  """Self-rated health and reported physical and psychological symptoms. Population groups overlap. Use the survey end year and match margins to estimates."""
+  reportedHealth: ReportedHealthChoices
+  """Reported disabilities and limitations. Definitions and question wording vary between waves. Population groups overlap. Use the survey end year and match margins to estimates."""
+  disabilityByGroup: DisabilityByGroupChoices
+  """Body mass index categories for people aged 16 and over. Combined categories overlap individual ranges. Population groups overlap. Use the survey end year and match margins to estimates."""
+  bodyMassGroups: BodyMassGroupsChoices
   """Reported difficulties by age. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
   limitationsByAge: LimitationsByAgeChoices
   """Reported difficulties by education. Shares and confidence limits in percent, responses in counts. Compare the same age basis."""
@@ -27386,6 +27698,8 @@ input SwedishHealthEquitySelection {
 }
 
 type SwedishLivingHabits {
+  """Reported smoking and use of snuff by frequency. Population groups overlap. Use the survey end year and match margins to estimates."""
+  tobaccoUseByGroup: Measure!
   """Smoking habits among adults aged 25 and older by education and age range. Percentages and confidence limits."""
   smokingByEducation: Measure!
   """Respondents reporting at least 150 minutes of physical activity a week, percent across sexes. Four-year windows by ending year."""
@@ -27760,6 +28074,8 @@ type SwedishLivingHabitsYear {
 }
 
 input SwedishLivingHabitsSelection {
+  """Reported smoking and use of snuff by frequency. Population groups overlap. Use the survey end year and match margins to estimates."""
+  tobaccoUseByGroup: TobaccoUseByGroupChoices
   """Smoking habits among adults aged 25 and older by education and age range. Percentages and confidence limits."""
   smokingByEducation: SmokingByEducationChoices
   """Percent of pupils who smoked cigarettes in the past year and still smoke."""
@@ -27977,6 +28293,14 @@ input SwedishLivingHabitsSelection {
 }
 
 type SwedishSocialConditions {
+  """Mean ratings of satisfaction and trust on a scale from 0 to 10. Population groups overlap. Use the survey end year and match margins to estimates."""
+  lifeSatisfaction: Measure!
+  """Frequency of loneliness and happiness in the past four weeks. Population groups overlap. Use the survey end year and match margins to estimates."""
+  lonelinessAndMood: Measure!
+  """Reported contact and relationships with family, friends and others. Population groups overlap. Use the survey end year and match margins to estimates."""
+  socialContact: Measure!
+  """Reported difficulty meeting expenses or affording goods and activities among people aged 16 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
+  financialDifficulty: Measure!
   """Support, trust, loneliness and exposure to violence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
   countySocialTies: Measure!
   """Financial hardship and unexpected expenses. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
@@ -28063,6 +28387,14 @@ type SwedishSocialConditionsYear {
 }
 
 input SwedishSocialConditionsSelection {
+  """Mean ratings of satisfaction and trust on a scale from 0 to 10. Population groups overlap. Use the survey end year and match margins to estimates."""
+  lifeSatisfaction: LifeSatisfactionChoices
+  """Frequency of loneliness and happiness in the past four weeks. Population groups overlap. Use the survey end year and match margins to estimates."""
+  lonelinessAndMood: LonelinessAndMoodChoices
+  """Reported contact and relationships with family, friends and others. Population groups overlap. Use the survey end year and match margins to estimates."""
+  socialContact: SocialContactChoices
+  """Reported difficulty meeting expenses or affording goods and activities among people aged 16 and over. Population groups overlap. Use the survey end year and match margins to estimates."""
+  financialDifficulty: FinancialDifficultyChoices
   """Support, trust, loneliness and exposure to violence. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
   countySocialTies: CountySocialTiesChoices
   """Financial hardship and unexpected expenses. Self-reported four-year estimates by ending year. Windows overlap. Shares and confidence limits in percent, responses in counts."""
@@ -34180,6 +34512,20 @@ type ResearchExpenditure {
 }
 
 type SwedishEducationFinance {
+  """National cost components for compulsory schools in thousands of SEK."""
+  schoolExpenditure(year: Int!): CompulsorySchoolExpenditureFacts
+  """Annual spending on compulsory school meals in thousands of SEK."""
+  compulsoryMealCosts: StatisticalSeries!
+  """Annual spending on teaching in compulsory schools in thousands of SEK."""
+  compulsoryTeachingCosts: StatisticalSeries!
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  adultSchoolCosts: Measure!
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  upperSecondaryCosts: Measure!
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  childcareServiceCosts: Measure!
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  compulsorySchoolCosts: Measure!
   """Published age, need and production components per resident for preschool and school-age childcare in 2015."""
   childcareCostFactors: Measure!
   """Cost benchmarks for adult education per resident and upper secondary education per pupil. The benchmarks use different reporting years."""
@@ -34273,6 +34619,10 @@ type SwedishEducationFinance {
 }
 
 type SwedishEducationFinanceYear {
+  """Annual spending on compulsory school meals in thousands of SEK."""
+  compulsoryMealCosts: Reading!
+  """Annual spending on teaching in compulsory schools in thousands of SEK."""
+  compulsoryTeachingCosts: Reading!
   """Upper secondary school as a percentage of operating costs."""
   secondaryOperatingShare: Reading!
   """Preschool class through grade 9 as a percentage of operating costs."""
@@ -34300,6 +34650,14 @@ type SwedishEducationFinanceYear {
 }
 
 input SwedishEducationFinanceSelection {
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  adultSchoolCosts: AdultSchoolCostsChoices
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  upperSecondaryCosts: UpperSecondaryCostsChoices
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  childcareServiceCosts: ChildcareServiceCostsChoices
+  """National municipal expenditure in thousands of SEK. Published totals overlap individual cost components."""
+  compulsorySchoolCosts: CompulsorySchoolCostsChoices
   """Published age, need and production components per resident for preschool and school-age childcare in 2015."""
   childcareCostFactors: ChildcareCostFactorsChoices
   """Cost benchmarks for adult education per resident and upper secondary education per pupil. The benchmarks use different reporting years."""
@@ -62035,4 +62393,511 @@ type IndustryProductionFacts {
   inputs: AnnualFact!
   """Value added at basic prices for market and own-use producers in million SEK."""
   valueAdded: AnnualFact!
+}
+
+"""Choose exact labels from parkLocations.classifications. Omit a choice to browse."""
+input ParkLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from leisureParticipation.classifications. Omit a choice to browse."""
+input LeisureParticipationChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from parkingMeters.classifications. Omit a choice to browse."""
+input ParkingMetersChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from residentialCareLocations.classifications. Omit a choice to browse."""
+input ResidentialCareLocationsChoices {
+  area: String
+  feature: String
+}
+
+"""Choose exact labels from sewageWorks.classifications. Omit a choice to browse."""
+input SewageWorksChoices {
+  coverage: String
+  method: String
+  statistic: String
+}
+
+"""Choose exact labels from wastewaterPollutants.classifications. Omit a choice to browse."""
+input WastewaterPollutantsChoices {
+  coverage: String
+  pollutant: String
+  statistic: String
+}
+
+"""Choose exact labels from employeeInfluence.classifications. Omit a choice to browse."""
+input EmployeeInfluenceChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobDemandsByGroup.classifications. Omit a choice to browse."""
+input JobDemandsByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from jobSatisfactionByGroup.classifications. Omit a choice to browse."""
+input JobSatisfactionByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from unionInvolvementByGroup.classifications. Omit a choice to browse."""
+input UnionInvolvementByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from mainActivityByGroup.classifications. Omit a choice to browse."""
+input MainActivityByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from workplaceInsecurity.classifications. Omit a choice to browse."""
+input WorkplaceInsecurityChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentSchedules.classifications. Omit a choice to browse."""
+input EmploymentSchedulesChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from workExtent.classifications. Omit a choice to browse."""
+input WorkExtentChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from bodyMassGroups.classifications. Omit a choice to browse."""
+input BodyMassGroupsChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from disabilityByGroup.classifications. Omit a choice to browse."""
+input DisabilityByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedHealth.classifications. Omit a choice to browse."""
+input ReportedHealthChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from sleepByGroup.classifications. Omit a choice to browse."""
+input SleepByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from reportedPain.classifications. Omit a choice to browse."""
+input ReportedPainChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from housingConditions.classifications. Omit a choice to browse."""
+input HousingConditionsChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaCostsBySite.classifications. Omit a choice to browse."""
+input ApartmentAreaCostsBySiteChoices {
+  site: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaCosts.classifications. Omit a choice to browse."""
+input ApartmentAreaCostsChoices {
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaCostsByDeveloper.classifications. Omit a choice to browse."""
+input ApartmentAreaCostsByDeveloperChoices {
+  developer: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaCostsByTenure.classifications. Omit a choice to browse."""
+input ApartmentAreaCostsByTenureChoices {
+  tenure: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseAreaCosts.classifications. Omit a choice to browse."""
+input GroupHouseAreaCostsChoices {
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseAreaCostsByDeveloper.classifications. Omit a choice to browse."""
+input GroupHouseAreaCostsByDeveloperChoices {
+  developer: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseAreaCostsByTenure.classifications. Omit a choice to browse."""
+input GroupHouseAreaCostsByTenureChoices {
+  tenure: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentUnitCostsBySite.classifications. Omit a choice to browse."""
+input ApartmentUnitCostsBySiteChoices {
+  site: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentUnitCosts.classifications. Omit a choice to browse."""
+input ApartmentUnitCostsChoices {
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentUnitCostsByDeveloper.classifications. Omit a choice to browse."""
+input ApartmentUnitCostsByDeveloperChoices {
+  developer: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentUnitCostsByTenure.classifications. Omit a choice to browse."""
+input ApartmentUnitCostsByTenureChoices {
+  tenure: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseUnitCosts.classifications. Omit a choice to browse."""
+input GroupHouseUnitCostsChoices {
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseUnitCostsByDeveloper.classifications. Omit a choice to browse."""
+input GroupHouseUnitCostsByDeveloperChoices {
+  developer: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from groupHouseUnitCostsByTenure.classifications. Omit a choice to browse."""
+input GroupHouseUnitCostsByTenureChoices {
+  tenure: String
+  priceBasis: String
+  statistic: String
+}
+
+"""Choose exact labels from povertyExposure.classifications. Omit a choice to browse."""
+input PovertyExposureChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from financialDifficulty.classifications. Omit a choice to browse."""
+input FinancialDifficultyChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from socialContact.classifications. Omit a choice to browse."""
+input SocialContactChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from lonelinessAndMood.classifications. Omit a choice to browse."""
+input LonelinessAndMoodChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from lifeSatisfaction.classifications. Omit a choice to browse."""
+input LifeSatisfactionChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from associationActivity.classifications. Omit a choice to browse."""
+input AssociationActivityChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from retirementAssociations.classifications. Omit a choice to browse."""
+input RetirementAssociationsChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from politicalParticipationByGroup.classifications. Omit a choice to browse."""
+input PoliticalParticipationByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from personalSafety.classifications. Omit a choice to browse."""
+input PersonalSafetyChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from tobaccoUseByGroup.classifications. Omit a choice to browse."""
+input TobaccoUseByGroupChoices {
+  indicator: String
+  group: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from householdElectricityPrices.classifications. Omit a choice to browse."""
+input HouseholdElectricityPricesChoices {
+  consumptionBand: String
+  component: String
+  half: String
+}
+
+"""Choose exact labels from businessElectricityPrices.classifications. Omit a choice to browse."""
+input BusinessElectricityPricesChoices {
+  consumptionBand: String
+  component: String
+  half: String
+}
+
+"""Choose exact labels from householdGasPrices.classifications. Omit a choice to browse."""
+input HouseholdGasPricesChoices {
+  consumptionBand: String
+  component: String
+  half: String
+}
+
+"""Choose exact labels from businessGasPrices.classifications. Omit a choice to browse."""
+input BusinessGasPricesChoices {
+  consumptionBand: String
+  component: String
+  half: String
+}
+
+"""Choose exact labels from liquidFuelDeliveries.classifications. Omit a choice to browse."""
+input LiquidFuelDeliveriesChoices {
+  fuel: String
+}
+
+"""Choose exact labels from energyFlowsByQuarter.classifications. Omit a choice to browse."""
+input EnergyFlowsByQuarterChoices {
+  carrier: String
+  flow: String
+  quarter: String
+}
+
+"""Choose exact labels from energyConversionByQuarter.classifications. Omit a choice to browse."""
+input EnergyConversionByQuarterChoices {
+  carrier: String
+  flow: String
+  quarter: String
+}
+
+"""Choose exact labels from goodsTradeChanges.classifications. Omit a choice to browse."""
+input GoodsTradeChangesChoices {
+  flow: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from portfolioDestinations.classifications. Omit a choice to browse."""
+input PortfolioDestinationsChoices {
+  instrument: String
+  destination: String
+  half: String
+}
+
+"""Choose exact labels from portfolioInvestors.classifications. Omit a choice to browse."""
+input PortfolioInvestorsChoices {
+  instrument: String
+  holder: String
+  half: String
+}
+
+"""Choose exact labels from foreignDebtCurrencies.classifications. Omit a choice to browse."""
+input ForeignDebtCurrenciesChoices {
+  instrument: String
+  currency: String
+  half: String
+}
+
+"""Choose exact labels from foreignDebtIssuers.classifications. Omit a choice to browse."""
+input ForeignDebtIssuersChoices {
+  instrument: String
+  issuer: String
+  half: String
+}
+
+"""Choose exact labels from compulsorySchoolCosts.classifications. Omit a choice to browse."""
+input CompulsorySchoolCostsChoices {
+  cost: String
+}
+
+"""Choose exact labels from childcareServiceCosts.classifications. Omit a choice to browse."""
+input ChildcareServiceCostsChoices {
+  cost: String
+}
+
+"""Choose exact labels from upperSecondaryCosts.classifications. Omit a choice to browse."""
+input UpperSecondaryCostsChoices {
+  cost: String
+}
+
+"""Choose exact labels from adultSchoolCosts.classifications. Omit a choice to browse."""
+input AdultSchoolCostsChoices {
+  cost: String
+}
+
+"""Choose exact labels from municipalActivityAccounts.classifications. Omit a choice to browse."""
+input MunicipalActivityAccountsChoices {
+  service: String
+  account: String
+}
+
+"""Choose exact labels from regionalServiceFinances.classifications. Omit a choice to browse."""
+input RegionalServiceFinancesChoices {
+  service: String
+  account: String
+}
+
+"""Choose exact labels from familyServiceFinances.classifications. Omit a choice to browse."""
+input FamilyServiceFinancesChoices {
+  service: String
+  account: String
+}
+
+"""Choose exact labels from longTermCareFinances.classifications. Omit a choice to browse."""
+input LongTermCareFinancesChoices {
+  service: String
+  account: String
+}
+
+"""Choose exact labels from serviceGrants.classifications. Omit a choice to browse."""
+input ServiceGrantsChoices {
+  service: String
+  recipient: String
+}
+
+type HouseholdPowerCostFacts {
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
+  firstHalf: AnnualFact!
+  """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
+  secondHalf: AnnualFact!
+}
+
+type ForeignPortfolioFacts {
+  """Swedish holdings of foreign portfolio securities at year end in billions of SEK."""
+  total: AnnualFact!
+  """Swedish portfolio holdings of foreign shares at year end in billions of SEK."""
+  shares: AnnualFact!
+}
+
+type NutrientRemovalFacts {
+  """Percentage of incoming total phosphorus removed by wastewater treatment plants."""
+  phosphorus: AnnualFact!
+  """Percentage of incoming total nitrogen removed by wastewater treatment plants."""
+  nitrogen: AnnualFact!
+}
+
+type PovertyRiskFacts {
+  """Survey share at risk of poverty among people born in Sweden, all ages."""
+  bornInSweden: AnnualFact!
+  """Survey share at risk of poverty among people born abroad, all ages."""
+  bornAbroad: AnnualFact!
+}
+
+type CompulsorySchoolExpenditureFacts {
+  """Annual spending on teaching in compulsory schools in thousands of SEK."""
+  teaching: AnnualFact!
+  """Annual spending on compulsory school meals in thousands of SEK."""
+  meals: AnnualFact!
+}
+
+type RegionalExpenditureFacts {
+  """Gross costs of primary care in millions of SEK across all regions."""
+  primary: AnnualFact!
+  """Gross costs of specialist psychiatric care in millions of SEK across all regions."""
+  psychiatric: AnnualFact!
+}
+
+type ApartmentProductionFacts {
+  """Gross land cost per dwelling in newly built apartment buildings, in SEK."""
+  land: AnnualFact!
+  """Gross building cost per dwelling in newly built apartment buildings, in SEK."""
+  building: AnnualFact!
 }

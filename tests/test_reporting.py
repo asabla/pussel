@@ -46,6 +46,28 @@ def half_year_rows(periods, values):
     return {s["id"]: s for s in annual.jsonstat("aid", plan, json.dumps(table), {})}
 
 
+class CalendarHalves(unittest.TestCase):
+    def columns(self, labels):
+        plan = dict(provider="SCB", period="halfYear")
+        return annual.time_columns(
+            "prices", plan, "Tid", list(labels), {"Tid": {"label": labels}}
+        )
+
+    def test_first_publication_can_start_midyear(self):
+        periods = ["2014H2", "2015H1", "2015H2"]
+        self.assertEqual(
+            self.columns({code: code for code in periods}),
+            {"1": [(1, 2015)], "2": [(0, 2014), (2, 2015)]},
+        )
+
+    def test_rejects_mislabeled_or_invalid_halves(self):
+        for label in ["2014H1", "2014H3", "2014K2"]:
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                self.columns({"2014H2": label})
+        with self.assertRaises(ValueError):
+            self.columns({"2014H3": "2014H3"})
+
+
 class StudyPeriods(unittest.TestCase):
     def test_calendar_labels_determine_halves_and_offsets(self):
         rows = half_year_rows(

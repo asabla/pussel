@@ -422,12 +422,16 @@ def describe_publication(key, plan, source, d, cats, time_axis):
         source["notes"].append(
             "The national health survey is not annual in every period. Confidence limits and response counts have separate series."
         )
-    if plan.get("period") == "halfYear":
+    if plan.get("period") == "halfYear" and provider == "CSN":
         source["method"] = (
             "Published half years. Compare the same half across years. Study periods and payment dates can differ."
         )
         source["notes"].append(
             "A student can appear in both halves. Do not sum recipient counts across halves."
+        )
+    elif plan.get("period") == "halfYear":
+        source["method"] = (
+            "Each series follows the same calendar half across years. Compare prices or holdings within a half."
         )
     elif plan.get("period") == "monthly":
         source["method"] = (
@@ -478,7 +482,7 @@ def time_dimension(key, plan, ids):
         candidates = expected.intersection(ids)
         require(len(candidates) == 1, key + " prescription calendar")
         return candidates.pop()
-    if plan.get("period") == "halfYear":
+    if plan.get("period") == "halfYear" and provider == "CSN":
         candidates = {"Kalenderhalvår", "Kalenderår", "Studiehalvår"}.intersection(ids)
         require(provider == "CSN" and len(candidates) == 1, key + " half-year axis")
         return candidates.pop()
@@ -512,7 +516,7 @@ def time_columns(key, plan, axis, codes, categories):
     """Keep the original cell offsets when comparing a calendar period across years."""
     provider = plan["provider"]
     period = plan.get("period")
-    if period == "halfYear":
+    if period == "halfYear" and provider == "CSN":
         # The source renumbers periods from zero in each table, including autumn-only releases.
         require("Half" not in categories, key + " half-year axis collision")
         columns = defaultdict(list)
@@ -529,18 +533,29 @@ def time_columns(key, plan, axis, codes, categories):
             columns[match[2]].append((offset, int(match[1])))
         return columns
 
-    if period not in ("monthly", "quarterly"):
+    if period not in ("monthly", "quarterly", "halfYear"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
             len(set(years)) == len(years) and all(1749 <= y <= 2100 for y in years), key
         )
         return {None: list(enumerate(years))}
 
-    quarterly = period == "quarterly"
-    dimension = "Quarter" if quarterly else "Month"
-    pattern = r"([0-9]{4})[Kk]([1-4])" if quarterly else r"([0-9]{4})M(0[1-9]|1[0-2])"
-    health = provider == "FOHM" and axis == time_dimension(key, plan, categories)
-    require(health or (provider == "SCB" and axis == "Tid"), key)
+    return calendar_columns(key, plan, axis, codes, categories)
+
+
+def calendar_columns(key, plan, axis, codes, categories):
+    period = plan["period"]
+    dimension, pattern = {
+        "halfYear": ("Half", r"[0-9]{4}H[12]"),
+        "quarterly": ("Quarter", r"[0-9]{4}[Kk][1-4]"),
+        "monthly": ("Month", r"[0-9]{4}M(0[1-9]|1[0-2])"),
+    }[period]
+    health = (
+        plan["provider"] == "FOHM"
+        and period != "halfYear"
+        and axis == time_dimension(key, plan, categories)
+    )
+    require(health or (plan["provider"] == "SCB" and axis == "Tid"), key)
     require(dimension not in categories, key)
     columns = defaultdict(list)
     require(
@@ -549,7 +564,7 @@ def time_columns(key, plan, axis, codes, categories):
     for offset, code in enumerate(codes):
         label = categories[axis]["label"][code]
         if health:
-            valid = prescription_period(code, label, quarterly)
+            valid = prescription_period(code, label, period == "quarterly")
         else:
             valid = re.fullmatch(pattern, code) and label == code
         require(valid, key + f" invalid {period} period")

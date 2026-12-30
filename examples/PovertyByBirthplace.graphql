@@ -1,0 +1,21 @@
+query PovertyByBirthplace {
+  discover(topic: "householdEconomy", search: "fattigdom") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      povertyRiskByBirthplace(year: 2025) {
+        bornInSweden { value unit }
+        bornAbroad { value unit source { publisher licence } }
+      }
+    }
+    uncertainty: findSeries(selection: {
+      householdEconomy: { povertyExposure: {
+        indicator: "Risk of poverty", group: "Foreign born",
+        sex: "All", statistic: "Share margin of error"
+      } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

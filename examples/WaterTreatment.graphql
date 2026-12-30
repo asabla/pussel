@@ -1,0 +1,20 @@
+query WaterTreatment {
+  discover(topic: "water", search: "reningsgrad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    water {
+      nutrientRemoval(year: 2022) {
+        nitrogen { value unit source { publisher licence } }
+        phosphorus { value unit }
+      }
+    }
+    discharged: findSeries(selection: {
+      water: { wastewaterPollutants: {
+        coverage: "Total", pollutant: "Total nitrogen", statistic: "Outgoing load"
+      } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

@@ -65,6 +65,9 @@ Use `StatisticalSeries.fact(year: ...)` for the reviewed decision on any integra
 
 | GraphQL field | Interpretation of `year` |
 | --- | --- |
+| `energy.householdElectricityPrices`, `businessElectricityPrices`, `householdGasPrices`, `businessGasPrices` | `half` selects January–June (`H1`) or July–December (`H2`). Use the consumption band and price component for the chosen customer group |
+| `finance.portfolioDestinations`, `portfolioInvestors`, `foreignDebtCurrencies`, `foreignDebtIssuers` | `half` selects the midyear or year-end balance. Some years have only H2 |
+| `energy.energyFlowsByQuarter`, `energyConversionByQuarter` | Historical quarterly balances in TJ. Use the same quarter, carrier and flow for comparisons |
 | `studentFinance.halfYearFinanceLevelAge`, `aidByBackground` | Select `halfYear` using `H1` for January–June or `H2` for July–December. Take-up covers H2 only |
 | `finance.listedEquities`, `shareholderParticipation` | End of the chosen `month`, June or December |
 | `work.industryTraining`, `courseDuration` | Six months through the selected `endMonth` |
@@ -151,6 +154,13 @@ The following paths start at `sweden`. Each annual field takes `year: Int!`. Use
 
 | Annual field | Related measure | Interpretation |
 | --- | --- | --- |
+| `energy.householdPowerCosts` | `householdElectricityPrices` | [Total price for 2,500–4,999 kWh](../../examples/HouseholdEnergy.graphql) by calendar half |
+| `finance.portfolioHoldings` | `portfolioInvestors` | Portfolio assets and shares at year end in billions of SEK |
+| `householdEconomy.povertyRiskByBirthplace` | `povertyExposure` | [Survey estimates and margins](../../examples/PovertyByBirthplace.graphql) for all ages |
+| `water.nutrientRemoval` | `wastewaterPollutants` | [Nitrogen and phosphorus removal rates](../../examples/WaterTreatment.graphql) |
+| `educationFinance.schoolExpenditure` | `compulsorySchoolCosts` | Teaching and meals in thousands of SEK |
+| `publicAdministration.regionalExpenditure` | `regionalServiceFinances` | Gross primary care and specialist psychiatric care costs in millions of SEK |
+| `housing.apartmentProduction` | `apartmentUnitCosts` | Gross land and building costs in SEK per dwelling through 2017 |
 | `studentFinance.countyStudyAid`, `studentDebt.countyBorrowers` | `annualDomesticAidLevelByCounty`, `openingDebtByCounty` | [Calendar-year aid and opening balances](../../examples/StudyAidByCounty.graphql) |
 | `schoolLife.schoolStressByArea` | `schoolStressLevelsByCounty`, `pupilLonelinessByCounty` | [Weighted county survey](../../examples/PupilWellbeing.graphql) |
 | `environmentalHealth.childGreenSpace` | `childGreenAccessByCounty` | [Estimate and confidence limits](../../examples/ChildGreenSpace.graphql) |
@@ -400,7 +410,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 8,474 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 8,546 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

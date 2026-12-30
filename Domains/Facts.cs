@@ -674,6 +674,13 @@ public sealed partial class Discovery
         BindFoodTrade();
         BindPublicCompanyTurnover();
         BindIndustryProduction();
+        BindHouseholdPowerCosts();
+        BindPortfolioHoldings();
+        BindNutrientRemoval();
+        BindPovertyRiskByBirthplace();
+        BindSchoolExpenditure();
+        BindRegionalExpenditure();
+        BindApartmentProduction();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4728,6 +4735,48 @@ public sealed partial class Discovery
         Map("IndustryProductionFacts.output", "economy.marketOutput", "million SEK");
         Map("IndustryProductionFacts.inputs", "economy.marketInputs", "million SEK");
         Map("IndustryProductionFacts.valueAdded", "economy.marketValueAdded", "million SEK");
+    }
+
+    private void BindHouseholdPowerCosts()
+    {
+        Map("HouseholdPowerCostFacts.firstHalf", "energy.firstHalfHouseholdPowerPrice", "öre per kWh");
+        Map("HouseholdPowerCostFacts.secondHalf", "energy.secondHalfHouseholdPowerPrice", "öre per kWh");
+    }
+
+    private void BindPortfolioHoldings()
+    {
+        Map("ForeignPortfolioFacts.total", "finance.foreignPortfolioTotal", "billion SEK");
+        Map("ForeignPortfolioFacts.shares", "finance.foreignPortfolioShares", "billion SEK");
+    }
+
+    private void BindNutrientRemoval()
+    {
+        Map("NutrientRemovalFacts.phosphorus", "water.phosphorusRemovalRate", "%");
+        Map("NutrientRemovalFacts.nitrogen", "water.nitrogenRemovalRate", "%");
+    }
+
+    private void BindPovertyRiskByBirthplace()
+    {
+        Map("PovertyRiskFacts.bornInSweden", "householdEconomy.povertyRiskSwedishBorn", "%");
+        Map("PovertyRiskFacts.bornAbroad", "householdEconomy.povertyRiskForeignBorn", "%");
+    }
+
+    private void BindSchoolExpenditure()
+    {
+        Map("CompulsorySchoolExpenditureFacts.teaching", "educationFinance.compulsoryTeachingCosts", "thousand SEK");
+        Map("CompulsorySchoolExpenditureFacts.meals", "educationFinance.compulsoryMealCosts", "thousand SEK");
+    }
+
+    private void BindRegionalExpenditure()
+    {
+        Map("RegionalExpenditureFacts.primary", "publicAdministration.primaryCareGrossCosts", "million SEK");
+        Map("RegionalExpenditureFacts.psychiatric", "publicAdministration.psychiatricGrossCosts", "million SEK");
+    }
+
+    private void BindApartmentProduction()
+    {
+        Map("ApartmentProductionFacts.land", "housing.apartmentLandCost", "SEK per dwelling");
+        Map("ApartmentProductionFacts.building", "housing.apartmentBuildingCost", "SEK per dwelling");
     }
 
     private void BindEcosystems()

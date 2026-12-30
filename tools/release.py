@@ -20,6 +20,8 @@ import registers
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = dict(
     Boras="catalog.boras.se",
+    Botkyrka="data.botkyrka.se",
+    Kungsbacka="kungsbacka.entryscape.net",
     Eslov="catalog.eslov.se",
     Essunga="catalog.essunga.se",
     Gavle="catalog.gavle.se",

@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "energy.householdPowerCosts": "firstHalf secondHalf",
+    "finance.portfolioHoldings": "total shares",
+    "water.nutrientRemoval": "phosphorus nitrogen",
+    "householdEconomy.povertyRiskByBirthplace": "bornInSweden bornAbroad",
+    "educationFinance.schoolExpenditure": "teaching meals",
+    "publicAdministration.regionalExpenditure": "primary psychiatric",
+    "housing.apartmentProduction": "land building",
     "studentDebt.repaymentReductions": "total income studies",
     "medicineSupply.quarterlyDentalRates": "all amoxicillin",
     "maternalHealth.infantMortalityRates": "firstDay firstWeek firstYear",
