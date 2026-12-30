@@ -26,6 +26,7 @@ import annual_weather
 import catalogue_counts
 import monitoring
 import registers
+import species
 import temperature
 
 TIME_AXES = {
@@ -863,6 +864,14 @@ def verify_layout(key, plan, source, records):
             require(
                 registers.listing_link(plan["provider"], source["url"], linked),
                 key + " unlinked register",
+            )
+        elif plan["provider"] == "InvasiveSpecies":
+            require(
+                source["title"] == record["title"]
+                and species.linked(
+                    record, linked, source["url"], plan["layout"]["name"]
+                ),
+                key + " unlinked species distribution",
             )
         elif plan["provider"] == "KSamsok":
             require(

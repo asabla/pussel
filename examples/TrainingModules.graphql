@@ -1,0 +1,15 @@
+query TrainingModules {
+  discover(topic: "adultEducation", search: "arbetsmarknadsutbildning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      trainingModules { seriesCount }
+    }
+    programme: findSeries(selection: {
+      adultEducation: { trainingModules: { programme: "Industriteknisk Bas Ink Verkstadsteknik" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit source { publisher licence } } } }
+    }
+  }
+}

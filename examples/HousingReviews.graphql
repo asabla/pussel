@@ -1,0 +1,20 @@
+query HousingReviews {
+  discover(topic: "incomeSupport", search: "bostadsbidrag avstämning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      housingReviews(year: 2025) {
+        households { value unit }
+        repaymentShare { value unit source { publisher licence } }
+      }
+    }
+    families: findSeries(selection: {
+      incomeSupport: { housingAllowanceReviews: {
+        household: "Families with children", students: "All", statistic: "Repayment share"
+      } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

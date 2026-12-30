@@ -4,14 +4,14 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,711 | 1,053,627 | 7,783,057 |
+| SCB PxWeb v2 | 1,775 | 1,183,123 | 7,977,669 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 3 | 953 | 12,294 |
 | Boverket, construction and building design | 2 | 9,345 | 9,975 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 52 | 7,157 | 108,373 |
+| Försäkringskassan, social insurance | 58 | 9,105 | 135,644 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
@@ -39,6 +39,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Skjutsgruppen, ridesharing | 1 | 126 | 126 |
 | Snusjakten, nicotine pouch contents | 1 | 18 | 18 |
 | Kungliga biblioteket, library activity | 1 | 36 | 432 |
+| Naturvårdsverket, invasive species distributions | 12 | 12 | 12 |
 | Naturvårdsverket, environmental monitoring sites | 4 | 4 | 4 |
 | Riksarkivet, Swedish Biographical Dictionary | 1 | 163 | 163 |
 | Skolverket, national school register | 1 | 44 | 44 |
@@ -65,7 +66,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Varbergs kommun, supplier ledgers | 1 | 36 | 207 |
 | Helsingborgs stad, school and parking registers | 10 | 26 | 26 |
 | Håbo kommun, population and packaging | 2 | 6 | 37 |
-| Arbetsförmedlingen, commuting and occupational outlook | 2 | 2,648 | 2,648 |
+| Arbetsförmedlingen, commuting, occupational outlook and training | 3 | 3,033 | 3,033 |
 | Karlskrona kommun, cycling and bathing | 3 | 3 | 3 |
 | Tierps kommun, bathing sites | 1 | 1 | 1 |
 | Älvkarleby kommun, bathing sites | 1 | 1 | 1 |
@@ -94,9 +95,27 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **8,849** | **1,774,170** | **12,558,842** |
+| **Total** | **8,932** | **1,906,011** | **12,781,122** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,849 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,698 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 8,932 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 8,781 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Fuel, business surveys, social insurance and biodiversity
+
+Revision 6 adds 83 linked datasets and 64 measures across 12 subjects and 24 concepts. Each survey wave appears once in its ending year. A series for a single wave can contain just one estimate.
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including energy statistics from Statens energimyndighet | 64 | 129,496 | 194,612 | 1975–2026 | CC0 1.0 |
+| Försäkringskassan, social insurance | 6 | 1,948 | 27,271 | 1999–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Naturvårdsverket, invasive species distributions | 12 | 12 | 12 | 2019 report | CC0 1.0 |
+| Arbetsförmedlingen, labour market training | 1 | 385 | 385 | 2026 snapshot | CC0 1.0 |
+| **Total** | **83** | **131,841** | **222,280** | | |
+
+**Social insurance.** Pussel selects national cells, translates categories and preserves suppression. Keep the attribution to Försäkringskassan, source link and licence when reusing the figures. The work injury annuity table covers people born in 1937 or earlier. The former care allowance includes people with no supplement for extra costs.
+
+**Business surveys.** The 2020–2022 and 2022–2024 innovation surveys overlap. Industry classifications and published statistics can change between waves. In the 2026 AI survey, real estate estimates for employers with ten or more employees rely entirely on imputation. Smaller firms in that industry were outside the survey. A displayed zero can represent a value below 0.5%.
+
+**Species distribution.** The [2019 report](https://geodata.naturvardsverket.se/atom/inspire/sd/SE_SD_IAS_serviceFeed.xml) provides a GML file per species. The files repeat the same scientific reference and description across different species. Pussel matches the catalogue title and archive filename, then checks the Swedish name on every record. It counts distinct published identifiers, including records that share a polygon. The count describes reporting coverage. It cannot establish abundance, occupied area or change over time.
 
 ## Registration, health and civic participation
 
@@ -525,7 +544,7 @@ This expansion adds 97 measures in 25 subjects. International awards and quality
 
 **Research, prices and work.** Statistics Sweden (CC0 1.0) publishes research activity, demographic and economic statistics and distributes National Mediation Office pay tables. The business research classification changed in 2025. Consumer price classes use COICOP 2018, with partly modelled historical values. The same product name can occur at several classification levels. Weights are parts per thousand. Manual worker pay refers to total hourly earnings. Education, residence and housing breakdowns retain one copy of matching foreign-born totals where the same history appears under multiple codes.
 
-**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,475 statistical areas even for earlier years.
+**Health and neighbourhoods.** Folkhälsomyndigheten (CC0 1.0) provides environmental health surveys, Senior alert residential care survey data and socioeconomic area types from Statistics Sweden. The residential care survey describes participating units on the survey day. Confidence limits and response counts have separate selections. Area shares use the 2023 denominator of 3,539 statistical areas even for earlier years.
 
 **National indicators.** Kolada ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) supplies the published Sweden observations. Pussel translates the categories and selects annual values. The quality of life and sustainability indices describe national scores in the regional and municipal frameworks. Components differ by framework and population, so the published total should be used instead of averaging subgroup scores. Resident surveys measure perceptions. Coverage varies across questions and years.
 

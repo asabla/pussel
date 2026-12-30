@@ -739,6 +739,22 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """December deliveries of blended motor fuels to the Swedish market, in cubic metres."""
+  decemberFuelDeliveries(year: Int!): DecemberFuelDeliveriesFacts
+  """December deliveries of low-blend diesel in cubic metres."""
+  decemberDieselDeliveries: StatisticalSeries!
+  """December deliveries of low-blend petrol in cubic metres."""
+  decemberPetrolDeliveries: StatisticalSeries!
+  """Preliminary flows for 2018–2022. Stocks, production and trade are in tonnes. Deliveries and international bunkering are in cubic metres."""
+  historicalFuelFlows: Measure!
+  """Monthly deliveries in cubic metres and blending shares in percent, 2018–2022. The publisher marks these figures as preliminary."""
+  biofuelBlending: Measure!
+  """Monthly liquid fuel and LPG deliveries, 1997–2017. Gas is measured in tonnes and liquid products in cubic metres. Compare one product at a time."""
+  fuelDeliveriesByChannel: Measure!
+  """Monthly liquid fuel and LPG deliveries, 1997–2017. Gas is measured in tonnes and liquid products in cubic metres. Compare one product at a time."""
+  fuelDeliveriesByUse: Measure!
+  """Delivery volumes in cubic metres from 2023. Blend components can overlap totals. Each series follows a single month."""
+  marketFuelDeliveries: Measure!
   """Half-year electricity prices for households using 2,500–4,999 kWh per year."""
   householdPowerCosts(year: Int!): HouseholdPowerCostFacts
   """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
@@ -4877,6 +4893,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """December deliveries of low-blend diesel in cubic metres."""
+  decemberDieselDeliveries: Reading!
+  """December deliveries of low-blend petrol in cubic metres."""
+  decemberPetrolDeliveries: Reading!
   """Total price in öre per kWh for households using 2,500–4,999 kWh per year, July to December."""
   secondHalfHouseholdPowerPrice: Reading!
   """Total price in öre per kWh for households using 2,500–4,999 kWh per year, January to June."""
@@ -6493,6 +6513,34 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Households whose housing allowance was reviewed during the year."""
+  REVIEWED_HOUSING_HOUSEHOLDS
+  """Percent of reviewed households expected to repay some housing allowance."""
+  HOUSING_REPAYMENT_SHARE
+  """Newly started sickness spells per thousand workers across occupations."""
+  SICKNESS_SPELL_RATE
+  """Mean days of sickness absence per person in the occupation statistics."""
+  WORKER_SICKNESS_DAYS
+  """People born before 1938 receiving a work injury annuity in December."""
+  PRIOR_COHORT_ANNUITY_RECIPIENTS
+  """December work injury annuity payments in thousands of SEK for people born before 1938."""
+  PRIOR_COHORT_ANNUITY_PAYMENTS
+  """First personal assistance awards to women during the year."""
+  FIRST_ASSISTANCE_WOMEN
+  """First personal assistance awards to men during the year."""
+  FIRST_ASSISTANCE_MEN
+  """Children covered in December, including those without an extra cost supplement."""
+  DECEMBER_ALLOWANCE_CHILDREN
+  """People receiving the allowance in December, including those without an extra cost supplement."""
+  DECEMBER_ALLOWANCE_RECIPIENTS
+  """December deliveries of low-blend petrol in cubic metres."""
+  DECEMBER_PETROL_DELIVERIES
+  """December deliveries of low-blend diesel in cubic metres."""
+  DECEMBER_DIESEL_DELIVERIES
+  """Percentage of equivalised disposable income going to the highest tenth."""
+  TOP_DECILE_DISPOSABLE_SHARE
+  """Percentage of equivalised disposable income going to the highest one percent."""
+  TOP_PERCENTILE_DISPOSABLE_SHARE
   """Borrowers on 1 January registered in Sweden, across loan schemes."""
   REGISTERED_BORROWERS
   """Borrowers on 1 January without Swedish population registration."""
@@ -10857,6 +10905,16 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Preliminary flows for 2018–2022. Stocks, production and trade are in tonnes. Deliveries and international bunkering are in cubic metres."""
+  historicalFuelFlows: HistoricalFuelFlowsChoices
+  """Monthly deliveries in cubic metres and blending shares in percent, 2018–2022. The publisher marks these figures as preliminary."""
+  biofuelBlending: BiofuelBlendingChoices
+  """Monthly liquid fuel and LPG deliveries, 1997–2017. Gas is measured in tonnes and liquid products in cubic metres. Compare one product at a time."""
+  fuelDeliveriesByChannel: FuelDeliveriesByChannelChoices
+  """Monthly liquid fuel and LPG deliveries, 1997–2017. Gas is measured in tonnes and liquid products in cubic metres. Compare one product at a time."""
+  fuelDeliveriesByUse: FuelDeliveriesByUseChoices
+  """Delivery volumes in cubic metres from 2023. Blend components can overlap totals. Each series follows a single month."""
+  marketFuelDeliveries: MarketFuelDeliveriesChoices
   """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
   energyConversionByQuarter: EnergyConversionByQuarterChoices
   """Historical quarterly flows in terajoules through 2017 by energy carrier. Supply, transformation, losses and final consumption describe different balance stages."""
@@ -17432,6 +17490,18 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  residualByAllowanceTenure: Measure!
+  """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  residualByAllowanceFamily: Measure!
+  """Mean household expense in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  earlierHousingExpenses: Measure!
+  """Median expense share, disposable income and income left after housing. Match each estimate and its margin within one survey year."""
+  burdenByFamilyAndLayout: Measure!
+  """Mean and median expenses in thousands of SEK and household counts. Match each estimate and its margin within one survey year."""
+  costsByFamilyAndLayout: Measure!
+  """Mean expense in thousands of SEK and household counts. Match each estimate and its margin within one survey year."""
+  costsByIncomeAndFamily: Measure!
   """Families by number of children under 18. Use the published family total for all sizes."""
   countyFamilySize: Measure!
   """Historical gross costs per new apartment."""
@@ -18016,6 +18086,18 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  residualByAllowanceTenure: ResidualByAllowanceTenureChoices
+  """Mean per consumption unit in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  residualByAllowanceFamily: ResidualByAllowanceFamilyChoices
+  """Mean household expense in thousands of SEK, 2006–2013. Match each estimate and its margin within one survey year."""
+  earlierHousingExpenses: EarlierHousingExpensesChoices
+  """Median expense share, disposable income and income left after housing. Match each estimate and its margin within one survey year."""
+  burdenByFamilyAndLayout: BurdenByFamilyAndLayoutChoices
+  """Mean and median expenses in thousands of SEK and household counts. Match each estimate and its margin within one survey year."""
+  costsByFamilyAndLayout: CostsByFamilyAndLayoutChoices
+  """Mean expense in thousands of SEK and household counts. Match each estimate and its margin within one survey year."""
+  costsByIncomeAndFamily: CostsByIncomeAndFamilyChoices
   """Families by number of children under 18. Use the published family total for all sizes."""
   countyFamilySize: CountyFamilySizeChoices
   """Historical new construction costs, dwelling and project counts and floor space. Compare the same gross or net basis and area definition."""
@@ -18725,6 +18807,40 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
+  equipmentLeasing: Measure!
+  """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
+  cloudExpenditure: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itRecruitment: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itTrainingByAudience: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itProviderType: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itFunctionsByProvider: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  dataAnalysisInterest: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  securityDocumentAge: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  onlineTurnoverByMarket: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  cloudPurchases: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  robotMotives: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap. A displayed zero can reflect rounding. Real estate figures for employers with at least ten staff are imputed."""
+  aiTechniques: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap. Veterinary services entered the total in 2023."""
+  aiApplications: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  remoteEmailAccess: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  remoteDocumentAccess: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  cloudDeliveryModels: Measure!
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  environmentalITPolicy: Measure!
   """Share of enterprises using visitor behaviour for advertising or customer satisfaction and margin of error in percentage points."""
   visitorAnalytics: Measure!
   """Share of enterprises using big data analysis by type of analyst and margin of error in percentage points."""
@@ -19007,6 +19123,40 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
+  equipmentLeasing: EquipmentLeasingChoices
+  """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
+  cloudExpenditure: CloudExpenditureChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itRecruitment: ItRecruitmentChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itTrainingByAudience: ItTrainingByAudienceChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itProviderType: ItProviderTypeChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  itFunctionsByProvider: ItFunctionsByProviderChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  dataAnalysisInterest: DataAnalysisInterestChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  securityDocumentAge: SecurityDocumentAgeChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  onlineTurnoverByMarket: OnlineTurnoverByMarketChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  cloudPurchases: CloudPurchasesChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  robotMotives: RobotMotivesChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap. A displayed zero can reflect rounding. Real estate figures for employers with at least ten staff are imputed."""
+  aiTechniques: AiTechniquesChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap. Veterinary services entered the total in 2023."""
+  aiApplications: AiApplicationsChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  remoteEmailAccess: RemoteEmailAccessChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  remoteDocumentAccess: RemoteDocumentAccessChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  cloudDeliveryModels: CloudDeliveryModelsChoices
+  """Share in percent and margin in percentage points. Reporting groups can overlap."""
+  environmentalITPolicy: EnvironmentalITPolicyChoices
   """Share of enterprises using visitor behaviour for advertising or customer satisfaction and margin of error in percentage points."""
   visitorAnalytics: VisitorAnalyticsChoices
   """Share of enterprises using big data analysis by type of analyst and margin of error in percentage points."""
@@ -19451,6 +19601,38 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Historical care allowance in December across all supplement levels."""
+  decemberCareAllowance(year: Int!): DecemberCareAllowanceFacts
+  """December work injury annuity payments to people born before 1938."""
+  decemberAnnuities(year: Int!): DecemberAnnuitiesFacts
+  """Sickness spells and days across occupations, sexes and diagnoses."""
+  occupationalAbsence(year: Int!): OccupationalAbsenceFacts
+  """Housing allowance reviews by year of reconciliation with declared income."""
+  housingReviews(year: Int!): HousingReviewFacts
+  """People receiving the allowance in December, including those without an extra cost supplement."""
+  decemberAllowanceRecipients: StatisticalSeries!
+  """Children covered in December, including those without an extra cost supplement."""
+  decemberAllowanceChildren: StatisticalSeries!
+  """December work injury annuity payments in thousands of SEK for people born before 1938."""
+  priorCohortAnnuityPayments: StatisticalSeries!
+  """People born before 1938 receiving a work injury annuity in December."""
+  priorCohortAnnuityRecipients: StatisticalSeries!
+  """Mean days of sickness absence per person in the occupation statistics."""
+  workerSicknessDays: StatisticalSeries!
+  """Newly started sickness spells per thousand workers across occupations."""
+  sicknessSpellRate: StatisticalSeries!
+  """Percent of reviewed households expected to repay some housing allowance."""
+  housingRepaymentShare: StatisticalSeries!
+  """Households whose housing allowance was reviewed during the year."""
+  reviewedHousingHouseholds: StatisticalSeries!
+  """Monthly counts by level of the extra cost supplement. The total includes people without the supplement. Sex refers to the selected population."""
+  careSupplementLevels: Measure!
+  """Monthly recipients and payments in thousands of SEK for people born in 1937 or earlier. The same person can receive payments in multiple months."""
+  olderCohortAnnuities: Measure!
+  """New sickness spells per thousand people in the occupation and mean days per person in that occupation. Select all diagnoses for the published total."""
+  sicknessByOccupation: Measure!
+  """Households by review year and student status. Final and preliminary amounts are in thousands of SEK. Mean adjustments in SEK apply only to affected households. Student categories overlap."""
+  housingAllowanceReviews: Measure!
   """Recipients of activity support, development allowance or introduction benefit in the reporting month. Use the published total across benefits."""
   monthlyProgrammeRecipients: Measure!
   """Share aged 20 to 64 receiving compensation at any point in the year."""
@@ -19608,6 +19790,22 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """People receiving the allowance in December, including those without an extra cost supplement."""
+  decemberAllowanceRecipients: Reading!
+  """Children covered in December, including those without an extra cost supplement."""
+  decemberAllowanceChildren: Reading!
+  """December work injury annuity payments in thousands of SEK for people born before 1938."""
+  priorCohortAnnuityPayments: Reading!
+  """People born before 1938 receiving a work injury annuity in December."""
+  priorCohortAnnuityRecipients: Reading!
+  """Mean days of sickness absence per person in the occupation statistics."""
+  workerSicknessDays: Reading!
+  """Newly started sickness spells per thousand workers across occupations."""
+  sicknessSpellRate: Reading!
+  """Percent of reviewed households expected to repay some housing allowance."""
+  housingRepaymentShare: Reading!
+  """Households whose housing allowance was reviewed during the year."""
+  reviewedHousingHouseholds: Reading!
   """Men working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
   labourForceAbsenceMen: Reading!
   """Women working or seeking work. Net sickness and rehabilitation days per person working or seeking work aged 15 to 69."""
@@ -19663,6 +19861,14 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Monthly counts by level of the extra cost supplement. The total includes people without the supplement. Sex refers to the selected population."""
+  careSupplementLevels: CareSupplementLevelsChoices
+  """Monthly recipients and payments in thousands of SEK for people born in 1937 or earlier. The same person can receive payments in multiple months."""
+  olderCohortAnnuities: OlderCohortAnnuitiesChoices
+  """New sickness spells per thousand people in the occupation and mean days per person in that occupation. Select all diagnoses for the published total."""
+  sicknessByOccupation: SicknessByOccupationChoices
+  """Households by review year and student status. Final and preliminary amounts are in thousands of SEK. Mean adjustments in SEK apply only to affected households. Student categories overlap."""
+  housingAllowanceReviews: HousingAllowanceReviewsChoices
   """Recipients of activity support, development allowance or introduction benefit in the reporting month. Use the published total across benefits."""
   monthlyProgrammeRecipients: MonthlyProgrammeRecipientsChoices
   """Share aged 20 to 64 receiving compensation at any point in the year."""
@@ -21873,6 +22079,8 @@ input SwedishFamilySupportSelection {
 }
 
 type SwedishNature {
+  """Published map features in the 2019 report. Species can share a grid cell and several records can share a polygon. Counts describe the report and cannot estimate abundance or area."""
+  invasiveSpeciesDistribution: Measure!
   """Standing volume per hectare in formally protected areas. Five-year estimates."""
   protectedStock: Measure!
   """Marine protection and coastal development use different spatial denominators."""
@@ -22009,6 +22217,8 @@ type SwedishNatureYear {
 }
 
 input SwedishNatureSelection {
+  """Published map features in the 2019 report. Species can share a grid cell and several records can share a polygon. Counts describe the report and cannot estimate abundance or area."""
+  invasiveSpeciesDistribution: InvasiveSpeciesDistributionChoices
   """Standing volume per hectare in formally protected areas. Five-year estimates."""
   protectedStock: ProtectedStockChoices
   """Mean distance from residents to the nearest protected natural area."""
@@ -23838,6 +24048,36 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  perceivedRisks: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  riskResponses: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  climateConsequences: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  businessStrategies: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  productDevelopment: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  processDevelopment: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  productInnovationTypes: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  processInnovationTypes: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  innovationTurnover: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  innovationPartnerships: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  innovationByAffiliation: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  innovationActivities: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  earlierInnovationObstacles: Measure!
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  marketConditions: Measure!
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  businessRightsActivities: Measure!
   """Shares of innovative enterprises and turnover from products new to the market. Denominators vary by indicator."""
   enterpriseInnovationRates: Measure!
   """Turnover of publicly owned companies across sectors and industries in million SEK under the 2025 industry classification."""
@@ -24088,6 +24328,36 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  perceivedRisks: PerceivedRisksChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  riskResponses: RiskResponsesChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  climateConsequences: ClimateConsequencesChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  businessStrategies: BusinessStrategiesChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  productDevelopment: ProductDevelopmentChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  processDevelopment: ProcessDevelopmentChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  productInnovationTypes: ProductInnovationTypesChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  processInnovationTypes: ProcessInnovationTypesChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  innovationTurnover: InnovationTurnoverChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  innovationPartnerships: InnovationPartnershipsChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  innovationByAffiliation: InnovationByAffiliationChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  innovationActivities: InnovationActivitiesChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  earlierInnovationObstacles: EarlierInnovationObstaclesChoices
+  """Three-year survey indexed by ending year. Match estimates to margins for the same industry and size class."""
+  marketConditions: MarketConditionsChoices
+  """Three-year survey indexed by ending year. Choose one wave. Industry coverage and available statistics vary between waves."""
+  businessRightsActivities: BusinessRightsActivitiesChoices
   """Shares of innovative enterprises and turnover from products new to the market. Denominators vary by indicator."""
   enterpriseInnovationRates: EnterpriseInnovationRatesChoices
   """Company counts and assets in million SEK by sector, public owner and industry under the 2025 classification."""
@@ -25360,6 +25630,18 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Shares of equivalised disposable income under the housekeeping unit definition."""
+  disposableIncomeShares(year: Int!): DisposableIncomeSharesFacts
+  """Percentage of equivalised disposable income going to the highest one percent."""
+  topPercentileDisposableShare: StatisticalSeries!
+  """Percentage of equivalised disposable income going to the highest tenth."""
+  topDecileDisposableShare: StatisticalSeries!
+  """Median disposable income per consumption unit in thousands of 2014 SEK for adults aged 20 or older. Groups overlap."""
+  earlierIncomeByResidence: Measure!
+  """Mean and median income per consumption unit in SEK for adults aged 20 or older. Margins apply to the selected statistic."""
+  earlierIncomeByAge: Measure!
+  """Equivalised income in thousands of 2014 SEK, Gini coefficient and shares of total income. Keep the household definition fixed."""
+  historicalIncomeConcentration: Measure!
   """Fifth percentile, median and 95th percentile of equivalised disposable income in thousands of SEK."""
   countyIncomeThresholds: Measure!
   """Survey shares at risk of poverty by place of birth, all ages and sexes."""
@@ -25593,6 +25875,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Percentage of equivalised disposable income going to the highest one percent."""
+  topPercentileDisposableShare: Reading!
+  """Percentage of equivalised disposable income going to the highest tenth."""
+  topDecileDisposableShare: Reading!
   """Survey share at risk of poverty among people born abroad, all ages."""
   povertyRiskForeignBorn: Reading!
   """Survey share at risk of poverty among people born in Sweden, all ages."""
@@ -25676,6 +25962,12 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Median disposable income per consumption unit in thousands of 2014 SEK for adults aged 20 or older. Groups overlap."""
+  earlierIncomeByResidence: EarlierIncomeByResidenceChoices
+  """Mean and median income per consumption unit in SEK for adults aged 20 or older. Margins apply to the selected statistic."""
+  earlierIncomeByAge: EarlierIncomeByAgeChoices
+  """Equivalised income in thousands of 2014 SEK, Gini coefficient and shares of total income. Keep the household definition fixed."""
+  historicalIncomeConcentration: HistoricalIncomeConcentrationChoices
   """Fifth percentile, median and 95th percentile of equivalised disposable income in thousands of SEK."""
   countyIncomeThresholds: CountyIncomeThresholdsChoices
   """Risk of poverty or exclusion and material and social deprivation across all ages. Population groups overlap. Use the survey end year and match margins to estimates."""
@@ -26291,6 +26583,8 @@ input SwedishResearchFundingSelection {
 }
 
 type SwedishPublicAdministration {
+  """Workplace counts and shares in the 2021–2022 survey, recorded in 2022. A workplace can report several benefits."""
+  publicInnovationBenefits: Measure!
   """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
   publicInnovationRates: Measure!
   """Public fixtures mapped at retrieval. Several listings can share rounded coordinates."""
@@ -26633,6 +26927,8 @@ type SwedishPublicAdministrationYear {
 }
 
 input SwedishPublicAdministrationSelection {
+  """Workplace counts and shares in the 2021–2022 survey, recorded in 2022. A workplace can report several benefits."""
+  publicInnovationBenefits: PublicInnovationBenefitsChoices
   """Shares of workplaces and organisations reporting innovation. Environmental innovation refers to innovative workplaces."""
   publicInnovationRates: PublicInnovationRatesChoices
   """Public fixtures mapped at retrieval. Several listings can share rounded coordinates."""
@@ -29538,6 +29834,12 @@ input SwedishForestEcologySelection {
 }
 
 type SwedishEnvironmentalEconomy {
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionCosts: Measure!
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionInvestment: Measure!
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionOperations: Measure!
   """Tax amounts by industry under the 1992 classification, in millions of SEK."""
   energyAndEmissionTaxes: Measure!
   """Investment and current costs by industry and environmental aim under the 2002 classification. Relative margins are percentages."""
@@ -29604,6 +29906,12 @@ type SwedishEnvironmentalEconomyYear {
 }
 
 input SwedishEnvironmentalEconomySelection {
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionCosts: HistoricalProtectionCostsChoices
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionInvestment: HistoricalProtectionInvestmentChoices
+  """Historical industry groups under SNI 1992. Reported amounts in millions of SEK and relative uncertainty in percent. Components can overlap."""
+  historicalProtectionOperations: HistoricalProtectionOperationsChoices
   """Tax amounts by industry under the 1992 classification, in millions of SEK."""
   energyAndEmissionTaxes: EnergyAndEmissionTaxesChoices
   """Investment and current costs by industry and environmental aim under the 2002 classification. Relative margins are percentages."""
@@ -31479,6 +31787,8 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Distinct module titles, ignoring case, linked to each labour market training programme title at retrieval. Several courses can share a title. These counts do not measure enrolment."""
+  trainingModules: Measure!
   """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
   specialCourseCertificates: Measure!
   """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
@@ -31833,6 +32143,8 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Distinct module titles, ignoring case, linked to each labour market training programme title at retrieval. Several courses can share a title. These counts do not measure enrolment."""
+  trainingModules: TrainingModulesChoices
   """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
   specialCourseCertificates: SpecialCourseCertificatesChoices
   """Participants gaining eligibility by birthplace, sex and study region. Use the published national total."""
@@ -33446,6 +33758,14 @@ input SwedishNonLifeInsuranceSelection {
 }
 
 type SwedishPersonalAssistance {
+  """First personal assistance awards by sex across diagnoses."""
+  firstAwardsBySex(year: Int!): FirstAwardsBySexFacts
+  """First personal assistance awards to men during the year."""
+  firstAssistanceMen: StatisticalSeries!
+  """First personal assistance awards to women during the year."""
+  firstAssistanceWomen: StatisticalSeries!
+  """Annual first awards across all diagnoses. A person already receiving assistance is outside this count."""
+  assistanceGrantsBySex: Measure!
   """Initial assistance allowance decisions over the twelve months ending in December."""
   decemberAssistance(year: Int!): PersonalAssistanceDecemberAssistanceFacts
   """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
@@ -33487,6 +33807,10 @@ type SwedishPersonalAssistance {
 }
 
 type SwedishPersonalAssistanceYear {
+  """First personal assistance awards to men during the year."""
+  firstAssistanceMen: Reading!
+  """First personal assistance awards to women during the year."""
+  firstAssistanceWomen: Reading!
   """Initial refusals. Initial assistance allowance decisions over the twelve months ending in December."""
   decemberAssistanceDeclined: Reading!
   """Initial grants. Initial assistance allowance decisions over the twelve months ending in December."""
@@ -33506,6 +33830,8 @@ type SwedishPersonalAssistanceYear {
 }
 
 input SwedishPersonalAssistanceSelection {
+  """Annual first awards across all diagnoses. A person already receiving assistance is outside this count."""
+  assistanceGrantsBySex: AssistanceGrantsBySexChoices
   """First awards over the twelve months ending in the selected month, across eligibility groups."""
   initialAssistanceAwards: InitialAssistanceAwardsChoices
   """Decisions over the twelve months ending in the selected month by outcome. Consecutive windows overlap."""
@@ -34158,6 +34484,20 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  productResearchCosts: Measure!
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  productResearchByIndustry: Measure!
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  nonprofitExternalResearch: Measure!
+  """Estimated allocations in millions of SEK. Budget allocations may differ from actual expenditure."""
+  scienceBudgetByField: Measure!
+  """Estimated allocations in millions of SEK. Budget allocations may differ from actual expenditure."""
+  historicalResearchBudget: Measure!
+  """People, full-time equivalents and spending in millions of SEK. Separate internal and commissioned research."""
+  localResearchResources: Measure!
+  """People, full-time equivalents and spending in millions of SEK. Separate internal and commissioned research."""
+  agencyResearchResources: Measure!
   """Employee counts, full-time equivalents and research time by institution, 1995–2003. Research time forms part of staff time."""
   universityWorkforce: Measure!
   """Estimated research appropriations by purpose and recipient in million SEK. Categories include subtotals."""
@@ -34402,6 +34742,20 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  productResearchCosts: ProductResearchCostsChoices
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  productResearchByIndustry: ProductResearchByIndustryChoices
+  """Spending in millions of SEK. Compare the same recipient or product group across years."""
+  nonprofitExternalResearch: NonprofitExternalResearchChoices
+  """Estimated allocations in millions of SEK. Budget allocations may differ from actual expenditure."""
+  scienceBudgetByField: ScienceBudgetByFieldChoices
+  """Estimated allocations in millions of SEK. Budget allocations may differ from actual expenditure."""
+  historicalResearchBudget: HistoricalResearchBudgetChoices
+  """People, full-time equivalents and spending in millions of SEK. Separate internal and commissioned research."""
+  localResearchResources: LocalResearchResourcesChoices
+  """People, full-time equivalents and spending in millions of SEK. Separate internal and commissioned research."""
+  agencyResearchResources: AgencyResearchResourcesChoices
   """Employee counts, full-time equivalents and research time by institution, 1995–2003. Research time forms part of staff time."""
   universityWorkforce: UniversityWorkforceChoices
   """Estimated research appropriations by purpose and recipient in million SEK. Categories include subtotals."""
@@ -64340,4 +64694,527 @@ type EuropeanParticipationFacts {
   youngAdults: AnnualFact!
   """Estimated European Parliament turnout in percent for ages 65 and over."""
   olderAdults: AnnualFact!
+}
+
+"""Choose exact labels from invasiveSpeciesDistribution.classifications. Omit a choice to browse."""
+input InvasiveSpeciesDistributionChoices {
+  species: String
+  scientificName: String
+}
+
+"""Choose exact labels from trainingModules.classifications. Omit a choice to browse."""
+input TrainingModulesChoices {
+  programme: String
+}
+
+"""Choose exact labels from housingAllowanceReviews.classifications. Omit a choice to browse."""
+input HousingAllowanceReviewsChoices {
+  household: String
+  students: String
+  statistic: String
+}
+
+"""Choose exact labels from sicknessByOccupation.classifications. Omit a choice to browse."""
+input SicknessByOccupationChoices {
+  occupation: String
+  diagnosis: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from olderCohortAnnuities.classifications. Omit a choice to browse."""
+input OlderCohortAnnuitiesChoices {
+  age: String
+  sex: String
+  month: String
+  statistic: String
+}
+
+"""Choose exact labels from careSupplementLevels.classifications. Omit a choice to browse."""
+input CareSupplementLevelsChoices {
+  level: String
+  sex: String
+  month: String
+  population: String
+}
+
+"""Choose exact labels from assistanceGrantsBySex.classifications. Omit a choice to browse."""
+input AssistanceGrantsBySexChoices {
+  sex: String
+}
+
+"""Choose exact labels from marketFuelDeliveries.classifications. Omit a choice to browse."""
+input MarketFuelDeliveriesChoices {
+  product: String
+  month: String
+}
+
+"""Choose exact labels from fuelDeliveriesByUse.classifications. Omit a choice to browse."""
+input FuelDeliveriesByUseChoices {
+  product: String
+  use: String
+  month: String
+}
+
+"""Choose exact labels from fuelDeliveriesByChannel.classifications. Omit a choice to browse."""
+input FuelDeliveriesByChannelChoices {
+  product: String
+  channel: String
+  month: String
+}
+
+"""Choose exact labels from biofuelBlending.classifications. Omit a choice to browse."""
+input BiofuelBlendingChoices {
+  product: String
+  month: String
+}
+
+"""Choose exact labels from historicalFuelFlows.classifications. Omit a choice to browse."""
+input HistoricalFuelFlowsChoices {
+  product: String
+  flow: String
+  month: String
+}
+
+"""Choose exact labels from historicalProtectionOperations.classifications. Omit a choice to browse."""
+input HistoricalProtectionOperationsChoices {
+  industry: String
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalProtectionInvestment.classifications. Omit a choice to browse."""
+input HistoricalProtectionInvestmentChoices {
+  industry: String
+  area: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalProtectionCosts.classifications. Omit a choice to browse."""
+input HistoricalProtectionCostsChoices {
+  industry: String
+  component: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyResearchResources.classifications. Omit a choice to browse."""
+input AgencyResearchResourcesChoices {
+  agency: String
+  statistic: String
+}
+
+"""Choose exact labels from localResearchResources.classifications. Omit a choice to browse."""
+input LocalResearchResourcesChoices {
+  organisation: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalResearchBudget.classifications. Omit a choice to browse."""
+input HistoricalResearchBudgetChoices {
+  budgetArea: String
+  purpose: String
+}
+
+"""Choose exact labels from scienceBudgetByField.classifications. Omit a choice to browse."""
+input ScienceBudgetByFieldChoices {
+  budgetArea: String
+  field: String
+}
+
+"""Choose exact labels from nonprofitExternalResearch.classifications. Omit a choice to browse."""
+input NonprofitExternalResearchChoices {
+  recipient: String
+}
+
+"""Choose exact labels from productResearchByIndustry.classifications. Omit a choice to browse."""
+input ProductResearchByIndustryChoices {
+  industry: String
+  product: String
+  statistic: String
+}
+
+"""Choose exact labels from productResearchCosts.classifications. Omit a choice to browse."""
+input ProductResearchCostsChoices {
+  product: String
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from costsByIncomeAndFamily.classifications. Omit a choice to browse."""
+input CostsByIncomeAndFamilyChoices {
+  quartile: String
+  tenure: String
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from costsByFamilyAndLayout.classifications. Omit a choice to browse."""
+input CostsByFamilyAndLayoutChoices {
+  tenure: String
+  household: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from burdenByFamilyAndLayout.classifications. Omit a choice to browse."""
+input BurdenByFamilyAndLayoutChoices {
+  tenure: String
+  household: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierHousingExpenses.classifications. Omit a choice to browse."""
+input EarlierHousingExpensesChoices {
+  tenure: String
+  household: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from residualByAllowanceFamily.classifications. Omit a choice to browse."""
+input ResidualByAllowanceFamilyChoices {
+  allowance: String
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from residualByAllowanceTenure.classifications. Omit a choice to browse."""
+input ResidualByAllowanceTenureChoices {
+  allowance: String
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalIncomeConcentration.classifications. Omit a choice to browse."""
+input HistoricalIncomeConcentrationChoices {
+  household: String
+  income: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierIncomeByAge.classifications. Omit a choice to browse."""
+input EarlierIncomeByAgeChoices {
+  household: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierIncomeByResidence.classifications. Omit a choice to browse."""
+input EarlierIncomeByResidenceChoices {
+  origin: String
+  statistic: String
+}
+
+"""Choose exact labels from environmentalITPolicy.classifications. Omit a choice to browse."""
+input EnvironmentalITPolicyChoices {
+  action: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from cloudDeliveryModels.classifications. Omit a choice to browse."""
+input CloudDeliveryModelsChoices {
+  model: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from remoteDocumentAccess.classifications. Omit a choice to browse."""
+input RemoteDocumentAccessChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from remoteEmailAccess.classifications. Omit a choice to browse."""
+input RemoteEmailAccessChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from aiApplications.classifications. Omit a choice to browse."""
+input AiApplicationsChoices {
+  purpose: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from aiTechniques.classifications. Omit a choice to browse."""
+input AiTechniquesChoices {
+  technique: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from robotMotives.classifications. Omit a choice to browse."""
+input RobotMotivesChoices {
+  reason: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from cloudPurchases.classifications. Omit a choice to browse."""
+input CloudPurchasesChoices {
+  service: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from onlineTurnoverByMarket.classifications. Omit a choice to browse."""
+input OnlineTurnoverByMarketChoices {
+  market: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from securityDocumentAge.classifications. Omit a choice to browse."""
+input SecurityDocumentAgeChoices {
+  elapsed: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from dataAnalysisInterest.classifications. Omit a choice to browse."""
+input DataAnalysisInterestChoices {
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from itFunctionsByProvider.classifications. Omit a choice to browse."""
+input ItFunctionsByProviderChoices {
+  provider: String
+  function: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from itProviderType.classifications. Omit a choice to browse."""
+input ItProviderTypeChoices {
+  provider: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from itTrainingByAudience.classifications. Omit a choice to browse."""
+input ItTrainingByAudienceChoices {
+  audience: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from itRecruitment.classifications. Omit a choice to browse."""
+input ItRecruitmentChoices {
+  recruitment: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from cloudExpenditure.classifications. Omit a choice to browse."""
+input CloudExpenditureChoices {
+  service: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from equipmentLeasing.classifications. Omit a choice to browse."""
+input EquipmentLeasingChoices {
+  lease: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from publicInnovationBenefits.classifications. Omit a choice to browse."""
+input PublicInnovationBenefitsChoices {
+  sector: String
+  benefit: String
+  statistic: String
+}
+
+"""Choose exact labels from businessRightsActivities.classifications. Omit a choice to browse."""
+input BusinessRightsActivitiesChoices {
+  wave: String
+  activity: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from marketConditions.classifications. Omit a choice to browse."""
+input MarketConditionsChoices {
+  wave: String
+  condition: String
+  agreement: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierInnovationObstacles.classifications. Omit a choice to browse."""
+input EarlierInnovationObstaclesChoices {
+  wave: String
+  barrier: String
+  status: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationActivities.classifications. Omit a choice to browse."""
+input InnovationActivitiesChoices {
+  wave: String
+  activity: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationByAffiliation.classifications. Omit a choice to browse."""
+input InnovationByAffiliationChoices {
+  wave: String
+  activity: String
+  affiliation: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationPartnerships.classifications. Omit a choice to browse."""
+input InnovationPartnershipsChoices {
+  wave: String
+  cooperation: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from innovationTurnover.classifications. Omit a choice to browse."""
+input InnovationTurnoverChoices {
+  wave: String
+  novelty: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from processInnovationTypes.classifications. Omit a choice to browse."""
+input ProcessInnovationTypesChoices {
+  wave: String
+  function: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from productInnovationTypes.classifications. Omit a choice to browse."""
+input ProductInnovationTypesChoices {
+  wave: String
+  product: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from processDevelopment.classifications. Omit a choice to browse."""
+input ProcessDevelopmentChoices {
+  wave: String
+  cooperation: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from productDevelopment.classifications. Omit a choice to browse."""
+input ProductDevelopmentChoices {
+  wave: String
+  cooperation: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from businessStrategies.classifications. Omit a choice to browse."""
+input BusinessStrategiesChoices {
+  wave: String
+  strategy: String
+  importance: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from climateConsequences.classifications. Omit a choice to browse."""
+input ClimateConsequencesChoices {
+  wave: String
+  impact: String
+  importance: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from riskResponses.classifications. Omit a choice to browse."""
+input RiskResponsesChoices {
+  wave: String
+  risk: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+"""Choose exact labels from perceivedRisks.classifications. Omit a choice to browse."""
+input PerceivedRisksChoices {
+  wave: String
+  risk: String
+  industry: String
+  size: String
+  statistic: String
+}
+
+type HousingReviewFacts {
+  """Households whose housing allowance was reviewed during the year."""
+  households: AnnualFact!
+  """Percent of reviewed households expected to repay some housing allowance."""
+  repaymentShare: AnnualFact!
+}
+
+type OccupationalAbsenceFacts {
+  """Newly started sickness spells per thousand workers across occupations."""
+  newSpells: AnnualFact!
+  """Mean days of sickness absence per person in the occupation statistics."""
+  meanDays: AnnualFact!
+}
+
+type DecemberAnnuitiesFacts {
+  """People born before 1938 receiving a work injury annuity in December."""
+  recipients: AnnualFact!
+  """December work injury annuity payments in thousands of SEK for people born before 1938."""
+  payments: AnnualFact!
+}
+
+type FirstAwardsBySexFacts {
+  """First personal assistance awards to women during the year."""
+  women: AnnualFact!
+  """First personal assistance awards to men during the year."""
+  men: AnnualFact!
+}
+
+type DecemberCareAllowanceFacts {
+  """Children covered in December, including those without an extra cost supplement."""
+  children: AnnualFact!
+  """People receiving the allowance in December, including those without an extra cost supplement."""
+  recipients: AnnualFact!
+}
+
+type DecemberFuelDeliveriesFacts {
+  """December deliveries of low-blend petrol in cubic metres."""
+  petrol: AnnualFact!
+  """December deliveries of low-blend diesel in cubic metres."""
+  diesel: AnnualFact!
+}
+
+type DisposableIncomeSharesFacts {
+  """Percentage of equivalised disposable income going to the highest tenth."""
+  topTen: AnnualFact!
+  """Percentage of equivalised disposable income going to the highest one percent."""
+  topOne: AnnualFact!
 }

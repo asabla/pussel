@@ -76,6 +76,7 @@ HOSTS = dict(
     JobTech="data.jobtechdev.se",
     Skjutsgruppen="resor.skjutsgruppen.se",
     Snusjakten="snusjakten.se",
+    InvasiveSpecies="geodata.naturvardsverket.se",
     NV="stationsregister.miljodatasamverkan.se",
     KB="bibstat.kb.se",
     Heby="www.heby.se",

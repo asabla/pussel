@@ -23,6 +23,7 @@ import annual_regions
 import annual_weather
 import groundwater
 import lake_fish
+import species
 
 
 def kolada(raw, spec):
@@ -119,6 +120,7 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "InvasiveSpecies": species.distribution,
     "Habo": annual_local.local_history,
     "UmeaEnergi": annual_local.utility_months,
     "OpenKnowledge": annual_regions.data_scores,

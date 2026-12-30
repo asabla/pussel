@@ -1,7 +1,7 @@
 """Preserve the scope of the published commuting network and occupation assessments."""
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date
 
 
@@ -65,8 +65,28 @@ def occupation_outlook(document):
         yield dict(Recruitment=recruitment[situation], Demand=outlook[forecast]), count
 
 
+def training_modules(document):
+    """Count distinct module titles per programme title across local course IDs."""
+    by_programme = defaultdict(set)
+    display_names = {}
+    for module in document:
+        title = " ".join(module["modulnamn"].split())
+        for programme in module["arbetsmarknadsutbildningar_där_modulen_förekommer"]:
+            name = " ".join(programme["utbildningsnamn"].split())
+            if not name or not title:
+                raise ValueError("Missing training title")
+            # Selectors ignore case. Merge spelling variants before counting.
+            label = display_names.setdefault(name.casefold(), name)
+            by_programme[label].add(title.casefold())
+    for name, modules in by_programme.items():
+        yield dict(Programme=name), len(modules)
+
+
 def publication(raw, captured, report):
     document = json.loads(raw)
+    if report == "training":
+        # The mapping has no publication date. Keep the retrieval date.
+        return captured, "module titles", training_modules(document)
     metadata = document["metadata"]
     field, unit, observations = {
         "routes": ("generated_at", "commuters", commuting),

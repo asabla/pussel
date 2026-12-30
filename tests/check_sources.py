@@ -121,6 +121,15 @@ def senior_survey_cells(layout, raw):
                 yield (item, group, labels[answer]), 2022, count
 
 
+def distribution_cells(layout, raw):
+    # Recount the local names directly, independent of geometry and row order.
+    names = [
+        e.text for e in ElementTree.fromstring(raw).iterfind(".//{*}localSpeciesName")
+    ]
+    assert set(names) == {layout["localName"]}
+    yield (layout["name"],), 2019, len(names)
+
+
 def insurance_cells(layout, raw):
     for row in json.loads(raw):
         dims = row["dimensions"]
@@ -1011,6 +1020,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "Kolada": kolada_cells,
         "PTS": broadband_cells,
         "PRO": senior_survey_cells,
+        "InvasiveSpecies": distribution_cells,
         "FK": insurance_cells,
         "SVA": examination_counts,
     }
@@ -1412,7 +1422,31 @@ def check_food(raw, series, captured):
     return len(series)
 
 
+def check_training(raw, series, captured):
+    pairs = {
+        (
+            " ".join(course["utbildningsnamn"].split()).casefold(),
+            " ".join(row["modulnamn"].split()).casefold(),
+        )
+        for row in json.loads(raw)
+        for course in row["arbetsmarknadsutbildningar_där_modulen_förekommer"]
+    }
+    counts = Counter(name for name, _ in pairs)
+    for item in series:
+        (programme,) = item["axes"]
+        assert item["snapshot"] == captured
+        assert item["points"] == [
+            dict(
+                year=int(captured[:4]), value=counts.pop(programme["label"].casefold())
+            )
+        ]
+    assert not counts
+    return len(series)
+
+
 def check_register(raw, series, plan, captured):
+    if plan["layout"].get("report") == "training":
+        return check_training(raw, series, captured)
     if plan["provider"] == "Arbetsformedlingen":
         return check_work_register(raw, series, plan["layout"], captured)
     if plan["provider"] == "Helsingborg":

@@ -4,6 +4,11 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much of the diesel blend was HVO? | [Calculate a fuel component share](#calculate-a-fuel-component-share) |
+| How common were expected housing allowance repayments? | [Choose a household group](#choose-a-household-group) |
+| How many businesses used AI? | [Read a survey percentage](#read-a-survey-percentage) |
+| What does each species count represent? | [Look up a species report](#look-up-a-species-report) |
+| Which training modules are counted together? | [Find a training programme](#find-a-training-programme) |
 | How do I find innovation statistics for another sector? | [Follow related concepts](#follow-related-concepts) |
 | How does age relate to European Parliament turnout? | [Compare turnout by age](#compare-turnout-by-age) |
 | How many aid recipients were registered in Sweden? | [Compare registration categories](#compare-registration-categories) |
@@ -114,6 +119,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Calculate a fuel component share
+
+Run [DecemberFuels](../../examples/DecemberFuels.graphql). In December 2025, the Swedish market received 416,279 m³ of low-blend diesel, including 29,900 m³ of hydrotreated vegetable oil (HVO). Divide 29,900 by 416,279 and multiply by 100 to get **7.2% by volume**. The blend already includes this component. Keep pure HVO deliveries separate.
+
+## Choose a household group
+
+Run [HousingReviews](../../examples/HousingReviews.graphql). Of 152,026 households reviewed in 2025, 34.8% were expected to repay some housing allowance. The share among families with children was 34.4%. These are expected repayments by review year. To see the amount per affected household in SEK, change `statistic` to `"Average repayment"`.
+
+## Read a survey percentage
+
+Run [BusinessAI](../../examples/BusinessAI.graphql). Across the industries surveyed in 2026, 49% of enterprises used at least one AI technology. The published margin was 2 percentage points. To look at speech recognition, use `"speech recognition"` for both technique filters. Enterprises can use several technologies, so use the published overall estimate for adoption.
+
+## Look up a species report
+
+Run [SpeciesDistribution](../../examples/SpeciesDistribution.graphql). Searching for *jätteloka* finds the distribution measure. Both *Giant hogweed* and *Heracleum mantegazzianum* return 325 published features in the 2019 report. Read the [source caveat](../reference/coverage.md#fuel-business-surveys-social-insurance-and-biodiversity) before interpreting the count.
+
+## Find a training programme
+
+Run [TrainingModules](../../examples/TrainingModules.graphql). The 2026 snapshot groups courses into 385 programme titles. The industrial training example has 18 distinct module titles. Change `programme` to `"IT Påbyggnad -systemtestare"` to see the 27 titles linked to software testing. A module can appear in more than one programme.
 
 ## Follow related concepts
 

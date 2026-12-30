@@ -20,6 +20,13 @@ def run(query):
 
 
 cases = {
+    "incomeSupport.housingReviews": "households repaymentShare",
+    "incomeSupport.occupationalAbsence": "newSpells meanDays",
+    "incomeSupport.decemberAnnuities": "recipients payments",
+    "personalAssistance.firstAwardsBySex": "women men",
+    "incomeSupport.decemberCareAllowance": "children recipients",
+    "energy.decemberFuelDeliveries": "petrol diesel",
+    "householdEconomy.disposableIncomeShares": "topTen topOne",
     "studentDebt.openingDebtByRegistration": "registered unregistered",
     "studentFinance.studyRegistration": "registered unregistered",
     "transport.decemberRegistrations": "cars annualChange",

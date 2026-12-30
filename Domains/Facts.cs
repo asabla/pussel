@@ -688,6 +688,13 @@ public sealed partial class Discovery
         BindTransportFootprint();
         BindDecemberDebtHoldings();
         BindEuropeanParticipation();
+        BindHousingReviews();
+        BindOccupationalAbsence();
+        BindDecemberAnnuities();
+        BindFirstAwardsBySex();
+        BindDecemberCareAllowance();
+        BindDecemberFuelDeliveries();
+        BindDisposableIncomeShares();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -4826,6 +4833,48 @@ public sealed partial class Discovery
     {
         Map("EuropeanParticipationFacts.youngAdults", "elections.europeanYoungTurnout", "%");
         Map("EuropeanParticipationFacts.olderAdults", "elections.europeanOlderTurnout", "%");
+    }
+
+    private void BindHousingReviews()
+    {
+        Map("HousingReviewFacts.households", "incomeSupport.reviewedHousingHouseholds", "households");
+        Map("HousingReviewFacts.repaymentShare", "incomeSupport.housingRepaymentShare", "%");
+    }
+
+    private void BindOccupationalAbsence()
+    {
+        Map("OccupationalAbsenceFacts.newSpells", "incomeSupport.sicknessSpellRate", "per 1,000 workers");
+        Map("OccupationalAbsenceFacts.meanDays", "incomeSupport.workerSicknessDays", "days per worker");
+    }
+
+    private void BindDecemberAnnuities()
+    {
+        Map("DecemberAnnuitiesFacts.recipients", "incomeSupport.priorCohortAnnuityRecipients", "persons");
+        Map("DecemberAnnuitiesFacts.payments", "incomeSupport.priorCohortAnnuityPayments", "SEK thousand");
+    }
+
+    private void BindFirstAwardsBySex()
+    {
+        Map("FirstAwardsBySexFacts.women", "personalAssistance.firstAssistanceWomen", "awards");
+        Map("FirstAwardsBySexFacts.men", "personalAssistance.firstAssistanceMen", "awards");
+    }
+
+    private void BindDecemberCareAllowance()
+    {
+        Map("DecemberCareAllowanceFacts.children", "incomeSupport.decemberAllowanceChildren", "children");
+        Map("DecemberCareAllowanceFacts.recipients", "incomeSupport.decemberAllowanceRecipients", "persons");
+    }
+
+    private void BindDecemberFuelDeliveries()
+    {
+        Map("DecemberFuelDeliveriesFacts.petrol", "energy.decemberPetrolDeliveries", "m³");
+        Map("DecemberFuelDeliveriesFacts.diesel", "energy.decemberDieselDeliveries", "m³");
+    }
+
+    private void BindDisposableIncomeShares()
+    {
+        Map("DisposableIncomeSharesFacts.topTen", "householdEconomy.topDecileDisposableShare", "%");
+        Map("DisposableIncomeSharesFacts.topOne", "householdEconomy.topPercentileDisposableShare", "%");
     }
 
     private void BindEcosystems()

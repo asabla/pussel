@@ -1,0 +1,18 @@
+query DecemberFuels {
+  discover(topic: "energy", search: "drivmedel diesel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      decemberFuelDeliveries(year: 2025) {
+        petrol { value unit }
+        diesel { value unit source { publisher licence } }
+      }
+    }
+    component: findSeries(selection: {
+      energy: { marketFuelDeliveries: { product: "HVO in diesel", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

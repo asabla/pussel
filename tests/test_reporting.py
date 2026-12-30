@@ -9,6 +9,8 @@ from zipfile import ZipFile
 import annual
 import annual_regions
 import registers
+import species
+import work_registers
 
 
 def half_year_rows(periods, values):
@@ -123,6 +125,68 @@ class PublishedComparisons(unittest.TestCase):
         self.assertEqual(row[2:], (2024, 0, None))
         with self.assertRaises(ValueError):
             list(annual_regions.branch_activity(raw.replace(b"0.0", b"1.2"), layout))
+
+
+class DistributionReport(unittest.TestCase):
+    def setUp(self):
+        self.layout = dict(name="Test species", localName="Testart")
+
+    def collection(self, identities, name="Testart"):
+        members = "".join(
+            f"""<s:SpeciesDistributionUnit>
+            <s:inspireId><b:Identifier><b:localId>{identifier}</b:localId></b:Identifier></s:inspireId>
+            <s:speciesName><s:SpeciesNameType>
+              <s:localSpeciesName>{name}</s:localSpeciesName>
+            </s:SpeciesNameType></s:speciesName>
+            <s:geometry><g:posList>1 2 3 4 5 6 1 2</g:posList></s:geometry>
+            </s:SpeciesDistributionUnit>"""
+            for identifier in identities
+        )
+        return f"""<g:FeatureCollection xmlns:g="http://www.opengis.net/gml/3.2"
+            xmlns:s="http://inspire.ec.europa.eu/schemas/sd/4.0"
+            xmlns:b="http://inspire.ec.europa.eu/schemas/base/3.3">
+            <g:featureMembers>{members}</g:featureMembers>
+        </g:FeatureCollection>""".encode()
+
+    def test_report_counts_distinct_features_even_on_the_same_polygon(self):
+        (cell,) = species.distribution(self.collection([1, 2]), self.layout)
+        self.assertEqual(cell[1:], ("features", 2019, 2, None))
+
+    def test_empty_reports_ambiguous_ids_and_other_species_are_rejected(self):
+        for raw in (
+            self.collection([]),
+            self.collection([1, 1]),
+            self.collection([1], "Other"),
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                list(species.distribution(raw, self.layout))
+
+    def test_shared_feed_does_not_authorise_another_species(self):
+        record = {"title": "Invasiva främmande arter, rapportering 2019: Test species"}
+        url = species.ARCHIVE + "Test_species.gml"
+        self.assertTrue(species.linked(record, {species.FEED}, url, "Test species"))
+        self.assertFalse(species.linked(record, {species.FEED}, url, "Other species"))
+        self.assertFalse(species.linked(record, set(), url, "Test species"))
+
+
+class LabourMarketTraining(unittest.TestCase):
+    def test_programme_and_module_titles_follow_case_insensitive_selectors(self):
+        rows = [
+            {
+                "modulnamn": module,
+                "arbetsmarknadsutbildningar_där_modulen_förekommer": [
+                    {"utbildningsnamn": programme}
+                ],
+            }
+            for programme, module in [
+                ("A B", "Welding"),
+                ("A   b", "WELDING"),
+                ("a b", "Safety"),
+            ]
+        ]
+        self.assertEqual(
+            list(work_registers.training_modules(rows)), [(dict(Programme="A B"), 2)]
+        )
 
 
 class RegistrationCategories(unittest.TestCase):
