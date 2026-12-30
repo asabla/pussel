@@ -1103,6 +1103,96 @@ def check_heritage(raw, series, layer, captured):
     return len(series)
 
 
+def enforcement_cells(spec, raw):
+    if spec["report"] == "applications":
+        rows = csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";")
+        for r in rows:
+            axes = (
+                spec["months"][r["Månad"]],
+                spec["sex"][r["Kön"]],
+                spec["ages"][r["Ålder"]],
+            )
+            for heading, channel in [
+                ("Antal ansökningar", "All"),
+                ("varav blankett", "Paper"),
+                ("varav e-tjänst", "Online"),
+            ]:
+                if r[heading]:
+                    yield (*axes, channel), int(r["År"]), int(r[heading])
+        return
+    for number, row in annual_public.sheet(raw, 1):
+        if number == 1:
+            continue
+        if spec["report"] == "decisions":
+            yield (
+                (spec["outcomes"][row["A"]], spec["sex"][row["C"]]),
+                int(row["B"]),
+                int(row["D"]),
+            )
+        else:
+            yield (
+                (spec["households"][row["B"]], spec["periods"][row["C"]]),
+                int(row["A"]),
+                int(row["D"]),
+            )
+
+
+def directive_cells(layout, raw):
+    documents = defaultdict(set)
+    for row in json.loads(raw):
+        year = int(row["published"][:4])
+        documents[year, "All"].add(row["url"])
+        if row["title"].lower().startswith("tilläggsdirektiv"):
+            documents[year, "Supplementary"].add(row["url"])
+    for (year, kind), urls in documents.items():
+        yield (kind,), year, len(urls)
+
+
+def check_nature_archive(raw, series, captured):
+    with ZipFile(io.BytesIO(raw)) as z:
+        (layer,) = z.infolist()
+        assert layer.file_size <= 64 * 1024**2
+        with z.open(layer) as stream:
+            ids = {
+                line.split(b'gml:id="')[1].split(b'"')[0]
+                for line in stream
+                if b"<ef:EnvironmentalMonitoringFacility " in line
+            }
+    return check_snapshot_counts(series, captured, {"Birds and butterflies": len(ids)})
+
+
+def check_transport_inventory(raw, series, captured):
+    source = series[0]["sourceId"]
+    totals = Counter()
+    if source == "Transportstyrelsen-calendar":
+        for line in raw.decode("ascii").splitlines()[2:]:
+            city, year, month, day, tax = line.split(";")
+            totals[month] += int(tax == "Yes")
+    elif source == "Transportstyrelsen-tolls":
+        rates = defaultdict(list)
+        for line in raw.decode("cp1252").splitlines()[1:]:
+            city, point, clock, mode, tax = line.split(";")
+            rates[point].append(int(tax))
+        peaks = Counter(str(max(values)) + " SEK" for values in rates.values())
+        return check_snapshot_counts(series, captured, peaks)
+    else:
+        groups = {
+            "Fartygsbefäl": "Deck officers",
+            "Maskinbefäl": "Engineering officers",
+            "Manskapsbehörighet": "Ratings",
+        }
+        for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+            if "Tillståndsgrupp" in row:
+                totals[groups[row["Tillståndsgrupp"]]] += int(row["giltiga tillstånd"])
+            else:
+                county = row["Län"].split(" län")[0]
+                totals["Unspecified" if county == "Saknas" else county] += int(
+                    row["Antal Förarbevis"]
+                )
+    totals["All"] = sum(totals.values())
+    return check_snapshot_counts(series, captured, totals)
+
+
 def service_cells(plan, raw, source, cache, overrides):
     key = source["id"]
     layout = plan["layout"]
@@ -1123,6 +1213,8 @@ def service_cells(plan, raw, source, cache, overrides):
         "Vakin": waste_cells,
         "VGR": boundary_cells,
         "Anslutna": vintage_cells,
+        "Kronofogden": enforcement_cells,
+        "GovernmentDocuments": directive_cells,
         "RegionSkane": projection_cells,
         "SHARK": marine_cells,
         "PRV": patent_cells,
@@ -1629,6 +1721,8 @@ def check_register(raw, series, plan, captured):
     provider = plan["provider"]
     audits = {
         "WestRegion": check_art,
+        "NatureArchive": check_nature_archive,
+        "Transportstyrelsen": check_transport_inventory,
         "KSamsok": check_collection,
         "EHealth": check_specifications,
         "Swedac": check_accreditations,

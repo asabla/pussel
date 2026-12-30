@@ -1,0 +1,14 @@
+query SocialFundBudget {
+  discover(topic: "governmentAccounts", search: "sociala trygghetsfonder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    governmentAccounts {
+      socialFundBudget(year: 2024) {
+        inflows { value unit source { publisher licence } }
+        outflows { value unit }
+        balance { value unit }
+      }
+    }
+  }
+}

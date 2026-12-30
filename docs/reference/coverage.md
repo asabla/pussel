@@ -4,9 +4,11 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,077 | 1,484,811 | 10,438,168 |
+| SCB PxWeb v2 | 2,171 | 1,539,884 | 11,029,899 |
+| Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
+| Naturvårdsverket, nature monitoring archive | 1 | 1 | 1 |
 | Riksantikvarieämbetet, heritage registers | 2 | 36 | 36 |
-| Västra Götalandsregionen, art and service directories | 5 | 20 | 20 |
+| Västra Götalandsregionen, art and service directories | 6 | 21 | 21 |
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
@@ -15,11 +17,11 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 60 | 9,885 | 146,938 |
+| Försäkringskassan, social insurance | 62 | 9,993 | 148,810 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
-| Kronofogden, debt enforcement | 4 | 86 | 1,055 |
-| Transportstyrelsen, transport | 6 | 585 | 11,005 |
+| Kronofogden, debt enforcement | 7 | 546 | 4,699 |
+| Transportstyrelsen, transport | 10 | 627 | 11,047 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,566 | 478,129 | 2,135,554 |
@@ -99,9 +101,30 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,305** | **2,210,108** | **15,261,943** |
+| **Total** | **9,411** | **2,265,795** | **15,859,281** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,305 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,154 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,411 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,260 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Elections, education, work and public registers
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Statens skolverk, Medlingsinstitutet, Tillväxtverket, Sveriges riksbank and Jordbruksverket | 94 | 55,073 | 591,731 | 1950–2025 | CC0 1.0 |
+| Försäkringskassan | 2 | 108 | 1,872 | 2006–2025 | CC BY 4.0 |
+| Kronofogden | 3 | 460 | 3,644 | 1997–2025 | CC0 1.0 |
+| Transportstyrelsen | 4 | 42 | 42 | 2026 | CC0 1.0 |
+| Civic Tech Sweden | 1 | 2 | 47 | 1994–2025 | CC0 1.0 |
+| Naturvårdsverket | 1 | 1 | 1 | 2026 | CC0 1.0 |
+| Västra Götalandsregionen | 1 | 1 | 1 | 2026 | CC0 1.0 |
+| **Total** | **106** | **55,687** | **597,338** | | |
+
+**National statistics.** Historical turnout surveys report eligible voters in thousands and turnout margins in percentage points. Later election tables report counts of people. School statistics use the school year ending in the selected year. Background categories overlap. Industry orders and turnover use unadjusted series. Guest nights and capacity are from Tillväxtverket and SCB.
+
+**Attribution.** Försäkringskassan provides [sickness spells by employer](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-bransch-sektor/SJPSEKTORBRANSCHSEKTOR.json) and [new stress-related spells](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-startade-diagnos-f43/SJPStartadeSjukfallF43.json) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pussel selects national rows and translates categories. A person can start several spells. The stress series counts new spells in diagnosis group F43.
+
+**Public records.** The [committee directive index](https://g0v.se/rattsliga-dokument/kommittedirektiv.json) counts distinct document pages by publication year. Some years have limited archive coverage. Titles beginning with *Tilläggsdirektiv* identify the supplementary subset. Missing years remain unknown. Kronofogden publishes applications by filing month and decisions by decision year. Its historical standard living allowances end in 2022.
+
+**Register snapshots.** The Stockholm congestion calendar counts taxable days in 2026. The Gothenburg schedule counts charging points by peak rate. Each merchant shipping certificate and watercraft permit counts separately. The bird and butterfly register contains 29,932 unique site identifiers. Some route locations are generalised to the same grid centre, so only the site count is available. The West Sweden marine outreach directory adds 42 mapped places.
 
 ## Historic sites, public innovation and national accounts
 

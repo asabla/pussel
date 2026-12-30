@@ -1,0 +1,14 @@
+query SummerLodging {
+  discover(topic: "tourism", search: "disponibla bäddar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    tourism {
+      summerLodging(year: 2021) {
+        beds { value unit source { publisher licence } }
+        nights { value unit }
+        occupancy { value unit }
+      }
+    }
+  }
+}

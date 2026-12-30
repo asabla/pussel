@@ -11,6 +11,23 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Election surveys, work, transport and public records
+
+| Field under `sweden` | Returned facts |
+| --- | --- |
+| [`elections.parliamentarySurvey(year:)`](../../examples/ParliamentarySurvey.graphql) | Turnout estimate, margin and sample size for Swedish citizens aged 18–24 registered in Sweden. |
+| [`publicAdministration.inquiryDocuments(year:)`](../../examples/InquiryDocuments.graphql) | Published committee directives and the supplementary subset. |
+| [`transport.maritimeCredentials(year:)`](../../examples/MaritimeCredentials.graphql) | Valid merchant certificates and issued watercraft permits in the register snapshot. |
+| [`debtEnforcement.restructuringDecisions(year:)`](../../examples/RestructuringDecisions.graphql) | Debt restructuring grants to women and men. Unspecified sex is selectable in `restructuringOutcomes`. |
+| [`debtEnforcement.attachmentAllowances(year:)`](../../examples/AttachmentAllowances.graphql) | Historical monthly amounts for a single adult and for a couple in kronor. |
+| [`incomeSupport.sicknessAtWork(year:)`](../../examples/SicknessAtWork.graphql) | Population, new spells per thousand people and average sickness days. |
+| [`work.quarterlySickness(year:)`](../../examples/QuarterlySickness.graphql) | Fourth-quarter sick days and cases per employee. |
+| [`business.industrialOrderBook(year:)`](../../examples/IndustrialOrderBook.graphql) | December orders and turnover indices at constant prices. |
+| [`tourism.summerLodging(year:)`](../../examples/SummerLodging.graphql) | July beds, guest nights and bed occupancy through 2021. |
+| [`governmentAccounts.socialFundBudget(year:)`](../../examples/SocialFundBudget.graphql) | December inflows, outflows and balance in millions of kronor. |
+
+For a specific month, rate or monitoring programme use [RoadPricing](../../examples/RoadPricing.graphql) or [SurveySites](../../examples/SurveySites.graphql). Both use the typed selectors under `sweden.findSeries`.
+
 ## Heritage, directories, housing and national statistics
 
 | Field under `sweden` | Meaning |
@@ -535,7 +552,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,154 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,260 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

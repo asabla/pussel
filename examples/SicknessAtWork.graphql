@@ -1,0 +1,19 @@
+query SicknessAtWork {
+  discover(topic: "incomeSupport", search: "sjukfall arbetsgivare") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      sicknessAtWork(year: 2025) {
+        population { value unit source { publisher licence } }
+        rate { value unit }
+        days { value unit }
+      }
+    }
+    stress: findSeries(selection: {
+      incomeSupport: { stressRelatedStarts: { sex: "All", month: "December", statistic: "Cases" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+query RestructuringDecisions {
+  discover(topic: "debtEnforcement", search: "skuldsanering beslut") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    debtEnforcement {
+      restructuringDecisions(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    filed: findSeries(selection: {
+      debtEnforcement: { restructuringApplications: { month: "January", sex: "Women", age: "18–25", channel: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    online: findSeries(selection: {
+      debtEnforcement: { restructuringApplications: { month: "January", sex: "Women", age: "18–25", channel: "Online" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

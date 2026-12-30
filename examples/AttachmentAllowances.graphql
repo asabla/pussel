@@ -1,0 +1,13 @@
+query AttachmentAllowances {
+  discover(topic: "debtEnforcement", search: "normalbelopp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    debtEnforcement {
+      attachmentAllowances(year: 2022) {
+        single { value unit source { publisher licence } }
+        couple { value unit }
+      }
+    }
+  }
+}

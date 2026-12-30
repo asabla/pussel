@@ -1,0 +1,14 @@
+query ParliamentarySurvey {
+  discover(topic: "elections", search: "valdeltagande urval") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      parliamentarySurvey(year: 2014) {
+        turnout { value unit source { publisher licence } }
+        margin { value unit }
+        sample { value unit }
+      }
+    }
+  }
+}

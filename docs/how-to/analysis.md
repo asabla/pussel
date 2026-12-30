@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How precise is the turnout estimate for young voters? | [Check turnout among young voters](#check-turnout-among-young-voters) |
+| How did industrial orders compare with sales? | [Compare two indices](#compare-industrial-orders-and-turnover) |
+| How many debt restructuring applications were filed online? | [Compare filing channels](#compare-filing-channels) |
 | How many World Heritage sites does Sweden have? | [Count properties and parts](#count-world-heritage-sites) |
 | How many flats were built in 1961–1980? | [Compare construction periods](#compare-flats-by-construction-period) |
 | Where can I find incubators and tourism businesses? | [Read mapped listings](#read-mapped-listings) |
@@ -131,6 +134,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Check turnout among young voters
+
+Run [ParliamentarySurvey](../../examples/ParliamentarySurvey.graphql). The 2014 estimate for citizens aged 18–24 registered in Sweden was **82.2%**, with a margin of **0.9 percentage points** from 7,995 observations. Change the year to 2010 to see 79.9% with a margin of 0.8 percentage points. To explore other age bands, select `elections.turnoutSurveyByAge` and inspect its classifications. Some bands overlap.
+
+## Compare industrial orders and turnover
+
+Run [IndustrialOrderBook](../../examples/IndustrialOrderBook.graphql). Both December series use constant prices, cover mining, quarrying and manufacturing, and set 2021 equal to 100. In 2025 the orders index was 121.2 and the turnover index was 108.1. Compare each index with its own 2021 baseline. The index difference does not give the value of unfilled orders.
+
+## Compare filing channels
+
+Run [RestructuringDecisions](../../examples/RestructuringDecisions.graphql). For women aged 18–25 in January 2025 the total was 33 debt restructuring applications, including 31 online. Change the `channel` selector from `"Online"` to `"Paper"` to see the other two. The annual decisions cover all ages and may concern earlier applications, so they cannot supply an approval rate for this cohort.
 
 ## Count World Heritage sites
 

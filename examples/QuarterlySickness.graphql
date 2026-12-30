@@ -1,0 +1,13 @@
+query QuarterlySickness {
+  discover(topic: "work", search: "sjukdagar sektor") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      quarterlySickness(year: 2023) {
+        days { value unit source { publisher licence } }
+        cases { value unit }
+      }
+    }
+  }
+}

@@ -20,6 +20,16 @@ def run(query):
 
 
 cases = {
+    "publicAdministration.inquiryDocuments": "published supplementary",
+    "transport.maritimeCredentials": "seafarers watercraft",
+    "debtEnforcement.restructuringDecisions": "women men",
+    "debtEnforcement.attachmentAllowances": "single couple",
+    "incomeSupport.sicknessAtWork": "population rate days",
+    "elections.parliamentarySurvey": "turnout margin sample",
+    "work.quarterlySickness": "days cases",
+    "business.industrialOrderBook": "orders turnover",
+    "tourism.summerLodging": "beds nights occupancy",
+    "governmentAccounts.socialFundBudget": "inflows outflows balance",
     "culture.heritageCoverage": "sites parts",
     "culture.regionalArt": "works prints paintings",
     "health.careLocations": "hospitals centres",

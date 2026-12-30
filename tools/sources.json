@@ -296331,5 +296331,2628 @@
       "HE0103CJ": "thousand SEK",
       "HE0103DB": "thousand SEK"
     }
+  },
+  "GovernmentDocuments-directives": {
+    "provider": "GovernmentDocuments",
+    "publisher": "Civic Tech Sweden",
+    "portalUri": "https://github.com/civictechsweden/g0vse",
+    "title": "g0vse",
+    "topic": "Public administration",
+    "url": "https://g0v.se/rattsliga-dokument/kommittedirektiv.json",
+    "method": "Count distinct committee directive pages by publication year in the archived index. Supplementary directives are the subset whose title begins with Tilläggsdirektiv.",
+    "notes": [
+      "Coverage reflects documents indexed by Civic Tech Sweden. Multiple directives can concern one inquiry."
+    ],
+    "layout": {
+      "report": "directives"
+    }
+  },
+  "NatureArchive-routes": {
+    "provider": "NatureArchive",
+    "publisher": "Naturvårdsverket",
+    "portalUri": "http://data.naturvardsverket.se/resources/1b5a5c73-d653-4952-be0b-86629e663805",
+    "title": "Platser för miljöövervakning: Datavärdskap Naturdata fåglar och fjärilar",
+    "topic": "Environment",
+    "url": "https://stationsregister.miljodatasamverkan.se/docs/atom/SE_EF_StnReg_DV_Naturdata_faglar_fjarilar/SE_EF_StnReg_DV_Naturdata_faglar_fjarilar.zip",
+    "method": "Count distinct registered bird and butterfly monitoring site identifiers, including generalised routes. Site counts are not species observations.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "inventory": "monitoring",
+      "layer": "SE_EF_StnReg_DV_Naturdata_faglar_fjarilar.gml",
+      "axis": "Programme",
+      "unit": "sites"
+    }
+  },
+  "WestRegion-coast": {
+    "provider": "WestRegion",
+    "publisher": "Västra Götalandsregionen",
+    "portalUri": "https://vgregion.entryscape.net/store/7/resource/97",
+    "title": "Västerhavsveckan orter",
+    "topic": "Environment",
+    "url": "https://vgregion.entryscape.net/store/7/resource/100",
+    "method": "Count mapped places in the Västerhavsveckan directory at capture. Convert SWEREF 99 TM coordinates to geographic degrees.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "format": "csv",
+      "delimiter": ",",
+      "id": "id",
+      "name": "ort",
+      "latitude": "xkoord",
+      "longitude": "ykoord",
+      "grid": "EPSG:3006",
+      "area": "West Sweden",
+      "feature": "Marine outreach locations"
+    }
+  },
+  "Transportstyrelsen-seafarers": {
+    "provider": "Transportstyrelsen",
+    "publisher": "Transportstyrelsen",
+    "portalUri": "https://transportstyrelsen.entryscape.net/store/7/resource/275",
+    "title": "Antal giltiga behörigheter i handelssjöfarten",
+    "topic": "Transport",
+    "url": "https://transportstyrelsen.entryscape.net/store/7/resource/276",
+    "method": "Sum valid certificates by crew qualification group across counties, including unknown county. A person may hold more than one certificate.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "inventory": "permits",
+      "axis": "Group",
+      "unit": "certificates",
+      "header": [
+        "Tillståndsgrupp",
+        "Typ av tillstånd",
+        "Län",
+        "Individer",
+        "giltiga tillstånd",
+        "kvinnor",
+        "Ålder",
+        "Min ålder",
+        "Max ålder"
+      ],
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "groups": {
+        "Fartygsbefäl": "Deck officers",
+        "Maskinbefäl": "Engineering officers",
+        "Manskapsbehörighet": "Ratings"
+      }
+    }
+  },
+  "Transportstyrelsen-watercraft": {
+    "provider": "Transportstyrelsen",
+    "publisher": "Transportstyrelsen",
+    "portalUri": "https://transportstyrelsen.entryscape.net/store/7/resource/107",
+    "title": "Statistik över utfärdade förarbevis för vattenskoter",
+    "topic": "Transport",
+    "url": "https://transportstyrelsen.entryscape.net/store/7/resource/108",
+    "method": "Sum issued personal watercraft permits by county, including unspecified county. Plastic cards are a separate statistic.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "inventory": "permits",
+      "axis": "County",
+      "unit": "permits",
+      "header": [
+        "Län",
+        "Utfärdat med utb som grund",
+        "Andel kvinnor med förarbevis (%)",
+        "antal kvinnor plastkort",
+        "antal män plastkort",
+        "Högsta ålder",
+        "Antal Förarbevis",
+        "Medelålder FBV"
+      ],
+      "encoding": "utf-8-sig",
+      "delimiter": ","
+    }
+  },
+  "Transportstyrelsen-calendar": {
+    "provider": "Transportstyrelsen",
+    "publisher": "Transportstyrelsen",
+    "portalUri": "https://transportstyrelsen.entryscape.net/store/7/resource/257",
+    "title": "Trängselskatt kalender",
+    "topic": "Transport",
+    "url": "https://transportstyrelsen.entryscape.net/store/7/resource/290",
+    "method": "Count days marked taxable in the complete Stockholm congestion tax calendar for 2026.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "inventory": "calendar",
+      "axis": "Month",
+      "unit": "days",
+      "header": [
+        "Tolling domain",
+        " Year",
+        " Month",
+        " Day",
+        " Taxable day"
+      ],
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "city": "Stockholm",
+      "year": 2026
+    }
+  },
+  "Transportstyrelsen-tolls": {
+    "provider": "Transportstyrelsen",
+    "publisher": "Transportstyrelsen",
+    "portalUri": "https://transportstyrelsen.entryscape.net/store/7/resource/258",
+    "title": "Trängselskatt tariffer i Stockholm och Göteborg",
+    "topic": "Transport",
+    "url": "https://transportstyrelsen.entryscape.net/store/7/resource/294",
+    "method": "Count Gothenburg charging points by their highest scheduled toll in kronor. Points with a zero maximum remain included.",
+    "notes": [],
+    "layout": {
+      "snapshot": true,
+      "inventory": "tolls",
+      "axis": "Peak",
+      "unit": "charging points",
+      "header": [
+        "Tolling domain",
+        " Chargingpoint Id",
+        " Time",
+        " Charging mode",
+        " Tax (SEK)"
+      ],
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "city": "Göteborg"
+    }
+  },
+  "Kronofogden-applications": {
+    "provider": "Kronofogden",
+    "publisher": "Kronofogdemyndigheten",
+    "portalUri": "https://kronofogden.entryscape.net/store/2/resource/146",
+    "title": "Antal skuldsaneringsansökningar per månad",
+    "topic": "Debt enforcement",
+    "url": "https://kronofogden.entryscape.net/store/2/resource/287",
+    "method": "Use reported monthly debt restructuring applications by sex, age and channel. Blank online counts remain missing.",
+    "notes": [],
+    "layout": {
+      "report": "applications",
+      "header": [
+        "År",
+        "Månad",
+        "Kön",
+        "Ålder",
+        "Antal ansökningar",
+        "varav blankett",
+        "varav e-tjänst"
+      ],
+      "encoding": "cp1252",
+      "sex": {
+        "Kvinna": "Women",
+        "Man": "Men"
+      },
+      "ages": {
+        "18-25": "18–25",
+        "26-34": "26–34",
+        "35-44": "35–44",
+        "45-54": "45–54",
+        "55-64": "55–64",
+        "65-": "65+"
+      },
+      "months": {
+        "jan": "January",
+        "feb": "February",
+        "mar": "March",
+        "apr": "April",
+        "maj": "May",
+        "jun": "June",
+        "jul": "July",
+        "aug": "August",
+        "sep": "September",
+        "okt": "October",
+        "nov": "November",
+        "dec": "December"
+      }
+    }
+  },
+  "Kronofogden-outcomes": {
+    "provider": "Kronofogden",
+    "publisher": "Kronofogdemyndigheten",
+    "portalUri": "https://kronofogden.entryscape.net/store/2/resource/205",
+    "title": "Skuldsaneringsbeslut hos Kronofogden",
+    "topic": "Debt enforcement",
+    "url": "https://kronofogden.entryscape.net/store/2/resource/240",
+    "method": "Read annual decisions by type and recorded sex, retaining the historical unspecified group. Decisions need not concern applications filed that year.",
+    "notes": [],
+    "layout": {
+      "report": "decisions",
+      "header": [
+        "Beslutstyp",
+        "År",
+        "Kön",
+        "Antal beslut"
+      ],
+      "sex": {
+        "Kvinna": "Women",
+        "Man": "Men",
+        "-": "Unspecified"
+      },
+      "outcomes": {
+        "Avskrivning": "Closed",
+        "Avslag": "Refused",
+        "Avvisning": "Inadmissible",
+        "Beslut om skuldsanering": "Granted"
+      }
+    }
+  },
+  "Kronofogden-allowance": {
+    "provider": "Kronofogden",
+    "publisher": "Kronofogdemyndigheten",
+    "portalUri": "https://kronofogden.entryscape.net/store/2/resource/46",
+    "title": "Kronofogdens normalbelopp",
+    "topic": "Debt enforcement",
+    "url": "https://kronofogden.entryscape.net/store/2/resource/345",
+    "method": "Published standard living allowances used in attachment of earnings. Each payment period has its own amount in kronor.",
+    "notes": [],
+    "layout": {
+      "report": "allowance",
+      "header": [
+        "År",
+        "Hushållssammansättning",
+        "Inkomstperiod",
+        "Belopp (SEK)"
+      ],
+      "households": {
+        "Ensamstående": "Single",
+        "Makar och jämställda": "Couple",
+        "Barn fr.o.m det kalenderår barnet fyller sju år": "Child aged 7 or older",
+        "Barn t.o.m det kalenderår barnet fyller sex år": "Child aged up to 6"
+      },
+      "periods": {
+        "Dag": "Daily",
+        "Månad": "Monthly",
+        "Vecka": "Weekly",
+        "Två veckor": "Fortnightly"
+      }
+    }
+  },
+  "FK-sickness-work": {
+    "provider": "FK",
+    "publisher": "Försäkringskassan",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-bransch-sektor/meta.json",
+    "title": "Startade sjukfall och sjukskrivningsdagar per bransch, sektor och företagsstorlek",
+    "topic": "Social insurance",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-bransch-sektor/SJPSEKTORBRANSCHSEKTOR.json",
+    "method": "Use the national breakdown by employer sector, private employer size and sex. Keep rates apart from reference populations and average days.",
+    "notes": [
+      "Source: Försäkringskassan. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adapted for Pussel."
+    ],
+    "layout": {
+      "fixed": {
+        "lan_kod2": "ALL"
+      },
+      "axes": {
+        "sektor": {
+          "ALL": "All",
+          "Kommun": "Municipal",
+          "Stat": "Central government",
+          "Region": "Regional",
+          "Privat00-09": "Private 0–9",
+          "Privat10-49": "Private 10–49",
+          "Privat50-249": "Private 50–249",
+          "Privat250": "Private 250+"
+        },
+        "kon_kod3": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        }
+      },
+      "measures": {
+        "antal_per_tusen": [
+          "New cases per thousand",
+          "cases per 1,000 people"
+        ],
+        "antal_pop": [
+          "Reference population",
+          "persons"
+        ],
+        "medel_dagar": [
+          "Average days",
+          "days"
+        ]
+      }
+    }
+  },
+  "FK-stress": {
+    "provider": "FK",
+    "publisher": "Försäkringskassan",
+    "portalUri": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-startade-diagnos-f43/meta.json",
+    "title": "Startade sjukfall på grund av stress",
+    "topic": "Social insurance",
+    "url": "https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/sjp-startade-diagnos-f43/SJPStartadeSjukfallF43.json",
+    "method": "Use published national counts of new sickness spells in diagnosis group F43 by month and sex. A person can start several spells.",
+    "notes": [
+      "Source: Försäkringskassan. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ Adapted for Pussel."
+    ],
+    "layout": {
+      "fixed": {
+        "lan_kod": "ALL"
+      },
+      "axes": {
+        "kon_kod": {
+          "ALL": "All",
+          "K": "Women",
+          "M": "Men"
+        },
+        "manad": {
+          "01": "January",
+          "02": "February",
+          "03": "March",
+          "04": "April",
+          "05": "May",
+          "06": "June",
+          "07": "July",
+          "08": "August",
+          "09": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        }
+      },
+      "measures": {
+        "antal": [
+          "Cases",
+          "cases"
+        ]
+      }
+    }
+  },
+  "TAB1342": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1342/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BLoKEnheter%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BDisciplin%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "LoKEnheter",
+      "Kon",
+      "Disciplin",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002JI": "antal",
+      "000002JH": "antal"
+    },
+    "measureUnits": {
+      "000002JI": "persons",
+      "000002JH": "persons"
+    }
+  },
+  "TAB5087": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5087/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BForskningsomr%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "Forskningsomr",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003GW": "antal",
+      "000003GV": "antal"
+    },
+    "measureUnits": {
+      "000003GW": "full-time equivalents",
+      "000003GV": "full-time equivalents"
+    }
+  },
+  "TAB3951": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3951/data?lang=sv&valueCodes%5BForskningsamne%5D=*&valueCodes%5BLaro%5D=*&valueCodes%5BFinansiering%5D=4000&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Forskningsamne",
+      "Laro",
+      "Finansiering",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001DA": "mnkr"
+    },
+    "measureUnits": {
+      "000001DA": "million SEK"
+    },
+    "surveyMethod": "All financing sources combined."
+  },
+  "TAB3952": {
+    "topic": "Research",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3952/data?lang=sv&valueCodes%5BLaro%5D=*&valueCodes%5BFinansiering%5D=4000&valueCodes%5BForskningsamne%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Laro",
+      "Finansiering",
+      "Forskningsamne",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002LM": "mnkr"
+    },
+    "measureUnits": {
+      "000002LM": "million SEK"
+    },
+    "surveyMethod": "All financing sources combined."
+  },
+  "TAB1987": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "Statens skolverk",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1987/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BSprak%5D=TOT&valueCodes%5BArsKurs%5D=*&valueCodes%5BBerDelt%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Sprak",
+      "ArsKurs",
+      "BerDelt",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0104G7": "antal"
+    },
+    "measureUnits": {
+      "UF0104G7": "students"
+    },
+    "surveyMethod": "All mother tongues combined."
+  },
+  "TAB1383": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "Statens skolverk",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1383/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BInriktning%5D=*&valueCodes%5BSprak%5D=TOT&valueCodes%5BArsKurs%5D=*&valueCodes%5BBerDelt%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Inriktning",
+      "Sprak",
+      "ArsKurs",
+      "BerDelt",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0104G8": "antal"
+    },
+    "measureUnits": {
+      "UF0104G8": "students"
+    },
+    "surveyMethod": "All mother tongues combined."
+  },
+  "TAB3552": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "Statens skolverk",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3552/data?lang=sv&valueCodes%5BSprak%5D=TOT&valueCodes%5BArsKurs%5D=*&valueCodes%5BBerDelt%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Sprak",
+      "ArsKurs",
+      "BerDelt",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0104H5": "antal"
+    },
+    "measureUnits": {
+      "UF0104H5": "students"
+    },
+    "surveyMethod": "All mother tongues combined."
+  },
+  "TAB3866": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "Statens skolverk",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3866/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BSprak%5D=TOT&valueCodes%5BArsKurs%5D=*&valueCodes%5BBerDelt%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Sprak",
+      "ArsKurs",
+      "BerDelt",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0104H6": "antal"
+    },
+    "measureUnits": {
+      "UF0104H6": "students"
+    },
+    "surveyMethod": "All mother tongues combined."
+  },
+  "TAB3548": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "Statens skolverk",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3548/data?lang=sv&valueCodes%5BSprak%5D=*&valueCodes%5BArsKurs%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Sprak",
+      "ArsKurs",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "UF0104C6": "antal"
+    },
+    "measureUnits": {
+      "UF0104C6": "students"
+    }
+  },
+  "TAB6344": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6344/data?lang=sv&valueCodes%5BUForm%5D=*&valueCodes%5BVarldsdel%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "UForm",
+      "Varldsdel",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007A3": "antal"
+    },
+    "measureUnits": {
+      "000007A3": "students"
+    }
+  },
+  "TAB6797": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6797/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BSvUtlBakgr%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "SvUtlBakgr",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008JF": "antal",
+      "000008JD": "antal"
+    },
+    "measureUnits": {
+      "000008JF": "students",
+      "000008JD": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6798": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6798/data?lang=sv&valueCodes%5BVistelseSverige2%5D=*&valueCodes%5BSvUtlBakgr%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "VistelseSverige2",
+      "SvUtlBakgr",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008JB": "antal",
+      "000008J8": "antal"
+    },
+    "measureUnits": {
+      "000008JB": "students",
+      "000008J8": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6914": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6914/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008P0": "antal",
+      "000008OZ": "antal",
+      "000008OY": "antal",
+      "000008P1": "antal",
+      "000008P2": "antal",
+      "000008P3": "antal"
+    },
+    "measureUnits": {
+      "000008P0": "students",
+      "000008OZ": "students",
+      "000008OY": "students",
+      "000008P1": "students",
+      "000008P2": "students",
+      "000008P3": "students"
+    }
+  },
+  "TAB6918": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6918/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008PS": "antal"
+    },
+    "measureUnits": {
+      "000008PS": "students"
+    }
+  },
+  "TAB6957": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6957/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BArsKurs%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ArsKurs",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008SD": "antal",
+      "000008SF": "antal",
+      "000008SE": "antal"
+    },
+    "measureUnits": {
+      "000008SD": "students",
+      "000008SF": "students",
+      "000008SE": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6958": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6958/data?lang=sv&valueCodes%5BArsKurs%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BVistelseSverige2%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ArsKurs",
+      "Kon",
+      "VistelseSverige2",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008SC": "antal",
+      "000008SH": "antal",
+      "000008SG": "antal"
+    },
+    "measureUnits": {
+      "000008SC": "students",
+      "000008SH": "students",
+      "000008SG": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6959": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6959/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BArsKurs%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ArsKurs",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008SI": "antal",
+      "000008SK": "antal",
+      "000008SJ": "antal"
+    },
+    "measureUnits": {
+      "000008SI": "students",
+      "000008SK": "students",
+      "000008SJ": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6960": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6960/data?lang=sv&valueCodes%5BArsKurs%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BVistelseSverige2%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ArsKurs",
+      "Kon",
+      "VistelseSverige2",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008SL": "antal",
+      "000008SN": "antal",
+      "000008SM": "antal"
+    },
+    "measureUnits": {
+      "000008SL": "students",
+      "000008SN": "students",
+      "000008SM": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6970": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6970/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008TA": "antal",
+      "00000946": "antal",
+      "00000945": "antal",
+      "000008TC": "antal",
+      "000008TB": "antal"
+    },
+    "measureUnits": {
+      "000008TA": "students",
+      "00000946": "students",
+      "00000945": "students",
+      "000008TC": "students",
+      "000008TB": "students"
+    },
+    "period": "academic"
+  },
+  "TAB6971": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6971/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BVistelseSverige2%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "VistelseSverige2",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000008TD": "antal",
+      "00000944": "antal",
+      "00000943": "antal",
+      "000008TF": "antal",
+      "000008TE": "antal"
+    },
+    "measureUnits": {
+      "000008TD": "students",
+      "00000944": "students",
+      "00000943": "students",
+      "000008TF": "students",
+      "000008TE": "students"
+    },
+    "period": "academic"
+  },
+  "TAB1424": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1424/data?lang=sv&valueCodes%5BStudresultat%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BUtlBakgrund%5D=*&valueCodes%5BProgram%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Studresultat",
+      "Kon",
+      "UtlBakgrund",
+      "Program",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001XB": "procent",
+      "000001XA": "antal"
+    },
+    "measureUnits": {
+      "000001XB": "percent",
+      "000001XA": "students"
+    }
+  },
+  "TAB5371": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5371/data?lang=sv&valueCodes%5BKonsfordelning%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Konsfordelning",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003H8": "antal",
+      "000003H7": "procent"
+    },
+    "measureUnits": {
+      "000003H8": "students",
+      "000003H7": "percent"
+    },
+    "period": "academic"
+  },
+  "TAB3434": {
+    "topic": "Education",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3434/data?lang=sv&valueCodes%5BExamen%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Examen",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004NE": "antal"
+    },
+    "measureUnits": {
+      "000004NE": "degrees"
+    },
+    "period": "academic"
+  },
+  "TAB1654": {
+    "topic": "School health",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1654/data?lang=sv&valueCodes%5BMobbingSkola%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "MobbingSkola",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000042Y": "procent",
+      "0000043C": "procent",
+      "0000044I": "procent"
+    },
+    "measureUnits": {
+      "0000042Y": "percent",
+      "0000043C": "percent",
+      "0000044I": "percent"
+    },
+    "period": "academic"
+  },
+  "TAB690": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB690/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004K2": "antal",
+      "000004K1": "procent"
+    },
+    "measureUnits": {
+      "000004K2": "persons",
+      "000004K1": "percent"
+    }
+  },
+  "TAB5421": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5421/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003MC": "antal",
+      "000003MB": "procent"
+    },
+    "measureUnits": {
+      "000003MC": "persons",
+      "000003MB": "percent"
+    }
+  },
+  "TAB5422": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5422/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000003MG": "antal",
+      "000003MF": "procent"
+    },
+    "measureUnits": {
+      "000003MG": "persons",
+      "000003MF": "percent"
+    }
+  },
+  "TAB5107": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5107/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BBakgrVar%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "BakgrVar",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002U1": "antal",
+      "000002TX": "procent"
+    },
+    "measureUnits": {
+      "000002U1": "persons",
+      "000002TX": "percent"
+    }
+  },
+  "TAB2714": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2714/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105A5": "procent",
+      "ME0105A6": "procentenheter",
+      "ME0105A7": "1000-tals personer",
+      "ME0105A8": "1000-tals personer",
+      "ME0105A9": "antal"
+    },
+    "measureUnits": {
+      "ME0105A5": "percent",
+      "ME0105A6": "percentage points",
+      "ME0105A7": "thousand persons",
+      "ME0105A8": "thousand persons",
+      "ME0105A9": "observations"
+    }
+  },
+  "TAB2715": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2715/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105B0": "procent",
+      "ME0105B1": "procentenheter",
+      "ME0105B2": "1000-tals personer",
+      "ME0105B3": "1000-tals personer",
+      "ME0105B4": "antal"
+    },
+    "measureUnits": {
+      "ME0105B0": "percent",
+      "ME0105B1": "percentage points",
+      "ME0105B2": "thousand persons",
+      "ME0105B3": "thousand persons",
+      "ME0105B4": "observations"
+    }
+  },
+  "TAB2716": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2716/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105B5": "procent",
+      "ME0105B6": "procentenheter",
+      "ME0105B7": "1000-tals personer",
+      "ME0105B8": "1000-tals personer",
+      "ME0105B9": "antal"
+    },
+    "measureUnits": {
+      "ME0105B5": "percent",
+      "ME0105B6": "percentage points",
+      "ME0105B7": "thousand persons",
+      "ME0105B8": "thousand persons",
+      "ME0105B9": "observations"
+    }
+  },
+  "TAB2717": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2717/data?lang=sv&valueCodes%5BInrikesUtrikes%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InrikesUtrikes",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105C0": "procent",
+      "ME0105C1": "procentenheter",
+      "ME0105C2": "1000-tals personer",
+      "ME0105C3": "1000-tals personer",
+      "ME0105C4": "antal"
+    },
+    "measureUnits": {
+      "ME0105C0": "percent",
+      "ME0105C1": "percentage points",
+      "ME0105C2": "thousand persons",
+      "ME0105C3": "thousand persons",
+      "ME0105C4": "observations"
+    }
+  },
+  "TAB2718": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2718/data?lang=sv&valueCodes%5BFodelseregion%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Fodelseregion",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105C5": "procent",
+      "ME0105C6": "procentenheter",
+      "ME0105C7": "1000-tals personer",
+      "ME0105C8": "1000-tals personer",
+      "ME0105C9": "antal"
+    },
+    "measureUnits": {
+      "ME0105C5": "percent",
+      "ME0105C6": "percentage points",
+      "ME0105C7": "thousand persons",
+      "ME0105C8": "thousand persons",
+      "ME0105C9": "observations"
+    }
+  },
+  "TAB2719": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2719/data?lang=sv&valueCodes%5BUtlBakgrund%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "UtlBakgrund",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105D0": "procent",
+      "ME0105D1": "procentenheter",
+      "ME0105D2": "1000-tals personer",
+      "ME0105D3": "1000-tals personer",
+      "ME0105D4": "antal"
+    },
+    "measureUnits": {
+      "ME0105D0": "percent",
+      "ME0105D1": "percentage points",
+      "ME0105D2": "thousand persons",
+      "ME0105D3": "thousand persons",
+      "ME0105D4": "observations"
+    }
+  },
+  "TAB2720": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2720/data?lang=sv&valueCodes%5BCivilstand%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Civilstand",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105D5": "procent",
+      "ME0105D6": "procentenheter",
+      "ME0105D7": "1000-tals personer",
+      "ME0105D8": "1000-tals personer",
+      "ME0105D9": "antal"
+    },
+    "measureUnits": {
+      "ME0105D5": "percent",
+      "ME0105D6": "percentage points",
+      "ME0105D7": "thousand persons",
+      "ME0105D8": "thousand persons",
+      "ME0105D9": "observations"
+    }
+  },
+  "TAB2721": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2721/data?lang=sv&valueCodes%5BInkomstIntervall%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "InkomstIntervall",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105E0": "procent",
+      "ME0105E1": "procentenheter",
+      "ME0105E2": "1000-tals personer",
+      "ME0105E3": "1000-tals personer",
+      "ME0105E4": "antal"
+    },
+    "measureUnits": {
+      "ME0105E0": "percent",
+      "ME0105E1": "percentage points",
+      "ME0105E2": "thousand persons",
+      "ME0105E3": "thousand persons",
+      "ME0105E4": "observations"
+    }
+  },
+  "TAB2722": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2722/data?lang=sv&valueCodes%5BUtbildningsNiva%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "UtbildningsNiva",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105E5": "procent",
+      "ME0105E6": "procentenheter",
+      "ME0105E7": "1000-tals personer",
+      "ME0105E8": "1000-tals personer",
+      "ME0105E9": "antal"
+    },
+    "measureUnits": {
+      "ME0105E5": "percent",
+      "ME0105E6": "percentage points",
+      "ME0105E7": "thousand persons",
+      "ME0105E8": "thousand persons",
+      "ME0105E9": "observations"
+    }
+  },
+  "TAB2723": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2723/data?lang=sv&valueCodes%5BSammanboendeform%5D=*&valueCodes%5BArbetskraftstillh%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Sammanboendeform",
+      "Arbetskraftstillh",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105F0": "procent",
+      "ME0105F1": "procentenheter",
+      "ME0105F2": "1000-tals personer",
+      "ME0105F3": "1000-tals personer",
+      "ME0105F4": "antal"
+    },
+    "measureUnits": {
+      "ME0105F0": "percent",
+      "ME0105F1": "percentage points",
+      "ME0105F2": "thousand persons",
+      "ME0105F3": "thousand persons",
+      "ME0105F4": "observations"
+    }
+  },
+  "TAB2724": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2724/data?lang=sv&valueCodes%5BYrke%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Yrke",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105F5": "procent",
+      "ME0105F6": "procentenheter",
+      "ME0105F7": "1000-tals personer",
+      "ME0105F8": "1000-tals personer",
+      "ME0105F9": "antal"
+    },
+    "measureUnits": {
+      "ME0105F5": "percent",
+      "ME0105F6": "percentage points",
+      "ME0105F7": "thousand persons",
+      "ME0105F8": "thousand persons",
+      "ME0105F9": "observations"
+    }
+  },
+  "TAB2725": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2725/data?lang=sv&valueCodes%5BSocGr%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SocGr",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105G0": "procent",
+      "ME0105G1": "procentenheter",
+      "ME0105G2": "1000-tals personer",
+      "ME0105G3": "1000-tals personer",
+      "ME0105G4": "antal"
+    },
+    "measureUnits": {
+      "ME0105G0": "percent",
+      "ME0105G1": "percentage points",
+      "ME0105G2": "thousand persons",
+      "ME0105G3": "thousand persons",
+      "ME0105G4": "observations"
+    }
+  },
+  "TAB2726": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2726/data?lang=sv&valueCodes%5BAnstSekt%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "AnstSekt",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105G5": "procent",
+      "ME0105G6": "procentenheter",
+      "ME0105G7": "1000-tals personer",
+      "ME0105G8": "1000-tals personer",
+      "ME0105G9": "antal"
+    },
+    "measureUnits": {
+      "ME0105G5": "percent",
+      "ME0105G6": "percentage points",
+      "ME0105G7": "thousand persons",
+      "ME0105G8": "thousand persons",
+      "ME0105G9": "observations"
+    }
+  },
+  "TAB2727": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2727/data?lang=sv&valueCodes%5BFackOrg%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "FackOrg",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105H0": "procent",
+      "ME0105H1": "procentenheter",
+      "ME0105H2": "1000-tals personer",
+      "ME0105H3": "1000-tals personer",
+      "ME0105H4": "antal"
+    },
+    "measureUnits": {
+      "ME0105H0": "percent",
+      "ME0105H1": "percentage points",
+      "ME0105H2": "thousand persons",
+      "ME0105H3": "thousand persons",
+      "ME0105H4": "observations"
+    }
+  },
+  "TAB2728": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2728/data?lang=sv&valueCodes%5BSvutlmed%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Svutlmed",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105H5": "procent",
+      "ME0105H6": "procentenheter",
+      "ME0105H7": "1000-tals personer",
+      "ME0105H8": "1000-tals personer",
+      "ME0105H9": "antal"
+    },
+    "measureUnits": {
+      "ME0105H5": "percent",
+      "ME0105H6": "percentage points",
+      "ME0105H7": "thousand persons",
+      "ME0105H8": "thousand persons",
+      "ME0105H9": "observations"
+    }
+  },
+  "TAB2731": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2731/data?lang=sv&valueCodes%5BLandRegion%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "LandRegion",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105J1": "procent",
+      "ME0105J2": "procentenheter",
+      "ME0105J3": "1000-tals personer",
+      "ME0105J4": "1000-tals personer",
+      "ME0105J5": "antal"
+    },
+    "measureUnits": {
+      "ME0105J1": "percent",
+      "ME0105J2": "percentage points",
+      "ME0105J3": "thousand persons",
+      "ME0105J4": "thousand persons",
+      "ME0105J5": "observations"
+    }
+  },
+  "TAB2732": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2732/data?lang=sv&valueCodes%5BSvutlmed%5D=*&valueCodes%5BCivilstand%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Svutlmed",
+      "Civilstand",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105J6": "procent",
+      "ME0105J7": "procentenheter",
+      "ME0105J8": "1000-tals personer",
+      "ME0105J9": "1000-tals personer",
+      "ME0105J0": "antal"
+    },
+    "measureUnits": {
+      "ME0105J6": "percent",
+      "ME0105J7": "percentage points",
+      "ME0105J8": "thousand persons",
+      "ME0105J9": "thousand persons",
+      "ME0105J0": "observations"
+    }
+  },
+  "TAB2734": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2734/data?lang=sv&valueCodes%5BSvutlmed%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Svutlmed",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105K6": "procent",
+      "ME0105K7": "procentenheter",
+      "ME0105K8": "1000-tals personer",
+      "ME0105K9": "1000-tals personer",
+      "ME0105K0": "antal"
+    },
+    "measureUnits": {
+      "ME0105K6": "percent",
+      "ME0105K7": "percentage points",
+      "ME0105K8": "thousand persons",
+      "ME0105K9": "thousand persons",
+      "ME0105K0": "observations"
+    }
+  },
+  "TAB2735": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2735/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105L1": "procent",
+      "ME0105L2": "procentenheter",
+      "ME0105L3": "1000-tals personer",
+      "ME0105L4": "1000-tals personer",
+      "ME0105L5": "antal"
+    },
+    "measureUnits": {
+      "ME0105L1": "percent",
+      "ME0105L2": "percentage points",
+      "ME0105L3": "thousand persons",
+      "ME0105L4": "thousand persons",
+      "ME0105L5": "observations"
+    }
+  },
+  "TAB2736": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2736/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BSvutlmed%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Svutlmed",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105L6": "procent",
+      "ME0105L7": "procentenheter",
+      "ME0105L8": "1000-tals personer",
+      "ME0105L9": "1000-tals personer",
+      "ME0105L0": "antal"
+    },
+    "measureUnits": {
+      "ME0105L6": "percent",
+      "ME0105L7": "percentage points",
+      "ME0105L8": "thousand persons",
+      "ME0105L9": "thousand persons",
+      "ME0105L0": "observations"
+    }
+  },
+  "TAB2737": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2737/data?lang=sv&valueCodes%5BLandRegion%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "LandRegion",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105M1": "procent",
+      "ME0105M2": "procentenheter",
+      "ME0105M3": "1000-tals personer",
+      "ME0105M4": "1000-tals personer",
+      "ME0105M5": "antal"
+    },
+    "measureUnits": {
+      "ME0105M1": "percent",
+      "ME0105M2": "percentage points",
+      "ME0105M3": "thousand persons",
+      "ME0105M4": "thousand persons",
+      "ME0105M5": "observations"
+    }
+  },
+  "TAB2738": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2738/data?lang=sv&valueCodes%5BSvutlmed%5D=*&valueCodes%5BCivilstand%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Svutlmed",
+      "Civilstand",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105M6": "procent",
+      "ME0105M7": "procentenheter",
+      "ME0105M8": "1000-tals personer",
+      "ME0105M9": "1000-tals personer",
+      "ME0105M0": "antal"
+    },
+    "measureUnits": {
+      "ME0105M6": "percent",
+      "ME0105M7": "percentage points",
+      "ME0105M8": "thousand persons",
+      "ME0105M9": "thousand persons",
+      "ME0105M0": "observations"
+    }
+  },
+  "TAB2739": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2739/data?lang=sv&valueCodes%5BSvutlmed%5D=*&valueCodes%5BInkomstIntervall%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Svutlmed",
+      "InkomstIntervall",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0105N1": "procent",
+      "ME0105N2": "procentenheter",
+      "ME0105N3": "1000-tals personer",
+      "ME0105N4": "1000-tals personer",
+      "ME0105N5": "antal"
+    },
+    "measureUnits": {
+      "ME0105N1": "percent",
+      "ME0105N2": "percentage points",
+      "ME0105N3": "thousand persons",
+      "ME0105N4": "thousand persons",
+      "ME0105N5": "observations"
+    }
+  },
+  "TAB2797": {
+    "topic": "Elections",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2797/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "ME0110C0": "procent",
+      "ME0110C1": "procentenheter",
+      "ME0110C2": "1000-tals personer",
+      "ME0110C3": "1000-tals personer",
+      "ME0110C4": "antal"
+    },
+    "measureUnits": {
+      "ME0110C0": "percent",
+      "ME0110C1": "percentage points",
+      "ME0110C2": "thousand persons",
+      "ME0110C3": "thousand persons",
+      "ME0110C4": "observations"
+    }
+  },
+  "TAB2562": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "Medlingsinstitutet",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2562/data?lang=sv&valueCodes%5BYrkesgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Yrkesgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0110G7": "procent",
+      "AM0110G8": "procent"
+    },
+    "measureUnits": {
+      "AM0110G7": "percent",
+      "AM0110G8": "percent"
+    }
+  },
+  "TAB2563": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "Medlingsinstitutet",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2563/data?lang=sv&valueCodes%5BYrke%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Yrke",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0110I1": "procent",
+      "AM0110I2": "procent"
+    },
+    "measureUnits": {
+      "AM0110I1": "percent",
+      "AM0110I2": "percent"
+    }
+  },
+  "TAB4294": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4294/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000G4": "procent",
+      "000000G2": "procent",
+      "000000FI": "antal"
+    },
+    "measureUnits": {
+      "000000G4": "percent",
+      "000000G2": "percentage points",
+      "000000FI": "percentage points"
+    },
+    "period": "quarterly"
+  },
+  "TAB4295": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4295/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BSektor%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Sektor",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000G7": "procent",
+      "000000G6": "procent",
+      "000000G5": "antal"
+    },
+    "measureUnits": {
+      "000000G7": "percent",
+      "000000G6": "percentage points",
+      "000000G5": "percentage points"
+    },
+    "period": "quarterly"
+  },
+  "TAB4801": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4801/data?lang=sv&valueCodes%5BLan%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Lan",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004PP": "andel",
+      "000004PQ": "andel"
+    },
+    "measureUnits": {
+      "000004PP": "percent",
+      "000004PQ": "percentage points"
+    },
+    "period": "quarterly"
+  },
+  "TAB2094": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB2094/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "AM0209A1": "antal per anställd",
+      "AM0209A2": "antal per anställd"
+    },
+    "measureUnits": {
+      "AM0209A1": "days per employee",
+      "AM0209A2": "cases per employee"
+    },
+    "period": "quarterly"
+  },
+  "TAB4289": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4289/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BSektor%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Sektor",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000DV": "antal dagar per anställd",
+      "000000E0": "antal fall per anställd"
+    },
+    "measureUnits": {
+      "000000DV": "days per employee",
+      "000000E0": "cases per employee"
+    },
+    "period": "quarterly"
+  },
+  "TAB6012": {
+    "topic": "Employment",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6012/data?lang=sv&valueCodes%5BKon%5D=1%2B2&valueCodes%5BSNI2007Naring%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "SNI2007Naring",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007D6": "antal",
+      "000007D0": "antal",
+      "000007D5": "antal",
+      "000007CZ": "antal",
+      "000007DA": "andel",
+      "000007D8": "andel",
+      "000007D9": "andel",
+      "000007D7": "andel"
+    },
+    "measureUnits": {
+      "000007D6": "jobs",
+      "000007D0": "jobs",
+      "000007D5": "jobs",
+      "000007CZ": "jobs",
+      "000007DA": "percent",
+      "000007D8": "percent",
+      "000007D9": "percent",
+      "000007D7": "percent"
+    },
+    "period": "monthly",
+    "surveyMethod": "National estimates for both sexes combined."
+  },
+  "TAB6395": {
+    "topic": "Employment",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6395/data?lang=sv&valueCodes%5BKon%5D=1%2B2&valueCodes%5BSektor%5D=*&valueCodes%5BSNI2007Naring%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Sektor",
+      "SNI2007Naring",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007LW": "antal",
+      "000007LU": "antal",
+      "000007LV": "antal",
+      "000007LT": "antal",
+      "000007M0": "andel",
+      "000007LY": "andel",
+      "000007LZ": "andel",
+      "000007LX": "andel"
+    },
+    "measureUnits": {
+      "000007LW": "jobs",
+      "000007LU": "jobs",
+      "000007LV": "jobs",
+      "000007LT": "jobs",
+      "000007M0": "percent",
+      "000007LY": "percent",
+      "000007LZ": "percent",
+      "000007LX": "percent"
+    },
+    "period": "monthly",
+    "surveyMethod": "National estimates for both sexes combined."
+  },
+  "TAB5883": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5883/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBolagsform%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Bolagsform",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000056F": "antal"
+    },
+    "measureUnits": {
+      "0000056F": "persons"
+    }
+  },
+  "TAB5764": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5764/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBolagsform%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Bolagsform",
+      "Kon",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004YL": "antal"
+    },
+    "measureUnits": {
+      "000004YL": "persons"
+    }
+  },
+  "TAB4627": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4627/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000006ZQ": "mnkr",
+      "000006ZV": "mnkr",
+      "000006ZT": "mnkr",
+      "000006ZR": "mnkr",
+      "000006ZU": "mnkr",
+      "000006ZS": "mnkr"
+    },
+    "measureUnits": {
+      "000006ZQ": "million SEK",
+      "000006ZV": "million SEK",
+      "000006ZT": "million SEK",
+      "000006ZR": "million SEK",
+      "000006ZU": "million SEK",
+      "000006ZS": "million SEK"
+    },
+    "period": "quarterly"
+  },
+  "TAB6472": {
+    "topic": "Work",
+    "provider": "SCB",
+    "publisher": "Medlingsinstitutet",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6472/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007SH": "index",
+      "000007SL": "procent",
+      "000007SG": "procent",
+      "000007SI": "index"
+    },
+    "measureUnits": {
+      "000007SH": "index",
+      "000007SL": "percent",
+      "000007SG": "index",
+      "000007SI": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB1693": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1693/data?lang=sv&valueCodes%5BMarknad%5D=*&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=NV0501AV,NV0501AX&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Marknad",
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NV0501AV": "index",
+      "NV0501AX": "index"
+    },
+    "measureUnits": {
+      "NV0501AV": "index",
+      "NV0501AX": "index"
+    },
+    "period": "monthly",
+    "surveyMethod": "Unadjusted series at current and constant prices."
+  },
+  "TAB1710": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1710/data?lang=sv&valueCodes%5BMarknad%5D=*&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=NV0501BA,NV0501BB&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Marknad",
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NV0501BA": "index",
+      "NV0501BB": "index"
+    },
+    "measureUnits": {
+      "NV0501BA": "index",
+      "NV0501BB": "index"
+    },
+    "period": "monthly",
+    "surveyMethod": "Unadjusted series at current and constant prices."
+  },
+  "TAB4894": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4894/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=000001TW,000001TX&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001TW": "index",
+      "000001TX": "index"
+    },
+    "measureUnits": {
+      "000001TW": "index",
+      "000001TX": "index"
+    },
+    "period": "monthly",
+    "surveyMethod": "Current and constant price series."
+  },
+  "TAB4773": {
+    "topic": "Business",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4773/data?lang=sv&valueCodes%5BNaringsgrupp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Naringsgrupp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001HG": "antal",
+      "000001HI": "mnkr",
+      "000001J1": "mnkr",
+      "000001HL": "mnkr",
+      "000001HM": "mnkr",
+      "000001HN": "mnkr",
+      "000001HO": "mnkr",
+      "000001HP": "mnkr",
+      "000001J0": "mnkr"
+    },
+    "measureUnits": {
+      "000001HG": "enterprises",
+      "000001HI": "million SEK",
+      "000001J1": "million SEK",
+      "000001HL": "million SEK",
+      "000001HM": "million SEK",
+      "000001HN": "million SEK",
+      "000001HO": "million SEK",
+      "000001HP": "million SEK",
+      "000001J0": "million SEK"
+    }
+  },
+  "TAB64": {
+    "topic": "Agriculture",
+    "provider": "SCB",
+    "publisher": "Jordbruksverket",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB64/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BGroda%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Groda",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "JO0104D1": "hektar"
+    },
+    "measureUnits": {
+      "JO0104D1": "hectares"
+    }
+  },
+  "TAB5295": {
+    "topic": "Tourism",
+    "provider": "SCB",
+    "publisher": "Tillväxtverket",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5295/data?lang=sv&valueCodes%5BHemland%5D=TOTHem,SE&valueCodes%5BAnlaggning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Hemland",
+      "Anlaggning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "00000398": "antal",
+      "00000397": "procent"
+    },
+    "measureUnits": {
+      "00000398": "nights",
+      "00000397": "percent"
+    },
+    "period": "monthly",
+    "surveyMethod": "Source: Tillväxtverket and SCB. All origins and domestic visitors only."
+  },
+  "TAB3162": {
+    "topic": "Tourism",
+    "provider": "SCB",
+    "publisher": "Tillväxtverket",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3162/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NV1701AH": "antal",
+      "NV1701A2": "antal",
+      "NV1701BN": "antal",
+      "NV1701BO": "procent"
+    },
+    "measureUnits": {
+      "NV1701AH": "establishments",
+      "NV1701A2": "beds",
+      "NV1701BN": "nights",
+      "NV1701BO": "percent"
+    },
+    "period": "monthly",
+    "surveyMethod": "Source: Tillväxtverket and SCB."
+  },
+  "TAB4390": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "Sveriges riksbank",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4390/data?lang=sv&valueCodes%5BPosition%5D=*&valueCodes%5BLandLandgrupper%5D=*&valueCodes%5BMotpartssektor%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Position",
+      "LandLandgrupper",
+      "Motpartssektor",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000N8": "mnkr"
+    },
+    "measureUnits": {
+      "000000N8": "million SEK"
+    },
+    "period": "quarterly"
+  },
+  "TAB6377": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "Sveriges riksbank",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6377/data?lang=sv&valueCodes%5BMFI%5D=*&valueCodes%5BMotpartssektor%5D=*&valueCodes%5BMFIsakerhet%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "MFI",
+      "Motpartssektor",
+      "MFIsakerhet",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007DZ": "mnkr"
+    },
+    "measureUnits": {
+      "000007DZ": "million SEK"
+    },
+    "period": "monthly"
+  },
+  "TAB5066": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5066/data?lang=sv&valueCodes%5BStatligForvaltning%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "StatligForvaltning",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002Q2": "miljoner kronor",
+      "000002Q4": "miljoner kronor",
+      "000002Q3": "miljoner kronor"
+    },
+    "measureUnits": {
+      "000002Q2": "million SEK",
+      "000002Q4": "million SEK",
+      "000002Q3": "million SEK"
+    },
+    "period": "monthly"
+  },
+  "TAB5083": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5083/data?lang=sv&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000002SU": "miljoner kronor",
+      "000002SW": "miljoner kronor",
+      "000002SV": "miljoner kronor"
+    },
+    "measureUnits": {
+      "000002SU": "million SEK",
+      "000002SW": "million SEK",
+      "000002SV": "million SEK"
+    },
+    "period": "monthly"
+  },
+  "TAB1518": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1518/data?lang=sv&valueCodes%5BTransaktionspost%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Transaktionspost",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0103DQ": "mnkr",
+      "NR0103DV": "mnkr"
+    },
+    "measureUnits": {
+      "NR0103DQ": "million SEK",
+      "NR0103DV": "million SEK"
+    },
+    "period": "quarterly"
+  },
+  "TAB1519": {
+    "topic": "Income",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1519/data?lang=sv&valueCodes%5BTransaktionspost%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Transaktionspost",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0101I0": "mnkr"
+    },
+    "measureUnits": {
+      "NR0101I0": "million SEK"
+    },
+    "period": "quarterly"
+  },
+  "TAB1556": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1556/data?lang=sv&valueCodes%5BAndamal%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Andamal",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0101K5": "mnkr",
+      "NR0101K6": "mnkr",
+      "NR0101K7": "procent"
+    },
+    "measureUnits": {
+      "NR0101K5": "million SEK",
+      "NR0101K6": "million SEK",
+      "NR0101K7": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB1560": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1560/data?lang=sv&valueCodes%5BVaraktighet%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Varaktighet",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0101K8": "mnkr",
+      "NR0101K9": "mnkr",
+      "NR0101K0": "procent"
+    },
+    "measureUnits": {
+      "NR0101K8": "million SEK",
+      "NR0101K9": "million SEK",
+      "NR0101K0": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB3104": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3104/data?lang=sv&valueCodes%5BAndamal%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Andamal",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0103BY": "mnkr",
+      "NR0103BZ": "mnkr",
+      "NR0103B8": "procent"
+    },
+    "measureUnits": {
+      "NR0103BY": "million SEK",
+      "NR0103BZ": "million SEK",
+      "NR0103B8": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB3112": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3112/data?lang=sv&valueCodes%5BSNI2007%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "SNI2007",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0103DA": "mnkr",
+      "NR0103DB": "mnkr",
+      "NR0103DC": "procent"
+    },
+    "measureUnits": {
+      "NR0103DA": "million SEK",
+      "NR0103DB": "million SEK",
+      "NR0103DC": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB6330": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6330/data?lang=sv&valueCodes%5BAndamal%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Andamal",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000079J": "mnkr",
+      "0000079H": "mnkr",
+      "0000079K": "procent"
+    },
+    "measureUnits": {
+      "0000079J": "million SEK",
+      "0000079H": "million SEK",
+      "0000079K": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB6331": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6331/data?lang=sv&valueCodes%5BAndamal%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Andamal",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000079O": "procent",
+      "0000079L": "mnkr",
+      "0000079M": "procent"
+    },
+    "measureUnits": {
+      "0000079O": "million SEK",
+      "0000079L": "million SEK",
+      "0000079M": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB6333": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6333/data?lang=sv&valueCodes%5BVaraktighet%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Varaktighet",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007E8": "mnkr",
+      "000007E7": "mnkr",
+      "000007ED": "procent"
+    },
+    "measureUnits": {
+      "000007E8": "million SEK",
+      "000007E7": "million SEK",
+      "000007ED": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB3668": {
+    "topic": "Economy",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB3668/data?lang=sv&valueCodes%5BEkoIndikator%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "EkoIndikator",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "NR0101AW": "procent",
+      "NR0101BQ": "procent"
+    },
+    "measureUnits": {
+      "NR0101AW": "percent",
+      "NR0101BQ": "percent"
+    },
+    "period": "quarterly"
+  },
+  "TAB5737": {
+    "topic": "Prices",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB5737/data?lang=sv&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000004VU": "index",
+      "000004VT": "index",
+      "000004VV": "index",
+      "000004VW": "index",
+      "000004VX": "index"
+    },
+    "measureUnits": {
+      "000004VU": "index",
+      "000004VT": "index",
+      "000004VV": "percent",
+      "000004VW": "percent",
+      "000004VX": "index"
+    },
+    "period": "monthly"
+  },
+  "TAB6792": {
+    "topic": "Prices",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6792/data?lang=sv&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000007MM": "index",
+      "000007T9": "index"
+    },
+    "measureUnits": {
+      "000007MM": "index",
+      "000007T9": "index"
+    },
+    "period": "monthly"
+  },
+  "TAB1539": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB1539/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BBoendeform%5D=*&valueCodes%5BKon%5D=*&valueCodes%5BAlder%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Boendeform",
+      "Kon",
+      "Alder",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "HE0111AA": "antal",
+      "HE0111AB": "andel"
+    },
+    "measureUnits": {
+      "HE0111AA": "persons",
+      "HE0111AB": "percent"
+    }
+  },
+  "TAB4458": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4458/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BUpplatelseform%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Upplatelseform",
+      "Hushallstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000Y2": "tkr",
+      "000000Y0": "tkr",
+      "000000Y1": "tkr",
+      "000000XR": "tkr",
+      "000000XP": "antal",
+      "000000XQ": "antal"
+    },
+    "measureUnits": {
+      "000000Y2": "thousand SEK",
+      "000000Y0": "thousand SEK",
+      "000000Y1": "thousand SEK",
+      "000000XR": "thousand SEK",
+      "000000XP": "households",
+      "000000XQ": "households"
+    }
+  },
+  "TAB4555": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4555/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BUpplatelseform%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Upplatelseform",
+      "Hushallstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000000XO": "procent",
+      "0000012J": "procent",
+      "0000012I": "tkr",
+      "0000012K": "tkr",
+      "0000012Q": "tkr",
+      "0000012L": "tkr"
+    },
+    "measureUnits": {
+      "000000XO": "percent",
+      "0000012J": "percentage points",
+      "0000012I": "thousand SEK",
+      "0000012K": "thousand SEK",
+      "0000012Q": "thousand SEK",
+      "0000012L": "thousand SEK"
+    }
+  },
+  "TAB4558": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4558/data?lang=sv&valueCodes%5BRegion%5D=00&valueCodes%5BUpplatelseform%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Region",
+      "Upplatelseform",
+      "Hushallstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "00000134": "tkr",
+      "00000136": "tkr",
+      "00000138": "tkr",
+      "00000137": "tkr",
+      "00000133": "antal",
+      "00000135": "antal"
+    },
+    "measureUnits": {
+      "00000134": "thousand SEK",
+      "00000136": "thousand SEK",
+      "00000138": "thousand SEK",
+      "00000137": "thousand SEK",
+      "00000133": "persons",
+      "00000135": "persons"
+    }
+  },
+  "TAB4609": {
+    "topic": "Housing",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4609/data?lang=sv&valueCodes%5BUpplatelseform%5D=*&valueCodes%5BHushallstyp%5D=*&valueCodes%5BLagenhetstyp%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Upplatelseform",
+      "Hushallstyp",
+      "Lagenhetstyp",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "0000013G": "tkr",
+      "0000013I": "tkr",
+      "0000013K": "tkr",
+      "0000013J": "tkr",
+      "0000013F": "antal",
+      "0000013H": "antal"
+    },
+    "measureUnits": {
+      "0000013G": "thousand SEK",
+      "0000013I": "thousand SEK",
+      "0000013K": "thousand SEK",
+      "0000013J": "thousand SEK",
+      "0000013F": "persons",
+      "0000013H": "persons"
+    }
+  },
+  "TAB4869": {
+    "topic": "Population",
+    "provider": "SCB",
+    "publisher": "SCB",
+    "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4869/data?lang=sv&valueCodes%5BKon%5D=*&valueCodes%5BManad%5D=*&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=*",
+    "dimensions": [
+      "Kon",
+      "Manad",
+      "ContentsCode",
+      "Tid"
+    ],
+    "publishedUnits": {
+      "000001S2": "antal",
+      "000001S3": "antal",
+      "000001S0": "antal",
+      "000001S1": "antal",
+      "000001S4": "antal",
+      "000001S5": "antal",
+      "000001S6": "antal",
+      "000001S7": "antal",
+      "000001S8": "antal",
+      "000001S9": "antal",
+      "000001SA": "antal",
+      "000001SB": "antal"
+    },
+    "measureUnits": {
+      "000001S2": "persons",
+      "000001S3": "persons",
+      "000001S0": "persons",
+      "000001S1": "persons",
+      "000001S4": "persons",
+      "000001S5": "persons",
+      "000001S6": "persons",
+      "000001S7": "persons",
+      "000001S8": "persons",
+      "000001S9": "marriages",
+      "000001SA": "divorces",
+      "000001SB": "persons"
+    }
   }
 }

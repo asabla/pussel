@@ -1,0 +1,17 @@
+query RoadPricing {
+  discover(topic: "transport", search: "trängselskatt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    days: findSeries(selection: {
+      transport: { congestionCalendar: { month: "All" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    points: findSeries(selection: {
+      transport: { peakChargeDistribution: { maximum: "22 SEK" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+query SurveySites {
+  discover(topic: "environment", search: "fåglar fjärilar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    sites: findSeries(selection: {
+      environment: { wildlifeSurveySites: { programme: "Birds and butterflies" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+    places: findSeries(selection: {
+      culture: { coastalOutreachSites: { area: "West Sweden", feature: "Marine outreach locations" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

@@ -738,6 +738,16 @@ public sealed partial class Discovery
         BindPriceBaseAmounts();
         BindInnovationPractice();
         BindVitalRates();
+        BindInquiryDocuments();
+        BindMaritimeCredentials();
+        BindRestructuringDecisions();
+        BindAttachmentAllowances();
+        BindSicknessAtWork();
+        BindParliamentarySurvey();
+        BindQuarterlySickness();
+        BindIndustrialOrderBook();
+        BindSummerLodging();
+        BindSocialFundBudget();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5192,6 +5202,70 @@ public sealed partial class Discovery
     {
         Map("VitalRatesFacts.births", "demography.birthsPerThousand", "births per 1,000 people");
         Map("VitalRatesFacts.deaths", "demography.deathsPerThousand", "deaths per 1,000 people");
+    }
+
+    private void BindInquiryDocuments()
+    {
+        Map("InquiryDocumentFacts.published", "publicAdministration.publishedInquiryDirectives", "documents");
+        Map("InquiryDocumentFacts.supplementary", "publicAdministration.supplementaryInquiryDirectives", "documents");
+    }
+
+    private void BindMaritimeCredentials()
+    {
+        Map("MaritimeCredentialFacts.seafarers", "transport.validMerchantCertificates", "certificates");
+        Map("MaritimeCredentialFacts.watercraft", "transport.issuedWatercraftPermits", "permits");
+    }
+
+    private void BindRestructuringDecisions()
+    {
+        Map("RestructuringDecisionFacts.women", "debtEnforcement.grantsForWomen", "decisions");
+        Map("RestructuringDecisionFacts.men", "debtEnforcement.grantsForMen", "decisions");
+    }
+
+    private void BindAttachmentAllowances()
+    {
+        Map("AttachmentAllowanceFacts.single", "debtEnforcement.singleMonthlyAllowance", "SEK");
+        Map("AttachmentAllowanceFacts.couple", "debtEnforcement.coupleMonthlyAllowance", "SEK");
+    }
+
+    private void BindSicknessAtWork()
+    {
+        Map("SicknessAtWorkFacts.population", "incomeSupport.sicknessReferencePopulation", "persons");
+        Map("SicknessAtWorkFacts.rate", "incomeSupport.newSicknessSpellsPerThousand", "cases per 1,000 people");
+        Map("SicknessAtWorkFacts.days", "incomeSupport.averageSicknessDays", "days");
+    }
+
+    private void BindParliamentarySurvey()
+    {
+        Map("ParliamentarySurveyFacts.turnout", "elections.surveyYoungVoters", "%");
+        Map("ParliamentarySurveyFacts.margin", "elections.surveyYoungVoterMargin", "percentage points");
+        Map("ParliamentarySurveyFacts.sample", "elections.surveyYoungVoterSample", "observations");
+    }
+
+    private void BindQuarterlySickness()
+    {
+        Map("QuarterlySicknessFacts.days", "work.fourthQuarterSickDays", "days per employee");
+        Map("QuarterlySicknessFacts.cases", "work.fourthQuarterSickCases", "cases per employee");
+    }
+
+    private void BindIndustrialOrderBook()
+    {
+        Map("IndustrialOrderBookFacts.orders", "business.decemberIndustrialOrders", "index");
+        Map("IndustrialOrderBookFacts.turnover", "business.decemberIndustrialTurnover", "index");
+    }
+
+    private void BindSummerLodging()
+    {
+        Map("SummerLodgingFacts.beds", "tourism.julyAvailableBeds", "beds");
+        Map("SummerLodgingFacts.nights", "tourism.julyHistoricalGuestNights", "nights");
+        Map("SummerLodgingFacts.occupancy", "tourism.julyBedOccupancy", "%");
+    }
+
+    private void BindSocialFundBudget()
+    {
+        Map("SocialFundBudgetFacts.inflows", "governmentAccounts.decemberSocialFundInflows", "million SEK");
+        Map("SocialFundBudgetFacts.outflows", "governmentAccounts.decemberSocialFundOutflows", "million SEK");
+        Map("SocialFundBudgetFacts.balance", "governmentAccounts.decemberSocialFundBalance", "million SEK");
     }
 
     private void BindEcosystems()

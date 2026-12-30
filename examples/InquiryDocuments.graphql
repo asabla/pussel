@@ -1,0 +1,13 @@
+query InquiryDocuments {
+  discover(topic: "publicAdministration", search: "kommittédirektiv") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicAdministration {
+      inquiryDocuments(year: 2025) {
+        published { value unit source { publisher licence } }
+        supplementary { value unit }
+      }
+    }
+  }
+}

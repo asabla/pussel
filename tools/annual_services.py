@@ -8,6 +8,7 @@ from decimal import Decimal
 from urllib.parse import quote
 
 import annual_activity
+import annual_cases
 import annual_connectivity
 import annual_counts
 import annual_flow
@@ -136,6 +137,8 @@ ATTRIBUTION_REQUIRED = {
 }
 
 READERS = {
+    "GovernmentDocuments": annual_cases.directives,
+    "Kronofogden": annual_cases.enforcement,
     "Anslutna": annual_public.flat_vintages,
     "InvasiveSpecies": species.distribution,
     "Habo": annual_local.local_history,

@@ -17,6 +17,7 @@ import catalogue_counts
 import climate_factors
 import food
 import heritage
+import public_inventories
 import sweref
 import work_registers
 
@@ -500,6 +501,15 @@ def snapshot(key, raw, source, captured, layout=None):
 
 
 def public_register(key, raw, source, captured, layout):
+    if layout and "inventory" in layout:
+        counts = public_inventories.totals(raw, layout)
+        return (
+            dict(
+                reading(key, {layout["axis"]: label}, captured, layout["unit"], count),
+                snapshot=captured.isoformat(),
+            )
+            for label, count in sorted(counts.items())
+        )
     if source["provider"] == "HeritageBoard":
         return (
             dict(

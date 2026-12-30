@@ -1,0 +1,66 @@
+"""Public decisions, applications and committee directives at their published dates."""
+
+import json
+from collections import Counter
+from datetime import date
+
+from annual_public import cell, sheet, table
+
+
+def directives(raw, spec):
+    # A supplementary directive changes an inquiry's remit. Counting every
+    # published document as a new inquiry would overstate commissioning.
+    seen = set()
+    counts = Counter()
+    for document in json.loads(raw):
+        path = document["url"]
+        if not path.startswith("/rattsliga-dokument/kommittedirektiv/") or path in seen:
+            raise ValueError("Unexpected or duplicate directive URL")
+        seen.add(path)
+        year = date.fromisoformat(document["published"]).year
+        counts[year, "All"] += 1
+        if document["title"].casefold().startswith("tilläggsdirektiv"):
+            counts[year, "Supplementary"] += 1
+    for (year, kind), total in sorted(counts.items()):
+        yield cell(dict(Kind=kind), year, "documents", total)
+
+
+def applications(raw, spec):
+    # Some early filings have blank online counts. Preserve the reported
+    # total even where a channel has no published figure.
+    for year, month, sex, age, total, paper, online in table(raw, spec):
+        if online and int(total) != int(paper) + int(online):
+            raise ValueError("Filing channels do not reconcile")
+        for channel, value in (("All", total), ("Paper", paper), ("Online", online)):
+            if value:
+                axes = dict(
+                    Month=spec["months"][month],
+                    Sex=spec["sex"][sex],
+                    Age=spec["ages"][age],
+                    Channel=channel,
+                )
+                yield cell(axes, year, "applications", int(value))
+
+
+def enforcement(raw, spec):
+    if spec["report"] == "applications":
+        yield from applications(raw, spec)
+        return
+    rows = iter(sheet(raw, 1))
+    columns = ("A", "B", "C", "D")
+    if next(rows)[1] != dict(zip(columns, spec["header"], strict=True)):
+        raise ValueError("Unexpected enforcement workbook headings")
+    for _, row in rows:
+        first, second, third, value = (row[k] for k in columns)
+        if spec["report"] == "decisions":
+            # The historical dash means sex was unspecified. Retain the
+            # published category instead of distributing decisions by sex.
+            axes = dict(Outcome=spec["outcomes"][first], Sex=spec["sex"][third])
+            yield cell(axes, second, "decisions", int(value))
+        elif spec["report"] == "allowance":
+            axes = dict(
+                Household=spec["households"][second], Period=spec["periods"][third]
+            )
+            yield cell(axes, first, "SEK", int(value))
+        else:
+            raise ValueError("Unknown enforcement report")

@@ -4,12 +4,13 @@ import json
 import sqlite3
 import unittest
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from io import BytesIO
 from unittest.mock import patch
 from zipfile import ZipFile
 
 import annual
+import annual_cases
 import annual_medicines
 import annual_public
 import annual_regions
@@ -18,6 +19,7 @@ import balancing
 import climate_factors
 import heritage
 import infection_reports
+import public_inventories
 import registers
 import species
 import sweref
@@ -550,6 +552,87 @@ class RegionalRegisters(unittest.TestCase):
         self.assertEqual([v for _, _, _, v, _ in cells], [100, 10, 20, 40, 40])
         with self.assertRaisesRegex(ValueError, "share"):
             list(annual_public.flat_vintages(raw.replace(b"40.0", b"39.0"), layout))
+
+
+class PublicRecords(unittest.TestCase):
+    def test_supplementary_directive_still_counts_as_a_publication(self):
+        path = "/rattsliga-dokument/kommittedirektiv/"
+        initial = dict(title="Uppdrag", published="2025-01-03", url=path + "1")
+        extension = dict(
+            title="Tilläggsdirektiv till utredningen",
+            published="2025-11-03",
+            url=path + "2",
+        )
+        raw = json.dumps([initial, extension]).encode()
+        values = {
+            axes[0][1]: value
+            for axes, _, _, value, _ in annual_cases.directives(raw, {})
+        }
+        self.assertEqual(values, {"All": 2, "Supplementary": 1})
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            list(annual_cases.directives(json.dumps([initial, initial]), {}))
+
+    def test_missing_channel_is_not_a_published_zero(self):
+        spec = dict(
+            encoding="ascii",
+            header=list("abcdefg"),
+            months={"jan": "January"},
+            sex={"K": "Women"},
+            ages={"65-": "65+"},
+        )
+        header = b"a;b;c;d;e;f;g\n"
+        row = b"2019;jan;K;65-;12;12;"
+        cells = list(annual_cases.applications(header + row, spec))
+        self.assertEqual([axis[-1][1] for axis, _, _, _, _ in cells], ["All", "Paper"])
+        self.assertEqual(
+            list(annual_cases.applications(header + row + b"0", spec))[-1][3], 0
+        )
+        with self.assertRaisesRegex(ValueError, "reconcile"):
+            list(annual_cases.applications(header + row + b"1", spec))
+
+    def test_calendar_rejects_duplicate_days_and_missing_leap_day(self):
+        layout = dict(year=2024, city="Stockholm")
+        start = date(2024, 1, 1)
+        dates = [start + timedelta(days=i) for i in range(366)]
+        rows = [
+            ["Stockholm", "2024", day.strftime("%B"), str(day.day), "Yes"]
+            for day in dates
+        ]
+        self.assertEqual(public_inventories.taxable_days(rows, layout)["February"], 29)
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            public_inventories.taxable_days(rows[:59] + rows[60:], layout)
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            public_inventories.taxable_days(rows + [rows[0]], layout)
+
+    def test_only_the_highest_charge_at_each_point_counts(self):
+        rows = [
+            ["Göteborg", "10", "06.00", "Yes", "9"],
+            ["Göteborg", "10", "07.00", "Yes", "22"],
+            ["Göteborg", "10", "17.00", "Yes", "22"],
+            ["Göteborg", "11", "06.00", "No", "0"],
+        ]
+        self.assertEqual(
+            public_inventories.peak_tolls(rows, dict(city="Göteborg")),
+            {"22 SEK": 1, "0 SEK": 1},
+        )
+
+    def test_certificates_and_holders_are_different_counts(self):
+        layout = dict(header=list("abcde"), groups={"Deck": "Deck officers"})
+        row = ["Deck", "Qualification", "County", "7", "9"]
+        self.assertEqual(public_inventories.permit_counts([row], layout)["All"], 9)
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            public_inventories.permit_counts([row, row], layout)
+        with self.assertRaisesRegex(ValueError, "Empty"):
+            public_inventories.permit_counts([], layout)
+
+    def test_monitoring_archives_require_one_reviewed_layer(self):
+        data = BytesIO()
+        with ZipFile(data, "w") as archive:
+            archive.writestr("other.gml", b"")
+        with self.assertRaisesRegex(ValueError, "Unexpected monitoring layer"):
+            public_inventories.monitoring_sites(
+                data.getvalue(), dict(layer="sites.gml")
+            )
 
 
 if __name__ == "__main__":
