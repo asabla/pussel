@@ -1,0 +1,19 @@
+query NewCitizens {
+  discover(topic: "migration", search: "medborgarskap ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      newCitizens(year: 2025) {
+        total { value unit source { publisher licence } }
+        women { value unit }
+        men { value unit }
+      }
+    }
+    quarter: findSeries(selection: {
+      migration: { newCitizensByOrigin: { edition: "2025", previousCitizenship: "All", sex: "All", period: "Q4" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

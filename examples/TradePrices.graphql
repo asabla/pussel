@@ -1,0 +1,13 @@
+query TradePrices {
+  discover(topic: "economy", search: "importprisindex") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      tradePrices(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+  }
+}

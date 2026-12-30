@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much energy did grid operators activate in SE3? | [Check balancing energy](#check-balancing-energy-in-a-bidding-zone) |
+| How much of university research spending went to investment? | [Break down research spending](#break-down-university-research-spending) |
 | How precise is the national median salary? | [Check a pay estimate](#check-a-pay-estimate) |
 | How much did households spend in 2021? | [Read a household budget](#read-a-household-budget) |
 | How much busier were hotels in July than in January? | [Compare hotel seasons](#compare-hotel-seasons) |
@@ -126,6 +128,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Check balancing energy in a bidding zone
+
+Run [ReserveEnergy](../../examples/ReserveEnergy.graphql). In 2024 the automatic frequency restoration reserve in bidding zone SE3 recorded **324.46 MWh upward** and **−4,022.57 MWh downward**. Add the signed values to get a net activation of **−3,698.11 MWh**. To measure how much energy moved in either direction, add their absolute values instead.
+
+The `downHours` selection returns 3,048 reported hours for downward activation. A reported zero counts as an hour. Gaps in the archive do not. To check a different bidding zone, copy that selection and change `zone` and `statistic` together with the direction you want. Use `Energy` for the volume and `Reported hours` for its coverage. The annual view always refers to SE3.
+
+## Break down university research spending
+
+Run [UniversitySpending](../../examples/UniversitySpending.graphql). In 2025, operating costs of 49,669 million SEK and investment of 1,485 million SEK sum to the published total of 51,154 million SEK. Divide investment by the total to obtain **2.9%**. To compare with 2023 use the same fields and change the year. These amounts use current prices.
+
+For a staffing comparison, run [UniversityResearchTime](../../examples/UniversityResearchTime.graphql). The 2025 estimate was 22,145 full-time equivalents with a margin of 451. One person can divide their working time between teaching and research. To compare disciplines, keep the same field of research in `universityCostsByField` and `universityTimeByField`.
 
 ## Check a pay estimate
 

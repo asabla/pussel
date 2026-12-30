@@ -11,6 +11,27 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Energy, research, trade and households
+
+Annual views below take `year` under `sweden`. Use the measure’s `classifications` to change the population, period or statistic in a selection.
+
+| Example | Annual view or measure | Scope |
+| --- | --- | --- |
+| [Reserve energy](../../examples/ReserveEnergy.graphql) | `energy.reserveEnergy` | SE3 automatic restoration. Use `activatedReserves` for all four zones, reserve types, directions and reported hours. |
+| [Electricity balance](../../examples/ElectricityBalance.graphql) | `energy.historicalEnergyBalance` | Selected flows by carrier and quarter in TJ, 1984–2009. |
+| [Dental allowance](../../examples/DentalAllowance.graphql) | `health.dentalAllowance` | Two years ending in June. `dentalAllowanceUse` supports income group, age and sex. |
+| [Child allowance](../../examples/ChildAllowanceChange.graphql) | `familySupport.childAllowanceChange` | December births. `allowancePayeeByBirthMonth` covers the other birth months. |
+| [Trade prices](../../examples/TradePrices.graphql) | `economy.tradePrices` | December change from a year earlier. `monthlyMarketPrices` also provides indices and monthly changes. |
+| [Trade volume](../../examples/TradeVolume.graphql) | `commerce.tradeVolume` | Fourth-quarter index with 2015 equal to 100. Use `monthlyTradeVolume` or `quarterlyTradeVolume` for other periods. |
+| [Online turnover](../../examples/OnlineTurnoverShare.graphql) | `digital.onlineTurnoverShare` | Sales through the web or electronic data interchange, with a margin in percentage points. |
+| [National interests](../../examples/DesignatedInterests.graphql) | `landUse.designatedInterests` | Hectares of land in 2014. `interestAreas` also includes water in the combined surface. |
+| [Research spending](../../examples/UniversitySpending.graphql) | `researchAndDevelopment.universitySpending` | National spending in million SEK. Filter by institution and field in `universityCostsByField`. |
+| [Commissioned research](../../examples/ResearchPurpose.graphql) | `researchAndDevelopment.agencyResearchPurpose` | Internal and external spending by government agency and purpose, 2005–2017. |
+| [Research work](../../examples/UniversityResearchTime.graphql) | `researchAndDevelopment.universityResearchTime` | Full-time equivalents and margin. Use `academicWorkAllocation` for tasks and working time shares. |
+| [Households](../../examples/HouseholdBreakdown.graphql) | `housing.householdBreakdown` | National register totals. Use `householdsByYoungest` for the age of the youngest child. |
+| [Apartment survey](../../examples/ApartmentMeasurements.graphql) | `housing.apartmentMeasurements` | Sample size and living area per dwelling in the construction price survey. |
+| [New citizens](../../examples/NewCitizens.graphql) | `migration.newCitizens` | Published 2025 total and counts by sex. `newCitizensByOrigin` selects prior citizenship and part of the year. |
+
 ## Pay, household budgets, tax and health
 
 The paths below start at `sweden`. Annual views take `year`. For exact selections, use the labels returned by the measure’s `classifications` field.
@@ -498,7 +519,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 9,003 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 9,078 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

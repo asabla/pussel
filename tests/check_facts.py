@@ -20,6 +20,18 @@ def run(query):
 
 
 cases = {
+    "energy.reserveEnergy": "up down",
+    "health.dentalAllowance": "recipients share",
+    "familySupport.childAllowanceChange": "shared changed share",
+    "economy.tradePrices": "imports exports",
+    "commerce.tradeVolume": "imports exports",
+    "digital.onlineTurnoverShare": "share margin",
+    "landUse.designatedInterests": "chapterThree chapterFour",
+    "researchAndDevelopment.universitySpending": "total operations investment",
+    "researchAndDevelopment.universityResearchTime": "work margin",
+    "housing.householdBreakdown": "total couples single",
+    "housing.apartmentMeasurements": "dwellings livingArea",
+    "migration.newCitizens": "total women men",
     "medicineSupply.safetyLetters": "letters products links",
     "health.campylobacterOrigins": "total domestic imported",
     "householdEconomy.householdBudget": "spending income",

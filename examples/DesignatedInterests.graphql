@@ -1,0 +1,18 @@
+query DesignatedInterests {
+  discover(topic: "landUse", search: "riksintressen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      designatedInterests(year: 2014) {
+        chapterThree { value unit source { publisher licence } }
+        chapterFour { value unit }
+      }
+    }
+    surface: findSeries(selection: {
+      landUse: { interestAreas: { chapter: "Chapter 3", interest: "All", surface: "Land and water" } }
+    }) {
+      edges { node { fact(year: 2014) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+query ResearchPurpose {
+  discover(topic: "researchAndDevelopment", search: "myndighet ändamål") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education: findSeries(selection: {
+      researchAndDevelopment: {
+        agencyResearchPurpose: { agency: "All", purpose: "Education", activity: "External" }
+      }
+    }) {
+      edges { node { fact(year: 2017) { value unit source { publisher } } } }
+    }
+    culture: findSeries(selection: {
+      researchAndDevelopment: {
+        agencyResearchPurpose: { agency: "All", purpose: "Culture and recreation", activity: "External" }
+      }
+    }) {
+      edges { node { fact(year: 2017) { value unit } } }
+    }
+  }
+}

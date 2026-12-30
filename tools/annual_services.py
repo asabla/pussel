@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from collections import defaultdict
 from decimal import Decimal
 from urllib.parse import quote
@@ -21,6 +22,7 @@ import annual_programmes
 import annual_public
 import annual_regions
 import annual_weather
+import balancing
 import groundwater
 import infection_reports
 import lake_fish
@@ -53,10 +55,21 @@ def kolada(raw, spec):
             )
 
 
+def insurance_year(dims, period):
+    if period == "tidsperiod":
+        # A dental benefit period spans two years and overlaps its neighbours.
+        window = re.fullmatch(r"juli ([0-9]{4}) - juni ([0-9]{4})", dims[period])
+        if not window or int(window[2]) != int(window[1]) + 2:
+            raise ValueError("Unexpected dental benefit period")
+        return int(window[2])
+    return int(dims[period])
+
+
 def insurance(raw, spec):
+    period = spec.get("yearField", "ar")
     for row in json.loads(raw):
         dims = row["dimensions"]
-        if set(dims) != {"ar", "row_nr", *spec["fixed"], *spec["axes"]}:
+        if set(dims) != {period, "row_nr", *spec["fixed"], *spec["axes"]}:
             raise ValueError("Unexpected insurance dimensions")
         if any(dims[k] != v for k, v in spec["fixed"].items()):
             continue
@@ -70,7 +83,7 @@ def insurance(raw, spec):
             yield (
                 (*axes, ("Measure", field, name)),
                 unit,
-                int(dims["ar"]),
+                insurance_year(dims, period),
                 (None if hidden else obs["value"]),
                 "Suppressed" if hidden else None,
             )
@@ -184,6 +197,8 @@ def project(key, plan, raw, source, cache=None):
         cells = lake_fish.assessments(raw, spec)
     elif provider == "HaV" and "heading" in spec:
         cells = groundwater.observations(annual_public.sheet(raw, 1), spec)
+    elif provider == "Svk" and "products" in spec:
+        cells = balancing.activations(raw, spec)
     elif provider == "MPA":
         cells = annual_medicines.supply_notices(cache, key, raw)
     elif provider == "Formas":

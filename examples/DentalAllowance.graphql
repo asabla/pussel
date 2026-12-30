@@ -1,0 +1,13 @@
+query DentalAllowance {
+  discover(topic: "health", search: "allmänt tandvårdsbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      dentalAllowance(year: 2025) {
+        recipients { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+  }
+}

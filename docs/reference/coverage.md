@@ -4,14 +4,14 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 1,939 | 1,328,888 | 9,272,219 |
+| SCB PxWeb v2 | 2,010 | 1,380,417 | 9,619,578 |
 | Kolada, national indicators | 4,551 | 8,391 | 102,385 |
 | Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 58 | 9,105 | 135,644 |
+| Försäkringskassan, social insurance | 60 | 9,885 | 146,938 |
 | Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 4 | 86 | 1,055 |
@@ -26,7 +26,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
 | Digg, purchasing survey | 1 | 4 | 12 |
-| Svenska kraftnät, electricity prices | 1 | 24 | 144 |
+| Svenska kraftnät, prices and balancing energy | 3 | 72 | 350 |
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
 | Statens veterinärmedicinska anstalt, wildlife and human case reports | 7 | 46 | 229 |
@@ -95,9 +95,26 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes 2026 
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **9,154** | **2,053,295** | **14,084,432** |
+| **Total** | **9,229** | **2,105,652** | **14,443,291** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,154 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,003 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 9,229 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 9,078 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Balancing energy, research, trade and household statistics
+
+| Feed | Inputs | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Statens energimyndighet | 71 | 51,529 | 347,359 | 1984–2025 | CC0 1.0 |
+| Försäkringskassan, dental and child allowances | 2 | 780 | 11,294 | 2010–2025 | CC BY 4.0 |
+| Svenska kraftnät, balancing reserves | 2 | 48 | 206 | 2020–2024 | CC BY 4.0 |
+| **Total** | **75** | **52,357** | **358,859** | | |
+
+**Balancing energy.** Pussel sums hourly deliveries in the Svenska kraftnät archives for [automatic frequency restoration](https://data.svk.se/en_GB/datastore/dump/f40313df-c68c-420a-a655-1ea8ffda2859) from 2021 and [frequency containment](https://data.svk.se/en_GB/datastore/dump/c0a75ee4-2cf3-43f2-9168-2c8627aef0ef) from 2020. A delivery belongs to its Swedish calendar year. UTC distinguishes the repeated hour at the end of summer time. Both archives stop on 4 March 2025, so the annual series end in 2024. The energy balance from Statens energimyndighet covers separate historical supply and consumption flows in terajoules.
+
+**Benefits.** The [general dental allowance](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/tand-allmant/TVSatbinkomst.json) uses overlapping July–June periods of 24 months. The [child allowance](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/bab-dela/BABJamstallhetTab1.json) groups children by birth month and records changes by joint application before three months of age. Both statistics retain Försäkringskassan’s suppression flags.
+
+**Research and productivity.** [Statistics Sweden](https://www.statistikdatabasen.scb.se/) publishes separate series for research performed within an organisation and research commissioned elsewhere. Historical agency and university editions can overlap. Production factor weights are fractions on the published scale. The weights for gross output and the weights for value added each sum to approximately one.
+
+**Comparisons.** In the 2025 citizenship statistics, disclosure protection can cause subtotals to differ from the published total. The population by citizenship and people acquiring citizenship measure different things. Areas of national interest can overlap between chapters of the Environmental Code. In the e-commerce survey, zero represents a positive value below 0.5. Real estate figures for large firms rely on imputation.
 
 ## Earnings, household budgets, government accounts and health
 

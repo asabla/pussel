@@ -1,0 +1,14 @@
+query HouseholdBreakdown {
+  discover(topic: "housing", search: "hushållstyp ensamstående") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      householdBreakdown(year: 2025) {
+        total { value unit source { publisher licence } }
+        couples { value unit }
+        single { value unit }
+      }
+    }
+  }
+}

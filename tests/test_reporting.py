@@ -10,6 +10,8 @@ from zipfile import ZipFile
 import annual
 import annual_medicines
 import annual_regions
+import annual_services
+import balancing
 import climate_factors
 import infection_reports
 import registers
@@ -53,6 +55,71 @@ def half_year_rows(periods, values):
         "status": {"2": ".."},
     }
     return {s["id"]: s for s in annual.jsonstat("aid", plan, json.dumps(table), {})}
+
+
+class ReserveDeliveries(unittest.TestCase):
+    def readings(self, *rows):
+        header = (
+            "id,local,utc,zone,reserve,direction,price,price_unit,volume,volume_unit"
+        )
+        spec = dict(
+            encoding="utf-8",
+            delimiter=",",
+            header=header.split(","),
+            products={"FCRN": "Normal operation"},
+        )
+        raw = "\n".join([header, *rows]).encode()
+        return list(balancing.activations(raw, spec))
+
+    def test_autumn_clock_change_keeps_both_hours_and_a_reported_zero(self):
+        energy, hours = self.readings(
+            "1,2024-10-27T02:00:00,2024-10-27T00:00:00,SE3,FCRN,down,,,0,MWh",
+            "2,2024-10-27T02:00:00,2024-10-27T01:00:00,SE3,FCRN,down,,,-2.5,MWh",
+        )
+        self.assertEqual(energy[1:4], ("MWh", 2024, -2.5))
+        self.assertEqual(hours[1:4], ("hours", 2024, 2))
+
+    def test_swedish_delivery_year_excludes_the_incomplete_archive_tail(self):
+        energy, hours = self.readings(
+            "1,2024-01-01T00:00:00,2023-12-31T23:00:00,SE1,FCRN,up,,,4,MWh",
+            "2,2025-01-01T00:00:00,2024-12-31T23:00:00,SE1,FCRN,up,,,9,MWh",
+        )
+        self.assertEqual(energy[2:4], (2024, 4))
+        self.assertEqual(hours[3], 1)
+
+    def test_duplicate_delivery_and_mismatched_sign_or_unit_are_rejected(self):
+        row = "1,2024-01-01T00:00:00,2023-12-31T23:00:00,SE1,FCRN,up,,,4,MWh"
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            self.readings(row, row)
+        for invalid in [row.replace("up", "down"), row.replace("MWh", "MW")]:
+            with self.assertRaisesRegex(ValueError, "volume"):
+                self.readings(invalid)
+
+
+class BenefitPeriods(unittest.TestCase):
+    def test_general_dental_allowance_covers_two_years_ending_in_june(self):
+        def year(label):
+            return annual_services.insurance_year({"tidsperiod": label}, "tidsperiod")
+
+        self.assertEqual(year("juli 2023 - juni 2025"), 2025)
+        for label in ["juli 2024 - juni 2025", "juni 2023 - maj 2025"]:
+            with self.assertRaisesRegex(ValueError, "period"):
+                year(label)
+
+    def test_birth_month_and_suppression_survive_child_allowance_projection(self):
+        row = dict(
+            dimensions=dict(row_nr="1", fod_ar="2023", fod_manad="12"),
+            observations=dict(andel=dict(rojd=True, value=42)),
+        )
+        layout = dict(
+            yearField="fod_ar",
+            fixed={},
+            axes={"fod_manad": {"12": "December"}},
+            measures={"andel": ["Share", "percent"]},
+        )
+        (point,) = annual_services.insurance(json.dumps([row]), layout)
+        self.assertEqual(point[0][0], ("fod_manad", "12", "December"))
+        self.assertEqual(point[2:], (2023, None, "Suppressed"))
 
 
 class CalendarHalves(unittest.TestCase):

@@ -1,0 +1,13 @@
+query TradeVolume {
+  discover(topic: "commerce", search: "varuimport volymindex") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      tradeVolume(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+  }
+}

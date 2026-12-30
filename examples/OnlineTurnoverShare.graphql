@@ -1,0 +1,13 @@
+query OnlineTurnoverShare {
+  discover(topic: "digital", search: "e-handel marknad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    digital {
+      onlineTurnoverShare(year: 2025) {
+        share { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

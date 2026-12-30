@@ -161,7 +161,9 @@ def insurance_cells(layout, raw):
             if obs["rojd"] is False:
                 yield (
                     tuple(dims[k] for k in layout["axes"]) + (metric,),
-                    int(dims["ar"]),
+                    int(
+                        dims.get("ar") or dims.get("fod_ar") or dims["tidsperiod"][-4:]
+                    ),
                     obs["value"],
                 )
 
@@ -375,6 +377,22 @@ def purchasing_cells(layout, raw, source, cache, key):
             strict=True,
         ):
             yield (name,), int(year), sum(col)
+
+
+def activation_cells(layout, raw):
+    deliveries = defaultdict(list)
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        year = int(row["start_time_sweden"][:4])
+        if year <= 2024:
+            axes = (
+                row["bidding_zone"],
+                layout["products"][row["reserve_product"]],
+                row["reserve_direction"].capitalize(),
+            )
+            deliveries[year, axes].append(Decimal(row["volume"]))
+    for (year, axes), values in deliveries.items():
+        yield (*axes, "Energy"), year, float(sum(values))
+        yield (*axes, "Reported hours"), year, len(values)
 
 
 def electricity_prices_cells(layout, raw):
@@ -1083,7 +1101,8 @@ def service_cells(plan, raw, source, cache, overrides):
     elif plan["provider"] == "Vinnova":
         yield from innovation_cells(raw)
     elif plan["provider"] == "Svk":
-        yield from electricity_prices_cells(layout, raw)
+        reader = activation_cells if "products" in layout else electricity_prices_cells
+        yield from reader(layout, raw)
     elif "files" in layout:
         reports = {
             "Varberg": ledger_cells,
@@ -1719,7 +1738,6 @@ def check_table(source, raw, series, plan, migration):
             "Studiehalvår",
             "Studieår",
             "Läsår",
-            "Period",
             "Skuldberäkningsdatum",
             "År och kvartal",
             "År och månad",
@@ -1729,6 +1747,8 @@ def check_table(source, raw, series, plan, migration):
             "Inbetalningsår",
             "Barnets födelseår",
         )
+        # In citizenship tables Period selects a part of the year given by Tid.
+        or (k == "Period" and source["provider"] == "FOHM")
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]

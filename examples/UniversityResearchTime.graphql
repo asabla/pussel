@@ -1,0 +1,13 @@
+query UniversityResearchTime {
+  discover(topic: "researchAndDevelopment", search: "helårspersoner forskningsämnesområde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      universityResearchTime(year: 2025) {
+        work { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

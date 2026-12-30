@@ -717,6 +717,18 @@ public sealed partial class Discovery
         BindNationalPayroll();
         BindPublicBasePay();
         BindPrivatePay();
+        BindReserveEnergy();
+        BindDentalAllowance();
+        BindChildAllowanceChange();
+        BindTradePrices();
+        BindTradeVolume();
+        BindOnlineTurnoverShare();
+        BindDesignatedInterests();
+        BindUniversitySpending();
+        BindUniversityResearchTime();
+        BindHouseholdBreakdown();
+        BindApartmentMeasurements();
+        BindNewCitizens();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -5037,6 +5049,82 @@ public sealed partial class Discovery
     {
         Map("PrivatePayFacts.monthlySalary", "work.privateMedianMonthlySalary", "SEK per month");
         Map("PrivatePayFacts.hourlyPay", "work.privateMedianHourlyPay", "SEK per hour");
+    }
+
+    private void BindReserveEnergy()
+    {
+        Map("ReserveEnergyFacts.up", "energy.restorationUpInCentralSweden", "MWh");
+        Map("ReserveEnergyFacts.down", "energy.restorationDownInCentralSweden", "MWh");
+    }
+
+    private void BindDentalAllowance()
+    {
+        Map("DentalAllowanceFacts.recipients", "health.generalDentalAllowanceRecipients", "persons");
+        Map("DentalAllowanceFacts.share", "health.generalDentalAllowanceShare", "%");
+    }
+
+    private void BindChildAllowanceChange()
+    {
+        Map("ChildAllowanceChangeFacts.shared", "familySupport.decemberSharedAllowance", "children");
+        Map("ChildAllowanceChangeFacts.changed", "familySupport.decemberAllowanceChanges", "children");
+        Map("ChildAllowanceChangeFacts.share", "familySupport.decemberAllowanceChangeShare", "%");
+    }
+
+    private void BindTradePrices()
+    {
+        Map("TradePricesFacts.imports", "economy.decemberImportPriceChange", "%");
+        Map("TradePricesFacts.exports", "economy.decemberExportPriceChange", "%");
+    }
+
+    private void BindTradeVolume()
+    {
+        Map("TradeVolumeFacts.imports", "commerce.fourthQuarterImportVolume", "index");
+        Map("TradeVolumeFacts.exports", "commerce.fourthQuarterExportVolume", "index");
+    }
+
+    private void BindOnlineTurnoverShare()
+    {
+        Map("OnlineTurnoverShareFacts.share", "digital.electronicTurnoverShare", "%");
+        Map("OnlineTurnoverShareFacts.margin", "digital.electronicTurnoverMargin", "percentage points");
+    }
+
+    private void BindDesignatedInterests()
+    {
+        Map("DesignatedInterestsFacts.chapterThree", "landUse.chapterThreeInterestLand", "hectares");
+        Map("DesignatedInterestsFacts.chapterFour", "landUse.chapterFourInterestLand", "hectares");
+    }
+
+    private void BindUniversitySpending()
+    {
+        Map("UniversitySpendingFacts.total", "researchAndDevelopment.universityResearchTotal", "million SEK");
+        Map("UniversitySpendingFacts.operations", "researchAndDevelopment.universityResearchOperations", "million SEK");
+        Map("UniversitySpendingFacts.investment", "researchAndDevelopment.universityResearchInvestment", "million SEK");
+    }
+
+    private void BindUniversityResearchTime()
+    {
+        Map("UniversityResearchTimeFacts.work", "researchAndDevelopment.academicResearchEquivalents", "full-time equivalents");
+        Map("UniversityResearchTimeFacts.margin", "researchAndDevelopment.academicResearchMargin", "full-time equivalents");
+    }
+
+    private void BindHouseholdBreakdown()
+    {
+        Map("HouseholdBreakdownFacts.total", "housing.householdRegisterTotal", "households");
+        Map("HouseholdBreakdownFacts.couples", "housing.coupleHouseholdsWithChildren", "households");
+        Map("HouseholdBreakdownFacts.single", "housing.singleHouseholdsWithChildren", "households");
+    }
+
+    private void BindApartmentMeasurements()
+    {
+        Map("ApartmentMeasurementsFacts.dwellings", "housing.surveyedNewApartments", "dwellings");
+        Map("ApartmentMeasurementsFacts.livingArea", "housing.surveyedApartmentLivingArea", "m² per dwelling");
+    }
+
+    private void BindNewCitizens()
+    {
+        Map("NewCitizensFacts.total", "migration.citizenshipAcquisitionsTotal", "persons");
+        Map("NewCitizensFacts.women", "migration.citizenshipAcquisitionsWomen", "persons");
+        Map("NewCitizensFacts.men", "migration.citizenshipAcquisitionsMen", "persons");
     }
 
     private void BindEcosystems()

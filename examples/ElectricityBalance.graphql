@@ -1,0 +1,17 @@
+query ElectricityBalance {
+  discover(topic: "energy", search: "energibalans bränsle") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    imports: findSeries(selection: {
+      energy: { historicalEnergyBalance: { carrier: "Electricity", flow: "Imports", quarter: "Q4" } }
+    }) {
+      edges { node { fact(year: 2009) { value unit } } }
+    }
+    exports: findSeries(selection: {
+      energy: { historicalEnergyBalance: { carrier: "Electricity", flow: "Exports", quarter: "Q4" } }
+    }) {
+      edges { node { fact(year: 2009) { value unit } } }
+    }
+  }
+}

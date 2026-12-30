@@ -739,6 +739,16 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Automatic restoration in bidding zone SE3. Downward activation is negative. Hourly series end in 2024."""
+  reserveEnergy(year: Int!): ReserveEnergyFacts
+  """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
+  restorationDownInCentralSweden: StatisticalSeries!
+  """Energy activated upwards for automatic frequency restoration in bidding zone SE3."""
+  restorationUpInCentralSweden: StatisticalSeries!
+  """Selected quarterly flows in terajoules, 1984–2009. Imports, exports, losses and final consumption retain the signs in the balance."""
+  historicalEnergyBalance: Measure!
+  """Hourly activations summed in MWh by bidding zone, reserve and direction through 2024. Reported hours include explicit zeros. Missing hours remain unknown."""
+  activatedReserves: Measure!
   """December deliveries of blended motor fuels to the Swedish market, in cubic metres."""
   decemberFuelDeliveries(year: Int!): DecemberFuelDeliveriesFacts
   """December deliveries of low-blend diesel in cubic metres."""
@@ -1437,6 +1447,22 @@ type SwedishEnvironment {
 }
 
 type SwedishEconomy {
+  """Percentage changes in goods prices from the previous December."""
+  tradePrices(year: Int!): TradePricesFacts
+  """Change in prices of goods exported since the previous December."""
+  decemberExportPriceChange: StatisticalSeries!
+  """Change in prices of goods imported since the previous December."""
+  decemberImportPriceChange: StatisticalSeries!
+  """Index levels (2020 = 100) for five markets with monthly and annual changes in percent. Compare the same market and basis."""
+  monthlyMarketPrices: Measure!
+  """Seasonally adjusted business productivity, index with 2013 equal to 100 and change from the previous quarter. Ends in Q2 2014."""
+  earlierProductivity: Measure!
+  """Contributions of inputs and multifactor productivity to growth in output or value added by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  growthContributions: Measure!
+  """Fractional weights of intermediate inputs, capital and labour by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  productionWeights: Measure!
+  """Annual growth of production, labour and capital inputs by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  growthByInput: Measure!
   """Year-to-year price indices and basket weights through 2023. Broader categories include their subgroups."""
   annualBasketComponents: Measure!
   """Market producers and producers for own final use at current prices in million SEK."""
@@ -1989,6 +2015,14 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """General dental allowance use in the 24 months ending in June of the selected year."""
+  dentalAllowance(year: Int!): DentalAllowanceFacts
+  """Population share using the allowance over the two years ending in June."""
+  generalDentalAllowanceShare: StatisticalSeries!
+  """People using the allowance over the two years ending in June."""
+  generalDentalAllowanceRecipients: StatisticalSeries!
+  """Recipients and percentage of the population by sex, income group and age. Each year ends a 24-month period in June. Adjacent windows overlap."""
+  dentalAllowanceUse: Measure!
   """Reported human cases of campylobacteriosis by origin across Sweden."""
   campylobacterOrigins(year: Int!): CampylobacterCaseFacts
   """Reported human infections acquired abroad."""
@@ -5049,6 +5083,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
+  restorationDownInCentralSweden: Reading!
+  """Energy activated upwards for automatic frequency restoration in bidding zone SE3."""
+  restorationUpInCentralSweden: Reading!
   """December deliveries of low-blend diesel in cubic metres."""
   decemberDieselDeliveries: Reading!
   """December deliveries of low-blend petrol in cubic metres."""
@@ -5346,6 +5384,10 @@ type SwedishEnvironmentYear {
 }
 
 type SwedishEconomyYear {
+  """Change in prices of goods exported since the previous December."""
+  decemberExportPriceChange: Reading!
+  """Change in prices of goods imported since the previous December."""
+  decemberImportPriceChange: Reading!
   """Value added at basic prices for market and own-use producers in million SEK."""
   marketValueAdded: Reading!
   """Intermediate consumption for market and own-use producers in million SEK."""
@@ -5542,6 +5584,10 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Population share using the allowance over the two years ending in June."""
+  generalDentalAllowanceShare: Reading!
+  """People using the allowance over the two years ending in June."""
+  generalDentalAllowanceRecipients: Reading!
   """Reported human infections acquired abroad."""
   importedCampylobacterCases: Reading!
   """Reported human infections acquired in Sweden."""
@@ -6705,6 +6751,62 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Energy activated upwards for automatic frequency restoration in bidding zone SE3."""
+  RESTORATION_UP_IN_CENTRAL_SWEDEN
+  """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
+  RESTORATION_DOWN_IN_CENTRAL_SWEDEN
+  """People using the allowance over the two years ending in June."""
+  GENERAL_DENTAL_ALLOWANCE_RECIPIENTS
+  """Population share using the allowance over the two years ending in June."""
+  GENERAL_DENTAL_ALLOWANCE_SHARE
+  """Children born in December whose parents have shared the allowance."""
+  DECEMBER_SHARED_ALLOWANCE
+  """Children born in December whose parents applied jointly for a single recipient before three months of age."""
+  DECEMBER_ALLOWANCE_CHANGES
+  """Percentage switching to one recipient among December births with shared allowance."""
+  DECEMBER_ALLOWANCE_CHANGE_SHARE
+  """Change in prices of goods imported since the previous December."""
+  DECEMBER_IMPORT_PRICE_CHANGE
+  """Change in prices of goods exported since the previous December."""
+  DECEMBER_EXPORT_PRICE_CHANGE
+  """Volume index of goods imports in the fourth quarter, with 2015 equal to 100."""
+  FOURTH_QUARTER_IMPORT_VOLUME
+  """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
+  FOURTH_QUARTER_EXPORT_VOLUME
+  """Percentage of turnover from web sales and electronic data interchange."""
+  ELECTRONIC_TURNOVER_SHARE
+  """Published margin for the e-commerce share in percentage points."""
+  ELECTRONIC_TURNOVER_MARGIN
+  """Land area of national interest under Chapter 3 of the Environmental Code."""
+  CHAPTER_THREE_INTEREST_LAND
+  """Land area of national interest under Chapter 4 of the Environmental Code."""
+  CHAPTER_FOUR_INTEREST_LAND
+  """Research and development expenditure across all higher education institutions."""
+  UNIVERSITY_RESEARCH_TOTAL
+  """Research and development operating costs across all higher education institutions."""
+  UNIVERSITY_RESEARCH_OPERATIONS
+  """Research and development investment across all higher education institutions."""
+  UNIVERSITY_RESEARCH_INVESTMENT
+  """Full-time equivalents in internal research across all fields and roles."""
+  ACADEMIC_RESEARCH_EQUIVALENTS
+  """Published margin in full-time equivalents for internal research work."""
+  ACADEMIC_RESEARCH_MARGIN
+  """All registered households in Sweden."""
+  HOUSEHOLD_REGISTER_TOTAL
+  """Couple households with children living at home."""
+  COUPLE_HOUSEHOLDS_WITH_CHILDREN
+  """Single adult households with children living at home."""
+  SINGLE_HOUSEHOLDS_WITH_CHILDREN
+  """Number of apartments in the survey of new construction prices."""
+  SURVEYED_NEW_APARTMENTS
+  """Mean living area per apartment in the survey of new construction prices."""
+  SURVEYED_APARTMENT_LIVING_AREA
+  """People obtaining Swedish citizenship across all ages, published total."""
+  CITIZENSHIP_ACQUISITIONS_TOTAL
+  """People obtaining Swedish citizenship across all ages, women."""
+  CITIZENSHIP_ACQUISITIONS_WOMEN
+  """People obtaining Swedish citizenship across all ages, men."""
+  CITIZENSHIP_ACQUISITIONS_MEN
   """Distinct safety letters in the list at retrieval."""
   LISTED_SAFETY_LETTERS
   """Distinct medicinal products covered by at least one listed letter."""
@@ -11201,6 +11303,10 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Selected quarterly flows in terajoules, 1984–2009. Imports, exports, losses and final consumption retain the signs in the balance."""
+  historicalEnergyBalance: HistoricalEnergyBalanceChoices
+  """Hourly activations summed in MWh by bidding zone, reserve and direction through 2024. Reported hours include explicit zeros. Missing hours remain unknown."""
+  activatedReserves: ActivatedReservesChoices
   """Preliminary flows for 2018–2022. Stocks, production and trade are in tonnes. Deliveries and international bunkering are in cubic metres."""
   historicalFuelFlows: HistoricalFuelFlowsChoices
   """Monthly deliveries in cubic metres and blending shares in percent, 2018–2022. The publisher marks these figures as preliminary."""
@@ -12955,6 +13061,16 @@ input RealOutputPerPersonFilter {
 }
 
 input SwedishEconomySelection {
+  """Index levels (2020 = 100) for five markets with monthly and annual changes in percent. Compare the same market and basis."""
+  monthlyMarketPrices: MonthlyMarketPricesChoices
+  """Seasonally adjusted business productivity, index with 2013 equal to 100 and change from the previous quarter. Ends in Q2 2014."""
+  earlierProductivity: EarlierProductivityChoices
+  """Contributions of inputs and multifactor productivity to growth in output or value added by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  growthContributions: GrowthContributionsChoices
+  """Fractional weights of intermediate inputs, capital and labour by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  productionWeights: ProductionWeightsChoices
+  """Annual growth of production, labour and capital inputs by industry under the 2010 national accounts standard, 1993–2020. Components and totals overlap."""
+  growthByInput: GrowthByInputChoices
   """Year-to-year price indices and basket weights through 2023. Broader categories include their subgroups."""
   annualBasketComponents: AnnualBasketComponentsChoices
   """Planned business investment by asset and industry in million SEK. These are survey plans and may differ from actual spending."""
@@ -14696,6 +14812,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Recipients and percentage of the population by sex, income group and age. Each year ends a 24-month period in June. Adjacent windows overlap."""
+  dentalAllowanceUse: DentalAllowanceUseChoices
   """National human cases by year and reported domestic or imported origin. Both groups are included in the total."""
   campylobacterReports: CampylobacterReportsChoices
   """Respiratory and broader antibiotic prescription rates per 1,000 residents by age and month. The medicine groups overlap."""
@@ -17890,6 +18008,42 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """New apartments in ordinary residential buildings in the construction price survey, 1995–2025 edition."""
+  apartmentMeasurements(year: Int!): ApartmentMeasurementsFacts
+  """Registered households across Sweden. The total includes households outside the two groups shown."""
+  householdBreakdown(year: Int!): HouseholdBreakdownFacts
+  """Mean living area per apartment in the survey of new construction prices."""
+  surveyedApartmentLivingArea: StatisticalSeries!
+  """Number of apartments in the survey of new construction prices."""
+  surveyedNewApartments: StatisticalSeries!
+  """Single adult households with children living at home."""
+  singleHouseholdsWithChildren: StatisticalSeries!
+  """Couple households with children living at home."""
+  coupleHouseholdsWithChildren: StatisticalSeries!
+  """All registered households in Sweden."""
+  householdRegisterTotal: StatisticalSeries!
+  """Project counts, apartments and mean areas by site development type in 1995–2006."""
+  apartmentSiteArea: Measure!
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentAreaByTenure: Measure!
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentAreaByDeveloper: Measure!
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentProjectArea: Measure!
+  """New construction sample by room count. Annual and monthly fees, initial contributions and floor area use separate units."""
+  newHomeFees: Measure!
+  """Rent per dwelling or square metre, units and floor area with margins, 2003–2014. Choose construction or valuation year before comparing ranges."""
+  earlierRentByBuildingAge: Measure!
+  """Survey estimates in thousands and percent with margins, 2006–2013. Totals include individual room counts."""
+  occupiedHomeSurvey: Measure!
+  """Children aged 0–19 by household and housing type. Survey estimates in thousands and percent with margins, 2004–2013."""
+  childrenByDwelling: Measure!
+  """Annual registered households by broad family type. The total includes other households."""
+  householdTypeTotals: Measure!
+  """Households and people by detailed family type and number of children. Includes adult children living at home."""
+  householdsByChildren: Measure!
+  """Households and people by family type, number of children and age of youngest child. Includes adult children living at home. Select one publication period."""
+  householdsByYoungest: Measure!
   """Mean floor area per newly built dwelling across all layouts in square metres."""
   dwellingSize(year: Int!): NewDwellingSizeFacts
   """Average floor area of new dwellings in group-built houses."""
@@ -18347,6 +18501,16 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Mean living area per apartment in the survey of new construction prices."""
+  surveyedApartmentLivingArea: Reading!
+  """Number of apartments in the survey of new construction prices."""
+  surveyedNewApartments: Reading!
+  """Single adult households with children living at home."""
+  singleHouseholdsWithChildren: Reading!
+  """Couple households with children living at home."""
+  coupleHouseholdsWithChildren: Reading!
+  """All registered households in Sweden."""
+  householdRegisterTotal: Reading!
   """Average floor area of new dwellings in group-built houses."""
   groupBuiltHouseArea: Reading!
   """Average floor area of new dwellings in multi-dwelling buildings."""
@@ -18500,6 +18664,28 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Project counts, apartments and mean areas by site development type in 1995–2006."""
+  apartmentSiteArea: ApartmentSiteAreaChoices
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentAreaByTenure: ApartmentAreaByTenureChoices
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentAreaByDeveloper: ApartmentAreaByDeveloperChoices
+  """New apartments in ordinary residential buildings. Project and dwelling counts refer to the price survey. Area measures use square metres per dwelling. Editions overlap."""
+  apartmentProjectArea: ApartmentProjectAreaChoices
+  """New construction sample by room count. Annual and monthly fees, initial contributions and floor area use separate units."""
+  newHomeFees: NewHomeFeesChoices
+  """Rent per dwelling or square metre, units and floor area with margins, 2003–2014. Choose construction or valuation year before comparing ranges."""
+  earlierRentByBuildingAge: EarlierRentByBuildingAgeChoices
+  """Survey estimates in thousands and percent with margins, 2006–2013. Totals include individual room counts."""
+  occupiedHomeSurvey: OccupiedHomeSurveyChoices
+  """Children aged 0–19 by household and housing type. Survey estimates in thousands and percent with margins, 2004–2013."""
+  childrenByDwelling: ChildrenByDwellingChoices
+  """Annual registered households by broad family type. The total includes other households."""
+  householdTypeTotals: HouseholdTypeTotalsChoices
+  """Households and people by detailed family type and number of children. Includes adult children living at home."""
+  householdsByChildren: HouseholdsByChildrenChoices
+  """Households and people by family type, number of children and age of youngest child. Includes adult children living at home. Select one publication period."""
+  householdsByYoungest: HouseholdsByYoungestChoices
   """Counts and percentages within each building type. Choose one breakdown at a time because they cover overlapping dwellings."""
   newDwellingCharacteristics: NewDwellingCharacteristicsChoices
   """New dwellings by building and room layout with counts, percentages and average floor area in square metres."""
@@ -19225,6 +19411,14 @@ input SwedishForestrySelection {
 }
 
 type SwedishDigital {
+  """Online turnover through web sales or electronic data interchange across surveyed industries."""
+  onlineTurnoverShare(year: Int!): OnlineTurnoverShareFacts
+  """Published margin for the e-commerce share in percentage points."""
+  electronicTurnoverMargin: StatisticalSeries!
+  """Percentage of turnover from web sales and electronic data interchange."""
+  electronicTurnoverShare: StatisticalSeries!
+  """Enterprise survey by type of electronic sale and geographical market. Estimates in percent and margins in percentage points. Zero indicates a positive value below 0.5. Groups overlap."""
+  onlineSalesByMarket: Measure!
   """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
   equipmentLeasing: Measure!
   """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
@@ -19482,6 +19676,10 @@ type SwedishDigital {
 }
 
 type SwedishDigitalYear {
+  """Published margin for the e-commerce share in percentage points."""
+  electronicTurnoverMargin: Reading!
+  """Percentage of turnover from web sales and electronic data interchange."""
+  electronicTurnoverShare: Reading!
   """250 or more employees. Businesses purchasing cloud computing services by employee count, percent."""
   workplaceCloudLarge: Reading!
   """50 to 249 employees. Businesses purchasing cloud computing services by employee count, percent."""
@@ -19541,6 +19739,8 @@ type SwedishDigitalYear {
 }
 
 input SwedishDigitalSelection {
+  """Enterprise survey by type of electronic sale and geographical market. Estimates in percent and margins in percentage points. Zero indicates a positive value below 0.5. Groups overlap."""
+  onlineSalesByMarket: OnlineSalesByMarketChoices
   """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
   equipmentLeasing: EquipmentLeasingChoices
   """Expenditure and margin in millions of SEK. Reporting groups can overlap."""
@@ -20842,6 +21042,16 @@ input SwedishElectionsSelection {
 }
 
 type SwedishCommerce {
+  """Fourth-quarter goods volume indices across products, with 2015 equal to 100."""
+  tradeVolume(year: Int!): TradeVolumeFacts
+  """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
+  fourthQuarterExportVolume: StatisticalSeries!
+  """Volume index of goods imports in the fourth quarter, with 2015 equal to 100."""
+  fourthQuarterImportVolume: StatisticalSeries!
+  """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
+  quarterlyTradeVolume: Measure!
+  """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
+  monthlyTradeVolume: Measure!
   """Goods trade across covered product groups in current thousand SEK, adjusted for nonresponse."""
   historicalGoodsTrade(year: Int!): HistoricalGoodsTradeFacts
   """Exports in thousand SEK across products in the 2002 classification."""
@@ -20987,6 +21197,10 @@ type SwedishCommerce {
 }
 
 type SwedishCommerceYear {
+  """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
+  fourthQuarterExportVolume: Reading!
+  """Volume index of goods imports in the fourth quarter, with 2015 equal to 100."""
+  fourthQuarterImportVolume: Reading!
   """Exports in thousand SEK across products in the 2002 classification."""
   historicalGoodsExports: Reading!
   """Imports in thousand SEK across products in the 2002 classification."""
@@ -21044,6 +21258,10 @@ type SwedishCommerceYear {
 }
 
 input SwedishCommerceSelection {
+  """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
+  quarterlyTradeVolume: QuarterlyTradeVolumeChoices
+  """Import and export volume indices by product, with 2015 equal to 100. Product groups include totals."""
+  monthlyTradeVolume: MonthlyTradeVolumeChoices
   """Imports and exports adjusted for nonresponse in thousand SEK, using the 2002 product classification. Broad groups include narrower ones."""
   productTradeHistory: ProductTradeHistoryChoices
   """Imports, exports and trade balance in billions of SEK with percentage changes from the preceding month and the same month a year earlier."""
@@ -22350,6 +22568,16 @@ input SwedishCultureSelection {
 }
 
 type SwedishFamilySupport {
+  """Children born in December whose parents changed from shared to single receipt before three months of age."""
+  childAllowanceChange(year: Int!): ChildAllowanceChangeFacts
+  """Percentage switching to one recipient among December births with shared allowance."""
+  decemberAllowanceChangeShare: StatisticalSeries!
+  """Children born in December whose parents applied jointly for a single recipient before three months of age."""
+  decemberAllowanceChanges: StatisticalSeries!
+  """Children born in December whose parents have shared the allowance."""
+  decemberSharedAllowance: StatisticalSeries!
+  """By birth month and year, children with shared allowance and switches by joint application before three months of age. Mother and father identify the recipient after the change."""
+  allowancePayeeByBirthMonth: Measure!
   """Care allowance recipients and children covered during December. Counts refer to different populations."""
   decemberCare(year: Int!): FamilySupportDecemberCareFacts
   """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
@@ -22445,6 +22673,12 @@ type SwedishFamilySupport {
 }
 
 type SwedishFamilySupportYear {
+  """Percentage switching to one recipient among December births with shared allowance."""
+  decemberAllowanceChangeShare: Reading!
+  """Children born in December whose parents applied jointly for a single recipient before three months of age."""
+  decemberAllowanceChanges: Reading!
+  """Children born in December whose parents have shared the allowance."""
+  decemberSharedAllowance: Reading!
   """People receiving care allowance. Care allowance recipients and children covered during December. Counts refer to different populations."""
   decemberCareRecipients: Reading!
   """Children covered. Care allowance recipients and children covered during December. Counts refer to different populations."""
@@ -22482,6 +22716,8 @@ type SwedishFamilySupportYear {
 }
 
 input SwedishFamilySupportSelection {
+  """By birth month and year, children with shared allowance and switches by joint application before three months of age. Mother and father identify the recipient after the change."""
+  allowancePayeeByBirthMonth: AllowancePayeeByBirthMonthChoices
   """People receiving child benefit in December by sex."""
   decemberChildBenefit: DecemberChildBenefitChoices
   """First awards in the twelve months ending in the selected month. Adjacent reporting periods overlap."""
@@ -29704,6 +29940,18 @@ input SwedishSocialConditionsSelection {
 }
 
 type SwedishMigration {
+  """Swedish citizenship acquisitions in the 2025 edition. Disclosure protection can affect sums."""
+  newCitizens(year: Int!): NewCitizensFacts
+  """People obtaining Swedish citizenship across all ages, men."""
+  citizenshipAcquisitionsMen: StatisticalSeries!
+  """People obtaining Swedish citizenship across all ages, women."""
+  citizenshipAcquisitionsWomen: StatisticalSeries!
+  """People obtaining Swedish citizenship across all ages, published total."""
+  citizenshipAcquisitionsTotal: StatisticalSeries!
+  """Select the former country of citizenship, sex and part of the calendar year. Quarters and half years overlap the full year."""
+  newCitizensByOrigin: Measure!
+  """People obtaining Swedish citizenship by age and sex. From 2025 the publication includes new totals and disclosure protection can affect sums."""
+  newCitizensByAge: Measure!
   """Employment in the observation year for refugees and relatives received in 2015. The upper age limit rose to 65 in 2023."""
   settlementWork(year: Int!): SettlementWorkFacts
   """Employment rate at post-secondary level in the 2015 reception cohort."""
@@ -29821,6 +30069,12 @@ type SwedishMigration {
 }
 
 type SwedishMigrationYear {
+  """People obtaining Swedish citizenship across all ages, men."""
+  citizenshipAcquisitionsMen: Reading!
+  """People obtaining Swedish citizenship across all ages, women."""
+  citizenshipAcquisitionsWomen: Reading!
+  """People obtaining Swedish citizenship across all ages, published total."""
+  citizenshipAcquisitionsTotal: Reading!
   """Employment rate at post-secondary level in the 2015 reception cohort."""
   settledPostSecondaryEmployment: Reading!
   """Employment rate at upper secondary level in the 2015 reception cohort."""
@@ -29864,6 +30118,10 @@ type SwedishMigrationYear {
 }
 
 input SwedishMigrationSelection {
+  """Select the former country of citizenship, sex and part of the calendar year. Quarters and half years overlap the full year."""
+  newCitizensByOrigin: NewCitizensByOriginChoices
+  """People obtaining Swedish citizenship by age and sex. From 2025 the publication includes new totals and disclosure protection can affect sums."""
+  newCitizensByAge: NewCitizensByAgeChoices
   """Employed share of refugees and relatives by reception year and age. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
   settlementWorkByAge: SettlementWorkByAgeChoices
   """Employed share of refugees and relatives by reception year and education. The observation year is the employment year. The upper age limit rose from 64 to 65 in 2023."""
@@ -35292,6 +35550,92 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Internal research work in full-time equivalents across higher education."""
+  universityResearchTime(year: Int!): UniversityResearchTimeFacts
+  """Higher education research expenditure in million SEK across all institutions and fields."""
+  universitySpending(year: Int!): UniversitySpendingFacts
+  """Published margin in full-time equivalents for internal research work."""
+  academicResearchMargin: StatisticalSeries!
+  """Full-time equivalents in internal research across all fields and roles."""
+  academicResearchEquivalents: StatisticalSeries!
+  """Research and development investment across all higher education institutions."""
+  universityResearchInvestment: StatisticalSeries!
+  """Research and development operating costs across all higher education institutions."""
+  universityResearchOperations: StatisticalSeries!
+  """Research and development expenditure across all higher education institutions."""
+  universityResearchTotal: StatisticalSeries!
+  """Full-time equivalents, shares of total working time and margins by sex, role, field and task. Earlier and revised series overlap."""
+  academicWorkAllocation: Measure!
+  """Research work in full-time equivalents with survey margins by sex, role and education. 2013–2025."""
+  universityTimeByEducation: Measure!
+  """Research work in full-time equivalents with survey margins by sex, role and field. 2013–2025."""
+  universityTimeByField: Measure!
+  """Research work in full-time equivalents with survey margins by sex, role and education. 2005–2017."""
+  earlierUniversityEducation: Measure!
+  """Research work in full-time equivalents with survey margins by sex, role and discipline. 2005–2011."""
+  earlierUniversityDisciplines: Measure!
+  """Research work in full-time equivalents with survey margins by sex, institution and role. 2005–2011."""
+  earlierUniversityRoles: Measure!
+  """Research work in full-time equivalents with survey margins by sex, institution and discipline. 2005–2011."""
+  earlierUniversityFields: Measure!
+  """Annual full-time equivalents in internal research by agency and education, 1995–2003."""
+  earlierAgencyStaffing: Measure!
+  """Internal research by sex and education. Headcounts and full-time equivalents measure different aspects of staffing."""
+  localResearchQualifications: Measure!
+  """Internal research by sex and occupation. Headcounts and full-time equivalents measure different aspects of staffing."""
+  agencyOccupations: Measure!
+  """Internal research by sex and education. Headcounts and full-time equivalents measure different aspects of staffing."""
+  agencyQualifications: Measure!
+  """People in internal research by agency, sex and discipline. Researchers are included in staff totals."""
+  agencyResearchers: Measure!
+  """Staff with research degrees working in internal research by government agency and sex."""
+  agencyDoctorates: Measure!
+  """Internal research staff by sex in persons or full-time equivalents with separate margins."""
+  nonprofitResearchers: Measure!
+  """Research inputs as percentages of employment, turnover, labour costs or value added. Each ratio has its own denominator."""
+  earlierResearchIntensity: Measure!
+  """Internal research spending in million SEK by type of authority in 2017."""
+  localDisciplineCosts: Measure!
+  """Internal research spending in million SEK by government agency in 2017."""
+  agencyDisciplineCosts: Measure!
+  """Internal and external research spending by agency and scientific field in million SEK, 2005–2017."""
+  agencyScienceFunding: Measure!
+  """Internal and external research spending by agency and purpose in million SEK, 2005–2017."""
+  agencyResearchPurpose: Measure!
+  """Internal and external research spending by agency and funding in million SEK, 2005–2017."""
+  agencyResearchFunding: Measure!
+  """Labour, operations and investment in internal research by government agency in million SEK, 2005–2017."""
+  agencyResearchCosts: Measure!
+  """Operating costs of internal research by agency and purpose in million SEK, 1995–2003."""
+  earlierAgencyCosts: Measure!
+  """Estimated appropriations by purpose and recipient in million SEK. Foundations cover 1998–2002 and the state budget covers 1998–2004."""
+  earlierResearchAllocations: Measure!
+  """Annual funding by research foundation in million SEK, 2001–2009."""
+  foundationResearchFunds: Measure!
+  """External research by public agency and purposes in million SEK, 1995–2003."""
+  earlierCommissionPurposes: Measure!
+  """External research by public agency and recipients in million SEK, 1995–2003."""
+  earlierCommissionRecipients: Measure!
+  """External research by public agency and funding in million SEK, 1995–2003."""
+  earlierCommissionFunding: Measure!
+  """Research contracts and grants by recipient in million SEK."""
+  localResearchTransfers: Measure!
+  """Research contracts and grants by recipient in million SEK."""
+  agencyResearchTransfers: Measure!
+  """Outsourced research spending and margins in million SEK by recipient, 2011–2017."""
+  nonprofitCommissionedCosts: Measure!
+  """Expenditure on external research in million SEK by purpose, 1997–2005."""
+  nonprofitResearchObjectives: Measure!
+  """Operating expenditure on internal research in million SEK, 1997–2015."""
+  nonprofitOperatingCosts: Measure!
+  """Internal research costs and margins in million SEK by type of expense, 2011–2017."""
+  nonprofitResearchCosts: Measure!
+  """Spending on internal research by funding source with survey margins in million SEK, 2011–2017."""
+  nonprofitResearchFunding: Measure!
+  """National spending on internal research in million SEK by subject, cost and funding source. Totals include their components."""
+  universityCostsBySource: Measure!
+  """Research expenditure by institution, field and cost in million SEK. Buildings and equipment are included in investments."""
+  universityCostsByField: Measure!
   """Internal research staff by industry and sex. Compare people with full-time equivalents and their respective margins."""
   researchStaffBySize: Measure!
   """Internal research staff by industry and sex. Compare people with full-time equivalents and their respective margins."""
@@ -35509,6 +35853,16 @@ type SwedishResearchAndDevelopment {
 }
 
 type SwedishResearchAndDevelopmentYear {
+  """Published margin in full-time equivalents for internal research work."""
+  academicResearchMargin: Reading!
+  """Full-time equivalents in internal research across all fields and roles."""
+  academicResearchEquivalents: Reading!
+  """Research and development investment across all higher education institutions."""
+  universityResearchInvestment: Reading!
+  """Research and development operating costs across all higher education institutions."""
+  universityResearchOperations: Reading!
+  """Research and development expenditure across all higher education institutions."""
+  universityResearchTotal: Reading!
   """Research and development appropriations as a percentage of all appropriations."""
   researchAppropriationShare: Reading!
   """Civilian research and development appropriations in million SEK."""
@@ -35560,6 +35914,78 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Full-time equivalents, shares of total working time and margins by sex, role, field and task. Earlier and revised series overlap."""
+  academicWorkAllocation: AcademicWorkAllocationChoices
+  """Research work in full-time equivalents with survey margins by sex, role and education. 2013–2025."""
+  universityTimeByEducation: UniversityTimeByEducationChoices
+  """Research work in full-time equivalents with survey margins by sex, role and field. 2013–2025."""
+  universityTimeByField: UniversityTimeByFieldChoices
+  """Research work in full-time equivalents with survey margins by sex, role and education. 2005–2017."""
+  earlierUniversityEducation: EarlierUniversityEducationChoices
+  """Research work in full-time equivalents with survey margins by sex, role and discipline. 2005–2011."""
+  earlierUniversityDisciplines: EarlierUniversityDisciplinesChoices
+  """Research work in full-time equivalents with survey margins by sex, institution and role. 2005–2011."""
+  earlierUniversityRoles: EarlierUniversityRolesChoices
+  """Research work in full-time equivalents with survey margins by sex, institution and discipline. 2005–2011."""
+  earlierUniversityFields: EarlierUniversityFieldsChoices
+  """Annual full-time equivalents in internal research by agency and education, 1995–2003."""
+  earlierAgencyStaffing: EarlierAgencyStaffingChoices
+  """Internal research by sex and education. Headcounts and full-time equivalents measure different aspects of staffing."""
+  localResearchQualifications: LocalResearchQualificationsChoices
+  """Internal research by sex and occupation. Headcounts and full-time equivalents measure different aspects of staffing."""
+  agencyOccupations: AgencyOccupationsChoices
+  """Internal research by sex and education. Headcounts and full-time equivalents measure different aspects of staffing."""
+  agencyQualifications: AgencyQualificationsChoices
+  """People in internal research by agency, sex and discipline. Researchers are included in staff totals."""
+  agencyResearchers: AgencyResearchersChoices
+  """Staff with research degrees working in internal research by government agency and sex."""
+  agencyDoctorates: AgencyDoctoratesChoices
+  """Internal research staff by sex in persons or full-time equivalents with separate margins."""
+  nonprofitResearchers: NonprofitResearchersChoices
+  """Research inputs as percentages of employment, turnover, labour costs or value added. Each ratio has its own denominator."""
+  earlierResearchIntensity: EarlierResearchIntensityChoices
+  """Internal research spending in million SEK by type of authority in 2017."""
+  localDisciplineCosts: LocalDisciplineCostsChoices
+  """Internal research spending in million SEK by government agency in 2017."""
+  agencyDisciplineCosts: AgencyDisciplineCostsChoices
+  """Internal and external research spending by agency and scientific field in million SEK, 2005–2017."""
+  agencyScienceFunding: AgencyScienceFundingChoices
+  """Internal and external research spending by agency and purpose in million SEK, 2005–2017."""
+  agencyResearchPurpose: AgencyResearchPurposeChoices
+  """Internal and external research spending by agency and funding in million SEK, 2005–2017."""
+  agencyResearchFunding: AgencyResearchFundingChoices
+  """Labour, operations and investment in internal research by government agency in million SEK, 2005–2017."""
+  agencyResearchCosts: AgencyResearchCostsChoices
+  """Operating costs of internal research by agency and purpose in million SEK, 1995–2003."""
+  earlierAgencyCosts: EarlierAgencyCostsChoices
+  """Estimated appropriations by purpose and recipient in million SEK. Foundations cover 1998–2002 and the state budget covers 1998–2004."""
+  earlierResearchAllocations: EarlierResearchAllocationsChoices
+  """Annual funding by research foundation in million SEK, 2001–2009."""
+  foundationResearchFunds: FoundationResearchFundsChoices
+  """External research by public agency and purposes in million SEK, 1995–2003."""
+  earlierCommissionPurposes: EarlierCommissionPurposesChoices
+  """External research by public agency and recipients in million SEK, 1995–2003."""
+  earlierCommissionRecipients: EarlierCommissionRecipientsChoices
+  """External research by public agency and funding in million SEK, 1995–2003."""
+  earlierCommissionFunding: EarlierCommissionFundingChoices
+  """Research contracts and grants by recipient in million SEK."""
+  localResearchTransfers: LocalResearchTransfersChoices
+  """Research contracts and grants by recipient in million SEK."""
+  agencyResearchTransfers: AgencyResearchTransfersChoices
+  """Outsourced research spending and margins in million SEK by recipient, 2011–2017."""
+  nonprofitCommissionedCosts: NonprofitCommissionedCostsChoices
+  """Expenditure on external research in million SEK by purpose, 1997–2005."""
+  nonprofitResearchObjectives: NonprofitResearchObjectivesChoices
+  """Operating expenditure on internal research in million SEK, 1997–2015."""
+  nonprofitOperatingCosts: NonprofitOperatingCostsChoices
+  """Internal research costs and margins in million SEK by type of expense, 2011–2017."""
+  nonprofitResearchCosts: NonprofitResearchCostsChoices
+  """Spending on internal research by funding source with survey margins in million SEK, 2011–2017."""
+  nonprofitResearchFunding: NonprofitResearchFundingChoices
+  """National spending on internal research in million SEK by subject, cost and funding source. Totals include their components."""
+  universityCostsBySource: UniversityCostsBySourceChoices
+  """Research expenditure by institution, field and cost in million SEK. Buildings and equipment are included in investments."""
+  universityCostsByField: UniversityCostsByFieldChoices
   """Internal research staff by industry and sex. Compare people with full-time equivalents and their respective margins."""
   researchStaffBySize: ResearchStaffBySizeChoices
   """Internal research staff by industry and sex. Compare people with full-time equivalents and their respective margins."""
@@ -46763,6 +47189,16 @@ type TickBorneFacts {
 }
 
 type SwedishLandUse {
+  """National interests under the Environmental Code in 2014. Land areas under the two chapters can overlap."""
+  designatedInterests(year: Int!): DesignatedInterestsFacts
+  """Land area of national interest under Chapter 4 of the Environmental Code."""
+  chapterFourInterestLand: StatisticalSeries!
+  """Land area of national interest under Chapter 3 of the Environmental Code."""
+  chapterThreeInterestLand: StatisticalSeries!
+  """Area on 1 January. Select one edition and unit. Survey revisions can affect comparisons."""
+  earlierSurfaceArea: Measure!
+  """Hectares by legal basis and interest in 2014. Land is part of the combined land and water surface. Use the published total for each chapter."""
+  interestAreas: Measure!
   """Population by statistical locality status in the reference year."""
   settlementPopulation(year: Int!): SettlementPopulationFacts
   """Residents living outside statistical localities."""
@@ -46890,6 +47326,10 @@ type SwedishLandUse {
 }
 
 type SwedishLandUseYear {
+  """Land area of national interest under Chapter 4 of the Environmental Code."""
+  chapterFourInterestLand: Reading!
+  """Land area of national interest under Chapter 3 of the Environmental Code."""
+  chapterThreeInterestLand: Reading!
   """Residents living outside statistical localities."""
   ruralResidents: Reading!
   """Residents inside statistical localities."""
@@ -46937,6 +47377,10 @@ type SwedishLandUseYear {
 }
 
 input SwedishLandUseSelection {
+  """Area on 1 January. Select one edition and unit. Survey revisions can affect comparisons."""
+  earlierSurfaceArea: EarlierSurfaceAreaChoices
+  """Hectares by legal basis and interest in 2014. Land is part of the combined land and water surface. Use the published total for each chapter."""
+  interestAreas: InterestAreasChoices
   """Residents inside and outside statistical localities. The locality definition and reference dates change over time."""
   urbanRuralPopulation: UrbanRuralPopulationChoices
   """Compare populations within the same boundary vintage. Localities are grouped by size."""
@@ -67159,4 +67603,528 @@ type PrivatePayFacts {
   monthlySalary: AnnualFact!
   """Median hourly pay of private sector manual workers."""
   hourlyPay: AnnualFact!
+}
+
+"""Choose exact labels from activatedReserves.classifications. Omit a choice to browse."""
+input ActivatedReservesChoices {
+  zone: String
+  reserve: String
+  direction: String
+  statistic: String
+}
+
+"""Choose exact labels from historicalEnergyBalance.classifications. Omit a choice to browse."""
+input HistoricalEnergyBalanceChoices {
+  carrier: String
+  flow: String
+  quarter: String
+}
+
+"""Choose exact labels from dentalAllowanceUse.classifications. Omit a choice to browse."""
+input DentalAllowanceUseChoices {
+  sex: String
+  incomeGroup: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from allowancePayeeByBirthMonth.classifications. Omit a choice to browse."""
+input AllowancePayeeByBirthMonthChoices {
+  birthMonth: String
+  statistic: String
+}
+
+"""Choose exact labels from growthByInput.classifications. Omit a choice to browse."""
+input GrowthByInputChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from productionWeights.classifications. Omit a choice to browse."""
+input ProductionWeightsChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from growthContributions.classifications. Omit a choice to browse."""
+input GrowthContributionsChoices {
+  industry: String
+  component: String
+}
+
+"""Choose exact labels from earlierProductivity.classifications. Omit a choice to browse."""
+input EarlierProductivityChoices {
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyMarketPrices.classifications. Omit a choice to browse."""
+input MonthlyMarketPricesChoices {
+  market: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from onlineSalesByMarket.classifications. Omit a choice to browse."""
+input OnlineSalesByMarketChoices {
+  market: String
+  enterpriseGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyTradeVolume.classifications. Omit a choice to browse."""
+input MonthlyTradeVolumeChoices {
+  product: String
+  flow: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyTradeVolume.classifications. Omit a choice to browse."""
+input QuarterlyTradeVolumeChoices {
+  product: String
+  flow: String
+  quarter: String
+}
+
+"""Choose exact labels from interestAreas.classifications. Omit a choice to browse."""
+input InterestAreasChoices {
+  chapter: String
+  interest: String
+  surface: String
+}
+
+"""Choose exact labels from earlierSurfaceArea.classifications. Omit a choice to browse."""
+input EarlierSurfaceAreaChoices {
+  edition: String
+  surface: String
+  scale: String
+}
+
+"""Choose exact labels from universityCostsByField.classifications. Omit a choice to browse."""
+input UniversityCostsByFieldChoices {
+  institution: String
+  field: String
+  cost: String
+}
+
+"""Choose exact labels from universityCostsBySource.classifications. Omit a choice to browse."""
+input UniversityCostsBySourceChoices {
+  subject: String
+  cost: String
+  funding: String
+}
+
+"""Choose exact labels from nonprofitResearchFunding.classifications. Omit a choice to browse."""
+input NonprofitResearchFundingChoices {
+  funding: String
+  statistic: String
+}
+
+"""Choose exact labels from nonprofitResearchCosts.classifications. Omit a choice to browse."""
+input NonprofitResearchCostsChoices {
+  cost: String
+  statistic: String
+}
+
+"""Choose exact labels from nonprofitOperatingCosts.classifications. Omit a choice to browse."""
+input NonprofitOperatingCostsChoices {
+  cost: String
+}
+
+"""Choose exact labels from nonprofitResearchObjectives.classifications. Omit a choice to browse."""
+input NonprofitResearchObjectivesChoices {
+  purpose: String
+}
+
+"""Choose exact labels from nonprofitCommissionedCosts.classifications. Omit a choice to browse."""
+input NonprofitCommissionedCostsChoices {
+  recipient: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyResearchTransfers.classifications. Omit a choice to browse."""
+input AgencyResearchTransfersChoices {
+  agency: String
+  recipient: String
+  transfer: String
+}
+
+"""Choose exact labels from localResearchTransfers.classifications. Omit a choice to browse."""
+input LocalResearchTransfersChoices {
+  authorityType: String
+  recipient: String
+  transfer: String
+}
+
+"""Choose exact labels from earlierCommissionFunding.classifications. Omit a choice to browse."""
+input EarlierCommissionFundingChoices {
+  agency: String
+  funding: String
+}
+
+"""Choose exact labels from earlierCommissionRecipients.classifications. Omit a choice to browse."""
+input EarlierCommissionRecipientsChoices {
+  agency: String
+  recipient: String
+}
+
+"""Choose exact labels from earlierCommissionPurposes.classifications. Omit a choice to browse."""
+input EarlierCommissionPurposesChoices {
+  agency: String
+  purpose: String
+}
+
+"""Choose exact labels from foundationResearchFunds.classifications. Omit a choice to browse."""
+input FoundationResearchFundsChoices {
+  foundation: String
+}
+
+"""Choose exact labels from earlierResearchAllocations.classifications. Omit a choice to browse."""
+input EarlierResearchAllocationsChoices {
+  funding: String
+  purpose: String
+  recipient: String
+}
+
+"""Choose exact labels from earlierAgencyCosts.classifications. Omit a choice to browse."""
+input EarlierAgencyCostsChoices {
+  agency: String
+  purpose: String
+}
+
+"""Choose exact labels from agencyResearchCosts.classifications. Omit a choice to browse."""
+input AgencyResearchCostsChoices {
+  agency: String
+  cost: String
+}
+
+"""Choose exact labels from agencyResearchFunding.classifications. Omit a choice to browse."""
+input AgencyResearchFundingChoices {
+  agency: String
+  funding: String
+  activity: String
+}
+
+"""Choose exact labels from agencyResearchPurpose.classifications. Omit a choice to browse."""
+input AgencyResearchPurposeChoices {
+  agency: String
+  purpose: String
+  activity: String
+}
+
+"""Choose exact labels from agencyScienceFunding.classifications. Omit a choice to browse."""
+input AgencyScienceFundingChoices {
+  agency: String
+  scientificField: String
+  activity: String
+}
+
+"""Choose exact labels from agencyDisciplineCosts.classifications. Omit a choice to browse."""
+input AgencyDisciplineCostsChoices {
+  agency: String
+  discipline: String
+}
+
+"""Choose exact labels from localDisciplineCosts.classifications. Omit a choice to browse."""
+input LocalDisciplineCostsChoices {
+  authorityType: String
+  discipline: String
+}
+
+"""Choose exact labels from earlierResearchIntensity.classifications. Omit a choice to browse."""
+input EarlierResearchIntensityChoices {
+  industry: String
+  ratio: String
+}
+
+"""Choose exact labels from nonprofitResearchers.classifications. Omit a choice to browse."""
+input NonprofitResearchersChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyDoctorates.classifications. Omit a choice to browse."""
+input AgencyDoctoratesChoices {
+  agency: String
+  sex: String
+}
+
+"""Choose exact labels from agencyResearchers.classifications. Omit a choice to browse."""
+input AgencyResearchersChoices {
+  agency: String
+  sex: String
+  discipline: String
+  role: String
+}
+
+"""Choose exact labels from agencyQualifications.classifications. Omit a choice to browse."""
+input AgencyQualificationsChoices {
+  agency: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from agencyOccupations.classifications. Omit a choice to browse."""
+input AgencyOccupationsChoices {
+  agency: String
+  sex: String
+  occupation: String
+  statistic: String
+}
+
+"""Choose exact labels from localResearchQualifications.classifications. Omit a choice to browse."""
+input LocalResearchQualificationsChoices {
+  authorityType: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierAgencyStaffing.classifications. Omit a choice to browse."""
+input EarlierAgencyStaffingChoices {
+  agency: String
+  education: String
+}
+
+"""Choose exact labels from earlierUniversityFields.classifications. Omit a choice to browse."""
+input EarlierUniversityFieldsChoices {
+  sex: String
+  institution: String
+  discipline: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierUniversityRoles.classifications. Omit a choice to browse."""
+input EarlierUniversityRolesChoices {
+  sex: String
+  institution: String
+  role: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierUniversityDisciplines.classifications. Omit a choice to browse."""
+input EarlierUniversityDisciplinesChoices {
+  sex: String
+  role: String
+  discipline: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierUniversityEducation.classifications. Omit a choice to browse."""
+input EarlierUniversityEducationChoices {
+  sex: String
+  role: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from universityTimeByField.classifications. Omit a choice to browse."""
+input UniversityTimeByFieldChoices {
+  sex: String
+  role: String
+  field: String
+  statistic: String
+}
+
+"""Choose exact labels from universityTimeByEducation.classifications. Omit a choice to browse."""
+input UniversityTimeByEducationChoices {
+  sex: String
+  role: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from academicWorkAllocation.classifications. Omit a choice to browse."""
+input AcademicWorkAllocationChoices {
+  edition: String
+  sex: String
+  role: String
+  field: String
+  task: String
+  statistic: String
+}
+
+"""Choose exact labels from householdsByYoungest.classifications. Omit a choice to browse."""
+input HouseholdsByYoungestChoices {
+  edition: String
+  household: String
+  children: String
+  youngest: String
+  statistic: String
+}
+
+"""Choose exact labels from householdsByChildren.classifications. Omit a choice to browse."""
+input HouseholdsByChildrenChoices {
+  edition: String
+  household: String
+  children: String
+  statistic: String
+}
+
+"""Choose exact labels from householdTypeTotals.classifications. Omit a choice to browse."""
+input HouseholdTypeTotalsChoices {
+  household: String
+}
+
+"""Choose exact labels from childrenByDwelling.classifications. Omit a choice to browse."""
+input ChildrenByDwellingChoices {
+  household: String
+  dwelling: String
+  statistic: String
+}
+
+"""Choose exact labels from occupiedHomeSurvey.classifications. Omit a choice to browse."""
+input OccupiedHomeSurveyChoices {
+  tenure: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from earlierRentByBuildingAge.classifications. Omit a choice to browse."""
+input EarlierRentByBuildingAgeChoices {
+  basis: String
+  years: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from newHomeFees.classifications. Omit a choice to browse."""
+input NewHomeFeesChoices {
+  rooms: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentProjectArea.classifications. Omit a choice to browse."""
+input ApartmentProjectAreaChoices {
+  edition: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaByDeveloper.classifications. Omit a choice to browse."""
+input ApartmentAreaByDeveloperChoices {
+  edition: String
+  developer: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentAreaByTenure.classifications. Omit a choice to browse."""
+input ApartmentAreaByTenureChoices {
+  edition: String
+  tenure: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentSiteArea.classifications. Omit a choice to browse."""
+input ApartmentSiteAreaChoices {
+  site: String
+  statistic: String
+}
+
+"""Choose exact labels from newCitizensByAge.classifications. Omit a choice to browse."""
+input NewCitizensByAgeChoices {
+  edition: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from newCitizensByOrigin.classifications. Omit a choice to browse."""
+input NewCitizensByOriginChoices {
+  edition: String
+  previousCitizenship: String
+  sex: String
+  period: String
+}
+
+type ReserveEnergyFacts {
+  """Energy activated upwards for automatic frequency restoration in bidding zone SE3."""
+  up: AnnualFact!
+  """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
+  down: AnnualFact!
+}
+
+type DentalAllowanceFacts {
+  """People using the allowance over the two years ending in June."""
+  recipients: AnnualFact!
+  """Population share using the allowance over the two years ending in June."""
+  share: AnnualFact!
+}
+
+type ChildAllowanceChangeFacts {
+  """Children born in December whose parents have shared the allowance."""
+  shared: AnnualFact!
+  """Children born in December whose parents applied jointly for a single recipient before three months of age."""
+  changed: AnnualFact!
+  """Percentage switching to one recipient among December births with shared allowance."""
+  share: AnnualFact!
+}
+
+type TradePricesFacts {
+  """Change in prices of goods imported since the previous December."""
+  imports: AnnualFact!
+  """Change in prices of goods exported since the previous December."""
+  exports: AnnualFact!
+}
+
+type TradeVolumeFacts {
+  """Volume index of goods imports in the fourth quarter, with 2015 equal to 100."""
+  imports: AnnualFact!
+  """Volume index of goods exports in the fourth quarter, with 2015 equal to 100."""
+  exports: AnnualFact!
+}
+
+type OnlineTurnoverShareFacts {
+  """Percentage of turnover from web sales and electronic data interchange."""
+  share: AnnualFact!
+  """Published margin for the e-commerce share in percentage points."""
+  margin: AnnualFact!
+}
+
+type DesignatedInterestsFacts {
+  """Land area of national interest under Chapter 3 of the Environmental Code."""
+  chapterThree: AnnualFact!
+  """Land area of national interest under Chapter 4 of the Environmental Code."""
+  chapterFour: AnnualFact!
+}
+
+type UniversitySpendingFacts {
+  """Research and development expenditure across all higher education institutions."""
+  total: AnnualFact!
+  """Research and development operating costs across all higher education institutions."""
+  operations: AnnualFact!
+  """Research and development investment across all higher education institutions."""
+  investment: AnnualFact!
+}
+
+type UniversityResearchTimeFacts {
+  """Full-time equivalents in internal research across all fields and roles."""
+  work: AnnualFact!
+  """Published margin in full-time equivalents for internal research work."""
+  margin: AnnualFact!
+}
+
+type HouseholdBreakdownFacts {
+  """All registered households in Sweden."""
+  total: AnnualFact!
+  """Couple households with children living at home."""
+  couples: AnnualFact!
+  """Single adult households with children living at home."""
+  single: AnnualFact!
+}
+
+type ApartmentMeasurementsFacts {
+  """Number of apartments in the survey of new construction prices."""
+  dwellings: AnnualFact!
+  """Mean living area per apartment in the survey of new construction prices."""
+  livingArea: AnnualFact!
+}
+
+type NewCitizensFacts {
+  """People obtaining Swedish citizenship across all ages, published total."""
+  total: AnnualFact!
+  """People obtaining Swedish citizenship across all ages, women."""
+  women: AnnualFact!
+  """People obtaining Swedish citizenship across all ages, men."""
+  men: AnnualFact!
 }

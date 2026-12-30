@@ -1,0 +1,14 @@
+query ChildAllowanceChange {
+  discover(topic: "familySupport", search: "delat barnbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    familySupport {
+      childAllowanceChange(year: 2025) {
+        shared { value unit source { publisher licence } }
+        changed { value unit }
+        share { value unit }
+      }
+    }
+  }
+}

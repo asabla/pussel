@@ -1,0 +1,13 @@
+query ApartmentMeasurements {
+  discover(topic: "housing", search: "nybyggnad bostadsarea") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      apartmentMeasurements(year: 2025) {
+        dwellings { value unit source { publisher licence } }
+        livingArea { value unit }
+      }
+    }
+  }
+}

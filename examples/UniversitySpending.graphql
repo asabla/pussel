@@ -1,0 +1,14 @@
+query UniversitySpending {
+  discover(topic: "researchAndDevelopment", search: "forskning investering") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      universitySpending(year: 2025) {
+        total { value unit source { publisher licence } }
+        operations { value unit }
+        investment { value unit }
+      }
+    }
+  }
+}
