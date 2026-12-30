@@ -321,6 +321,8 @@ public sealed partial class Pilot : IDisposable
         const string currentOpinion = "Party preferences, trust, perceived safety and residents’ views of local services.";
         const string previousDigitalInclusion = "Access to devices, assistance and use of online services in surveys of older people.";
         const string currentDigitalInclusion = "Internet access and use, digital skills, privacy, connected devices and support with digital services.";
+        const string educationLocations = "SwedishEducation.educationLocations():Measure! ";
+        const string dogParks = "SwedishCulture.dogParks():Measure! ";
         const string travelFacilities = "SwedishTransport.travelFacilities():Measure! ";
         const string listingCoverage = " Local listings on the retrieval date with latitude and longitude. Coverage varies by place. Counts exclude entries without coordinates.";
         const string previousTransport = "Vehicles, ownership and road safety. Domestic transport emissions are also available under Climate.";
@@ -342,6 +344,10 @@ public sealed partial class Pilot : IDisposable
                 "Sweden.digitalInclusion():SwedishDigitalInclusion! " + currentDigitalInclusion,
             "SwedenYear.digitalInclusion():SwedishDigitalInclusionYear! " + previousDigitalInclusion =>
                 "SwedenYear.digitalInclusion():SwedishDigitalInclusionYear! " + currentDigitalInclusion,
+            educationLocations + "Malmö education sites and Skövde municipal schools have different coverage. Mapped listings on the retrieval date." =>
+                educationLocations + "School and education directories have different coverage by area. Mapped listings on the retrieval date.",
+            dogParks + "Fenced off-leash areas. Mapped listings on the retrieval date." =>
+                dogParks + "Dog exercise areas. Local fencing rules vary. Mapped listings on the retrieval date.",
             travelFacilities + "Charging stations and bicycle pumps." + listingCoverage =>
                 travelFacilities + "Charging stations, bicycle parking and pumps." + listingCoverage,
             "Sweden.transport():SwedishTransport! " + previousTransport =>
