@@ -139,7 +139,8 @@ Run [HouseholdFood](../../examples/HouseholdFood.graphql). In 2009, food account
 
 ## Check the population being counted
 
-- [OnlineForms](../../examples/OnlineForms.graphql) keeps the age band at 16–74. The estimated share downloading government forms went from 50% in 2025 to 46% in 2026.
+- [LivestockCounts](../../examples/LivestockCounts.graphql) distinguishes 1,559,725 cattle in 2007 from counts of farms and mean animals per farm. Check the measure’s concept and unit before choosing a denominator.
+- [OnlineForms](../../examples/OnlineForms.graphql) keeps the age band at 16–74. In 2025, 96% used e-government services and 50% downloaded forms. In 2026 the share downloading forms was 46%. Choose another activity under `onlineGovernmentActivities` to explore a different service.
 - [SettlementPopulation](../../examples/SettlementPopulation.graphql) compares residents inside and outside statistical localities with a published national total for 2025.
 - [WildlifeRecords](../../examples/WildlifeRecords.graphql) counts pathology samples for seals and analyses for mussels. Read the [survey coverage notes](../reference/coverage.md#education-climate-factors-and-wildlife-surveys) before comparing years.
 

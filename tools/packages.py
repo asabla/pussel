@@ -4,6 +4,7 @@ import argparse
 import gzip
 import hashlib
 import json
+from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -54,6 +55,17 @@ def read_panel(path):
                 continue
             yield row
             start = end + int(text[end] == ",")
+
+
+def check_measure_paths(model):
+    # Several concepts may point to a shared annual view. A measure needs
+    # its own field because GraphQL cannot overload it with a year argument.
+    paths = Counter(path for concept in model for path in concept["paths"])
+    for concept in model:
+        for field in concept["measures"]:
+            path = f"sweden.{concept['owner']}.{field}"
+            if paths[path] > 1:
+                raise ValueError(f"Measure conflicts with another path: {path}")
 
 
 def partition(metadata, model):
@@ -142,7 +154,9 @@ def build(directory, release):
     if metadata["revision"] != digest(panel):
         raise ValueError("Semantic index belongs to another panel")
     model = data / "domain-model.json"
-    assignments = partition(metadata, json.loads(model.read_text()))
+    concepts = json.loads(model.read_text())
+    check_measure_paths(concepts)
+    assignments = partition(metadata, concepts)
     rows = read_panel(panel)
     header = next(rows)
     archives = {}

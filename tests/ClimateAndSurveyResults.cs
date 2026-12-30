@@ -56,6 +56,8 @@ public sealed partial class Pilot
     {
         var sweden = await QueryWithDiscovery("OnlineForms", "onlinePublicServices");
         var survey = sweden["digitalInclusion"]!;
+        Assert.Equal(96, (int)survey["publicServiceUse"]!["users"]!["value"]!);
+        Assert.Equal(46, (int)SelectedFact(sweden, "downloads")["value"]!);
         Assert.Equal(50, (int)survey["previous"]!["share"]!["value"]!);
         Assert.Equal(46, (int)survey["current"]!["share"]!["value"]!);
         Assert.Equal(2, (int)survey["current"]!["margin"]!["value"]!);
@@ -77,5 +79,18 @@ public sealed partial class Pilot
         Assert.Equal(9328428, (int)population["urban"]!["value"]!);
         Assert.Equal(1277101, (int)population["rural"]!["value"]!);
         Assert.Equal(10605529, (int)SelectedFact(sweden, "total")["value"]!);
+    }
+
+    [Fact]
+    public async Task NationalAnimalCountsAreDistinctFromHoldingsAndPerFarmEstimates()
+    {
+        var sweden = await QueryWithDiscovery("LivestockCounts", "farming");
+        var farms = sweden["agriculture"]!;
+        Assert.Equal("farming", (string)farms["livestockNumbers"]!["concept"]!["key"]!);
+        Assert.Equal("farmStructure", (string)farms["herdSizeHoldings"]!["concept"]!["key"]!);
+        Assert.Equal("farmAccounts", (string)farms["livestockPerFarm"]!["concept"]!["key"]!);
+        var cattle = farms["livestockTotals"]!["cattle"]!;
+        Assert.Equal(1559725, (int)cattle["value"]!);
+        Assert.Equal("animals", (string)cattle["unit"]!);
     }
 }

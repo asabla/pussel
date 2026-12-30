@@ -376,7 +376,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "c17a86c0c6eb8186851be5a75253c06629fb8a6261b15534e77f22830ea92cdd");
+        var expected = ReadContract("schema.graphql", "599d901a599dbde7184e0928398fd1d0131c7a1922e76709f7cddf749aa6b816");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),

@@ -4,8 +4,16 @@ query OnlineForms {
   }
   sweden {
     digitalInclusion {
+      publicServiceUse(year: 2025) { users { value unit } }
       previous: onlineForms(year: 2025) { share { value unit } margin { value unit } }
       current: onlineForms(year: 2026) { share { value unit } margin { value unit } }
+    }
+    downloads: findSeries(selection: {
+      digitalInclusion: { onlineGovernmentActivities: {
+        activity: "Downloaded forms", age: "16–74", sex: "All", statistic: "Share"
+      } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
     }
   }
 }

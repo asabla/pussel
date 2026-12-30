@@ -1,0 +1,17 @@
+query LivestockCounts {
+  discover(topic: "agriculture", search: "livestock") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      livestockNumbers { concept { key } units }
+      herdSizeHoldings { concept { key } units }
+      livestockPerFarm { concept { key } units }
+      livestockTotals(year: 2007) {
+        cattle { value unit source { publisher licence } }
+        sheep { value unit }
+        pigs { value unit }
+      }
+    }
+  }
+}

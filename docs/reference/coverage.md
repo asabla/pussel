@@ -101,7 +101,7 @@ The 89 subjects include public safety, elder care, social assistance, taxation, 
 
 ## Education, climate factors and wildlife surveys
 
-Revision 7 adds 56 linked datasets across 14 subjects. The additions map to 47 measures under 26 concepts. The 2026 releases include vocational graduate outcomes, online public services and construction climate factors. Historical tables end at different dates.
+Revision 7 added 56 linked datasets across 14 subjects. Revision 8 groups the 47 measures under 24 concepts and preserves all observation packages. For livestock, use `farming` for national totals, `farmStructure` for holdings and `farmAccounts` for estimates per farm. The 2026 releases include vocational graduate outcomes, online public services and construction climate factors. Historical tables end at different dates.
 
 | Feed | Inputs | Series | Numeric values | Years | Licence |
 | --- | ---: | ---: | ---: | --- | --- |

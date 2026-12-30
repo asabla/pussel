@@ -12,10 +12,20 @@ import restore
 
 
 class DataPackages(unittest.TestCase):
+    def test_measure_cannot_reuse_an_annual_view_path(self):
+        path = "sweden.energy.production"
+        supply = dict(owner="energy", paths=[path], measures=[])
+        generation = dict(owner="energy", paths=[path], measures=[])
+        packages.check_measure_paths([supply, generation])
+        generation["measures"].append("production")
+        with self.assertRaisesRegex(ValueError, path):
+            packages.check_measure_paths([supply, generation])
+
     def test_manifest_covers_the_canonical_subjects(self):
         data = packages.ROOT / "Data"
         manifest = json.loads((data / "packages.json").read_text())
         model = json.loads((data / "domain-model.json").read_text())
+        packages.check_measure_paths(model)
         self.assertEqual(set(manifest["subjects"]), {c["owner"] for c in model})
         for key in ("series", "observations"):
             total = sum(p[key] for p in manifest["subjects"].values())

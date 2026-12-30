@@ -18,7 +18,7 @@ Each view takes `year: Int!`. For more detail, pass its measure under the same s
 | View under `sweden` | Measure | Scope |
 | --- | --- | --- |
 | `adultEducation.graduateEmployment` | `activityBeforeTraining`, `activityAfterTraining` | Graduates and shares mainly working, by follow-up year |
-| `digitalInclusion.onlineForms` | `publicServiceUse` | People aged 16–74 downloading forms, with survey margin |
+| `digitalInclusion.onlineForms` | `onlineGovernmentActivities` | People aged 16–74 downloading forms, with survey margin |
 | `environment.boardProduction` | `constructionFactors` | Typical and conservative production factors for particle board |
 | `marineWildlife.sealSamples` | `wildlifeSurveyRecords` | Grey, harbour and ringed seal samples by visit year |
 | `landUse.settlementPopulation` | `urbanRuralPopulation` | Residents inside and outside statistical localities |
