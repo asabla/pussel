@@ -929,6 +929,24 @@ public sealed partial class Discovery
         BindVocationalDemand();
         BindHiringDelays();
         BindTrainingDays();
+        BindFoodDeliveries();
+        BindFarmWorkforce();
+        BindMeatTrade();
+        BindFixedAssetValues();
+        BindCivilSocietyFlows();
+        BindTaxableEarnings();
+        BindYearEndBalances();
+        BindSicknessCaseload();
+        BindHousingAwards();
+        BindRegionalTurnout();
+        BindChildAsylum();
+        BindPrivateSectorPay();
+        BindGovernmentPayByOccupation();
+        BindSicknessAbsence();
+        BindHiringRates();
+        BindLabourByOrigin();
+        BindRetirementExposure();
+        BindWeeklyHousework();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -6567,6 +6585,117 @@ public sealed partial class Discovery
     {
         Map("StaffTrainingDaysFacts.days", "work.staffCourseDays", "days");
         Map("StaffTrainingDaysFacts.participation", "work.staffCourseShare", "%");
+    }
+
+    private void BindFoodDeliveries()
+    {
+        Map("FoodDeliveryFacts.milk", "food.milkDeliveries", "litres per person");
+        Map("FoodDeliveryFacts.flour", "food.flourDeliveries", "kg per person");
+    }
+
+    private void BindFarmWorkforce()
+    {
+        Map("FarmWorkforceFacts.total", "agriculture.farmWorkersTotal", "persons");
+        Map("FarmWorkforceFacts.family", "agriculture.farmFamilyWorkers", "persons");
+    }
+
+    private void BindMeatTrade()
+    {
+        Map("MeatTradeFacts.imports", "economy.importedMeatWeight", "tonnes");
+        Map("MeatTradeFacts.exports", "economy.exportedMeatWeight", "tonnes");
+    }
+
+    private void BindFixedAssetValues()
+    {
+        Map("FixedAssetValueFacts.current", "nationalWealth.openingAssetStock", "million SEK");
+        Map("FixedAssetValueFacts.constant", "nationalWealth.realOpeningAssetStock", "million SEK");
+    }
+
+    private void BindCivilSocietyFlows()
+    {
+        Map("CivilSocietyFlowFacts.revenue", "civilSociety.publicFlowRevenue", "million SEK");
+        Map("CivilSocietyFlowFacts.costs", "civilSociety.publicFlowCosts", "million SEK");
+    }
+
+    private void BindTaxableEarnings()
+    {
+        Map("TaxableEarningsFacts.mean", "taxation.meanAssessedEarnings", "thousand SEK");
+        Map("TaxableEarningsFacts.median", "taxation.medianAssessedEarnings", "thousand SEK");
+    }
+
+    private void BindYearEndBalances()
+    {
+        Map("YearEndBalanceFacts.surplus", "taxation.accountSurplus", "SEK");
+        Map("YearEndBalanceFacts.deficit", "taxation.accountDeficit", "SEK");
+        Map("YearEndBalanceFacts.net", "taxation.netTaxBalance", "SEK");
+    }
+
+    private void BindSicknessCaseload()
+    {
+        Map("SicknessCaseloadFacts.ongoing", "incomeSupport.ongoingDecemberCases", "cases");
+        Map("SicknessCaseloadFacts.starts", "incomeSupport.newDecemberCases", "cases");
+        Map("SicknessCaseloadFacts.mentalHealth", "incomeSupport.mentalHealthStarts", "cases");
+    }
+
+    private void BindHousingAwards()
+    {
+        Map("HousingAwardFacts.households", "incomeSupport.decemberAwardHouseholds", "households");
+        Map("HousingAwardFacts.allowance", "incomeSupport.decemberAwardAmount", "SEK");
+        Map("HousingAwardFacts.housingCost", "incomeSupport.decemberHousingCost", "SEK");
+    }
+
+    private void BindRegionalTurnout()
+    {
+        Map("RegionalTurnoutFacts.swedish", "elections.swedishRegionalTurnout", "%");
+        Map("RegionalTurnoutFacts.foreign", "elections.foreignRegionalTurnout", "%");
+    }
+
+    private void BindChildAsylum()
+    {
+        Map("ChildAsylumFacts.boys", "migration.unaccompaniedBoys", "persons");
+        Map("ChildAsylumFacts.girls", "migration.unaccompaniedGirls", "persons");
+    }
+
+    private void BindPrivateSectorPay()
+    {
+        Map("PrivateSectorPayFacts.hourly", "work.manualHourlyTotal", "SEK");
+        Map("PrivateSectorPayFacts.monthly", "work.nonManualMonthlyTotal", "SEK");
+    }
+
+    private void BindGovernmentPayByOccupation()
+    {
+        Map("GovernmentOccupationFacts.pay", "work.stateMonthlyAverage", "SEK");
+        Map("GovernmentOccupationFacts.employees", "work.statePayEmployees", "employees");
+    }
+
+    private void BindSicknessAbsence()
+    {
+        Map("SicknessAbsenceFacts.people", "work.absentThroughIllness", "thousand persons");
+        Map("SicknessAbsenceFacts.hours", "work.lostSicknessHours", "thousand hours");
+    }
+
+    private void BindHiringRates()
+    {
+        Map("HiringRateFacts.recruitment", "work.businessRecruitmentRate", "%");
+        Map("HiringRateFacts.vacancy", "work.businessVacancyRate", "%");
+    }
+
+    private void BindLabourByOrigin()
+    {
+        Map("LabourOriginFacts.domestic", "work.domesticEmploymentShare", "%");
+        Map("LabourOriginFacts.foreign", "work.foreignEmploymentShare", "%");
+    }
+
+    private void BindRetirementExposure()
+    {
+        Map("RetirementExposureFacts.older", "work.olderWorkingResidents", "persons");
+        Map("RetirementExposureFacts.share", "work.olderWorkforceShare", "%");
+    }
+
+    private void BindWeeklyHousework()
+    {
+        Map("WeeklyHouseworkFacts.women", "socialConditions.houseworkWomen", "hours per week");
+        Map("WeeklyHouseworkFacts.men", "socialConditions.houseworkMen", "hours per week");
     }
 
     private void BindEcosystems()

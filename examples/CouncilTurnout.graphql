@@ -1,0 +1,13 @@
+query CouncilTurnout {
+  discover(topic: "elections", search: "valdeltagande medborgarskap") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      regionalTurnout(year: 2014) {
+        swedish { value unit source { publisher licence } }
+        foreign { value unit }
+      }
+    }
+  }
+}

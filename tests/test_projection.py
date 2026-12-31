@@ -857,6 +857,46 @@ class ProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "tax base area"):
                 list(annual_public.tax_reports(cache, "base", spec))
 
+    def test_december_balances_require_consistent_signed_subtotals(self):
+        rows = {
+            1: {"A": "Saldo efter avstämning. Milj.kr."},
+            4: {"A": "År: 2024", "B": "Månad: 12"},
+        }
+        for start, label, factor in [
+            (6, "Fysiska personer:", 3),
+            (10, "varav för Löntagare", 1),
+            (14, "varav för Näringsidkare", 2),
+            (19, "Offentliga myndigheter:", 4),
+            (24, "Juridiska personer:", 5),
+            (29, "Samtliga:", 12),
+        ]:
+            rows[start] = {"A": label}
+            rows[start + 1] = {"A": "Överskott", "B": str(factor)}
+            rows[start + 2] = {"A": "Underskott", "B": str(-0.1 * factor)}
+            rows[start + 3] = {"A": "Netto", "B": str(0.9 * factor)}
+
+        def balances():
+            return list(annual_public.account_balances(rows, "2024"))
+
+        cells = balances()
+        self.assertEqual(len(cells), 18)
+        self.assertIn(
+            annual_public.cell(
+                dict(Category="All", Statistic="Net"), 2024, "SEK", 10_800_000
+            ),
+            cells,
+        )
+        rows[4]["B"] = "Månad: 11"
+        with self.assertRaisesRegex(ValueError, "December"):
+            balances()
+        rows[4]["B"] = "Månad: 12"
+        rows[32]["B"] = "10.9"
+        with self.assertRaisesRegex(ValueError, "net balance"):
+            balances()
+        rows[30]["B"] = "12.1"
+        with self.assertRaisesRegex(ValueError, "total balances"):
+            balances()
+
     def test_tax_assessments_verify_each_report_and_respect_its_year(self):
         files = {
             "2023": dict(

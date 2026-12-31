@@ -1,0 +1,18 @@
+query MeatTradeVolumes {
+  discover(topic: "economy", search: "varuimport vikt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      meatTrade(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+    importValue: findSeries(selection: {
+      economy: { commodityTrade: { commodity: "Meat and edible offal", statistic: "Import value" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

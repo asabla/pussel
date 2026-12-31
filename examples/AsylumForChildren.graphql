@@ -1,0 +1,13 @@
+query AsylumForChildren {
+  discover(topic: "migration", search: "ensamkommande barn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      childAsylum(year: 2025) {
+        boys { value unit source { publisher licence } }
+        girls { value unit }
+      }
+    }
+  }
+}

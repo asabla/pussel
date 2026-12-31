@@ -1,0 +1,14 @@
+# Hourly and monthly wages use different denominators.
+query PrivatePayBases {
+  discover(topic: "work", search: "timlön yrke") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      privateSectorPay(year: 2025) {
+        hourly { value unit source { publisher licence } }
+        monthly { value unit }
+      }
+    }
+  }
+}

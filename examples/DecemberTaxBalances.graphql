@@ -1,0 +1,23 @@
+# Deficits are signed. Add the deficit to the surplus to obtain net.
+query DecemberTaxBalances {
+  discover(topic: "taxation", search: "skattekonto netto") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      earlier: yearEndBalances(year: 2021) {
+        net { value source { url } }
+      }
+      yearEndBalances(year: 2024) {
+        surplus { value unit source { publisher licence } }
+        deficit { value unit }
+        net { value unit source { url } }
+      }
+    }
+    individuals: findSeries(selection: {
+      taxation: { taxAccountBalances: { accountHolder: "Individuals", statistic: "Net" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

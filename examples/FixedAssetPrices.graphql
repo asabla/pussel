@@ -1,0 +1,13 @@
+query FixedAssetPrices {
+  discover(topic: "nationalWealth", search: "fast realkapital") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    nationalWealth {
+      fixedAssetValues(year: 2024) {
+        current { value unit source { publisher licence } }
+        constant { value unit }
+      }
+    }
+  }
+}

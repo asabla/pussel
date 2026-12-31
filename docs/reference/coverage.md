@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,123 | 2,449,328 | 18,409,390 |
+| SCB PxWeb v2 | 3,193 | 2,623,971 | 19,210,526 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -13,12 +13,12 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts and allowances | 14 | 839 | 3,309 |
+| Skatteverket, taxation, forecasts and allowances | 15 | 857 | 3,381 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 73 | 12,615 | 204,071 |
+| Försäkringskassan, social insurance | 76 | 29,091 | 541,039 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
@@ -102,9 +102,25 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,602** | **3,207,396** | **23,597,043** |
+| **Total** | **10,676** | **3,398,533** | **24,735,219** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,602 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,331 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,676 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,405 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Food, work and tax accounts
+
+Revision 3 on 31 December 2026 links 74 more portal datasets across 17 subjects. These add 191,137 series and 1,138,176 numeric observations. The ranges show the earliest and latest values in each feed. Use the individual series for exact coverage.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 70 | 174,643 | 801,136 | 1950–2025 | CC0 1.0 |
+| Försäkringskassan | 3 | 16,476 | 336,968 | 1994–2025 | CC BY 4.0 |
+| Skatteverket | 1 | 18 | 72 | 2021–2024 | CC0 1.0 |
+
+**Food, work and population.** [Statistics Sweden](https://www.statistikdatabasen.scb.se/) hosts its own tables and publications from Jordbruksverket, Medlingsinstitutet, Skolverket and Socialstyrelsen. The additions include historical food deliveries, agricultural labour, trade weights and values, pay by occupation, school languages and causes of death. Food quantities describe supply. They cannot establish how much people ate. Use decimal hours for unpaid work. The series for weekly hours retain their original population ranges and scales.
+
+**Social insurance.** [Försäkringskassan](https://www.forsakringskassan.se/) publishes ongoing sickness cases by degree of incapacity and county, new cases by diagnosis chapter and housing allowance awards by household. Pussel adapts labels and classifications under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Suppressed cells remain unavailable. New cases, ongoing cases and distinct people are different measures.
+
+**Tax accounts.** [Skatteverket](https://www.skatteverket.se/) supplies four December reports. Pussel converts amounts in millions of SEK to whole kronor and verifies that the six holder groups reconcile. Each year retains its own report URL and checksum.
 
 ## Prices, reserves and household finances
 

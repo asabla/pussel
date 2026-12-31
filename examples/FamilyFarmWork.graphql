@@ -1,0 +1,13 @@
+query FamilyFarmWork {
+  discover(topic: "agriculture", search: "lejd arbetskraft") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      farmWorkforce(year: 2007) {
+        total { value unit source { publisher licence } }
+        family { value unit }
+      }
+    }
+  }
+}

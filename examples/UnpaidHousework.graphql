@@ -1,0 +1,19 @@
+# Cooking is included in housework. Values are decimal hours.
+query UnpaidHousework {
+  discover(topic: "socialConditions", search: "hushållsarbete städning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    socialConditions {
+      weeklyHousework(year: 2010) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    cooking: findSeries(selection: {
+      socialConditions: { unpaidHoursByActivity: { activity: "Cooking", sex: "Women" } }
+    }) {
+      edges { node { fact(year: 2010) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query EmploymentByOrigin {
+  discover(topic: "work", search: "födelseregion sysselsättningsgrad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      labourByOrigin(year: 2025) {
+        domestic { value unit source { publisher licence } }
+        foreign { value unit }
+      }
+    }
+  }
+}

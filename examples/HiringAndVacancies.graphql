@@ -1,0 +1,13 @@
+query HiringAndVacancies {
+  discover(topic: "work", search: "rekryteringsgrad vakansgrad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      hiringRates(year: 2024) {
+        recruitment { value unit source { publisher licence } }
+        vacancy { value unit }
+      }
+    }
+  }
+}

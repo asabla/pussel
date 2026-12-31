@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How many new sickness cases involved mental health? | [Calculate the share of starts](#calculate-a-share-of-new-sickness-cases) |
+| How can I reconcile a tax balance? | [Check the signed deficit](#reconcile-the-december-tax-balance) |
 | Did housing allowance keep pace with prices? | [Adjust the annual mean for inflation](#adjust-housing-allowance-for-inflation) |
 | How much faster did food prices rise? | [Compare food and overall inflation](#compare-food-and-overall-inflation) |
 | How many hours support a reserve price? | [Compare electricity reserve markets](#compare-electricity-reserve-markets) |
@@ -167,6 +169,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Calculate a share of new sickness cases
+
+Run [SicknessByDiagnosis](../../examples/SicknessByDiagnosis.graphql). In December 2025, Försäkringskassan recorded 31,892 new sickness cases. Of these, 8,007 were in the mental and behavioural disorders chapter. Divide 8,007 by 31,892 and multiply by 100 to get **25.1% of new cases**.
+
+Use the same month and sex for both counts. The 184,675 ongoing cases include cases that began earlier. One person can start several cases. The filtered selection in the example shows how to narrow the ongoing count to full incapacity.
+
+To study lost working time, run [IllnessAndWork](../../examples/IllnessAndWork.graphql). The labour force survey estimates 315.2 thousand people aged 15–74 were absent through sickness for at least part of the December reference week. They lost an estimated 7,491 thousand hours. Keep those weekly estimates separate from monthly insurance case counts.
+
+## Reconcile the December tax balance
+
+Run [DecemberTaxBalances](../../examples/DecemberTaxBalances.graphql). For 2024, add the signed deficit of −4,288,834,132 SEK to the surplus of 109,826,274,715 SEK. The result should equal the published net balance of **105,537,440,583 SEK**.
+
+Check the source URL for 2021 against the one for 2024. Each points to its own December report. The filtered selection returns the 2024 net balance for individuals. To reproduce the national total, add the balances for `Legal entities` and `Public authorities` to that figure. Employees and business owners are already included in individuals. Compare December balances across years as snapshots. Adding them across years would double-count money left on account.
 
 ## Adjust housing allowance for inflation
 

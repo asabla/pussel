@@ -537,25 +537,54 @@ def electricity_prices_cells(layout, raw):
         yield (area, "Lowest price"), year, float(min(values))
 
 
+def balance_cells(report, year):
+    groups = {
+        "Fysiska personer:": "Individuals",
+        "varav för Löntagare": "Employees",
+        "varav för Näringsidkare": "Business owners",
+        "Offentliga myndigheter:": "Public authorities",
+        "Juridiska personer:": "Legal entities",
+        "Samtliga:": "All",
+    }
+    metrics = {"Överskott": "Surplus", "Underskott": "Deficit", "Netto": "Net"}
+    for _, row in annual_public.sheet(report, 1):
+        label = row["A"]
+        if label in groups:
+            category = groups[label]
+        elif label in metrics:
+            yield (
+                (category, metrics[label]),
+                int(year),
+                round(Decimal(row["B"]).scaleb(6)),
+            )
+
+
+def schedule_cells(report, year, encoding):
+    rows = csv.reader(
+        io.StringIO(report.decode(encoding)),
+        delimiter=";",
+    )
+    next(rows)
+    for period, column, lower, upper, rate in rows:
+        if period == year:
+            yield (
+                (column, lower + ("–" + upper if upper else "+")),
+                int(year),
+                int(rate),
+            )
+
+
 def tax_reports_cells(layout, raw, source, cache, key):
     assert source["parts"] == json.loads(raw)
     for part in source["parts"]:
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if layout.get("accountBalances"):
+            yield from balance_cells(report, year)
+            continue
         if layout.get("schedules"):
-            rows = csv.reader(
-                io.StringIO(report.decode(layout["files"][year]["encoding"])),
-                delimiter=";",
-            )
-            next(rows)
-            for period, column, lower, upper, rate in rows:
-                if period == year:
-                    yield (
-                        (column, lower + ("–" + upper if upper else "+")),
-                        int(year),
-                        int(rate),
-                    )
+            yield from schedule_cells(report, year, layout["files"][year]["encoding"])
             continue
         if layout.get("taxBase"):
             text = report.decode(layout["files"][year]["encoding"])

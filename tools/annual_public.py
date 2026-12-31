@@ -377,7 +377,61 @@ def withholding_schedules(cache, key, files):
             raise ValueError("Incomplete withholding schedule")
 
 
+def account_balances(rows, year):
+    """Read the December stock in whole SEK and reconcile each published subtotal."""
+    if not rows[1]["A"].endswith("Milj.kr.") or rows[4] != {
+        "A": f"År: {year}",
+        "B": "Månad: 12",
+    }:
+        raise ValueError("Expected December tax balances in millions of SEK")
+    groups = {
+        6: ("Fysiska personer:", "Individuals"),
+        10: ("varav för Löntagare", "Employees"),
+        14: ("varav för Näringsidkare", "Business owners"),
+        19: ("Offentliga myndigheter:", "Public authorities"),
+        24: ("Juridiska personer:", "Legal entities"),
+        29: ("Samtliga:", "All"),
+    }
+    balances = {}
+    for start, (heading, group) in groups.items():
+        amounts = [rows[start + offset] for offset in range(1, 4)]
+        if rows[start]["A"] != heading or [row["A"] for row in amounts] != [
+            "Överskott",
+            "Underskott",
+            "Netto",
+        ]:
+            raise ValueError("Unexpected tax account group or balance order")
+        # Workbooks store decimal millions with small floating-point errors.
+        surplus, deficit, net = [
+            round(Decimal(row["B"]) * 1_000_000) for row in amounts
+        ]
+        if surplus < 0 or deficit > 0 or surplus + deficit != net:
+            raise ValueError("Inconsistent tax account net balance")
+        balances[group] = (surplus, deficit, net)
+    for statistic, column in enumerate(("Surplus", "Deficit", "Net")):
+        values = {group: amounts[statistic] for group, amounts in balances.items()}
+        if values["Employees"] + values["Business owners"] != values["Individuals"]:
+            raise ValueError("Inconsistent individual balances")
+        if (
+            values["Individuals"]
+            + values["Legal entities"]
+            + values["Public authorities"]
+            != values["All"]
+        ):
+            raise ValueError("Inconsistent total balances")
+        for group, amount in values.items():
+            yield cell(dict(Category=group, Statistic=column), year, "SEK", amount)
+
+
+def december_reports(cache, key, files):
+    for year in files:
+        raw = (cache / (key + "-" + year)).read_bytes()
+        yield from account_balances(dict(sheet(raw, 1)), year)
+
+
 def tax_reports(cache, key, spec):
+    if spec.get("accountBalances"):
+        return december_reports(cache, key, spec["files"])
     if spec.get("schedules"):
         return withholding_schedules(cache, key, spec["files"])
     if spec.get("taxBase"):

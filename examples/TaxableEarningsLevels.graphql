@@ -1,0 +1,18 @@
+query TaxableEarningsLevels {
+  discover(topic: "taxation", search: "beskattningsbar förvärvsinkomst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      taxableEarnings(year: 2024) {
+        mean { value unit source { publisher licence } }
+        median { value unit }
+      }
+    }
+    allResidents: findSeries(selection: {
+      taxation: { assessedEarnings: { sex: "All", age: "All", statistic: "Mean for all" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query CivilSocietyRevenue {
+  discover(topic: "civilSociety", search: "civila samhället") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    civilSociety {
+      civilSocietyFlows(year: 2018) {
+        revenue { value unit source { publisher licence } }
+        costs { value unit }
+      }
+    }
+  }
+}

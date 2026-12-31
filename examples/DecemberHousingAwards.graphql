@@ -1,0 +1,19 @@
+query DecemberHousingAwards {
+  discover(topic: "incomeSupport", search: "beviljade bostadsbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      housingAwards(year: 2025) {
+        households { value unit source { publisher licence } }
+        allowance { value unit }
+        housingCost { value unit }
+      }
+    }
+    couples: findSeries(selection: {
+      incomeSupport: { housingAllowanceAwards: { month: "December", children: "All", household: "All", applicant: "Couples", statistic: "Households" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query IllnessAndWork {
+  discover(topic: "work", search: "frånvaro sjuk") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      sicknessAbsence(year: 2025) {
+        people { value unit source { publisher licence } }
+        hours { value unit }
+      }
+    }
+  }
+}

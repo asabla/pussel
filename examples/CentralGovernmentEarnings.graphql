@@ -1,0 +1,13 @@
+query CentralGovernmentEarnings {
+  discover(topic: "work", search: "statlig månadslön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      governmentPayByOccupation(year: 2025) {
+        pay { value unit source { publisher licence } }
+        employees { value unit }
+      }
+    }
+  }
+}

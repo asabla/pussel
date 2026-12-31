@@ -1,0 +1,19 @@
+# Direct deliveries include food service. Raw commodity use measures a different stage.
+query FoodDeliveryVolumes {
+  discover(topic: "food", search: "direktkonsumtion livsmedel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    food {
+      foodDeliveries(year: 2007) {
+        milk { value unit source { publisher licence } }
+        flour { value unit }
+      }
+    }
+    rawMilk: findSeries(selection: {
+      food: { foodPerPerson: { basis: "Raw commodity use", product: "Drinking milk" } }
+    }) {
+      edges { node { fact(year: 2007) { value unit } } }
+    }
+  }
+}

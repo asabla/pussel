@@ -1,0 +1,20 @@
+# Ongoing cases and new cases can overlap.
+query SicknessByDiagnosis {
+  discover(topic: "incomeSupport", search: "sjukfall diagnoskapitel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      sicknessCaseload(year: 2025) {
+        ongoing { value unit source { publisher licence } }
+        starts { value unit }
+        mentalHealth { value unit }
+      }
+    }
+    full: findSeries(selection: {
+      incomeSupport: { ongoingSicknessCases: { month: "December", sex: "All", incapacity: "100%", county: "Sweden" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

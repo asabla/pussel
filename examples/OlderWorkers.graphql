@@ -1,0 +1,13 @@
+query OlderWorkers {
+  discover(topic: "work", search: "åldersavgångar utbildning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      retirementExposure(year: 2024) {
+        older { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+  }
+}
