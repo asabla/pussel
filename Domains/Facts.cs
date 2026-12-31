@@ -910,6 +910,25 @@ public sealed partial class Discovery
         BindPayAcrossOccupations();
         BindGraduateFirstYear();
         BindCouncilPreferenceVotes();
+        BindReserveCapacity();
+        BindSicknessStarts();
+        BindHousingPayments();
+        BindTravelAllowances();
+        BindConsumerPriceLevels();
+        BindFoodPrices();
+        BindCerealTrade();
+        BindFinancialPositions();
+        BindNationalSaving();
+        BindRegionalGrowth();
+        BindCountyIncome();
+        BindTransportIndustryEmissions();
+        BindHouseholdBudgets();
+        BindApartmentRents();
+        BindFirstMoves();
+        BindAfterUpperSecondary();
+        BindVocationalDemand();
+        BindHiringDelays();
+        BindTrainingDays();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -6431,6 +6450,123 @@ public sealed partial class Discovery
     {
         Map("CouncilPreferenceVoteFacts.regional", "elections.regionalPersonalVotes", "votes");
         Map("CouncilPreferenceVoteFacts.municipal", "elections.municipalPersonalVotes", "votes");
+    }
+
+    private void BindReserveCapacity()
+    {
+        Map("ReserveCapacityFacts.hours", "energy.downwardReserveHours", "hours");
+        Map("ReserveCapacityFacts.price", "energy.downwardReservePrice", "EUR/MW");
+        Map("ReserveCapacityFacts.capacity", "energy.meanDownwardReserve", "MW");
+    }
+
+    private void BindSicknessStarts()
+    {
+        Map("SicknessStartsFacts.women", "incomeSupport.decemberCasesWomen", "cases");
+        Map("SicknessStartsFacts.men", "incomeSupport.decemberCasesMen", "cases");
+    }
+
+    private void BindHousingPayments()
+    {
+        Map("HousingPaymentsFacts.households", "incomeSupport.housingRecipientHouseholds", "households");
+        Map("HousingPaymentsFacts.mean", "incomeSupport.meanHousingAllowance", "SEK");
+        Map("HousingPaymentsFacts.paid", "incomeSupport.housingAllowancePaid", "thousand SEK");
+    }
+
+    private void BindTravelAllowances()
+    {
+        Map("DomesticTravelFacts.day", "taxation.domesticFullDay", "SEK");
+        Map("DomesticTravelFacts.night", "taxation.domesticOvernight", "SEK");
+    }
+
+    private void BindConsumerPriceLevels()
+    {
+        Map("ConsumerPriceLevelFacts.headline", "economy.decemberConsumerLevel", "index (2020 = 100)");
+        Map("ConsumerPriceLevelFacts.fixed", "economy.decemberFixedLevel", "index (2020 = 100)");
+    }
+
+    private void BindFoodPrices()
+    {
+        Map("FoodInflationFacts.annual", "economy.decemberFoodInflation", "%");
+        Map("FoodInflationFacts.monthly", "economy.decemberFoodChange", "%");
+    }
+
+    private void BindCerealTrade()
+    {
+        Map("CerealTradeFacts.imports", "commerce.decemberCerealImports", "tonnes");
+        Map("CerealTradeFacts.exports", "commerce.decemberCerealExports", "tonnes");
+    }
+
+    private void BindFinancialPositions()
+    {
+        Map("HistoricalFinancialPositionFacts.flows", "finance.domesticFinancialFlows", "million SEK");
+        Map("HistoricalFinancialPositionFacts.stock", "finance.domesticFinancialPosition", "million SEK");
+    }
+
+    private void BindNationalSaving()
+    {
+        Map("NationalHouseholdSavingFacts.total", "economy.netHouseholdSaving", "million SEK");
+        Map("NationalHouseholdSavingFacts.perPerson", "economy.netHouseholdSavingPerPerson", "thousand SEK");
+    }
+
+    private void BindRegionalGrowth()
+    {
+        Map("RegionalGrowthFacts.stockholm", "economy.stockholmOutputGrowth", "%");
+        Map("RegionalGrowthFacts.skane", "economy.skaneOutputGrowth", "%");
+    }
+
+    private void BindCountyIncome()
+    {
+        Map("CountyIncomeFacts.stockholm", "householdEconomy.stockholmDisposableIncome", "thousand SEK");
+        Map("CountyIncomeFacts.skane", "householdEconomy.skaneDisposableIncome", "thousand SEK");
+    }
+
+    private void BindTransportIndustryEmissions()
+    {
+        Map("TransportIndustryEmissionFacts.total", "environmentalEconomy.stockholmTransportIndustry", "kilotonnes CO₂e");
+        Map("TransportIndustryEmissionFacts.transport", "environmentalEconomy.stockholmTransportActivity", "kilotonnes CO₂e");
+    }
+
+    private void BindHouseholdBudgets()
+    {
+        Map("HouseholdExpenditureFacts.single", "householdEconomy.singleAdultExpenses", "SEK");
+        Map("HouseholdExpenditureFacts.family", "householdEconomy.twoChildCoupleExpenses", "SEK");
+    }
+
+    private void BindApartmentRents()
+    {
+        Map("AnnualRentFacts.dwelling", "housing.annualRentPerDwelling", "SEK/dwelling/year");
+        Map("AnnualRentFacts.area", "housing.meanAnnualApartmentRentPerArea", "SEK/m²/year");
+    }
+
+    private void BindFirstMoves()
+    {
+        Map("FirstMoveFacts.science", "migration.firstArrivalsScience", "persons");
+        Map("FirstMoveFacts.health", "migration.firstArrivalsHealth", "persons");
+    }
+
+    private void BindAfterUpperSecondary()
+    {
+        Map("UpperSecondaryDestinationFacts.vocational", "education.earlyVocationalStudy", "%");
+        Map("UpperSecondaryDestinationFacts.folk", "education.earlyFolkStudy", "%");
+    }
+
+    private void BindVocationalDemand()
+    {
+        Map("VocationalDemandFacts.applicants", "adultEducation.vocationalProgrammeDemand", "persons");
+        Map("VocationalDemandFacts.places", "adultEducation.vocationalPlacesOffered", "places");
+        Map("VocationalDemandFacts.ratio", "adultEducation.vocationalApplicantsPerPlace", "applicants per place");
+    }
+
+    private void BindHiringDelays()
+    {
+        Map("RegionalHiringFacts.stockholm", "work.firstQuarterHiringStockholm", "months");
+        Map("RegionalHiringFacts.west", "work.firstQuarterHiringWest", "months");
+    }
+
+    private void BindTrainingDays()
+    {
+        Map("StaffTrainingDaysFacts.days", "work.staffCourseDays", "days");
+        Map("StaffTrainingDaysFacts.participation", "work.staffCourseShare", "%");
     }
 
     private void BindEcosystems()

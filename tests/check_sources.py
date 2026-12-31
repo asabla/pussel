@@ -474,6 +474,28 @@ def purchasing_cells(layout, raw, source, cache, key):
             yield (name,), int(year), sum(col)
 
 
+def reserve_or_price_cells(layout, raw):
+    if "capacityMarket" in layout:
+        yield from capacity_cells(raw)
+    elif "products" in layout:
+        yield from activation_cells(layout, raw)
+    else:
+        yield from electricity_prices_cells(layout, raw)
+
+
+def capacity_cells(raw):
+    groups = defaultdict(list)
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        year = int(row["start_time_sweden"][:4])
+        group = row["bidding_zone"], row["reserve_direction"].capitalize()
+        groups[year, group].append((Decimal(row["price"]), Decimal(row["volume"])))
+    for (year, group), values in groups.items():
+        prices, capacities = zip(*values, strict=True)
+        yield (*group, "Reported hours"), year, len(values)
+        yield (*group, "Mean price"), year, float(sum(prices) / len(values))
+        yield (*group, "Mean capacity"), year, float(sum(capacities) / len(values))
+
+
 def activation_cells(layout, raw):
     deliveries = defaultdict(list)
     for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
@@ -521,6 +543,20 @@ def tax_reports_cells(layout, raw, source, cache, key):
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if layout.get("schedules"):
+            rows = csv.reader(
+                io.StringIO(report.decode(layout["files"][year]["encoding"])),
+                delimiter=";",
+            )
+            next(rows)
+            for period, column, lower, upper, rate in rows:
+                if period == year:
+                    yield (
+                        (column, lower + ("–" + upper if upper else "+")),
+                        int(year),
+                        int(rate),
+                    )
+            continue
         if layout.get("taxBase"):
             text = report.decode(layout["files"][year]["encoding"])
             for row in csv.DictReader(io.StringIO(text), delimiter=";"):
@@ -565,6 +601,13 @@ def tax_reports_cells(layout, raw, source, cache, key):
 
 
 def tax_groups_cells(layout, raw):
+    if layout.get("amounts"):
+        rows = csv.reader(io.StringIO(raw.decode(layout["encoding"])), delimiter=";")
+        next(rows)
+        for label, value, *_ in rows:
+            for year in layout["years"]:
+                yield (layout["amounts"][label],), int(year), int(value.split()[0])
+        return
     if layout.get("lumpSum"):
         rows = csv.reader(io.StringIO(raw.decode(layout["encoding"])), delimiter=";")
         next(rows)
@@ -1467,6 +1510,7 @@ def service_cells(plan, raw, source, cache, overrides):
         "PTS": broadband_cells,
         "PRO": senior_survey_cells,
         "InvasiveSpecies": distribution_cells,
+        "Svk": reserve_or_price_cells,
         "FK": insurance_cells,
         "SVA": examination_counts,
     }
@@ -1488,9 +1532,6 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from research_cells(layout, raw)
     elif plan["provider"] == "Vinnova":
         yield from innovation_cells(raw)
-    elif plan["provider"] == "Svk":
-        reader = activation_cells if "products" in layout else electricity_prices_cells
-        yield from reader(layout, raw)
     elif "files" in layout:
         reports = {
             "Varberg": ledger_cells,
@@ -2263,6 +2304,35 @@ def check_table(source, raw, series, plan, migration):
     return checked
 
 
+def movement_totals(series, measure):
+    totals = defaultdict(int)
+    for row in series:
+        codes = {axis["dimension"]: axis["code"] for axis in row["axes"]}
+        if codes["ContentsCode"] != measure:
+            continue
+        population = codes["Kon"], codes["Alder"], codes["NationellBakgrund"]
+        for point in row["points"]:
+            if point["value"] is not None:
+                totals[population, point["year"]] += point["value"]
+    return totals
+
+
+def check_migration_histories(by_source):
+    # The all-fields option in the history tables returns zeros. The detailed
+    # education fields must account for the moves in each population and year.
+    if "TAB4003" not in by_source:
+        return
+    for direction, histories in [
+        ("UF0506M7", [("TAB4004", "UF0506IE"), ("TAB4005", "UF0506I1")]),
+        ("UF0506M8", [("TAB4006", "UF0506UE"), ("TAB4007", "UF0506U1")]),
+    ]:
+        expected = movement_totals(by_source["TAB4003"], direction)
+        assert sum(expected.values()) > 0, direction
+        for key, measure in histories:
+            if key in by_source:
+                assert movement_totals(by_source[key], measure) == expected, key
+
+
 def check_occupation_alignment(root, cache):
     """Ensure every shared occupation label represents the same SSYK code."""
     labels = json.loads((root / "tools/bindings/labels.json").read_text())
@@ -2338,6 +2408,7 @@ def reconcile(data, plans, cache, *, additions_only):
     by_source = defaultdict(list)
     for row in data["series"]:
         by_source[row["sourceId"]].append(row)
+    check_migration_histories(by_source)
     migration = {} if additions_only else migration_cells(by_source, overrides)
 
     checked = len(overrides)

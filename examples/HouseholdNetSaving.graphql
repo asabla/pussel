@@ -1,0 +1,19 @@
+# Use total saving with total income. Per-person saving has a different scale.
+query HouseholdNetSaving {
+  discover(topic: "economy", search: "sparande kapitaltransaktioner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      nationalSaving(year: 2025) {
+        total { value unit source { publisher licence } }
+        perPerson { value unit }
+      }
+    }
+    income: findSeries(selection: {
+      economy: { annualSectorFlows: { sector: "Households", transaction: "Net disposable income" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

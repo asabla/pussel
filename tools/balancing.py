@@ -1,4 +1,4 @@
-"""Aggregate recorded reserve activations within each Swedish delivery year."""
+"""Aggregate reserve activation and capacity reports within each Swedish delivery year."""
 
 from collections import defaultdict
 from datetime import datetime
@@ -57,4 +57,47 @@ def activations(raw, spec):
         yield cell(dict(axes, Statistic="Energy"), year, "MWh", float(volume))
         yield cell(
             dict(axes, Statistic="Reported hours"), year, "hours", len(hours[key])
+        )
+
+
+def capacity(raw, spec):
+    # A missing auction hour is not a purchase at zero price. Use the same
+    # observed hours for price and volume and expose their count alongside.
+    hours = defaultdict(set)
+    costs = defaultdict(Decimal)
+    volumes = defaultdict(Decimal)
+    for row in table(raw, spec):
+        year, utc = delivery(row)
+        zone, market, direction, price, price_unit, volume, volume_unit = row[3:10]
+        if (
+            zone not in ("SE1", "SE2", "SE3", "SE4")
+            or market != spec["capacityMarket"]
+            or direction not in ("up", "down")
+            or (price_unit, volume_unit) != ("EUR-MW", "MW")
+        ):
+            raise ValueError("Unexpected reserve capacity product or unit")
+        price, volume = Decimal(price), Decimal(volume)
+        if not price.is_finite() or not volume.is_finite() or volume < 0:
+            raise ValueError("Invalid reserve price or capacity")
+        key = year, zone, direction
+        if utc in hours[key]:
+            raise ValueError("Duplicate reserve capacity hour")
+        hours[key].add(utc)
+        costs[key] += price
+        volumes[key] += volume
+    for key, times in hours.items():
+        year, zone, direction = key
+        axes = dict(Zone=zone, Direction=direction.capitalize())
+        yield cell(dict(axes, Statistic="Reported hours"), year, "hours", len(times))
+        yield cell(
+            dict(axes, Statistic="Mean price"),
+            year,
+            "EUR/MW",
+            float(costs[key] / len(times)),
+        )
+        yield cell(
+            dict(axes, Statistic="Mean capacity"),
+            year,
+            "MW",
+            float(volumes[key] / len(times)),
         )

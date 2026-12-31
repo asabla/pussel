@@ -15,6 +15,7 @@ import annual_csv
 import annual_programmes
 import annual_public
 import annual_services
+import balancing
 import export
 import portal
 
@@ -748,6 +749,79 @@ class ProjectionTests(unittest.TestCase):
         source["url"] += "?next"
         with self.assertRaisesRegex(ValueError, "distribution requires CC BY"):
             annual.verify_layout("transfers", plan, source, {"housing": record})
+
+    def test_capacity_averages_count_both_deliveries_in_the_repeated_hour(self):
+        header = "id;local;utc;zone;product;direction;price;currency;volume;unit"
+        spec = dict(
+            encoding="utf-8", header=header.split(";"), capacityMarket="automatic"
+        )
+        rows = [
+            header,
+            "1;2025-10-26T02:00;2025-10-26T00:00;SE2;automatic;down;10;EUR-MW;70;MW",
+            "2;2025-10-26T02:00;2025-10-26T01:00;SE2;automatic;down;20;EUR-MW;30;MW",
+        ]
+        raw = "\n".join(rows).encode()
+        facts = list(balancing.capacity(raw, spec))
+        self.assertEqual(
+            [(r[1], r[3]) for r in facts], [("hours", 2), ("EUR/MW", 15), ("MW", 50)]
+        )
+        for old, new in [
+            (b"01:00", b"00:00"),
+            (b";30;MW", b";-30;MW"),
+            (b";20;EUR", b";NaN;EUR"),
+            (b";MW", b";MWh"),
+            (b"automatic", b"manual"),
+        ]:
+            with self.subTest(change=new), self.assertRaises(ValueError):
+                list(balancing.capacity(raw.replace(old, new), spec))
+
+    def test_each_withholding_column_must_cover_all_incomes_once(self):
+        header = "year;column;lower;upper;rate"
+        part = dict(
+            encoding="utf-8",
+            header=header.split(";"),
+            columns=["1", "2"],
+            earlierYears=["2019"],
+        )
+        spec = dict(schedules=True, files={"2020": part})
+        report = (
+            f"{header}\n2019;1;0;;5\n2020;1;0;99;10\n2020;2;0;;30\n2020;1;100;;20\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            path = cache / "rates-2020"
+            path.write_text(report)
+            facts = list(annual_public.tax_reports(cache, "rates", spec))
+            self.assertEqual(
+                [(r[2], r[3]) for r in facts], [(2020, 10), (2020, 30), (2020, 20)]
+            )
+            for old, new in [
+                ("100;;20", "101;;20"),
+                ("100;;20", "99;;20"),
+                ("100;;20", "100;200;20"),
+                ("2019", "2021"),
+                (";;30", ";;101"),
+                ("2020;2;0;;30\n", ""),
+            ]:
+                path.write_text(report.replace(old, new))
+                with (
+                    self.subTest(change=new),
+                    self.assertRaisesRegex(ValueError, "withholding"),
+                ):
+                    list(annual_public.tax_reports(cache, "rates", spec))
+
+    def test_domestic_allowance_ignores_destination_dependent_foreign_rates(self):
+        spec = dict(
+            encoding="utf-8",
+            header=["duration", "domestic", "foreign"],
+            years=[2016, 2017],
+            amounts={"day": "Full day"},
+        )
+        raw = b"duration;domestic;foreign\nday;220 kr;normal rate\n"
+        rows = list(annual_public.tax_table(raw, spec))
+        self.assertEqual([(r[2], r[3]) for r in rows], [(2016, 220), (2017, 220)])
+        with self.assertRaisesRegex(ValueError, "category"):
+            list(annual_public.tax_table(raw + b"day;100 kr;other\n", spec))
 
     def test_withholding_gaps_do_not_extend_the_preceding_band(self):
         spec = dict(

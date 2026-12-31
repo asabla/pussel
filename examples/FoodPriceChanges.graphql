@@ -1,0 +1,19 @@
+# Compare annual with headline. The monthly figure uses November as the comparison month.
+query FoodPriceChanges {
+  discover(topic: "economy", search: "inflation livsmedel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      foodPrices(year: 2025) {
+        annual { value unit source { publisher licence } }
+        monthly { value unit }
+      }
+    }
+    headline: findSeries(selection: {
+      economy: { monthlyConsumerDivisions: { index: "CPI", division: "All", statistic: "Annual change", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

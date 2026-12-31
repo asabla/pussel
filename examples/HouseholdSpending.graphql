@@ -1,0 +1,19 @@
+# Both totals are per household. Compare groceries with the single-adult total.
+query HouseholdSpending {
+  discover(topic: "householdEconomy", search: "hushållsutgifter ensamstående") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      householdBudgets(year: 2001) {
+        single { value unit source { publisher licence } }
+        family { value unit }
+      }
+    }
+    groceries: findSeries(selection: {
+      householdEconomy: { singleAdultSpending: { sex: "All", expense: "Groceries", statistic: "Spending" } }
+    }) {
+      edges { node { fact(year: 2001) { value unit } } }
+    }
+  }
+}

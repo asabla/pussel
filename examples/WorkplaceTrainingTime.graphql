@@ -1,0 +1,19 @@
+# Days are per participant. The participation share includes all employed people in its denominator.
+query WorkplaceTrainingTime {
+  discover(topic: "work", search: "personalutbildning arbetstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      trainingDays(year: 2003) {
+        days { value unit source { publisher licence } }
+        participation { value unit }
+      }
+    }
+    timeShare: findSeries(selection: {
+      work: { industryTrainingTime: { sex: "All", industry: "All", statistic: "Working time share" } }
+    }) {
+      edges { node { fact(year: 2003) { value unit } } }
+    }
+  }
+}

@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Did housing allowance keep pace with prices? | [Adjust the annual mean for inflation](#adjust-housing-allowance-for-inflation) |
+| How much faster did food prices rise? | [Compare food and overall inflation](#compare-food-and-overall-inflation) |
+| How many hours support a reserve price? | [Compare electricity reserve markets](#compare-electricity-reserve-markets) |
+| How many households with children received housing allowance? | [Calculate the household share](#calculate-the-family-share-of-recipients) |
 | How close was the third forecast of taxable income? | [Compare Skatteverket and SCB series](#check-a-tax-forecast) |
 | What share of residents live near a green area? | [Compare urban localities](#compare-access-to-green-areas) |
 | How much electricity went to houses? | [Use the county total as the denominator](#calculate-a-consumer-share) |
@@ -163,6 +167,35 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Adjust housing allowance for inflation
+
+Run [HousingAllowancePurchasingPower](../../examples/HousingAllowancePurchasingPower.graphql). It lines up Försäkringskassan’s mean payment and recipient count with Statistics Sweden’s annual average consumer price index. Check the publishers in `columns` and confirm that all three series have values for both years.
+
+| Year | Mean allowance (SEK) | CPI (2020 = 100) | Recipient households |
+| --- | ---: | ---: | ---: |
+| 2024 | 30,746 | 123.59 | 150,068 |
+| 2025 | 24,801 | 124.43 | 137,227 |
+
+To express the 2025 mean in 2024 prices, multiply 24,801 by 123.59 and divide by 124.43. The result is **24,634 SEK**, about **19.9% lower** than the 2024 mean. The recipient population also changed. The comparison describes the average payment in each year and cannot establish how payments changed for the same families.
+
+## Compare food and overall inflation
+
+Run [FoodPriceChanges](../../examples/FoodPriceChanges.graphql). The search for `inflation livsmedel` finds `economy.monthlyConsumerDivisions`. For December 2025, the food and non-alcoholic beverage index rose **3.7%** from the previous December. The all-items CPI rose **0.3%** over the same period. Subtract the second rate from the first to get a gap of **3.4 percentage points**.
+
+The food index also rose 0.3% from November. That figure happens to match the annual all-items rate. Use `Annual change` for both comparisons across years. To compare price levels instead, run [DecemberPriceLevels](../../examples/DecemberPriceLevels.graphql), which uses 2020 as 100.
+
+## Compare electricity reserve markets
+
+Run [ReserveCoverage](../../examples/ReserveCoverage.graphql) for 2025. In bidding zone SE2 the automatic downward reserve market reported **8,652 hours**. The manual market reported **8,760 hours**. The automatic market averaged 20.02 EUR/MW over the hours it reported.
+
+To retrieve the manual market price, change `statistic` in the filtered selection from `Reported hours` to `Mean price`. Keep the direction, zone and year fixed. The difference in coverage means the two averages describe different sets of hours. The annual data cannot establish the price difference over matching hours.
+
+## Calculate the family share of recipients
+
+Run [HousingAllowancePayments](../../examples/HousingAllowancePayments.graphql). In 2025, 113,869 of the 137,227 recipient households were families with children. Divide these counts and multiply by 100 to get **83.0%**. The denominator includes only households that received a payment. This calculation cannot tell you what share of all Swedish families received support.
+
+To compare payments over time, change the year in both selections. The total is in thousands of SEK and the household mean is in SEK.
 
 ## Check a tax forecast
 

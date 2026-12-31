@@ -1,0 +1,19 @@
+# The year refers to the graduating cohort. Destinations can overlap.
+query StudyDestinations {
+  discover(topic: "education", search: "gymnasieexaminerade folkhögskola") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      afterUpperSecondary(year: 2021) {
+        vocational { value unit source { publisher licence } }
+        folk { value unit }
+      }
+    }
+    arts: findSeries(selection: {
+      education: { furtherStudyDestinations: { destination: "Arts and culture", sex: "All", programme: "All", eligibility: "All", statistic: "Share within 1 year" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

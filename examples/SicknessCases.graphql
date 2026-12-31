@@ -1,0 +1,19 @@
+# A person can start several cases. The month is the start of the case.
+query SicknessCases {
+  discover(topic: "incomeSupport", search: "startade sjukfall") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      sicknessStarts(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    allCases: findSeries(selection: {
+      incomeSupport: { sicknessOnsets: { month: "December", sex: "All", age: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -49,7 +49,7 @@ class CountySelection(unittest.TestCase):
             annual.validate_scope("national", plan, {"Region": ["10"]}, categories)
 
     def test_statistical_county_codes_must_agree_with_the_names(self):
-        for axis in ("Region", "Lan"):
+        for axis in ("Region", "Lan", "RegionUtb", "RegionUtbBost", "Boenderegion"):
             names = {code: name for code, (_, name) in annual.COUNTIES.items()}
             plan = dict(provider="SCB", countyAxis=axis, slice={axis: list(names)})
             labels = {"00": "Riket", **names, "0180": "Stockholm"}
@@ -59,6 +59,25 @@ class CountySelection(unittest.TestCase):
             labels["01"] = labels["0180"]
             with self.assertRaisesRegex(ValueError, "unexpected county"):
                 annual.validate_scope("county", plan, codes, categories)
+
+    def test_eight_regions_require_agreement_between_codes_and_names(self):
+        plan = dict(provider="SCB", statisticalRegions="NUTS2")
+        labels = dict(annual.STATISTICAL_REGIONS)
+        codes = {"Region": list(labels)}
+        categories = {"Region": dict(label=labels)}
+        annual.validate_scope("emissions", plan, codes, categories)
+        labels["SE11"] = "Stockholms län"
+        with self.assertRaisesRegex(ValueError, "statistical region"):
+            annual.validate_scope("emissions", plan, codes, categories)
+
+        plan["statisticalRegions"] = "RIKS"
+        labels = {f"RIKS{i}": name for i, name in enumerate(labels.values(), 1)}
+        categories = {"Region": dict(label=labels)}
+        codes = {"Region": list(labels)}
+        annual.validate_scope("output", plan, codes, categories)
+        codes["Region"].pop()
+        with self.assertRaisesRegex(ValueError, "statistical region"):
+            annual.validate_scope("output", plan, codes, categories)
 
     def test_sliced_national_row_must_be_the_swedish_total(self):
         plan = dict(provider="SCB", nationalCode="SE", slice={"Region": ["SE"]})

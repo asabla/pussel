@@ -1,0 +1,19 @@
+# The two physical flows use tonnes. Export value uses thousands of SEK.
+query CerealShipments {
+  discover(topic: "commerce", search: "varuimport ton") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      cerealTrade(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+    exportValue: findSeries(selection: {
+      commerce: { commodityTradeVolumes: { commodity: "Cereals", statistic: "Export value", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

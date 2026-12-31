@@ -1,0 +1,19 @@
+# Output growth is in percent. Employment is in thousands of people.
+query CountyOutputGrowth {
+  discover(topic: "economy", search: "bruttoregionprodukt län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      regionalGrowth(year: 2025) {
+        stockholm { value unit source { publisher licence } }
+        skane { value unit }
+      }
+    }
+    employment: findSeries(selection: {
+      economy: { countyOutput: { accounts: "ESA 2010", county: "Stockholm", statistic: "Employment" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

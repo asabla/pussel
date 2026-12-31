@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,026 | 2,366,295 | 17,289,575 |
+| SCB PxWeb v2 | 3,123 | 2,449,328 | 18,409,390 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -13,12 +13,12 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts and allowances | 9 | 442 | 2,904 |
+| Skatteverket, taxation, forecasts and allowances | 14 | 839 | 3,309 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 71 | 12,318 | 196,511 |
+| Försäkringskassan, social insurance | 73 | 12,615 | 204,071 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
@@ -33,7 +33,7 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Formas, research applications and funding | 2 | 40 | 368 |
 | Vinnova, funding calls | 1 | 3 | 56 |
 | Digg, purchasing survey | 1 | 4 | 12 |
-| Svenska kraftnät, prices and balancing energy | 3 | 72 | 350 |
+| Svenska kraftnät, prices, balancing energy and reserve capacity | 5 | 120 | 503 |
 | Post- och telestyrelsen, broadband and mobile coverage | 3 | 108 | 342 |
 | Pensionärernas Riksorganisation, digital participation survey | 1 | 148 | 148 |
 | Statens veterinärmedicinska anstalt, wildlife and human case reports | 7 | 46 | 229 |
@@ -102,13 +102,36 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,496** | **3,123,621** | **22,469,110** |
+| **Total** | **10,602** | **3,207,396** | **23,597,043** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,496 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,225 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,602 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,331 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Prices, reserves and household finances
+
+Revision 2 on 31 December 2026 adds 106 previously unlinked datasets across 17 subjects. These contribute 83,775 series and 1,127,933 numeric observations. The ranges below show the first and last years with values across each feed. Individual series can cover shorter periods or have gaps.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 97 | 83,033 | 1,119,815 | 1950–2025 | CC0 1.0 |
+| Skatteverket | 5 | 397 | 405 | 2016–2025 | CC0 1.0 |
+| Försäkringskassan | 2 | 297 | 7,560 | 2000–2025 | CC BY 4.0 |
+| Svenska kraftnät | 2 | 48 | 153 | 2022–2025 | CC BY 4.0 |
+
+**Market coverage.** [Svenska kraftnät](https://data.svk.se/) publishes automatic and manual frequency restoration reserve capacity. Pussel groups hourly reports by Swedish delivery year, market, bidding zone and direction. Price and capacity are unweighted hourly means. Missing reports contribute neither a price nor an hour. Each repeated autumn hour has its own UTC timestamp. Capacity in MW and activated energy in MWh measure different things.
+
+**Benefits and taxes.** [Försäkringskassan](https://www.forsakringskassan.se/) supplies monthly sickness starts across all durations and annual housing allowance payments by household type. Both agencies’ data are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Skatteverket supplies 2016–2017 domestic travel amounts, 2017 meal values and three lump sum withholding schedules. Each schedule combines six tax years from 2020 to 2025. Select the applicable year, column and annual income band before reading the rate.
+
+**Prices and trade.** The consumer price division indices use 2020 as 100. The historical product series use 1980. Monthly trade by commodity covers Combined Nomenclature chapters 01–50 with adjustments for nonresponse. The reporting threshold for dispatches to other EU countries increased in 2025. Some measures overlap older releases by year or classification. Do not sum alternative presentations of the same population.
+
+**Geography and accounting.** The eight statistical regions use common labels across production, hiring time and emissions. Counties use a separate filter. The regional air accounts attribute emissions to Swedish economic activity. The transport subset covers road transport only. Regional output and disposable income retain separate ESA 95 and ESA 2010 editions. Capital and income account totals use millions of SEK while per-person figures use thousands.
+
+**Migration and education.** Migration histories cover ages 16–44 from 1990 through 2021. Use individual fields of study. The published all-fields option in the history tables returns zeros. The education survey changed in 2017 and later migration cohorts have less time for a return move. The previous-residence table for emigrants labels its count as immigrants. Its title, movement categories and totals agree with the emigration series. Vocational programme applicants can submit multiple applications. Some small counts are rounded for confidentiality. Course demand uses county of residence and graduate income uses county of study.
+
+SCB also distributes these additions from Finansinspektionen, Universitetskanslersämbetet and Jordbruksverket. Use the reading’s source to identify the publisher.
 
 ## Localities, work and accounts
 
-The 31 December release adds 107 previously unlinked datasets, 149,362 series and 1,172,969 numeric values across 19 subjects. Each input adds one portal record. The ten annual tax base files form one input.
+Revision 1 on 31 December 2026 adds 107 previously unlinked datasets, 149,362 series and 1,172,969 numeric values across 19 subjects. Each input adds one portal record. The ten annual tax base files form one input.
 
 | Feed | Inputs | Series | Numeric values | Years with values | Licence |
 | --- | ---: | ---: | ---: | --- | --- |

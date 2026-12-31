@@ -1,0 +1,19 @@
+# Hold birthplace, age, sex, study level and migration history fixed across fields of study.
+query FirstImmigration {
+  discover(topic: "migration", search: "migrationstyp utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    migration {
+      firstMoves(year: 2021) {
+        science { value unit source { publisher licence } }
+        health { value unit }
+      }
+    }
+    business: findSeries(selection: {
+      migration: { movesByPriorResidence: { flow: "Immigration", sex: "Women", age: "25–34", birthplace: "Born abroad", history: "First move", level: "Post-secondary 3+ years", field: "Social sciences, law and business" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

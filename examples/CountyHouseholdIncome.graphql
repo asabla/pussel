@@ -1,0 +1,19 @@
+# Income per resident uses thousands of SEK. The county total uses millions.
+query CountyHouseholdIncome {
+  discover(topic: "householdEconomy", search: "disponibla inkomster län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      countyIncome(year: 2025) {
+        stockholm { value unit source { publisher licence } }
+        skane { value unit }
+      }
+    }
+    countyTotal: findSeries(selection: {
+      householdEconomy: { countyIncomeFlows: { accounts: "ESA 2010", county: "Skåne", transaction: "Net disposable income", statistic: "Total" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

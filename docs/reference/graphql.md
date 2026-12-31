@@ -11,6 +11,26 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Prices, reserves and household finances
+
+Each example starts with a Swedish discovery term and returns readings under `sweden`. Use a measure’s `classifications` to see available choices.
+
+| Question | Examples | What to keep fixed |
+| --- | --- | --- |
+| Did housing allowance keep pace with prices? | [Compare payments and CPI](../../examples/HousingAllowancePurchasingPower.graphql) | Annual average prices and the population receiving payments |
+| How did food prices change? | [Food inflation](../../examples/FoodPriceChanges.graphql) · [Index levels](../../examples/DecemberPriceLevels.graphql) | Month, comparison period and interest rate treatment |
+| How much reserve capacity was reported? | [Reserve markets](../../examples/ReserveCoverage.graphql) | Zone, direction and reported hours |
+| How many sickness cases started and how many households received support? | [Sickness starts](../../examples/SicknessCases.graphql) · [Housing allowance](../../examples/HousingAllowancePayments.graphql) | Starting month for cases and household type for payments |
+| What did employers use to value benefits? | [Travel and meals](../../examples/DomesticAllowances.graphql) | Tax year and benefit category |
+| How do trade values relate to mass? | [Cereal shipments](../../examples/CerealShipments.graphql) | Commodity, trade direction and month |
+| How do spending and saving differ? | [Household spending](../../examples/HouseholdSpending.graphql) · [Net saving](../../examples/HouseholdNetSaving.graphql) · [Financial positions](../../examples/DomesticSectorAccounts.graphql) | Population, accounting period and monetary scale |
+| How do regions compare? | [Output growth](../../examples/CountyOutputGrowth.graphql) · [Disposable income](../../examples/CountyHouseholdIncome.graphql) · [Hiring time](../../examples/RegionalHiringTime.graphql) | County for output and income, statistical region for recruitment |
+| How much rent did a dwelling cost? | [Rent units](../../examples/ApartmentRentUnits.graphql) | Dwelling type and year basis |
+| Which emissions came from road transport? | [Transport industry](../../examples/TransportIndustry.graphql) | Industry, region, scope and pollutant |
+| How does first immigration vary by education? | [First moves](../../examples/FirstImmigration.graphql) | Birthplace, sex, age and education level |
+| Where did graduates study next? | [Study destinations](../../examples/StudyDestinations.graphql) · [Vocational competition](../../examples/VocationalCompetition.graphql) | Graduation cohort for destinations, programme start year for applications |
+| How much time went to staff training? | [Training days](../../examples/WorkplaceTrainingTime.graphql) | Sector and population used as the denominator |
+
 ## Localities, work and accounts
 
 Start with `discover` and follow the measure path to its classifications. The examples below pair an annual comparison with a filtered series. All paths start under `sweden`.
@@ -735,7 +755,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 10,225 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,331 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

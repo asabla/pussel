@@ -1,0 +1,19 @@
+# Road transport emissions are included in the industry total. Methane is measured in tonnes.
+query TransportIndustry {
+  discover(topic: "environmentalEconomy", search: "växthusgaser transporter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    environmentalEconomy {
+      transportIndustryEmissions(year: 2022) {
+        total { value unit source { publisher licence } }
+        transport { value unit }
+      }
+    }
+    methane: findSeries(selection: {
+      environmentalEconomy: { industryAirEmissions: { scope: "Road transport", region: "Stockholm", industry: "Transport and storage", pollutant: "Methane" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

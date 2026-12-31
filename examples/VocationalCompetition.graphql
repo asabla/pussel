@@ -1,0 +1,20 @@
+# One applicant can submit multiple applications. Use the published ratios.
+query VocationalCompetition {
+  discover(topic: "adultEducation", search: "sökande studietakt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      vocationalDemand(year: 2025) {
+        applicants { value unit source { publisher licence } }
+        places { value unit }
+        ratio { value unit }
+      }
+    }
+    eligible: findSeries(selection: {
+      adultEducation: { vocationalPlaceDemand: { sex: "All", field: "All", pace: "All", format: "All", statistic: "Eligible per place" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

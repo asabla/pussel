@@ -1,0 +1,19 @@
+# The meal benefit is a taxable value, separate from domestic travel allowances.
+query DomesticAllowances {
+  discover(topic: "taxation", search: "traktamente tjänsteresa") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      travelAllowances(year: 2017) {
+        day { value unit source { publisher licence } }
+        night { value unit }
+      }
+    }
+    lunch: findSeries(selection: {
+      taxation: { mealBenefitAmounts: { category: "Lunch or dinner" } }
+    }) {
+      edges { node { fact(year: 2017) { value unit } } }
+    }
+  }
+}

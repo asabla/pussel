@@ -1,0 +1,19 @@
+# All three indices have the same base year, 2020.
+query DecemberPriceLevels {
+  discover(topic: "economy", search: "KPIF konsumentpriser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      consumerPriceLevels(year: 2025) {
+        headline { value unit source { publisher licence } }
+        fixed { value unit }
+      }
+    }
+    food: findSeries(selection: {
+      economy: { monthlyConsumerDivisions: { index: "CPI", division: "Food and non-alcoholic beverages", statistic: "Index", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

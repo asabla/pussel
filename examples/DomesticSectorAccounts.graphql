@@ -1,0 +1,19 @@
+# A transaction during the year and a closing balance are different quantities.
+query DomesticSectorAccounts {
+  discover(topic: "finance", search: "finansräkenskaper ställningsvärden") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      financialPositions(year: 2013) {
+        flows { value unit source { publisher licence } }
+        stock { value unit }
+      }
+    }
+    assets: findSeries(selection: {
+      finance: { annualSectorHistory: { sector: "Domestic sectors", item: "Financial assets", statistic: "Positions" } }
+    }) {
+      edges { node { fact(year: 2013) { value unit } } }
+    }
+  }
+}

@@ -300,7 +300,17 @@ def validate_counties(key, plan, codes, cats):
             continue
         if axis == "Folkbokföring län" and plan["provider"] == "CSN":
             expected[str(position + 3)] = f"{code} {official}"
-        elif axis in ("Region", "Lan") and plan["provider"] == "SCB":
+        elif (
+            axis
+            in (
+                "Region",
+                "Lan",
+                "RegionUtb",
+                "RegionUtbBost",
+                "Boenderegion",
+            )
+            and plan["provider"] == "SCB"
+        ):
             expected[code] = official
         elif axis == "Region" and plan["provider"] == "FOHM":
             expected[code] = f"{code} {official}"
@@ -334,6 +344,39 @@ PRODUCTION_AREAS = {
     "0170": "Nedre Norrland",
     "0180": "Övre Norrland",
 }
+
+
+# Both code lists refer to Sweden's eight statistical regions. They must
+# agree on the geography before earnings and emissions can share filters.
+STATISTICAL_REGIONS = {
+    "SE11": "Stockholm",
+    "SE12": "Östra Mellansverige",
+    "SE21": "Småland med öarna",
+    "SE22": "Sydsverige",
+    "SE23": "Västsverige",
+    "SE31": "Norra Mellansverige",
+    "SE32": "Mellersta Norrland",
+    "SE33": "Övre Norrland",
+}
+
+
+def validate_statistical_regions(key, plan, codes, cats):
+    expected = STATISTICAL_REGIONS
+    if plan["statisticalRegions"] == "RIKS":
+        expected = {
+            f"RIKS{index}": "Stockholms län" if index == 1 else label
+            for index, label in enumerate(STATISTICAL_REGIONS.values(), start=1)
+        }
+    require(
+        plan["provider"] == "SCB"
+        and plan["statisticalRegions"] in ("RIKS", "NUTS2")
+        and codes["Region"] == list(expected)
+        and all(
+            cats["Region"]["label"][code].strip().casefold() == label.casefold()
+            for code, label in expected.items()
+        ),
+        key + " unexpected statistical region",
+    )
 
 
 def validate_localities(key, plan, codes, cats):
@@ -433,7 +476,9 @@ def validate_scope(key, plan, codes, cats):
             key + " unexpected registration categories",
         )
 
-    if plan.get("localityAxis"):
+    if plan.get("statisticalRegions"):
+        validate_statistical_regions(key, plan, codes, cats)
+    elif plan.get("localityAxis"):
         validate_localities(key, plan, codes, cats)
     elif plan.get("productionAreas"):
         require(
@@ -751,6 +796,7 @@ def jsonstat(key, plan, raw, source):
     if not (
         plan.get("settlementGroups")
         or plan.get("productionAreas")
+        or plan.get("statisticalRegions")
         or plan.get("localityAxis") == "Region"
         or plan.get("countyAxis") == "Region"
     ):
@@ -1245,6 +1291,7 @@ def build(cache, plans, records, retrieved):
                     "throughYear",
                     "countyAxis",
                     "localityAxis",
+                    "statisticalRegions",
                     "settlementGroups",
                     "productionAreas",
                     "officialCountyNames",

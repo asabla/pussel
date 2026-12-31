@@ -2,7 +2,7 @@
 
 Pussel is a read-only GraphQL API for Swedish public data. Search in English or Swedish, explore a measure’s definition and compare years across publishers. Each reading carries its unit and source. You can start with a question like *How much water does Swedish industry use?* without finding a table number first.
 
-The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-31.1) covers **89 subjects**, **3,123,621 annual series** and **22,469,110 numeric observations** from 98 provider feeds. The searchable catalogue contains 27,085 records. Of those, 10,225 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
+The [reviewed data release](https://github.com/asabla/pussel/releases/tag/data-2026-12-31.2) covers **89 subjects**, **3,207,396 annual series** and **23,597,043 numeric observations** from 98 provider feeds. The searchable catalogue contains 27,085 records. Of those, 10,331 datasets link directly to observations. Use `discover` for available measures or `portal(hasData: true)` to browse the linked datasets.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ Install Docker with Compose v2. From the repository root or an unpacked Compose 
 docker compose up --build
 ```
 
-The first build downloads images and, from source, .NET packages. Compose installs the reviewed catalogue and all subjects in PostgreSQL before starting the API. The data download is about 165 MiB. Allow several minutes for indexing. To start with only the water data for this example, run `PUSSEL_SUBJECTS=water docker compose up --build`.
+The first build downloads images and, from source, .NET packages. Compose installs the reviewed catalogue and all subjects in PostgreSQL before starting the API. The data download is about 170 MiB. Allow several minutes for indexing. To start with only the water data for this example, run `PUSSEL_SUBJECTS=water docker compose up --build`.
 
 GraphQL clients need only the API URL. See [selective installs, offline use and Parquet exports](docs/how-to/data.md) for other ways to work with the data.
 
@@ -39,10 +39,14 @@ Send client requests to `POST /graphql`. Stop Compose with Ctrl+C. The local dat
 
 | I want to… | Start here |
 | --- | --- |
+| Adjust housing allowance for inflation | [Compare two publishers in one query](docs/how-to/analysis.md#adjust-housing-allowance-for-inflation) |
+| Compare food prices with overall inflation | [Match the comparison month](docs/how-to/analysis.md#compare-food-and-overall-inflation) |
+| Check electricity reserve prices | [Compare coverage before prices](docs/how-to/analysis.md#compare-electricity-reserve-markets) |
+| Explore the latest additions | [Browse 20 examples](docs/reference/graphql.md#prices-reserves-and-household-finances) |
 | Check how close the tax forecast was | [Compare tax and payroll data](docs/how-to/analysis.md#check-a-tax-forecast) |
 | Compare access to green areas | [Choose a distance and locality](docs/how-to/analysis.md#compare-access-to-green-areas) |
 | Analyse energy use by consumer | [Calculate the share used by houses](docs/how-to/analysis.md#calculate-a-consumer-share) |
-| Explore the latest additions | [Browse 22 examples across 19 subjects](docs/reference/graphql.md#localities-work-and-accounts) |
+| Explore localities, work and accounts | [Browse 22 examples across 19 subjects](docs/reference/graphql.md#localities-work-and-accounts) |
 | Learn the query workflow | [Discover and compare wild berry production](docs/tutorials/first-comparison.md) |
 | Compare electricity contracts | [Hold usage and zone constant](docs/how-to/analysis.md#compare-electricity-contracts) |
 | Track parental leave by age | [Choose a birth cohort](docs/how-to/analysis.md#compare-parental-leave-by-age) |

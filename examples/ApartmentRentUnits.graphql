@@ -1,0 +1,19 @@
+# This margin belongs to the per-dwelling rent.
+query ApartmentRentUnits {
+  discover(topic: "housing", search: "årshyra lägenhet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      apartmentRents(year: 2014) {
+        dwelling { value unit source { publisher licence } }
+        area { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      housing: { annualApartmentRent: { owner: "All", yearBasis: "Construction", period: "All", dwelling: "All", statistic: "Rent margin" } }
+    }) {
+      edges { node { fact(year: 2014) { value unit } } }
+    }
+  }
+}

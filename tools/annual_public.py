@@ -301,7 +301,28 @@ def lump_sum_tax(raw, spec):
         raise ValueError("Incomplete withholding bands")
 
 
+def standard_amounts(raw, spec):
+    seen = set()
+    for label, amount, *_ in table(raw, spec):
+        if label in seen or label not in spec["amounts"]:
+            raise ValueError("Unexpected standard amount category")
+        seen.add(label)
+        # Domestic allowances are fixed sums. The foreign column refers to
+        # destination-specific rates and cannot be expressed as a flat sum.
+        for year in spec["years"]:
+            yield cell(
+                dict(Category=spec["amounts"][label]),
+                year,
+                "SEK",
+                int(amount.removesuffix(" kr")),
+            )
+    if seen != set(spec["amounts"]):
+        raise ValueError("Missing standard amount")
+
+
 def tax_table(raw, spec):
+    if spec.get("amounts"):
+        return standard_amounts(raw, spec)
     if spec.get("lumpSum"):
         return lump_sum_tax(raw, spec)
     return vat(raw, spec)
@@ -336,7 +357,29 @@ def tax_base(cache, key, spec):
             raise ValueError("Incomplete tax base report")
 
 
+def withholding_schedules(cache, key, files):
+    for year, part in files.items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        next_lower = {}
+        for period, column, lower, upper, rate in table(raw, part):
+            if period != year:
+                if period not in part.get("earlierYears", []):
+                    raise ValueError("Unexpected withholding year")
+                continue
+            if int(lower) != next_lower.get(column, 0) or not 0 <= int(rate) <= 100:
+                raise ValueError("Unexpected withholding threshold or rate")
+            if upper and int(upper) < int(lower):
+                raise ValueError("Reversed withholding band")
+            next_lower[column] = int(upper) + 1 if upper else None
+            band = f"{lower}–{upper}" if upper else lower + "+"
+            yield cell(dict(Column=column, IncomeBand=band), year, "percent", int(rate))
+        if next_lower != dict.fromkeys(part["columns"]):
+            raise ValueError("Incomplete withholding schedule")
+
+
 def tax_reports(cache, key, spec):
+    if spec.get("schedules"):
+        return withholding_schedules(cache, key, spec["files"])
     if spec.get("taxBase"):
         return tax_base(cache, key, spec)
     if spec.get("travel"):

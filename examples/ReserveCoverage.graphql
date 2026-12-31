@@ -1,0 +1,20 @@
+# Compare observed hours first. Prices and MW are means over the hours reported for each product.
+query ReserveCoverage {
+  discover(topic: "energy", search: "kapacitetsmarknad nedreglering") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      reserveCapacity(year: 2025) {
+        hours { value unit source { publisher licence } }
+        price { value unit }
+        capacity { value unit }
+      }
+    }
+    manualHours: findSeries(selection: {
+      energy: { frequencyRestorationCapacity: { restoration: "Manual", zone: "SE2", direction: "Down", statistic: "Reported hours" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

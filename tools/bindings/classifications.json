@@ -92177,5 +92177,1399 @@
         "ContentsCode"
       ]
     }
+  },
+  "frequencyRestorationCapacity": {
+    "dimensions": [
+      "Restoration",
+      "Zone",
+      "Direction",
+      "Statistic"
+    ],
+    "sources": {
+      "Svk-automatic-capacity": [
+        "=Automatic",
+        "Zone",
+        "Direction",
+        "Statistic"
+      ],
+      "Svk-manual-capacity": [
+        "=Manual",
+        "Zone",
+        "Direction",
+        "Statistic"
+      ]
+    }
+  },
+  "sicknessOnsets": {
+    "dimensions": [
+      "Month",
+      "Sex",
+      "Age"
+    ],
+    "sources": {
+      "FK-new-sickness": [
+        "manad",
+        "kon_kod",
+        "aldersklass"
+      ]
+    }
+  },
+  "housingBenefitPayments": {
+    "dimensions": [
+      "Household",
+      "Statistic"
+    ],
+    "sources": {
+      "FK-paid-housing": [
+        "hushtyp",
+        "Measure"
+      ]
+    }
+  },
+  "domesticTravelAmounts": {
+    "dimensions": [
+      "Category"
+    ],
+    "sources": {
+      "Skatteverket-domestic-travel": [
+        "Category"
+      ]
+    }
+  },
+  "mealBenefitAmounts": {
+    "dimensions": [
+      "Category"
+    ],
+    "sources": {
+      "Skatteverket-meal-values": [
+        "Category"
+      ]
+    }
+  },
+  "lumpSumWithholding": {
+    "dimensions": [
+      "Schedule",
+      "Column",
+      "Income Band"
+    ],
+    "sources": {
+      "Skatteverket-ordinary-withholding": [
+        "=General",
+        "Column",
+        "IncomeBand"
+      ],
+      "Skatteverket-ocean-withholding": [
+        "=Distant waters",
+        "Column",
+        "IncomeBand"
+      ],
+      "Skatteverket-coastal-withholding": [
+        "=Near waters",
+        "Column",
+        "IncomeBand"
+      ]
+    }
+  },
+  "monthlyConsumerDivisions": {
+    "dimensions": [
+      "Index",
+      "Division",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB6612": [
+        "=CPI",
+        "VaruTjanstegrupp",
+        "ContentsCode",
+        "Month"
+      ],
+      "TAB6613": [
+        "=Fixed interest CPI",
+        "VaruTjanstegrupp",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "ownershipCostIndices": {
+    "dimensions": [
+      "Component",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB6625": [
+        "VaruTjanstegrupp",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "productPriceHistory": {
+    "dimensions": [
+      "Product",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB5160": [
+        "Produktgrupp",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "annualBasketLinks": {
+    "dimensions": [
+      "Category",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB2078": [
+        "VaruTjansteRB",
+        "ContentsCode"
+      ]
+    }
+  },
+  "monthlyBasketWeights": {
+    "dimensions": [
+      "Category",
+      "Month"
+    ],
+    "sources": {
+      "TAB2079": [
+        "VaruTjansteRB",
+        "Month"
+      ]
+    }
+  },
+  "commodityTradeVolumes": {
+    "dimensions": [
+      "Commodity",
+      "Statistic",
+      "Month"
+    ],
+    "sources": {
+      "TAB1631": [
+        "VarugruppKN",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "productTradeValues": {
+    "dimensions": [
+      "Product",
+      "Flow",
+      "Month"
+    ],
+    "sources": {
+      "TAB1649": [
+        "SPIN2007Original",
+        "ContentsCode",
+        "Month"
+      ]
+    }
+  },
+  "annualSectorHistory": {
+    "dimensions": [
+      "Sector",
+      "Item",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1193": [
+        "Sektor",
+        "Kontopost",
+        "ContentsCode"
+      ]
+    }
+  },
+  "quarterlySectorHistory": {
+    "dimensions": [
+      "Sector",
+      "Item",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB1207": [
+        "Sektor",
+        "Kontopost",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "productivityGrowthFactors": {
+    "dimensions": [
+      "Industry",
+      "Factor"
+    ],
+    "sources": {
+      "TAB2829": [
+        "SNI2007",
+        "Tillvaxttakt"
+      ]
+    }
+  },
+  "earlierValueAddedComponents": {
+    "dimensions": [
+      "Industry",
+      "Item"
+    ],
+    "sources": {
+      "TAB3129": [
+        "SNI2007",
+        "Transaktionspost"
+      ]
+    }
+  },
+  "annualSectorFlows": {
+    "dimensions": [
+      "Sector",
+      "Transaction"
+    ],
+    "sources": {
+      "TAB3573": [
+        "Sektor",
+        "Transaktionspost"
+      ]
+    }
+  },
+  "quarterlySectorFlows": {
+    "dimensions": [
+      "Sector",
+      "Transaction",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB3574": [
+        "Sektor",
+        "Transaktionspost",
+        "Quarter"
+      ]
+    }
+  },
+  "countyOutput": {
+    "dimensions": [
+      "Accounts",
+      "County",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3138": [
+        "=ESA 2010",
+        "Region",
+        "ContentsCode"
+      ],
+      "TAB856": [
+        "=ESA 95",
+        "Region",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryOutputByCounty": {
+    "dimensions": [
+      "Edition",
+      "County",
+      "Industry",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3140": [
+        "=ESA 2010 / SNI 2007",
+        "Region",
+        "SNI2007",
+        "ContentsCode"
+      ],
+      "TAB857": [
+        "=ESA 95 / SNI 2007",
+        "Region",
+        "SNI2007",
+        "ContentsCode"
+      ],
+      "TAB858": [
+        "=ESA 95 / SNI 2002",
+        "Region",
+        "SNI2002",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryOutputByRegion": {
+    "dimensions": [
+      "Edition",
+      "Region",
+      "Industry",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3141": [
+        "=ESA 2010 / SNI 2007",
+        "Region",
+        "SNI2007",
+        "ContentsCode"
+      ],
+      "TAB859": [
+        "=ESA 95 / SNI 2007",
+        "Region",
+        "SNI2007",
+        "ContentsCode"
+      ],
+      "TAB860": [
+        "=ESA 95 / SNI 2002",
+        "Region",
+        "SNI2002",
+        "ContentsCode"
+      ]
+    }
+  },
+  "regionalFixedInvestment": {
+    "dimensions": [
+      "Classification",
+      "Region",
+      "Industry"
+    ],
+    "sources": {
+      "TAB862": [
+        "=SNI 2007",
+        "Region",
+        "SNI2007"
+      ],
+      "TAB863": [
+        "=SNI 2002",
+        "Region",
+        "SNI2002"
+      ]
+    }
+  },
+  "countyIncomeFlows": {
+    "dimensions": [
+      "Accounts",
+      "County",
+      "Transaction",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3139": [
+        "=ESA 2010",
+        "Region",
+        "Transaktionspost",
+        "ContentsCode"
+      ],
+      "TAB946": [
+        "=ESA 95",
+        "Region",
+        "Transaktionspost",
+        "ContentsCode"
+      ]
+    }
+  },
+  "industryAirEmissions": {
+    "dimensions": [
+      "Scope",
+      "Region",
+      "Industry",
+      "Pollutant"
+    ],
+    "sources": {
+      "TAB4632": [
+        "=All sources",
+        "Region",
+        "SNI2007",
+        "AmneMiljo"
+      ],
+      "TAB4633": [
+        "=Road transport",
+        "Region",
+        "SNI2007",
+        "AmneMiljo"
+      ]
+    }
+  },
+  "countyAirEmissions": {
+    "dimensions": [
+      "County",
+      "Activity",
+      "Pollutant"
+    ],
+    "sources": {
+      "TAB4637": [
+        "Region",
+        "SNI2007",
+        "AmneMiljo"
+      ]
+    }
+  },
+  "enterpriseSizeByIndustry": {
+    "dimensions": [
+      "Classification",
+      "Industry",
+      "Size",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1171": [
+        "=SNI 2002",
+        "SNI2002",
+        "Storleksklass",
+        "ContentsCode"
+      ],
+      "TAB1172": [
+        "=SNI 2007",
+        "SNI2007",
+        "Storleksklass",
+        "ContentsCode"
+      ]
+    }
+  },
+  "historicalEnterpriseSize": {
+    "dimensions": [
+      "Size",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB888": [
+        "Storleksklass",
+        "ContentsCode"
+      ]
+    }
+  },
+  "ownersWithEmployment": {
+    "dimensions": [
+      "Industry",
+      "Employment",
+      "Age",
+      "Sex"
+    ],
+    "sources": {
+      "TAB4080": [
+        "SNI2007",
+        "Kombinator",
+        "Alder",
+        "Kon"
+      ]
+    }
+  },
+  "countyProductionUnits": {
+    "dimensions": [
+      "County",
+      "Industry",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3513": [
+        "Region",
+        "SNI2007",
+        "ContentsCode"
+      ]
+    }
+  },
+  "crossBorderSalesBarriers": {
+    "dimensions": [
+      "Barrier",
+      "Group",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4892": [
+        "TypProblem",
+        "Redovisningsgrupp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "landPerFarm": {
+    "dimensions": [
+      "Farm Type",
+      "Land Use",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB526": [
+        "Typologi",
+        "Arealanvandning",
+        "ContentsCode"
+      ]
+    }
+  },
+  "researchOperatingCosts": {
+    "dimensions": [
+      "Scope",
+      "Industry",
+      "Product"
+    ],
+    "sources": {
+      "TAB1406": [
+        "=All research",
+        "SNI92",
+        "ProdSNI97"
+      ],
+      "TAB1408": [
+        "=Services",
+        "SNI92",
+        "ProdSNI97"
+      ]
+    }
+  },
+  "universityResearchEffort": {
+    "dimensions": [
+      "County",
+      "Field"
+    ],
+    "sources": {
+      "TAB3943": [
+        "Region",
+        "VerksOmrUoH"
+      ]
+    }
+  },
+  "agencyResearchByCounty": {
+    "dimensions": [
+      "County",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4964": [
+        "Region",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "singleAdultSpending": {
+    "dimensions": [
+      "Sex",
+      "Expense",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1463": [
+        "Kon",
+        "Utgiftsslag",
+        "ContentsCode"
+      ]
+    }
+  },
+  "coupleSpendingByAge": {
+    "dimensions": [
+      "Age",
+      "Expense",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1464": [
+        "Alder",
+        "Utgiftsslag",
+        "ContentsCode"
+      ]
+    }
+  },
+  "coupleSpendingByChildren": {
+    "dimensions": [
+      "Children",
+      "Expense",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1465": [
+        "Barn",
+        "Utgiftsslag",
+        "ContentsCode"
+      ]
+    }
+  },
+  "incomeByDwellingSize": {
+    "dimensions": [
+      "Tenure",
+      "Household",
+      "Dwelling",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1735": [
+        "Upplatelseform",
+        "Hushallstyp",
+        "Lagenhetstyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "incomeCompositionByOrigin": {
+    "dimensions": [
+      "Component",
+      "Birthplace",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1749": [
+        "Inkomstkomponenter",
+        "Fodelseland",
+        "ContentsCode"
+      ]
+    }
+  },
+  "householdIncomeDistribution": {
+    "dimensions": [
+      "Household",
+      "Age",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB940": [
+        "Hushallstyp",
+        "Alder",
+        "ContentsCode"
+      ]
+    }
+  },
+  "householdsByAccommodation": {
+    "dimensions": [
+      "Household",
+      "Housing",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1528": [
+        "Hushallstyp",
+        "Boendeform",
+        "ContentsCode"
+      ]
+    }
+  },
+  "householdSizesByHousing": {
+    "dimensions": [
+      "Household Size",
+      "Housing",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1529": [
+        "Hushallsstorlek",
+        "Boendeform",
+        "ContentsCode"
+      ]
+    }
+  },
+  "residentsByAccommodation": {
+    "dimensions": [
+      "Age",
+      "Sex",
+      "Housing",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB632": [
+        "Alder",
+        "Kon",
+        "Boendeform",
+        "ContentsCode"
+      ]
+    }
+  },
+  "annualApartmentRent": {
+    "dimensions": [
+      "Owner",
+      "Year Basis",
+      "Period",
+      "Dwelling",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB754": [
+        "Agarkategori",
+        "NybyggArVardeAr",
+        "Arsintervall",
+        "Lagenhetstyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "cooperativeJanuaryFees": {
+    "dimensions": [
+      "Year Basis",
+      "Period",
+      "Dwelling",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB760": [
+        "NybyggArVardeAr",
+        "Arsintervall",
+        "Lagenhetstyp",
+        "ContentsCode"
+      ]
+    }
+  },
+  "housingCostByCompletion": {
+    "dimensions": [
+      "Tenure",
+      "Household",
+      "Period",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB765": [
+        "Upplatelseform",
+        "Hushallstyp",
+        "Fardigstallandear",
+        "ContentsCode"
+      ]
+    }
+  },
+  "movesByStudyField": {
+    "dimensions": [
+      "Sex",
+      "Age",
+      "Birthplace",
+      "Level",
+      "Field",
+      "Flow"
+    ],
+    "sources": {
+      "TAB4003": [
+        "Kon",
+        "Alder",
+        "NationellBakgrund",
+        "UtbildningsNiva",
+        "UtbinriktnSUN2000",
+        "ContentsCode"
+      ]
+    }
+  },
+  "movesByPriorResidence": {
+    "dimensions": [
+      "Flow",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "History",
+      "Level",
+      "Field"
+    ],
+    "sources": {
+      "TAB4004": [
+        "=Immigration",
+        "Kon",
+        "Alder",
+        "NationellBakgrund",
+        "Migrationstyp",
+        "UtbildningsNiva",
+        "UtbinriktnSUN2000"
+      ],
+      "TAB4006": [
+        "=Emigration",
+        "Kon",
+        "Alder",
+        "NationellBakgrund",
+        "Migrationstyp",
+        "UtbildningsNiva",
+        "UtbinriktnSUN2000"
+      ]
+    }
+  },
+  "movesBySubsequentReturn": {
+    "dimensions": [
+      "Flow",
+      "Sex",
+      "Age",
+      "Birthplace",
+      "History",
+      "Level",
+      "Field"
+    ],
+    "sources": {
+      "TAB4005": [
+        "=Immigration",
+        "Kon",
+        "Alder",
+        "NationellBakgrund",
+        "Migrationstyp",
+        "UtbildningsNiva",
+        "UtbinriktnSUN2000"
+      ],
+      "TAB4007": [
+        "=Emigration",
+        "Kon",
+        "Alder",
+        "NationellBakgrund",
+        "Migrationstyp",
+        "UtbildningsNiva",
+        "UtbinriktnSUN2000"
+      ]
+    }
+  },
+  "foreignBornDegrees": {
+    "dimensions": [
+      "Degree",
+      "Origin",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1115": [
+        "Examen",
+        "Varldsdel",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "educatedAdultActivity": {
+    "dimensions": [
+      "Activity",
+      "Subject",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB1567": [
+        "HuvVerks",
+        "OmrAmne",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "contractsBySubject": {
+    "dimensions": [
+      "Contract",
+      "Subject",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB373": [
+        "AnstForm",
+        "OmrAmne",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "contractsByMatch": {
+    "dimensions": [
+      "Contract",
+      "Match",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB374": [
+        "AnstForm",
+        "Overensstammelse",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "graduateContractsByDegree": {
+    "dimensions": [
+      "Degree",
+      "Field",
+      "Sex",
+      "Contract"
+    ],
+    "sources": {
+      "TAB371": [
+        "Examenstyp",
+        "UtbildnInriktn",
+        "Kon",
+        "AnstForm"
+      ]
+    }
+  },
+  "graduateActivityByDegree": {
+    "dimensions": [
+      "Degree",
+      "Field",
+      "Sex",
+      "Activity"
+    ],
+    "sources": {
+      "TAB1566": [
+        "Examenstyp",
+        "UtbildnInriktn",
+        "Kon",
+        "HuvSyss"
+      ]
+    }
+  },
+  "universityStudentAges": {
+    "dimensions": [
+      "Sex",
+      "Age"
+    ],
+    "sources": {
+      "TAB3517": [
+        "Kon",
+        "Alder"
+      ]
+    }
+  },
+  "furtherStudyDestinations": {
+    "dimensions": [
+      "Destination",
+      "Sex",
+      "Programme",
+      "Eligibility",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5682": [
+        "=Higher vocational",
+        "Kon",
+        "Program",
+        "Behorighet",
+        "ContentsCode"
+      ],
+      "TAB5686": [
+        "=Folk high school",
+        "Kon",
+        "Program",
+        "Behorighet",
+        "ContentsCode"
+      ],
+      "TAB5689": [
+        "=Arts and culture",
+        "Kon",
+        "Program",
+        "Behorighet",
+        "ContentsCode"
+      ]
+    }
+  },
+  "adultLearningByAge": {
+    "dimensions": [
+      "Form",
+      "Sex",
+      "Age",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB4075": [
+        "UtbForm",
+        "Kon",
+        "Alder",
+        "ContentsCode"
+      ]
+    }
+  },
+  "nonFormalLearning": {
+    "dimensions": [
+      "Group",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5485": [
+        "UtbFod",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalPlacesByCounty": {
+    "dimensions": [
+      "Location",
+      "Sex",
+      "County",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5101": [
+        "=Study",
+        "Kon",
+        "RegionUtb",
+        "ContentsCode"
+      ],
+      "TAB6770": [
+        "=Residence",
+        "Kon",
+        "Boenderegion",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalPlaceDemand": {
+    "dimensions": [
+      "Sex",
+      "Field",
+      "Pace",
+      "Format",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5108": [
+        "Kon",
+        "UtbildnInriktn",
+        "UtbTakt",
+        "UtbFormYH",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalApplicantsByOrigin": {
+    "dimensions": [
+      "Study",
+      "Sex",
+      "Field",
+      "Birthplace",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5608": [
+        "=Programmes",
+        "Kon",
+        "UtbildnInriktn",
+        "NationellBakgrund",
+        "ContentsCode"
+      ],
+      "TAB6460": [
+        "=Courses",
+        "Kon",
+        "UtbMYH",
+        "NationellBakgrund",
+        "ContentsCode"
+      ]
+    }
+  },
+  "courseDemandByCounty": {
+    "dimensions": [
+      "Sex",
+      "Field",
+      "County",
+      "Pace",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB6459": [
+        "Kon",
+        "UtbMYH",
+        "RegionUtbBost",
+        "UtbTakt",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalProgressByOrigin": {
+    "dimensions": [
+      "Sex",
+      "Field",
+      "Birthplace",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5771": [
+        "Kon",
+        "UtbildnInriktn",
+        "NationellBakgrund",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalCompletion": {
+    "dimensions": [
+      "Sex",
+      "Field",
+      "Birthplace",
+      "Format",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB5788": [
+        "Kon",
+        "UtbildnInriktn",
+        "NationellBakgrund",
+        "UtbFormYH",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalEarnings": {
+    "dimensions": [
+      "Years After",
+      "Field",
+      "County",
+      "Sex",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB6005": [
+        "UppfoljningTid",
+        "UtbildningsinriktUF",
+        "RegionUtb",
+        "Kon",
+        "ContentsCode"
+      ]
+    }
+  },
+  "vocationalEmploymentByOrientation": {
+    "dimensions": [
+      "Sex",
+      "Orientation",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB689": [
+        "Kon",
+        "YHinrSUN2020",
+        "ContentsCode"
+      ]
+    }
+  },
+  "regionalRecruitmentTime": {
+    "dimensions": [
+      "Region",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB4306": [
+        "Region",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "recruitmentObstacles": {
+    "dimensions": [
+      "Problem",
+      "Group",
+      "Statistic",
+      "Quarter"
+    ],
+    "sources": {
+      "TAB6052": [
+        "TypRekProb",
+        "Redovisningsgrupp",
+        "ContentsCode",
+        "Quarter"
+      ]
+    }
+  },
+  "courseParticipationHistory": {
+    "dimensions": [
+      "Age",
+      "Subject"
+    ],
+    "sources": {
+      "TAB3286": [
+        "Alder",
+        "Kursamne"
+      ]
+    }
+  },
+  "industryTrainingTime": {
+    "dimensions": [
+      "Sex",
+      "Industry",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3296": [
+        "Kon",
+        "SNI2002",
+        "ContentsCode"
+      ]
+    }
+  },
+  "trainingOrganisers": {
+    "dimensions": [
+      "Organiser",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3353": [
+        "Kursanordnare",
+        "ContentsCode"
+      ]
+    }
+  },
+  "trainingDurationByAge": {
+    "dimensions": [
+      "Duration",
+      "Sex",
+      "Age",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3336": [
+        "LangdSM",
+        "Kon",
+        "Alder",
+        "ContentsCode"
+      ]
+    }
+  },
+  "trainingDurationBySector": {
+    "dimensions": [
+      "Duration",
+      "Sex",
+      "Sector",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3338": [
+        "LangdSM",
+        "Kon",
+        "ArbetsmSektor",
+        "ContentsCode"
+      ]
+    }
+  },
+  "trainingDurationBySize": {
+    "dimensions": [
+      "Duration",
+      "Sex",
+      "Size",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3341": [
+        "LangdSM",
+        "Kon",
+        "StorlekForetag",
+        "ContentsCode"
+      ]
+    }
+  },
+  "trainingDurationByLevel": {
+    "dimensions": [
+      "Duration",
+      "Sex",
+      "Level",
+      "Statistic"
+    ],
+    "sources": {
+      "TAB3342": [
+        "LangdSM",
+        "Kon",
+        "UtbildningsNiva",
+        "ContentsCode"
+      ]
+    }
+  },
+  "staffTrainingHistoryBySexAge": {
+    "dimensions": [
+      "Duration",
+      "Sex",
+      "Age"
+    ],
+    "sources": {
+      "TAB3301": [
+        "LangdSM",
+        "Kon",
+        "Alder"
+      ]
+    }
+  },
+  "staffTrainingHistoryByMaritalStatusSex": {
+    "dimensions": [
+      "Duration",
+      "Marital Status",
+      "Sex"
+    ],
+    "sources": {
+      "TAB3321": [
+        "LangdSM",
+        "Civilstand",
+        "Kon"
+      ]
+    }
+  },
+  "staffTrainingHistoryBySectorMonth": {
+    "dimensions": [
+      "Duration",
+      "Sector",
+      "Month"
+    ],
+    "sources": {
+      "TAB3324": [
+        "LangdSM",
+        "ArbetsmSektor",
+        "Month"
+      ]
+    }
+  },
+  "staffTrainingHistoryBySector": {
+    "dimensions": [
+      "Duration",
+      "Sector"
+    ],
+    "sources": {
+      "TAB3325": [
+        "LangdSM",
+        "ArbetsmSektor"
+      ]
+    }
+  },
+  "staffTrainingHistoryByIndustry": {
+    "dimensions": [
+      "Duration",
+      "Industry"
+    ],
+    "sources": {
+      "TAB3327": [
+        "LangdSM",
+        "SNI2002"
+      ]
+    }
+  },
+  "staffTrainingHistoryByLevel": {
+    "dimensions": [
+      "Duration",
+      "Level"
+    ],
+    "sources": {
+      "TAB3329": [
+        "LangdSM",
+        "UtbildningsNiva"
+      ]
+    }
+  },
+  "staffTrainingHistoryByHoursSex": {
+    "dimensions": [
+      "Duration",
+      "Hours",
+      "Sex"
+    ],
+    "sources": {
+      "TAB3331": [
+        "LangdSM",
+        "Veckoarbetstid",
+        "Kon"
+      ]
+    }
+  },
+  "staffTrainingHistoryByUnionSex": {
+    "dimensions": [
+      "Duration",
+      "Union",
+      "Sex"
+    ],
+    "sources": {
+      "TAB3333": [
+        "LangdSM",
+        "FackligOrg",
+        "Kon"
+      ]
+    }
+  },
+  "staffTrainingHistoryBySize": {
+    "dimensions": [
+      "Duration",
+      "Size"
+    ],
+    "sources": {
+      "TAB3335": [
+        "LangdSM",
+        "StorlekForetag"
+      ]
+    }
   }
 }

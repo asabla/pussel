@@ -1,0 +1,24 @@
+# Use the annual mean CPI for annual payments. The recipient population changes each year.
+query HousingAllowancePurchasingPower {
+  discover(topic: "incomeSupport", search: "utbetalt bostadsbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    compare(
+      series: [
+        { named: MEAN_HOUSING_ALLOWANCE }
+        { named: CONSUMER_PRICE_INDEX }
+        { named: HOUSING_RECIPIENT_HOUSEHOLDS }
+      ]
+      fromYear: 2020
+      toYear: 2025
+    ) {
+      latestCommonYear
+      columns {
+        series { name unit source { publisher licence } }
+        missingYears
+      }
+      rows { year readings { value unit status } }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# The annual mean uses SEK. Total payments use thousands of SEK.
+query HousingAllowancePayments {
+  discover(topic: "incomeSupport", search: "utbetalt bostadsbidrag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      housingPayments(year: 2025) {
+        households { value unit source { publisher licence } }
+        mean { value unit }
+        paid { value unit }
+      }
+    }
+    families: findSeries(selection: {
+      incomeSupport: { housingBenefitPayments: { household: "Families with children", statistic: "Households" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

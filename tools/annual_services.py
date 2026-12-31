@@ -154,6 +154,15 @@ ATTRIBUTION_REQUIRED = {
     "Barnsakert",
 }
 
+
+def electricity_reports(raw, spec):
+    if "capacityMarket" in spec:
+        return balancing.capacity(raw, spec)
+    if "products" in spec:
+        return balancing.activations(raw, spec)
+    return annual_programmes.power_prices(raw, spec)
+
+
 READERS = {
     "Transportstyrelsen": annual_activity.vehicle_records,
     "GovernmentDocuments": annual_cases.directives,
@@ -182,7 +191,7 @@ READERS = {
     "PRV": annual_patents.publications,
     "Nobel": annual_programmes.prizes,
     "Vinnova": annual_programmes.calls,
-    "Svk": annual_programmes.power_prices,
+    "Svk": electricity_reports,
     "Kolada": kolada,
     "FK": insurance,
     "EI": electricity_market,
@@ -221,8 +230,6 @@ def project(key, plan, raw, source, cache=None):
         cells = lake_fish.assessments(raw, spec)
     elif provider == "HaV" and "heading" in spec:
         cells = groundwater.observations(annual_public.sheet(raw, 1), spec)
-    elif provider == "Svk" and "products" in spec:
-        cells = balancing.activations(raw, spec)
     elif provider == "MPA":
         cells = annual_medicines.supply_notices(cache, key, raw)
     elif provider == "Formas":
