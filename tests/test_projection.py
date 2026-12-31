@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import json
@@ -560,6 +561,71 @@ class ProjectionTests(unittest.TestCase):
             read(dict(row, municipality="0180"))
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             read(row, "another page")
+
+    def test_contract_prices_retain_term_zone_month_and_usage(self):
+        spec = dict(
+            header={"E": "fixed1", "F": "fixed3"},
+            contracts={"E": "One year", "F": "Three years"},
+        )
+        row = dict(A="3", B="2017", C="January", D="20000", E="85.4", F="83.2")
+        with patch.object(
+            annual_public, "sheet", return_value=[(1, spec["header"]), (2, row)]
+        ):
+            one, three = annual_services.electricity_market(b"", spec)
+            self.assertEqual(
+                [axis[1] for axis in one[0]], ["SE3", "January", "20000", "One year"]
+            )
+            self.assertEqual(one[1:4], ("öre/kWh", 2017, 85.4))
+            self.assertEqual(three[0][-1][1], "Three years")
+            self.assertEqual(three[3], 83.2)
+            row["C"] = "13"
+            with self.assertRaisesRegex(ValueError, "month"):
+                list(annual_services.electricity_market(b"", spec))
+
+    def test_leave_excludes_future_ages_but_keeps_reported_zero_days(self):
+        def cell(year, age):
+            return dict(
+                dimensions=dict(ar=str(year), alder=age, row_nr="1"),
+                observations=dict(dgr=dict(rojd=False, value=0)),
+            )
+
+        cells = [
+            cell(2013, "016"),
+            cell(2013, "017"),
+            cell(2014, "017"),
+            cell(2025, "001"),
+            cell(2025, "002"),
+        ]
+        spec = dict(
+            fixed={},
+            followUpYear=2025,
+            measures={"dgr": ("Net days", "days per child")},
+            axes={"alder": {c["dimensions"]["alder"]: "Age" for c in cells}},
+        )
+        rows = annual_services.insurance(json.dumps(cells), spec)
+        self.assertEqual(
+            [(axes[0][1], year, value) for axes, _, year, value, _ in rows],
+            [("016", 2013, 0), ("017", 2014, 0), ("001", 2025, 0)],
+        )
+
+    def test_allowance_aliases_are_excluded_and_years_must_match(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            report = cache / "travel-2025"
+            spec = dict(
+                header=["year", "place", "code", "amount"],
+                files={"2025": dict(encoding="utf-8")},
+            )
+            header = "year;place;code;amount\n"
+            report.write_text(
+                header + "2025;Burma;;Se Myanmar\n2025;Kongo\u00a0(Brazzaville);CG;500"
+            )
+            (rate,) = annual_public.travel_allowances(cache, "travel", spec)
+            self.assertEqual(rate[0][0][1], "Kongo (Brazzaville)")
+            self.assertEqual(rate[1:4], ("SEK per day", 2025, 500))
+            report.write_text(header + "2024;Finland;FI;500")
+            with self.assertRaisesRegex(ValueError, "year"):
+                list(annual_public.travel_allowances(cache, "travel", spec))
 
     def test_insurance_excludes_regional_cells_and_suppresses_values(self):
         layout = dict(

@@ -1,0 +1,13 @@
+query CountyCivilSociety {
+  discover(topic: "civilSociety", search: "civila samhället län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    civilSociety {
+      countyAssociations(year: 2024) {
+        organisations { value unit source { publisher licence } }
+        employed { value unit }
+      }
+    }
+  }
+}

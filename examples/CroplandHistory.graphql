@@ -1,0 +1,13 @@
+query CroplandHistory {
+  discover(topic: "agriculture", search: "grödgrupp åkerareal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      cropAreaHistory(year: 2007) {
+        cereals { value unit source { publisher licence } }
+        total { value unit }
+      }
+    }
+  }
+}

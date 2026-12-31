@@ -299,6 +299,8 @@ def validate_counties(key, plan, codes, cats):
             continue
         if axis == "Folkbokföring län" and plan["provider"] == "CSN":
             expected[str(position + 3)] = f"{code} {official}"
+        elif axis in ("Region", "Lan") and plan["provider"] == "SCB":
+            expected[code] = official
         elif axis == "Region" and plan["provider"] == "FOHM":
             expected[code] = f"{code} {official}"
         elif axis == "Län" and plan["provider"] == "FOHM":
@@ -405,7 +407,14 @@ def validate_scope(key, plan, codes, cats):
     elif "Region" in codes and plan.get("countyAxis") != "Region":
         national = plan.get("nationalCode", "00")
         require(
-            codes["Region"] == [national]
+            (
+                codes["Region"] == [national]
+                or (
+                    plan["provider"] == "SCB"
+                    and plan.get("slice", {}).get("Region") == [national]
+                    and cats["Region"]["label"].get(national) == "Riket"
+                )
+            )
             and national in ("00", "00L", "VR00", "SE", "90"),
             key + " requires national coverage",
         )

@@ -1,0 +1,19 @@
+# Compare January offers for the same zone and annual usage.
+query ElectricityTerms {
+  discover(topic: "energy", search: "jämförpris elavtal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      winterContracts(year: 2017) {
+        variable { value unit source { publisher licence } }
+        fixed { value unit }
+      }
+    }
+    threeYears: findSeries(selection: {
+      energy: { retailContractPrices: { biddingZone: "SE3", month: "January", annualKwh: "20000", contract: "Fixed three years" } }
+    }) {
+      edges { node { fact(year: 2017) { value unit } } }
+    }
+  }
+}

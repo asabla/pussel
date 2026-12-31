@@ -1,0 +1,20 @@
+# Use one gauge throughout. Station reference heights can differ.
+query GaugeLevels {
+  discover(topic: "water", search: "vattenstånd Motala") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    water {
+      motalaLevels(year: 2025) {
+        mean { value unit source { publisher licence } }
+        low { value unit }
+        high { value unit }
+      }
+    }
+    reading: findSeries(selection: {
+      water: { stationWaterLevels: { station: "Motala", statistic: "Highest reading" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

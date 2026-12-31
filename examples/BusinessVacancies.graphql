@@ -1,0 +1,13 @@
+query BusinessVacancies {
+  discover(topic: "work", search: "vakanser lediga jobb") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      businessVacancyCounts(year: 2024) {
+        openings { value unit source { publisher licence } }
+        vacancies { value unit }
+      }
+    }
+  }
+}

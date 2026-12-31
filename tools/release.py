@@ -211,7 +211,7 @@ def download_sources(cache, plans, fetch):
                     fetch(key, item["url"], 32, provider)
                 )
             data = annual_public.build_index(files, cache, key)
-        elif provider == "EI":
+        elif provider == "EI" and "urls" in plan["layout"]:
             files = [
                 fetch(key, u, 1, provider).decode("utf-8-sig")
                 for u in plan["layout"]["urls"].values()

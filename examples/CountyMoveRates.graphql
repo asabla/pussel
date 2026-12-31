@@ -1,0 +1,18 @@
+query CountyMoveRates {
+  discover(topic: "demography", search: "flyttnetto län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      countyMobility(year: 2023) {
+        domestic { value unit source { publisher licence } }
+        international { value unit }
+      }
+    }
+    uppsala: findSeries(selection: {
+      demography: { countyMoveRates: { county: "Uppsala", sex: "All", statistic: "Domestic net migration" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

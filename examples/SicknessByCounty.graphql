@@ -1,0 +1,18 @@
+query SicknessByCounty {
+  discover(topic: "incomeSupport", search: "ohälsotalet län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      countySickness(year: 2023) {
+        days { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+    skane: findSeries(selection: {
+      incomeSupport: { countySicknessBurden: { county: "Skåne", sex: "All", populationGroup: "All aged 20–64", statistic: "Days" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

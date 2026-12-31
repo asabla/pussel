@@ -1,4 +1,4 @@
-"""Read monthly station means and summarise complete years of daily discharge."""
+"""Read monthly station means and summarise complete years of approved daily readings."""
 
 import csv
 from calendar import isleap
@@ -10,7 +10,7 @@ ROOT = "https://opendata-download-hydroobs.smhi.se/api/version"
 
 
 def archive_link(station, url, linked, parameter="1"):
-    if parameter not in ("1", "10") or not station.isdecimal():
+    if parameter not in ("1", "3", "10") or not station.isdecimal():
         return False
     catalogue = f"{ROOT}/latest/parameter/{parameter}.json"
     archive = f"{ROOT}/1.0/parameter/{parameter}/station/{station}/period/corrected-archive/data.csv"
@@ -22,16 +22,19 @@ def station_rows(raw, layout, period, column):
     next(rows)
     name, number, *_ = next(rows)
     if number != layout["station"] or name != layout["name"]:
-        raise ValueError("Unexpected discharge station")
+        raise ValueError("Unexpected hydrological station")
 
-    measurement = f"Vattenföring ({period})"
+    if layout.get("parameter") == "3":
+        measurement, unit = "Vattenstånd", "cm"
+    else:
+        measurement, unit = f"Vattenföring ({period})", "m³/s"
     next(rows)
     next(rows)
-    if next(rows)[:2] != [measurement, "m³/s"]:
-        raise ValueError("Unexpected discharge measurement")
+    if next(rows)[:2] != [measurement, unit]:
+        raise ValueError("Unexpected hydrological measurement")
     next(rows)
     if next(rows)[:3] != [column, measurement, "Kvalitet"]:
-        raise ValueError("Unexpected discharge columns")
+        raise ValueError("Unexpected hydrological columns")
     return rows
 
 
@@ -71,9 +74,9 @@ def daily_readings(raw, layout):
         value = Decimal(row[1])
         quality = row[2]
         if not value.is_finite() or quality not in ("G", "Y", "O"):
-            raise ValueError("Invalid daily discharge or quality code")
+            raise ValueError("Invalid daily reading or quality code")
         if day in years[day.year]:
-            raise ValueError("Duplicate discharge date")
+            raise ValueError("Duplicate reading date")
         # A signed flow can reverse direction. Zero is also a valid observation.
         years[day.year][day] = value if quality == "G" else None
     return years
@@ -85,6 +88,9 @@ def discharge(raw, layout):
         yield from monthly_means(raw, layout, station)
         return
 
+    level = layout.get("parameter") == "3"
+    unit = "cm" if level else "m³/s"
+    reading = "reading" if level else "daily mean"
     for year, days in sorted(daily_readings(raw, layout).items()):
         # Missing or provisional days can change both extremes and the annual mean.
         values = days.values()
@@ -92,9 +98,9 @@ def discharge(raw, layout):
             continue
         statistics = [
             ("mean", "Mean", sum(values) / len(days)),
-            ("min", "Lowest daily mean", min(values)),
-            ("max", "Highest daily mean", max(values)),
+            ("min", f"Lowest {reading}", min(values)),
+            ("max", f"Highest {reading}", max(values)),
         ]
         for code, label, value in statistics:
             axes = (station, ("Statistic", code, label))
-            yield axes, "m³/s", year, float(value), None
+            yield axes, unit, year, float(value), None

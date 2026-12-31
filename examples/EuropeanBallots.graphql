@@ -1,0 +1,13 @@
+query EuropeanBallots {
+  discover(topic: "elections", search: "förtidsröstning vallokal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      countyBallots(year: 2024) {
+        early { value unit source { publisher licence } }
+        pollingStation { value unit }
+      }
+    }
+  }
+}

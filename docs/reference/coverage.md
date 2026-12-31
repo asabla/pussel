@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,828 | 2,155,255 | 15,719,669 |
+| SCB PxWeb v2 | 2,928 | 2,217,147 | 16,118,548 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -13,13 +13,13 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, individual taxation and VAT | 5 | 150 | 1,410 |
+| Skatteverket, individual taxation, VAT and travel allowances | 6 | 351 | 2,417 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 70 | 12,102 | 192,812 |
-| Energimarknadsinspektionen, grid reliability | 1 | 10 | 160 |
+| Försäkringskassan, social insurance | 71 | 12,318 | 196,511 |
+| Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 26 | 1,708 | 40,064 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
@@ -59,7 +59,7 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | E-hälsomyndigheten, care specifications | 1 | 8 | 8 |
 | Patent- och registreringsverket, Swedish patent documents | 1 | 23 | 544 |
 | SMHI SHARK, marine monitoring via GBIF Sweden | 9 | 907 | 6,614 |
-| SMHI HydroObs, daily and monthly discharge | 69 | 549 | 38,223 |
+| SMHI HydroObs, discharge and water levels | 79 | 579 | 39,501 |
 | SMHI OceanObs, buoy observations | 33 | 212 | 1,684 |
 | Region Skåne, population outlook | 1 | 418 | 418 |
 | Västra Götalandsregionen, county map limits | 1 | 84 | 84 |
@@ -102,9 +102,31 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,276** | **2,911,536** | **20,887,470** |
+| **Total** | **10,389** | **2,974,259** | **21,296,141** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,276 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,014 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,389 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,118 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Water levels, household decisions and county comparisons
+
+This release adds 104 portal datasets across 21 subjects. Ten gauges share one hydrological dataset. The six annual travel files make up one input.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including Jordbruksverket and Skolverket | 100 | 61,892 | 398,879 | 1951–2025 | CC0 1.0 |
+| SMHI HydroObs, water levels | 10 | 30 | 1,278 | 1950–2025 | CC BY 4.0 |
+| Energimarknadsinspektionen, retail electricity contracts | 1 | 384 | 3,808 | 2008–2017 | CC0 1.0 |
+| Försäkringskassan, parental benefit days | 1 | 216 | 3,699 | 1999–2025 | CC BY 4.0 |
+| Skatteverket, foreign daily allowances | 1 | 201 | 1,007 | 2020–2025 | CC0 1.0 |
+
+**County statistics.** The county filter uses the same 21 names for education, sickness insurance, migration, property, civil society and land use. Older tables can omit years for a county when its boundaries changed. Commuting has separate editions for 1993–2003 and 2004–2018, with a processing change in 2011. Rolling life expectancy uses the final year of each five-year window.
+
+**Education and work.** The 2004 graduate follow-up and the 2006 survey of folk high school leavers refer to earlier study cohorts. Survey estimates, margins and counts have separate labels. For earned income, the historical series uses 2014 prices while the nominal full-year series uses current SEK. Taxable transfer totals use billions of SEK and the breakdown by sex uses millions.
+
+**Water.** [SMHI](https://opendata-download-hydroobs.smhi.se/api/version/latest/parameter/3.json) publishes daily gauge heights in centimetres. Pussel calculates the mean, minimum and maximum only for years with an approved reading on every day. Gauge reference heights can differ. The extremes describe daily readings and can miss shorter peaks.
+
+**Electricity.** The [historical workbook](https://ei.entryscape.net/store/1/resource/15) spans February 2008 through December 2017. Pussel interprets the consumption and price columns using the Swedish retail conventions of kWh per year and öre per kWh. The workbook omits unit labels. Sweden began separate bidding zones in November 2011.
+
+**Family and travel.** [Försäkringskassan](https://www.forsakringskassan.se/api/sprstatistikrapportera/public/v1/fp-kohort/fpkohort.json) reports cumulative net days per child by birth year. Follow-up stops at age eight for pre-2014 births and at the last observed half-year through 2025 for later births. Skatteverket reports standard amounts per day abroad in SEK. Destination names follow each publication. A reference to another destination supplies no independent rate.
 
 ## Work, education, production and public decisions
 

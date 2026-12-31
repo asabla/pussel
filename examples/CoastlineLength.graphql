@@ -1,0 +1,13 @@
+query CoastlineLength {
+  discover(topic: "landUse", search: "strandlinje kust") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      countyCoasts(year: 2024) {
+        mainland { value unit source { publisher licence } }
+        islands { value unit }
+      }
+    }
+  }
+}

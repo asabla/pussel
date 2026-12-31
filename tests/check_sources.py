@@ -160,6 +160,11 @@ def insurance_cells(layout, raw):
         dims = row["dimensions"]
         if not layout["fixed"].items() <= dims.items():
             continue
+        if "followUpYear" in layout:
+            year = int(dims["ar"])
+            last = 2 * (layout["followUpYear"] - year) + 1
+            if int(dims["alder"]) > (min(16, last) if year <= 2013 else last):
+                continue
         for metric in layout["measures"]:
             obs = row["observations"][metric]
             if obs["rojd"] is False:
@@ -505,6 +510,11 @@ def tax_reports_cells(layout, raw, source, cache, key):
         for row in csv.reader(
             io.StringIO(report.decode(layout["files"][year]["encoding"])), delimiter=";"
         ):
+            if layout.get("travel"):
+                if row[3].isdigit():
+                    assert row[0] == year
+                    yield (" ".join(row[1].split()),), int(year), int(row[3])
+                continue
             if (
                 row[1] == "Hela riket"
                 and row[4] == "Fysiska personer (samtliga)"
@@ -1460,7 +1470,22 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from tourism_cells(layout, raw, overrides, key)
     else:
         assert plan["provider"] == "EI"
+        yield from electricity_market_cells(layout, raw)
+
+
+def electricity_market_cells(layout, raw):
+    if "contracts" not in layout:
         yield from grid_cells(layout, raw)
+        return
+    for index, row in annual_public.sheet(raw, 1):
+        if index == 1:
+            continue
+        for col, contract in layout["contracts"].items():
+            yield (
+                ("SE" + row["A"], row["C"], row["D"], contract),
+                int(row["B"]),
+                float(row[col]),
+            )
 
 
 def csv_cells(plan, raw):

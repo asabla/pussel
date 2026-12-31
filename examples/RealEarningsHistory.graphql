@@ -1,0 +1,13 @@
+query RealEarningsHistory {
+  discover(topic: "work", search: "arbetsinkomst fasta priser") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      historicalEarnings(year: 2013) {
+        mean { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

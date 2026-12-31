@@ -26,6 +26,25 @@ def archive(days=366, quality="G"):
 
 
 class Discharge(unittest.TestCase):
+    def test_water_level_requires_centimetres_and_a_complete_approved_year(self):
+        station = dict(STATION, parameter="3")
+
+        def levels(quality):
+            return (
+                archive(quality=quality)
+                .decode("utf-8-sig")
+                .replace("Vattenföring (Dygn)", "Vattenstånd")
+                .replace("m³/s", "cm")
+                .encode()
+            )
+
+        readings = list(annual_flow.discharge(levels("G"), station))
+        self.assertEqual([r[3] for r in readings], [181.5, -1, 364])
+        self.assertTrue(all(r[1] == "cm" for r in readings))
+        self.assertEqual(list(annual_flow.discharge(levels("Y"), station)), [])
+        with self.assertRaisesRegex(ValueError, "measurement"):
+            list(annual_flow.discharge(archive(), station))
+
     def test_leap_year_keeps_signed_daily_means(self):
         rows = list(annual_flow.discharge(archive(), STATION))
         self.assertEqual([row[3] for row in rows], [181.5, -1, 364])

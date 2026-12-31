@@ -1,0 +1,13 @@
+query SmallEnterpriseJobs {
+  discover(topic: "business", search: "företagens ekonomi storleksklass") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      enterpriseScale(year: 2021) {
+        enterprises { value unit source { publisher licence } }
+        employees { value unit }
+      }
+    }
+  }
+}

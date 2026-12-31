@@ -79,6 +79,13 @@ def insurance(raw, spec):
             raise ValueError("Unexpected insurance dimensions")
         if any(dims[k] != v for k, v in spec["fixed"].items()):
             continue
+        if "followUpYear" in spec:
+            # Age is in half-years. Later cells are zero-filled, including
+            # follow-up after the eight-year limit for pre-2014 births.
+            born = int(dims[period])
+            age = int(dims["alder"])
+            if born + age // 2 > spec["followUpYear"] or (born < 2014 and age > 16):
+                continue
         axes = tuple(
             (k, dims[k], labels[dims[k]]) for k, labels in spec["axes"].items()
         )
@@ -93,6 +100,12 @@ def insurance(raw, spec):
                 (None if hidden else obs["value"]),
                 "Suppressed" if hidden else None,
             )
+
+
+def electricity_market(raw, spec):
+    if "contracts" in spec:
+        return annual_public.contract_prices(raw, spec)
+    return grid(raw, spec)
 
 
 def grid(raw, spec):
@@ -172,7 +185,7 @@ READERS = {
     "Svk": annual_programmes.power_prices,
     "Kolada": kolada,
     "FK": insurance,
-    "EI": grid,
+    "EI": electricity_market,
     "Tillvaxtverket": annual_public.accommodation,
     "HaV": annual_public.workbook,
     "Boverket": annual_public.workbook,
@@ -191,7 +204,9 @@ def project(key, plan, raw, source, cache=None):
             raise ValueError("Unverified annual reports")
         source["parts"] = json.loads(raw)
         reader = {
-            "Skatteverket": annual_public.assessments,
+            "Skatteverket": annual_public.travel_allowances
+            if spec.get("travel")
+            else annual_public.assessments,
             "Varberg": annual_local.supplier_activity,
             "Landskrona": annual_local.supplier_reports,
             "KB": annual_libraries.activity,

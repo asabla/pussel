@@ -1,0 +1,13 @@
+query UniversityStaffHours {
+  discover(topic: "higherEducation", search: "veckoarbetstid högskola") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      universityHours(year: 2017) {
+        hours { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

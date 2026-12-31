@@ -1,0 +1,19 @@
+# The period runs from 2021 through 2025.
+query CountyLongevity {
+  discover(topic: "lifeExpectancy", search: "medellivslängd rullande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    lifeExpectancy {
+      countyLifeAtBirth(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    uppsala: findSeries(selection: {
+      lifeExpectancy: { countyLifeAtBirthRolling: { county: "Uppsala", sex: "Women" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

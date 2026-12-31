@@ -1,0 +1,13 @@
+query FarmlandValuation {
+  discover(topic: "propertyMarket", search: "lantbruk värde hektar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      farmLandValues(year: 2023) {
+        arable { value unit source { publisher licence } }
+        pasture { value unit }
+      }
+    }
+  }
+}

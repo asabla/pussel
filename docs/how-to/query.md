@@ -2,7 +2,7 @@
 
 ## Start with a question
 
-In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 89 subjects, 519 concepts, 4,477 statistical measures and 2,911,536 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
+In Nitro, create a document and run [AccessAndHealth](../../examples/Boreal.graphql). Use autocomplete under `sweden` to browse the public fields. The graph links 89 subjects, 524 concepts, 4,580 statistical measures and 2,974,259 series. Follow a concept to see its definition, its owner, related concepts and the paths you can query.
 
 ```graphql
 query ExploreTransport {
@@ -84,7 +84,7 @@ Use the exact label returned by `classifications`. Search results support `first
 
 ## Find and compare any annual series
 
-Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 2,911,536 series with `sweden.findSeries`. Try `salthalt` for seawater salinity, `hemsjukvård` for home nursing, `utlandsstudier` for study abroad, or everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
+Open the [Compare example](../../examples/Compare.graphql) in Nitro to compare net wind and solar generation with the share of renewable electricity. To explore your own question, search across all 2,974,259 series with `sweden.findSeries`. Try `salthalt` for seawater salinity, `hemsjukvård` for home nursing, `utlandsstudier` for study abroad, or everyday terms such as `wind power`, `vindkraft`, `youth unemployment` or `ungdomsarbetslöshet`. The search supports English and selected Swedish terms. Add a partial selection using autocomplete to narrow the results.
 
 ```graphql
 query FindRates {
@@ -138,7 +138,7 @@ From 2020 to 2024, net wind generation grew by 12,893 GWh and net solar generati
 
 ## Browse subjects and common measures
 
-Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 89 subjects, 4,477 statistical groups and 2,911,536 series. There are 2,390 direct series fields.
+Type `sweden {` and use autocomplete to see the subjects. Choose a subject to find a measure, or use `annual` to compare several measures for the same years. This release covers 89 subjects, 4,580 statistical groups and 2,974,259 series. There are 2,432 direct series fields.
 
 ```graphql
 query Sweden {

@@ -739,6 +739,14 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """January comparison prices in SE3 for annual use of 20000 kWh. Zone labels predate market separation until November 2011."""
+  winterContracts(year: Int!): WinterContractFacts
+  """One-year fixed comparison price in SE3 for 20000 kWh per year in January."""
+  januaryFixedContract: StatisticalSeries!
+  """Variable comparison price in SE3 for 20000 kWh per year in January."""
+  januaryVariableContract: StatisticalSeries!
+  """Monthly comparison prices by annual usage in kWh and contract term. Zone labels before November 2011 predate separate bidding markets."""
+  retailContractPrices: Measure!
   """Automatic restoration in bidding zone SE3. Downward activation is negative. Hourly series end in 2024."""
   reserveEnergy(year: Int!): ReserveEnergyFacts
   """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
@@ -2824,6 +2832,64 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """First-quarter job openings and vacancies in the business sector."""
+  businessVacancyCounts(year: Int!): BusinessVacancyCountFacts
+  """Earned income among people aged 20–64 at 2014 prices."""
+  historicalEarnings(year: Int!): HistoricalEarningsFacts
+  """Employed commuters aged 16 and over in the 2004–2018 series for Stockholm County."""
+  countyCommuting(year: Int!): CountyCommutingFacts
+  """Vacancies in the business sector in the first quarter."""
+  businessFirstQuarterVacancies: StatisticalSeries!
+  """Job openings in the business sector in the first quarter."""
+  businessFirstQuarterOpenings: StatisticalSeries!
+  """Survey margin for average earned income at ages 20–64 in thousands of 2014 SEK."""
+  historicalEarnedMargin: StatisticalSeries!
+  """Average earned income at ages 20–64 in thousands of 2014 SEK."""
+  historicalEarnedIncome: StatisticalSeries!
+  """People commuting from Stockholm County to another county in the 2004–2018 series."""
+  stockholmCommutersOut: StatisticalSeries!
+  """People commuting to Stockholm County from another county in the 2004–2018 series."""
+  stockholmCommutersIn: StatisticalSeries!
+  """Main activity among foreign-born people with higher education. Estimates include survey margins."""
+  qualifiedActivityByOrigin: Measure!
+  """Type of employment among foreign-born people with higher education. Estimates include survey margins."""
+  qualifiedContractsByOrigin: Measure!
+  """Ever worked in the field studied among foreign-born people with higher education. Estimates include survey margins."""
+  fieldExperienceByOrigin: Measure!
+  """Main activity among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedActivityBySubject: Measure!
+  """Type of employment among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedContractsBySubject: Measure!
+  """Ever worked in the field studied among people with higher education by birthplace. Estimates include survey margins."""
+  fieldExperienceBySubject: Measure!
+  """Main activity among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedActivityByAge: Measure!
+  """Type of employment among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedContractsByAge: Measure!
+  """Ever worked in the field studied among people with higher education by birthplace. Estimates include survey margins."""
+  fieldExperienceByAge: Measure!
+  """Participants, length in days and survey margins by course content."""
+  trainingBySubject: Measure!
+  """Participation counts, shares and margins by duration of training and union affiliation."""
+  trainingByUnion: Measure!
+  """Participation counts, shares and margins by duration of training and industry."""
+  trainingByIndustry: Measure!
+  """Quarterly business recruitment and vacancy rates with margins in percentage points."""
+  businessHiringRates: Measure!
+  """Quarterly counts and margins for job openings and unfilled vacancies in the business sector. The series ends in the first quarter of 2024."""
+  businessJobOpenings: Measure!
+  """Quarterly economy-wide job openings with published count, margin and seasonally adjusted estimate."""
+  adjustedOpenings: Measure!
+  """Average annual income and survey margin in current SEK for full-year full-time employees aged 20–64."""
+  nominalFullYearIncome: Measure!
+  """Median earnings at 2014 prices and female to male earnings ratio by occupational group among full-year full-time employees aged 20–64."""
+  fullYearIncomeByClass: Measure!
+  """Median earnings at 2014 prices and female to male earnings ratio for full-year full-time employees aged 20–64."""
+  fullYearIncomeByAge: Measure!
+  """Mean earned income at 2014 prices, participation and population estimates for ages 20–64. Sample size is reported separately."""
+  earnedIncomeHistory: Measure!
+  """Employed people aged 16 and over who cross county boundaries to work. Includes residents working within the county. Processing changed in 2011."""
+  crossCountyCommuters: Measure!
   """Reported match between work and university education at ages 25–64."""
   graduateJobFit(year: Int!): GraduateJobFitFacts
   """Training schedules of private sector course participants."""
@@ -4466,6 +4532,18 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Eligibility at two educational transitions in Stockholm County."""
+  countyEligibility(year: Int!): CountyEligibilityFacts
+  """Share eligible for higher education in Stockholm County."""
+  stockholmHigherEligibility: StatisticalSeries!
+  """Share eligible for upper secondary school in Stockholm County."""
+  stockholmSecondaryEligibility: StatisticalSeries!
+  """Plans for the following three years by field and sex in the 2004 survey of school leavers."""
+  furtherStudyPlans: Measure!
+  """Pupils beginning English by county, school grade and sex across all compulsory school providers."""
+  englishBeginners: Measure!
+  """Shares eligible for upper secondary school and higher education by county, sex and background. The two stages have different eligible populations."""
+  countySchoolEligibility: Measure!
   """Grade nine participation by cohort end year. A pupil can receive more than one type of support."""
   gradeNineSupport(year: Int!): GradeNineSupportFacts
   """Estimated pupils receiving learning support in grade nine."""
@@ -5039,6 +5117,22 @@ type SwedishEducation {
 }
 
 type SwedishAgriculture {
+  """National historical land use in hectares. Total area includes cereals."""
+  cropAreaHistory(year: Int!): CropAreaHistoryFacts
+  """All reported arable land in Sweden in historical agricultural censuses."""
+  historicalArableArea: StatisticalSeries!
+  """Historical arable land under cereals in Sweden."""
+  historicalCerealArea: StatisticalSeries!
+  """Nutrient flows on Swedish arable land in tonnes and kilograms per hectare. Select one component or the reported balance."""
+  arableNutrientBalance: Measure!
+  """Lime sold for agriculture and horticulture in thousands of tonnes of product or calcium oxide equivalent."""
+  countyLimeSales: Measure!
+  """National hectares of arable land by crop group. Coverage and classifications change over time."""
+  historicCropArea: Measure!
+  """National arable area in hectares by size of holding, across historical agricultural censuses."""
+  arableAreaBySize: Measure!
+  """Historical hectares by type of agricultural land on the county boundaries reported for each year."""
+  farmAreaHistory: Measure!
   """Calendar year deliveries and estimated production. Check the different mass units."""
   dairyAndEggs(year: Int!): DairyAndEggFacts
   """Eggs weighed in by wholesalers in tonnes."""
@@ -6163,6 +6257,10 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """One-year fixed comparison price in SE3 for 20000 kWh per year in January."""
+  januaryFixedContract: Reading!
+  """Variable comparison price in SE3 for 20000 kWh per year in January."""
+  januaryVariableContract: Reading!
   """Signed energy activated downwards for automatic frequency restoration in bidding zone SE3."""
   restorationDownInCentralSweden: Reading!
   """Energy activated upwards for automatic frequency restoration in bidding zone SE3."""
@@ -6941,6 +7039,18 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Vacancies in the business sector in the first quarter."""
+  businessFirstQuarterVacancies: Reading!
+  """Job openings in the business sector in the first quarter."""
+  businessFirstQuarterOpenings: Reading!
+  """Survey margin for average earned income at ages 20–64 in thousands of 2014 SEK."""
+  historicalEarnedMargin: Reading!
+  """Average earned income at ages 20–64 in thousands of 2014 SEK."""
+  historicalEarnedIncome: Reading!
+  """People commuting from Stockholm County to another county in the 2004–2018 series."""
+  stockholmCommutersOut: Reading!
+  """People commuting to Stockholm County from another county in the 2004–2018 series."""
+  stockholmCommutersIn: Reading!
   """Share of highly educated foreign-born respondents reporting a match."""
   foreignGraduateJobFit: Reading!
   """Share of highly educated Swedish-born respondents reporting a match."""
@@ -7407,6 +7517,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Share eligible for higher education in Stockholm County."""
+  stockholmHigherEligibility: Reading!
+  """Share eligible for upper secondary school in Stockholm County."""
+  stockholmSecondaryEligibility: Reading!
   """Estimated pupils receiving learning support in grade nine."""
   gradeNineLearningSupport: Reading!
   """Estimated pupils attending mother tongue instruction in grade nine."""
@@ -7570,6 +7684,10 @@ type SwedishEducationYear {
 }
 
 type SwedishAgricultureYear {
+  """All reported arable land in Sweden in historical agricultural censuses."""
+  historicalArableArea: Reading!
+  """Historical arable land under cereals in Sweden."""
+  historicalCerealArea: Reading!
   """Eggs weighed in by wholesalers in tonnes."""
   wholesaleEggReceipts: Reading!
   """Estimated calendar year egg production in tonnes."""
@@ -8101,6 +8219,90 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Mean of approved daily water levels at Motala in centimetres."""
+  MOTALA_MEAN_LEVEL
+  """Lowest approved daily reading at Motala in centimetres."""
+  MOTALA_LOW_LEVEL
+  """Highest approved daily reading at Motala in centimetres."""
+  MOTALA_HIGH_LEVEL
+  """Variable comparison price in SE3 for 20000 kWh per year in January."""
+  JANUARY_VARIABLE_CONTRACT
+  """One-year fixed comparison price in SE3 for 20000 kWh per year in January."""
+  JANUARY_FIXED_CONTRACT
+  """Mean parental benefit days taken by women by the first birthday, by birth year."""
+  FIRST_BIRTHDAY_WOMEN
+  """Mean parental benefit days taken by men by the first birthday, by birth year."""
+  FIRST_BIRTHDAY_MEN
+  """Published mean net parental benefit days by age one for each birth cohort."""
+  FIRST_BIRTHDAY_DAYS
+  """Standard daily allowance in SEK for business travel to Norway."""
+  NORWAY_TRAVEL_RATE
+  """Standard daily allowance in SEK for business travel to Denmark."""
+  DENMARK_TRAVEL_RATE
+  """Ill-health index in days at ages 20–64 in Stockholm County."""
+  STOCKHOLM_SICKNESS_DAYS
+  """Share of residents aged 20–64 contributing to the Stockholm County ill-health index."""
+  STOCKHOLM_SICKNESS_SHARE
+  """Net domestic migration rate for Stockholm County."""
+  STOCKHOLM_DOMESTIC_NET
+  """Net international migration rate for Stockholm County."""
+  STOCKHOLM_INTERNATIONAL_NET
+  """Share eligible for upper secondary school in Stockholm County."""
+  STOCKHOLM_SECONDARY_ELIGIBILITY
+  """Share eligible for higher education in Stockholm County."""
+  STOCKHOLM_HIGHER_ELIGIBILITY
+  """Life expectancy at birth for women in Stockholm County over the trailing five years."""
+  STOCKHOLM_FEMALE_LIFE_EXPECTANCY
+  """Life expectancy at birth for men in Stockholm County over the trailing five years."""
+  STOCKHOLM_MALE_LIFE_EXPECTANCY
+  """People commuting to Stockholm County from another county in the 2004–2018 series."""
+  STOCKHOLM_COMMUTERS_IN
+  """People commuting from Stockholm County to another county in the 2004–2018 series."""
+  STOCKHOLM_COMMUTERS_OUT
+  """Organisations in civil society in Stockholm County."""
+  STOCKHOLM_CIVIC_ORGANISATIONS
+  """People employed in civil society in Stockholm County."""
+  STOCKHOLM_CIVIC_EMPLOYEES
+  """Mean assessed value per hectare of arable land in Skåne."""
+  SKANE_ARABLE_VALUE
+  """Mean assessed value per hectare of pasture in Skåne."""
+  SKANE_PASTURE_VALUE
+  """Historical arable land under cereals in Sweden."""
+  HISTORICAL_CEREAL_AREA
+  """All reported arable land in Sweden in historical agricultural censuses."""
+  HISTORICAL_ARABLE_AREA
+  """Titles granted across all transfer types in Stockholm County."""
+  STOCKHOLM_GRANTED_TITLES
+  """Total purchase price in thousands of SEK across registered transfers in Stockholm County."""
+  STOCKHOLM_TITLE_PRICE
+  """Mainland coastline in Stockholm County excluding islands."""
+  STOCKHOLM_MAINLAND_COAST
+  """Shoreline of sea islands in Stockholm County."""
+  STOCKHOLM_ISLAND_COAST
+  """Share voting early in the 2024 European election in Stockholm County."""
+  STOCKHOLM_EARLY_BALLOTS
+  """Share voting in a polling station in the 2024 European election in Stockholm County."""
+  STOCKHOLM_STATION_BALLOTS
+  """Median equivalised disposable income among Swedish-born residents aged 20 or over."""
+  RESIDENT_INCOME_DOMESTIC
+  """Median equivalised disposable income among foreign-born residents aged 20 or over."""
+  RESIDENT_INCOME_FOREIGN
+  """Average earned income at ages 20–64 in thousands of 2014 SEK."""
+  HISTORICAL_EARNED_INCOME
+  """Survey margin for average earned income at ages 20–64 in thousands of 2014 SEK."""
+  HISTORICAL_EARNED_MARGIN
+  """Enterprises with 0–19 employees in covered industries."""
+  SMALL_ENTERPRISE_COUNT
+  """Employees of enterprises with 0–19 employees in covered industries."""
+  SMALL_ENTERPRISE_EMPLOYEES
+  """Job openings in the business sector in the first quarter."""
+  BUSINESS_FIRST_QUARTER_OPENINGS
+  """Vacancies in the business sector in the first quarter."""
+  BUSINESS_FIRST_QUARTER_VACANCIES
+  """Weekly hours for university staff across roles and schedules."""
+  WEEKLY_ACADEMIC_HOURS
+  """Survey margin in hours for university staff working time."""
+  WEEKLY_ACADEMIC_MARGIN
   """Enforcement decisions on excess tax in Stockholm County in April."""
   APRIL_REFUND_DECISIONS
   """Amount seized from tax refunds in Stockholm County in April."""
@@ -13277,6 +13479,8 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Monthly comparison prices by annual usage in kWh and contract term. Zone labels before November 2011 predate separate bidding markets."""
+  retailContractPrices: RetailContractPricesChoices
   """Selected quarterly flows in terajoules, 1984–2009. Imports, exports, losses and final consumption retain the signs in the balance."""
   historicalEnergyBalance: HistoricalEnergyBalanceChoices
   """Hourly activations summed in MWh by bidding zone, reserve and direction through 2024. Reported hours include explicit zeros. Missing hours remain unknown."""
@@ -17666,6 +17870,46 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Main activity among foreign-born people with higher education. Estimates include survey margins."""
+  qualifiedActivityByOrigin: QualifiedActivityByOriginChoices
+  """Type of employment among foreign-born people with higher education. Estimates include survey margins."""
+  qualifiedContractsByOrigin: QualifiedContractsByOriginChoices
+  """Ever worked in the field studied among foreign-born people with higher education. Estimates include survey margins."""
+  fieldExperienceByOrigin: FieldExperienceByOriginChoices
+  """Main activity among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedActivityBySubject: QualifiedActivityBySubjectChoices
+  """Type of employment among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedContractsBySubject: QualifiedContractsBySubjectChoices
+  """Ever worked in the field studied among people with higher education by birthplace. Estimates include survey margins."""
+  fieldExperienceBySubject: FieldExperienceBySubjectChoices
+  """Main activity among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedActivityByAge: QualifiedActivityByAgeChoices
+  """Type of employment among people with higher education by birthplace. Estimates include survey margins."""
+  qualifiedContractsByAge: QualifiedContractsByAgeChoices
+  """Ever worked in the field studied among people with higher education by birthplace. Estimates include survey margins."""
+  fieldExperienceByAge: FieldExperienceByAgeChoices
+  """Participants, length in days and survey margins by course content."""
+  trainingBySubject: TrainingBySubjectChoices
+  """Participation counts, shares and margins by duration of training and union affiliation."""
+  trainingByUnion: TrainingByUnionChoices
+  """Participation counts, shares and margins by duration of training and industry."""
+  trainingByIndustry: TrainingByIndustryChoices
+  """Quarterly business recruitment and vacancy rates with margins in percentage points."""
+  businessHiringRates: BusinessHiringRatesChoices
+  """Quarterly counts and margins for job openings and unfilled vacancies in the business sector. The series ends in the first quarter of 2024."""
+  businessJobOpenings: BusinessJobOpeningsChoices
+  """Quarterly economy-wide job openings with published count, margin and seasonally adjusted estimate."""
+  adjustedOpenings: AdjustedOpeningsChoices
+  """Average annual income and survey margin in current SEK for full-year full-time employees aged 20–64."""
+  nominalFullYearIncome: NominalFullYearIncomeChoices
+  """Median earnings at 2014 prices and female to male earnings ratio by occupational group among full-year full-time employees aged 20–64."""
+  fullYearIncomeByClass: FullYearIncomeByClassChoices
+  """Median earnings at 2014 prices and female to male earnings ratio for full-year full-time employees aged 20–64."""
+  fullYearIncomeByAge: FullYearIncomeByAgeChoices
+  """Mean earned income at 2014 prices, participation and population estimates for ages 20–64. Sample size is reported separately."""
+  earnedIncomeHistory: EarnedIncomeHistoryChoices
+  """Employed people aged 16 and over who cross county boundaries to work. Includes residents working within the county. Processing changed in 2011."""
+  crossCountyCommuters: CrossCountyCommutersChoices
   """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
   matchingBarriersByOrigin: MatchingBarriersByOriginChoices
   """Barriers to finding a matching job among highly educated foreign-born respondents and sex. Margins apply to shares."""
@@ -18846,6 +19090,12 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Plans for the following three years by field and sex in the 2004 survey of school leavers."""
+  furtherStudyPlans: FurtherStudyPlansChoices
+  """Pupils beginning English by county, school grade and sex across all compulsory school providers."""
+  englishBeginners: EnglishBeginnersChoices
+  """Shares eligible for upper secondary school and higher education by county, sex and background. The two stages have different eligible populations."""
+  countySchoolEligibility: CountySchoolEligibilityChoices
   """Learning support by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
   learningSupportByBirth: LearningSupportByBirthChoices
   """Mother tongue teaching by birthplace in grades 3–9. Pupil estimates and margins are indexed by cohort end year."""
@@ -19253,6 +19503,16 @@ input HarvestsFilter {
 }
 
 input SwedishAgricultureSelection {
+  """Nutrient flows on Swedish arable land in tonnes and kilograms per hectare. Select one component or the reported balance."""
+  arableNutrientBalance: ArableNutrientBalanceChoices
+  """Lime sold for agriculture and horticulture in thousands of tonnes of product or calcium oxide equivalent."""
+  countyLimeSales: CountyLimeSalesChoices
+  """National hectares of arable land by crop group. Coverage and classifications change over time."""
+  historicCropArea: HistoricCropAreaChoices
+  """National arable area in hectares by size of holding, across historical agricultural censuses."""
+  arableAreaBySize: ArableAreaBySizeChoices
+  """Historical hectares by type of agricultural land on the county boundaries reported for each year."""
+  farmAreaHistory: FarmAreaHistoryChoices
   """Estimated production and eggs received by wholesalers in tonnes."""
   eggOutput: EggOutputChoices
   """Milk weighed in at dairies in thousands of tonnes."""
@@ -23287,6 +23547,14 @@ type FamilyFormation {
 }
 
 type SwedishIncomeSupport {
+  """Ill-health index for people aged 20–64 in Stockholm County."""
+  countySickness(year: Int!): CountySicknessFacts
+  """Share of residents aged 20–64 contributing to the Stockholm County ill-health index."""
+  stockholmSicknessShare: StatisticalSeries!
+  """Ill-health index in days at ages 20–64 in Stockholm County."""
+  stockholmSicknessDays: StatisticalSeries!
+  """Days in the ill-health index and the share contributing to it by county and population group. Age, education and origin groups overlap."""
+  countySicknessBurden: Measure!
   """People receiving occupational injury annuities in December."""
   decemberInjuryRecipients(year: Int!): DecemberInjuryRecipientFacts
   """Men receiving occupational injury annuities in December."""
@@ -23536,6 +23804,10 @@ type SwedishIncomeSupport {
 }
 
 type SwedishIncomeSupportYear {
+  """Share of residents aged 20–64 contributing to the Stockholm County ill-health index."""
+  stockholmSicknessShare: Reading!
+  """Ill-health index in days at ages 20–64 in Stockholm County."""
+  stockholmSicknessDays: Reading!
   """Men receiving occupational injury annuities in December."""
   menInjuryRecipientsDecember: Reading!
   """Women receiving occupational injury annuities in December."""
@@ -23635,6 +23907,8 @@ type SwedishIncomeSupportYear {
 }
 
 input SwedishIncomeSupportSelection {
+  """Days in the ill-health index and the share contributing to it by county and population group. Age, education and origin groups overlap."""
+  countySicknessBurden: CountySicknessBurdenChoices
   """People receiving yrkesskadelivränta, including survivor annuities. A person can appear in several months."""
   monthlyInjuryRecipients: MonthlyInjuryRecipientsChoices
   """Days per person over twelve months. Includes benefits for longer term loss of work capacity."""
@@ -23863,6 +24137,20 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Voting methods in the 2024 European Parliament election in Stockholm County."""
+  countyBallots(year: Int!): CountyBallotFacts
+  """Share voting in a polling station in the 2024 European election in Stockholm County."""
+  stockholmStationBallots: StatisticalSeries!
+  """Share voting early in the 2024 European election in Stockholm County."""
+  stockholmEarlyBallots: StatisticalSeries!
+  """People entitled to vote in regional council elections and their reported shares by migration background. These measure eligibility, regardless of turnout."""
+  regionalElectorateByBackground: Measure!
+  """People entitled to vote in regional council elections and their reported shares by birth region. These measure eligibility, regardless of turnout."""
+  regionalElectorateByBirthplace: Measure!
+  """People entitled to vote in regional council elections and their reported shares by citizenship region. These measure eligibility, regardless of turnout."""
+  regionalElectorateByCitizenship: Measure!
+  """Shares voting early and at polling stations in the 2024 European Parliament election by county and background."""
+  europeanVotingMethod: Measure!
   """Members aged 18–29 elected to parliament by outcome at the end of the term."""
   youngMemberTerms(year: Int!): YoungMemberTermFacts
   """Political assignments across all ages by regional body. Select the final year of the term."""
@@ -24188,6 +24476,10 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Share voting in a polling station in the 2024 European election in Stockholm County."""
+  stockholmStationBallots: Reading!
+  """Share voting early in the 2024 European election in Stockholm County."""
+  stockholmEarlyBallots: Reading!
   """Elected members aged 18–29 who left parliament before the term ended."""
   youngMembersResigning: Reading!
   """Elected members aged 18–29 who served the entire parliamentary term."""
@@ -24285,6 +24577,14 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """People entitled to vote in regional council elections and their reported shares by migration background. These measure eligibility, regardless of turnout."""
+  regionalElectorateByBackground: RegionalElectorateByBackgroundChoices
+  """People entitled to vote in regional council elections and their reported shares by birth region. These measure eligibility, regardless of turnout."""
+  regionalElectorateByBirthplace: RegionalElectorateByBirthplaceChoices
+  """People entitled to vote in regional council elections and their reported shares by citizenship region. These measure eligibility, regardless of turnout."""
+  regionalElectorateByCitizenship: RegionalElectorateByCitizenshipChoices
+  """Shares voting early and at polling stations in the 2024 European Parliament election by county and background."""
+  europeanVotingMethod: EuropeanVotingMethodChoices
   """Elected members by sex and age who resigned or completed their term. Select the year the term ended."""
   parliamentaryTermByAge: ParliamentaryTermByAgeChoices
   """Regional assembly members who left or served the entire term, by sex and education. Select the year the term ended."""
@@ -24781,6 +25081,16 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Net migration rates for Stockholm County."""
+  countyMobility(year: Int!): CountyMobilityFacts
+  """Net international migration rate for Stockholm County."""
+  stockholmInternationalNet: StatisticalSeries!
+  """Net domestic migration rate for Stockholm County."""
+  stockholmDomesticNet: StatisticalSeries!
+  """Composition of the foreign-born population by birth region and background. Each profile has its own denominator."""
+  foreignBornProfiles: Measure!
+  """Domestic and international net migration rates, risk of moving out and the ratio of employed arrivals to departures by county."""
+  countyMoveRates: Measure!
   """Population and land area used to describe national population density."""
   populationAndArea(year: Int!): PopulationAndAreaFacts
   """Residents per square kilometre of land."""
@@ -25148,6 +25458,10 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Net international migration rate for Stockholm County."""
+  stockholmInternationalNet: Reading!
+  """Net domestic migration rate for Stockholm County."""
+  stockholmDomesticNet: Reading!
   """Residents per square kilometre of land."""
   residentsPerSquareKilometre: Reading!
   """Land area in square kilometres."""
@@ -25255,6 +25569,10 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Composition of the foreign-born population by birth region and background. Each profile has its own denominator."""
+  foreignBornProfiles: ForeignBornProfilesChoices
+  """Domestic and international net migration rates, risk of moving out and the ratio of employed arrivals to departures by county."""
+  countyMoveRates: CountyMoveRatesChoices
   """Population with Swedish or foreign background across all ages."""
   populationOriginBySex: PopulationOriginBySexChoices
   """Population with Swedish or foreign background. The edition from 2025 includes overlapping age bands."""
@@ -25835,6 +26153,8 @@ type WaterConnections {
 }
 
 type SwedishCulture {
+  """Recorded ancient monuments and the area they occupy in hectares."""
+  ancientMonuments: Measure!
   """Mapped places in the West Sweden marine outreach directory at capture. A location can host several events."""
   coastalOutreachSites: Measure!
   """Works in the Västra Götaland collection at capture. Prints and paintings are selected categories."""
@@ -26137,6 +26457,8 @@ type SwedishCultureYear {
 }
 
 input SwedishCultureSelection {
+  """Recorded ancient monuments and the area they occupy in hectares."""
+  ancientMonuments: AncientMonumentsChoices
   """Mapped places in the West Sweden marine outreach directory at capture. A location can host several events."""
   coastalOutreachSites: CoastalOutreachSitesChoices
   """Inventory entries by art form in Västra Götaland at capture, including works with no recorded location."""
@@ -26234,6 +26556,16 @@ input SwedishCultureSelection {
 }
 
 type SwedishFamilySupport {
+  """Cumulative net days per child at age one by year of birth."""
+  firstYearLeave(year: Int!): FirstYearLeaveFacts
+  """Published mean net parental benefit days by age one for each birth cohort."""
+  firstBirthdayDays: StatisticalSeries!
+  """Mean parental benefit days taken by men by the first birthday, by birth year."""
+  firstBirthdayMen: StatisticalSeries!
+  """Mean parental benefit days taken by women by the first birthday, by birth year."""
+  firstBirthdayWomen: StatisticalSeries!
+  """Mean cumulative net days per child by birth year, parent sex and age in years. Follow-up through 2025 stops at age eight for births before 2014."""
+  parentalDaysByChildAge: Measure!
   """Parental benefit across all compensation levels in December."""
   decemberParentalBenefit(year: Int!): DecemberParentalBenefitFacts
   """Net days of parental benefit in December."""
@@ -26349,6 +26681,12 @@ type SwedishFamilySupport {
 }
 
 type SwedishFamilySupportYear {
+  """Published mean net parental benefit days by age one for each birth cohort."""
+  firstBirthdayDays: Reading!
+  """Mean parental benefit days taken by men by the first birthday, by birth year."""
+  firstBirthdayMen: Reading!
+  """Mean parental benefit days taken by women by the first birthday, by birth year."""
+  firstBirthdayWomen: Reading!
   """Net days of parental benefit in December."""
   decemberParentalDays: Reading!
   """People receiving parental benefit in December."""
@@ -26396,6 +26734,8 @@ type SwedishFamilySupportYear {
 }
 
 input SwedishFamilySupportSelection {
+  """Mean cumulative net days per child by birth year, parent sex and age in years. Follow-up through 2025 stops at age eight for births before 2014."""
+  parentalDaysByChildAge: ParentalDaysByChildAgeChoices
   """Recipients, net days and payments by sex and benefit level. Recipients can occur in multiple months and levels."""
   monthlyParentalBenefit: MonthlyParentalBenefitChoices
   """Children by age and sex in the historical monthly care allowance series. Compare the same month across years."""
@@ -26650,6 +26990,16 @@ input SwedishNatureSelection {
 }
 
 type SwedishWater {
+  """Approved daily water levels at Motala for a complete calendar year."""
+  motalaLevels(year: Int!): MotalaLevelFacts
+  """Highest approved daily reading at Motala in centimetres."""
+  motalaHighLevel: StatisticalSeries!
+  """Lowest approved daily reading at Motala in centimetres."""
+  motalaLowLevel: StatisticalSeries!
+  """Mean of approved daily water levels at Motala in centimetres."""
+  motalaMeanLevel: StatisticalSeries!
+  """Mean, lowest and highest daily readings in centimetres for calendar years with approved readings on every day. Compare within one station."""
+  stationWaterLevels: Measure!
   """Published mean river discharge in May at three gauges. Compare the same gauge across years."""
   springDischarge(year: Int!): SpringDischargeFacts
   """Mean May flow at Kukkolankoski Övre on the Torneälven."""
@@ -26831,6 +27181,12 @@ type SwedishWater {
 }
 
 type SwedishWaterYear {
+  """Highest approved daily reading at Motala in centimetres."""
+  motalaHighLevel: Reading!
+  """Lowest approved daily reading at Motala in centimetres."""
+  motalaLowLevel: Reading!
+  """Mean of approved daily water levels at Motala in centimetres."""
+  motalaMeanLevel: Reading!
   """Mean May flow at Kukkolankoski Övre on the Torneälven."""
   mayFlowKukkola: Reading!
   """Mean May flow at Mörrum on the Mörrumsån."""
@@ -26904,6 +27260,8 @@ type SwedishWaterYear {
 }
 
 input SwedishWaterSelection {
+  """Mean, lowest and highest daily readings in centimetres for calendar years with approved readings on every day. Compare within one station."""
+  stationWaterLevels: StationWaterLevelsChoices
   """Published mean discharge at a gauge in cubic metres per second. Select a station and calendar month. Unapproved months are absent. Negative flow can indicate a reversal."""
   monthlyRiverFlow: MonthlyRiverFlowChoices
   """Share of sludge dry matter by combined compliance with substance limits. Unknown concentrations are separate."""
@@ -28450,6 +28808,14 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Enterprises with 0–19 employees across industries excluding K, O, T and U."""
+  enterpriseScale(year: Int!): EnterpriseScaleFacts
+  """Employees of enterprises with 0–19 employees in covered industries."""
+  smallEnterpriseEmployees: StatisticalSeries!
+  """Enterprises with 0–19 employees in covered industries."""
+  smallEnterpriseCount: StatisticalSeries!
+  """Enterprise and employee counts, turnover, production, value added, assets and investment. Industry aggregates overlap."""
+  industryAccountsBySize: Measure!
   """Gothenburg register entries at retrieval. The two registers may overlap."""
   foodServiceEntries(year: Int!): FoodServiceEntryFacts
   """Alcohol service entries limited to the public audience category."""
@@ -28743,6 +29109,10 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Employees of enterprises with 0–19 employees in covered industries."""
+  smallEnterpriseEmployees: Reading!
+  """Enterprises with 0–19 employees in covered industries."""
+  smallEnterpriseCount: Reading!
   """Alcohol service entries limited to the public audience category."""
   publicAlcoholServiceEntries: Reading!
   """Food register entries classified as cafés."""
@@ -28830,6 +29200,8 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Enterprise and employee counts, turnover, production, value added, assets and investment. Industry aggregates overlap."""
+  industryAccountsBySize: IndustryAccountsBySizeChoices
   """Entries by permitted audience at retrieval. Multiple entries may refer to one restaurant."""
   alcoholServiceEntries: AlcoholServiceEntriesChoices
   """Food register entries by activity at retrieval. One operator may have several entries."""
@@ -29001,6 +29373,16 @@ input SwedishBusinessSelection {
 }
 
 type SwedishCivilSociety {
+  """Civil society organisations and employment in Stockholm County."""
+  countyAssociations(year: Int!): CountyAssociationFacts
+  """People employed in civil society in Stockholm County."""
+  stockholmCivicEmployees: StatisticalSeries!
+  """Organisations in civil society in Stockholm County."""
+  stockholmCivicOrganisations: StatisticalSeries!
+  """People employed in civil society in each county, in total and per thousand residents."""
+  countyCivicEmployment: Measure!
+  """Organisations and organisations per thousand residents in each county."""
+  countyCivicOrganisations: Measure!
   """Membership and active participation by group, sex, age and background. Survey estimates and margins of error."""
   civicMembership: Measure!
   """Membership and active participation among people aged 65 or older. Survey estimates and margins of error."""
@@ -29042,6 +29424,10 @@ type SwedishCivilSociety {
 }
 
 type SwedishCivilSocietyYear {
+  """People employed in civil society in Stockholm County."""
+  stockholmCivicEmployees: Reading!
+  """Organisations in civil society in Stockholm County."""
+  stockholmCivicOrganisations: Reading!
   """Percent aged 16 and over usually joining political discussions."""
   politicalDiscussionShare: Reading!
   """Percent aged 16 and over belonging to a party."""
@@ -29053,6 +29439,10 @@ type SwedishCivilSocietyYear {
 }
 
 input SwedishCivilSocietySelection {
+  """People employed in civil society in each county, in total and per thousand residents."""
+  countyCivicEmployment: CountyCivicEmploymentChoices
+  """Organisations and organisations per thousand residents in each county."""
+  countyCivicOrganisations: CountyCivicOrganisationsChoices
   """Membership and active participation by group, sex, age and background. Survey estimates and margins of error."""
   civicMembership: CivicMembershipChoices
   """Membership and active participation among people aged 65 or older. Survey estimates and margins of error."""
@@ -29082,6 +29472,18 @@ input SwedishCivilSocietySelection {
 }
 
 type SwedishTaxation {
+  """Standard daily allowances in SEK for travel from Sweden."""
+  nordicTravel(year: Int!): NordicTravelFacts
+  """Standard daily allowance in SEK for business travel to Denmark."""
+  denmarkTravelRate: StatisticalSeries!
+  """Standard daily allowance in SEK for business travel to Norway."""
+  norwayTravelRate: StatisticalSeries!
+  """Reported taxable benefits and preliminary tax in millions of SEK by sex, with counts of income statements."""
+  transferTaxBySex: Measure!
+  """Reported taxable benefits and preliminary tax in billions of SEK, with counts of income statements."""
+  transferTaxTotals: Measure!
+  """Standard SEK per day by destination for business travel outside Sweden. Destinations with only a cross-reference have no separate amount."""
+  foreignDailyAllowances: Measure!
   """Central government annual employer reports."""
   reportedPayroll(year: Int!): ReportedPayrollFacts
   """Preliminary income tax withheld by central government employers in billions of SEK."""
@@ -29173,6 +29575,10 @@ type SwedishTaxation {
 }
 
 type SwedishTaxationYear {
+  """Standard daily allowance in SEK for business travel to Denmark."""
+  denmarkTravelRate: Reading!
+  """Standard daily allowance in SEK for business travel to Norway."""
+  norwayTravelRate: Reading!
   """Preliminary income tax withheld by central government employers in billions of SEK."""
   centralGovernmentWithheld: Reading!
   """Wages reported by central government employers in billions of SEK."""
@@ -29204,6 +29610,12 @@ type SwedishTaxationYear {
 }
 
 input SwedishTaxationSelection {
+  """Reported taxable benefits and preliminary tax in millions of SEK by sex, with counts of income statements."""
+  transferTaxBySex: TransferTaxBySexChoices
+  """Reported taxable benefits and preliminary tax in billions of SEK, with counts of income statements."""
+  transferTaxTotals: TransferTaxTotalsChoices
+  """Standard SEK per day by destination for business travel outside Sweden. Destinations with only a cross-reference have no separate amount."""
+  foreignDailyAllowances: ForeignDailyAllowancesChoices
   """Historical wages, preliminary tax and statements by industry and sex."""
   industryWithholdingBySex: IndustryWithholdingBySexChoices
   """Historical wages, preliminary income tax, workplaces and statements by industry."""
@@ -30248,6 +30660,14 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Median equivalised disposable income at ages 20 and over by birthplace in 2024."""
+  incomeByResidence(year: Int!): ResidenceIncomeFacts
+  """Median equivalised disposable income among foreign-born residents aged 20 or over."""
+  residentIncomeForeign: StatisticalSeries!
+  """Median equivalised disposable income among Swedish-born residents aged 20 or over."""
+  residentIncomeDomestic: StatisticalSeries!
+  """Equivalised disposable income, population and shares below 60 or above 200 percent of median income. Background groups overlap."""
+  livingStandardByResidence: Measure!
   """Household consumption in current prices from the historical accounts with 2005 volume indices."""
   householdPurchases(year: Int!): HouseholdPurchaseFacts
   """Spending on cars in current prices, in millions of kronor."""
@@ -30651,6 +31071,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Median equivalised disposable income among foreign-born residents aged 20 or over."""
+  residentIncomeForeign: Reading!
+  """Median equivalised disposable income among Swedish-born residents aged 20 or over."""
+  residentIncomeDomestic: Reading!
   """Spending on cars in current prices, in millions of kronor."""
   historicCarSpending: Reading!
   """Spending on food in current prices, in millions of kronor."""
@@ -30766,6 +31190,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Equivalised disposable income, population and shares below 60 or above 200 percent of median income. Background groups overlap."""
+  livingStandardByResidence: LivingStandardByResidenceChoices
   """Private consumption by purpose in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
   privateSpendingByPurpose: PrivateSpendingByPurposeChoices
   """Private consumption by durability in current or 1991 prices under the 1968 national accounts. Compare the same quarter."""
@@ -35440,6 +35866,16 @@ input ReserveOwnersChoices {
 }
 
 type SwedishLifeExpectancy {
+  """Life expectancy at birth in Stockholm County over the five years ending in the selected year."""
+  countyLifeAtBirth(year: Int!): CountyLifeAtBirthFacts
+  """Life expectancy at birth for men in Stockholm County over the trailing five years."""
+  stockholmMaleLifeExpectancy: StatisticalSeries!
+  """Life expectancy at birth for women in Stockholm County over the trailing five years."""
+  stockholmFemaleLifeExpectancy: StatisticalSeries!
+  """Life expectancy at birth over overlapping five-year periods ending in the selected year."""
+  countyLifeAtBirthRolling: Measure!
+  """Expected remaining years at selected ages in five-year periods. The year ends the period. Historical boundaries affect county coverage."""
+  countyRemainingYears: Measure!
   """Expected remaining years of life for both sexes combined at current mortality rates."""
   remainingLife(year: Int!): LifeExpectancyRemainingLifeFacts
   """Remaining life expectancy at age 65. Expected remaining years of life for both sexes combined at current mortality rates."""
@@ -35503,6 +35939,10 @@ type SwedishLifeExpectancy {
 }
 
 type SwedishLifeExpectancyYear {
+  """Life expectancy at birth for men in Stockholm County over the trailing five years."""
+  stockholmMaleLifeExpectancy: Reading!
+  """Life expectancy at birth for women in Stockholm County over the trailing five years."""
+  stockholmFemaleLifeExpectancy: Reading!
   """Remaining life expectancy at age 65. Expected remaining years of life for both sexes combined at current mortality rates."""
   remainingLifeAtAgeSixtyFive: Reading!
   """Life expectancy at birth. Expected remaining years of life for both sexes combined at current mortality rates."""
@@ -35530,6 +35970,10 @@ type SwedishLifeExpectancyYear {
 }
 
 input SwedishLifeExpectancySelection {
+  """Life expectancy at birth over overlapping five-year periods ending in the selected year."""
+  countyLifeAtBirthRolling: CountyLifeAtBirthRollingChoices
+  """Expected remaining years at selected ages in five-year periods. The year ends the period. Historical boundaries affect county coverage."""
+  countyRemainingYears: CountyRemainingYearsChoices
   """Expected remaining years at the selected age given mortality in that year."""
   expectedYearsLeft: ExpectedYearsLeftChoices
   """Expected years of life at birth for five years ending in the selected year."""
@@ -36922,6 +37366,48 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """University employees across roles and schedules."""
+  universityHours(year: Int!): UniversityHourFacts
+  """Survey margin in hours for university staff working time."""
+  weeklyAcademicMargin: StatisticalSeries!
+  """Weekly hours for university staff across roles and schedules."""
+  weeklyAcademicHours: StatisticalSeries!
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByField: Measure!
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByField: Measure!
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByOrigin: Measure!
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByOrigin: Measure!
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByAge: Measure!
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByAge: Measure!
+  """Education considered sufficient for the job three years after graduation by field of study and sex in the 2004 survey."""
+  graduateJobRequirements: Measure!
+  """Time spent studying to avoid unemployment after 2000/01 by field of study and sex in the 2004 survey."""
+  graduateStudyInsteadOfUnemployment: Measure!
+  """Ratings for individual skills taught during programmes completed in 2000/01 by field of study and sex in the 2004 survey."""
+  graduateSkillPractice: Measure!
+  """Usual weekly work hours in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateWeeklyHours: Measure!
+  """Extent to which work required each skill three years after graduation by field of study and sex in the 2004 survey."""
+  graduateSkillUse: Measure!
+  """Main activity in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateMainActivity: Measure!
+  """Employment sector in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateSectors: Measure!
+  """Contract types in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateContracts: Measure!
+  """Full-time equivalents by field of activity and academic staff category."""
+  historicAcademicStaff: Measure!
+  """Weekly hours and survey margin by role and full-time or part-time status."""
+  academicWeeklyHours: Measure!
+  """Shares of working time spent on each task by academic staff category, with margins."""
+  academicTasksByRole: Measure!
+  """Shares of working time spent on research, teaching and other tasks by institution or group."""
+  academicTasksByInstitution: Measure!
   """Share of course registrations with all credits completed in the 2010 survey."""
   courseCredits(year: Int!): CourseCreditFacts
   """University students aged 19–64 in spring 2007 who fully agreed that circumstances harmed their studies."""
@@ -37057,6 +37543,10 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Survey margin in hours for university staff working time."""
+  weeklyAcademicMargin: Reading!
+  """Weekly hours for university staff across roles and schedules."""
+  weeklyAcademicHours: Reading!
   """Share of campus registrations with all credits completed."""
   campusCompletionShare: Reading!
   """Share of distance registrations with all credits completed."""
@@ -37092,6 +37582,42 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByField: StudyImpactByFieldChoices
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByField: UndergraduateWorkByFieldChoices
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByOrigin: StudyImpactByOriginChoices
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByOrigin: UndergraduateWorkByOriginChoices
+  """Perceived effect of work on studies among employed undergraduates in spring 2007."""
+  studyImpactByAge: StudyImpactByAgeChoices
+  """Paid work alongside undergraduate study in spring 2007."""
+  undergraduateWorkByAge: UndergraduateWorkByAgeChoices
+  """Education considered sufficient for the job three years after graduation by field of study and sex in the 2004 survey."""
+  graduateJobRequirements: GraduateJobRequirementsChoices
+  """Time spent studying to avoid unemployment after 2000/01 by field of study and sex in the 2004 survey."""
+  graduateStudyInsteadOfUnemployment: GraduateStudyInsteadOfUnemploymentChoices
+  """Ratings for individual skills taught during programmes completed in 2000/01 by field of study and sex in the 2004 survey."""
+  graduateSkillPractice: GraduateSkillPracticeChoices
+  """Usual weekly work hours in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateWeeklyHours: GraduateWeeklyHoursChoices
+  """Extent to which work required each skill three years after graduation by field of study and sex in the 2004 survey."""
+  graduateSkillUse: GraduateSkillUseChoices
+  """Main activity in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateMainActivity: GraduateMainActivityChoices
+  """Employment sector in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateSectors: GraduateSectorsChoices
+  """Contract types in March three years after graduation by field of study and sex in the 2004 survey."""
+  graduateContracts: GraduateContractsChoices
+  """Full-time equivalents by field of activity and academic staff category."""
+  historicAcademicStaff: HistoricAcademicStaffChoices
+  """Weekly hours and survey margin by role and full-time or part-time status."""
+  academicWeeklyHours: AcademicWeeklyHoursChoices
+  """Shares of working time spent on each task by academic staff category, with margins."""
+  academicTasksByRole: AcademicTasksByRoleChoices
+  """Shares of working time spent on research, teaching and other tasks by institution or group."""
+  academicTasksByInstitution: AcademicTasksByInstitutionChoices
   """Sources of support during study in the 2010 survey across all counties. Counts and shares refer to course registrations."""
   studentLivelihood: StudentLivelihoodChoices
   """Student activities in autumn in the 2010 survey across all counties. Counts and shares refer to course registrations."""
@@ -37181,6 +37707,48 @@ input SwedishHigherEducationSelection {
 }
 
 type SwedishAdultEducation {
+  """Ratings of the study experience in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseRatings: Measure!
+  """Reasons for study in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseMotivation: Measure!
+  """Self-reported personal development in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCoursePersonalGrowth: Measure!
+  """Residence at school in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseBoarding: Measure!
+  """Higher education participation in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseUniversity: Measure!
+  """Main occupation in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseActivity: Measure!
+  """Eligibility for higher education in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseEligibility: Measure!
+  """Acquisition of expected knowledge in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseExpectations: Measure!
+  """Distance study during the course in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseDistance: Measure!
+  """Preparation for higher education by skill in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCoursePreparation: Measure!
+  """Weekly hours in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseWorkHours: Measure!
+  """Employment sectors in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseSectors: Measure!
+  """Employment contracts in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseContracts: Measure!
+  """Main activity of adult education entrants in each term from spring 2000 to autumn 2002, recalled in 2003."""
+  adultLearnerTermsByEducation: Measure!
+  """Main activity of new adult education students in week 15 of 2003."""
+  adultLearnerActivityByEducation: Measure!
+  """Main activity of adult education entrants in each term from spring 2000 to autumn 2002, recalled in 2003."""
+  adultLearnerTermsByAge: Measure!
+  """Main activity of new adult education students in week 15 of 2003."""
+  adultLearnerActivityByAge: Measure!
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByEducation: Measure!
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByOrigin: Measure!
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByAge: Measure!
+  """Share passing Swedish for immigrants and median days in Sweden for those who passed, by county and background."""
+  countyLanguagePasses: Measure!
   """Reasons given in 2003 for entering adult education in autumn 2000. Responses can overlap."""
   adultStudyMotives(year: Int!): AdultStudyMotiveFacts
   """Follow-up of the 2002/03 long folk high school course cohort in 2006."""
@@ -37735,6 +38303,48 @@ type SwedishAdultEducationYear {
 }
 
 input SwedishAdultEducationSelection {
+  """Ratings of the study experience in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseRatings: FolkCourseRatingsChoices
+  """Reasons for study in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseMotivation: FolkCourseMotivationChoices
+  """Self-reported personal development in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCoursePersonalGrowth: FolkCoursePersonalGrowthChoices
+  """Residence at school in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseBoarding: FolkCourseBoardingChoices
+  """Higher education participation in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseUniversity: FolkCourseUniversityChoices
+  """Main occupation in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseActivity: FolkCourseActivityChoices
+  """Eligibility for higher education in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseEligibility: FolkCourseEligibilityChoices
+  """Acquisition of expected knowledge in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseExpectations: FolkCourseExpectationsChoices
+  """Distance study during the course in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseDistance: FolkCourseDistanceChoices
+  """Preparation for higher education by skill in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCoursePreparation: FolkCoursePreparationChoices
+  """Weekly hours in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseWorkHours: FolkCourseWorkHoursChoices
+  """Employment sectors in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseSectors: FolkCourseSectorsChoices
+  """Employment contracts in April in the 2006 survey of people who finished long folk high school courses in 2002/03."""
+  folkCourseContracts: FolkCourseContractsChoices
+  """Main activity of adult education entrants in each term from spring 2000 to autumn 2002, recalled in 2003."""
+  adultLearnerTermsByEducation: AdultLearnerTermsByEducationChoices
+  """Main activity of new adult education students in week 15 of 2003."""
+  adultLearnerActivityByEducation: AdultLearnerActivityByEducationChoices
+  """Main activity of adult education entrants in each term from spring 2000 to autumn 2002, recalled in 2003."""
+  adultLearnerTermsByAge: AdultLearnerTermsByAgeChoices
+  """Main activity of new adult education students in week 15 of 2003."""
+  adultLearnerActivityByAge: AdultLearnerActivityByAgeChoices
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByEducation: AdultLearnerWorkByEducationChoices
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByOrigin: AdultLearnerWorkByOriginChoices
+  """New adult education students who worked at least an hour in week 15 of 2003. Estimates include survey margins."""
+  adultLearnerWorkByAge: AdultLearnerWorkByAgeChoices
+  """Share passing Swedish for immigrants and median days in Sweden for those who passed, by county and background."""
+  countyLanguagePasses: CountyLanguagePassesChoices
   """Main activity of municipal adult education entrants by semester, reported in 2003."""
   adultStudentTerms: AdultStudentTermsChoices
   """Main activity of municipal adult education entrants in week 15 of 2003."""
@@ -38479,6 +39089,8 @@ type AgreedWeeklyHours {
 }
 
 type SwedishPublicOpinion {
+  """Survey estimates and margins for party sympathies by area and survey month. Areas include large cities and regional groupings."""
+  regionalPartySympathy: Measure!
   """Party preference survey responses in the May net sample."""
   mayResponses(year: Int!): MayResponseFacts
   """Share of the May net sample that could not be contacted."""
@@ -38967,6 +39579,8 @@ type SwedishPublicOpinionYear {
 }
 
 input SwedishPublicOpinionSelection {
+  """Survey estimates and margins for party sympathies by area and survey month. Areas include large cities and regional groupings."""
+  regionalPartySympathy: RegionalPartySympathyChoices
   """Net sample shares by age and response, separating first-time voters."""
   surveyContactByAge: SurveyContactByAgeChoices
   """Shares of the full net sample by response status, including refusals and unsuccessful contacts."""
@@ -39266,6 +39880,32 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """All registered property transfers in Stockholm County."""
+  countyTitles(year: Int!): CountyTitleFacts
+  """Average assessed SEK per hectare across condition classes in Skåne."""
+  farmLandValues(year: Int!): FarmLandValueFacts
+  """Total purchase price in thousands of SEK across registered transfers in Stockholm County."""
+  stockholmTitlePrice: StatisticalSeries!
+  """Titles granted across all transfer types in Stockholm County."""
+  stockholmGrantedTitles: StatisticalSeries!
+  """Mean assessed value per hectare of pasture in Skåne."""
+  skanePastureValue: StatisticalSeries!
+  """Mean assessed value per hectare of arable land in Skåne."""
+  skaneArableValue: StatisticalSeries!
+  """Granted titles and total purchase price by type of transfer and county. Registration can follow the sale year."""
+  registeredTransfers: Measure!
+  """Hectares on assessed farm properties by type of land and owner category."""
+  farmAssessedLand: Measure!
+  """Total and component values by owner type in million SEK. Totals include component values."""
+  farmAssessedValues: Measure!
+  """Buildings and their assessed value by building value band."""
+  farmOutbuildings: Measure!
+  """Owners by legal category and assessed value band. Ownership counts can exceed the number of properties."""
+  farmTaxOwners: Measure!
+  """Assessment units by property type and assessed value band."""
+  farmTaxUnits: Measure!
+  """Average assessed value per hectare by county, land type and condition class."""
+  farmValuePerHectare: Measure!
   """Valuation units, mean areas and building values by type of small house."""
   houseBuildingAssessments: Measure!
   """Valuation units, mean floor areas and building values on agricultural properties."""
@@ -39433,6 +40073,14 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Total purchase price in thousands of SEK across registered transfers in Stockholm County."""
+  stockholmTitlePrice: Reading!
+  """Titles granted across all transfer types in Stockholm County."""
+  stockholmGrantedTitles: Reading!
+  """Mean assessed value per hectare of pasture in Skåne."""
+  skanePastureValue: Reading!
+  """Mean assessed value per hectare of arable land in Skåne."""
+  skaneArableValue: Reading!
   """Mean purchase price of holiday homes in thousands of SEK."""
   holidayHomeMeanPrice: Reading!
   """Number of holiday home sales in the year."""
@@ -39482,6 +40130,20 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Granted titles and total purchase price by type of transfer and county. Registration can follow the sale year."""
+  registeredTransfers: RegisteredTransfersChoices
+  """Hectares on assessed farm properties by type of land and owner category."""
+  farmAssessedLand: FarmAssessedLandChoices
+  """Total and component values by owner type in million SEK. Totals include component values."""
+  farmAssessedValues: FarmAssessedValuesChoices
+  """Buildings and their assessed value by building value band."""
+  farmOutbuildings: FarmOutbuildingsChoices
+  """Owners by legal category and assessed value band. Ownership counts can exceed the number of properties."""
+  farmTaxOwners: FarmTaxOwnersChoices
+  """Assessment units by property type and assessed value band."""
+  farmTaxUnits: FarmTaxUnitsChoices
+  """Average assessed value per hectare by county, land type and condition class."""
+  farmValuePerHectare: FarmValuePerHectareChoices
   """Valuation units, mean areas and building values by type of small house."""
   houseBuildingAssessments: HouseBuildingAssessmentsChoices
   """Valuation units, mean floor areas and building values on agricultural properties."""
@@ -40438,6 +41100,12 @@ input SwedishNationalWealthSelection {
 }
 
 type SwedishResearchAndDevelopment {
+  """Distribution of research full-time equivalents by institution or group and educational attainment, with margins."""
+  researchEffortByEducation: Measure!
+  """Distribution of research full-time equivalents by academic staff category, with survey margins."""
+  researchEffortByRole: Measure!
+  """Research and development shares and margins by staff category and scientific field."""
+  universityResearchShares: Measure!
   """Research staff and expenditure at higher education institutions."""
   researchResources(year: Int!): ResearchResourceFacts
   """Full-time equivalents in internal research and development in higher education."""
@@ -40896,6 +41564,12 @@ type SwedishResearchAndDevelopmentYear {
 }
 
 input SwedishResearchAndDevelopmentSelection {
+  """Distribution of research full-time equivalents by institution or group and educational attainment, with margins."""
+  researchEffortByEducation: ResearchEffortByEducationChoices
+  """Distribution of research full-time equivalents by academic staff category, with survey margins."""
+  researchEffortByRole: ResearchEffortByRoleChoices
+  """Research and development shares and margins by staff category and scientific field."""
+  universityResearchShares: UniversityResearchSharesChoices
   """People and full-time equivalents in internal research and spending on internal and external work by sector."""
   sectorResearchInputs: SectorResearchInputsChoices
   """Full-time students and research effort among doctoral students without employment, by funding status and institution."""
@@ -52257,6 +52931,22 @@ type TickBorneFacts {
 }
 
 type SwedishLandUse {
+  """Coastline in kilometres in Stockholm County."""
+  countyCoasts(year: Int!): CountyCoastFacts
+  """Shoreline of sea islands in Stockholm County."""
+  stockholmIslandCoast: StatisticalSeries!
+  """Mainland coastline in Stockholm County excluding islands."""
+  stockholmMainlandCoast: StatisticalSeries!
+  """Islands by water type and area class in each county."""
+  islandCounts: Measure!
+  """Kilometres of shoreline by shore type and county."""
+  shoreLength: Measure!
+  """Reported land area in square kilometres on historical county boundaries."""
+  countyAreaHistory: Measure!
+  """Area used for rock and gravel extraction by county and type of quarry."""
+  quarryFootprint: Measure!
+  """Land area in hectares by ownership category for each county."""
+  countyLandOwnership: Measure!
   """Land occupied by recreation facilities in hectares."""
   recreationLand(year: Int!): RecreationLandFacts
   """Land occupied by winter sports facilities in hectares."""
@@ -52416,6 +53106,10 @@ type SwedishLandUse {
 }
 
 type SwedishLandUseYear {
+  """Shoreline of sea islands in Stockholm County."""
+  stockholmIslandCoast: Reading!
+  """Mainland coastline in Stockholm County excluding islands."""
+  stockholmMainlandCoast: Reading!
   """Land occupied by winter sports facilities in hectares."""
   winterSportsHectares: Reading!
   """Land occupied by golf courses in hectares."""
@@ -52477,6 +53171,16 @@ type SwedishLandUseYear {
 }
 
 input SwedishLandUseSelection {
+  """Islands by water type and area class in each county."""
+  islandCounts: IslandCountsChoices
+  """Kilometres of shoreline by shore type and county."""
+  shoreLength: ShoreLengthChoices
+  """Reported land area in square kilometres on historical county boundaries."""
+  countyAreaHistory: CountyAreaHistoryChoices
+  """Area used for rock and gravel extraction by county and type of quarry."""
+  quarryFootprint: QuarryFootprintChoices
+  """Land area in hectares by ownership category for each county."""
+  countyLandOwnership: CountyLandOwnershipChoices
   """Hectares by purpose in five-year snapshots. Category totals overlap their components."""
   developedLandUse: DevelopedLandUseChoices
   """Length of shoreline affected by new development alongside the full length in each category."""
@@ -79841,4 +80545,915 @@ type CourseCreditFacts {
   distance: AnnualFact!
   """Share of campus registrations with all credits completed."""
   campus: AnnualFact!
+}
+
+"""Choose exact labels from stationWaterLevels.classifications. Omit a choice to browse."""
+input StationWaterLevelsChoices {
+  station: String
+  statistic: String
+}
+
+"""Choose exact labels from retailContractPrices.classifications. Omit a choice to browse."""
+input RetailContractPricesChoices {
+  biddingZone: String
+  month: String
+  annualKwh: String
+  contract: String
+}
+
+"""Choose exact labels from parentalDaysByChildAge.classifications. Omit a choice to browse."""
+input ParentalDaysByChildAgeChoices {
+  parentSex: String
+  benefitRate: String
+  childAge: String
+  statistic: String
+}
+
+"""Choose exact labels from foreignDailyAllowances.classifications. Omit a choice to browse."""
+input ForeignDailyAllowancesChoices {
+  destination: String
+}
+
+"""Choose exact labels from transferTaxTotals.classifications. Omit a choice to browse."""
+input TransferTaxTotalsChoices {
+  benefit: String
+  statistic: String
+}
+
+"""Choose exact labels from transferTaxBySex.classifications. Omit a choice to browse."""
+input TransferTaxBySexChoices {
+  benefit: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from countySicknessBurden.classifications. Omit a choice to browse."""
+input CountySicknessBurdenChoices {
+  county: String
+  sex: String
+  populationGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from countyMoveRates.classifications. Omit a choice to browse."""
+input CountyMoveRatesChoices {
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from foreignBornProfiles.classifications. Omit a choice to browse."""
+input ForeignBornProfilesChoices {
+  county: String
+  sex: String
+  profile: String
+  birthRegion: String
+}
+
+"""Choose exact labels from countySchoolEligibility.classifications. Omit a choice to browse."""
+input CountySchoolEligibilityChoices {
+  county: String
+  sex: String
+  background: String
+  stage: String
+}
+
+"""Choose exact labels from englishBeginners.classifications. Omit a choice to browse."""
+input EnglishBeginnersChoices {
+  county: String
+  grade: String
+  sex: String
+}
+
+"""Choose exact labels from furtherStudyPlans.classifications. Omit a choice to browse."""
+input FurtherStudyPlansChoices {
+  studyField: String
+  sex: String
+  plan: String
+}
+
+"""Choose exact labels from countyLanguagePasses.classifications. Omit a choice to browse."""
+input CountyLanguagePassesChoices {
+  county: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerWorkByAge.classifications. Omit a choice to browse."""
+input AdultLearnerWorkByAgeChoices {
+  work: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerWorkByOrigin.classifications. Omit a choice to browse."""
+input AdultLearnerWorkByOriginChoices {
+  work: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerWorkByEducation.classifications. Omit a choice to browse."""
+input AdultLearnerWorkByEducationChoices {
+  work: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerActivityByAge.classifications. Omit a choice to browse."""
+input AdultLearnerActivityByAgeChoices {
+  activity: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerTermsByAge.classifications. Omit a choice to browse."""
+input AdultLearnerTermsByAgeChoices {
+  activity: String
+  term: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerActivityByEducation.classifications. Omit a choice to browse."""
+input AdultLearnerActivityByEducationChoices {
+  activity: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from adultLearnerTermsByEducation.classifications. Omit a choice to browse."""
+input AdultLearnerTermsByEducationChoices {
+  activity: String
+  term: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseContracts.classifications. Omit a choice to browse."""
+input FolkCourseContractsChoices {
+  contract: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseSectors.classifications. Omit a choice to browse."""
+input FolkCourseSectorsChoices {
+  sector: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseWorkHours.classifications. Omit a choice to browse."""
+input FolkCourseWorkHoursChoices {
+  hours: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCoursePreparation.classifications. Omit a choice to browse."""
+input FolkCoursePreparationChoices {
+  skill: String
+  rating: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseDistance.classifications. Omit a choice to browse."""
+input FolkCourseDistanceChoices {
+  participation: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseExpectations.classifications. Omit a choice to browse."""
+input FolkCourseExpectationsChoices {
+  extent: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseEligibility.classifications. Omit a choice to browse."""
+input FolkCourseEligibilityChoices {
+  eligibility: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseActivity.classifications. Omit a choice to browse."""
+input FolkCourseActivityChoices {
+  activity: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseUniversity.classifications. Omit a choice to browse."""
+input FolkCourseUniversityChoices {
+  participation: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseBoarding.classifications. Omit a choice to browse."""
+input FolkCourseBoardingChoices {
+  boarding: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCoursePersonalGrowth.classifications. Omit a choice to browse."""
+input FolkCoursePersonalGrowthChoices {
+  outcome: String
+  extent: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseMotivation.classifications. Omit a choice to browse."""
+input FolkCourseMotivationChoices {
+  reason: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from folkCourseRatings.classifications. Omit a choice to browse."""
+input FolkCourseRatingsChoices {
+  aspect: String
+  rating: String
+  sex: String
+  courseType: String
+  statistic: String
+}
+
+"""Choose exact labels from countyRemainingYears.classifications. Omit a choice to browse."""
+input CountyRemainingYearsChoices {
+  county: String
+  sex: String
+  startingAge: String
+}
+
+"""Choose exact labels from countyLifeAtBirthRolling.classifications. Omit a choice to browse."""
+input CountyLifeAtBirthRollingChoices {
+  county: String
+  sex: String
+}
+
+"""Choose exact labels from crossCountyCommuters.classifications. Omit a choice to browse."""
+input CrossCountyCommutersChoices {
+  period: String
+  county: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from earnedIncomeHistory.classifications. Omit a choice to browse."""
+input EarnedIncomeHistoryChoices {
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from fullYearIncomeByAge.classifications. Omit a choice to browse."""
+input FullYearIncomeByAgeChoices {
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from fullYearIncomeByClass.classifications. Omit a choice to browse."""
+input FullYearIncomeByClassChoices {
+  sex: String
+  occupationGroup: String
+  statistic: String
+}
+
+"""Choose exact labels from nominalFullYearIncome.classifications. Omit a choice to browse."""
+input NominalFullYearIncomeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from adjustedOpenings.classifications. Omit a choice to browse."""
+input AdjustedOpeningsChoices {
+  jobType: String
+  industry: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from businessJobOpenings.classifications. Omit a choice to browse."""
+input BusinessJobOpeningsChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from businessHiringRates.classifications. Omit a choice to browse."""
+input BusinessHiringRatesChoices {
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from trainingByIndustry.classifications. Omit a choice to browse."""
+input TrainingByIndustryChoices {
+  duration: String
+  sex: String
+  industry: String
+  statistic: String
+}
+
+"""Choose exact labels from trainingByUnion.classifications. Omit a choice to browse."""
+input TrainingByUnionChoices {
+  duration: String
+  sex: String
+  affiliation: String
+  statistic: String
+}
+
+"""Choose exact labels from trainingBySubject.classifications. Omit a choice to browse."""
+input TrainingBySubjectChoices {
+  subject: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from fieldExperienceByAge.classifications. Omit a choice to browse."""
+input FieldExperienceByAgeChoices {
+  response: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedContractsByAge.classifications. Omit a choice to browse."""
+input QualifiedContractsByAgeChoices {
+  contract: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedActivityByAge.classifications. Omit a choice to browse."""
+input QualifiedActivityByAgeChoices {
+  activity: String
+  age: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from fieldExperienceBySubject.classifications. Omit a choice to browse."""
+input FieldExperienceBySubjectChoices {
+  response: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedContractsBySubject.classifications. Omit a choice to browse."""
+input QualifiedContractsBySubjectChoices {
+  contract: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedActivityBySubject.classifications. Omit a choice to browse."""
+input QualifiedActivityBySubjectChoices {
+  activity: String
+  subject: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from fieldExperienceByOrigin.classifications. Omit a choice to browse."""
+input FieldExperienceByOriginChoices {
+  response: String
+  worldRegion: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedContractsByOrigin.classifications. Omit a choice to browse."""
+input QualifiedContractsByOriginChoices {
+  contract: String
+  worldRegion: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from qualifiedActivityByOrigin.classifications. Omit a choice to browse."""
+input QualifiedActivityByOriginChoices {
+  activity: String
+  worldRegion: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from countyCivicOrganisations.classifications. Omit a choice to browse."""
+input CountyCivicOrganisationsChoices {
+  county: String
+  statistic: String
+}
+
+"""Choose exact labels from countyCivicEmployment.classifications. Omit a choice to browse."""
+input CountyCivicEmploymentChoices {
+  county: String
+  statistic: String
+}
+
+"""Choose exact labels from farmValuePerHectare.classifications. Omit a choice to browse."""
+input FarmValuePerHectareChoices {
+  county: String
+  landType: String
+  condition: String
+}
+
+"""Choose exact labels from farmTaxUnits.classifications. Omit a choice to browse."""
+input FarmTaxUnitsChoices {
+  county: String
+  propertyType: String
+  valueBand: String
+}
+
+"""Choose exact labels from farmTaxOwners.classifications. Omit a choice to browse."""
+input FarmTaxOwnersChoices {
+  county: String
+  owner: String
+  valueBand: String
+}
+
+"""Choose exact labels from farmOutbuildings.classifications. Omit a choice to browse."""
+input FarmOutbuildingsChoices {
+  county: String
+  valueBand: String
+  statistic: String
+}
+
+"""Choose exact labels from farmAssessedValues.classifications. Omit a choice to browse."""
+input FarmAssessedValuesChoices {
+  county: String
+  owner: String
+  component: String
+}
+
+"""Choose exact labels from farmAssessedLand.classifications. Omit a choice to browse."""
+input FarmAssessedLandChoices {
+  county: String
+  owner: String
+  landType: String
+}
+
+"""Choose exact labels from registeredTransfers.classifications. Omit a choice to browse."""
+input RegisteredTransfersChoices {
+  county: String
+  transfer: String
+  statistic: String
+}
+
+"""Choose exact labels from farmAreaHistory.classifications. Omit a choice to browse."""
+input FarmAreaHistoryChoices {
+  county: String
+  landType: String
+}
+
+"""Choose exact labels from arableAreaBySize.classifications. Omit a choice to browse."""
+input ArableAreaBySizeChoices {
+  sizeBand: String
+}
+
+"""Choose exact labels from historicCropArea.classifications. Omit a choice to browse."""
+input HistoricCropAreaChoices {
+  cropGroup: String
+}
+
+"""Choose exact labels from countyLimeSales.classifications. Omit a choice to browse."""
+input CountyLimeSalesChoices {
+  county: String
+  product: String
+  massBasis: String
+}
+
+"""Choose exact labels from arableNutrientBalance.classifications. Omit a choice to browse."""
+input ArableNutrientBalanceChoices {
+  nutrient: String
+  component: String
+  statistic: String
+}
+
+"""Choose exact labels from countyLandOwnership.classifications. Omit a choice to browse."""
+input CountyLandOwnershipChoices {
+  county: String
+  owner: String
+}
+
+"""Choose exact labels from quarryFootprint.classifications. Omit a choice to browse."""
+input QuarryFootprintChoices {
+  county: String
+  quarryType: String
+}
+
+"""Choose exact labels from countyAreaHistory.classifications. Omit a choice to browse."""
+input CountyAreaHistoryChoices {
+  county: String
+}
+
+"""Choose exact labels from shoreLength.classifications. Omit a choice to browse."""
+input ShoreLengthChoices {
+  county: String
+  shoreType: String
+}
+
+"""Choose exact labels from islandCounts.classifications. Omit a choice to browse."""
+input IslandCountsChoices {
+  county: String
+  waterType: String
+  sizeBand: String
+}
+
+"""Choose exact labels from ancientMonuments.classifications. Omit a choice to browse."""
+input AncientMonumentsChoices {
+  county: String
+  statistic: String
+}
+
+"""Choose exact labels from europeanVotingMethod.classifications. Omit a choice to browse."""
+input EuropeanVotingMethodChoices {
+  county: String
+  sex: String
+  background: String
+  method: String
+}
+
+"""Choose exact labels from regionalElectorateByCitizenship.classifications. Omit a choice to browse."""
+input RegionalElectorateByCitizenshipChoices {
+  sex: String
+  citizenshipRegion: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalElectorateByBirthplace.classifications. Omit a choice to browse."""
+input RegionalElectorateByBirthplaceChoices {
+  citizenship: String
+  sex: String
+  birthRegion: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalElectorateByBackground.classifications. Omit a choice to browse."""
+input RegionalElectorateByBackgroundChoices {
+  citizenship: String
+  sex: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from regionalPartySympathy.classifications. Omit a choice to browse."""
+input RegionalPartySympathyChoices {
+  area: String
+  party: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from livingStandardByResidence.classifications. Omit a choice to browse."""
+input LivingStandardByResidenceChoices {
+  age: String
+  residence: String
+  background: String
+  statistic: String
+}
+
+"""Choose exact labels from industryAccountsBySize.classifications. Omit a choice to browse."""
+input IndustryAccountsBySizeChoices {
+  industry: String
+  sizeBand: String
+  statistic: String
+}
+
+"""Choose exact labels from universityResearchShares.classifications. Omit a choice to browse."""
+input UniversityResearchSharesChoices {
+  sex: String
+  staffCategory: String
+  discipline: String
+  statistic: String
+}
+
+"""Choose exact labels from researchEffortByRole.classifications. Omit a choice to browse."""
+input ResearchEffortByRoleChoices {
+  sex: String
+  staffCategory: String
+  statistic: String
+}
+
+"""Choose exact labels from researchEffortByEducation.classifications. Omit a choice to browse."""
+input ResearchEffortByEducationChoices {
+  sex: String
+  institution: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTasksByInstitution.classifications. Omit a choice to browse."""
+input AcademicTasksByInstitutionChoices {
+  sex: String
+  institution: String
+  task: String
+  statistic: String
+}
+
+"""Choose exact labels from academicTasksByRole.classifications. Omit a choice to browse."""
+input AcademicTasksByRoleChoices {
+  sex: String
+  staffCategory: String
+  task: String
+  statistic: String
+}
+
+"""Choose exact labels from academicWeeklyHours.classifications. Omit a choice to browse."""
+input AcademicWeeklyHoursChoices {
+  sex: String
+  staffCategory: String
+  schedule: String
+  statistic: String
+}
+
+"""Choose exact labels from historicAcademicStaff.classifications. Omit a choice to browse."""
+input HistoricAcademicStaffChoices {
+  discipline: String
+  staffCategory: String
+}
+
+"""Choose exact labels from graduateContracts.classifications. Omit a choice to browse."""
+input GraduateContractsChoices {
+  studyField: String
+  sex: String
+  contract: String
+}
+
+"""Choose exact labels from graduateSectors.classifications. Omit a choice to browse."""
+input GraduateSectorsChoices {
+  studyField: String
+  sex: String
+  sector: String
+}
+
+"""Choose exact labels from graduateMainActivity.classifications. Omit a choice to browse."""
+input GraduateMainActivityChoices {
+  studyField: String
+  sex: String
+  activity: String
+}
+
+"""Choose exact labels from graduateSkillUse.classifications. Omit a choice to browse."""
+input GraduateSkillUseChoices {
+  studyField: String
+  sex: String
+  extent: String
+  skill: String
+}
+
+"""Choose exact labels from graduateWeeklyHours.classifications. Omit a choice to browse."""
+input GraduateWeeklyHoursChoices {
+  studyField: String
+  sex: String
+  hours: String
+}
+
+"""Choose exact labels from graduateSkillPractice.classifications. Omit a choice to browse."""
+input GraduateSkillPracticeChoices {
+  studyField: String
+  sex: String
+  rating: String
+  skill: String
+}
+
+"""Choose exact labels from graduateStudyInsteadOfUnemployment.classifications. Omit a choice to browse."""
+input GraduateStudyInsteadOfUnemploymentChoices {
+  studyField: String
+  sex: String
+  duration: String
+}
+
+"""Choose exact labels from graduateJobRequirements.classifications. Omit a choice to browse."""
+input GraduateJobRequirementsChoices {
+  studyField: String
+  sex: String
+  education: String
+}
+
+"""Choose exact labels from undergraduateWorkByAge.classifications. Omit a choice to browse."""
+input UndergraduateWorkByAgeChoices {
+  work: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyImpactByAge.classifications. Omit a choice to browse."""
+input StudyImpactByAgeChoices {
+  effect: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from undergraduateWorkByOrigin.classifications. Omit a choice to browse."""
+input UndergraduateWorkByOriginChoices {
+  work: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyImpactByOrigin.classifications. Omit a choice to browse."""
+input StudyImpactByOriginChoices {
+  effect: String
+  birthplace: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from undergraduateWorkByField.classifications. Omit a choice to browse."""
+input UndergraduateWorkByFieldChoices {
+  work: String
+  studyField: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from studyImpactByField.classifications. Omit a choice to browse."""
+input StudyImpactByFieldChoices {
+  effect: String
+  studyField: String
+  sex: String
+  statistic: String
+}
+
+type MotalaLevelFacts {
+  """Mean of approved daily water levels at Motala in centimetres."""
+  mean: AnnualFact!
+  """Lowest approved daily reading at Motala in centimetres."""
+  low: AnnualFact!
+  """Highest approved daily reading at Motala in centimetres."""
+  high: AnnualFact!
+}
+
+type WinterContractFacts {
+  """Variable comparison price in SE3 for 20000 kWh per year in January."""
+  variable: AnnualFact!
+  """One-year fixed comparison price in SE3 for 20000 kWh per year in January."""
+  fixed: AnnualFact!
+}
+
+type FirstYearLeaveFacts {
+  """Mean parental benefit days taken by women by the first birthday, by birth year."""
+  women: AnnualFact!
+  """Mean parental benefit days taken by men by the first birthday, by birth year."""
+  men: AnnualFact!
+  """Published mean net parental benefit days by age one for each birth cohort."""
+  total: AnnualFact!
+}
+
+type NordicTravelFacts {
+  """Standard daily allowance in SEK for business travel to Norway."""
+  norway: AnnualFact!
+  """Standard daily allowance in SEK for business travel to Denmark."""
+  denmark: AnnualFact!
+}
+
+type CountySicknessFacts {
+  """Ill-health index in days at ages 20–64 in Stockholm County."""
+  days: AnnualFact!
+  """Share of residents aged 20–64 contributing to the Stockholm County ill-health index."""
+  share: AnnualFact!
+}
+
+type CountyMobilityFacts {
+  """Net domestic migration rate for Stockholm County."""
+  domestic: AnnualFact!
+  """Net international migration rate for Stockholm County."""
+  international: AnnualFact!
+}
+
+type CountyEligibilityFacts {
+  """Share eligible for upper secondary school in Stockholm County."""
+  secondary: AnnualFact!
+  """Share eligible for higher education in Stockholm County."""
+  higher: AnnualFact!
+}
+
+type CountyLifeAtBirthFacts {
+  """Life expectancy at birth for women in Stockholm County over the trailing five years."""
+  women: AnnualFact!
+  """Life expectancy at birth for men in Stockholm County over the trailing five years."""
+  men: AnnualFact!
+}
+
+type CountyCommutingFacts {
+  """People commuting to Stockholm County from another county in the 2004–2018 series."""
+  inward: AnnualFact!
+  """People commuting from Stockholm County to another county in the 2004–2018 series."""
+  outward: AnnualFact!
+}
+
+type CountyAssociationFacts {
+  """Organisations in civil society in Stockholm County."""
+  organisations: AnnualFact!
+  """People employed in civil society in Stockholm County."""
+  employed: AnnualFact!
+}
+
+type FarmLandValueFacts {
+  """Mean assessed value per hectare of arable land in Skåne."""
+  arable: AnnualFact!
+  """Mean assessed value per hectare of pasture in Skåne."""
+  pasture: AnnualFact!
+}
+
+type CropAreaHistoryFacts {
+  """Historical arable land under cereals in Sweden."""
+  cereals: AnnualFact!
+  """All reported arable land in Sweden in historical agricultural censuses."""
+  total: AnnualFact!
+}
+
+type CountyTitleFacts {
+  """Titles granted across all transfer types in Stockholm County."""
+  registrations: AnnualFact!
+  """Total purchase price in thousands of SEK across registered transfers in Stockholm County."""
+  price: AnnualFact!
+}
+
+type CountyCoastFacts {
+  """Mainland coastline in Stockholm County excluding islands."""
+  mainland: AnnualFact!
+  """Shoreline of sea islands in Stockholm County."""
+  islands: AnnualFact!
+}
+
+type CountyBallotFacts {
+  """Share voting early in the 2024 European election in Stockholm County."""
+  early: AnnualFact!
+  """Share voting in a polling station in the 2024 European election in Stockholm County."""
+  pollingStation: AnnualFact!
+}
+
+type ResidenceIncomeFacts {
+  """Median equivalised disposable income among Swedish-born residents aged 20 or over."""
+  domestic: AnnualFact!
+  """Median equivalised disposable income among foreign-born residents aged 20 or over."""
+  foreign: AnnualFact!
+}
+
+type HistoricalEarningsFacts {
+  """Average earned income at ages 20–64 in thousands of 2014 SEK."""
+  mean: AnnualFact!
+  """Survey margin for average earned income at ages 20–64 in thousands of 2014 SEK."""
+  margin: AnnualFact!
+}
+
+type EnterpriseScaleFacts {
+  """Enterprises with 0–19 employees in covered industries."""
+  enterprises: AnnualFact!
+  """Employees of enterprises with 0–19 employees in covered industries."""
+  employees: AnnualFact!
+}
+
+type BusinessVacancyCountFacts {
+  """Job openings in the business sector in the first quarter."""
+  openings: AnnualFact!
+  """Vacancies in the business sector in the first quarter."""
+  vacancies: AnnualFact!
+}
+
+type UniversityHourFacts {
+  """Weekly hours for university staff across roles and schedules."""
+  hours: AnnualFact!
+  """Survey margin in hours for university staff working time."""
+  margin: AnnualFact!
 }

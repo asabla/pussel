@@ -21,6 +21,27 @@ class CountySelection(unittest.TestCase):
         self.categories = {self.axis: dict(label=self.labels)}
         self.codes = {self.axis: ["0", "1", "2", *self.labels]}
 
+    def test_statistical_county_codes_must_agree_with_the_names(self):
+        for axis in ("Region", "Lan"):
+            names = {code: name for code, (_, name) in annual.COUNTIES.items()}
+            plan = dict(provider="SCB", countyAxis=axis, slice={axis: list(names)})
+            labels = {"00": "Riket", **names, "0180": "Stockholm"}
+            codes = {axis: list(labels)}
+            categories = {axis: dict(label=labels)}
+            annual.validate_scope("county", plan, codes, categories)
+            labels["01"] = labels["0180"]
+            with self.assertRaisesRegex(ValueError, "unexpected county"):
+                annual.validate_scope("county", plan, codes, categories)
+
+    def test_sliced_national_row_must_be_the_swedish_total(self):
+        plan = dict(provider="SCB", nationalCode="SE", slice={"Region": ["SE"]})
+        codes = {"Region": ["SE", "SE11"]}
+        categories = {"Region": dict(label={"SE": "Riket", "SE11": "Stockholm"})}
+        annual.validate_scope("jobs", plan, codes, categories)
+        plan["slice"]["Region"] = ["SE11"]
+        with self.assertRaisesRegex(ValueError, "national coverage"):
+            annual.validate_scope("jobs", plan, codes, categories)
+
     def test_local_ordinals_are_checked_against_the_county_identity(self):
         self.assertEqual(self.labels["3"], "01  Stockholms län")
         annual.validate_scope("aid", self.plan, self.codes, self.categories)

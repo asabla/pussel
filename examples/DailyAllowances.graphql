@@ -1,0 +1,18 @@
+query DailyAllowances {
+  discover(topic: "taxation", search: "traktamente normalbelopp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      nordicTravel(year: 2025) {
+        norway { value unit source { publisher licence } }
+        denmark { value unit }
+      }
+    }
+    finland: findSeries(selection: {
+      taxation: { foreignDailyAllowances: { destination: "Finland" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

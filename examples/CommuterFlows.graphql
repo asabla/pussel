@@ -1,0 +1,13 @@
+query CommuterFlows {
+  discover(topic: "work", search: "pendlare länsgräns") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      countyCommuting(year: 2018) {
+        inward { value unit source { publisher licence } }
+        outward { value unit }
+      }
+    }
+  }
+}

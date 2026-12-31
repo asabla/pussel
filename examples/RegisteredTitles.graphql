@@ -1,0 +1,13 @@
+query RegisteredTitles {
+  discover(topic: "propertyMarket", search: "lagfarter köpeskilling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      countyTitles(year: 2025) {
+        registrations { value unit source { publisher licence } }
+        price { value unit }
+      }
+    }
+  }
+}

@@ -4,6 +4,10 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| What did an electricity contract cost in January? | [Compare contracts for the same household](#compare-electricity-contracts) |
+| How much leave had parents taken by the first birthday? | [Compare cumulative days](#compare-parental-leave-by-age) |
+| How did water levels vary at Motala? | [Check a complete gauge year](#measure-water-level-variation) |
+| How can I reuse county filters? | [Compare two counties across subjects](#compare-counties-across-subjects) |
 | How much overtime was unpaid? | [Check the published total](#compare-overtime-hours) |
 | How did course completion differ by study mode? | [Compare shares and margins](#compare-course-completion) |
 | How long did building permits take in Umeå? | [Check the decision sample](#read-permit-processing-times) |
@@ -156,6 +160,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare electricity contracts
+
+Run [ElectricityTerms](../../examples/ElectricityTerms.graphql). It holds January 2017, bidding zone SE3 and annual consumption of 20,000 kWh constant. The variable contract averaged 86.28 öre/kWh, the one-year contract 85.43 and the three-year contract 83.23. These comparison prices describe offers at the time. A variable contract can change price later.
+
+To compare a smaller household, change `annualKwh` to `"2000"` in the filtered selection. Use the same zone and month for every contract. See the [coverage notes](../reference/coverage.md#water-levels-household-decisions-and-county-comparisons) for the unit convention and zone history.
+
+## Compare parental leave by age
+
+Run [LeaveByBirthday](../../examples/LeaveByBirthday.graphql) for children born in 2024. The reported average was 121.9 net days per child by six months and 232.1 by one year. Subtract the first figure from the second to get 110.2 additional days in the second half-year.
+
+Change the birth year to 2025. Only the six-month figure is available for that comparison. A missing first birthday means the cohort has insufficient follow-up.
+
+## Measure water level variation
+
+Run [GaugeLevels](../../examples/GaugeLevels.graphql). At Motala the lowest and highest daily readings in 2025 were 8,832 and 8,865 cm. Their difference gives a range of 33 cm. For another station, inspect `stationWaterLevels.classifications` and use the same station for both extremes.
+
+## Compare counties across subjects
+
+Run [SicknessByCounty](../../examples/SicknessByCounty.graphql) and [SchoolTransitions](../../examples/SchoolTransitions.graphql) for 2023. Both compare Stockholm County with Skåne. Select the same `county` in each filtered query to change the comparison. The examples keep the age range or school stage fixed within each measure.
+
+Use [CountyMoveRates](../../examples/CountyMoveRates.graphql) for domestic and international migration and [CountyLongevity](../../examples/CountyLongevity.graphql) for five-year life expectancy. Check each definition before combining results. The underlying populations differ, and a county average cannot establish an individual relationship.
 
 ## Compare overtime hours
 

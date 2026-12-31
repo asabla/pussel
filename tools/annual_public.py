@@ -1,5 +1,6 @@
 """Reviewed CSV and workbook layouts for the national statistics release."""
 
+import calendar
 import csv
 import hashlib
 import io
@@ -217,3 +218,40 @@ def flat_vintages(raw, spec):
         "percent",
         float(share),
     )
+
+
+def travel_allowances(cache, key, spec):
+    for year, part in spec["files"].items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        columns = dict(encoding=part["encoding"], header=spec["header"])
+        for reported, destination, _, amount in table(raw, columns):
+            if reported != year or not destination.strip():
+                raise ValueError("Unexpected travel allowance year or destination")
+            # Some names refer to another destination instead of publishing a rate.
+            if amount.casefold().startswith("se "):
+                continue
+            yield cell(
+                dict(Destination=" ".join(destination.split())),
+                year,
+                "SEK per day",
+                int(amount),
+            )
+
+
+def contract_prices(raw, spec):
+    rows = iter(sheet(raw, 1))
+    if next(rows) != (1, spec["header"]):
+        raise ValueError("Unexpected electricity comparison price columns")
+    for _, row in rows:
+        if row["C"] not in calendar.month_name[1:]:
+            raise ValueError("Unexpected comparison price month")
+        if row["A"] not in ("1", "2", "3", "4") or row["D"] not in ("2000", "20000"):
+            raise ValueError("Unexpected bidding zone or annual consumption")
+        for column, contract in spec["contracts"].items():
+            axes = dict(
+                Area="SE" + row["A"],
+                Month=row["C"],
+                Consumption=row["D"],
+                Contract=contract,
+            )
+            yield cell(axes, row["B"], "öre/kWh", number(row[column]))

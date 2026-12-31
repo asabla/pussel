@@ -1,0 +1,18 @@
+query SchoolTransitions {
+  discover(topic: "education", search: "behörighet gymnasium län") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      countyEligibility(year: 2023) {
+        secondary { value unit source { publisher licence } }
+        higher { value unit }
+      }
+    }
+    skane: findSeries(selection: {
+      education: { countySchoolEligibility: { county: "Skåne", sex: "All", background: "All", stage: "Upper secondary" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}
