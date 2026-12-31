@@ -26,8 +26,7 @@ public sealed partial class Pilot
         Assert.Equal(new[] { 2023, 2024, 2025 },
             comparison["data"]!["sweden"]!["compare"]!["commonYears"]!.AsArray().Select(y => (int)y!));
         var response = await Send(client, """
-            { discover(search:"ambulans"){edges{node{path concept{key}}}}
-              sweden{
+            { sweden{
                 tourism{
                   hotelNights{observations(fromYear:2021,toYear:2025){year value source{portalUri}}}
                   accommodation(year:2025){hotelNights{value source{portalUri}}}
@@ -40,14 +39,6 @@ public sealed partial class Pilot
         Assert.Null(response["errors"]);
 
         var result = response["data"]!;
-        // Ambulance crews also match the Swedish prefix. Response time remains the first result.
-        var matches = result["discover"]!["edges"]!.AsArray();
-        Assert.Contains(matches, edge => (string)edge!["node"]!["path"]! == "sweden.work.employeesBySector"
-            && (string)edge["node"]!["concept"]!["key"]! == "occupationalMix");
-        var match = matches[0]!["node"]!;
-        Assert.Equal("sweden.publicSafety.emergencyResponse", (string)match["path"]!);
-        Assert.Equal("emergencyServices", (string)match["concept"]!["key"]!);
-
         var tourism = result["sweden"]!["tourism"]!;
         var nights = tourism["hotelNights"]!["observations"]!.AsArray();
         Assert.Equal(5, nights.Count);
@@ -61,5 +52,48 @@ public sealed partial class Pilot
         Assert.Equal(2971808963000L, (long)income[8]!["value"]!);
         Assert.Equal("NO_OBSERVATION", (string)result["sweden"]!["environment"]!["buildings"]!["energy"]!["status"]!);
         Assert.Equal(0, fake.Calls);
+    }
+
+    [Fact]
+    public async Task AmbulanceSearchRanksResponseTimesFirstAndIncludesCrewOccupations()
+    {
+        await using var app = Graph.Build([], store, b => b.UseTestServer());
+        await app.StartAsync();
+        using var client = app.GetTestClient();
+
+        // New pay and occupation measures can move crew matches past the default page.
+        var matches = new List<(string Path, string Concept)>();
+        string? after = null;
+        do
+        {
+            var response = await Send(client, """
+                query($after:String) {
+                  discover(search:"ambulans", after:$after) {
+                    totalCount
+                    edges { node { path concept { key } } }
+                    pageInfo { endCursor hasNextPage }
+                  }
+                }
+                """, new
+            {
+                after
+            });
+            Assert.Null(response["errors"]);
+            var page = response["data"]!["discover"]!;
+            var edges = page["edges"]!.AsArray();
+            Assert.NotEmpty(edges);
+            foreach (var edge in edges)
+            {
+                var node = edge!["node"]!;
+                matches.Add(((string)node["path"]!, (string)node["concept"]!["key"]!));
+            }
+
+            var info = page["pageInfo"]!;
+            after = (bool)info["hasNextPage"]! ? (string)info["endCursor"]! : null;
+            Assert.True(matches.Count <= (int)page["totalCount"]!);
+        } while (after != null);
+
+        Assert.Equal(("sweden.publicSafety.emergencyResponse", "emergencyServices"), matches[0]);
+        Assert.Contains(("sweden.work.employeesBySector", "occupationalMix"), matches);
     }
 }
