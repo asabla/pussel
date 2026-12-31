@@ -1,0 +1,19 @@
+# The period is 2021–2025. These tables cover people born in Sweden.
+query RemainingLife {
+  discover(topic: "lifeExpectancy", search: "livslängdstabeller utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    lifeExpectancy {
+      laterLife(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    postSecondary: findSeries(selection: {
+      lifeExpectancy: { countyLifeTables: { county: "Skåne", education: "Post-secondary", sex: "Women", age: "65", statistic: "Remaining years" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Medians describe different reviewing bodies. Do not add them.
+query NotificationDelays {
+  discover(topic: "incomeSupport", search: "handläggningstid avstängning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      noticeProcessing(year: 2025) {
+        funds { value unit source { publisher licence } }
+        review { value unit }
+      }
+    }
+    volume: findSeries(selection: {
+      incomeSupport: { fundNoticeTimes: { sex: "All", statistic: "Notifications" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

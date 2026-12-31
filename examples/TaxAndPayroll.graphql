@@ -1,0 +1,21 @@
+# The first two columns are in SEK. Payroll is in billions of SEK.
+query TaxAndPayroll {
+  sweden {
+    compare(
+      series: [
+        { named: THIRD_TAX_FORECAST }
+        { named: NATIONAL_TAX_OUTCOME }
+        { named: TOTAL_ANNUAL_PAYROLL }
+      ]
+      fromYear: 2019
+      toYear: 2025
+    ) {
+      latestCommonYear
+      columns {
+        series { name unit source { publisher } }
+        missingYears
+      }
+      rows { year readings { value unit status } }
+    }
+  }
+}

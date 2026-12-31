@@ -21,6 +21,33 @@ class CountySelection(unittest.TestCase):
         self.categories = {self.axis: dict(label=self.labels)}
         self.codes = {self.axis: ["0", "1", "2", *self.labels]}
 
+    def test_a_locality_must_match_both_the_code_and_the_name(self):
+        for axis in ("Tatort", "Region"):
+
+            def check(code, name):
+                plan = dict(provider="SCB", localityAxis=axis, slice={axis: [code]})
+                annual.validate_scope(
+                    "town", plan, {axis: [code]}, {axis: dict(label={code: name})}
+                )
+
+            check("0380TC125", "Uppsala")
+            for code, name in [
+                ("0380", "Uppsala"),
+                ("03", "Uppsala"),
+                ("0380TC125", "Lund"),
+            ]:
+                with self.assertRaisesRegex(ValueError, "unexpected urban locality"):
+                    check(code, name)
+
+    def test_a_county_code_can_only_denote_sweden_in_a_national_table(self):
+        plan = dict(provider="SCB", nationalCode="10")
+        labels = {"10": "riket"}
+        categories = dict(Region=dict(label=labels))
+        annual.validate_scope("national", plan, {"Region": ["10"]}, categories)
+        labels["10"] = "Blekinge län"
+        with self.assertRaisesRegex(ValueError, "national total"):
+            annual.validate_scope("national", plan, {"Region": ["10"]}, categories)
+
     def test_statistical_county_codes_must_agree_with_the_names(self):
         for axis in ("Region", "Lan"):
             names = {code: name for code, (_, name) in annual.COUNTIES.items()}

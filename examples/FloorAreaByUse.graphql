@@ -1,0 +1,18 @@
+query FloorAreaByUse {
+  discover(topic: "landUse", search: "lokalarea tätort") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      uppsalaFloorAreas(year: 2020) {
+        housing { value unit source { publisher licence } }
+        premises { value unit }
+      }
+    }
+    houses: findSeries(selection: {
+      landUse: { localityFloorAreas: { locality: "Uppsala", buildingType: "Houses", statistic: "Residential" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

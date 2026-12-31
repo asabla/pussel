@@ -1,0 +1,18 @@
+query EnterpriseBalance {
+  discover(topic: "business", search: "balansräkningsposter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      enterpriseAssets(year: 2021) {
+        assets { value unit source { publisher licence } }
+        equity { value unit }
+      }
+    }
+    fixedAssets: findSeries(selection: {
+      business: { industryBalanceSheets: { industry: "All covered industries", item: "Fixed assets total" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

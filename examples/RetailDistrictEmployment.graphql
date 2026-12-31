@@ -1,0 +1,18 @@
+query RetailDistrictEmployment {
+  discover(topic: "commerce", search: "handelsområden arbetsställen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      retailDistricts(year: 2020) {
+        workplaces { value unit source { publisher licence } }
+        employees { value unit }
+      }
+    }
+    area: findSeries(selection: {
+      commerce: { retailAreaActivity: { locality: "Uppsala", statistic: "Land area" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

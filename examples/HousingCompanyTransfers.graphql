@@ -1,0 +1,20 @@
+# Amounts are in thousands of SEK. Exempt and disallowed amounts are part of the transfer total.
+query HousingCompanyTransfers {
+  discover(topic: "housing", search: "värdeöverföringar allmännytta") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      housingTransfers(year: 2023) {
+        total { value unit source { publisher licence } }
+        disallowed { value unit }
+        exempt { value unit }
+      }
+    }
+    previous: findSeries(selection: {
+      housing: { housingCompanyTransfers: { transfer: "Transferred" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

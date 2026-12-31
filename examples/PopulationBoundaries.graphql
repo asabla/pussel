@@ -1,0 +1,19 @@
+# The extra reading counts 2020 residents within the 2015 boundary.
+query PopulationBoundaries {
+  discover(topic: "landUse", search: "befolkningstäthet landareal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      compareLocalityDensity(year: 2020) {
+        uppsala { value unit source { publisher licence } }
+        lund { value unit }
+      }
+    }
+    earlierBoundary: findSeries(selection: {
+      landUse: { localityDensification: { locality: "Uppsala", boundary: "2015", statistic: "Residents" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

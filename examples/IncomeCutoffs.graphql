@@ -1,0 +1,19 @@
+query IncomeCutoffs {
+  discover(topic: "householdEconomy", search: "percentilgränser kapitalvinst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      incomeThresholds(year: 2013) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+    withoutGains: findSeries(selection: {
+      householdEconomy: { incomePercentileLimits: { capitalGains: "Excluding gains", percentile: "P50" } }
+    }) {
+      edges { node { fact(year: 2013) { value unit } } }
+    }
+  }
+}

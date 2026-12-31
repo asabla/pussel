@@ -1,0 +1,19 @@
+# People who work in the locality can live elsewhere.
+query WorkersAndResidents {
+  discover(topic: "work", search: "dagbefolkning folkmängd") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      urbanWorkplaces(year: 2020) {
+        workers { value unit source { publisher licence } }
+        residents { value unit }
+      }
+    }
+    education: findSeries(selection: {
+      work: { localityIndustryShares: { locality: "Uppsala", industry: "Education" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

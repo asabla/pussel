@@ -1,0 +1,18 @@
+query WorkAndStudy {
+  discover(topic: "work", search: "varken förvärvsarbetar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      countyActivity(year: 2023) {
+        studying { value unit source { publisher licence } }
+        neither { value unit }
+      }
+    }
+    older: findSeries(selection: {
+      work: { countyStudyParticipation: { county: "Skåne", sex: "All", age: "25–34", statistic: "Neither working nor studying" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

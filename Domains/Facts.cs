@@ -888,6 +888,28 @@ public sealed partial class Discovery
         BindEnterpriseScale();
         BindBusinessVacancyCounts();
         BindUniversityHours();
+        BindNoticeProcessing();
+        BindHousingTransfers();
+        BindTaxBaseComparison();
+        BindLocalityGreenAccess();
+        BindUrbanProtection();
+        BindUppsalaFloorAreas();
+        BindCompareLocalityDensity();
+        BindUrbanAgeGroups();
+        BindUrbanWorkplaces();
+        BindRetailDistricts();
+        BindEnterpriseAssets();
+        BindEnterpriseProduction();
+        BindCountyEndUse();
+        BindCountyActivity();
+        BindIncomeThresholds();
+        BindLaterLife();
+        BindAssistedJourneys();
+        BindResearchWorkforce();
+        BindHousePurchases();
+        BindPayAcrossOccupations();
+        BindGraduateFirstYear();
+        BindCouncilPreferenceVotes();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -6274,6 +6296,141 @@ public sealed partial class Discovery
     {
         Map("UniversityHourFacts.hours", "higherEducation.weeklyAcademicHours", "hours");
         Map("UniversityHourFacts.margin", "higherEducation.weeklyAcademicMargin", "hours");
+    }
+
+    private void BindNoticeProcessing()
+    {
+        Map("NoticeProcessingFacts.funds", "incomeSupport.fundNoticeMedian", "days");
+        Map("NoticeProcessingFacts.review", "incomeSupport.reviewNoticeMedian", "days");
+    }
+
+    private void BindHousingTransfers()
+    {
+        Map("HousingTransferFacts.total", "housing.publicHousingValueTransferred", "thousand SEK");
+        Map("HousingTransferFacts.disallowed", "housing.disallowedHousingTransfers", "thousand SEK");
+        Map("HousingTransferFacts.exempt", "housing.exemptHousingTransfers", "thousand SEK");
+    }
+
+    private void BindTaxBaseComparison()
+    {
+        Map("TaxBaseComparisonFacts.forecast", "taxation.thirdTaxForecast", "SEK");
+        Map("TaxBaseComparisonFacts.assessed", "taxation.nationalTaxOutcome", "SEK");
+    }
+
+    private void BindLocalityGreenAccess()
+    {
+        Map("LocalityGreenAccessFacts.uppsala", "landUse.uppsalaGreenAccess", "%");
+        Map("LocalityGreenAccessFacts.lund", "landUse.lundGreenAccess", "%");
+    }
+
+    private void BindUrbanProtection()
+    {
+        Map("UrbanProtectionFacts.area", "nature.uppsalaProtectedLand", "hectares");
+        Map("UrbanProtectionFacts.share", "nature.uppsalaProtectedShare", "%");
+    }
+
+    private void BindUppsalaFloorAreas()
+    {
+        Map("UrbanFloorSpaceFacts.housing", "landUse.uppsalaResidentialFloor", "thousand m²");
+        Map("UrbanFloorSpaceFacts.premises", "landUse.uppsalaPremisesFloor", "thousand m²");
+    }
+
+    private void BindCompareLocalityDensity()
+    {
+        Map("LocalityDensityFacts.uppsala", "landUse.uppsalaLocalityDensity", "persons per km²");
+        Map("LocalityDensityFacts.lund", "landUse.lundLocalityDensity", "persons per km²");
+    }
+
+    private void BindUrbanAgeGroups()
+    {
+        Map("UrbanAgeGroupFacts.young", "demography.uppsalaYoungResidents", "persons");
+        Map("UrbanAgeGroupFacts.workingAge", "demography.uppsalaWorkingAgeResidents", "persons");
+        Map("UrbanAgeGroupFacts.older", "demography.uppsalaOlderResidents", "persons");
+    }
+
+    private void BindUrbanWorkplaces()
+    {
+        Map("UrbanWorkplaceFacts.workers", "work.uppsalaLocalWorkers", "persons");
+        Map("UrbanWorkplaceFacts.residents", "work.uppsalaLocalResidents", "persons");
+    }
+
+    private void BindRetailDistricts()
+    {
+        Map("RetailDistrictFacts.workplaces", "commerce.uppsalaRetailWorkplaces", "workplaces");
+        Map("RetailDistrictFacts.employees", "commerce.uppsalaRetailEmployees", "employees");
+    }
+
+    private void BindEnterpriseAssets()
+    {
+        Map("EnterpriseAssetFacts.assets", "business.coveredEnterpriseAssets", "million SEK");
+        Map("EnterpriseAssetFacts.equity", "business.coveredEnterpriseEquity", "million SEK");
+    }
+
+    private void BindEnterpriseProduction()
+    {
+        Map("EnterpriseProductionFacts.output", "business.coveredEnterpriseOutput", "million SEK");
+        Map("EnterpriseProductionFacts.valueAdded", "business.coveredEnterpriseValueAdded", "million SEK");
+    }
+
+    private void BindCountyEndUse()
+    {
+        Map("CountyEndUseFacts.electricity", "energy.skaneElectricEndUse", "MWh");
+        Map("CountyEndUseFacts.heat", "energy.skaneHeatEndUse", "MWh");
+    }
+
+    private void BindCountyActivity()
+    {
+        Map("CountyActivityFacts.studying", "work.skaneYoungStudying", "%");
+        Map("CountyActivityFacts.neither", "work.skaneYoungNeither", "%");
+    }
+
+    private void BindIncomeThresholds()
+    {
+        Map("IncomeThresholdFacts.lower", "householdEconomy.lowerIncomeQuartile", "thousand SEK");
+        Map("IncomeThresholdFacts.median", "householdEconomy.medianIncomeCutoff", "thousand SEK");
+        Map("IncomeThresholdFacts.upper", "householdEconomy.upperIncomeQuartile", "thousand SEK");
+    }
+
+    private void BindLaterLife()
+    {
+        Map("LaterLifeFacts.women", "lifeExpectancy.skaneWomenRemainingYears", "years");
+        Map("LaterLifeFacts.men", "lifeExpectancy.skaneMenRemainingYears", "years");
+    }
+
+    private void BindAssistedJourneys()
+    {
+        Map("AssistedJourneyFacts.local", "transport.localSpecialTrips", "journeys");
+        Map("AssistedJourneyFacts.national", "transport.nationalSpecialTrips", "journeys");
+    }
+
+    private void BindResearchWorkforce()
+    {
+        Map("ResearchWorkforceFacts.people", "researchAndDevelopment.westernResearchStaff", "persons");
+        Map("ResearchWorkforceFacts.equivalents", "researchAndDevelopment.westernResearchEffort", "full-time equivalents");
+    }
+
+    private void BindHousePurchases()
+    {
+        Map("HousePurchaseFacts.sales", "propertyMarket.westernHomeTransactions", "sales");
+        Map("HousePurchaseFacts.price", "propertyMarket.westernHomePrice", "thousand SEK");
+    }
+
+    private void BindPayAcrossOccupations()
+    {
+        Map("PayAcrossOccupationsFacts.women", "work.occupationPayWomen", "SEK per month");
+        Map("PayAcrossOccupationsFacts.men", "work.occupationPayMen", "SEK per month");
+    }
+
+    private void BindGraduateFirstYear()
+    {
+        Map("GraduateFirstYearFacts.working", "higherEducation.graduatesWorkingOnly", "persons");
+        Map("GraduateFirstYearFacts.studying", "higherEducation.graduatesStudyingOnly", "persons");
+    }
+
+    private void BindCouncilPreferenceVotes()
+    {
+        Map("CouncilPreferenceVoteFacts.regional", "elections.regionalPersonalVotes", "votes");
+        Map("CouncilPreferenceVoteFacts.municipal", "elections.municipalPersonalVotes", "votes");
     }
 
     private void BindEcosystems()

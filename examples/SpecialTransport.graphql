@@ -1,0 +1,18 @@
+query SpecialTransport {
+  discover(topic: "transport", search: "enkelresor riksfärdtjänst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      assistedJourneys(year: 1997) {
+        local { value unit source { publisher licence } }
+        national { value unit }
+      }
+    }
+    users: findSeries(selection: {
+      transport: { specialTransportUsers: { age: "All", sex: "All", statistic: "National users" } }
+    }) {
+      edges { node { fact(year: 1997) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+query UrbanNature {
+  discover(topic: "nature", search: "skyddad natur tätorter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    nature {
+      urbanProtection(year: 2025) {
+        area { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+    lund: findSeries(selection: {
+      nature: { protectedUrbanAreas: { locality: "Lund", statistic: "Protected land share" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

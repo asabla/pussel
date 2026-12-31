@@ -724,6 +724,65 @@ class ProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "accommodation month"):
                 list(annual_public.accommodation(raw.replace(b"07;2025-07", bad), spec))
 
+    def test_licence_must_cover_the_selected_housing_workbook(self):
+        attribution = "https://creativecommons.org/licenses/by/4.0/"
+        restricted = "https://creativecommons.org/licenses/by-nc/4.0/"
+        report = "https://example.org/housing.xlsx"
+        record = dict(
+            publisher="Boverket",
+            licences=[attribution, restricted],
+            distributions=[
+                dict(downloads=[report], accessUrls=[], licences=[attribution]),
+                dict(
+                    downloads=[report + "?next"], accessUrls=[], licences=[restricted]
+                ),
+            ],
+        )
+        plan = dict(
+            provider="Boverket",
+            publisher="Boverket",
+            layout=dict(housingTransfers=True),
+        )
+        source = dict(portalUri="housing", url=report)
+        annual.verify_layout("transfers", plan, source, {"housing": record})
+        source["url"] += "?next"
+        with self.assertRaisesRegex(ValueError, "distribution requires CC BY"):
+            annual.verify_layout("transfers", plan, source, {"housing": record})
+
+    def test_withholding_gaps_do_not_extend_the_preceding_band(self):
+        spec = dict(
+            encoding="utf-8",
+            header=["year", "lower", "upper", "rate"],
+            gaps=[["2018", 616001, 616600]],
+            lumpSum=True,
+        )
+        raw = b"year;lower;upper;rate\n2018;0;616000;30\n2018;616601;;40\n"
+        rows = list(annual_public.tax_table(raw, spec))
+        self.assertEqual([row[0][0][1] for row in rows], ["0–616000", "616601+"])
+        for endpoint in (b"616602", b"616000", b"616001"):
+            with self.assertRaisesRegex(ValueError, "withholding band"):
+                list(annual_public.tax_table(raw.replace(b"616601", endpoint), spec))
+
+    def test_third_forecast_uses_its_heading_even_when_earlier_rounds_exist(self):
+        header = "Län;År;Beskattningsbar inkomst Prognos 1;Beskattningsbar inkomst Prognos 3;Beskattningsbar inkomst Slutligt utfall"
+        file = dict(header=header.split(";"), encoding="utf-8")
+        spec = dict(
+            taxBase=True,
+            files={"2023": file},
+            areas={"Riket": "Sweden"},
+            excluded="Partial",
+        )
+        report = f"{header}\nRiket;2023;802;1 001 kr;1010\nPartial;2023;1;2;3\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            path = cache / "base-2023"
+            path.write_text(report)
+            rows = list(annual_public.tax_reports(cache, "base", spec))
+            self.assertEqual([row[3] for row in rows], [1001, 1010])
+            path.write_text(report.replace("Partial", "Riket"))
+            with self.assertRaisesRegex(ValueError, "tax base area"):
+                list(annual_public.tax_reports(cache, "base", spec))
+
     def test_tax_assessments_verify_each_report_and_respect_its_year(self):
         files = {
             "2023": dict(

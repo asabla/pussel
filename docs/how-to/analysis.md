@@ -4,6 +4,9 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How close was the third forecast of taxable income? | [Compare Skatteverket and SCB series](#check-a-tax-forecast) |
+| What share of residents live near a green area? | [Compare urban localities](#compare-access-to-green-areas) |
+| How much electricity went to houses? | [Use the county total as the denominator](#calculate-a-consumer-share) |
 | What did an electricity contract cost in January? | [Compare contracts for the same household](#compare-electricity-contracts) |
 | How much leave had parents taken by the first birthday? | [Compare cumulative days](#compare-parental-leave-by-age) |
 | How did water levels vary at Motala? | [Check a complete gauge year](#measure-water-level-variation) |
@@ -160,6 +163,28 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Check a tax forecast
+
+Run [TaxAndPayroll](../../examples/TaxAndPayroll.graphql). Read the year and status of each row. Subtract the first reading (forecast three) from the second (final assessment). A positive result means the forecast was low.
+
+For 2025, Skatteverket reported SEK 2,972,220,066,500 in taxable income against a forecast of SEK 2,961,152,502,600. The difference was **SEK 11,067,563,900**, about **0.37%** of the final assessment.
+
+The third column gives SCB’s national payroll series for context. It measures wages in **billions of SEK**. To compare trends, calculate each column’s percentage change from the previous year independently. Keep payroll separate when calculating the forecast error.
+
+## Compare access to green areas
+
+Run [NearbyGreenAreas](../../examples/NearbyGreenAreas.graphql) for 2020. The search for `närhet grönområden` leads to `landUse.greenAreaProximity`. With `distance: "300 m"` and `statistic: "Share all"`, Uppsala reports 99%, Lund 100% and Ekerö 100%. These rounded shares refer to the urban locality. A municipality with the same name can include rural land and several localities.
+
+Change the locality in the selection and run it again. Keep the distance and population group fixed. To compare ages, replace `Share all` with `Share 65+`. The 200, 300 and 500 metre bands overlap. Adding their percentages double counts residents.
+
+For a comparison over time, run [PopulationBoundaries](../../examples/PopulationBoundaries.graphql). Its last reading uses the 2015 boundary to count residents in 2020. Change the observation year while keeping the boundary fixed to separate population change from a new boundary.
+
+## Calculate a consumer share
+
+Run [EnergyCarriers](../../examples/EnergyCarriers.graphql). In 2024, houses in Skåne used 3,045,353 MWh of the county’s 12,076,825 MWh of electricity. Divide the first value by the second and multiply by 100 to get **25.2%**. The second annual reading is district heating. Leave it out of an electricity share.
+
+To repeat this comparison for a different county, use the same `countyEnergyConsumption` selection twice with different aliases. Set `consumer` to `Houses` in one and `All` in the other. Keep the county, year and carrier identical. Check that the total is available and positive before dividing.
 
 ## Compare electricity contracts
 

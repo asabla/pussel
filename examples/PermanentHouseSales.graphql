@@ -1,0 +1,18 @@
+query PermanentHouseSales {
+  discover(topic: "propertyMarket", search: "småhus köpeskilling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      housePurchases(year: 2025) {
+        sales { value unit source { publisher licence } }
+        price { value unit }
+      }
+    }
+    assessment: findSeries(selection: {
+      propertyMarket: { countyHousePurchases: { county: "Västra Götaland", statistic: "Assessed value" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

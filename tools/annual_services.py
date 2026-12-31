@@ -188,8 +188,8 @@ READERS = {
     "EI": electricity_market,
     "Tillvaxtverket": annual_public.accommodation,
     "HaV": annual_public.workbook,
-    "Boverket": annual_public.workbook,
-    "Skatteverket": annual_public.vat,
+    "Boverket": annual_public.housing_workbook,
+    "Skatteverket": annual_public.tax_table,
 }
 
 
@@ -204,9 +204,7 @@ def project(key, plan, raw, source, cache=None):
             raise ValueError("Unverified annual reports")
         source["parts"] = json.loads(raw)
         reader = {
-            "Skatteverket": annual_public.travel_allowances
-            if spec.get("travel")
-            else annual_public.assessments,
+            "Skatteverket": annual_public.tax_reports,
             "Varberg": annual_local.supplier_activity,
             "Landskrona": annual_local.supplier_reports,
             "KB": annual_libraries.activity,

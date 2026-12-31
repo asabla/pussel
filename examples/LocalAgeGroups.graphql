@@ -1,0 +1,19 @@
+query LocalAgeGroups {
+  discover(topic: "demography", search: "tätortsbefolkning åldersgrupp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      urbanAgeGroups(year: 2025) {
+        young { value unit source { publisher licence } }
+        workingAge { value unit }
+        older { value unit }
+      }
+    }
+    total: findSeries(selection: {
+      demography: { localityAgeStructure: { locality: "Uppsala", sex: "All", age: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+query MonthlyPayLevels {
+  discover(topic: "work", search: "grundlön månadslön yrke") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      payAcrossOccupations(year: 2022) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    basePay: findSeries(selection: {
+      work: { occupationPayLevels: { classification: "SSYK 2012", occupation: "All", sex: "Women", statistic: "Base pay" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

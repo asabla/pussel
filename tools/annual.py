@@ -9,6 +9,7 @@ from collections import defaultdict
 from datetime import date
 from itertools import product
 from math import isfinite, prod
+from pathlib import Path
 from statistics import mean
 from urllib.parse import quote
 
@@ -335,6 +336,55 @@ PRODUCTION_AREAS = {
 }
 
 
+def validate_localities(key, plan, codes, cats):
+    # SCB also calls counties, municipalities and national totals Region.
+    # A name alone cannot tell an urban locality from its municipality.
+    axis = plan["localityAxis"]
+    names = json.loads(Path(__file__).with_name("localities.json").read_text())
+    selected = plan["slice"][axis]
+    require(
+        plan["provider"] == "SCB"
+        and axis in ("Region", "Tatort")
+        and bool(selected)
+        and codes[axis] == selected
+        and len(set(selected)) == len(selected)
+        and all(
+            code in names and cats[axis]["label"][code].strip() == names[code]
+            for code in selected
+        ),
+        key + " unexpected urban locality",
+    )
+
+
+def validate_national_region(key, plan, codes, cats):
+    national = plan.get("nationalCode", "00")
+    require(
+        (
+            codes["Region"] == [national]
+            or (
+                plan["provider"] == "SCB"
+                and plan.get("slice", {}).get("Region") == [national]
+                and cats["Region"]["label"].get(national) == "Riket"
+            )
+        )
+        and national in ("00", "00L", "VR00", "SE", "90", "10"),
+        key + " requires national coverage",
+    )
+    if national == "10":
+        require(
+            plan["provider"] == "SCB"
+            and cats["Region"]["label"][national].casefold() == "riket",
+            key + " national total",
+        )
+    elif national in ("SE", "90"):
+        require(cats["Region"]["label"][national] == "Riket", key + " national total")
+    elif national != "00":
+        require(
+            cats["Region"]["label"][national] in ("Sweden", "All regions"),
+            key + " regional aggregate",
+        )
+
+
 def validate_scope(key, plan, codes, cats):
     if metric := plan.get("metric"):
         labels = cats[metric["axis"]]["label"]
@@ -383,7 +433,9 @@ def validate_scope(key, plan, codes, cats):
             key + " unexpected registration categories",
         )
 
-    if plan.get("productionAreas"):
+    if plan.get("localityAxis"):
+        validate_localities(key, plan, codes, cats)
+    elif plan.get("productionAreas"):
         require(
             plan["provider"] == "SCB"
             and plan.get("slice", {}).get("Region") == list(PRODUCTION_AREAS)
@@ -405,28 +457,7 @@ def validate_scope(key, plan, codes, cats):
             key + " unexpected settlement classification",
         )
     elif "Region" in codes and plan.get("countyAxis") != "Region":
-        national = plan.get("nationalCode", "00")
-        require(
-            (
-                codes["Region"] == [national]
-                or (
-                    plan["provider"] == "SCB"
-                    and plan.get("slice", {}).get("Region") == [national]
-                    and cats["Region"]["label"].get(national) == "Riket"
-                )
-            )
-            and national in ("00", "00L", "VR00", "SE", "90"),
-            key + " requires national coverage",
-        )
-        if national in ("SE", "90"):
-            require(
-                cats["Region"]["label"][national] == "Riket", key + " national total"
-            )
-        elif national != "00":
-            require(
-                cats["Region"]["label"][national] in ("Sweden", "All regions"),
-                key + " regional aggregate",
-            )
+        validate_national_region(key, plan, codes, cats)
     if key in ("TAB7084", "TAB7085"):
         require(codes["AmneMiljo"] == ["GHG"], key + " expected greenhouse gases only")
     if plan["provider"] == "Eurostat":
@@ -720,6 +751,7 @@ def jsonstat(key, plan, raw, source):
     if not (
         plan.get("settlementGroups")
         or plan.get("productionAreas")
+        or plan.get("localityAxis") == "Region"
         or plan.get("countyAxis") == "Region"
     ):
         implicit.add("Region")
@@ -911,6 +943,20 @@ def verify_attribution(key, plan, source, record):
 def verify_layout(key, plan, source, records):
     record = records[source["portalUri"]]
     verify_attribution(key, plan, source, record)
+
+    if plan["layout"].get("housingTransfers"):
+        # Adjacent reporting years on the same record have different licences.
+        require(
+            any(
+                source["url"] in item["downloads"] + item["accessUrls"]
+                and any(
+                    licence.rstrip("/").endswith("/licenses/by/4.0")
+                    for licence in item["licences"]
+                )
+                for item in record["distributions"]
+            ),
+            key + " distribution requires CC BY 4.0",
+        )
 
     if plan["provider"] == "Kolada":
         kpi = plan["layout"]["indicator"]
@@ -1198,6 +1244,7 @@ def build(cache, plans, records, retrieved):
                     "surveyMethod",
                     "throughYear",
                     "countyAxis",
+                    "localityAxis",
                     "settlementGroups",
                     "productionAreas",
                     "officialCountyNames",

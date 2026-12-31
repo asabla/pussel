@@ -178,6 +178,20 @@ def insurance_cells(layout, raw):
 
 
 def worksheet_cells(layout, raw):
+    if layout.get("housingTransfers"):
+        for index, row in annual_public.sheet(raw, 3):
+            if 5 <= index <= 17:
+                for column, label in layout["amounts"].items():
+                    yield (
+                        (label,),
+                        int(row["A"][:4]),
+                        int(row[column].split("[")[0].replace(" ", "")),
+                    )
+        return
+    yield from worksheet_blocks(layout, raw)
+
+
+def worksheet_blocks(layout, raw):
     # Check the selected coordinates directly against cached worksheet values.
     for spec in layout["sheets"]:
         for index, row in annual_public.sheet(raw, spec["index"]):
@@ -507,6 +521,26 @@ def tax_reports_cells(layout, raw, source, cache, key):
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if layout.get("taxBase"):
+            text = report.decode(layout["files"][year]["encoding"])
+            for row in csv.DictReader(io.StringIO(text), delimiter=";"):
+                if row["Län"] in layout["areas"]:
+                    area = layout["areas"][row["Län"]]
+                    for label, field in [
+                        ("Third forecast", "Prognos 3"),
+                        ("Final assessment", "Slutligt utfall"),
+                    ]:
+                        amount = row["Beskattningsbar inkomst " + field]
+                        yield (
+                            (area, label),
+                            int(row["År"]),
+                            float(
+                                amount.removesuffix(" kr")
+                                .replace(" ", "")
+                                .replace(",", ".")
+                            ),
+                        )
+            continue
         for row in csv.reader(
             io.StringIO(report.decode(layout["files"][year]["encoding"])), delimiter=";"
         ):
@@ -531,6 +565,12 @@ def tax_reports_cells(layout, raw, source, cache, key):
 
 
 def tax_groups_cells(layout, raw):
+    if layout.get("lumpSum"):
+        rows = csv.reader(io.StringIO(raw.decode(layout["encoding"])), delimiter=";")
+        next(rows)
+        for year, lower, upper, rate in rows:
+            yield (lower + ("–" + upper if upper else "+"),), int(year), int(rate)
+        return
     for row in csv.reader(io.StringIO(raw.decode(layout["encoding"]))):
         if row[4] == "År" and row[0] in layout["groups"]:
             group, categories = layout["groups"][row[0]]

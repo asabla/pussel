@@ -1,0 +1,19 @@
+# Use the third forecast throughout. Earlier forecasts are absent in some years.
+query TaxBaseOutcome {
+  discover(topic: "taxation", search: "beskattningsbar inkomst prognos") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      taxBaseComparison(year: 2023) {
+        forecast { value unit source { publisher licence } }
+        assessed { value unit }
+      }
+    }
+    county: findSeries(selection: {
+      taxation: { taxableIncomeOutcomes: { area: "Skåne", stage: "Third forecast" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

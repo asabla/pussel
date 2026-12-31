@@ -11,6 +11,22 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Localities, work and accounts
+
+Start with `discover` and follow the measure path to its classifications. The examples below pair an annual comparison with a filtered series. All paths start under `sweden`.
+
+| Question | Examples | Selection details |
+| --- | --- | --- |
+| Who lives near green space? | [Proximity](../../examples/NearbyGreenAreas.graphql), [protected land](../../examples/UrbanNature.graphql) | Access uses distance from home. Protection includes land around the locality. |
+| How densely is a locality built? | [Density](../../examples/PopulationBoundaries.graphql), [floor area](../../examples/FloorAreaByUse.graphql), [age groups](../../examples/LocalAgeGroups.graphql) | Use `locality` for the urban area. Select a boundary year separately in `localityDensification`. |
+| Who works there? | [Workers and residents](../../examples/WorkersAndResidents.graphql), [retail districts](../../examples/RetailDistrictEmployment.graphql) | Workplace and residence count different populations. |
+| How much energy goes to each use? | [Energy carriers](../../examples/EnergyCarriers.graphql) | Filter `county`, `consumer` and `carrier` in MWh. |
+| How do enterprises use resources? | [Assets](../../examples/EnterpriseBalance.graphql), [production](../../examples/EnterpriseOutput.graphql), [research staff](../../examples/BusinessResearchers.graphql) | Enterprise accounts exclude industry sections K, O, T and U. Research staffing includes people and full-time equivalents. |
+| How do work and study overlap? | [Young adults](../../examples/WorkAndStudy.graphql), [graduates](../../examples/UniversityTransitions.graphql), [pay](../../examples/MonthlyPayLevels.graphql) | Choose age, graduation cohort or occupation classification as appropriate. |
+| How do households and housing markets differ? | [Income quartiles](../../examples/IncomeCutoffs.graphql), [house sales](../../examples/PermanentHouseSales.graphql), [public housing transfers](../../examples/HousingCompanyTransfers.graphql) | Check whether amounts refer to people, transactions or companies. |
+| How do public decisions compare? | [Processing time](../../examples/NotificationDelays.graphql), [tax forecasts](../../examples/TaxBaseOutcome.graphql), [personal votes](../../examples/PersonalVoteCounts.graphql) | Compare reviewing bodies, assessment stages or council levels within the same year. |
+| How do outcomes vary by age? | [Remaining life](../../examples/RemainingLife.graphql), [special transport](../../examples/SpecialTransport.graphql) | Life tables use five-year windows. The historical transport series distinguish people from trips. |
+
 ## Filtering discovery results
 
 A phrase in a measure’s description or aliases ranks ahead of matches in individual categories when direct series and heading scores tie. A nested `series(filters: ...)` selection applies to every measure in the result. At least one measure across all pages must recognise all the requested dimensions and values. Otherwise Pussel returns `INVALID_FILTER`.
@@ -719,7 +735,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 10,118 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,225 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

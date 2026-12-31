@@ -1,0 +1,18 @@
+query PersonalVoteCounts {
+  discover(topic: "elections", search: "personröster regionfullmäktigval") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      councilPreferenceVotes(year: 2022) {
+        regional { value unit source { publisher licence } }
+        municipal { value unit }
+      }
+    }
+    regionalShare: findSeries(selection: {
+      elections: { councilPersonalVotes: { council: "Regional", party: "All", sex: "All", statistic: "Share" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

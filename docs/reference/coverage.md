@@ -1,10 +1,10 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 2,928 | 2,217,147 | 16,118,548 |
+| SCB PxWeb v2 | 3,026 | 2,366,295 | 17,289,575 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -13,14 +13,14 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, individual taxation, VAT and travel allowances | 6 | 351 | 2,417 |
+| Skatteverket, taxation, forecasts and allowances | 9 | 442 | 2,904 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
-| Boverket, building design and climate factors | 3 | 10,199 | 10,829 |
+| Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
 | Försäkringskassan, social insurance | 71 | 12,318 | 196,511 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
-| IAF, unemployment insurance | 26 | 1,708 | 40,064 |
+| IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
@@ -102,13 +102,36 @@ The snapshot covers 1950–2026. The 30 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,389** | **2,974,259** | **21,296,141** |
+| **Total** | **10,496** | **3,123,621** | **22,469,110** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,389 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,118 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,496 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,225 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Localities, work and accounts
+
+The 31 December release adds 107 previously unlinked datasets, 149,362 series and 1,172,969 numeric values across 19 subjects. Each input adds one portal record. The ten annual tax base files form one input.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 98 | 149,148 | 1,171,027 | 1951–2025 | CC0 1.0 |
+| IAF | 5 | 120 | 1,416 | 2014–2025 | CC0 1.0 |
+| Skatteverket | 3 | 91 | 487 | 2016–2025 | CC0 1.0 |
+| Boverket | 1 | 3 | 39 | 2011–2023 | CC BY 4.0 |
+
+**Geography.** A statistical locality (`tätort`) is a built-up area. The green space measures cover 37 localities from 2010 and another 93 from 2015, with the last survey in 2020. Each measure retains its own set of places and years. County measures cover the 21 counties. Locality and county names belong to separate filters. Disclosure adjustments can make published totals differ from the sum of components.
+
+**Coverage.** SCB also distributes statistics from Medlingsinstitutet, Socialstyrelsen, Energimyndigheten, Arbetsmiljöverket and Jordbruksverket. Occupational and education classifications are explicit choices. Young employee series cover ages 16–29. County life tables cover people born in Sweden at ages 30, 50 and 65. Select the final year of each five-year window. The county labour indicators retain one of two identically labelled immigrant totals with identical observations.
+
+**Notifications.** Two IAF catalogue titles disagree with their files about the breakdown. Pussel uses the columns of the published CSV files to separate national results from individual unemployment insurance funds. Processing times are quartiles in days. The volume is a count of notifications.
+
+**Tax.** Forecast three is present in every file, including the 2021 and 2022 files that omit forecasts one and two. The 2018 wage withholding schedule leaves SEK 616,001–616,600 and 675,001–675,700 unassigned. The published rates cover 2017–2019.
+
+**Housing.** Source material from Boverket, *Värdeöverföring från allmännyttiga bostadsföretag*, table 2 of the 2023 workbook, adapted into annual series under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The licence applies to this distribution. Other editions can have different terms.
+
+See [GraphQL examples and filters](graphql.md#localities-work-and-accounts).
 
 ## Water levels, household decisions and county comparisons
 
-This release adds 104 portal datasets across 21 subjects. Ten gauges share one hydrological dataset. The six annual travel files make up one input.
+The preceding release added 104 portal datasets across 21 subjects. Ten gauges share one hydrological dataset. The six annual travel files make up one input.
 
 | Feed | Inputs | Series | Numeric values | Years with values | Licence |
 | --- | ---: | ---: | ---: | --- | --- |

@@ -1,0 +1,19 @@
+# The 2018/19 graduation cohort uses its final year.
+query UniversityTransitions {
+  discover(topic: "higherEducation", search: "examinerade sysselsättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      graduateFirstYear(year: 2019) {
+        working { value unit source { publisher licence } }
+        studying { value unit }
+      }
+    }
+    both: findSeries(selection: {
+      higherEducation: { universityGraduateActivity: { activity: "Working and studying", yearsAfterDegree: "1", sex: "All", graduationAge: "All" } }
+    }) {
+      edges { node { fact(year: 2019) { value unit } } }
+    }
+  }
+}

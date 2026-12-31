@@ -1,0 +1,18 @@
+query EnterpriseOutput {
+  discover(topic: "business", search: "företagsenhet nettoomsättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      enterpriseProduction(year: 2021) {
+        output { value unit source { publisher licence } }
+        valueAdded { value unit }
+      }
+    }
+    turnover: findSeries(selection: {
+      business: { enterpriseKeyFigures: { industry: "All covered industries", statistic: "Turnover" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

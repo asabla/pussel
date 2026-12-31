@@ -255,3 +255,90 @@ def contract_prices(raw, spec):
                 Contract=contract,
             )
             yield cell(axes, row["B"], "öre/kWh", number(row[column]))
+
+
+def housing_transfers(raw, spec):
+    rows = dict(sheet(raw, 3))
+    if rows[1]["A"] != spec["heading"] or rows[2] != spec["columns"]:
+        raise ValueError("Unexpected housing transfer table")
+    for year in range(2011, 2024):
+        row = rows[5 + 2023 - year]
+        if row["A"].split("[")[0] != str(year):
+            raise ValueError("Unexpected housing transfer year")
+        for column, label in spec["amounts"].items():
+            # Footnote numbers are embedded in some amounts as well as years.
+            amount = re.sub(r"\[\d+\]$", "", row[column]).replace(" ", "")
+            yield cell(dict(Transfer=label), year, "thousand SEK", int(amount))
+
+
+def housing_workbook(raw, spec):
+    if spec.get("housingTransfers"):
+        return housing_transfers(raw, spec)
+    return workbook(raw, spec)
+
+
+def lump_sum_tax(raw, spec):
+    # The upper endpoint is inclusive. A blank upper endpoint has no ceiling.
+    next_lower = {}
+    # Some published wage bands have gaps. Keep those exact endpoints and
+    # reject new gaps instead of assigning the preceding rate to missing income.
+    gaps = {tuple(gap) for gap in spec.get("gaps", [])}
+    for year, lower, upper, rate in table(raw, spec):
+        expected = next_lower.get(year, 0)
+        if int(lower) != expected:
+            gap = (year, expected, int(lower) - 1)
+            if gap not in gaps:
+                raise ValueError("Unexpected withholding band")
+            gaps.remove(gap)
+        if not 0 <= int(rate) <= 100:
+            raise ValueError("Unexpected withholding band or rate")
+        if upper and int(upper) < int(lower):
+            raise ValueError("Reversed withholding band")
+        next_lower[year] = int(upper) + 1 if upper else None
+        band = f"{lower}–{upper}" if upper else lower + "+"
+        yield cell(dict(IncomeBand=band), year, "percent", int(rate))
+    if gaps or any(value is not None for value in next_lower.values()):
+        raise ValueError("Incomplete withholding bands")
+
+
+def tax_table(raw, spec):
+    if spec.get("lumpSum"):
+        return lump_sum_tax(raw, spec)
+    return vat(raw, spec)
+
+
+def tax_base(cache, key, spec):
+    for year, part in spec["files"].items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        columns = dict(encoding=part["encoding"], header=part["header"])
+        seen = set()
+        for row in table(raw, columns):
+            if row[1] != year or row[0] in seen:
+                raise ValueError("Unexpected tax base area or year")
+            seen.add(row[0])
+            if row[0] == spec["excluded"]:
+                continue
+            area = spec["areas"][row[0]]
+            # Reports for 2021 and 2022 start at forecast three. Match by
+            # name so the forecast horizon stays constant across editions.
+            for field, stage in [
+                ("Prognos 3", "Third forecast"),
+                ("Slutligt utfall", "Final assessment"),
+            ]:
+                index = part["header"].index("Beskattningsbar inkomst " + field)
+                yield cell(
+                    dict(Area=area, Stage=stage),
+                    year,
+                    "SEK",
+                    number(row[index].removesuffix(" kr").replace(" ", "")),
+                )
+        if seen != {*spec["areas"], spec["excluded"]}:
+            raise ValueError("Incomplete tax base report")
+
+
+def tax_reports(cache, key, spec):
+    if spec.get("taxBase"):
+        return tax_base(cache, key, spec)
+    if spec.get("travel"):
+        return travel_allowances(cache, key, spec)
+    return assessments(cache, key, spec)

@@ -1,0 +1,18 @@
+query BusinessResearchers {
+  discover(topic: "researchAndDevelopment", search: "FoU årsverken") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    researchAndDevelopment {
+      researchWorkforce(year: 2017) {
+        people { value unit source { publisher licence } }
+        equivalents { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      researchAndDevelopment: { countyResearchStaff: { county: "Västra Götaland", statistic: "Staff margin" } }
+    }) {
+      edges { node { fact(year: 2017) { value unit } } }
+    }
+  }
+}
