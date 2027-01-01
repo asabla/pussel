@@ -175,7 +175,7 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 Run [NeighbourhoodProfile](../../examples/NeighbourhoodProfile.graphql). It uses the same area and year for demography, household economy, housing, childcare and education. For a selective install, include all five subjects.
 
-The example starts in Bollstanäs in 2023. It returns 5,920 residents and median equivalised disposable income of 427,300 SEK for people aged 25 and over. The income result is in thousands of SEK at 2024 prices. Among children and young people, 7.5% lived in overcrowded housing and 1.4% experienced persistent relative poverty. The two groups may overlap.
+The example starts in Bollstanäs in 2023. It returns 5,920 residents and median equivalised disposable income of 427,300 SEK for people aged 25 and over. The income result is in thousands of SEK at 2024 prices. Among children and young people, 7.5% lived in overcrowded housing and 1.5% experienced persistent relative poverty. The two groups may overlap.
 
 To look up another area, run this query with part of its name or the municipality.
 

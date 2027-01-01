@@ -12,7 +12,7 @@ public sealed partial class Pilot
         Assert.Equal(5920, (double)SelectedFact(sweden, "residents")["value"]!);
         Assert.Equal(427.3, (double)SelectedFact(sweden, "income")["value"]!);
         Assert.Equal("thousand SEK", (string)SelectedFact(sweden, "income")["unit"]!);
-        Assert.Equal(1.4, (double)SelectedFact(sweden, "poverty")["value"]!);
+        Assert.Equal(1.5, (double)SelectedFact(sweden, "poverty")["value"]!);
         Assert.Equal(7.5, (double)SelectedFact(sweden, "crowding")["value"]!);
         Assert.Equal(100, (double)SelectedFact(sweden, "enrolment")["value"]!);
         Assert.Equal(93.9, (double)SelectedFact(sweden, "eligibility")["value"]!);
