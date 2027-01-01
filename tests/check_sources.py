@@ -158,6 +158,13 @@ def distribution_cells(layout, raw):
 def insurance_cells(layout, raw):
     for row in json.loads(raw):
         dims = row["dimensions"]
+        if layout.get("diagnosisPath"):
+            for level, code in zip(
+                ("diagnoskapitel_kod", "diagnosavsnitt_kod", "diagnos_kod"),
+                dims["kap_avs_dia"].split("/"),
+                strict=True,
+            ):
+                assert dims[level].split("_")[0] == code
         if not layout["fixed"].items() <= dims.items():
             continue
         if "followUpYear" in layout:
@@ -2255,6 +2262,9 @@ def source_period(time, period, year, coords, periods, years):
         return periods[f"{year} KVARTAL {coords['Quarter']}"]
     if period == "quarterly":
         return periods[f"{year}K{coords['Quarter']}"]
+    if time == "Dag":
+        day = coords["CalendarDay"]
+        return periods[f"{year}-{day[:2]}-{day[2:]}"]
     if period == "daily":
         return f"{year}D{coords['CalendarDay']}"
     if time == "År och vecka":
@@ -2283,6 +2293,8 @@ def check_table(source, raw, series, plan, migration):
             "Studieår",
             "Läsår",
             "Skuldberäkningsdatum",
+            "Dag",
+            "Säsong",
             "År och vecka",
             "År och kvartal",
             "År och månad",

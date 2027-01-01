@@ -1,0 +1,18 @@
+query CentralGovernmentPay {
+  discover(topic: "work", search: "statlig sektor myndighet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      statePayroll(year: 2025) {
+        employees { value unit source { publisher licence } }
+        pay { value unit }
+      }
+    }
+    police: findSeries(selection: {
+      work: { statePayByAgency: { agency: "Police", sex: "All", statistic: "Monthly pay", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

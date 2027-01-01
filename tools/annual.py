@@ -188,6 +188,7 @@ def period_end(period, code, label):
 
     span = {
         "biennial": 1,
+        "surveillanceSeason": 1,
         "school": 1,
         "triennial": 2,
         "fourYear": 3,
@@ -360,16 +361,49 @@ STATISTICAL_REGIONS = {
 }
 
 
+# The party preference survey splits major cities from their surrounding
+# regions. The election estimate uses a different split and a national total.
+OPINION_AREAS = {
+    "0030": "Stor-Malmö",
+    "SE04exkl0030": "Sydsverige exkl Stor-Malmö (län 10+12)",
+    "SE09P": "Småland med öarna (län 06-09)",
+    "1480": "Göteborg",
+    "SE0Aexkl1480": "Västsverige exkl Göteborg (län 13+14)",
+    "0180": "Stockholm",
+    "SE01exkl0180": "Stockholms län exkl Stockholm",
+    "SE02P": "Östra Mellansverige (län 03-05+18-19)",
+    "SE06P": "Norra Mellansverige (län 17+20-21)",
+    "SE07+SE08": "Mellersta och Övre Norrland (län 22-25)",
+}
+
+ELECTION_AREAS = {
+    "0180": "Stockholm",
+    "SE01exkl0180": "Stockholms län exkl Stockholm",
+    "SE06": "Norra Mellansverige",
+    "SE07+SE08": "Mellersta och Övre Norrland (län 22-25)",
+    "SE09": "Småland med öarna",
+    "SE0A": "Västsverige",
+    "SE12": "Östra Mellansverige",
+    "SE2": "Södra Sverige",
+    "Z01": "Sverige, totalt",
+}
+
+
 def validate_statistical_regions(key, plan, codes, cats):
-    expected = STATISTICAL_REGIONS
-    if plan["statisticalRegions"] == "RIKS":
+    geography = plan["statisticalRegions"]
+    expected = {
+        "NUTS2": STATISTICAL_REGIONS,
+        "opinionAreas": OPINION_AREAS,
+        "electionAreas": ELECTION_AREAS,
+    }.get(geography)
+    if geography == "RIKS":
         expected = {
             f"RIKS{index}": "Stockholms län" if index == 1 else label
             for index, label in enumerate(STATISTICAL_REGIONS.values(), start=1)
         }
     require(
         plan["provider"] == "SCB"
-        and plan["statisticalRegions"] in ("RIKS", "NUTS2")
+        and expected is not None
         and codes["Region"] == list(expected)
         and all(
             cats["Region"]["label"][code].strip().casefold() == label.casefold()
@@ -616,6 +650,13 @@ def time_dimension(key, plan, ids):
         "decemberToNovember",
     ):
         return "Period"
+    if provider == "FOHM" and plan.get("period") == "surveillanceSeason":
+        require(
+            "Vecka" in ids and "År" not in ids, key + " ambiguous surveillance season"
+        )
+        return "Säsong"
+    if provider == "FOHM" and plan.get("period") == "daily":
+        return "Dag"
     if provider == "FOHM" and plan.get("period") == "weekly":
         return "År och vecka"
     if provider == "FOHM" and plan.get("period") in ("monthly", "quarterly"):
@@ -681,6 +722,17 @@ def time_columns(key, plan, axis, codes, categories):
             columns[match[2]].append((offset, int(match[1])))
         return columns
 
+    if period == "surveillanceSeason":
+        # Week 27 starts the season in the preceding calendar year.
+        weeks = [*range(27, 54), *range(1, 27)]
+        expected = {f"W{week:02}": f"Vecka {week}" for week in weeks}
+        require(
+            categories["Vecka"]["label"] == expected, key + " unexpected week labels"
+        )
+        require(
+            ordered(categories["Vecka"], len(weeks)) == list(expected),
+            key + " unexpected season boundary",
+        )
     if period not in ("monthly", "quarterly", "halfYear", "weekly", "daily"):
         years = observation_years(provider, axis, codes, categories, period)
         require(
@@ -689,6 +741,29 @@ def time_columns(key, plan, axis, codes, categories):
         return {None: list(enumerate(years))}
 
     return calendar_columns(key, plan, axis, codes, categories)
+
+
+def surveillance_days(key, codes, labels):
+    """Align reporting dates by month and day without shifting March in leap years."""
+    columns = defaultdict(list)
+    seen = set()
+    for offset, code in enumerate(codes):
+        label = labels[code]
+        day = date.fromisoformat(label)
+        # One published week has a five-digit year in the code only.
+        known_typo = (
+            key == "FOHM-acov19DAG"
+            and date(2024, 9, 2) <= day <= date(2024, 9, 8)
+            and code == "20224" + label[4:]
+        )
+        require(
+            label == day.isoformat() and (code == label or known_typo),
+            key + " invalid reporting date",
+        )
+        require(day not in seen, key + " duplicate reporting date")
+        seen.add(day)
+        columns[day.strftime("%m%d")].append((offset, day.year))
+    return columns
 
 
 def calendar_columns(key, plan, axis, codes, categories):
@@ -702,11 +777,13 @@ def calendar_columns(key, plan, axis, codes, categories):
     }[period]
     health = (
         plan["provider"] == "FOHM"
-        and period in ("monthly", "quarterly", "weekly")
+        and period in ("monthly", "quarterly", "weekly", "daily")
         and axis == time_dimension(key, plan, categories)
     )
     require(health or (plan["provider"] == "SCB" and axis == "Tid"), key)
     require(dimension not in categories, key)
+    if health and period == "daily":
+        return surveillance_days(key, codes, categories[axis]["label"])
     columns = defaultdict(list)
     require(
         len({code.upper() for code in codes}) == len(codes), key + " duplicate period"
@@ -780,8 +857,15 @@ def jsonstat(key, plan, raw, source):
     if through_year != 2025:
         require(
             through_year == 2026
-            and provider in ("FOHM", "SCB")
-            and plan.get("period") in (None, "fourYear"),
+            and (
+                (
+                    provider in ("FOHM", "SCB")
+                    and plan.get("period") in (None, "fourYear")
+                )
+                or (
+                    provider == "SCB" and plan.get("period") in ("monthly", "quarterly")
+                )
+            ),
             key + " unreviewed publication window",
         )
 

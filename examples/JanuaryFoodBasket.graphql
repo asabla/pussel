@@ -1,0 +1,19 @@
+# Changes compare January with the previous January.
+query JanuaryFoodBasket {
+  discover(topic: "economy", search: "livsmedel årsförändring") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      foodBasket(year: 2026) {
+        milk { value unit source { publisher licence } }
+        coffee { value unit }
+      }
+    }
+    bread: findSeries(selection: {
+      economy: { foodPriceComponents: { product: "Soft bread", statistic: "Annual change", month: "January" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

@@ -75,6 +75,16 @@ def insurance(raw, spec):
             if dims["ar_manad"] != dims[period] + dims["manad"]:
                 raise ValueError("Inconsistent insurance reporting month")
             expected.add("ar_manad")
+        if spec.get("diagnosisPath"):
+            # The combined path repeats the three levels. Verify it before
+            # publishing the same independent filters as the payment table.
+            levels = ("diagnoskapitel_kod", "diagnosavsnitt_kod", "diagnos_kod")
+            path = "/".join(
+                "ALL" if dims[k].startswith("ALL_") else dims[k] for k in levels
+            )
+            if dims.get("kap_avs_dia") != path:
+                raise ValueError("Inconsistent diagnosis hierarchy")
+            expected.add("kap_avs_dia")
         if set(dims) != expected:
             raise ValueError("Unexpected insurance dimensions")
         if any(dims[k] != v for k, v in spec["fixed"].items()):

@@ -1,0 +1,13 @@
+query WaterAndWasteInvestment {
+  discover(topic: "governmentAccounts", search: "investeringsutgifter verksamhetsområde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    governmentAccounts {
+      serviceInvestment(year: 2025) {
+        water { value unit source { publisher licence } }
+        waste { value unit }
+      }
+    }
+  }
+}

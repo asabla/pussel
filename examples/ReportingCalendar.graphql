@@ -1,0 +1,23 @@
+# The daily series use calendar dates. Season 2025 opens in week 27 of 2024.
+query ReportingCalendar {
+  discover(topic: "health", search: "rapporterade fall dag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    leapDay: findSeries(selection: {
+      health: { dailyCovidReports: { day: "02-29" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+    september: findSeries(selection: {
+      health: { dailyCovidReports: { day: "09-02" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+    openingWeek: findSeries(selection: {
+      health: { covidSeasonByAge: { age: "All", statistic: "Cases", week: "27" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

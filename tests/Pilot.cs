@@ -376,7 +376,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "a6e151a4a0886584355e2cc25507defd1f0693a958e1aed648672b199c343693");
+        var expected = ReadContract("schema.graphql", "68c00d62664a1b56bccd2c086b65499f2946e99c28e42401aeefc4413ee23ccf");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -395,6 +395,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-iris.graphql", "c6adcd575e003be75c38b4a525b72d99984360bfb89850cfd4652f64a2d39b77"),
             ("approved-juniper.graphql", "0578bae0e222a34808f679174063afc5fbd0adc147a115d43bfbb96bc2523c9e"),
             ("approved-kite.graphql", "86db2684a0385236bf140021555cb9eb0dc2dc2ef9285427202b6143e3c2c434"),
+            ("approved-hazel.graphql", "a6e151a4a0886584355e2cc25507defd1f0693a958e1aed648672b199c343693"),
             ("approved-ginkgo.graphql", "94ce2c87f205410e99e79f58a6aa39b26aa01f4660b4b21afba1a8cb515d60cb"),
             ("approved-fir.graphql", "a54276ffe3f3169b2c368cc7678701929458939b44ceca3eaa95db0a556b4028"),
             ("approved-elm.graphql", "2f58a6b97f73fc9460ad388fa78c6168bbc050edb2e50cfe262137a1558ea07a"),

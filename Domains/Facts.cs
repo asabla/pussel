@@ -964,6 +964,25 @@ public sealed partial class Discovery
         BindYouthDisconnection();
         BindMunicipalElectorate();
         BindHigherEducationEntry();
+        BindPopulationPeriods();
+        BindDisposableIncomeSources();
+        BindPermanentHolidayHomes();
+        BindMaritimeJobs();
+        BindLongTermJoblessness();
+        BindFinalLabourRates();
+        BindPrivatePayQuartiles();
+        BindStatePayroll();
+        BindElectionEstimates();
+        BindEnergyBasket();
+        BindFoodBasket();
+        BindEarlyPriceChanges();
+        BindServiceInvestment();
+        BindGoodsByChapter();
+        BindRespiratorySeason();
+        BindSeasonalCare();
+        BindSicknessCaseloadByAge();
+        BindSicknessByCondition();
+        BindHousingSupplement();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -6816,6 +6835,122 @@ public sealed partial class Discovery
         Map("HigherEducationEntryFacts.leavers", "higherEducation.secondaryCohortSize", "persons");
         Map("HigherEducationEntryFacts.entrants", "higherEducation.cohortUniversityEntrants", "persons");
         Map("HigherEducationEntryFacts.rate", "higherEducation.cohortUniversityRate", "%");
+    }
+
+    private void BindPopulationPeriods()
+    {
+        Map("PopulationPeriodFacts.firstHalf", "demography.birthsFirstHalfYear", "persons");
+        Map("PopulationPeriodFacts.secondHalf", "demography.birthsSecondHalfYear", "persons");
+    }
+
+    private void BindDisposableIncomeSources()
+    {
+        Map("DisposableIncomeSourceFacts.work", "householdEconomy.incomeFromWorkAndBusiness", "thousand SEK");
+        Map("DisposableIncomeSourceFacts.capital", "householdEconomy.capitalPerConsumptionUnit", "thousand SEK");
+    }
+
+    private void BindPermanentHolidayHomes()
+    {
+        Map("PermanentHolidayHomeFacts.homes", "housing.convertedHolidayHomes", "dwellings");
+        Map("PermanentHolidayHomeFacts.residents", "housing.convertedHomeResidents", "persons");
+    }
+
+    private void BindMaritimeJobs()
+    {
+        Map("MaritimeJobFacts.transport", "work.maritimeTransportWorkers", "persons");
+        Map("MaritimeJobFacts.technology", "work.marineTechnologyWorkers", "persons");
+    }
+
+    private void BindLongTermJoblessness()
+    {
+        Map("LongTermJoblessnessFacts.unemployed", "work.decemberSurveyUnemployed", "thousand persons");
+        Map("LongTermJoblessnessFacts.longTerm", "work.decemberLongTermUnemployed", "thousand persons");
+    }
+
+    private void BindFinalLabourRates()
+    {
+        Map("FinalMonthlyLabourFacts.employment", "work.decemberRegisterEmploymentRate", "%");
+        Map("FinalMonthlyLabourFacts.participation", "work.decemberRegisterParticipationRate", "%");
+    }
+
+    private void BindPrivatePayQuartiles()
+    {
+        Map("PrivatePayQuartileFacts.lower", "work.manualHourlyLowerQuartile", "SEK");
+        Map("PrivatePayQuartileFacts.median", "work.manualHourlyMedian", "SEK");
+        Map("PrivatePayQuartileFacts.upper", "work.manualHourlyUpperQuartile", "SEK");
+    }
+
+    private void BindStatePayroll()
+    {
+        Map("StatePayrollFacts.employees", "work.decemberStateEmployees", "employees");
+        Map("StatePayrollFacts.pay", "work.decemberStateMonthlyPay", "SEK");
+    }
+
+    private void BindElectionEstimates()
+    {
+        Map("ElectionEstimateFacts.share", "publicOpinion.maySocialDemocraticVote", "%");
+        Map("ElectionEstimateFacts.margin", "publicOpinion.maySocialDemocraticVoteMargin", "percentage points");
+    }
+
+    private void BindEnergyBasket()
+    {
+        Map("HouseholdEnergyBasketFacts.electricity", "energy.januaryElectricityIndex", "index");
+        Map("HouseholdEnergyBasketFacts.fuels", "energy.januaryHouseholdFuelIndex", "index");
+    }
+
+    private void BindFoodBasket()
+    {
+        Map("FoodBasketFacts.milk", "economy.januaryMilkInflation", "%");
+        Map("FoodBasketFacts.coffee", "economy.januaryCoffeeInflation", "%");
+    }
+
+    private void BindEarlyPriceChanges()
+    {
+        Map("EarlyPriceChangeFacts.all", "economy.januaryFlashInflation", "%");
+        Map("EarlyPriceChangeFacts.food", "economy.januaryFlashFoodInflation", "%");
+    }
+
+    private void BindServiceInvestment()
+    {
+        Map("ServiceInvestmentFacts.water", "governmentAccounts.waterAndSewerInvestment", "thousand SEK");
+        Map("ServiceInvestmentFacts.waste", "governmentAccounts.wasteManagementInvestment", "thousand SEK");
+    }
+
+    private void BindGoodsByChapter()
+    {
+        Map("GoodsByChapterFacts.exports", "commerce.roadVehicleGoodsExports", "thousand SEK");
+        Map("GoodsByChapterFacts.imports", "commerce.roadVehicleGoodsImports", "thousand SEK");
+    }
+
+    private void BindRespiratorySeason()
+    {
+        Map("FirstWeekInfluenzaFacts.influenzaA", "health.firstWeekInfluenzaA", "cases");
+        Map("FirstWeekInfluenzaFacts.influenzaB", "health.firstWeekInfluenzaB", "cases");
+    }
+
+    private void BindSeasonalCare()
+    {
+        Map("SeasonalCareFacts.influenza", "health.firstWeekInfluenzaIntensiveCare", "cases");
+        Map("SeasonalCareFacts.covid", "health.firstWeekCovidIntensiveCare", "cases");
+    }
+
+    private void BindSicknessCaseloadByAge()
+    {
+        Map("SicknessCaseloadAgeFacts.underThirty", "incomeSupport.decemberSicknessUnderThirty", "cases");
+        Map("SicknessCaseloadAgeFacts.thirties", "incomeSupport.decemberSicknessInThirties", "cases");
+    }
+
+    private void BindSicknessByCondition()
+    {
+        Map("SicknessConditionFacts.starts", "incomeSupport.annualSicknessStarts", "cases");
+        Map("SicknessConditionFacts.recipients", "incomeSupport.annualSicknessBenefitRecipients", "persons");
+        Map("SicknessConditionFacts.netDays", "incomeSupport.annualSicknessBenefitDays", "days");
+    }
+
+    private void BindHousingSupplement()
+    {
+        Map("HousingSupplementFacts.recipients", "incomeSupport.decemberSupplementRecipients", "persons");
+        Map("HousingSupplementFacts.paid", "incomeSupport.decemberSupplementPaid", "thousand SEK");
     }
 
     private void BindEcosystems()

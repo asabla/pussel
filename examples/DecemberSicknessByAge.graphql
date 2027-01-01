@@ -1,0 +1,13 @@
+query DecemberSicknessByAge {
+  discover(topic: "incomeSupport", search: "sjukfall åldersklass") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      sicknessCaseloadByAge(year: 2025) {
+        underThirty { value unit source { publisher licence } }
+        thirties { value unit }
+      }
+    }
+  }
+}

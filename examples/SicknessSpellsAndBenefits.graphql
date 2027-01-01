@@ -1,0 +1,29 @@
+# Compare recipients with recipients. A person can start several spells in one year.
+query SicknessSpellsAndBenefits {
+  discover(topic: "incomeSupport", search: "sjukfall diagnosavsnitt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      paymentsByCondition {
+        classifications(dimension: "Diagnosis", search: "severe stress") {
+          edges { node { value } }
+        }
+      }
+      sicknessByCondition(year: 2025) {
+        starts { value unit source { publisher licence } }
+        recipients { value unit }
+        netDays { value unit }
+      }
+    }
+    stress: findSeries(selection: {
+      incomeSupport: { paymentsByCondition: {
+        sex: "All"
+        diagnosis: "F43 Reaction to severe stress and adjustment disorders"
+        statistic: "Recipients"
+      } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

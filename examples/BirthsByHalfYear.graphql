@@ -1,0 +1,19 @@
+# The full year includes both halves. Confidentiality adjustments can affect sums.
+query BirthsByHalfYear {
+  discover(topic: "demography", search: "födda halvår") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      populationPeriods(year: 2025) {
+        firstHalf { value unit source { publisher licence } }
+        secondHalf { value unit }
+      }
+    }
+    annual: findSeries(selection: {
+      demography: { populationByPeriod: { component: "Births", period: "Full year", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

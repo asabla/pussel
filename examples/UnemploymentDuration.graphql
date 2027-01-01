@@ -1,0 +1,19 @@
+# All three survey estimates are in thousands. The long-term group is included in total unemployment.
+query UnemploymentDuration {
+  discover(topic: "work", search: "arbetslöshetstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      longTermJoblessness(year: 2025) {
+        unemployed { value unit source { publisher licence } }
+        longTerm { value unit }
+      }
+    }
+    bornAbroad: findSeries(selection: {
+      work: { extendedUnemployment: { duration: "27 weeks or more", birthplace: "Born abroad", sex: "All", age: "15–74", statistic: "People", month: "December" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

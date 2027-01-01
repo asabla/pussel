@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much did vehicle exports exceed imports? | [Calculate the vehicle trade balance](#calculate-the-vehicle-trade-balance) |
+| What share of recipients had a stress-related diagnosis? | [Compare benefit recipients by diagnosis](#compare-benefit-recipients-by-diagnosis) |
 | How do I find the same neighbourhood across subjects? | [Compare neighbourhood indicators](#compare-neighbourhood-indicators) |
 | How many new sickness cases involved mental health? | [Calculate the share of starts](#calculate-a-share-of-new-sickness-cases) |
 | How can I reconcile a tax balance? | [Check the signed deficit](#reconcile-the-december-tax-balance) |
@@ -170,6 +172,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Calculate the vehicle trade balance
+
+Run [VehicleTrade](../../examples/VehicleTrade.graphql) with the `commerce` subject installed. Both directions use the same chapter, year and trade coverage. For 2025, subtract imports of 218,574,876 from exports of 260,251,726. The result is 41,676,850 thousand SEK, or about **41.7 billion SEK**. The weight field reports tonnes and stays out of this calculation.
+
+To switch products, open `sweden.commerce.annualCommodityTrade.classifications` and copy a commodity label. Use that label in two selections with `statistic: "Value"` and directions `"Exports"` and `"Imports"`. Keep both selections on the same measure. The adjusted monthly figures in [PricesAndTrade](../../examples/PricesAndTrade.graphql) cover only part of 2026.
+
+## Compare benefit recipients by diagnosis
+
+Run [SicknessSpellsAndBenefits](../../examples/SicknessSpellsAndBenefits.graphql) with `incomeSupport` installed. In 2025, 58,117 recipients had a severe stress reaction or adjustment disorder (F43). Divide by the 619,311 people who received sickness or rehabilitation benefits across all diagnoses. That gives **9.4%**. The 502,064 new sickness spells count events, and the 59,255,310 net days measure compensated time.
+
+For another diagnosis, change the classification search from `"severe stress"` to your own term. Copy the returned label into `diagnosis`. A specific diagnosis already identifies its section and chapter. Keep the year and sex the same on both sides. One person can have multiple diagnoses, so adding diagnosis shares can exceed 100%.
 
 ## Compare neighbourhood indicators
 

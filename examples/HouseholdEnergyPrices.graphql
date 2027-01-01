@@ -1,0 +1,19 @@
+# All three indices use 1980 as 100. The combined index uses basket weights.
+query HouseholdEnergyPrices {
+  discover(topic: "energy", search: "KPI bränsle") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      energyBasket(year: 2026) {
+        electricity { value unit source { publisher licence } }
+        fuels { value unit }
+      }
+    }
+    combined: findSeries(selection: {
+      energy: { householdEnergyIndex: { component: "Electricity and fuels", month: "January" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

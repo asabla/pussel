@@ -1,10 +1,14 @@
 # Annual data coverage and licences
 
-The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regional political assignments for the term ending in 2026, 2026 business register counts, business technology statistics, research appropriations, food composition and national health survey results. It also contains 2026 snapshots of Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Other annual tables, including opening loan balances, run through 2025 at the latest. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+The snapshot spans 1950–2026. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
+
+The [latest additions](#trade-prices-and-health) include 2026 prices through November, adjusted commodity trade through October and GDP contributions through the third quarter. Check the reporting period before comparing years.
+
+Other 2026 data include regional political assignments, business register counts, business technology statistics, research appropriations, food composition and national health survey results. The 2026 register snapshots cover Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Many annual tables, including opening loan balances, end in 2025 or earlier.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,277 | 2,714,223 | 19,814,076 |
+| SCB PxWeb v2 | 3,318 | 2,788,725 | 20,534,805 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -18,14 +22,14 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 77 | 34,635 | 670,823 |
+| Försäkringskassan, social insurance | 81 | 83,776 | 1,437,045 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,614 | 551,805 | 2,917,242 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,632 | 565,566 | 3,014,548 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
@@ -102,9 +106,26 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,778** | **3,544,887** | **26,066,655** |
+| **Total** | **10,841** | **3,682,291** | **27,650,912** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,778 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,507 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,841 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,570 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Trade, prices and health
+
+Revision 2 on 1 January 2027 adds 63 linked portal records, 54 measures and 40 direct series fields across 13 subjects. The additions contain 137,404 series and 1,584,257 numeric observations. The ranges below span each feed’s new values. Individual series can have gaps.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 41 | 74,502 | 720,729 | 1994–2026 | CC0 1.0 |
+| Folkhälsomyndigheten | 18 | 13,761 | 97,306 | 2000–2025 | CC0 1.0 |
+| Försäkringskassan | 4 | 49,141 | 766,222 | 2003–2025 | CC BY 4.0 |
+
+SCB distributes the three pay tables from Medlingsinstitutet. Folkhälsomyndigheten distributes reports from several contributors, including E-hälsomyndigheten for outpatient prescriptions. Read the publisher and licence on the selected fact. Credit Försäkringskassan when reusing the insurance data.
+
+- Annual and monthly commodity values use thousands of SEK. Weight uses tonnes. Unadjusted annual trade ends in 2025. Adjusted monthly trade starts in 2026. Non-EU annual imports distinguish origin and dispatch.
+- The 2026 energy indices use 1980 as 100. Food indices use 2020 as 100. The early inflation estimates are preliminary.
+- A respiratory season ending in 2025 starts in week 27 of 2024 and ends in week 26 of 2025. Week 53 can be absent. Calendar-week influenza data use the ISO week-year. Daily COVID-19 case reports use the published dates for 2–8 September 2024, when seven source codes read `20224` for the year. Missing days stay missing.
+- Annual sickness starts and payments use nested diagnosis totals. Monthly ongoing cases count the caseload at a point in time. Payments and housing supplements use thousands of SEK. Suppressed cells stay unavailable.
 
 ## Neighbourhoods, work and income
 

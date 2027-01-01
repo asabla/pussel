@@ -1,0 +1,19 @@
+# Season 2024–2025 ends in 2025. RSV reports are voluntary and cover all reported cases.
+query SeasonalIntensiveCare {
+  discover(topic: "health", search: "influensa intensivvårdade säsong") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      seasonalCare(year: 2025) {
+        influenza { value unit source { publisher licence } }
+        covid { value unit }
+      }
+    }
+    rsv: findSeries(selection: {
+      health: { rsvSeasonReports: { statistic: "Cases", week: "1" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

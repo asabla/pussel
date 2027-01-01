@@ -1,0 +1,14 @@
+# The 2005 publication covers conversions during 1991–2004.
+query ConvertedHolidayHomes {
+  discover(topic: "housing", search: "fritidshus permanentboende") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      permanentHolidayHomes(year: 2005) {
+        homes { value unit source { publisher licence } }
+        residents { value unit }
+      }
+    }
+  }
+}

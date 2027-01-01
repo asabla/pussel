@@ -1,0 +1,19 @@
+# The energy series uses fixed interest rates. These are preliminary estimates.
+query PreliminaryInflation {
+  discover(topic: "economy", search: "snabb KPI") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      earlyPriceChanges(year: 2026) {
+        all { value unit source { publisher licence } }
+        food { value unit }
+      }
+    }
+    energy: findSeries(selection: {
+      economy: { flashFixedInterestPrices: { component: "Energy", change: "Annual change", month: "January" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

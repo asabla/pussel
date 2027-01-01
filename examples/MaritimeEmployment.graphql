@@ -1,0 +1,13 @@
+query MaritimeEmployment {
+  discover(topic: "work", search: "maritima näringar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      maritimeJobs(year: 2015) {
+        transport { value unit source { publisher licence } }
+        technology { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Values are in thousands of SEK. Weight is in tonnes. Chapter 87 excludes rail and tram stock.
+query VehicleTrade {
+  discover(topic: "commerce", search: "varugrupp KN år") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      annualCommodityTrade {
+        classifications(dimension: "Commodity", search: "vehicles") {
+          edges { node { value } }
+        }
+      }
+      goodsByChapter(year: 2025) {
+        exports { value unit source { publisher licence } }
+        imports { value unit }
+      }
+    }
+    exportWeight: findSeries(selection: {
+      commerce: { annualCommodityTrade: { direction: "Exports", commodity: "87 Vehicles other than railway or tramway stock and parts", statistic: "Weight" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

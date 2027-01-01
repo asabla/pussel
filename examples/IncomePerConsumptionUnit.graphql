@@ -1,0 +1,19 @@
+# Thousands of SEK per consumption unit at 2014 prices.
+query IncomePerConsumptionUnit {
+  discover(topic: "householdEconomy", search: "inkomststruktur hushåll") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      disposableIncomeSources(year: 2013) {
+        work { value unit source { publisher licence } }
+        capital { value unit }
+      }
+    }
+    disposable: findSeries(selection: {
+      householdEconomy: { householdIncomeComposition: { component: "Disposable income", statistic: "Mean" } }
+    }) {
+      edges { node { fact(year: 2013) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query DecemberParticipation {
+  discover(topic: "work", search: "slutlig arbetsmarknadsstatus") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      finalLabourRates(year: 2025) {
+        employment { value unit source { publisher licence } }
+        participation { value unit }
+      }
+    }
+  }
+}

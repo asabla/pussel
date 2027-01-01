@@ -667,6 +667,79 @@ class ProjectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "year"):
                 list(annual_public.travel_allowances(cache, "travel", spec))
 
+    def test_reporting_days_preserve_leap_day_and_the_published_september_dates(self):
+        dates = {
+            "2024-02-29": "2024-02-29",
+            "2024-03-01": "2024-03-01",
+            "20224-09-02": "2024-09-02",
+            "2025-03-01": "2025-03-01",
+        }
+        columns = annual.surveillance_days("FOHM-acov19DAG", list(dates), dates)
+        self.assertEqual(columns["0229"], [(0, 2024)])
+        self.assertEqual(columns["0301"], [(1, 2024), (3, 2025)])
+        self.assertEqual(columns["0902"], [(2, 2024)])
+
+        with self.assertRaisesRegex(ValueError, "invalid reporting date"):
+            annual.surveillance_days("other", list(dates), dates)
+        with self.assertRaisesRegex(ValueError, "invalid reporting date"):
+            annual.surveillance_days(
+                "FOHM-acov19DAG", ["20224-09-09"], {"20224-09-09": "2024-09-09"}
+            )
+        dates["2024-09-02"] = "2024-09-02"
+        with self.assertRaisesRegex(ValueError, "duplicate reporting date"):
+            annual.surveillance_days("FOHM-acov19DAG", list(dates), dates)
+
+    def test_surveillance_weeks_follow_the_season_ending_in_the_selected_year(self):
+        plan = dict(provider="FOHM", period="surveillanceSeason")
+        weeks = [*range(27, 54), *range(1, 27)]
+        index = {f"W{week:02}": offset for offset, week in enumerate(weeks)}
+        categories = {
+            "Vecka": dict(
+                index=index, label={f"W{week:02}": f"Vecka {week}" for week in weeks}
+            ),
+            "Säsong": dict(label={"2024-2025": "2024-2025"}),
+        }
+
+        def seasons():
+            return annual.time_columns(
+                "reports", plan, "Säsong", ["2024-2025"], categories
+            )
+
+        self.assertEqual(seasons(), {None: [(0, 2025)]})
+        index["W53"], index["W01"] = index["W01"], index["W53"]
+        with self.assertRaisesRegex(ValueError, "season boundary"):
+            seasons()
+        with self.assertRaisesRegex(ValueError, "period length"):
+            annual.period_end("surveillanceSeason", "2023-2025", "2023-2025")
+
+    def test_sickness_starts_check_the_combined_diagnosis_before_using_a_subtotal(self):
+        layout = dict(
+            fixed={},
+            axes={
+                "diagnoskapitel_kod": {"F00-F99": "Mental and behavioural disorders"},
+                "diagnosavsnitt_kod": {"F40-F48": "Stress and related disorders"},
+                "diagnos_kod": {"ALL_F40-F48": "All in F40-F48"},
+            },
+            diagnosisPath=True,
+            measures={"antal": ["Starts", "cases"]},
+        )
+        dimensions = dict(
+            row_nr="1",
+            ar="2025",
+            diagnoskapitel_kod="F00-F99",
+            diagnosavsnitt_kod="F40-F48",
+            diagnos_kod="ALL_F40-F48",
+            kap_avs_dia="F00-F99/F40-F48/ALL",
+        )
+        cell = dict(
+            dimensions=dimensions, observations=dict(antal=dict(value=42, rojd=False))
+        )
+        (subtotal,) = annual_services.insurance(json.dumps([cell]), layout)
+        self.assertEqual(subtotal[1:4], ("cases", 2025, 42))
+        dimensions["kap_avs_dia"] = "F00-F99/F40-F48/F43"
+        with self.assertRaisesRegex(ValueError, "diagnosis hierarchy"):
+            list(annual_services.insurance(json.dumps([cell]), layout))
+
     def test_insurance_excludes_regional_cells_and_suppresses_values(self):
         layout = dict(
             fixed={"lan_kod": "ALL"},

@@ -1,0 +1,13 @@
+query CompensationAndHousing {
+  discover(topic: "incomeSupport", search: "bostadstillägg sjukersättning ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      housingSupplement(year: 2025) {
+        recipients { value unit source { publisher licence } }
+        paid { value unit }
+      }
+    }
+  }
+}

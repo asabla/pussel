@@ -1,0 +1,28 @@
+# January 2026. Compare changes within each series, as the units differ.
+query PricesAndTrade {
+  discover(topic: "commerce", search: "bortfallsjusterat varuexport") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      foodBasket(year: 2026) {
+        coffee { value unit source { publisher licence } }
+      }
+    }
+    energy {
+      energyBasket(year: 2026) {
+        electricity { value unit source { publisher licence } }
+      }
+    }
+    exports: findSeries(selection: {
+      commerce: { adjustedCommodityTrade: {
+        direction: "Exports"
+        commodity: "87 Vehicles other than railway or tramway stock and parts"
+        statistic: "Value"
+        month: "January"
+      } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Compare the national and Stockholm estimates. The margin applies to the national estimate.
+query MayVotingIntentions {
+  discover(topic: "publicOpinion", search: "val idag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    publicOpinion {
+      electionEstimates(year: 2025) {
+        share { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+    stockholm: findSeries(selection: {
+      publicOpinion: { intendedVoteByArea: { area: "Stockholm", party: "S", statistic: "Share", month: "May" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

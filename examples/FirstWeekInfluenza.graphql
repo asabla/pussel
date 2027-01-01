@@ -1,0 +1,18 @@
+query FirstWeekInfluenza {
+  discover(topic: "health", search: "influensa tidsserie") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      respiratorySeason(year: 2025) {
+        influenzaA { value unit source { publisher licence } }
+        influenzaB { value unit }
+      }
+    }
+    allTypes: findSeries(selection: {
+      health: { influenzaByWeek: { type: "All", statistic: "Cases", sex: "All", week: "1" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

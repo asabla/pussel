@@ -1,0 +1,20 @@
+# All amounts are hourly. The same measure also offers monthly salaries for non-manual staff.
+query HourlyPaySpread {
+  discover(topic: "work", search: "lönespridning privat sektor median") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      privatePayQuartiles(year: 2025) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+    women: findSeries(selection: {
+      work: { privatePayDistribution: { payBasis: "Manual hourly", occupation: "All", sex: "Women", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}
