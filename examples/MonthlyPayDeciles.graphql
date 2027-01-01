@@ -1,0 +1,20 @@
+# Compare the mean and median for the same population. Divide the upper decile by the lower decile for a spread ratio.
+query MonthlyPayDeciles {
+  discover(topic: "work", search: "lönespridning medianlön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      monthlyPaySpread(year: 2022) {
+        lowerDecile { value unit source { publisher licence } }
+        median { value unit }
+        upperDecile { value unit }
+      }
+    }
+    mean: findSeries(selection: {
+      work: { monthlyPayPercentiles: { sector: "All", occupation: "All", sex: "All", statistic: "Mean" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

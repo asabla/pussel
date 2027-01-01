@@ -1,0 +1,20 @@
+# The register uses year-end residence. Each ballot has a different eligible population.
+query ResidentTurnout {
+  discover(topic: "elections", search: "valdeltagande röstande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      turnoutByBallot(year: 2022) {
+        parliament { value unit source { publisher licence } }
+        region { value unit }
+        municipality { value unit }
+      }
+    }
+    young: findSeries(selection: {
+      elections: { turnoutByBackground: { group: "18–29", sex: "All", ballot: "Parliament" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

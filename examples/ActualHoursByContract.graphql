@@ -1,0 +1,19 @@
+# Compare actual hours per week for the same age range and survey definition.
+query ActualHoursByContract {
+  discover(topic: "work", search: "faktisk anknytningsgrad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      actualWeek(year: 2020) {
+        permanent { value unit source { publisher licence } }
+        temporary { value unit }
+      }
+    }
+    temporaryMargin: findSeries(selection: {
+      work: { annualLegacyActualHours: { employment: "Temporary employees", sex: "All", age: "15–74", statistic: "Margin" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

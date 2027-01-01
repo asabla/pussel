@@ -22,6 +22,29 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_rent_schedule_keeps_value_year_separate_from_assessment_round(self):
+        part = {
+            "encoding": "latin1",
+            "delimiter": ",",
+            "quotedHeader": True,
+            "header": ["Område", "Värdeår 1929", "Värdeår 1960"],
+            "validFrom": "2016",
+            "columns": {"1929": 1, "1960": 2},
+            "areas": 2,
+        }
+        header = '"Område,""Värdeår 1929"",""Värdeår 1960"""'
+        raw = (header + "\n123;X,800,1250\n456,900,1350").encode("latin1")
+        with self.assertRaises(ValueError):
+            annual_public.valuation_areas(raw, "2016", part)
+
+        valid = raw.replace(b"123;X", b"123")
+        bands = annual_public.valuation_areas(valid, "2016", part)
+        self.assertEqual(bands, {"1929": [800, 900], "1960": [1250, 1350]})
+        with self.assertRaises(ValueError):
+            annual_public.valuation_areas(valid, "1929", part)
+        with self.assertRaises(ValueError):
+            annual_public.valuation_areas(valid.replace(b"1960", b"1970"), "2016", part)
+
     def test_grid_denominators_exclude_blanks_but_include_zero(self):
         header = "REL_ID;Variable;Year;Value"
         spec = {

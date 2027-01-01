@@ -1,0 +1,19 @@
+# The annual view selects doctors born in Sweden. Birthplace is independent of where someone qualified.
+query DoctorsByBirthplace {
+  discover(topic: "work", search: "födelseregion yrkesklassificering") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      employeesByBirth(year: 2021) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    asia: findSeries(selection: {
+      work: { employeesByOccupationAndBirth: { period: "2019–2021", occupation: "Medical doctors", birthplace: "Asia", sex: "Women" } }
+    }) {
+      edges { node { fact(year: 2021) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# The narrower group refers to the youngest child living at home.
+query ParentsWorkingTime {
+  discover(topic: "work", search: "hemmaboende civilstånd") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      parentalHours(year: 2007) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    youngest: findSeries(selection: {
+      work: { annualEarlyParentHours: { family: "All", sex: "Women", youngestChild: "1–2", statistic: "Hours" } }
+    }) {
+      edges { node { fact(year: 2007) { value unit } } }
+    }
+  }
+}

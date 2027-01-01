@@ -1,0 +1,19 @@
+# Use full-year residents in both years when measuring change. Median income is in thousands of SEK.
+query ResidentIncomes {
+  discover(topic: "householdEconomy", search: "förvärvsinkomst inkomstklass") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      residencePeriodIncome(year: 2024) {
+        yearEnd { value unit source { publisher licence } }
+        fullYear { value unit }
+      }
+    }
+    prior: findSeries(selection: {
+      householdEconomy: { personalIncomeByBand: { residence: "Full year", sex: "All", age: "20–64", band: "All", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

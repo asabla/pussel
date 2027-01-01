@@ -1,0 +1,20 @@
+# Differences between education groups also reflect their mix of occupations and experience.
+query PayAndEducation {
+  discover(topic: "work", search: "grundlön utbildningsnivå yrke") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      payByEducation(year: 2025) {
+        secondary { value unit source { publisher licence } }
+        tertiary { value unit }
+        research { value unit }
+      }
+    }
+    shorter: findSeries(selection: {
+      work: { occupationPayByEducation: { period: "2023–2025", sector: "All", occupation: "All", sex: "All", education: "Post-secondary under three years", statistic: "Monthly pay" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Years select term ends. Count people receiving remuneration across all age groups.
+query PaidRepresentatives {
+  discover(topic: "elections", search: "månadsarvode arvoderade") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      paidOffices(year: 2026) {
+        fullTime { value unit source { publisher licence } }
+        partTime { value unit }
+        total { value unit }
+      }
+    }
+    prior: findSeries(selection: {
+      elections: { paidLocalOffices: { commitment: "All", sex: "All", group: "All ages", statistic: "Officeholders" } }
+    }) {
+      edges { node { fact(year: 2022) { value unit } } }
+    }
+  }
+}

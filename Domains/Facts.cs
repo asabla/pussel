@@ -1055,6 +1055,21 @@ public sealed partial class Discovery
         BindGdpReleases();
         BindCouncilPartyProfile();
         BindArchivedOutlook();
+        BindReferenceRents();
+        BindBloodCultureResults();
+        BindTurnoutByBallot();
+        BindPaidOffices();
+        BindHousingDefects();
+        BindResidencePeriodIncome();
+        BindIncomeAtAge();
+        BindPayBySector();
+        BindMonthlyPaySpread();
+        BindPayByEducation();
+        BindEmployeesByBirth();
+        BindActualWeek();
+        BindAgreedWeek();
+        BindParentalHours();
+        BindAbsenceHours();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -7475,6 +7490,107 @@ public sealed partial class Discovery
         Map("ArchivedOutlookFacts.edition2015", "demography.populationOutlook2015", "persons");
         Map("ArchivedOutlookFacts.edition2020", "demography.populationOutlook2020", "persons");
         Map("ArchivedOutlookFacts.edition2024", "demography.populationOutlook2024", "persons");
+    }
+
+    private void BindReferenceRents()
+    {
+        Map("ReferenceRentFacts.residential", "propertyMarket.residentialReferenceRent", "SEK per square metre per year");
+        Map("ReferenceRentFacts.shop", "propertyMarket.shopReferenceRent", "SEK per square metre per year");
+        Map("ReferenceRentFacts.premises", "propertyMarket.premisesReferenceRent", "SEK per square metre per year");
+    }
+
+    private void BindBloodCultureResults()
+    {
+        Map("BloodCultureFacts.positive", "health.positiveBloodCultureCount", "cultures");
+        Map("BloodCultureFacts.negative", "health.negativeBloodCultureCount", "cultures");
+        Map("BloodCultureFacts.total", "health.totalBloodCultureCount", "cultures");
+    }
+
+    private void BindTurnoutByBallot()
+    {
+        Map("BallotTurnoutFacts.parliament", "elections.residentParliamentTurnout", "%");
+        Map("BallotTurnoutFacts.region", "elections.residentRegionTurnout", "%");
+        Map("BallotTurnoutFacts.municipality", "elections.residentMunicipalTurnout", "%");
+    }
+
+    private void BindPaidOffices()
+    {
+        Map("PaidOfficeFacts.fullTime", "elections.fullTimePaidOffices", "persons");
+        Map("PaidOfficeFacts.partTime", "elections.partTimePaidOffices", "persons");
+        Map("PaidOfficeFacts.total", "elections.paidOfficeholders", "persons");
+    }
+
+    private void BindHousingDefects()
+    {
+        Map("HousingDefectFacts.highCosts", "housing.highCostHousingShare", "%");
+        Map("HousingDefectFacts.damage", "housing.housingDamageShare", "%");
+        Map("HousingDefectFacts.darkness", "housing.darkHousingShare", "%");
+    }
+
+    private void BindResidencePeriodIncome()
+    {
+        Map("ResidencePeriodIncomeFacts.yearEnd", "householdEconomy.medianYearEndResidentIncome", "thousand SEK");
+        Map("ResidencePeriodIncomeFacts.fullYear", "householdEconomy.medianFullYearResidentIncome", "thousand SEK");
+    }
+
+    private void BindIncomeAtAge()
+    {
+        Map("IncomeAtAgeFacts.age25", "householdEconomy.medianPersonalIncomeAt25", "thousand SEK");
+        Map("IncomeAtAgeFacts.age45", "householdEconomy.medianPersonalIncomeAt45", "thousand SEK");
+        Map("IncomeAtAgeFacts.age65", "householdEconomy.medianPersonalIncomeAt65", "thousand SEK");
+    }
+
+    private void BindPayBySector()
+    {
+        Map("MonthlySectorPayFacts.publicSector", "work.monthlyPublicSectorPay", "SEK/month");
+        Map("MonthlySectorPayFacts.privateSector", "work.monthlyPrivateSectorPay", "SEK/month");
+        Map("MonthlySectorPayFacts.allSectors", "work.monthlyAllSectorPay", "SEK/month");
+    }
+
+    private void BindMonthlyPaySpread()
+    {
+        Map("MonthlyPaySpreadFacts.lowerDecile", "work.monthlyPayLowerDecile", "SEK/month");
+        Map("MonthlyPaySpreadFacts.median", "work.monthlyPayMiddle", "SEK/month");
+        Map("MonthlyPaySpreadFacts.upperDecile", "work.monthlyPayUpperDecile", "SEK/month");
+    }
+
+    private void BindPayByEducation()
+    {
+        Map("EducationPayFacts.secondary", "work.secondaryMonthlyPay", "SEK/month");
+        Map("EducationPayFacts.tertiary", "work.tertiaryMonthlyPay", "SEK/month");
+        Map("EducationPayFacts.research", "work.researchDegreeMonthlyPay", "SEK/month");
+    }
+
+    private void BindEmployeesByBirth()
+    {
+        Map("EmployeesByBirthFacts.women", "work.swedishBornWomenDoctors", "persons");
+        Map("EmployeesByBirthFacts.men", "work.swedishBornMenDoctors", "persons");
+    }
+
+    private void BindActualWeek()
+    {
+        Map("ActualWeekFacts.permanent", "work.permanentActualHours", "hours per week");
+        Map("ActualWeekFacts.temporary", "work.temporaryActualHours", "hours per week");
+    }
+
+    private void BindAgreedWeek()
+    {
+        Map("AgreedWeekFacts.women", "work.legacyAgreedHoursWomen", "hours per week");
+        Map("AgreedWeekFacts.men", "work.legacyAgreedHoursMen", "hours per week");
+        Map("AgreedWeekFacts.total", "work.legacyAgreedHoursAll", "hours per week");
+    }
+
+    private void BindParentalHours()
+    {
+        Map("ParentalHoursFacts.women", "work.parentHoursWomen", "hours per week");
+        Map("ParentalHoursFacts.men", "work.parentHoursMen", "hours per week");
+    }
+
+    private void BindAbsenceHours()
+    {
+        Map("AbsenceHourFacts.illness", "work.firstQuarterSickHours", "thousand hours");
+        Map("AbsenceHourFacts.holiday", "work.firstQuarterHolidayHours", "thousand hours");
+        Map("AbsenceHourFacts.total", "work.firstQuarterAbsentHours", "thousand hours");
     }
 
     private void BindEcosystems()

@@ -1,0 +1,20 @@
+# The total includes Lund and eight other laboratories. Counts are cultures, and one person may contribute several.
+query LaboratoryVolumes {
+  discover(topic: "health", search: "blododling positiva") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      bloodCultureResults(year: 2016) {
+        positive { value unit source { publisher licence } }
+        negative { value unit }
+        total { value unit }
+      }
+    }
+    lund: findSeries(selection: {
+      health: { bloodCultureCounts: { laboratory: "Lund", result: "All" } }
+    }) {
+      edges { node { fact(year: 2016) { value unit } } }
+    }
+  }
+}

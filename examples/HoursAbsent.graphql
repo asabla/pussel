@@ -1,0 +1,20 @@
+# Hours and people have different units. Any absence includes people absent throughout the week.
+query HoursAbsent {
+  discover(topic: "work", search: "frånvarotimmar sjuk kvartal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      absenceHours(year: 2020) {
+        illness { value unit source { publisher licence } }
+        holiday { value unit }
+        total { value unit }
+      }
+    }
+    people: findSeries(selection: {
+      work: { quarterlyEarlierAbsenceByReason: { reason: "Illness", sex: "All", age: "15–74", statistic: "Any absence", quarter: "Q1" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

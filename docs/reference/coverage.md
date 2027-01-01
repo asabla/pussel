@@ -2,13 +2,13 @@
 
 The snapshot spans 1950–2026. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
-The [latest additions](#projections-revisions-and-assessments) include historical projections through target year 2025, quarterly national accounts releases through November 2026 and property assessment rounds from 2013 to 2025. Check the reporting period before comparing years.
+The [latest additions](#pay-income-and-living-conditions) include monthly pay by occupation through 2025, personal income through 2024 and four rounds of rent assessments. Check the reporting period before comparing years.
 
 Other 2026 data include regional political assignments, business register counts, business technology statistics, research appropriations, food composition and national health survey results. The 2026 register snapshots cover Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Many annual tables, including opening loan balances, end in 2025 or earlier.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,611 | 3,243,081 | 24,327,106 |
+| SCB PxWeb v2 | 3,653 | 3,309,255 | 24,943,134 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -17,7 +17,7 @@ Other 2026 data include regional political assignments, business register counts
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts, allowances and valuation areas | 26 | 1,219 | 5,850 |
+| Skatteverket, taxation, forecasts, allowances and valuation areas | 29 | 1,411 | 6,330 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
@@ -29,7 +29,7 @@ Other 2026 data include regional political assignments, business register counts
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,640 | 573,938 | 3,064,181 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,641 | 573,968 | 3,064,304 |
 | CSN, student finance | 251 | 185,601 | 1,914,036 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
@@ -106,9 +106,29 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **11,166** | **4,161,892** | **31,754,956** |
+| **Total** | **11,212** | **4,228,288** | **32,371,587** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,166 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,924 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,212 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,979 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Pay, income and living conditions
+
+Revision 7 on 1 January 2027 links **55 additional portal datasets** from four publishers through three existing feeds. The 35 new measures and 41 direct series fields span six subjects. They add 66,396 series and 616,631 numeric values.
+
+| Feed | Inputs | Portal records | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 42 | 42 | 66,174 | 616,028 | 1991–2026 | CC0 1.0 |
+| Skatteverket | 3 | 12 | 192 | 480 | 2016–2025 | CC0 1.0 |
+| Folkhälsomyndigheten | 1 | 1 | 30 | 123 | 2013–2017 | CC0 1.0 |
+
+**Employment and pay.** Medlingsinstitutet publishes nine of the 42 tables on the SCB feed. The selection covers 15 occupations plus the published total, and 19 occupational groups. Pay by age and education spans 2014–2025. The upper age band and available margins change in 2023. Pay percentiles in this selection end in 2022. The separate employee counts by birthplace use two occupation classifications and span 2001–2021. Older labour surveys describe earlier definitions and end by 2020.
+
+**Income, housing and elections.** SCB publishes the other 33 tables. Income bands for year-end residents start in 1991 and full-year residents in 1999. Housing surveys use three settlement classifications with overlapping periods. The turnout figures for 2018 and 2022 use year-end registration, which differs from official election-day registration. The municipal remuneration series uses the final year of each term through 2026.
+
+**Reference rents.** Skatteverket publishes separate schedules for residential units, shops and premises. Years 2016, 2019, 2022 and 2025 mark the start of three-year assessment rounds. Value year identifies a band within the schedule. The bands and area boundaries change over time. Each area contributes once to the median, minimum and maximum. These levels describe assessment assumptions.
+
+**Diagnostic activity.** The pooled blood culture series covers 2013–2017. The nine site breakdowns end in 2016. The published figures count tests, and patients can contribute more than once. Missing site values remain missing.
+
+See the [GraphQL reference](graphql.md#pay-income-and-living-conditions) for examples and the [analysis guide](../how-to/analysis.md#compare-pay-deciles) for worked comparisons.
 
 ## Projections, revisions and assessments
 

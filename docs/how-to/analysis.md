@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How wide was the spread of monthly pay? | [Compare pay deciles](#compare-pay-deciles) |
+| How did median income change from 2023 to 2024? | [Compare income for full-year residents](#compare-income-for-full-year-residents) |
 | How close were earlier projections to the 2025 population? | [Check a population forecast](#check-a-population-forecast) |
 | How much did the estimate for one quarter change? | [Measure a GDP revision](#measure-a-gdp-revision) |
 | What share of customers had a long power outage? | [Calculate the share of customers with long outages](#calculate-the-share-of-customers-with-long-outages) |
@@ -180,6 +182,26 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare pay deciles
+
+Run [MonthlyPayDeciles](../../examples/MonthlyPayDeciles.graphql) with the work subject installed. The query selects all occupations and sectors in 2022.
+
+1. Read the 10th and 90th percentiles under `monthlyPaySpread`. They are 25,000 and 55,000 SEK per month.
+2. Divide 55,000 by 25,000. The 90th percentile was **2.2 times** the 10th percentile.
+3. Compare the median of 34,200 SEK with the mean of 38,300 SEK. The mean is higher, so report which measure of typical pay you use.
+
+For a narrower comparison, use the `mean` selection in the example as a template. Set `occupation` to `"Software and systems developers"` and run it with `statistic` set to `"P10"` and then `"P90"`. Keep the year, sex and sector fixed.
+
+## Compare income for full-year residents
+
+Run [ResidentIncomes](../../examples/ResidentIncomes.graphql) with the household economy subject installed. It selects people aged 20–64. Both medians include taxable transfers and pensions and exclude capital income.
+
+1. Compare `fullYear` for 2024 with the `prior` selection for 2023. Both use people who lived in Sweden for the whole year.
+2. Subtract 386.4 from 401.4. The unit is thousands of SEK, so the increase was **15,000 SEK** in current prices.
+3. Check `yearEnd`. Its 2024 median is 397,600 SEK. Substituting it would change both the year and the population.
+
+For purchasing power, adjust for inflation before interpreting the change. These figures describe repeated population snapshots. Individuals can enter or leave the age range or move between years.
 
 ## Check a population forecast
 

@@ -1,0 +1,20 @@
+# Agreed hours and actual hours answer different questions. The sector is a subset of all employment.
+query AgreedWorkingTime {
+  discover(topic: "work", search: "överenskommen medelarbetstid ålder") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      agreedWeek(year: 2020) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+        total { value unit }
+      }
+    }
+    health: findSeries(selection: {
+      work: { annualAgreedIndustryHours: { industry: "Health and social care", sex: "All", statistic: "Hours" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

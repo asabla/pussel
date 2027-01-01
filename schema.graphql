@@ -2443,6 +2443,16 @@ type SwedishFinance {
 }
 
 type SwedishHealth {
+  """Pooled blood culture counts from nine laboratories in 2013–2017. One patient may have several tests."""
+  bloodCultureResults(year: Int!): BloodCultureFacts
+  """Total blood cultures across reporting laboratories."""
+  totalBloodCultureCount: StatisticalSeries!
+  """Negative blood cultures across reporting laboratories."""
+  negativeBloodCultureCount: StatisticalSeries!
+  """Positive blood cultures across reporting laboratories."""
+  positiveBloodCultureCount: StatisticalSeries!
+  """Counts of positive, negative and total blood cultures in 2013–2017. The pooled figure covers nine reporting laboratories."""
+  bloodCultureCounts: Measure!
   """COVID-19 PCR testing in week 40. Repeated tests count toward volume."""
   weeklyTestActivity(year: Int!): WeeklyTestActivityFacts
   """Reported infections in week one across all countries of infection."""
@@ -3070,6 +3080,116 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """First-quarter absence in thousands of hours per reference week at ages 15–74 under earlier definitions."""
+  absenceHours(year: Int!): AbsenceHourFacts
+  """Actual weekly hours at ages 16–64 with children aged 0–18 at home, 2005–2007."""
+  parentalHours(year: Int!): ParentalHoursFacts
+  """Agreed weekly hours at ages 15–74 under earlier definitions, 2005–2020."""
+  agreedWeek(year: Int!): AgreedWeekFacts
+  """Actual weekly hours at ages 15–74 by employment type under earlier definitions, 2005–2020."""
+  actualWeek(year: Int!): ActualWeekFacts
+  """Employed medical doctors aged 16–64 born in Sweden, 2019–2021. See the measure for other birthplaces and occupations."""
+  employeesByBirth(year: Int!): EmployeesByBirthFacts
+  """Average monthly pay by education across all occupations and sectors in 2023–2025."""
+  payByEducation(year: Int!): EducationPayFacts
+  """Monthly pay distribution across all sectors and occupations in 2014–2022."""
+  monthlyPaySpread(year: Int!): MonthlyPaySpreadFacts
+  """Average monthly pay for all occupations and ages in 2023–2025. All sectors includes both public and private employees."""
+  payBySector(year: Int!): MonthlySectorPayFacts
+  """First-quarter hours absent for all reasons."""
+  firstQuarterAbsentHours: StatisticalSeries!
+  """First-quarter hours absent for holidays."""
+  firstQuarterHolidayHours: StatisticalSeries!
+  """First-quarter hours lost to illness."""
+  firstQuarterSickHours: StatisticalSeries!
+  """Actual weekly hours of men with children at home."""
+  parentHoursMen: StatisticalSeries!
+  """Actual weekly hours of women with children at home."""
+  parentHoursWomen: StatisticalSeries!
+  """Agreed weekly hours of employed people aged 15–74."""
+  legacyAgreedHoursAll: StatisticalSeries!
+  """Agreed weekly hours of employed men aged 15–74."""
+  legacyAgreedHoursMen: StatisticalSeries!
+  """Agreed weekly hours of employed women aged 15–74."""
+  legacyAgreedHoursWomen: StatisticalSeries!
+  """Actual weekly hours of temporary employees aged 15–74."""
+  temporaryActualHours: StatisticalSeries!
+  """Actual weekly hours of permanent employees aged 15–74."""
+  permanentActualHours: StatisticalSeries!
+  """Male medical doctors aged 16–64 born in Sweden."""
+  swedishBornMenDoctors: StatisticalSeries!
+  """Female medical doctors aged 16–64 born in Sweden."""
+  swedishBornWomenDoctors: StatisticalSeries!
+  """Monthly pay with postgraduate research education."""
+  researchDegreeMonthlyPay: StatisticalSeries!
+  """Monthly pay with at least three years of post-secondary education."""
+  tertiaryMonthlyPay: StatisticalSeries!
+  """Monthly pay with three years of upper secondary education."""
+  secondaryMonthlyPay: StatisticalSeries!
+  """Ninetieth percentile of monthly pay."""
+  monthlyPayUpperDecile: StatisticalSeries!
+  """Median monthly pay across all sectors."""
+  monthlyPayMiddle: StatisticalSeries!
+  """Tenth percentile of monthly pay."""
+  monthlyPayLowerDecile: StatisticalSeries!
+  """Monthly pay across all occupations and sectors."""
+  monthlyAllSectorPay: StatisticalSeries!
+  """Monthly pay across private occupations."""
+  monthlyPrivateSectorPay: StatisticalSeries!
+  """Monthly pay across public occupations."""
+  monthlyPublicSectorPay: StatisticalSeries!
+  """Counts, rates and margins at ages 16–64 by labour status, birthplace, education and sex, 2005–2007."""
+  earlyParticipationByEducationAndBirth: Measure!
+  """Counts, rates and margins by labour status, birthplace, sex and age at ages 16–64."""
+  monthlyEarlyParticipationByBirth: Measure!
+  """Counts, rates and margins by labour status, birthplace, sex and age at ages 16–64."""
+  quarterlyEarlyParticipationByBirth: Measure!
+  """Survey estimates of people absent and hours missed by reason, sex and age. Counts for any absence include whole-week absence."""
+  quarterlyEarlierAbsenceByReason: Measure!
+  """Survey estimates of people absent and hours missed by reason, sex and age. Counts for any absence include whole-week absence."""
+  monthlyEarlierAbsenceByReason: Measure!
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  monthlyEarlyParentHours: Measure!
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  quarterlyEarlyParentHours: Measure!
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  annualEarlyParentHours: Measure!
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  monthlyEarlyActualHours: Measure!
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  quarterlyEarlyActualHours: Measure!
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  annualEarlyActualHours: Measure!
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  monthlyAgreedIndustryHours: Measure!
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  quarterlyAgreedIndustryHours: Measure!
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  annualAgreedIndustryHours: Measure!
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  monthlyLegacyAgreedHours: Measure!
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  quarterlyLegacyAgreedHours: Measure!
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  annualLegacyAgreedHours: Measure!
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  monthlyLegacyActualHours: Measure!
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  quarterlyLegacyActualHours: Measure!
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  annualLegacyActualHours: Measure!
+  """Employees aged 16–64 by occupation, birthplace and sex. Occupation classifications change in 2014. The register basis changes in 2019."""
+  employeesByOccupationAndBirth: Measure!
+  """Mean, median and four percentiles for selected occupations by sector and sex, 2014–2022."""
+  monthlyPayPercentiles: Measure!
+  """Selected occupational groups across all sectors. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023. The upper age band changes in 2023."""
+  groupPayByAge: Measure!
+  """Selected occupational groups across all sectors. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023."""
+  groupPayByEducation: Measure!
+  """Selected occupations by sector, including the total across all occupations. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023. The upper age band changes in 2023."""
+  occupationPayByAge: Measure!
+  """Selected occupations by sector, including the total across all occupations. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023."""
+  occupationPayByEducation: Measure!
   """Labour force participation at ages 15–74 under earlier survey definitions through 2020."""
   historicalParticipation(year: Int!): HistoricalParticipationFacts
   """November survey estimates for employees aged 15–74 absent from their main job during the reference week."""
@@ -7894,6 +8014,12 @@ type SwedishFinanceYear {
 }
 
 type SwedishHealthYear {
+  """Total blood cultures across reporting laboratories."""
+  totalBloodCultureCount: Reading!
+  """Negative blood cultures across reporting laboratories."""
+  negativeBloodCultureCount: Reading!
+  """Positive blood cultures across reporting laboratories."""
+  positiveBloodCultureCount: Reading!
   """People tested per 100,000 residents during week 40."""
   weekFortyTestingReach: Reading!
   """Total PCR tests carried out during week 40."""
@@ -8113,6 +8239,48 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """First-quarter hours absent for all reasons."""
+  firstQuarterAbsentHours: Reading!
+  """First-quarter hours absent for holidays."""
+  firstQuarterHolidayHours: Reading!
+  """First-quarter hours lost to illness."""
+  firstQuarterSickHours: Reading!
+  """Actual weekly hours of men with children at home."""
+  parentHoursMen: Reading!
+  """Actual weekly hours of women with children at home."""
+  parentHoursWomen: Reading!
+  """Agreed weekly hours of employed people aged 15–74."""
+  legacyAgreedHoursAll: Reading!
+  """Agreed weekly hours of employed men aged 15–74."""
+  legacyAgreedHoursMen: Reading!
+  """Agreed weekly hours of employed women aged 15–74."""
+  legacyAgreedHoursWomen: Reading!
+  """Actual weekly hours of temporary employees aged 15–74."""
+  temporaryActualHours: Reading!
+  """Actual weekly hours of permanent employees aged 15–74."""
+  permanentActualHours: Reading!
+  """Male medical doctors aged 16–64 born in Sweden."""
+  swedishBornMenDoctors: Reading!
+  """Female medical doctors aged 16–64 born in Sweden."""
+  swedishBornWomenDoctors: Reading!
+  """Monthly pay with postgraduate research education."""
+  researchDegreeMonthlyPay: Reading!
+  """Monthly pay with at least three years of post-secondary education."""
+  tertiaryMonthlyPay: Reading!
+  """Monthly pay with three years of upper secondary education."""
+  secondaryMonthlyPay: Reading!
+  """Ninetieth percentile of monthly pay."""
+  monthlyPayUpperDecile: Reading!
+  """Median monthly pay across all sectors."""
+  monthlyPayMiddle: Reading!
+  """Tenth percentile of monthly pay."""
+  monthlyPayLowerDecile: Reading!
+  """Monthly pay across all occupations and sectors."""
+  monthlyAllSectorPay: Reading!
+  """Monthly pay across private occupations."""
+  monthlyPrivateSectorPay: Reading!
+  """Monthly pay across public occupations."""
+  monthlyPublicSectorPay: Reading!
   """Labour force aged 15–74 under earlier definitions."""
   legacyLabourForce: Reading!
   """Unemployed people aged 15–74 under earlier definitions."""
@@ -9473,6 +9641,88 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Median residential reference rent for value year 1929."""
+  RESIDENTIAL_REFERENCE_RENT
+  """Median shop reference rent for value year 1929."""
+  SHOP_REFERENCE_RENT
+  """Median premises reference rent for value year 1929."""
+  PREMISES_REFERENCE_RENT
+  """Positive blood cultures across reporting laboratories."""
+  POSITIVE_BLOOD_CULTURE_COUNT
+  """Negative blood cultures across reporting laboratories."""
+  NEGATIVE_BLOOD_CULTURE_COUNT
+  """Total blood cultures across reporting laboratories."""
+  TOTAL_BLOOD_CULTURE_COUNT
+  """Parliamentary turnout among year-end residents."""
+  RESIDENT_PARLIAMENT_TURNOUT
+  """Regional turnout among year-end residents."""
+  RESIDENT_REGION_TURNOUT
+  """Municipal turnout among year-end residents."""
+  RESIDENT_MUNICIPAL_TURNOUT
+  """Full-time paid municipal officeholders."""
+  FULL_TIME_PAID_OFFICES
+  """Part-time paid municipal officeholders."""
+  PART_TIME_PAID_OFFICES
+  """Paid municipal officeholders of all ages."""
+  PAID_OFFICEHOLDERS
+  """People with housing costs above 40 percent of disposable income."""
+  HIGH_COST_HOUSING_SHARE
+  """People reporting leaks or damage to their dwelling."""
+  HOUSING_DAMAGE_SHARE
+  """People reporting that their dwelling is too dark."""
+  DARK_HOUSING_SHARE
+  """Median income of year-end residents aged 20–64."""
+  MEDIAN_YEAR_END_RESIDENT_INCOME
+  """Median income of full-year residents aged 20–64."""
+  MEDIAN_FULL_YEAR_RESIDENT_INCOME
+  """Median income at age 25."""
+  MEDIAN_PERSONAL_INCOME_AT25
+  """Median income at age 45."""
+  MEDIAN_PERSONAL_INCOME_AT45
+  """Median income at age 65."""
+  MEDIAN_PERSONAL_INCOME_AT65
+  """Monthly pay across public occupations."""
+  MONTHLY_PUBLIC_SECTOR_PAY
+  """Monthly pay across private occupations."""
+  MONTHLY_PRIVATE_SECTOR_PAY
+  """Monthly pay across all occupations and sectors."""
+  MONTHLY_ALL_SECTOR_PAY
+  """Tenth percentile of monthly pay."""
+  MONTHLY_PAY_LOWER_DECILE
+  """Median monthly pay across all sectors."""
+  MONTHLY_PAY_MIDDLE
+  """Ninetieth percentile of monthly pay."""
+  MONTHLY_PAY_UPPER_DECILE
+  """Monthly pay with three years of upper secondary education."""
+  SECONDARY_MONTHLY_PAY
+  """Monthly pay with at least three years of post-secondary education."""
+  TERTIARY_MONTHLY_PAY
+  """Monthly pay with postgraduate research education."""
+  RESEARCH_DEGREE_MONTHLY_PAY
+  """Female medical doctors aged 16–64 born in Sweden."""
+  SWEDISH_BORN_WOMEN_DOCTORS
+  """Male medical doctors aged 16–64 born in Sweden."""
+  SWEDISH_BORN_MEN_DOCTORS
+  """Actual weekly hours of permanent employees aged 15–74."""
+  PERMANENT_ACTUAL_HOURS
+  """Actual weekly hours of temporary employees aged 15–74."""
+  TEMPORARY_ACTUAL_HOURS
+  """Agreed weekly hours of employed women aged 15–74."""
+  LEGACY_AGREED_HOURS_WOMEN
+  """Agreed weekly hours of employed men aged 15–74."""
+  LEGACY_AGREED_HOURS_MEN
+  """Agreed weekly hours of employed people aged 15–74."""
+  LEGACY_AGREED_HOURS_ALL
+  """Actual weekly hours of women with children at home."""
+  PARENT_HOURS_WOMEN
+  """Actual weekly hours of men with children at home."""
+  PARENT_HOURS_MEN
+  """First-quarter hours lost to illness."""
+  FIRST_QUARTER_SICK_HOURS
+  """First-quarter hours absent for holidays."""
+  FIRST_QUARTER_HOLIDAY_HOURS
+  """First-quarter hours absent for all reasons."""
+  FIRST_QUARTER_ABSENT_HOURS
   """Median agricultural land reference level."""
   MEDIAN_FARM_LAND_LEVEL
   """Areas in the agricultural land schedule."""
@@ -19192,6 +19442,8 @@ input SweetenedDrinksFilter {
 }
 
 input SwedishHealthSelection {
+  """Counts of positive, negative and total blood cultures in 2013–2017. The pooled figure covers nine reporting laboratories."""
+  bloodCultureCounts: BloodCultureCountsChoices
   """All PCR tests carried out by calendar week from week 40 of 2020. A person can contribute several tests."""
   weeklyTestVolume: WeeklyTestVolumeChoices
   """People tested per 100,000 residents by calendar week from week 40 of 2020."""
@@ -19972,6 +20224,58 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Counts, rates and margins at ages 16–64 by labour status, birthplace, education and sex, 2005–2007."""
+  earlyParticipationByEducationAndBirth: EarlyParticipationByEducationAndBirthChoices
+  """Counts, rates and margins by labour status, birthplace, sex and age at ages 16–64."""
+  monthlyEarlyParticipationByBirth: MonthlyEarlyParticipationByBirthChoices
+  """Counts, rates and margins by labour status, birthplace, sex and age at ages 16–64."""
+  quarterlyEarlyParticipationByBirth: QuarterlyEarlyParticipationByBirthChoices
+  """Survey estimates of people absent and hours missed by reason, sex and age. Counts for any absence include whole-week absence."""
+  quarterlyEarlierAbsenceByReason: QuarterlyEarlierAbsenceByReasonChoices
+  """Survey estimates of people absent and hours missed by reason, sex and age. Counts for any absence include whole-week absence."""
+  monthlyEarlierAbsenceByReason: MonthlyEarlierAbsenceByReasonChoices
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  monthlyEarlyParentHours: MonthlyEarlyParentHoursChoices
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  quarterlyEarlyParentHours: QuarterlyEarlyParentHoursChoices
+  """Actual weekly hours and margins at ages 16–64 by family status, sex and age of youngest child at home, 2005–2007."""
+  annualEarlyParentHours: AnnualEarlyParentHoursChoices
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  monthlyEarlyActualHours: MonthlyEarlyActualHoursChoices
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  quarterlyEarlyActualHours: QuarterlyEarlyActualHoursChoices
+  """Average actual weekly hours and margins at ages 16–64, by employment type, sex and age."""
+  annualEarlyActualHours: AnnualEarlyActualHoursChoices
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  monthlyAgreedIndustryHours: MonthlyAgreedIndustryHoursChoices
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  quarterlyAgreedIndustryHours: QuarterlyAgreedIndustryHoursChoices
+  """Average agreed weekly hours and survey margins by industry and sex under earlier definitions, 2009–2020."""
+  annualAgreedIndustryHours: AnnualAgreedIndustryHoursChoices
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  monthlyLegacyAgreedHours: MonthlyLegacyAgreedHoursChoices
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  quarterlyLegacyAgreedHours: QuarterlyLegacyAgreedHoursChoices
+  """Average agreed hours per week and survey margins by sex and age under earlier definitions, 2005–2020."""
+  annualLegacyAgreedHours: AnnualLegacyAgreedHoursChoices
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  monthlyLegacyActualHours: MonthlyLegacyActualHoursChoices
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  quarterlyLegacyActualHours: QuarterlyLegacyActualHoursChoices
+  """Average weekly hours worked and survey margins under earlier definitions by employment type, sex and age, 2005–2020."""
+  annualLegacyActualHours: AnnualLegacyActualHoursChoices
+  """Employees aged 16–64 by occupation, birthplace and sex. Occupation classifications change in 2014. The register basis changes in 2019."""
+  employeesByOccupationAndBirth: EmployeesByOccupationAndBirthChoices
+  """Mean, median and four percentiles for selected occupations by sector and sex, 2014–2022."""
+  monthlyPayPercentiles: MonthlyPayPercentilesChoices
+  """Selected occupational groups across all sectors. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023. The upper age band changes in 2023."""
+  groupPayByAge: GroupPayByAgeChoices
+  """Selected occupational groups across all sectors. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023."""
+  groupPayByEducation: GroupPayByEducationChoices
+  """Selected occupations by sector, including the total across all occupations. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023. The upper age band changes in 2023."""
+  occupationPayByAge: OccupationPayByAgeChoices
+  """Selected occupations by sector, including the total across all occupations. Base pay, monthly pay, female-to-male pay ratios and employees. Confidence margins begin in 2023."""
+  occupationPayByEducation: OccupationPayByEducationChoices
   """Annual estimates and margins at ages 16–64 by education level, 2005–2007."""
   earlyStatusByEducation: EarlyStatusByEducationChoices
   """Annual estimates and margins at ages 16–64 by field of education, 2005–2007."""
@@ -23518,6 +23822,16 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Share of people reporting each housing problem across all settlement groups in the 2017 classification. Problems may overlap."""
+  housingDefects(year: Int!): HousingDefectFacts
+  """People reporting that their dwelling is too dark."""
+  darkHousingShare: StatisticalSeries!
+  """People reporting leaks or damage to their dwelling."""
+  housingDamageShare: StatisticalSeries!
+  """People with housing costs above 40 percent of disposable income."""
+  highCostHousingShare: StatisticalSeries!
+  """People facing high housing costs, housing defects or insufficient daylight. Match the settlement classification and survey year. Count and share margins are separate."""
+  housingConditionsBySettlement: Measure!
   """Counts and mean living area in new ordinary apartment buildings."""
   apartmentSizes(year: Int!): ApartmentSizeFacts
   """January rent for two rooms and a kitchen across construction years."""
@@ -24353,6 +24667,12 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """People reporting that their dwelling is too dark."""
+  darkHousingShare: Reading!
+  """People reporting leaks or damage to their dwelling."""
+  housingDamageShare: Reading!
+  """People with housing costs above 40 percent of disposable income."""
+  highCostHousingShare: Reading!
   """Mean living area per new apartment."""
   newApartmentLivingArea: Reading!
   """Dwellings in new ordinary apartment buildings."""
@@ -24608,6 +24928,8 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """People facing high housing costs, housing defects or insufficient daylight. Match the settlement classification and survey year. Count and share margins are separate."""
+  housingConditionsBySettlement: HousingConditionsBySettlementChoices
   """Dwelling counts, rooms and area in newly built ordinary apartment buildings."""
   newApartmentLayout: NewApartmentLayoutChoices
   """Mean number of apartments per project by developer type."""
@@ -27249,6 +27571,26 @@ input SwedishDebtEnforcementSelection {
 }
 
 type SwedishElections {
+  """Paid municipal officeholders of all ages by extent of commitment. Year marks term end."""
+  paidOffices(year: Int!): PaidOfficeFacts
+  """Turnout by ballot among those registered in Sweden at year end. Each ballot has its own eligible population."""
+  turnoutByBallot(year: Int!): BallotTurnoutFacts
+  """Paid municipal officeholders of all ages."""
+  paidOfficeholders: StatisticalSeries!
+  """Part-time paid municipal officeholders."""
+  partTimePaidOffices: StatisticalSeries!
+  """Full-time paid municipal officeholders."""
+  fullTimePaidOffices: StatisticalSeries!
+  """Municipal turnout among year-end residents."""
+  residentMunicipalTurnout: StatisticalSeries!
+  """Regional turnout among year-end residents."""
+  residentRegionTurnout: StatisticalSeries!
+  """Parliamentary turnout among year-end residents."""
+  residentParliamentTurnout: StatisticalSeries!
+  """Counts, shares and monthly remuneration for full-time and part-time officeholders by sex and background. Year marks term end."""
+  paidLocalOffices: Measure!
+  """Turnout by election, sex and background for residents registered at year end in 2018 and 2022. Official election results use a different population."""
+  turnoutByBackground: Measure!
   """Municipal officeholders nationwide across all parties and ages. Year marks term end."""
   councilPartyProfile(year: Int!): CouncilPartyProfileFacts
   """Municipal officeholders across parties."""
@@ -27650,6 +27992,18 @@ type SwedishElections {
 }
 
 type SwedishElectionsYear {
+  """Paid municipal officeholders of all ages."""
+  paidOfficeholders: Reading!
+  """Part-time paid municipal officeholders."""
+  partTimePaidOffices: Reading!
+  """Full-time paid municipal officeholders."""
+  fullTimePaidOffices: Reading!
+  """Municipal turnout among year-end residents."""
+  residentMunicipalTurnout: Reading!
+  """Regional turnout among year-end residents."""
+  residentRegionTurnout: Reading!
+  """Parliamentary turnout among year-end residents."""
+  residentParliamentTurnout: Reading!
   """Municipal officeholders across parties."""
   municipalOfficeholdersTotal: Reading!
   """Men holding municipal office across parties."""
@@ -27769,6 +28123,10 @@ type SwedishElectionsYear {
 }
 
 input SwedishElectionsSelection {
+  """Counts, shares and monthly remuneration for full-time and part-time officeholders by sex and background. Year marks term end."""
+  paidLocalOffices: PaidLocalOfficesChoices
+  """Turnout by election, sex and background for residents registered at year end in 2018 and 2022. Official election results use a different population."""
+  turnoutByBackground: TurnoutByBackgroundChoices
   """National assignment counts and shares by committee responsibility and background, indexed by term end."""
   localCommitteeAssignments: LocalCommitteeAssignmentsChoices
   """National political assignments by body and background. A person can hold multiple assignments. Year marks term end."""
@@ -34498,6 +34856,28 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Median personal income before tax for full-year residents at three ages. Each year covers different birth cohorts."""
+  incomeAtAge(year: Int!): IncomeAtAgeFacts
+  """Median personal income before tax for people aged 20–64 by residence period. The populations overlap."""
+  residencePeriodIncome(year: Int!): ResidencePeriodIncomeFacts
+  """Median income at age 65."""
+  medianPersonalIncomeAt65: StatisticalSeries!
+  """Median income at age 45."""
+  medianPersonalIncomeAt45: StatisticalSeries!
+  """Median income at age 25."""
+  medianPersonalIncomeAt25: StatisticalSeries!
+  """Median income of full-year residents aged 20–64."""
+  medianFullYearResidentIncome: StatisticalSeries!
+  """Median income of year-end residents aged 20–64."""
+  medianYearEndResidentIncome: StatisticalSeries!
+  """Income for full-year residents by sex, birthplace, residence duration and selected age groups from 20 years."""
+  personalIncomeByBirth: Measure!
+  """Income for full-year residents aged 16–75 across all income bands, by education, sex and age."""
+  personalIncomeByEducation: Measure!
+  """Income for full-year residents from age 16 by sex and age, with a final group for ages 100 and above."""
+  personalIncomeByAge: Measure!
+  """Mean, median, total and person count in selected age groups by sex, residence period and income band in thousands of SEK."""
+  personalIncomeByBand: Measure!
   """Experimental September disposable income excluding capital income at current prices for ages 20 and over."""
   disposableIncomeLevels(year: Int!): DisposableLevelFacts
   """Upper quartile of September disposable income."""
@@ -35035,6 +35415,16 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Median income at age 65."""
+  medianPersonalIncomeAt65: Reading!
+  """Median income at age 45."""
+  medianPersonalIncomeAt45: Reading!
+  """Median income at age 25."""
+  medianPersonalIncomeAt25: Reading!
+  """Median income of full-year residents aged 20–64."""
+  medianFullYearResidentIncome: Reading!
+  """Median income of year-end residents aged 20–64."""
+  medianYearEndResidentIncome: Reading!
   """Upper quartile of September disposable income."""
   septemberUpperIncome: Reading!
   """Median September disposable income."""
@@ -35194,6 +35584,14 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Income for full-year residents by sex, birthplace, residence duration and selected age groups from 20 years."""
+  personalIncomeByBirth: PersonalIncomeByBirthChoices
+  """Income for full-year residents aged 16–75 across all income bands, by education, sex and age."""
+  personalIncomeByEducation: PersonalIncomeByEducationChoices
+  """Income for full-year residents from age 16 by sex and age, with a final group for ages 100 and above."""
+  personalIncomeByAge: PersonalIncomeByAgeChoices
+  """Mean, median, total and person count in selected age groups by sex, residence period and income band in thousands of SEK."""
+  personalIncomeByBand: PersonalIncomeByBandChoices
   """Income from employment for all income classes. Select gross pay, pensions, deductions or total income separately."""
   employmentIncomeItems: EmploymentIncomeItemsChoices
   """Net income of full-year residents across all lengths of residence by region of birth."""
@@ -44522,6 +44920,16 @@ input SwedishPublicOpinionSelection {
 }
 
 type SwedishPropertyMarket {
+  """Median annual reference rent per square metre for the value-year band starting in 1929, by assessment round."""
+  referenceRents(year: Int!): ReferenceRentFacts
+  """Median premises reference rent for value year 1929."""
+  premisesReferenceRent: StatisticalSeries!
+  """Median shop reference rent for value year 1929."""
+  shopReferenceRent: StatisticalSeries!
+  """Median residential reference rent for value year 1929."""
+  residentialReferenceRent: StatisticalSeries!
+  """Distribution across valuation areas of annual reference rents per square metre. Year selects the assessment round start. Value year identifies the start of a building age band. Bands can change between rounds."""
+  areaRentSchedules: Measure!
   """Industrial land reference values per square metre across valuation areas."""
   industrialLand(year: Int!): IndustrialLandFacts
   """Median standard residential plot area by house type. Each valuation area contributes once."""
@@ -44755,6 +45163,12 @@ type SwedishPropertyMarket {
 }
 
 type SwedishPropertyMarketYear {
+  """Median premises reference rent for value year 1929."""
+  premisesReferenceRent: Reading!
+  """Median shop reference rent for value year 1929."""
+  shopReferenceRent: Reading!
+  """Median residential reference rent for value year 1929."""
+  residentialReferenceRent: Reading!
   """Highest industrial land reference value per square metre."""
   maximumIndustrialLandLevel: Reading!
   """Median industrial land reference value per square metre."""
@@ -44832,6 +45246,8 @@ type SwedishPropertyMarketYear {
 }
 
 input SwedishPropertyMarketSelection {
+  """Distribution across valuation areas of annual reference rents per square metre. Year selects the assessment round start. Value year identifies the start of a building age band. Bands can change between rounds."""
+  areaRentSchedules: AreaRentSchedulesChoices
   """Industrial land reference values per square metre and vacancy rates across valuation areas. Each area has equal weight."""
   industrialAssessment: IndustrialAssessmentChoices
   """Distribution of residential and commercial building rights values per square metre across valuation areas."""
@@ -92268,4 +92684,426 @@ type ArchivedOutlookFacts {
   edition2020: AnnualFact!
   """Year-end population projected in 2024."""
   edition2024: AnnualFact!
+}
+
+"""Choose exact labels from areaRentSchedules.classifications. Omit a choice to browse."""
+input AreaRentSchedulesChoices {
+  use: String
+  valueYear: String
+  statistic: String
+}
+
+"""Choose exact labels from bloodCultureCounts.classifications. Omit a choice to browse."""
+input BloodCultureCountsChoices {
+  laboratory: String
+  result: String
+}
+
+"""Choose exact labels from turnoutByBackground.classifications. Omit a choice to browse."""
+input TurnoutByBackgroundChoices {
+  group: String
+  sex: String
+  ballot: String
+}
+
+"""Choose exact labels from paidLocalOffices.classifications. Omit a choice to browse."""
+input PaidLocalOfficesChoices {
+  commitment: String
+  sex: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from housingConditionsBySettlement.classifications. Omit a choice to browse."""
+input HousingConditionsBySettlementChoices {
+  classification: String
+  condition: String
+  settlement: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from personalIncomeByBand.classifications. Omit a choice to browse."""
+input PersonalIncomeByBandChoices {
+  residence: String
+  sex: String
+  age: String
+  band: String
+  statistic: String
+}
+
+"""Choose exact labels from personalIncomeByAge.classifications. Omit a choice to browse."""
+input PersonalIncomeByAgeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from personalIncomeByEducation.classifications. Omit a choice to browse."""
+input PersonalIncomeByEducationChoices {
+  education: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from personalIncomeByBirth.classifications. Omit a choice to browse."""
+input PersonalIncomeByBirthChoices {
+  sex: String
+  birthplace: String
+  yearsInSweden: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from occupationPayByEducation.classifications. Omit a choice to browse."""
+input OccupationPayByEducationChoices {
+  period: String
+  sector: String
+  occupation: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from occupationPayByAge.classifications. Omit a choice to browse."""
+input OccupationPayByAgeChoices {
+  period: String
+  sector: String
+  occupation: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from groupPayByEducation.classifications. Omit a choice to browse."""
+input GroupPayByEducationChoices {
+  period: String
+  group: String
+  sex: String
+  education: String
+  statistic: String
+}
+
+"""Choose exact labels from groupPayByAge.classifications. Omit a choice to browse."""
+input GroupPayByAgeChoices {
+  period: String
+  group: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyPayPercentiles.classifications. Omit a choice to browse."""
+input MonthlyPayPercentilesChoices {
+  sector: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from employeesByOccupationAndBirth.classifications. Omit a choice to browse."""
+input EmployeesByOccupationAndBirthChoices {
+  period: String
+  occupation: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from annualLegacyActualHours.classifications. Omit a choice to browse."""
+input AnnualLegacyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyLegacyActualHours.classifications. Omit a choice to browse."""
+input QuarterlyLegacyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyLegacyActualHours.classifications. Omit a choice to browse."""
+input MonthlyLegacyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualLegacyAgreedHours.classifications. Omit a choice to browse."""
+input AnnualLegacyAgreedHoursChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyLegacyAgreedHours.classifications. Omit a choice to browse."""
+input QuarterlyLegacyAgreedHoursChoices {
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyLegacyAgreedHours.classifications. Omit a choice to browse."""
+input MonthlyLegacyAgreedHoursChoices {
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualAgreedIndustryHours.classifications. Omit a choice to browse."""
+input AnnualAgreedIndustryHoursChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyAgreedIndustryHours.classifications. Omit a choice to browse."""
+input QuarterlyAgreedIndustryHoursChoices {
+  industry: String
+  sex: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyAgreedIndustryHours.classifications. Omit a choice to browse."""
+input MonthlyAgreedIndustryHoursChoices {
+  industry: String
+  sex: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualEarlyActualHours.classifications. Omit a choice to browse."""
+input AnnualEarlyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyEarlyActualHours.classifications. Omit a choice to browse."""
+input QuarterlyEarlyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyEarlyActualHours.classifications. Omit a choice to browse."""
+input MonthlyEarlyActualHoursChoices {
+  employment: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualEarlyParentHours.classifications. Omit a choice to browse."""
+input AnnualEarlyParentHoursChoices {
+  family: String
+  sex: String
+  youngestChild: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyEarlyParentHours.classifications. Omit a choice to browse."""
+input QuarterlyEarlyParentHoursChoices {
+  family: String
+  sex: String
+  youngestChild: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyEarlyParentHours.classifications. Omit a choice to browse."""
+input MonthlyEarlyParentHoursChoices {
+  family: String
+  sex: String
+  youngestChild: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyEarlierAbsenceByReason.classifications. Omit a choice to browse."""
+input MonthlyEarlierAbsenceByReasonChoices {
+  reason: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyEarlierAbsenceByReason.classifications. Omit a choice to browse."""
+input QuarterlyEarlierAbsenceByReasonChoices {
+  reason: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyEarlyParticipationByBirth.classifications. Omit a choice to browse."""
+input QuarterlyEarlyParticipationByBirthChoices {
+  status: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyEarlyParticipationByBirth.classifications. Omit a choice to browse."""
+input MonthlyEarlyParticipationByBirthChoices {
+  status: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlyParticipationByEducationAndBirth.classifications. Omit a choice to browse."""
+input EarlyParticipationByEducationAndBirthChoices {
+  status: String
+  birthplace: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+type ReferenceRentFacts {
+  """Median residential reference rent for value year 1929."""
+  residential: AnnualFact!
+  """Median shop reference rent for value year 1929."""
+  shop: AnnualFact!
+  """Median premises reference rent for value year 1929."""
+  premises: AnnualFact!
+}
+
+type BloodCultureFacts {
+  """Positive blood cultures across reporting laboratories."""
+  positive: AnnualFact!
+  """Negative blood cultures across reporting laboratories."""
+  negative: AnnualFact!
+  """Total blood cultures across reporting laboratories."""
+  total: AnnualFact!
+}
+
+type BallotTurnoutFacts {
+  """Parliamentary turnout among year-end residents."""
+  parliament: AnnualFact!
+  """Regional turnout among year-end residents."""
+  region: AnnualFact!
+  """Municipal turnout among year-end residents."""
+  municipality: AnnualFact!
+}
+
+type PaidOfficeFacts {
+  """Full-time paid municipal officeholders."""
+  fullTime: AnnualFact!
+  """Part-time paid municipal officeholders."""
+  partTime: AnnualFact!
+  """Paid municipal officeholders of all ages."""
+  total: AnnualFact!
+}
+
+type HousingDefectFacts {
+  """People with housing costs above 40 percent of disposable income."""
+  highCosts: AnnualFact!
+  """People reporting leaks or damage to their dwelling."""
+  damage: AnnualFact!
+  """People reporting that their dwelling is too dark."""
+  darkness: AnnualFact!
+}
+
+type ResidencePeriodIncomeFacts {
+  """Median income of year-end residents aged 20–64."""
+  yearEnd: AnnualFact!
+  """Median income of full-year residents aged 20–64."""
+  fullYear: AnnualFact!
+}
+
+type IncomeAtAgeFacts {
+  """Median income at age 25."""
+  age25: AnnualFact!
+  """Median income at age 45."""
+  age45: AnnualFact!
+  """Median income at age 65."""
+  age65: AnnualFact!
+}
+
+type MonthlySectorPayFacts {
+  """Monthly pay across public occupations."""
+  publicSector: AnnualFact!
+  """Monthly pay across private occupations."""
+  privateSector: AnnualFact!
+  """Monthly pay across all occupations and sectors."""
+  allSectors: AnnualFact!
+}
+
+type MonthlyPaySpreadFacts {
+  """Tenth percentile of monthly pay."""
+  lowerDecile: AnnualFact!
+  """Median monthly pay across all sectors."""
+  median: AnnualFact!
+  """Ninetieth percentile of monthly pay."""
+  upperDecile: AnnualFact!
+}
+
+type EducationPayFacts {
+  """Monthly pay with three years of upper secondary education."""
+  secondary: AnnualFact!
+  """Monthly pay with at least three years of post-secondary education."""
+  tertiary: AnnualFact!
+  """Monthly pay with postgraduate research education."""
+  research: AnnualFact!
+}
+
+type EmployeesByBirthFacts {
+  """Female medical doctors aged 16–64 born in Sweden."""
+  women: AnnualFact!
+  """Male medical doctors aged 16–64 born in Sweden."""
+  men: AnnualFact!
+}
+
+type ActualWeekFacts {
+  """Actual weekly hours of permanent employees aged 15–74."""
+  permanent: AnnualFact!
+  """Actual weekly hours of temporary employees aged 15–74."""
+  temporary: AnnualFact!
+}
+
+type AgreedWeekFacts {
+  """Agreed weekly hours of employed women aged 15–74."""
+  women: AnnualFact!
+  """Agreed weekly hours of employed men aged 15–74."""
+  men: AnnualFact!
+  """Agreed weekly hours of employed people aged 15–74."""
+  total: AnnualFact!
+}
+
+type ParentalHoursFacts {
+  """Actual weekly hours of women with children at home."""
+  women: AnnualFact!
+  """Actual weekly hours of men with children at home."""
+  men: AnnualFact!
+}
+
+type AbsenceHourFacts {
+  """First-quarter hours lost to illness."""
+  illness: AnnualFact!
+  """First-quarter hours absent for holidays."""
+  holiday: AnnualFact!
+  """First-quarter hours absent for all reasons."""
+  total: AnnualFact!
 }

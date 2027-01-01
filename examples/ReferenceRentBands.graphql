@@ -1,0 +1,20 @@
+# Year selects the assessment round. Value year selects the building age band. Each area carries equal weight.
+query ReferenceRentBands {
+  discover(topic: "propertyMarket", search: "genomsnittshyror värdeår") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      referenceRents(year: 2025) {
+        residential { value unit source { publisher licence } }
+        shop { value unit }
+        premises { value unit }
+      }
+    }
+    areas: findSeries(selection: {
+      propertyMarket: { areaRentSchedules: { use: "Residential", valueYear: "1929", statistic: "Areas" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

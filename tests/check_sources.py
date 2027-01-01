@@ -647,7 +647,10 @@ def valuation_cells(report, year, part):
     rows = csv.reader(
         io.StringIO(report.decode(part["encoding"])), delimiter=part["delimiter"]
     )
-    assert next(rows) == part["header"]
+    header = next(rows)
+    if part.get("quotedHeader"):
+        header = next(csv.reader([header[0]]))
+    assert header == part["header"]
     records = list(rows)
     assert len(records) == part["areas"]
     for name, index in part["columns"].items():

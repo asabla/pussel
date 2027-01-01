@@ -537,7 +537,11 @@ def valuation_areas(raw, year, part):
         strict=True,
     )
     header = part["header"]
-    if next(reader) != header:
+    columns = next(reader)
+    # The first two shop schedules quote the entire header as one CSV field.
+    if part.get("quotedHeader") and len(columns) == 1:
+        columns = next(csv.reader(columns, strict=True))
+    if columns != header:
         raise ValueError("Unexpected valuation columns")
     seen = set()
     values = {name: [] for name in part["columns"]}
@@ -549,7 +553,10 @@ def valuation_areas(raw, year, part):
         ):
             raise ValueError("Truncated valuation row")
         area = row[0].replace(" ", "")
-        if not area.isdecimal() or area in seen or row[part["start"]] != year:
+        # Rent schedules identify the assessment round in the publication
+        # title. Their column years describe the building's assessed age.
+        start = part["validFrom"] if "validFrom" in part else row[part["start"]]
+        if not area.isdecimal() or area in seen or start != year:
             raise ValueError("Invalid area or valuation year")
         seen.add(area)
         for name, column in part["columns"].items():

@@ -1,0 +1,20 @@
+# Average pay across occupations depends on the sector’s mix of jobs. Select a single occupation for a closer comparison.
+query MonthlySectorPay {
+  discover(topic: "work", search: "grundlön ålder yrke") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      payBySector(year: 2025) {
+        publicSector { value unit source { publisher licence } }
+        privateSector { value unit }
+        allSectors { value unit }
+      }
+    }
+    developers: findSeries(selection: {
+      work: { occupationPayByAge: { period: "2023–2025", sector: "Private", occupation: "Software and systems developers", sex: "All", age: "All", statistic: "Monthly pay" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -20,6 +20,21 @@ def run(query):
 
 
 cases = {
+    "propertyMarket.referenceRents": "residential shop premises",
+    "health.bloodCultureResults": "positive negative total",
+    "elections.turnoutByBallot": "parliament region municipality",
+    "elections.paidOffices": "fullTime partTime total",
+    "housing.housingDefects": "highCosts damage darkness",
+    "householdEconomy.residencePeriodIncome": "yearEnd fullYear",
+    "householdEconomy.incomeAtAge": "age25 age45 age65",
+    "work.payBySector": "publicSector privateSector allSectors",
+    "work.monthlyPaySpread": "lowerDecile median upperDecile",
+    "work.payByEducation": "secondary tertiary research",
+    "work.employeesByBirth": "women men",
+    "work.actualWeek": "permanent temporary",
+    "work.agreedWeek": "women men total",
+    "work.parentalHours": "women men",
+    "work.absenceHours": "illness holiday total",
     "propertyMarket.farmLandBenchmarks": "median areas",
     "propertyMarket.standardPlots": "detached linked terraced",
     "propertyMarket.industrialLand": "minimum median maximum",

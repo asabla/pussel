@@ -1,0 +1,20 @@
+# Keep settlement classification fixed. The same person can report more than one problem.
+query HousingConditions {
+  discover(topic: "housing", search: "boendestandard läckande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      housingDefects(year: 2020) {
+        highCosts { value unit source { publisher licence } }
+        damage { value unit }
+        darkness { value unit }
+      }
+    }
+    damageMargin: findSeries(selection: {
+      housing: { housingConditionsBySettlement: { classification: "2017", condition: "Leaks or damage", settlement: "All", sex: "All", statistic: "Share margin" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}
