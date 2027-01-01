@@ -1,0 +1,20 @@
+# January purchases less sales give net trading in millions of SEK. February is a separate month.
+query ForeignShareTrading {
+  discover(topic: "finance", search: "utlandets nettohandel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    finance {
+      shareFlows(year: 2020) {
+        purchases { value unit source { publisher licence } }
+        sales { value unit }
+        net { value unit }
+      }
+    }
+    february: findSeries(selection: {
+      finance: { foreignShareTrading: { direction: "Net", share: "Volvo B (SE0000115446)", month: "February" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

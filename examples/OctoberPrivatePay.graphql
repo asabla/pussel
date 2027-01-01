@@ -1,0 +1,19 @@
+# Monthly salary and hourly pay use different time units.
+query OctoberPrivatePay {
+  discover(topic: "work", search: "privat sektor timlön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      octoberPay(year: 2026) {
+        monthly { value unit source { publisher licence } }
+        hourly { value unit }
+      }
+    }
+    monthlyChange: findSeries(selection: {
+      work: { privatePayIndicators: { worker: "Non-manual", statistic: "Monthly change" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

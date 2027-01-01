@@ -1,0 +1,19 @@
+# Compare median SEK prices for the same examination. The volume counts procedures across providers.
+query DentalExamPrices {
+  discover(topic: "dentalCare", search: "medianpris tandläkare") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    dentalCare {
+      dentalPrices(year: 2025) {
+        regional { value unit source { publisher licence } }
+        privateProvider { value unit }
+      }
+    }
+    volume: findSeries(selection: {
+      dentalCare: { dentalProcedurePrices: { treatment: "101-Basundersökning, utförd av tandläkare", provider: "All", statistic: "Procedures" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

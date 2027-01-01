@@ -1,0 +1,13 @@
+query FertilityByAge {
+  discover(topic: "demography", search: "fruktsamhetstal moderns") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      fertilityByAge(year: 2025) {
+        age25To29 { value unit source { publisher licence } }
+        age30To34 { value unit }
+      }
+    }
+  }
+}

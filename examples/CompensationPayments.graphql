@@ -1,0 +1,19 @@
+# The comparison counts recipients. The separate amount is in thousands of SEK.
+query CompensationPayments {
+  discover(topic: "incomeSupport", search: "beloppstyp garantiersättning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      compensationPayments(year: 2025) {
+        activity { value unit source { publisher licence } }
+        sickness { value unit }
+      }
+    }
+    amount: findSeries(selection: {
+      incomeSupport: { compensationByPaymentType: { month: "December", benefit: "Sickness", payment: "All", sex: "All", statistic: "Amount" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

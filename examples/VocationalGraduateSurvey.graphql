@@ -1,0 +1,19 @@
+# The survey year follows graduation. The margin is in percentage points.
+query VocationalGraduateSurvey {
+  discover(topic: "adultEducation", search: "yrkeshögskola nöjda") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      vocationalFollowUp(year: 2026) {
+        working { value unit source { publisher licence } }
+        satisfied { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      adultEducation: { vocationalSurveyByGeography: { geographyBasis: "Counties", sex: "All", statistic: "Working margin" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

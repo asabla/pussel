@@ -1,0 +1,19 @@
+# Remaining years of life at age 30. Differences between education groups are descriptive.
+query LifeAfterThirty {
+  discover(topic: "healthEquity", search: "livslängd utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    healthEquity {
+      longevityByEducation(year: 2025) {
+        preSecondary { value unit source { publisher licence } }
+        postSecondary { value unit }
+      }
+    }
+    upperSecondary: findSeries(selection: {
+      healthEquity: { lifeTableByEducation: { education: "Upper secondary", birthplace: "All", sex: "All", age: "30", statistic: "Life expectancy" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

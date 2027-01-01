@@ -1,0 +1,13 @@
+query CareApplications {
+  discover(topic: "familySupport", search: "vab ansökningar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    familySupport {
+      careApplications(year: 2025) {
+        weekOne { value unit source { publisher licence } }
+        weekTwo { value unit }
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ Other 2026 data include regional political assignments, business register counts
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,380 | 2,954,873 | 21,525,445 |
+| SCB PxWeb v2 | 3,449 | 3,066,197 | 22,526,216 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -17,12 +17,12 @@ Other 2026 data include regional political assignments, business register counts
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts and allowances | 17 | 1,001 | 4,510 |
+| Skatteverket, taxation, forecasts and allowances | 19 | 1,163 | 5,662 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 82 | 95,563 | 1,631,207 |
+| Försäkringskassan, social insurance | 87 | 98,844 | 1,683,385 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
@@ -106,9 +106,27 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,912** | **3,868,598** | **28,885,347** |
+| **Total** | **10,988** | **3,983,365** | **29,939,448** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,912 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,641 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,988 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,730 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Tax, trading and health
+
+Revision 4 on 1 January 2027 links 89 additional portal datasets across 16 subjects. The 76 inputs add 114,767 series and 1,054,101 numeric observations through 72 measures and 52 direct series fields. Each row gives the earliest and latest new observation in a feed. Individual measures can have shorter periods or gaps.
+
+| Feed | Inputs | Portal records | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 69 | 69 | 111,324 | 1,000,771 | 1950–2026 | CC0 1.0 |
+| Försäkringskassan | 5 | 5 | 3,281 | 52,178 | 2003–2025 | CC BY 4.0 |
+| Skatteverket | 2 | 15 | 162 | 1,152 | 2016–2024 | CC0 1.0 |
+
+- The SCB feed includes 63 tables from SCB, three from Medlingsinstitutet, two from Jordbruksverket and one from Sveriges Riksbank. Foreign purchases and sales cover January 2017 through December 2020. A missing observation can reflect a gap in trading data.
+- The agricultural figures include milk production in 1950–1955 and land newly cultivated during 1945–1951, reported in 1951. The milk series uses only single-year rows. Some earlier rows cover several years.
+- Five-year life tables and fertility rates use the end of the observation period. Survivors in the education tables start from 100,000 people aged 30. The general life tables start from 100,000 births.
+- The October 2026 private pay indicators distinguish hourly wages from monthly salaries. Earlier labour survey definitions run through 2020. Older overtime figures count hundreds of people, while most other labour survey counts use thousands.
+- The vocational survey year follows graduation. University graduate income uses the cohort ending year. The monthly disposable income estimates exclude capital income and are experimental.
+- Credit Försäkringskassan when reusing the dental, compensation, sickness and parental benefit data. Its monthly stocks and weekly application counts cover different populations. The same person can appear in more than one period.
+- Skatteverket supplies nine final reports on approved returns and six on individual tax charges. Each file retains its own portal link and checksum. Values follow income year. Some earlier totals were published in rounded scientific notation. Credits already affect final tax.
 
 ## Income mobility and participation
 

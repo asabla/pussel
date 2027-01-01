@@ -485,7 +485,51 @@ def contribution_relief(cache, key, files):
                     )
 
 
+def national_tax_lines(raw, year, part, lines):
+    """Keep annual national totals separate from local rows and non-filer subsets."""
+    seen = set()
+    sexes = {"Alla": "All", "Kvinnor": "Women", "Män": "Men"}
+    for values in table(raw, part):
+        row = dict(zip(part["header"], values, strict=True))
+        if row["Län"] != "Hela riket":
+            continue
+        if row["Kommun"] or row.get("Församling") or row.get("År", year) != year:
+            raise ValueError("Unexpected national tax geography or year")
+        if row.get("Körningstillfälle", "Slutligt") != "Slutligt":
+            raise ValueError("Expected final tax outcomes")
+        if "Typ av skattebetalare (fysiker)" in row:
+            if row["Typ av skattebetalare (fysiker)"] != "Fysiska personer (samtliga)":
+                continue
+        item = lines.get(row[part["category"]])
+        if item is None:
+            continue
+        sex = sexes[row["Genus"]]
+        if (item, sex) in seen:
+            raise ValueError("Duplicate national tax line")
+        seen.add((item, sex))
+        count = int(row["Antal"])
+        if count < 0:
+            raise ValueError("Negative national tax count")
+        yield cell(dict(Item=item, Sex=sex, Statistic="Count"), year, "number", count)
+        yield cell(
+            dict(Item=item, Sex=sex, Statistic="Amount"),
+            year,
+            "SEK",
+            number(row["Belopp, kr"]),
+        )
+    if seen != {(item, sex) for item in lines.values() for sex in sexes.values()}:
+        raise ValueError("Missing national tax line")
+
+
+def national_tax_reports(cache, key, spec):
+    for year, part in spec["files"].items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        yield from national_tax_lines(raw, year, part, spec["taxLines"])
+
+
 def tax_reports(cache, key, spec):
+    if spec.get("taxLines"):
+        return national_tax_reports(cache, key, spec)
     if spec.get("contributionRelief"):
         return contribution_relief(cache, key, spec["files"])
     if spec.get("accountBalances"):

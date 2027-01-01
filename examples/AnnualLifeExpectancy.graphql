@@ -1,0 +1,19 @@
+# Compare one year with the five years ending in 2025. The periods overlap.
+query AnnualLifeExpectancy {
+  discover(topic: "lifeExpectancy", search: "livslängdstabell dödsrisker") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    lifeExpectancy {
+      lifeAtBirth(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    fiveYears: findSeries(selection: {
+      lifeExpectancy: { rollingLifeTable: { sex: "Women", age: "0", statistic: "Life expectancy" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

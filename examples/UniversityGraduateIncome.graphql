@@ -1,0 +1,15 @@
+# The cohort finished in 2018/2019. Income refers to working graduates one year later.
+query UniversityGraduateIncome {
+  discover(topic: "higherEducation", search: "högskola spridningsmått") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      graduateIncomeSpread(year: 2019) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+  }
+}

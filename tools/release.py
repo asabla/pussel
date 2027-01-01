@@ -247,7 +247,16 @@ def download_sources(cache, plans, fetch):
                     "PRO": 24,
                     "Svk": 140,
                     "Formas": 112,
-                    "FK": 32,
+                    "FK": 64
+                    if key
+                    in (
+                        "FK-compensation-type",
+                        "FK-stress-caseload",
+                        "FK-dental-subscriptions",
+                        "FK-child-care-applications",
+                        "FK-dental-procedures",
+                    )
+                    else 32,
                     "Tillvaxtverket": 80,
                     "Skatteverket": 32,
                 }.get(provider, 12),

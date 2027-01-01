@@ -194,6 +194,11 @@ def period_end(period, code, label):
 
     require(re.fullmatch(r"[0-9]{4}-[0-9]{4}", code), "Invalid reporting period")
     start, end = map(int, code.split("-"))
+    if period == "singleYearInterval":
+        # A repeated year denotes a single reporting year, not an interval average.
+        require(code == label and start == end, "Expected a single reporting year")
+        return end
+
     if period == "livingConditions":
         require(end - start in (0, 1), "Unexpected survey wave")
         return end
@@ -857,6 +862,10 @@ def reviewed_calendar_window(key, period, codes):
         return codes == ["2026K1", "2026K2", "2026K3"]
     if period != "monthly":
         return False
+
+    if key in ("TAB4709", "TAB4710"):
+        # The short-term pay tables replace the previous month at each release.
+        return codes == ["2026M10"]
 
     # The price releases include November. Adjusted trade ends in October.
     if key in ("TAB6479", "TAB6599", "TAB1030", "TAB2652"):

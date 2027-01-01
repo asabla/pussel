@@ -604,12 +604,54 @@ def relief_cells(report, year, part):
                     )
 
 
+def national_tax_cells(report, year, part, lines):
+    rows = csv.DictReader(io.StringIO(report.decode(part["encoding"])), delimiter=";")
+    assert rows.fieldnames == part["header"]
+    for row in rows:
+        if row["Län"] != "Hela riket" or row[part["category"]] not in lines:
+            continue
+        if (
+            row.get("Typ av skattebetalare (fysiker)", "Fysiska personer (samtliga)")
+            != "Fysiska personer (samtliga)"
+        ):
+            continue
+        assert not row["Kommun"] and not row.get("Församling")
+        assert row.get("År", year) == year
+        assert row.get("Körningstillfälle", "Slutligt") == "Slutligt"
+        sex = {"Alla": "All", "Män": "Men", "Kvinnor": "Women"}[row["Genus"]]
+        item = lines[row[part["category"]]]
+        yield (item, sex, "Count"), int(year), int(row["Antal"])
+        yield (item, sex, "Amount"), int(year), numeric(row["Belopp, kr"])
+
+
+def tax_base_cells(report, year, layout):
+    text = report.decode(layout["files"][year]["encoding"])
+    for row in csv.DictReader(io.StringIO(text), delimiter=";"):
+        if row["Län"] in layout["areas"]:
+            area = layout["areas"][row["Län"]]
+            for label, field in [
+                ("Third forecast", "Prognos 3"),
+                ("Final assessment", "Slutligt utfall"),
+            ]:
+                amount = row["Beskattningsbar inkomst " + field]
+                yield (
+                    (area, label),
+                    int(row["År"]),
+                    float(
+                        amount.removesuffix(" kr").replace(" ", "").replace(",", ".")
+                    ),
+                )
+
+
 def tax_reports_cells(layout, raw, source, cache, key):
     assert source["parts"] == json.loads(raw)
     for part in source["parts"]:
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if lines := layout.get("taxLines"):
+            yield from national_tax_cells(report, year, layout["files"][year], lines)
+            continue
         if layout.get("contributionRelief"):
             yield from relief_cells(report, year, layout["files"][year])
             continue
@@ -620,24 +662,7 @@ def tax_reports_cells(layout, raw, source, cache, key):
             yield from schedule_cells(report, year, layout["files"][year]["encoding"])
             continue
         if layout.get("taxBase"):
-            text = report.decode(layout["files"][year]["encoding"])
-            for row in csv.DictReader(io.StringIO(text), delimiter=";"):
-                if row["Län"] in layout["areas"]:
-                    area = layout["areas"][row["Län"]]
-                    for label, field in [
-                        ("Third forecast", "Prognos 3"),
-                        ("Final assessment", "Slutligt utfall"),
-                    ]:
-                        amount = row["Beskattningsbar inkomst " + field]
-                        yield (
-                            (area, label),
-                            int(row["År"]),
-                            float(
-                                amount.removesuffix(" kr")
-                                .replace(" ", "")
-                                .replace(",", ".")
-                            ),
-                        )
+            yield from tax_base_cells(report, year, layout)
             continue
         for row in csv.reader(
             io.StringIO(report.decode(layout["files"][year]["encoding"])), delimiter=";"
@@ -2242,7 +2267,12 @@ def calendar_year(axis, labels, code, provider, period=None):
     if provider in ("FOHM", "SCB") and "-" in labels[code]:
         start, end = labels[code].split("-")
         spans = (1, 3, 4) if provider == "FOHM" else (0, 1, 2)
-        expected = {"fourYear": (3,), "fiveYear": (4,), "sevenYear": (6,)}
+        expected = {
+            "fourYear": (3,),
+            "fiveYear": (4,),
+            "sevenYear": (6,),
+            "singleYearInterval": (0,),
+        }
         assert int(end) - int(start) in expected.get(period, spans)
         return int(end)
     if provider in ("Courts", "SLU"):

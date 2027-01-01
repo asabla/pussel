@@ -1,0 +1,18 @@
+# In 1951 the milk figure covers one year. Newly cultivated hectares cover 1945–1951.
+query HistoricalAgriculture {
+  discover(topic: "agriculture", search: "mjölkproduktion") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    milk: findSeries(selection: {
+      agriculture: { historicalMilkOutput: { product: "Milk" } }
+    }) {
+      edges { node { fact(year: 1951) { value unit source { publisher licence } } } }
+    }
+    land: findSeries(selection: {
+      agriculture: { newArableArea: { land: "Arable" } }
+    }) {
+      edges { node { fact(year: 1951) { value unit source { publisher licence } } } }
+    }
+  }
+}

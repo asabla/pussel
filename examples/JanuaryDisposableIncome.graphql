@@ -1,0 +1,19 @@
+# Experimental statistics in thousands of SEK. The detailed selection changes the population.
+query JanuaryDisposableIncome {
+  discover(topic: "householdEconomy", search: "disponibel kapitalinkomst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      monthlyDisposableIncome(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    withIncome: findSeries(selection: {
+      householdEconomy: { incomeExcludingCapital: { sex: "Women", age: "20+", birthplace: "All", statistic: "Median with income", month: "January" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

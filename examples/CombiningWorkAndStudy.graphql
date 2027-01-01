@@ -1,0 +1,13 @@
+query CombiningWorkAndStudy {
+  discover(topic: "work", search: "studietimmar arbetstimmar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      workAndStudyTime(year: 2020) {
+        work { value unit source { publisher licence } }
+        study { value unit }
+      }
+    }
+  }
+}

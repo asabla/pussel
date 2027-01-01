@@ -1,0 +1,19 @@
+# The long-term group is included in total unemployment. Values are in thousands.
+query LongJobSearch {
+  discover(topic: "work", search: "arbetslösa 27") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      jobSearchDuration(year: 2025) {
+        all { value unit source { publisher licence } }
+        longTerm { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { annualLongJobSearch: { duration: "27+ weeks", birthplace: "All", sex: "All", age: "15–74", statistic: "Margin" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

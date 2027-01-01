@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How much did a basic dental examination cost? | [Compare dental exam prices](#compare-dental-exam-prices) |
+| Did foreign investors buy more than they sold? | [Calculate net foreign purchases](#calculate-net-foreign-purchases) |
 | Did people in the lowest decile stay there the entire time? | [Measure income persistence](#measure-income-persistence) |
 | What did school leavers do one and three years later? | [Follow one school cohort](#follow-one-school-cohort) |
 | How much did vehicle exports exceed imports? | [Calculate the vehicle trade balance](#calculate-the-vehicle-trade-balance) |
@@ -174,6 +176,18 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare dental exam prices
+
+Run [DentalExamPrices](../../examples/DentalExamPrices.graphql) with `dentalCare` installed. The query compares a basic examination by a dentist in 2025. Regional providers reported a median price of 1,080 SEK and private providers reported 1,190 SEK. The difference between the two medians is **110 SEK**.
+
+To compare another treatment, open `sweden.dentalCare.dentalProcedurePrices.classifications` and choose a treatment. Copy the example’s detailed selection twice. Keep the treatment and year fixed, set `statistic: "Median price"` and use providers `"Regional"` and `"Private"`. The volume in the original example counts procedures across all providers. You cannot recover a combined median from the two provider medians and the procedure count.
+
+## Calculate net foreign purchases
+
+Run [ForeignShareTrading](../../examples/ForeignShareTrading.graphql) with `finance` installed. The January 2020 figures for Volvo B are in millions of SEK. Subtract sales of 2,599 from purchases of 3,920. The result is **1,321 million SEK**, which matches the published net flow. The detailed selection gives 574 million SEK for February.
+
+To follow another share, browse `sweden.finance.foreignShareTrading.classifications`. Share labels include an international securities identification number (ISIN) to distinguish securities with the same name. Select one share and month, then choose `"Purchases"`, `"Sales"` or `"Net"`. A positive net value means foreign investors bought more than they sold during the month. To study ownership at a point in time, follow the related `equityOwnership` concept.
 
 ## Measure income persistence
 

@@ -1,0 +1,13 @@
+query BusinessAndEmployment {
+  discover(topic: "work", search: "företagare kombinatör") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      businessOwners(year: 2021) {
+        businessOnly { value unit source { publisher licence } }
+        combined { value unit }
+      }
+    }
+  }
+}

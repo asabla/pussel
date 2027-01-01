@@ -1,0 +1,14 @@
+# Counts for 2023 and 2024 depend on the size of each group.
+query IncomeRankByOrigin {
+  discover(topic: "householdEconomy", search: "decil födelseregion") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      rankByBirthplace(year: 2024) {
+        domesticBorn { value unit source { publisher licence } }
+        foreignBorn { value unit }
+      }
+    }
+  }
+}

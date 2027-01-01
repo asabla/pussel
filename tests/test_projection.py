@@ -21,6 +21,51 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_tax_lines_use_only_final_national_individual_counts(self):
+        header = "År;Län;Kommun;Typ av skattebetalare (fysiker);Genus;Debiteringsuppgifter;Antal;Belopp, kr"
+        part = dict(
+            encoding="utf-8", header=header.split(";"), category="Debiteringsuppgifter"
+        )
+        lines = {"Slutlig skatt": "Final tax"}
+        national = "2024;Hela riket;;Fysiska personer (samtliga);"
+        report = [
+            national + "Alla;Slutlig skatt;3;1,23E+06",
+            national + "Kvinnor;Slutlig skatt;2;1230000",
+            national + "Män;Slutlig skatt;1;0",
+        ]
+
+        def read(rows):
+            raw = "\n".join([header, *rows]).encode()
+            return list(annual_public.national_tax_lines(raw, "2024", part, lines))
+
+        local = report[0].replace("Hela riket;", "Stockholm;Solna")
+        subset = report[0].replace("(samtliga)", "som ej deklarerat")
+        results = read([local, subset, *report])
+        self.assertEqual([cell[3] for cell in results], [3, 1230000, 2, 1230000, 1, 0])
+        self.assertEqual([cell[1] for cell in results], ["number", "SEK"] * 3)
+        for invalid in [
+            report[:-1],
+            [*report, report[0]],
+            [report[0].replace("2024", "2023"), *report[1:]],
+            [report[0].replace(";3;", ";-1;"), *report[1:]],
+        ]:
+            with self.subTest(rows=invalid):
+                with self.assertRaises(ValueError):
+                    read(invalid)
+
+    def test_forecast_runs_cannot_replace_approved_returns(self):
+        header = (
+            "Län;Kommun;Genus;Körningstillfälle;Godkända deklarationer;Antal;Belopp, kr"
+        )
+        part = dict(
+            encoding="utf-8",
+            header=header.split(";"),
+            category="Godkända deklarationer",
+        )
+        raw = (header + "\nHela riket;;Alla;Prognos 1;Lön;7;1200").encode()
+        with self.assertRaisesRegex(ValueError, "final tax outcomes"):
+            list(annual_public.national_tax_lines(raw, "2017", part, {"Lön": "Pay"}))
+
     def contribution_report(self, rows, **options):
         header = "Typ av skattebetalare;Genus;Avgift;Belopp före nedsättning;Belopp efter nedsättning;Nedsatt belopp;Antal"
         part = dict(

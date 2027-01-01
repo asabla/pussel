@@ -1002,6 +1002,30 @@ public sealed partial class Discovery
         BindWeeklyTestActivity();
         BindAutumnVaccination();
         BindDecemberMaintenance();
+        BindShareFlows();
+        BindOctoberPay();
+        BindRegionalPay();
+        BindHolidayAreas();
+        BindMonthlyDisposableIncome();
+        BindRankByBirthplace();
+        BindGraduateIncomeSpread();
+        BindSupervisedStudentAges();
+        BindVocationalFollowUp();
+        BindLifeAtBirth();
+        BindLongevityByEducation();
+        BindFertilityByAge();
+        BindBusinessOwners();
+        BindJobSearchDuration();
+        BindAgreedWorkWeek();
+        BindWorkAndStudyTime();
+        BindTrainingByFirmSize();
+        BindCompensationPayments();
+        BindStressCases();
+        BindDentalSubscriptions();
+        BindDentalPrices();
+        BindCareApplications();
+        BindDeclaredPay();
+        BindIncomeTaxCharges();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -7086,6 +7110,154 @@ public sealed partial class Discovery
     {
         Map("DecemberMaintenanceFacts.regular", "familySupport.regularMaintenanceChildren", "persons");
         Map("DecemberMaintenanceFacts.extended", "familySupport.extendedMaintenanceChildren", "persons");
+    }
+
+    private void BindShareFlows()
+    {
+        Map("ForeignShareFlowFacts.purchases", "finance.januaryVolvoPurchases", "million SEK");
+        Map("ForeignShareFlowFacts.sales", "finance.januaryVolvoSales", "million SEK");
+        Map("ForeignShareFlowFacts.net", "finance.januaryVolvoNetTrading", "million SEK");
+    }
+
+    private void BindOctoberPay()
+    {
+        Map("OctoberPayFacts.monthly", "work.nonManualOctoberSalary", "SEK/month");
+        Map("OctoberPayFacts.hourly", "work.manualOctoberHourlyPay", "SEK/hour");
+    }
+
+    private void BindRegionalPay()
+    {
+        Map("RegionalFullTimePayFacts.women", "work.regionalFullTimeWomen", "SEK/month");
+        Map("RegionalFullTimePayFacts.men", "work.regionalFullTimeMen", "SEK/month");
+    }
+
+    private void BindHolidayAreas()
+    {
+        Map("HolidayAreaBuildingFacts.holidayHomes", "landUse.vallentunaHolidayHomes", "buildings");
+        Map("HolidayAreaBuildingFacts.buildings", "landUse.vallentunaAreaBuildings", "buildings");
+    }
+
+    private void BindMonthlyDisposableIncome()
+    {
+        Map("MonthlyPersonalIncomeFacts.women", "householdEconomy.januaryIncomeWomen", "thousand SEK");
+        Map("MonthlyPersonalIncomeFacts.men", "householdEconomy.januaryIncomeMen", "thousand SEK");
+    }
+
+    private void BindRankByBirthplace()
+    {
+        Map("IncomeRankByBirthplaceFacts.domesticBorn", "householdEconomy.lowestRankDomesticBorn", "persons");
+        Map("IncomeRankByBirthplaceFacts.foreignBorn", "householdEconomy.lowestRankForeignBorn", "persons");
+    }
+
+    private void BindGraduateIncomeSpread()
+    {
+        Map("UniversityGraduateIncomeFacts.lower", "higherEducation.universityGraduateLowerQuartile", "SEK");
+        Map("UniversityGraduateIncomeFacts.median", "higherEducation.universityGraduateMedian", "SEK");
+        Map("UniversityGraduateIncomeFacts.upper", "higherEducation.universityGraduateUpperQuartile", "SEK");
+    }
+
+    private void BindSupervisedStudentAges()
+    {
+        Map("SupervisedStudentAgeFacts.entrants", "adultEducation.supervisedEntrantAge", "years");
+        Map("SupervisedStudentAgeFacts.students", "adultEducation.supervisedStudentAge", "years");
+    }
+
+    private void BindVocationalFollowUp()
+    {
+        Map("VocationalSurveyFacts.working", "adultEducation.vocationalSurveyWorking", "%");
+        Map("VocationalSurveyFacts.satisfied", "adultEducation.vocationalSurveySatisfied", "%");
+    }
+
+    private void BindLifeAtBirth()
+    {
+        Map("AnnualLifeAtBirthFacts.women", "lifeExpectancy.annualFemaleLifeAtBirth", "years");
+        Map("AnnualLifeAtBirthFacts.men", "lifeExpectancy.annualMaleLifeAtBirth", "years");
+    }
+
+    private void BindLongevityByEducation()
+    {
+        Map("EducationalLongevityFacts.preSecondary", "healthEquity.lifeAtThirtyPreSecondary", "years");
+        Map("EducationalLongevityFacts.postSecondary", "healthEquity.lifeAtThirtyPostSecondary", "years");
+    }
+
+    private void BindFertilityByAge()
+    {
+        Map("MaternalAgeFertilityFacts.age25To29", "demography.rollingFertility25To29", "births per 1,000 women");
+        Map("MaternalAgeFertilityFacts.age30To34", "demography.rollingFertility30To34", "births per 1,000 women");
+    }
+
+    private void BindBusinessOwners()
+    {
+        Map("BusinessOwnerEmploymentFacts.businessOnly", "work.youngConstructionOwners", "persons");
+        Map("BusinessOwnerEmploymentFacts.combined", "work.youngConstructionOwnersWithJobs", "persons");
+    }
+
+    private void BindJobSearchDuration()
+    {
+        Map("JobSearchDurationFacts.all", "work.allJobSeekersSurvey", "thousand persons");
+        Map("JobSearchDurationFacts.longTerm", "work.longJobSeekersSurvey", "thousand persons");
+    }
+
+    private void BindAgreedWorkWeek()
+    {
+        Map("AgreedWorkWeekFacts.short", "work.shortAgreedWeek", "thousand persons");
+        Map("AgreedWorkWeekFacts.long", "work.longAgreedWeek", "thousand persons");
+    }
+
+    private void BindWorkAndStudyTime()
+    {
+        Map("WorkAndStudyTimeFacts.work", "work.studentWorkHoursHistory", "hours");
+        Map("WorkAndStudyTimeFacts.study", "work.studentStudyHoursHistory", "hours");
+    }
+
+    private void BindTrainingByFirmSize()
+    {
+        Map("TrainingFirmSizeFacts.small", "work.untrainedSmallEmployer", "thousand persons");
+        Map("TrainingFirmSizeFacts.large", "work.untrainedLargeEmployer", "thousand persons");
+    }
+
+    private void BindCompensationPayments()
+    {
+        Map("CompensationPaymentFacts.activity", "incomeSupport.decemberActivityRecipients", "persons");
+        Map("CompensationPaymentFacts.sickness", "incomeSupport.decemberSicknessRecipients", "persons");
+    }
+
+    private void BindStressCases()
+    {
+        Map("StressCaseFacts.cases", "incomeSupport.decemberStressCaseCount", "cases");
+        Map("StressCaseFacts.share", "incomeSupport.decemberStressCaseShare", "%");
+    }
+
+    private void BindDentalSubscriptions()
+    {
+        Map("DentalSubscriptionFacts.women", "dentalCare.dentalPlansWomen", "subscriptions");
+        Map("DentalSubscriptionFacts.men", "dentalCare.dentalPlansMen", "subscriptions");
+    }
+
+    private void BindDentalPrices()
+    {
+        Map("DentalPriceFacts.regional", "dentalCare.regionalDentalExamPrice", "SEK");
+        Map("DentalPriceFacts.privateProvider", "dentalCare.privateDentalExamPrice", "SEK");
+    }
+
+    private void BindCareApplications()
+    {
+        Map("CareApplicationFacts.weekOne", "familySupport.firstWeekCareApplications", "applications");
+        Map("CareApplicationFacts.weekTwo", "familySupport.secondWeekCareApplications", "applications");
+    }
+
+    private void BindDeclaredPay()
+    {
+        Map("DeclaredPayFacts.before", "taxation.payBeforeDeductions", "SEK");
+        Map("DeclaredPayFacts.deductions", "taxation.declaredPayDeductions", "SEK");
+        Map("DeclaredPayFacts.after", "taxation.payAfterDeductions", "SEK");
+    }
+
+    private void BindIncomeTaxCharges()
+    {
+        Map("IncomeTaxChargeFacts.earnedIncomeCredit", "taxation.personalEarnedIncomeCredit", "SEK");
+        Map("IncomeTaxChargeFacts.homeServicesCredit", "taxation.personalHomeServicesCredit", "SEK");
+        Map("IncomeTaxChargeFacts.finalTax", "taxation.personalFinalTax", "SEK");
     }
 
     private void BindEcosystems()

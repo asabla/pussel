@@ -1,0 +1,13 @@
+query FullTimeRegionalPay {
+  discover(topic: "work", search: "regioner månadslön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      regionalPay(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query DentalSubscriptions {
+  discover(topic: "dentalCare", search: "abonnemangstandvård") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    dentalCare {
+      dentalSubscriptions(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

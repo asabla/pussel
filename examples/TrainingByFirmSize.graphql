@@ -1,0 +1,13 @@
+query TrainingByFirmSize {
+  discover(topic: "work", search: "personalutbildning företagsstorlek") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      trainingByFirmSize(year: 2006) {
+        small { value unit source { publisher licence } }
+        large { value unit }
+      }
+    }
+  }
+}

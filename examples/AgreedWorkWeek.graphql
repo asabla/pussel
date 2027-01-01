@@ -1,0 +1,13 @@
+query AgreedWorkWeek {
+  discover(topic: "work", search: "överenskommen veckoarbetstid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      agreedWorkWeek(year: 2020) {
+        short { value unit source { publisher licence } }
+        long { value unit }
+      }
+    }
+  }
+}

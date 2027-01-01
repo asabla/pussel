@@ -1,0 +1,19 @@
+# Monthly observations are snapshots of ongoing cases. A case may span multiple months.
+query StressCaseload {
+  discover(topic: "incomeSupport", search: "stress F43") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      stressCases(year: 2025) {
+        cases { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+    january: findSeries(selection: {
+      incomeSupport: { stressCaseloadByMonth: { month: "January", sex: "All", statistic: "Share" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

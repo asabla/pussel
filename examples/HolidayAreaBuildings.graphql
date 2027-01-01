@@ -1,0 +1,19 @@
+# Holiday homes are included in total buildings. Area boundaries can change.
+query HolidayAreaBuildings {
+  discover(topic: "landUse", search: "fritidshusområden småhus") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      holidayAreas(year: 2020) {
+        holidayHomes { value unit source { publisher licence } }
+        buildings { value unit }
+      }
+    }
+    area: findSeries(selection: {
+      landUse: { holidayAreaBuildings: { area: "Vallentuna F102", statistic: "Hectares" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

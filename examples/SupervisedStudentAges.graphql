@@ -1,0 +1,13 @@
+query SupervisedStudentAges {
+  discover(topic: "adultEducation", search: "medianålder tillsyn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      supervisedStudentAges(year: 2025) {
+        entrants { value unit source { publisher licence } }
+        students { value unit }
+      }
+    }
+  }
+}

@@ -33,6 +33,24 @@ def survey_rows(periods, values, *, key="employment", **options):
 
 
 class SurveyWindow(unittest.TestCase):
+    def test_single_year_table_rejects_mixed_historical_windows(self):
+        self.assertEqual(
+            annual.period_end("singleYearInterval", "1950-1950", "1950-1950"), 1950
+        )
+        for interval in ["1871-1875", "1886-1990"]:
+            with self.subTest(interval=interval):
+                with self.assertRaisesRegex(ValueError, "single reporting year"):
+                    annual.period_end("singleYearInterval", interval, interval)
+
+    def test_rolling_private_pay_snapshots_require_the_reviewed_month(self):
+        for key in ["TAB4709", "TAB4710"]:
+            with self.subTest(key=key):
+                options = dict(key=key, period="monthly", throughYear=2026)
+                rows = survey_rows(["2026M10"], [4], **options)
+                self.assertEqual(rows[0]["points"][0]["year"], 2026)
+                with self.assertRaisesRegex(ValueError, "publication window"):
+                    survey_rows(["2026M11"], [5], **options)
+
     def test_income_follow_up_uses_the_last_year(self):
         for period, interval in [
             ("annualTransition", "2023/2024"),
