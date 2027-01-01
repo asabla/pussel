@@ -1,0 +1,19 @@
+# The margin applies to permanent employees. All values are in thousands.
+query NovemberEmployment {
+  discover(topic: "work", search: "anknytningsgrad sektor") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      sectorEmployment(year: 2026) {
+        permanent { value unit source { publisher licence } }
+        employees { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { monthlySectorEmployees: { employment: "Permanent", sector: "Private", statistic: "Margin", sex: "All", month: "November" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

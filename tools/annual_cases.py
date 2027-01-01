@@ -111,7 +111,39 @@ def county_enforcement(raw, spec):
                 raise ValueError("Invalid county enforcement figure")
 
 
+def public_claims(raw, spec):
+    # The same respondent can appear in many cases. Only amounts and case
+    # counts add across claimants. The published medians do not.
+    totals = Counter()
+    for row in table(raw, spec):
+        year, month = int(row[2]), spec["months"][row[3]]
+        respondent = spec["respondents"][row[4].casefold()]
+        for index, measure in ((5, "Cases"), (6, "Total claimed"), (8, "Principal")):
+            totals[year, month, respondent, measure] += int(row[index])
+    for (year, month, respondent, measure), total in sorted(totals.items()):
+        axes = dict(Month=month, Respondent=respondent, Measure=measure)
+        yield cell(axes, year, "cases" if measure == "Cases" else "SEK", total)
+
+
+def auction_sales(raw, spec):
+    totals = Counter()
+    for row in table(raw, spec):
+        closed = date.fromisoformat(row[7])
+        month = spec["months"][str(closed.month)]
+        totals[closed.year, month, "Sales"] += 1
+        totals[closed.year, month, "Amount paid"] += int(row[8])
+    for (year, month, measure), total in sorted(totals.items()):
+        axes = dict(Month=month, Measure=measure)
+        yield cell(axes, year, "sales" if measure == "Sales" else "SEK", total)
+
+
 def enforcement(raw, spec):
+    if spec["report"] == "publicClaims":
+        yield from public_claims(raw, spec)
+        return
+    if spec["report"] == "auctionSales":
+        yield from auction_sales(raw, spec)
+        return
     if spec["report"] in ("refunds", "exempt"):
         yield from county_enforcement(raw, spec)
         return

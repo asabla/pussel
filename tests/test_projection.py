@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import json
 
 import annual
+import annual_cases
 import annual_connectivity
 import annual_csv
 import annual_programmes
@@ -21,6 +22,70 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_network_counts_reject_duplicate_units_and_incomplete_totals(self):
+        header = "Year;REL_ID;Customer_cat;Num_all"
+        spec = {
+            "header": header.split(";"),
+            "urls": {"2025": "annual"},
+            "categories": {"Industry": "Industry", "Household": "Households"},
+            "counts": {"Num_all": "All points"},
+            "unit": "points",
+        }
+
+        def counts(extra):
+            report = [header, "2025;A;Industry;5", "2025;A;Household;4", extra]
+            raw = json.dumps(["\n".join(report)])
+            return list(annual_services.electricity_market(raw, spec))
+
+        totals = counts("2025;B;Industry;3")
+        self.assertEqual([row[3] for row in totals], [4, 8])
+        for extra in ["2025;A;Industry;5", "2024;B;Industry;5", "2025;B;Industry;"]:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                counts(extra)
+
+    def test_public_claims_sum_cases_and_amounts_but_never_medians(self):
+        header = "id;name;year;month;type;cases;total;median;principal;medianPrincipal"
+        spec = {
+            "report": "publicClaims",
+            "header": header.split(";"),
+            "encoding": "latin1",
+            "months": {"1": "January"},
+            "respondents": {"fysisk person": "Individual"},
+        }
+        raw = "\n".join(
+            [
+                header,
+                "1;A;2025;1;Fysisk Person;1;300;300;240;240",
+                "2;B;2025;1;Fysisk person;2;500;250;300;150",
+            ]
+        )
+        rows = annual_cases.enforcement(raw.encode(), spec)
+        self.assertEqual(
+            {axes[-1][1]: (unit, value) for axes, unit, _, value, _ in rows},
+            {
+                "Cases": ("cases", 3),
+                "Total claimed": ("SEK", 800),
+                "Principal": ("SEK", 540),
+            },
+        )
+
+    def test_multiline_auction_title_is_one_sale_at_the_paid_price(self):
+        header = "type;title;asking;opening;delivery;method;place;closed;paid;shipping"
+        spec = {
+            "report": "auctionSales",
+            "header": header.split(";"),
+            "encoding": "latin1",
+            "months": {"6": "June"},
+        }
+        raw = (
+            header + '\nLot;"One\nlot";500;10;Collection;Online;Town;2025-06-30;450;No'
+        )
+        rows = annual_cases.enforcement(raw.encode(), spec)
+        self.assertEqual(
+            [(axes[0][1], year, unit, value) for axes, unit, year, value, _ in rows],
+            [("June", 2025, "SEK", 450), ("June", 2025, "sales", 1)],
+        )
+
     def test_tax_lines_use_only_final_national_individual_counts(self):
         header = "År;Län;Kommun;Typ av skattebetalare (fysiker);Genus;Debiteringsuppgifter;Antal;Belopp, kr"
         part = dict(

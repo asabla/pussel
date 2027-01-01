@@ -739,6 +739,20 @@ type Sweden {
 }
 
 type SwedishEnergy {
+  """Local grid customers and exposure to unplanned interruptions. Counts overlap."""
+  localSupply(year: Int!): LocalSupplyFacts
+  """Local customers with unplanned interruptions of at least twelve hours."""
+  localLongOutageCustomers: StatisticalSeries!
+  """Local customers without unplanned interruptions."""
+  localUninterruptedCustomers: StatisticalSeries!
+  """Customers on local electricity networks."""
+  localNetworkCustomers: StatisticalSeries!
+  """Reported network points by customer category, including interconnections as a separate group."""
+  gridCustomerGroups: Measure!
+  """Reported points across regional networks, including a separate count of interconnections."""
+  regionalGridPoints: Measure!
+  """Annual customer counts by voltage or interruption experience. Select one category at a time."""
+  localGridCustomers: Measure!
   """January consumer price indices with 1980 as 100."""
   energyBasket(year: Int!): HouseholdEnergyBasketFacts
   """Household fuel price index for January."""
@@ -3038,6 +3052,102 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Annual unadjusted employment rates for people aged 15–74 by birthplace."""
+  labourByBirth(year: Int!): LabourByBirthFacts
+  """Actual weekly hours worked in selected industries in the third quarter, in millions."""
+  industryHours(year: Int!): IndustryHourFacts
+  """November survey estimates of employees aged 15–74 in the private sector, in thousands."""
+  sectorEmployment(year: Int!): SectorEmployeeFacts
+  """Workers aged 20–64 entering employment or changing jobs across all industries. The year ends the comparison."""
+  newJobs(year: Int!): JobInflowFacts
+  """Employment rate among people born abroad."""
+  foreignBirthEmploymentRate: StatisticalSeries!
+  """Employment rate among people born in Sweden."""
+  domesticBirthEmploymentRate: StatisticalSeries!
+  """Weekly hours worked in education in the third quarter."""
+  educationHoursThirdQuarter: StatisticalSeries!
+  """Weekly hours worked in construction in the third quarter."""
+  constructionHoursThirdQuarter: StatisticalSeries!
+  """All private sector employees in November."""
+  novemberPrivateEmployees: StatisticalSeries!
+  """Permanent private sector employees in November."""
+  novemberPermanentEmployees: StatisticalSeries!
+  """Workers changing jobs."""
+  jobChangerInflow: StatisticalSeries!
+  """Newly employed workers."""
+  newWorkerInflow: StatisticalSeries!
+  """People aged 16–74 in hundreds by industry and labour status. Usual hours groups are subsets of employed people."""
+  quarterlyEarlyIndustryLabour: Measure!
+  """People aged 16–74 in hundreds by industry and labour status. Usual hours groups are subsets of employed people."""
+  annualEarlyIndustryLabour: Measure!
+  """People aged 16–74 in hundreds by sex, age and labour status, including overlapping usual hours groups."""
+  earlyQuarterlyStatus: Measure!
+  """People aged 16–64 in hundreds by sex, age and labour status, including overlapping usual hours groups."""
+  earlyLabourStatus: Measure!
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  monthlyHistoricalParticipation: Measure!
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  quarterlyHistoricalParticipation: Measure!
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  annualHistoricalParticipation: Measure!
+  """Earlier survey series for ages 15–74 by education and birthplace, 2005–2020."""
+  participationByEducationAndBirth: Measure!
+  """Unadjusted labour market counts in thousands and rates in percent by sex and selected age groups."""
+  monthlyParticipationByAge: Measure!
+  """Unadjusted labour market counts in thousands and rates in percent by sex and selected age groups."""
+  quarterlyParticipationByAge: Measure!
+  """Unadjusted labour market indicators for ages 15–74 by sex and birthplace."""
+  monthlyParticipationByBirth: Measure!
+  """Unadjusted labour market indicators for ages 15–74 by sex and birthplace."""
+  quarterlyParticipationByBirth: Measure!
+  """Unadjusted levels, changes over one year and margins of error. Changes and margins for rates are percentage points."""
+  annualParticipationByBirth: Measure!
+  """Reasons for being outside the labour force at ages 16–64, in thousands during 2005–2007."""
+  monthlyInactivityReasons: Measure!
+  """Reasons for being outside the labour force at ages 16–64, in thousands during 2005–2007."""
+  annualInactivityReasons: Measure!
+  """People aged 16–64 outside the labour force by desire and ability to work during the reference week, 2005–2007."""
+  monthlyWorkAvailability: Measure!
+  """People aged 16–64 outside the labour force by desire and ability to work during the reference week, 2005–2007."""
+  quarterlyWorkAvailability: Measure!
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  monthlyLongUnemploymentByBirth: Measure!
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  quarterlyLongUnemploymentByBirth: Measure!
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  annualLongUnemploymentByBirth: Measure!
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  monthlyUnemploymentSpells: Measure!
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  quarterlyUnemploymentSpells: Measure!
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  annualUnemploymentSpells: Measure!
+  """Actual hours worked per week in millions, ages 15–74. Unadjusted estimates and margins of error."""
+  monthlyIndustryHours: Measure!
+  """Actual hours worked per week in millions, ages 15–74. Unadjusted estimates and margins of error."""
+  quarterlyIndustryHours: Measure!
+  """Unadjusted survey counts of permanent or all employees aged 15–74 in thousands, with margins of error."""
+  monthlySectorEmployees: Measure!
+  """Unadjusted survey counts of permanent or all employees aged 15–74 in thousands, with margins of error."""
+  quarterlySectorEmployees: Measure!
+  """Employed residents aged 16 and over by income band in thousands of SEK, sector and socioeconomic group."""
+  censusIncomeBands: Measure!
+  """Weekly hours of workers aged 16 and over by sector and socioeconomic group. Workplace and residence are alternate counts."""
+  censusWeeklyHours: Measure!
+  """Workers aged 16 and over by workplace sector, industry, sex and age across census years."""
+  censusWorkplaceIndustries: Measure!
+  """Inflows of workers aged 20–64 at the workplace by industry, reported in the second year of each comparison."""
+  industryJobInflow: Measure!
+  """Workers aged 20–69, all education groups. The year ends each two-year comparison. Population groups overlap."""
+  industryJobFlows: Measure!
+  """Workers aged 16 and over by workplace industry, size, education and sex. Select a classification for the reference period."""
+  workplaceEducation: Measure!
+  """Employed residents aged 16 and over by industry classification and citizenship."""
+  residentIndustryByCitizenship: Measure!
+  """Employed residents aged 16 and over by industry classification and birthplace."""
+  residentIndustryByBirthplace: Measure!
+  """Residents aged 16–74 by employment status, birthplace and most recent immigration period."""
+  workingAgeArrivalCohorts: Measure!
   """Employed people without workplace training in thousands in the June survey by employer size."""
   trainingByFirmSize(year: Int!): TrainingFirmSizeFacts
   """Mean weekly hours for employed students aged 15–74 under earlier labour survey definitions."""
@@ -5226,6 +5336,14 @@ type SwedishTransport {
 }
 
 type SwedishEducation {
+  """Women aged 16–64 in higher education by location of study relative to home in autumn."""
+  studyTravel(year: Int!): StudyTravelFacts
+  """Women studying outside their home county."""
+  womenStudyingOutsideCounty: StatisticalSeries!
+  """Women studying in their home municipality."""
+  womenStudyingLocally: StatisticalSeries!
+  """Autumn participation at ages 16–64 by level and location relative to home. Location describes boundaries crossed, independent of travel frequency."""
+  studyLocation: Measure!
   """Main activity one year after leaving upper secondary school by cohort ending year."""
   schoolLeaverDestinations(year: Int!): SchoolLeaverDestinationFacts
   """People combining work and study one year after leaving upper secondary school."""
@@ -7037,6 +7155,12 @@ type SwedenYear {
 }
 
 type SwedishEnergyYear {
+  """Local customers with unplanned interruptions of at least twelve hours."""
+  localLongOutageCustomers: Reading!
+  """Local customers without unplanned interruptions."""
+  localUninterruptedCustomers: Reading!
+  """Customers on local electricity networks."""
+  localNetworkCustomers: Reading!
   """Household fuel price index for January."""
   januaryHouseholdFuelIndex: Reading!
   """Household electricity price index for January."""
@@ -7887,6 +8011,22 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Employment rate among people born abroad."""
+  foreignBirthEmploymentRate: Reading!
+  """Employment rate among people born in Sweden."""
+  domesticBirthEmploymentRate: Reading!
+  """Weekly hours worked in education in the third quarter."""
+  educationHoursThirdQuarter: Reading!
+  """Weekly hours worked in construction in the third quarter."""
+  constructionHoursThirdQuarter: Reading!
+  """All private sector employees in November."""
+  novemberPrivateEmployees: Reading!
+  """Permanent private sector employees in November."""
+  novemberPermanentEmployees: Reading!
+  """Workers changing jobs."""
+  jobChangerInflow: Reading!
+  """Newly employed workers."""
+  newWorkerInflow: Reading!
   """People without training at employers with at least 1,000 employees."""
   untrainedLargeEmployer: Reading!
   """People without training at employers with fewer than ten employees."""
@@ -8491,6 +8631,10 @@ type SwedishTransportYear {
 }
 
 type SwedishEducationYear {
+  """Women studying outside their home county."""
+  womenStudyingOutsideCounty: Reading!
+  """Women studying in their home municipality."""
+  womenStudyingLocally: Reading!
   """People combining work and study one year after leaving upper secondary school."""
   leaversCombiningWorkAndStudy: Reading!
   """People classified as studying one year after leaving upper secondary school, excluding combined work and study."""
@@ -9211,6 +9355,66 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Customers on local electricity networks."""
+  LOCAL_NETWORK_CUSTOMERS
+  """Local customers without unplanned interruptions."""
+  LOCAL_UNINTERRUPTED_CUSTOMERS
+  """Local customers with unplanned interruptions of at least twelve hours."""
+  LOCAL_LONG_OUTAGE_CUSTOMERS
+  """Public sector payment orders filed against individuals in December."""
+  DECEMBER_PUBLIC_CLAIMS
+  """Total claimed from individuals in December."""
+  DECEMBER_PUBLIC_CLAIM_AMOUNT
+  """Principal claimed from individuals in December."""
+  DECEMBER_PUBLIC_PRINCIPAL
+  """Movable property sales closing in June."""
+  JUNE_AUCTION_SALES
+  """Amount paid for June auction sales."""
+  JUNE_AUCTION_PAYMENTS
+  """Monthly January rent for two rooms and a kitchen."""
+  TWO_ROOM_JANUARY_RENT
+  """Annual change in January rent for two rooms and a kitchen."""
+  TWO_ROOM_RENT_CHANGE
+  """Dwellings in new ordinary apartment buildings."""
+  ORDINARY_NEW_APARTMENTS
+  """Mean living area per new apartment."""
+  NEW_APARTMENT_LIVING_AREA
+  """Lower quartile of September disposable income."""
+  SEPTEMBER_LOWER_INCOME
+  """Median September disposable income."""
+  SEPTEMBER_MEDIAN_INCOME
+  """Upper quartile of September disposable income."""
+  SEPTEMBER_UPPER_INCOME
+  """Residents under five."""
+  RESIDENTS_UNDER_FIVE
+  """Residents aged eighty and over."""
+  RESIDENTS_EIGHTY_PLUS
+  """Women studying in their home municipality."""
+  WOMEN_STUDYING_LOCALLY
+  """Women studying outside their home county."""
+  WOMEN_STUDYING_OUTSIDE_COUNTY
+  """Lower quartile manufacturing operating margin."""
+  MANUFACTURING_LOWER_MARGIN
+  """Median manufacturing operating margin."""
+  MANUFACTURING_MEDIAN_MARGIN
+  """Upper quartile manufacturing operating margin."""
+  MANUFACTURING_UPPER_MARGIN
+  """Newly employed workers."""
+  NEW_WORKER_INFLOW
+  """Workers changing jobs."""
+  JOB_CHANGER_INFLOW
+  """Permanent private sector employees in November."""
+  NOVEMBER_PERMANENT_EMPLOYEES
+  """All private sector employees in November."""
+  NOVEMBER_PRIVATE_EMPLOYEES
+  """Weekly hours worked in construction in the third quarter."""
+  CONSTRUCTION_HOURS_THIRD_QUARTER
+  """Weekly hours worked in education in the third quarter."""
+  EDUCATION_HOURS_THIRD_QUARTER
+  """Employment rate among people born in Sweden."""
+  DOMESTIC_BIRTH_EMPLOYMENT_RATE
+  """Employment rate among people born abroad."""
+  FOREIGN_BIRTH_EMPLOYMENT_RATE
   """Foreign purchases of Volvo B."""
   JANUARY_VOLVO_PURCHASES
   """Foreign sales of Volvo B."""
@@ -15059,6 +15263,12 @@ input RenewableEnergyFilter {
 }
 
 input SwedishEnergySelection {
+  """Reported network points by customer category, including interconnections as a separate group."""
+  gridCustomerGroups: GridCustomerGroupsChoices
+  """Reported points across regional networks, including a separate count of interconnections."""
+  regionalGridPoints: RegionalGridPointsChoices
+  """Annual customer counts by voltage or interruption experience. Select one category at a time."""
+  localGridCustomers: LocalGridCustomersChoices
   """Monthly consumer price indices for electricity, fuels and the combined group with 1980 as 100."""
   householdEnergyIndex: HouseholdEnergyIndexChoices
   """Mean hourly price in EUR per MW, mean MW and observed hours by Swedish year. Hours without a report are excluded. Coverage can differ by product and zone."""
@@ -19556,6 +19766,78 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """People aged 16–74 in hundreds by industry and labour status. Usual hours groups are subsets of employed people."""
+  quarterlyEarlyIndustryLabour: QuarterlyEarlyIndustryLabourChoices
+  """People aged 16–74 in hundreds by industry and labour status. Usual hours groups are subsets of employed people."""
+  annualEarlyIndustryLabour: AnnualEarlyIndustryLabourChoices
+  """People aged 16–74 in hundreds by sex, age and labour status, including overlapping usual hours groups."""
+  earlyQuarterlyStatus: EarlyQuarterlyStatusChoices
+  """People aged 16–64 in hundreds by sex, age and labour status, including overlapping usual hours groups."""
+  earlyLabourStatus: EarlyLabourStatusChoices
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  monthlyHistoricalParticipation: MonthlyHistoricalParticipationChoices
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  quarterlyHistoricalParticipation: QuarterlyHistoricalParticipationChoices
+  """Labour status of people aged 16–64 in the 2005–2007 survey period, including margins of error."""
+  annualHistoricalParticipation: AnnualHistoricalParticipationChoices
+  """Earlier survey series for ages 15–74 by education and birthplace, 2005–2020."""
+  participationByEducationAndBirth: ParticipationByEducationAndBirthChoices
+  """Unadjusted labour market counts in thousands and rates in percent by sex and selected age groups."""
+  monthlyParticipationByAge: MonthlyParticipationByAgeChoices
+  """Unadjusted labour market counts in thousands and rates in percent by sex and selected age groups."""
+  quarterlyParticipationByAge: QuarterlyParticipationByAgeChoices
+  """Unadjusted labour market indicators for ages 15–74 by sex and birthplace."""
+  monthlyParticipationByBirth: MonthlyParticipationByBirthChoices
+  """Unadjusted labour market indicators for ages 15–74 by sex and birthplace."""
+  quarterlyParticipationByBirth: QuarterlyParticipationByBirthChoices
+  """Unadjusted levels, changes over one year and margins of error. Changes and margins for rates are percentage points."""
+  annualParticipationByBirth: AnnualParticipationByBirthChoices
+  """Reasons for being outside the labour force at ages 16–64, in thousands during 2005–2007."""
+  monthlyInactivityReasons: MonthlyInactivityReasonsChoices
+  """Reasons for being outside the labour force at ages 16–64, in thousands during 2005–2007."""
+  annualInactivityReasons: AnnualInactivityReasonsChoices
+  """People aged 16–64 outside the labour force by desire and ability to work during the reference week, 2005–2007."""
+  monthlyWorkAvailability: MonthlyWorkAvailabilityChoices
+  """People aged 16–64 outside the labour force by desire and ability to work during the reference week, 2005–2007."""
+  quarterlyWorkAvailability: QuarterlyWorkAvailabilityChoices
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  monthlyLongUnemploymentByBirth: MonthlyLongUnemploymentByBirthChoices
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  quarterlyLongUnemploymentByBirth: QuarterlyLongUnemploymentByBirthChoices
+  """Unemployed people aged 16–64 in thousands, including spells of at least 27 weeks, by place of birth in 2006–2007."""
+  annualLongUnemploymentByBirth: AnnualLongUnemploymentByBirthChoices
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  monthlyUnemploymentSpells: MonthlyUnemploymentSpellsChoices
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  quarterlyUnemploymentSpells: QuarterlyUnemploymentSpellsChoices
+  """Unemployed people aged 16–64 in thousands by weeks out of work in the 2005–2007 survey period."""
+  annualUnemploymentSpells: AnnualUnemploymentSpellsChoices
+  """Actual hours worked per week in millions, ages 15–74. Unadjusted estimates and margins of error."""
+  monthlyIndustryHours: MonthlyIndustryHoursChoices
+  """Actual hours worked per week in millions, ages 15–74. Unadjusted estimates and margins of error."""
+  quarterlyIndustryHours: QuarterlyIndustryHoursChoices
+  """Unadjusted survey counts of permanent or all employees aged 15–74 in thousands, with margins of error."""
+  monthlySectorEmployees: MonthlySectorEmployeesChoices
+  """Unadjusted survey counts of permanent or all employees aged 15–74 in thousands, with margins of error."""
+  quarterlySectorEmployees: QuarterlySectorEmployeesChoices
+  """Employed residents aged 16 and over by income band in thousands of SEK, sector and socioeconomic group."""
+  censusIncomeBands: CensusIncomeBandsChoices
+  """Weekly hours of workers aged 16 and over by sector and socioeconomic group. Workplace and residence are alternate counts."""
+  censusWeeklyHours: CensusWeeklyHoursChoices
+  """Workers aged 16 and over by workplace sector, industry, sex and age across census years."""
+  censusWorkplaceIndustries: CensusWorkplaceIndustriesChoices
+  """Inflows of workers aged 20–64 at the workplace by industry, reported in the second year of each comparison."""
+  industryJobInflow: IndustryJobInflowChoices
+  """Workers aged 20–69, all education groups. The year ends each two-year comparison. Population groups overlap."""
+  industryJobFlows: IndustryJobFlowsChoices
+  """Workers aged 16 and over by workplace industry, size, education and sex. Select a classification for the reference period."""
+  workplaceEducation: WorkplaceEducationChoices
+  """Employed residents aged 16 and over by industry classification and citizenship."""
+  residentIndustryByCitizenship: ResidentIndustryByCitizenshipChoices
+  """Employed residents aged 16 and over by industry classification and birthplace."""
+  residentIndustryByBirthplace: ResidentIndustryByBirthplaceChoices
+  """Residents aged 16–74 by employment status, birthplace and most recent immigration period."""
+  workingAgeArrivalCohorts: WorkingAgeArrivalCohortsChoices
   """Employed people in thousands by duration of training and weekly hours. Compare the same survey month across years."""
   trainingWaveByHours: TrainingWaveByHoursChoices
   """Employed people in thousands by duration of training and age. Compare the same survey month across years."""
@@ -21076,6 +21358,8 @@ input ResearchSpendingFilter {
 }
 
 input SwedishEducationSelection {
+  """Autumn participation at ages 16–64 by level and location relative to home. Location describes boundaries crossed, independent of travel frequency."""
+  studyLocation: StudyLocationChoices
   """Survey respondents by time spent studying to avoid unemployment after a university or research degree."""
   studyToAvoidUnemployment: StudyToAvoidUnemploymentChoices
   """Employment and business ownership by degree and time since graduation. The selected year ends the cohort."""
@@ -22976,6 +23260,26 @@ type MonthlySalary {
 }
 
 type SwedishHousing {
+  """Counts and mean living area in new ordinary apartment buildings."""
+  apartmentSizes(year: Int!): ApartmentSizeFacts
+  """January rent for two rooms and a kitchen across construction years."""
+  historicalRents(year: Int!): HistoricalRentFacts
+  """Mean living area per new apartment."""
+  newApartmentLivingArea: StatisticalSeries!
+  """Dwellings in new ordinary apartment buildings."""
+  ordinaryNewApartments: StatisticalSeries!
+  """Annual change in January rent for two rooms and a kitchen."""
+  twoRoomRentChange: StatisticalSeries!
+  """Monthly January rent for two rooms and a kitchen."""
+  twoRoomJanuaryRent: StatisticalSeries!
+  """Dwelling counts, rooms and area in newly built ordinary apartment buildings."""
+  newApartmentLayout: Measure!
+  """Mean number of apartments per project by developer type."""
+  apartmentsPerProject: Measure!
+  """Monthly rent, annualised rent per square metre and change since the preceding January by building or valuation year."""
+  januaryRentByVintage: Measure!
+  """Survey estimates of annual housing expenditure, allowances and cost shares by tenure, including margins of error."""
+  historicalHouseholdCosts: Measure!
   """Residents aged 0–24 by household type, age, number of children and sex. Counts refer to people."""
   youngResidentsByHousehold: Measure!
   """Weighted ratios of 2021 to 2020 assessed values. One means no change."""
@@ -23791,6 +24095,14 @@ type SwedishHousing {
 }
 
 type SwedishHousingYear {
+  """Mean living area per new apartment."""
+  newApartmentLivingArea: Reading!
+  """Dwellings in new ordinary apartment buildings."""
+  ordinaryNewApartments: Reading!
+  """Annual change in January rent for two rooms and a kitchen."""
+  twoRoomRentChange: Reading!
+  """Monthly January rent for two rooms and a kitchen."""
+  twoRoomJanuaryRent: Reading!
   """Weighted change ratio for developed small house units."""
   developedHouseValueRatio: Reading!
   """Weighted change ratio for unbuilt plots."""
@@ -24038,6 +24350,14 @@ type SwedishHousingYear {
 }
 
 input SwedishHousingSelection {
+  """Dwelling counts, rooms and area in newly built ordinary apartment buildings."""
+  newApartmentLayout: NewApartmentLayoutChoices
+  """Mean number of apartments per project by developer type."""
+  apartmentsPerProject: ApartmentsPerProjectChoices
+  """Monthly rent, annualised rent per square metre and change since the preceding January by building or valuation year."""
+  januaryRentByVintage: JanuaryRentByVintageChoices
+  """Survey estimates of annual housing expenditure, allowances and cost shares by tenure, including margins of error."""
+  historicalHouseholdCosts: HistoricalHouseholdCostsChoices
   """Residents aged 0–24 by household type, age, number of children and sex. Counts refer to people."""
   youngResidentsByHousehold: YoungResidentsByHouseholdChoices
   """Tax units, values in millions of SEK and change ratios. The comparison year and the property definitions vary by assessment."""
@@ -26508,6 +26828,24 @@ input SwedishIncomeSupportSelection {
 }
 
 type SwedishDebtEnforcement {
+  """Movable property sales closing in June."""
+  auctionResults(year: Int!): MovableAuctionFacts
+  """Public sector claims against individuals in December. Principal is part of the total."""
+  publicFilings(year: Int!): PublicFilingFacts
+  """Amount paid for June auction sales."""
+  juneAuctionPayments: StatisticalSeries!
+  """Movable property sales closing in June."""
+  juneAuctionSales: StatisticalSeries!
+  """Principal claimed from individuals in December."""
+  decemberPublicPrincipal: StatisticalSeries!
+  """Total claimed from individuals in December."""
+  decemberPublicClaimAmount: StatisticalSeries!
+  """Public sector payment orders filed against individuals in December."""
+  decemberPublicClaims: StatisticalSeries!
+  """Sale records and amounts paid in SEK by closing month. One lot may contain multiple items."""
+  movablePropertySales: Measure!
+  """Monthly applications by public claimants. Principal is included in the total claimed. A respondent can have several cases."""
+  publicPaymentClaims: Measure!
   """Tax refund enforcement in Stockholm County in April."""
   refundSeizures(year: Int!): RefundSeizureFacts
   """Amount seized from tax refunds in Stockholm County in April."""
@@ -26571,6 +26909,16 @@ type SwedishDebtEnforcement {
 }
 
 type SwedishDebtEnforcementYear {
+  """Amount paid for June auction sales."""
+  juneAuctionPayments: Reading!
+  """Movable property sales closing in June."""
+  juneAuctionSales: Reading!
+  """Principal claimed from individuals in December."""
+  decemberPublicPrincipal: Reading!
+  """Total claimed from individuals in December."""
+  decemberPublicClaimAmount: Reading!
+  """Public sector payment orders filed against individuals in December."""
+  decemberPublicClaims: Reading!
   """Amount seized from tax refunds in Stockholm County in April."""
   aprilRefundAmount: Reading!
   """Enforcement decisions on excess tax in Stockholm County in April."""
@@ -26600,6 +26948,10 @@ type SwedishDebtEnforcementYear {
 }
 
 input SwedishDebtEnforcementSelection {
+  """Sale records and amounts paid in SEK by closing month. One lot may contain multiple items."""
+  movablePropertySales: MovablePropertySalesChoices
+  """Monthly applications by public claimants. Principal is included in the total claimed. A respondent can have several cases."""
+  publicPaymentClaims: PublicPaymentClaimsChoices
   """Decisions and amounts taken from excess tax by county and month. Small figures can be withheld."""
   seizedRefunds: SeizedRefundsChoices
   """Debtors, public claims and amounts filed without a basic fee. A suppressed count can accompany a published amount."""
@@ -27739,6 +28091,18 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Residents in selected age bands across both sexes."""
+  residentAges(year: Int!): ResidentAgeFacts
+  """Residents aged eighty and over."""
+  residentsEightyPlus: StatisticalSeries!
+  """Residents under five."""
+  residentsUnderFive: StatisticalSeries!
+  """Resident population by citizenship group and sex. Counts include disclosure protection from 2025."""
+  residentsByCitizenship: Measure!
+  """Resident population by region of birth and sex. Counts include disclosure protection from 2025."""
+  residentsByBirthRegion: Measure!
+  """Resident population by age and sex with an open group at age 80. Counts include disclosure protection from 2025."""
+  residentsByAgeBand: Measure!
   """Births per 1,000 women by maternal age in the five years ending in the selected year."""
   fertilityByAge(year: Int!): MaternalAgeFertilityFacts
   """Birth rate at ages 30–34."""
@@ -28176,6 +28540,10 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Residents aged eighty and over."""
+  residentsEightyPlus: Reading!
+  """Residents under five."""
+  residentsUnderFive: Reading!
   """Birth rate at ages 30–34."""
   rollingFertility30To34: Reading!
   """Birth rate at ages 25–29."""
@@ -28309,6 +28677,12 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Resident population by citizenship group and sex. Counts include disclosure protection from 2025."""
+  residentsByCitizenship: ResidentsByCitizenshipChoices
+  """Resident population by region of birth and sex. Counts include disclosure protection from 2025."""
+  residentsByBirthRegion: ResidentsByBirthRegionChoices
+  """Resident population by age and sex with an open group at age 80. Counts include disclosure protection from 2025."""
+  residentsByAgeBand: ResidentsByAgeBandChoices
   """Births per 1,000 women by maternal age for the five years ending in the selected year."""
   fiveYearMaternalFertility: FiveYearMaternalFertilityChoices
   """Foreign citizens by country of citizenship, age and sex. Some age bands overlap."""
@@ -31618,6 +31992,16 @@ input SwedishSocialAssistanceSelection {
 }
 
 type SwedishBusiness {
+  """Operating margins in manufacturing under the 2025 industry classification."""
+  industryBenchmarks(year: Int!): IndustryBenchmarkFacts
+  """Upper quartile manufacturing operating margin."""
+  manufacturingUpperMargin: StatisticalSeries!
+  """Median manufacturing operating margin."""
+  manufacturingMedianMargin: StatisticalSeries!
+  """Lower quartile manufacturing operating margin."""
+  manufacturingLowerMargin: StatisticalSeries!
+  """Quartiles of profitability, liquidity, productivity and growth across all enterprise sizes. The 2025 edition uses broader industry sections."""
+  industryQuartiles: Measure!
   """Land occupied by retail areas in hectares."""
   retailFootprint(year: Int!): RetailFootprintFacts
   """Hectares of retail areas outside localities."""
@@ -31969,6 +32353,12 @@ type SwedishBusiness {
 }
 
 type SwedishBusinessYear {
+  """Upper quartile manufacturing operating margin."""
+  manufacturingUpperMargin: Reading!
+  """Median manufacturing operating margin."""
+  manufacturingMedianMargin: Reading!
+  """Lower quartile manufacturing operating margin."""
+  manufacturingLowerMargin: Reading!
   """Hectares of retail areas outside localities."""
   retailHectaresOutsideLocalities: Reading!
   """Hectares of retail areas inside localities."""
@@ -32072,6 +32462,8 @@ type SwedishBusinessYear {
 }
 
 input SwedishBusinessSelection {
+  """Quartiles of profitability, liquidity, productivity and growth across all enterprise sizes. The 2025 edition uses broader industry sections."""
+  industryQuartiles: IndustryQuartilesChoices
   """Employees and workplaces in business areas by industry."""
   businessClustersByIndustry: BusinessClustersByIndustryChoices
   """Workplaces, employees and hectares of retail areas inside or outside localities."""
@@ -33736,6 +34128,22 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Experimental September disposable income excluding capital income at current prices for ages 20 and over."""
+  disposableIncomeLevels(year: Int!): DisposableLevelFacts
+  """Upper quartile of September disposable income."""
+  septemberUpperIncome: StatisticalSeries!
+  """Median September disposable income."""
+  septemberMedianIncome: StatisticalSeries!
+  """Lower quartile of September disposable income."""
+  septemberLowerIncome: StatisticalSeries!
+  """Income from employment for all income classes. Select gross pay, pensions, deductions or total income separately."""
+  employmentIncomeItems: Measure!
+  """Net income of full-year residents across all lengths of residence by region of birth."""
+  netIncomeByBirth: Measure!
+  """Net income of full-year residents by sex, single ages and overlapping age groups."""
+  netIncomeByAge: Measure!
+  """Experimental individual income excluding capital income. Coverage of pensions and business income is incomplete. Changes compare the same month one year earlier."""
+  disposableIncomeByPriceBasis: Measure!
   """Adults in the lowest disposable income decile in two consecutive years, including capital gains. Select the second year."""
   rankByBirthplace(year: Int!): IncomeRankByBirthplaceFacts
   """Median disposable income excluding capital income at ages 20 and up in January, in thousands of SEK."""
@@ -34257,6 +34665,12 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Upper quartile of September disposable income."""
+  septemberUpperIncome: Reading!
+  """Median September disposable income."""
+  septemberMedianIncome: Reading!
+  """Lower quartile of September disposable income."""
+  septemberLowerIncome: Reading!
   """People born abroad in the lowest decile both years."""
   lowestRankForeignBorn: Reading!
   """People born in Sweden in the lowest decile both years."""
@@ -34410,6 +34824,14 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Income from employment for all income classes. Select gross pay, pensions, deductions or total income separately."""
+  employmentIncomeItems: EmploymentIncomeItemsChoices
+  """Net income of full-year residents across all lengths of residence by region of birth."""
+  netIncomeByBirth: NetIncomeByBirthChoices
+  """Net income of full-year residents by sex, single ages and overlapping age groups."""
+  netIncomeByAge: NetIncomeByAgeChoices
+  """Experimental individual income excluding capital income. Coverage of pensions and business income is incomplete. Changes compare the same month one year earlier."""
+  disposableIncomeByPriceBasis: DisposableIncomeByPriceBasisChoices
   """One-year transitions for adults by disposable income per consumption unit. Select the ending year. Birth regions and residence duration can overlap."""
   incomeMobilityByBirthplace: IncomeMobilityByBirthplaceChoices
   """Individual income in thousands of SEK and counts by age, sex and birthplace. Distinguish all people from those with income. Experimental statistics."""
@@ -90299,4 +90721,525 @@ type IncomeTaxChargeFacts {
   homeServicesCredit: AnnualFact!
   """Final tax after applicable credits."""
   finalTax: AnnualFact!
+}
+
+"""Choose exact labels from localGridCustomers.classifications. Omit a choice to browse."""
+input LocalGridCustomersChoices {
+  measure: String
+}
+
+"""Choose exact labels from regionalGridPoints.classifications. Omit a choice to browse."""
+input RegionalGridPointsChoices {
+  measure: String
+}
+
+"""Choose exact labels from gridCustomerGroups.classifications. Omit a choice to browse."""
+input GridCustomerGroupsChoices {
+  customer: String
+}
+
+"""Choose exact labels from publicPaymentClaims.classifications. Omit a choice to browse."""
+input PublicPaymentClaimsChoices {
+  month: String
+  respondent: String
+  measure: String
+}
+
+"""Choose exact labels from movablePropertySales.classifications. Omit a choice to browse."""
+input MovablePropertySalesChoices {
+  month: String
+  measure: String
+}
+
+"""Choose exact labels from historicalHouseholdCosts.classifications. Omit a choice to browse."""
+input HistoricalHouseholdCostsChoices {
+  tenure: String
+  household: String
+  statistic: String
+}
+
+"""Choose exact labels from januaryRentByVintage.classifications. Omit a choice to browse."""
+input JanuaryRentByVintageChoices {
+  yearBasis: String
+  vintage: String
+  layout: String
+  statistic: String
+}
+
+"""Choose exact labels from apartmentsPerProject.classifications. Omit a choice to browse."""
+input ApartmentsPerProjectChoices {
+  developer: String
+}
+
+"""Choose exact labels from newApartmentLayout.classifications. Omit a choice to browse."""
+input NewApartmentLayoutChoices {
+  measure: String
+}
+
+"""Choose exact labels from disposableIncomeByPriceBasis.classifications. Omit a choice to browse."""
+input DisposableIncomeByPriceBasisChoices {
+  prices: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from netIncomeByAge.classifications. Omit a choice to browse."""
+input NetIncomeByAgeChoices {
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from netIncomeByBirth.classifications. Omit a choice to browse."""
+input NetIncomeByBirthChoices {
+  sex: String
+  birthplace: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from employmentIncomeItems.classifications. Omit a choice to browse."""
+input EmploymentIncomeItemsChoices {
+  item: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from residentsByAgeBand.classifications. Omit a choice to browse."""
+input ResidentsByAgeBandChoices {
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from residentsByBirthRegion.classifications. Omit a choice to browse."""
+input ResidentsByBirthRegionChoices {
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from residentsByCitizenship.classifications. Omit a choice to browse."""
+input ResidentsByCitizenshipChoices {
+  citizenship: String
+  sex: String
+}
+
+"""Choose exact labels from studyLocation.classifications. Omit a choice to browse."""
+input StudyLocationChoices {
+  sex: String
+  education: String
+  location: String
+}
+
+"""Choose exact labels from industryQuartiles.classifications. Omit a choice to browse."""
+input IndustryQuartilesChoices {
+  classification: String
+  industry: String
+  quartile: String
+  indicator: String
+}
+
+"""Choose exact labels from workingAgeArrivalCohorts.classifications. Omit a choice to browse."""
+input WorkingAgeArrivalCohortsChoices {
+  status: String
+  birthplace: String
+  arrival: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from residentIndustryByBirthplace.classifications. Omit a choice to browse."""
+input ResidentIndustryByBirthplaceChoices {
+  classification: String
+  industry: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from residentIndustryByCitizenship.classifications. Omit a choice to browse."""
+input ResidentIndustryByCitizenshipChoices {
+  classification: String
+  industry: String
+  citizenship: String
+  sex: String
+}
+
+"""Choose exact labels from workplaceEducation.classifications. Omit a choice to browse."""
+input WorkplaceEducationChoices {
+  classification: String
+  industry: String
+  education: String
+  size: String
+  sex: String
+}
+
+"""Choose exact labels from industryJobFlows.classifications. Omit a choice to browse."""
+input IndustryJobFlowsChoices {
+  industry: String
+  group: String
+  measure: String
+}
+
+"""Choose exact labels from industryJobInflow.classifications. Omit a choice to browse."""
+input IndustryJobInflowChoices {
+  industry: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from censusWorkplaceIndustries.classifications. Omit a choice to browse."""
+input CensusWorkplaceIndustriesChoices {
+  sex: String
+  age: String
+  industry: String
+  sector: String
+}
+
+"""Choose exact labels from censusWeeklyHours.classifications. Omit a choice to browse."""
+input CensusWeeklyHoursChoices {
+  basis: String
+  sex: String
+  age: String
+  hours: String
+  sector: String
+  occupation: String
+}
+
+"""Choose exact labels from censusIncomeBands.classifications. Omit a choice to browse."""
+input CensusIncomeBandsChoices {
+  sex: String
+  sector: String
+  occupation: String
+  incomeBand: String
+}
+
+"""Choose exact labels from quarterlySectorEmployees.classifications. Omit a choice to browse."""
+input QuarterlySectorEmployeesChoices {
+  employment: String
+  sector: String
+  statistic: String
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlySectorEmployees.classifications. Omit a choice to browse."""
+input MonthlySectorEmployeesChoices {
+  employment: String
+  sector: String
+  statistic: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyIndustryHours.classifications. Omit a choice to browse."""
+input QuarterlyIndustryHoursChoices {
+  employment: String
+  industry: String
+  statistic: String
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyIndustryHours.classifications. Omit a choice to browse."""
+input MonthlyIndustryHoursChoices {
+  employment: String
+  industry: String
+  statistic: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from annualUnemploymentSpells.classifications. Omit a choice to browse."""
+input AnnualUnemploymentSpellsChoices {
+  duration: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyUnemploymentSpells.classifications. Omit a choice to browse."""
+input QuarterlyUnemploymentSpellsChoices {
+  duration: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyUnemploymentSpells.classifications. Omit a choice to browse."""
+input MonthlyUnemploymentSpellsChoices {
+  duration: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualLongUnemploymentByBirth.classifications. Omit a choice to browse."""
+input AnnualLongUnemploymentByBirthChoices {
+  duration: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyLongUnemploymentByBirth.classifications. Omit a choice to browse."""
+input QuarterlyLongUnemploymentByBirthChoices {
+  duration: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyLongUnemploymentByBirth.classifications. Omit a choice to browse."""
+input MonthlyLongUnemploymentByBirthChoices {
+  duration: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyWorkAvailability.classifications. Omit a choice to browse."""
+input QuarterlyWorkAvailabilityChoices {
+  availability: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyWorkAvailability.classifications. Omit a choice to browse."""
+input MonthlyWorkAvailabilityChoices {
+  availability: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualInactivityReasons.classifications. Omit a choice to browse."""
+input AnnualInactivityReasonsChoices {
+  reason: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyInactivityReasons.classifications. Omit a choice to browse."""
+input MonthlyInactivityReasonsChoices {
+  reason: String
+  sex: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualParticipationByBirth.classifications. Omit a choice to browse."""
+input AnnualParticipationByBirthChoices {
+  indicator: String
+  birthplace: String
+  statistic: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from quarterlyParticipationByBirth.classifications. Omit a choice to browse."""
+input QuarterlyParticipationByBirthChoices {
+  indicator: String
+  birthplace: String
+  sex: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyParticipationByBirth.classifications. Omit a choice to browse."""
+input MonthlyParticipationByBirthChoices {
+  indicator: String
+  birthplace: String
+  sex: String
+  month: String
+}
+
+"""Choose exact labels from quarterlyParticipationByAge.classifications. Omit a choice to browse."""
+input QuarterlyParticipationByAgeChoices {
+  indicator: String
+  sex: String
+  age: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyParticipationByAge.classifications. Omit a choice to browse."""
+input MonthlyParticipationByAgeChoices {
+  indicator: String
+  sex: String
+  age: String
+  month: String
+}
+
+"""Choose exact labels from participationByEducationAndBirth.classifications. Omit a choice to browse."""
+input ParticipationByEducationAndBirthChoices {
+  status: String
+  birthplace: String
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from annualHistoricalParticipation.classifications. Omit a choice to browse."""
+input AnnualHistoricalParticipationChoices {
+  sex: String
+  age: String
+  status: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyHistoricalParticipation.classifications. Omit a choice to browse."""
+input QuarterlyHistoricalParticipationChoices {
+  sex: String
+  age: String
+  status: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyHistoricalParticipation.classifications. Omit a choice to browse."""
+input MonthlyHistoricalParticipationChoices {
+  sex: String
+  age: String
+  status: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from earlyLabourStatus.classifications. Omit a choice to browse."""
+input EarlyLabourStatusChoices {
+  sex: String
+  age: String
+  status: String
+}
+
+"""Choose exact labels from earlyQuarterlyStatus.classifications. Omit a choice to browse."""
+input EarlyQuarterlyStatusChoices {
+  sex: String
+  age: String
+  status: String
+  quarter: String
+}
+
+"""Choose exact labels from annualEarlyIndustryLabour.classifications. Omit a choice to browse."""
+input AnnualEarlyIndustryLabourChoices {
+  status: String
+  sex: String
+  industry: String
+}
+
+"""Choose exact labels from quarterlyEarlyIndustryLabour.classifications. Omit a choice to browse."""
+input QuarterlyEarlyIndustryLabourChoices {
+  status: String
+  sex: String
+  industry: String
+  quarter: String
+}
+
+type LocalSupplyFacts {
+  """Customers on local electricity networks."""
+  customers: AnnualFact!
+  """Local customers without unplanned interruptions."""
+  uninterrupted: AnnualFact!
+  """Local customers with unplanned interruptions of at least twelve hours."""
+  longOutage: AnnualFact!
+}
+
+type PublicFilingFacts {
+  """Public sector payment orders filed against individuals in December."""
+  cases: AnnualFact!
+  """Total claimed from individuals in December."""
+  claimed: AnnualFact!
+  """Principal claimed from individuals in December."""
+  principal: AnnualFact!
+}
+
+type MovableAuctionFacts {
+  """Movable property sales closing in June."""
+  sales: AnnualFact!
+  """Amount paid for June auction sales."""
+  paid: AnnualFact!
+}
+
+type HistoricalRentFacts {
+  """Monthly January rent for two rooms and a kitchen."""
+  rent: AnnualFact!
+  """Annual change in January rent for two rooms and a kitchen."""
+  annualChange: AnnualFact!
+}
+
+type ApartmentSizeFacts {
+  """Dwellings in new ordinary apartment buildings."""
+  dwellings: AnnualFact!
+  """Mean living area per new apartment."""
+  area: AnnualFact!
+}
+
+type DisposableLevelFacts {
+  """Lower quartile of September disposable income."""
+  lower: AnnualFact!
+  """Median September disposable income."""
+  median: AnnualFact!
+  """Upper quartile of September disposable income."""
+  upper: AnnualFact!
+}
+
+type ResidentAgeFacts {
+  """Residents under five."""
+  youngest: AnnualFact!
+  """Residents aged eighty and over."""
+  oldest: AnnualFact!
+}
+
+type StudyTravelFacts {
+  """Women studying in their home municipality."""
+  local: AnnualFact!
+  """Women studying outside their home county."""
+  elsewhere: AnnualFact!
+}
+
+type IndustryBenchmarkFacts {
+  """Lower quartile manufacturing operating margin."""
+  lower: AnnualFact!
+  """Median manufacturing operating margin."""
+  median: AnnualFact!
+  """Upper quartile manufacturing operating margin."""
+  upper: AnnualFact!
+}
+
+type JobInflowFacts {
+  """Newly employed workers."""
+  entrants: AnnualFact!
+  """Workers changing jobs."""
+  changers: AnnualFact!
+}
+
+type SectorEmployeeFacts {
+  """Permanent private sector employees in November."""
+  permanent: AnnualFact!
+  """All private sector employees in November."""
+  employees: AnnualFact!
+}
+
+type IndustryHourFacts {
+  """Weekly hours worked in construction in the third quarter."""
+  construction: AnnualFact!
+  """Weekly hours worked in education in the third quarter."""
+  education: AnnualFact!
+}
+
+type LabourByBirthFacts {
+  """Employment rate among people born in Sweden."""
+  domestic: AnnualFact!
+  """Employment rate among people born abroad."""
+  abroad: AnnualFact!
 }

@@ -20,6 +20,19 @@ def run(query):
 
 
 cases = {
+    "energy.localSupply": "customers uninterrupted longOutage",
+    "debtEnforcement.publicFilings": "cases claimed principal",
+    "debtEnforcement.auctionResults": "sales paid",
+    "housing.historicalRents": "rent annualChange",
+    "housing.apartmentSizes": "dwellings area",
+    "householdEconomy.disposableIncomeLevels": "lower median upper",
+    "demography.residentAges": "youngest oldest",
+    "education.studyTravel": "local elsewhere",
+    "business.industryBenchmarks": "lower median upper",
+    "work.newJobs": "entrants changers",
+    "work.sectorEmployment": "permanent employees",
+    "work.industryHours": "construction education",
+    "work.labourByBirth": "domestic abroad",
     "finance.shareFlows": "purchases sales net",
     "work.octoberPay": "monthly hourly",
     "work.regionalPay": "women men",

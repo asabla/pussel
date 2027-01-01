@@ -1,0 +1,24 @@
+# Birthplace and citizenship describe different populations across all ages.
+query ResidentAgeBands {
+  discover(topic: "demography", search: "folkmängd åldersgrupp") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      residentAges(year: 2025) {
+        youngest { value unit source { publisher licence } }
+        oldest { value unit }
+      }
+    }
+    swedish: findSeries(selection: {
+      demography: { residentsByCitizenship: { citizenship: "Swedish", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    bornHere: findSeries(selection: {
+      demography: { residentsByBirthRegion: { birthplace: "Sweden", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# December cases against individuals and legal entities. Principal is included in the total claimed.
+query PublicPaymentOrders {
+  discover(topic: "debtEnforcement", search: "betalningsföreläggande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    debtEnforcement {
+      publicFilings(year: 2025) {
+        cases { value unit source { publisher licence } }
+        claimed { value unit }
+        principal { value unit }
+      }
+    }
+    entities: findSeries(selection: {
+      debtEnforcement: { publicPaymentClaims: { month: "December", respondent: "Legal entity", measure: "Cases" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

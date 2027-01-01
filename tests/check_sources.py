@@ -1441,10 +1441,40 @@ def monthly_enforcement_cells(spec, raw):
                 yield (*axes, metric), int(row["År"]), int(row[column])
 
 
+def monthly_totals(spec, raw):
+    totals = Counter()
+    for row in csv.DictReader(io.StringIO(raw.decode(spec["encoding"])), delimiter=";"):
+        if spec["report"] == "publicClaims":
+            respondent = spec["respondents"][row["Svarandets Typ"].lower()]
+            labels = spec["months"][row["Månad"]], respondent
+            year = int(row["År"])
+            totals[labels + ("Cases",), year] += int(row["Antal mål"])
+            totals[labels + ("Total claimed",), year] += int(
+                row["Sammanlagt totalt belopp"]
+            )
+            totals[labels + ("Principal",), year] += int(
+                row["Sammanlagt kapital belopp"]
+            )
+        else:
+            year, month, _ = map(int, row["Försäljningsslut"].split("-"))
+            label = spec["months"][str(month)]
+            totals[(label, "Sales"), year] += 1
+            totals[(label, "Amount paid"), year] += int(row["Betalat belopp (kr)"])
+    for (labels, year), total in totals.items():
+        yield labels, year, total
+
+
 def enforcement_cells(spec, raw):
+    if spec["report"] in ("publicClaims", "auctionSales"):
+        yield from monthly_totals(spec, raw)
+        return
     if spec["report"] in ("refunds", "exempt"):
         yield from monthly_enforcement_cells(spec, raw)
         return
+    yield from enforcement_outcomes(spec, raw)
+
+
+def enforcement_outcomes(spec, raw):
     if spec["report"] == "evictions":
         for row in csv.DictReader(io.StringIO(raw.decode("cp1252")), delimiter=";"):
             if row["Kommun"] == "SAKNAS":
@@ -1642,6 +1672,17 @@ def service_cells(plan, raw, source, cache, overrides):
 
 
 def electricity_market_cells(layout, raw):
+    if "counts" in layout:
+        for report in json.loads(raw):
+            columns, *rows = csv.reader(io.StringIO(report), delimiter=";")
+            totals = Counter()
+            for row in rows:
+                scope = layout.get("network") or layout["categories"][row[4]]
+                for field, name in layout["counts"].items():
+                    totals[(scope, name), int(row[0])] += int(row[columns.index(field)])
+            for (labels, year), total in totals.items():
+                yield labels, year, total
+        return
     if "contracts" not in layout:
         yield from grid_cells(layout, raw)
         return

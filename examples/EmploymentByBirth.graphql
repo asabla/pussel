@@ -1,0 +1,19 @@
+# The rates are percentages. Their annual changes are percentage points.
+query EmploymentByBirth {
+  discover(topic: "work", search: "arbetslöshetstal födelseland") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      labourByBirth(year: 2025) {
+        domestic { value unit source { publisher licence } }
+        abroad { value unit }
+      }
+    }
+    change: findSeries(selection: {
+      work: { annualParticipationByBirth: { indicator: "Employment rate", birthplace: "Abroad", statistic: "Annual change", sex: "All", age: "15–74" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

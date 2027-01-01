@@ -138,6 +138,35 @@ class SurveyWindow(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "publication window"):
                     survey_rows(codes[1 : count + 1], [7] * count, **options)
 
+    def test_income_history_must_be_continuous_through_september(self):
+        periods = [
+            f"{year}M{month:02}"
+            for year, last in [(2025, 12), (2026, 9)]
+            for month in range(1, last + 1)
+        ]
+        for key in ("TAB6809", "TAB6811"):
+            with self.subTest(key=key):
+                options = dict(key=key, period="monthly", throughYear=2026)
+                rows = survey_rows(periods, list(range(21)), **options)
+                self.assertEqual(len(rows), 12)
+                for changed in [
+                    periods[1:],
+                    periods + ["2026M10"],
+                    periods[:6] + periods[7:],
+                ]:
+                    with self.assertRaisesRegex(ValueError, "publication window"):
+                        survey_rows(changed, [1] * len(changed), **options)
+
+    def test_hours_require_the_reviewed_frequency_and_quarters(self):
+        quarters = [
+            f"{year}K{quarter}" for year in range(2001, 2027) for quarter in range(1, 5)
+        ]
+        reviewed = annual.reviewed_calendar_window
+        self.assertTrue(reviewed("TAB6522", "quarterly", quarters[:-1]))
+        self.assertFalse(reviewed("TAB6522", "quarterly", quarters))
+        self.assertFalse(reviewed("TAB6509", "quarterly", quarters[:-1]))
+        self.assertFalse(reviewed("TAB6522", "quarterly", quarters[1:-1]))
+
     def test_unreviewed_year_requires_a_new_decision(self):
         with self.assertRaisesRegex(ValueError, "publication window"):
             survey_rows(["2027"], [7], throughYear=2027)

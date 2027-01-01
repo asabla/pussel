@@ -1,0 +1,18 @@
+query ApartmentLayout {
+  discover(topic: "housing", search: "rumsenhet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      apartmentSizes(year: 2006) {
+        dwellings { value unit source { publisher licence } }
+        area { value unit }
+      }
+    }
+    rooms: findSeries(selection: {
+      housing: { newApartmentLayout: { measure: "Room units per dwelling" } }
+    }) {
+      edges { node { fact(year: 2006) { value unit } } }
+    }
+  }
+}

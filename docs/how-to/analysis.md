@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| What share of customers had a long power outage? | [Calculate the share of customers with long outages](#calculate-the-share-of-customers-with-long-outages) |
+| How did disposable income change after inflation? | [Compare September income](#compare-september-income) |
 | How much did a basic dental examination cost? | [Compare dental exam prices](#compare-dental-exam-prices) |
 | Did foreign investors buy more than they sold? | [Calculate net foreign purchases](#calculate-net-foreign-purchases) |
 | Did people in the lowest decile stay there the entire time? | [Measure income persistence](#measure-income-persistence) |
@@ -176,6 +178,20 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Calculate the share of customers with long outages
+
+1. Run [LocalOutages](../../examples/LocalOutages.graphql). Search for `elavbrott` to see the definition and the `networkConnections` concept.
+2. Use `localSupply.longOutage` for customers who experienced an unplanned interruption lasting at least twelve hours. Divide by `localSupply.customers` for the same year.
+3. For 2024, the calculation gives 18,847 ÷ 5,661,194 × 100, or **0.33%**. Change the year to 2025 and repeat with 77,714 and 5,654,332. The share rose to **1.37%**.
+
+The query also returns household points and regional interconnections. Each uses a different scope. Keep both out of the denominator. Customers with shorter interruptions can fall outside both `uninterrupted` and `longOutage`.
+
+## Compare September income
+
+Run [SeptemberIncome](../../examples/SeptemberIncome.graphql). In September 2026 the median for people aged 20 and over was 25.6 thousand SEK at current prices. The `change` selection asks for the published change from September 2025 at constant prices, **1.7%**.
+
+To compare people with income, set `statistic` to `"Recipient median change"`. Keep `prices`, `month`, `age` and `sex` unchanged. The experimental series excludes capital income and has incomplete pension and business income coverage. Use the same definition for both years.
 
 ## Compare dental exam prices
 

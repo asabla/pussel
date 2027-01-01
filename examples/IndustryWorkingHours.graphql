@@ -1,0 +1,19 @@
+# Weekly hours are expressed in millions, averaged over the third quarter.
+query IndustryWorkingHours {
+  discover(topic: "work", search: "faktiskt arbetad tid") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      industryHours(year: 2026) {
+        construction { value unit source { publisher licence } }
+        education { value unit }
+      }
+    }
+    health: findSeries(selection: {
+      work: { quarterlyIndustryHours: { employment: "All workers", industry: "Health and social care", statistic: "Estimate", sex: "All", quarter: "Q3" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

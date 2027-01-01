@@ -11,6 +11,21 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Electricity, income and work
+
+Each query pairs `discover` with a yearly view and one or more exact selections under `sweden.findSeries`. Search for `elavbrott`, `betalningsföreläggande` or `rörelsemarginal` to find the corresponding measures. The [coverage reference](coverage.md#electricity-income-and-work) lists providers and dates.
+
+| Subject | Examples | Interpretation |
+| --- | --- | --- |
+| Energy | [Local outages](../../examples/LocalOutages.graphql) | Customers and network points have different scopes. |
+| Debt enforcement | [Public payment orders](../../examples/PublicPaymentOrders.graphql) · [June auctions](../../examples/JuneAuctionSales.graphql) | Claimed amounts include principal. Auction amounts use the closing month. |
+| Housing | [Two-room rent](../../examples/TwoRoomRent.graphql) · [Apartment layout](../../examples/ApartmentLayout.graphql) | A rent margin is in SEK. Living area is in square metres per dwelling. |
+| Household economy | [September income](../../examples/SeptemberIncome.graphql) | Current-price levels and constant-price changes have separate selections. |
+| Demography | [Resident age bands](../../examples/ResidentAgeBands.graphql) | Birthplace and citizenship are distinct classifications. |
+| Education | [Study across counties](../../examples/StudyAcrossCounties.graphql) | The study location is relative to the student’s home. |
+| Business | [Manufacturing margins](../../examples/ManufacturingMargins.graphql) | Choose the industry classification before comparing quartiles. |
+| Work | [Industry entrants](../../examples/IndustryEntrants.graphql) · [November employment](../../examples/NovemberEmployment.graphql) · [Working hours](../../examples/IndustryWorkingHours.graphql) · [Employment by birthplace](../../examples/EmploymentByBirth.graphql) | Job flows use the ending year. Employment rates use percent and rate changes use percentage points. |
+
 ## Tax, trading and health
 
 Use `discover` with `nettohandel`, `studietimmar` or `jobbskatteavdrag` to find measures under `equityTrading`, `combinedWorkAndStudy` and `personalTaxLiability`. Each example requests discovery and observations together. The [coverage reference](coverage.md#tax-trading-and-health) lists reporting periods and attribution.
@@ -834,7 +849,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 10,730 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,791 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

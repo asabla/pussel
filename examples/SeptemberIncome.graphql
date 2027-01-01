@@ -1,0 +1,20 @@
+# Experimental income excluding capital income. Quartiles use current prices. The year-on-year change uses constant prices.
+query SeptemberIncome {
+  discover(topic: "householdEconomy", search: "individuell disponibel fasta") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      disposableIncomeLevels(year: 2026) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+    change: findSeries(selection: {
+      householdEconomy: { disposableIncomeByPriceBasis: { prices: "Constant", sex: "All", age: "20+", statistic: "Median change", month: "September" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

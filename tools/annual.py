@@ -856,8 +856,43 @@ def published_points(values, flags, start, stride, columns, through_year):
     return sorted(points, key=lambda point: point["year"])
 
 
+# These tables retain their history as new months and quarters arrive.
+# Pin both ends so a changed back series also requires review.
+CALENDAR_SERIES = {
+    "TAB6809": ("monthly", "2025M01", "2026M09"),
+    "TAB6811": ("monthly", "2025M01", "2026M09"),
+    "TAB6387": ("monthly", "2001M01", "2026M11"),
+    "TAB6509": ("monthly", "2001M01", "2026M11"),
+    "TAB6510": ("monthly", "2001M01", "2026M11"),
+    "TAB6512": ("monthly", "2005M01", "2026M11"),
+    "TAB6516": ("quarterly", "2001K1", "2026K3"),
+    "TAB6522": ("quarterly", "2001K1", "2026K3"),
+    "TAB6524": ("quarterly", "2001K1", "2026K3"),
+    "TAB6528": ("quarterly", "2005K1", "2026K3"),
+}
+
+
+def complete_calendar_series(period, codes, window):
+    frequency, start, end = window
+    if period != frequency:
+        return False
+    suffixes = (
+        [f"M{month:02}" for month in range(1, 13)]
+        if period == "monthly"
+        else ["K1", "K2", "K3", "K4"]
+    )
+    return codes == [
+        f"{year}{suffix}"
+        for year in range(int(start[:4]), int(end[:4]) + 1)
+        for suffix in suffixes
+        if start <= f"{year}{suffix}" <= end
+    ]
+
+
 def reviewed_calendar_window(key, period, codes):
     """Match the exact 2026 releases reviewed separately from annual surveys."""
+    if key in CALENDAR_SERIES:
+        return complete_calendar_series(period, codes, CALENDAR_SERIES[key])
     if period == "quarterly" and key == "TAB6730":
         return codes == ["2026K1", "2026K2", "2026K3"]
     if period != "monthly":

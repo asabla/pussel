@@ -1,0 +1,19 @@
+# Study location describes the relationship to home, independent of travel frequency.
+query StudyAcrossCounties {
+  discover(topic: "education", search: "studiependling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      studyTravel(year: 2025) {
+        local { value unit source { publisher licence } }
+        elsewhere { value unit }
+      }
+    }
+    withinCounty: findSeries(selection: {
+      education: { studyLocation: { sex: "Women", education: "Higher education", location: "Elsewhere in county" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

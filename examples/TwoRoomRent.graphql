@@ -1,0 +1,19 @@
+# The margin applies to the rent in SEK.
+query TwoRoomRent {
+  discover(topic: "housing", search: "januarihyra värdeår") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      historicalRents(year: 2003) {
+        rent { value unit source { publisher licence } }
+        annualChange { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      housing: { januaryRentByVintage: { yearBasis: "Construction", vintage: "All", layout: "Two rooms and kitchen", statistic: "Rent margin" } }
+    }) {
+      edges { node { fact(year: 2003) { value unit } } }
+    }
+  }
+}

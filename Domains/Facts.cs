@@ -1026,6 +1026,19 @@ public sealed partial class Discovery
         BindCareApplications();
         BindDeclaredPay();
         BindIncomeTaxCharges();
+        BindLocalSupply();
+        BindPublicFilings();
+        BindAuctionResults();
+        BindHistoricalRents();
+        BindApartmentSizes();
+        BindDisposableIncomeLevels();
+        BindResidentAges();
+        BindStudyTravel();
+        BindIndustryBenchmarks();
+        BindNewJobs();
+        BindSectorEmployment();
+        BindIndustryHours();
+        BindLabourByBirth();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -7258,6 +7271,88 @@ public sealed partial class Discovery
         Map("IncomeTaxChargeFacts.earnedIncomeCredit", "taxation.personalEarnedIncomeCredit", "SEK");
         Map("IncomeTaxChargeFacts.homeServicesCredit", "taxation.personalHomeServicesCredit", "SEK");
         Map("IncomeTaxChargeFacts.finalTax", "taxation.personalFinalTax", "SEK");
+    }
+
+    private void BindLocalSupply()
+    {
+        Map("LocalSupplyFacts.customers", "energy.localNetworkCustomers", "customers");
+        Map("LocalSupplyFacts.uninterrupted", "energy.localUninterruptedCustomers", "customers");
+        Map("LocalSupplyFacts.longOutage", "energy.localLongOutageCustomers", "customers");
+    }
+
+    private void BindPublicFilings()
+    {
+        Map("PublicFilingFacts.cases", "debtEnforcement.decemberPublicClaims", "cases");
+        Map("PublicFilingFacts.claimed", "debtEnforcement.decemberPublicClaimAmount", "SEK");
+        Map("PublicFilingFacts.principal", "debtEnforcement.decemberPublicPrincipal", "SEK");
+    }
+
+    private void BindAuctionResults()
+    {
+        Map("MovableAuctionFacts.sales", "debtEnforcement.juneAuctionSales", "sales");
+        Map("MovableAuctionFacts.paid", "debtEnforcement.juneAuctionPayments", "SEK");
+    }
+
+    private void BindHistoricalRents()
+    {
+        Map("HistoricalRentFacts.rent", "housing.twoRoomJanuaryRent", "SEK");
+        Map("HistoricalRentFacts.annualChange", "housing.twoRoomRentChange", "%");
+    }
+
+    private void BindApartmentSizes()
+    {
+        Map("ApartmentSizeFacts.dwellings", "housing.ordinaryNewApartments", "dwellings");
+        Map("ApartmentSizeFacts.area", "housing.newApartmentLivingArea", "square metres per dwelling");
+    }
+
+    private void BindDisposableIncomeLevels()
+    {
+        Map("DisposableLevelFacts.lower", "householdEconomy.septemberLowerIncome", "thousand SEK");
+        Map("DisposableLevelFacts.median", "householdEconomy.septemberMedianIncome", "thousand SEK");
+        Map("DisposableLevelFacts.upper", "householdEconomy.septemberUpperIncome", "thousand SEK");
+    }
+
+    private void BindResidentAges()
+    {
+        Map("ResidentAgeFacts.youngest", "demography.residentsUnderFive", "persons");
+        Map("ResidentAgeFacts.oldest", "demography.residentsEightyPlus", "persons");
+    }
+
+    private void BindStudyTravel()
+    {
+        Map("StudyTravelFacts.local", "education.womenStudyingLocally", "persons");
+        Map("StudyTravelFacts.elsewhere", "education.womenStudyingOutsideCounty", "persons");
+    }
+
+    private void BindIndustryBenchmarks()
+    {
+        Map("IndustryBenchmarkFacts.lower", "business.manufacturingLowerMargin", "%");
+        Map("IndustryBenchmarkFacts.median", "business.manufacturingMedianMargin", "%");
+        Map("IndustryBenchmarkFacts.upper", "business.manufacturingUpperMargin", "%");
+    }
+
+    private void BindNewJobs()
+    {
+        Map("JobInflowFacts.entrants", "work.newWorkerInflow", "persons");
+        Map("JobInflowFacts.changers", "work.jobChangerInflow", "persons");
+    }
+
+    private void BindSectorEmployment()
+    {
+        Map("SectorEmployeeFacts.permanent", "work.novemberPermanentEmployees", "thousand persons");
+        Map("SectorEmployeeFacts.employees", "work.novemberPrivateEmployees", "thousand persons");
+    }
+
+    private void BindIndustryHours()
+    {
+        Map("IndustryHourFacts.construction", "work.constructionHoursThirdQuarter", "million hours");
+        Map("IndustryHourFacts.education", "work.educationHoursThirdQuarter", "million hours");
+    }
+
+    private void BindLabourByBirth()
+    {
+        Map("LabourByBirthFacts.domestic", "work.domesticBirthEmploymentRate", "%");
+        Map("LabourByBirthFacts.abroad", "work.foreignBirthEmploymentRate", "%");
     }
 
     private void BindEcosystems()

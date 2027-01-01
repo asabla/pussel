@@ -2,13 +2,13 @@
 
 The snapshot spans 1950–2026. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
-The [latest additions](#trade-prices-and-health) include 2026 prices through November, adjusted commodity trade through October and GDP contributions through the third quarter. Check the reporting period before comparing years.
+The [latest additions](#electricity-income-and-work) include monthly labour estimates through November 2026, quarterly figures through the third quarter and disposable income through September. Check the reporting period before comparing years.
 
 Other 2026 data include regional political assignments, business register counts, business technology statistics, research appropriations, food composition and national health survey results. The 2026 register snapshots cover Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Many annual tables, including opening loan balances, end in 2025 or earlier.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,449 | 3,066,197 | 22,526,216 |
+| SCB PxWeb v2 | 3,505 | 3,160,635 | 23,195,981 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -23,9 +23,9 @@ Other 2026 data include regional political assignments, business register counts
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
 | Försäkringskassan, social insurance | 87 | 98,844 | 1,683,385 |
-| Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
+| Energimarknadsinspektionen, grid reliability, connections and contract prices | 5 | 408 | 4,190 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
-| Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
+| Kronofogden, debt enforcement | 14 | 4,151 | 31,449 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
@@ -106,9 +106,24 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,988** | **3,983,365** | **29,939,448** |
+| **Total** | **11,049** | **4,077,913** | **30,610,377** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,988 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,730 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,049 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,791 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Electricity, income and work
+
+Revision 5 on 1 January 2027 links 61 additional datasets from three existing feeds. The 54 measures and 30 direct series fields cover eight subjects. Together they add 94,548 series and 670,929 numeric observations. The ranges below span each feed’s new observations.
+
+| Feed | Inputs | Portal records | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 56 | 56 | 94,438 | 669,765 | 1970–2026 | CC0 1.0 |
+| Energimarknadsinspektionen | 3 | 3 | 14 | 222 | 2010–2025 | CC0 1.0 |
+| Kronofogden | 2 | 2 | 96 | 942 | 2015–2025 | CC0 1.0 |
+
+- The network reports cover local customers, regional points and customer groups. Each annual count sums distinct reporting units within a single report and category. Unreported categories have no observation.
+- Public payment orders start in 2015. Movable property auction sales start in 2019. The monthly figures count cases and sale records. One person may be involved more than once.
+- Industry benchmarks cover selected ratios by division in 2019–2024 and by broader section in 2025. Publication gaps remain missing. Population counts include statistical disclosure protection from 2025, so components may differ from totals.
+- The [query examples](graphql.md#electricity-income-and-work) distinguish survey levels, margins and changes. Labour estimates are unadjusted. The new income series excludes capital income and has incomplete coverage of occupational pensions and business income.
 
 ## Tax, trading and health
 

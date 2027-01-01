@@ -1,0 +1,20 @@
+# Compare the operating margin distribution with a second indicator for the same industry.
+query ManufacturingMargins {
+  discover(topic: "business", search: "rörelsemarginal") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      industryBenchmarks(year: 2025) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+    equity: findSeries(selection: {
+      business: { industryQuartiles: { classification: "2025 sections", industry: "Manufacturing", quartile: "Median", indicator: "Equity ratio" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -112,7 +112,35 @@ def insurance(raw, spec):
             )
 
 
+def network_counts(raw, spec):
+    for year, report in zip(spec["urls"], json.loads(raw), strict=True):
+        reader = csv.DictReader(report.splitlines(), delimiter=";")
+        if reader.fieldnames != spec["header"]:
+            raise ValueError("Unexpected network report columns")
+        seen = set()
+        totals = defaultdict(int)
+        for row in reader:
+            category = row.get("Customer_cat")
+            key = row["REL_ID"], category
+            if row["Year"] != year or not key[0] or key in seen or None in row:
+                raise ValueError("Invalid network reporting unit or year")
+            seen.add(key)
+            scope = spec["categories"][category] if category else spec["network"]
+            for field, measure in spec["counts"].items():
+                # A missing unit would understate the national count.
+                if not row[field] or not row[field].isdecimal():
+                    raise ValueError("Missing or invalid network count")
+                totals[scope, measure] += int(row[field])
+        if not seen:
+            raise ValueError("Empty network report")
+        for (scope, measure), total in sorted(totals.items()):
+            axes = dict(Scope=scope, Measure=measure)
+            yield annual_public.cell(axes, year, spec["unit"], total)
+
+
 def electricity_market(raw, spec):
+    if "counts" in spec:
+        return network_counts(raw, spec)
     if "contracts" in spec:
         return annual_public.contract_prices(raw, spec)
     return grid(raw, spec)
