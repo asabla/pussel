@@ -1,0 +1,13 @@
+query SupervisedCourses {
+  discover(topic: "adultEducation", search: "endast tillsyn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      supervisedCourses(year: 2025) {
+        entrants { value unit source { publisher licence } }
+        students { value unit }
+      }
+    }
+  }
+}

@@ -33,6 +33,50 @@ def survey_rows(periods, values, *, key="employment", **options):
 
 
 class SurveyWindow(unittest.TestCase):
+    def test_income_follow_up_uses_the_last_year(self):
+        for period, interval in [
+            ("annualTransition", "2023/2024"),
+            ("incomeTransition", "2019/2024"),
+            ("incomeRetention", "2019-2024"),
+        ]:
+            with self.subTest(period=period):
+                self.assertEqual(annual.period_end(period, interval, interval), 2024)
+
+    def test_mismatched_income_intervals_cannot_change_the_cohort(self):
+        for period, code, label in [
+            ("annualTransition", "2019/2024", "2019/2024"),
+            ("incomeTransition", "2019/2023", "2019/2023"),
+            ("incomeTransition", "2019/2024", "2018/2023"),
+            ("incomeRetention", "2019/2024", "2019/2024"),
+        ]:
+            with self.subTest(period=period, code=code):
+                with self.assertRaises(ValueError):
+                    annual.period_end(period, code, label)
+
+    def test_early_testing_labels_only_apply_to_weeks_eight_to_thirty_nine(self):
+        def columns(labels):
+            return annual.time_columns(
+                "FOHM-zPCRtestVhist",
+                {"provider": "FOHM", "period": "weekly"},
+                "Vecka",
+                list(labels),
+                {"Vecka": {"label": labels}},
+            )
+
+        self.assertEqual(
+            columns({"2020W08": "V 8", "2020W39": "V 39"}),
+            {"08": [(0, 2020)], "39": [(1, 2020)]},
+        )
+        for code, label in [
+            ("2020W07", "V 7"),
+            ("2020W40", "V 40"),
+            ("2021W08", "V 8"),
+            ("2020W08", "V 9"),
+        ]:
+            with self.subTest(code=code, label=label):
+                with self.assertRaisesRegex(ValueError, "invalid weekly period"):
+                    columns({code: label})
+
     def test_existing_releases_keep_their_cutoff(self):
         (row,) = survey_rows(["2026", "2025"], [42, 37])
         self.assertEqual(row["points"], [dict(year=2025, value=37, flag=None)])

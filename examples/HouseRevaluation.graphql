@@ -1,0 +1,14 @@
+# A ratio of 1.12 means that assessed values increased by 12% from 2020.
+query HouseRevaluation {
+  discover(topic: "housing", search: "taxeringsvärde småhus") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      houseRevaluation(year: 2021) {
+        plots { value unit source { publisher licence } }
+        developed { value unit }
+      }
+    }
+  }
+}

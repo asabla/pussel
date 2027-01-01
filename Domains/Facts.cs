@@ -983,6 +983,25 @@ public sealed partial class Discovery
         BindSicknessCaseloadByAge();
         BindSicknessByCondition();
         BindHousingSupplement();
+        BindDecileMovement();
+        BindTaxReturnEarnings();
+        BindIslandBuildings();
+        BindNovemberResidents();
+        BindRetailFootprint();
+        BindSchoolLeaverDestinations();
+        BindVocationalPaySpread();
+        BindVocationalParticipation();
+        BindStudyCircleParticipation();
+        BindSupervisedCourses();
+        BindVacantApartments();
+        BindCrowdingByHousingForm();
+        BindHouseRevaluation();
+        BindParticipationHistory();
+        BindPermanentEmployment();
+        BindIntestinalReports();
+        BindWeeklyTestActivity();
+        BindAutumnVaccination();
+        BindDecemberMaintenance();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -6951,6 +6970,122 @@ public sealed partial class Discovery
     {
         Map("HousingSupplementFacts.recipients", "incomeSupport.decemberSupplementRecipients", "persons");
         Map("HousingSupplementFacts.paid", "incomeSupport.decemberSupplementPaid", "thousand SEK");
+    }
+
+    private void BindDecileMovement()
+    {
+        Map("DecileMovementFacts.sameAtEnd", "householdEconomy.lowestDecileAtBothEnds", "persons");
+        Map("DecileMovementFacts.continuous", "householdEconomy.lowestDecileThroughout", "persons");
+    }
+
+    private void BindTaxReturnEarnings()
+    {
+        Map("TaxReturnEarningsFacts.assessed", "taxation.individualAssessedEarnings", "thousand SEK");
+        Map("TaxReturnEarningsFacts.taxable", "taxation.individualTaxableEarnings", "thousand SEK");
+    }
+
+    private void BindIslandBuildings()
+    {
+        Map("IslandBuildingFacts.residents", "landUse.adelsoResidents", "persons");
+        Map("IslandBuildingFacts.homes", "landUse.adelsoResidentialBuildings", "buildings");
+    }
+
+    private void BindNovemberResidents()
+    {
+        Map("NovemberResidentFacts.women", "demography.novemberWomen", "persons");
+        Map("NovemberResidentFacts.men", "demography.novemberMen", "persons");
+    }
+
+    private void BindRetailFootprint()
+    {
+        Map("RetailFootprintFacts.inside", "business.retailHectaresInsideLocalities", "hectares");
+        Map("RetailFootprintFacts.outside", "business.retailHectaresOutsideLocalities", "hectares");
+    }
+
+    private void BindSchoolLeaverDestinations()
+    {
+        Map("SchoolLeaverDestinationFacts.working", "education.leaversWorkingOnly", "persons");
+        Map("SchoolLeaverDestinationFacts.studying", "education.leaversStudyingOnly", "persons");
+        Map("SchoolLeaverDestinationFacts.both", "education.leaversCombiningWorkAndStudy", "persons");
+    }
+
+    private void BindVocationalPaySpread()
+    {
+        Map("VocationalPaySpreadFacts.lower", "adultEducation.vocationalIncomeLowerQuartile", "SEK");
+        Map("VocationalPaySpreadFacts.median", "adultEducation.vocationalGraduateMedian", "SEK");
+        Map("VocationalPaySpreadFacts.upper", "adultEducation.vocationalIncomeUpperQuartile", "SEK");
+    }
+
+    private void BindVocationalParticipation()
+    {
+        Map("VocationalParticipationFacts.distance", "adultEducation.vocationalDistanceEntrants", "persons");
+        Map("VocationalParticipationFacts.onSite", "adultEducation.vocationalCampusEntrants", "persons");
+    }
+
+    private void BindStudyCircleParticipation()
+    {
+        Map("StudyCircleParticipationFacts.women", "adultEducation.studyCircleWomen", "persons");
+        Map("StudyCircleParticipationFacts.men", "adultEducation.studyCircleMen", "persons");
+    }
+
+    private void BindSupervisedCourses()
+    {
+        Map("SupervisedCourseFacts.entrants", "adultEducation.supervisedCourseEntrants", "persons");
+        Map("SupervisedCourseFacts.students", "adultEducation.supervisedCourseStudents", "persons");
+    }
+
+    private void BindVacantApartments()
+    {
+        Map("VacantApartmentFacts.publicHousing", "housing.publicApartmentVacancyRate", "%");
+        Map("VacantApartmentFacts.privateHousing", "housing.privateApartmentVacancyRate", "%");
+    }
+
+    private void BindCrowdingByHousingForm()
+    {
+        Map("CrowdingByHousingFormFacts.rent", "housing.crowdingAmongRenters", "%");
+        Map("CrowdingByHousingFormFacts.cooperative", "housing.crowdingInCooperatives", "%");
+    }
+
+    private void BindHouseRevaluation()
+    {
+        Map("HouseRevaluationFacts.plots", "housing.unbuiltPlotValueRatio", "ratio");
+        Map("HouseRevaluationFacts.developed", "housing.developedHouseValueRatio", "ratio");
+    }
+
+    private void BindParticipationHistory()
+    {
+        Map("ParticipationHistoryFacts.domesticBorn", "work.historicalDomesticEmploymentRate", "%");
+        Map("ParticipationHistoryFacts.foreignBorn", "work.historicalForeignEmploymentRate", "%");
+    }
+
+    private void BindPermanentEmployment()
+    {
+        Map("PermanentEmploymentFacts.employees", "work.domesticEmployeesHistory", "thousand persons");
+        Map("PermanentEmploymentFacts.permanent", "work.permanentEmployeesHistory", "thousand persons");
+    }
+
+    private void BindIntestinalReports()
+    {
+        Map("IntestinalReportFacts.salmonella", "health.firstWeekSalmonella", "cases");
+        Map("IntestinalReportFacts.shigella", "health.firstWeekShigella", "cases");
+    }
+
+    private void BindWeeklyTestActivity()
+    {
+        Map("WeeklyTestActivityFacts.tests", "health.weekFortyPcrTests", "tests");
+        Map("WeeklyTestActivityFacts.testedPerHundredThousand", "health.weekFortyTestingReach", "persons per 100,000 residents");
+    }
+
+    private void BindAutumnVaccination()
+    {
+        Map("AutumnVaccinationFacts.age65To74", "immunisation.autumnCovidCoverage65To74", "%");
+        Map("AutumnVaccinationFacts.age75Plus", "immunisation.autumnCovidCoverage75Plus", "%");
+    }
+
+    private void BindDecemberMaintenance()
+    {
+        Map("DecemberMaintenanceFacts.regular", "familySupport.regularMaintenanceChildren", "persons");
+        Map("DecemberMaintenanceFacts.extended", "familySupport.extendedMaintenanceChildren", "persons");
     }
 
     private void BindEcosystems()

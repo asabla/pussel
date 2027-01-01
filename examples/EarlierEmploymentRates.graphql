@@ -1,0 +1,14 @@
+# Use the same historical survey definitions for both groups.
+query EarlierEmploymentRates {
+  discover(topic: "work", search: "arbetskraftstillhörighet född") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      participationHistory(year: 2020) {
+        domesticBorn { value unit source { publisher licence } }
+        foreignBorn { value unit }
+      }
+    }
+  }
+}

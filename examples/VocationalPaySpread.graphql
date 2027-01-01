@@ -1,0 +1,15 @@
+# The income percentiles refer to working graduates one year after graduation.
+query VocationalPaySpread {
+  discover(topic: "adultEducation", search: "yrkeshögskolan median") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      vocationalPaySpread(year: 2019) {
+        lower { value unit source { publisher licence } }
+        median { value unit }
+        upper { value unit }
+      }
+    }
+  }
+}

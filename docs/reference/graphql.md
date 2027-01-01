@@ -11,6 +11,21 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Income mobility and participation
+
+Search `discover` for `nettoinkomst decil`, `handelsområden` or `vaccinationstäckning höst`. The concepts `incomeMobility`, `commercialAreas` and `adultVaccination` connect the measures to related topics. Each example requests discovery and facts together. See [coverage and reporting periods](coverage.md#income-mobility-and-participation).
+
+| Subject | Examples | Interpretation |
+| --- | --- | --- |
+| Income and taxation | [Income rank](../../examples/IncomeMobility.graphql) · [Tax returns](../../examples/IndividualTaxReturns.graphql) | Rank refers to an interval ending in the selected year. Tax returns use filing year. |
+| Population and land | [Islands](../../examples/IslandBuildings.graphql) · [November residents](../../examples/NovemberPopulation.graphql) · [Retail areas](../../examples/RetailFootprint.graphql) | Island counts distinguish residents and buildings. Retail area is in hectares. |
+| Education | [School leavers](../../examples/SchoolLeaverDestinations.graphql) · [Graduate income](../../examples/VocationalPaySpread.graphql) · [Study format](../../examples/VocationalParticipation.graphql) | Follow-up intervals apply to the selected cohort. Pay percentiles cover working graduates. |
+| Adult learning | [Study circles](../../examples/StudyCircleParticipants.graphql) · [Supervised courses](../../examples/SupervisedCourses.graphql) | Study circle participants use their place of residence. Entrants can also count as students. |
+| Housing | [Vacancies](../../examples/ApartmentVacancies.graphql) · [Crowding](../../examples/CrowdingByTenure.graphql) · [Revaluation](../../examples/HouseRevaluation.graphql) | Vacancy margins use percentage points. A valuation ratio of 1 means no change. |
+| Employment | [Employment by birthplace](../../examples/EarlierEmploymentRates.graphql) · [Permanent contracts](../../examples/PermanentEmployment.graphql) | The historical labour survey reports rates in percent and employee counts in thousands. |
+| Public health | [Enteric infections](../../examples/EntericInfections.graphql) · [Weekly testing](../../examples/WeeklyTesting.graphql) · [Autumn vaccination](../../examples/AutumnVaccination.graphql) | Compare the same week across years. The vaccination example covers the campaign starting in October 2026. |
+| Family support | [December maintenance](../../examples/DecemberMaintenance.graphql) | Select one role, support type and month before comparing age groups. |
+
 ## Trade, prices and health
 
 Use `discover` with a term such as `varuimport`, `lönespridning` or `diagnosavsnitt`. Follow the concept to its related measures and query paths. Each example includes a discovery query and a data selection. The [coverage reference](coverage.md#trade-prices-and-health) lists reporting windows and licences.
@@ -803,7 +818,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 10,570 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,641 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

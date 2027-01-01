@@ -1,0 +1,18 @@
+query EntericInfections {
+  discover(topic: "health", search: "salmonella shigella") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      intestinalReports(year: 2025) {
+        salmonella { value unit source { publisher licence } }
+        shigella { value unit }
+      }
+    }
+    weekTwo: findSeries(selection: {
+      health: { weeklyEntericReports: { infection: "Salmonella", exposure: "All", week: "2", statistic: "Cases", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

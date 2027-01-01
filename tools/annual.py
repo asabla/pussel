@@ -165,6 +165,18 @@ def period_end(period, code, label):
         )
         return int(code[:4])
 
+    if period in ("incomeTransition", "incomeRetention", "annualTransition"):
+        # The selected year closes the interval. Five-year follow-ups include six observations.
+        separator = "-" if period == "incomeRetention" else "/"
+        years = 1 if period == "annualTransition" else 5
+        require(
+            code == label and re.fullmatch(r"[0-9]{4}" + separator + r"[0-9]{4}", code),
+            "Invalid income interval",
+        )
+        start, end = map(int, code.split(separator))
+        require(end == start + years, "Unexpected income follow-up length")
+        return end
+
     if period == "academic":
         require(re.fullmatch(r"[0-9]{4}/[0-9]{2}", code), "Invalid academic year")
         end = int(code[:4]) + 1
@@ -658,6 +670,11 @@ def time_dimension(key, plan, ids):
     if provider == "FOHM" and plan.get("period") == "daily":
         return "Dag"
     if provider == "FOHM" and plan.get("period") == "weekly":
+        if key == "FOHM-zPCRtestVhist":
+            require(
+                "År" not in ids and "År och vecka" not in ids, key + " ambiguous week"
+            )
+            return "Vecka"
         return "År och vecka"
     if provider == "FOHM" and plan.get("period") in ("monthly", "quarterly"):
         expected = (
@@ -792,7 +809,16 @@ def calendar_columns(key, plan, axis, codes, categories):
         label = categories[axis]["label"][code]
         if health and period == "weekly":
             week = re.fullmatch(r"([0-9]{4})W([0-9]{2})", code)
-            valid = week and label == f"{week[1]} v {int(week[2])}"
+            if axis == "Vecka":
+                # The early testing release prints the year only in the code.
+                valid = (
+                    week
+                    and week[1] == "2020"
+                    and 8 <= int(week[2]) <= 39
+                    and label == f"V {int(week[2])}"
+                )
+            else:
+                valid = week and label == f"{week[1]} v {int(week[2])}"
         elif health:
             valid = prescription_period(code, label, period == "quarterly")
         else:

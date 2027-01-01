@@ -1,0 +1,14 @@
+# The year is the filing year. Both amounts are in thousands of SEK.
+query IndividualTaxReturns {
+  discover(topic: "taxation", search: "taxerad förvärvsinkomst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      taxReturnEarnings(year: 2021) {
+        assessed { value unit source { publisher licence } }
+        taxable { value unit }
+      }
+    }
+  }
+}

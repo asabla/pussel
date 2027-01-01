@@ -1,0 +1,20 @@
+# Keep the 2015/2016 school cohort fixed when changing the follow-up interval.
+query SchoolLeaverDestinations {
+  discover(topic: "education", search: "gymnasieskolan uppföljning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    education {
+      schoolLeaverDestinations(year: 2016) {
+        working { value unit source { publisher licence } }
+        studying { value unit }
+        both { value unit }
+      }
+    }
+    threeYearsLater: findSeries(selection: {
+      education: { schoolLeaverActivities: { activity: "Working", followUp: "3 years", programme: "All", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2016) { value unit } } }
+    }
+  }
+}

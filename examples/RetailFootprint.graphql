@@ -1,0 +1,18 @@
+query RetailFootprint {
+  discover(topic: "business", search: "handelsområden tätort") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    business {
+      retailFootprint(year: 2020) {
+        inside { value unit source { publisher licence } }
+        outside { value unit }
+      }
+    }
+    employees: findSeries(selection: {
+      business: { retailClustersByLocation: { location: "Inside localities", statistic: "Employees" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

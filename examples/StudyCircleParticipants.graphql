@@ -1,0 +1,13 @@
+query StudyCircleParticipants {
+  discover(topic: "adultEducation", search: "studieförbund studiecirkel") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      studyCircleParticipation(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

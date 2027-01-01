@@ -1,0 +1,19 @@
+# Several dwellings can share a residential building.
+query IslandBuildings {
+  discover(topic: "landUse", search: "öar bostadsbyggnader") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    landUse {
+      islandBuildings(year: 2020) {
+        residents { value unit source { publisher licence } }
+        homes { value unit }
+      }
+    }
+    allBuildings: findSeries(selection: {
+      landUse: { populationByIsland: { island: "Adelsön", statistic: "Buildings" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

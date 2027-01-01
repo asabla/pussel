@@ -1,0 +1,19 @@
+# Children and recipient parents count different populations.
+query DecemberMaintenance {
+  discover(topic: "familySupport", search: "underhållsstöd barn") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    familySupport {
+      decemberMaintenance(year: 2025) {
+        regular { value unit source { publisher licence } }
+        extended { value unit }
+      }
+    }
+    youngChildren: findSeries(selection: {
+      familySupport: { maintenanceByAge: { month: "December", role: "Child", support: "Regular", sex: "All", age: "0–6", statistic: "People" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

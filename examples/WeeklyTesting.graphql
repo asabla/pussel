@@ -1,0 +1,19 @@
+# Week 40 counts all tests and reports people tested per 100,000. The early series reports people tested in week 8.
+query WeeklyTesting {
+  discover(topic: "health", search: "PCR tester") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    health {
+      weeklyTestActivity(year: 2020) {
+        tests { value unit source { publisher licence } }
+        testedPerHundredThousand { value unit }
+      }
+    }
+    weekEight: findSeries(selection: {
+      health: { earlyTestingWeeks: { result: "Tested", week: "8" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}

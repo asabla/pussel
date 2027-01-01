@@ -1,0 +1,13 @@
+query NovemberPopulation {
+  discover(topic: "demography", search: "folkmängd november") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      novemberResidents(year: 2026) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+  }
+}

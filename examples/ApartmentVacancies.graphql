@@ -1,0 +1,19 @@
+# The survey measures vacancies on 1 September. The margin is in percentage points.
+query ApartmentVacancies {
+  discover(topic: "housing", search: "lediga lägenheter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      vacantApartments(year: 2024) {
+        publicHousing { value unit source { publisher licence } }
+        privateHousing { value unit }
+      }
+    }
+    privateMargin: findSeries(selection: {
+      housing: { apartmentVacancies: { owner: "Private", size: "All", statistic: "Rate margin" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

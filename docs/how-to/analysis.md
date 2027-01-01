@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| Did people in the lowest decile stay there the entire time? | [Measure income persistence](#measure-income-persistence) |
+| What did school leavers do one and three years later? | [Follow one school cohort](#follow-one-school-cohort) |
 | How much did vehicle exports exceed imports? | [Calculate the vehicle trade balance](#calculate-the-vehicle-trade-balance) |
 | What share of recipients had a stress-related diagnosis? | [Compare benefit recipients by diagnosis](#compare-benefit-recipients-by-diagnosis) |
 | How do I find the same neighbourhood across subjects? | [Compare neighbourhood indicators](#compare-neighbourhood-indicators) |
@@ -172,6 +174,22 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Measure income persistence
+
+Run [IncomeMobility](../../examples/IncomeMobility.graphql) with `householdEconomy` installed. The year 2024 selects the interval from 2019 to 2024. The comparison covers people aged 20 or older at the start and includes capital gains and losses.
+
+1. Read `sameAtEnd`. In 2019 and 2024, 356,629 people were in the lowest net income decile at both dates.
+2. Read `continuous`. Of those, 243,181 stayed in the lowest decile throughout the interval.
+3. Subtract the second count from the first. **113,448 people** left the lowest decile at least once and returned by 2024.
+
+To see where else people ended up, change `toDecile` in the detailed selection. The example counts 99,928 people who started in decile 1 and ended in decile 2. They fall outside the endpoint count above. Use `yearsInIncomeGroup` to investigate how many follow-up years people spent in their original group.
+
+## Follow one school cohort
+
+Run [SchoolLeaverDestinations](../../examples/SchoolLeaverDestinations.graphql) with `education` installed. Keep `year: 2016` for the cohort that left upper secondary school in 2015/2016. Change `followUp` to compare outcomes after different intervals.
+
+After one year, 38,645 people were working only and 14,030 combined work and study. After three years, 32,645 were working only. Compare the working-only counts directly. The difference cannot tell you which individuals changed activities. For a later cohort, check the available years first. The three-year result for the 2019 cohort is missing.
 
 ## Calculate the vehicle trade balance
 

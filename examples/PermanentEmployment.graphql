@@ -1,0 +1,13 @@
+query PermanentEmployment {
+  discover(topic: "work", search: "fast anställda") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      permanentEmployment(year: 2020) {
+        employees { value unit source { publisher licence } }
+        permanent { value unit }
+      }
+    }
+  }
+}

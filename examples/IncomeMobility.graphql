@@ -1,0 +1,19 @@
+# Follow the same starting group from 2019 to 2024. The continuous group is a subset of the endpoint count.
+query IncomeMobility {
+  discover(topic: "householdEconomy", search: "nettoinkomst decil") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      decileMovement(year: 2024) {
+        sameAtEnd { value unit source { publisher licence } }
+        continuous { value unit }
+      }
+    }
+    movedUpOne: findSeries(selection: {
+      householdEconomy: { netIncomeTransitions: { capitalGains: "Included", age: "20+", sex: "All", fromDecile: "1", toDecile: "2", statistic: "People" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query CrowdingByTenure {
+  discover(topic: "housing", search: "trångbodda norm") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      crowdingByHousingForm(year: 2013) {
+        rent { value unit source { publisher licence } }
+        cooperative { value unit }
+      }
+    }
+  }
+}

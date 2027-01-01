@@ -2226,6 +2226,11 @@ def calendar_year(axis, labels, code, provider, period=None):
             assert labels[code] == f"1 juli {start} - 30 juni {end}"
         return int(end)
 
+    if period in ("incomeTransition", "incomeRetention"):
+        separator = "/" if period == "incomeTransition" else "-"
+        end = int(labels[code].split(separator)[1])
+        assert code == labels[code] == f"{end - 5}{separator}{end}"
+        return end
     if provider == "SCB" and "/" in labels[code]:
         if period == "calendarSuffix":
             year = int(code.split("/")[0])
@@ -2267,6 +2272,10 @@ def source_period(time, period, year, coords, periods, years):
         return periods[f"{year}-{day[:2]}-{day[2:]}"]
     if period == "daily":
         return f"{year}D{coords['CalendarDay']}"
+    if time == "Vecka":
+        code = periods[f"V {int(coords['Week'])}"]
+        assert code == f"{year}W{coords['Week']}"
+        return code
     if time == "År och vecka":
         return periods[f"{year} V {int(coords['Week'])}"]
     if period == "weekly":
@@ -2306,6 +2315,7 @@ def check_table(source, raw, series, plan, migration):
         )
         # In citizenship tables Period selects a part of the year given by Tid.
         or (k == "Period" and source["provider"] == "FOHM")
+        or (k == "Vecka" and key == "FOHM-zPCRtestVhist")
         or k.startswith("År (")
     )
     time_labels = table["dimension"][time]["category"]["label"]
@@ -2349,7 +2359,7 @@ def check_table(source, raw, series, plan, migration):
     ):
         code = coords[dims.index(time)]
         year = (
-            int(time_labels[code][:4])
+            int(code[:4] if time == "Vecka" else time_labels[code][:4])
             if subannual
             else calendar_year(
                 time, time_labels, code, source["provider"], plan.get("period")

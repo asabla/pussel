@@ -1,0 +1,13 @@
+query VocationalParticipation {
+  discover(topic: "adultEducation", search: "yrkeshögskolan distans") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    adultEducation {
+      vocationalParticipation(year: 2025) {
+        distance { value unit source { publisher licence } }
+        onSite { value unit }
+      }
+    }
+  }
+}

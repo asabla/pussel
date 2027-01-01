@@ -1,0 +1,19 @@
+# Coverage starts on 1 October 2026 and uses the August population.
+query AutumnVaccination {
+  discover(topic: "immunisation", search: "vaccinationstäckning höst") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    immunisation {
+      autumnVaccination(year: 2026) {
+        age65To74 { value unit source { publisher licence } }
+        age75Plus { value unit }
+      }
+    }
+    vaccinated: findSeries(selection: {
+      immunisation: { adultCovidVaccination: { age: "75+", statistic: "Vaccinated" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

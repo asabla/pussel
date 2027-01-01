@@ -8,7 +8,7 @@ Other 2026 data include regional political assignments, business register counts
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,318 | 2,788,725 | 20,534,805 |
+| SCB PxWeb v2 | 3,380 | 2,954,873 | 21,525,445 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -22,14 +22,14 @@ Other 2026 data include regional political assignments, business register counts
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 81 | 83,776 | 1,437,045 |
+| Försäkringskassan, social insurance | 82 | 95,563 | 1,631,207 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,632 | 565,566 | 3,014,548 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,640 | 573,938 | 3,064,181 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
@@ -106,9 +106,26 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,841** | **3,682,291** | **27,650,912** |
+| **Total** | **10,912** | **3,868,598** | **28,885,347** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,841 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,570 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,912 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,641 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Income mobility and participation
+
+Revision 3 on 1 January 2027 adds 71 previously unlinked portal datasets across 17 subjects. They supply 186,307 series and 1,234,435 numeric observations through 61 measures and 40 direct series fields. The years span each feed’s new observations. Individual measures can have shorter windows and gaps.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2, including one agricultural table from Jordbruksverket | 62 | 166,148 | 990,640 | 1975–2026 | CC0 1.0 |
+| Folkhälsomyndigheten | 8 | 8,372 | 49,633 | 2010–2026 | CC0 1.0 |
+| Försäkringskassan | 1 | 11,787 | 194,162 | 2007–2025 | CC BY 4.0 |
+
+- Income mobility uses the final year of an interval. Net income follows people for five years. The disposable income comparison spans one year. Age groups for the five-year tables use age at the start.
+- Education follow-ups use the year the cohort finished school. Vocational students appear under two geographic classifications. Choose one to avoid counting the same students twice.
+- Housing censuses cover historical periods from 1975 to 1990. Apartment vacancy surveys measure the open market on 1 September. Earlier labour surveys end in 2020 and use the definitions in force then.
+- Island figures cover surveyed islands without a mainland bridge. Retail areas and broader business areas can overlap.
+- Early PCR testing covers weeks 8–39 of 2020. Separate measures cover test volumes and people tested per 100,000 from week 40. Autumn vaccination counts start on 1 October 2026 and can lag registration. Coverage uses the August population and age at year end.
+- Maintenance support distinguishes children, recipients and liable parents. Amounts use thousands of SEK for totals and SEK for medians. Credit Försäkringskassan when reusing the data.
 
 ## Trade, prices and health
 
