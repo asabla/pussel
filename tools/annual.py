@@ -825,6 +825,23 @@ def published_points(values, flags, start, stride, columns, through_year):
     return sorted(points, key=lambda point: point["year"])
 
 
+def reviewed_calendar_window(key, period, codes):
+    """Match the exact 2026 releases reviewed separately from annual surveys."""
+    if period == "quarterly" and key == "TAB6730":
+        return codes == ["2026K1", "2026K2", "2026K3"]
+    if period != "monthly":
+        return False
+
+    # The price releases include November. Adjusted trade ends in October.
+    if key in ("TAB6479", "TAB6599", "TAB1030", "TAB2652"):
+        last_month = 11
+    elif key in ("TAB6964", "TAB6966"):
+        last_month = 10
+    else:
+        return False
+    return codes == [f"2026M{month:02}" for month in range(1, last_month + 1)]
+
+
 def jsonstat(key, plan, raw, source):
     d = json.loads(raw)
     ids, sizes = d["id"], d["size"]
@@ -863,7 +880,8 @@ def jsonstat(key, plan, raw, source):
                     and plan.get("period") in (None, "fourYear")
                 )
                 or (
-                    provider == "SCB" and plan.get("period") in ("monthly", "quarterly")
+                    provider == "SCB"
+                    and reviewed_calendar_window(key, plan.get("period"), time_codes)
                 )
             ),
             key + " unreviewed publication window",

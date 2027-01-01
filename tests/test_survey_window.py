@@ -6,7 +6,7 @@ import unittest
 import annual
 
 
-def survey_rows(periods, values, **options):
+def survey_rows(periods, values, *, key="employment", **options):
     def category(labels):
         codes = {label: index for index, label in enumerate(labels)}
         return {"category": {"index": codes, "label": {code: code for code in codes}}}
@@ -29,7 +29,7 @@ def survey_rows(periods, values, **options):
         "measureUnits": {"estimate": "percent"},
         **options,
     }
-    return list(annual.jsonstat("employment", plan, json.dumps(table), {}))
+    return list(annual.jsonstat(key, plan, json.dumps(table), {}))
 
 
 class SurveyWindow(unittest.TestCase):
@@ -58,6 +58,23 @@ class SurveyWindow(unittest.TestCase):
             with self.subTest(period=period):
                 with self.assertRaisesRegex(ValueError, "publication window"):
                     survey_rows([code], [7], period=period, throughYear=2026)
+
+    def test_prices_trade_and_growth_keep_their_reviewed_periods(self):
+        months = [f"2026M{month:02}" for month in range(1, 13)]
+        quarters = ["2026K1", "2026K2", "2026K3", "2026K4"]
+        for key, period, codes, count in [
+            ("TAB6479", "monthly", months, 11),
+            ("TAB6964", "monthly", months, 10),
+            ("TAB6730", "quarterly", quarters, 3),
+        ]:
+            with self.subTest(key=key):
+                options = dict(key=key, period=period, throughYear=2026)
+                rows = survey_rows(codes[:count], [7] * count, **options)
+                self.assertEqual(len(rows), count)
+                with self.assertRaisesRegex(ValueError, "publication window"):
+                    survey_rows(codes[: count + 1], [7] * (count + 1), **options)
+                with self.assertRaisesRegex(ValueError, "publication window"):
+                    survey_rows(codes[1 : count + 1], [7] * count, **options)
 
     def test_unreviewed_year_requires_a_new_decision(self):
         with self.assertRaisesRegex(ValueError, "publication window"):
