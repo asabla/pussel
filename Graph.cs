@@ -959,6 +959,18 @@ public static class Graph
             RegisterAnnualFields("SwedishMigration", "childAsylum");
             RegisterAnnualFields("SwedishWork", "privateSectorPay", "governmentPayByOccupation", "sicknessAbsence", "hiringRates", "labourByOrigin", "retirementExposure");
             RegisterAnnualFields("SwedishSocialConditions", "weeklyHousework");
+            RegisterAnnualFields("SwedishDemography", "countyExchange");
+            RegisterAnnualFields("SwedishIncomeSupport", "sicknessFrequency");
+            RegisterAnnualFields("SwedishTaxation", "contributionSavings", "capitalIncomeTax");
+            RegisterAnnualFields("SwedishHouseholdEconomy", "equivalisedIncome");
+            RegisterAnnualFields("SwedishPensions", "privateSaving");
+            RegisterAnnualFields("SwedishHousing", "historicalRentLevels", "historicDwellingSize");
+            RegisterAnnualFields("SwedishTransport", "roadFootprint");
+            RegisterAnnualFields("SwedishAgriculture", "farmLandUse");
+            RegisterAnnualFields("SwedishCommerce", "monthlyGoods");
+            RegisterAnnualFields("SwedishWork", "regionalEmployeePay", "publicStaffing", "manualHourlyEstimate", "youthDisconnection");
+            RegisterAnnualFields("SwedishElections", "municipalElectorate");
+            RegisterAnnualFields("SwedishHigherEducation", "higherEducationEntry");
             RegisterAnnualFields("SwedishConnectivity", "gigabitAccess");
             RegisterAnnualFields("SwedishHousing", "tenureMix");
             RegisterAnnualFields("SwedishPropertyMarket", "propertyTransfers");

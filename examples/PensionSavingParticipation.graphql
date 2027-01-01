@@ -1,0 +1,13 @@
+query PensionSavingParticipation {
+  discover(topic: "pensions", search: "privat pensionssparande") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    pensions {
+      privateSaving(year: 2015) {
+        earners { value unit source { publisher licence } }
+        share { value unit }
+      }
+    }
+  }
+}

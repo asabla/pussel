@@ -20,6 +20,23 @@ def run(query):
 
 
 cases = {
+    "demography.countyExchange": "toStockholm toUppsala",
+    "incomeSupport.sicknessFrequency": "women men",
+    "taxation.contributionSavings": "general regional",
+    "taxation.capitalIncomeTax": "tax reduction",
+    "householdEconomy.equivalisedIncome": "mean median",
+    "pensions.privateSaving": "earners share",
+    "housing.historicalRentLevels": "annual area",
+    "housing.historicDwellingSize": "apartments houses",
+    "transport.roadFootprint": "corridor carriageway",
+    "agriculture.farmLandUse": "arable pasture",
+    "commerce.monthlyGoods": "imports exports",
+    "work.regionalEmployeePay": "monthly basic",
+    "work.publicStaffing": "employees equivalents",
+    "work.manualHourlyEstimate": "hourly margin",
+    "work.youthDisconnection": "people share",
+    "elections.municipalElectorate": "swedish foreign",
+    "higherEducation.higherEducationEntry": "leavers entrants rate",
     "food.foodDeliveries": "milk flour",
     "agriculture.farmWorkforce": "total family",
     "economy.meatTrade": "imports exports",

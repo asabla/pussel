@@ -21,6 +21,45 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def contribution_report(self, rows, **options):
+        header = "Typ av skattebetalare;Genus;Avgift;Belopp före nedsättning;Belopp efter nedsättning;Nedsatt belopp;Antal"
+        part = dict(
+            encoding="utf-8",
+            fees={"Allmän löneavgift": "Payroll levy"},
+            header=header.split(";"),
+            **options,
+        )
+        lines = [header]
+        for sex, amounts in rows:
+            lines.append(f"Fysiska personer;{sex};Allmän löneavgift;{amounts}")
+        return annual_public.contribution_rows("\n".join(lines).encode(), part, "2024")
+
+    def test_fee_reductions_preserve_zero_and_reconcile_by_sex(self):
+        rows = [("Män", "4;4;0;0"), ("Alla", "9;6;3;1"), ("Kvinnor", "5;2;3;1")]
+        report = self.contribution_report(rows)
+        self.assertEqual(report["Payroll levy", "Men"], (4, 4, 0, 0))
+        with self.assertRaisesRegex(ValueError, "Missing contribution breakdown"):
+            self.contribution_report(rows[:-1])
+        with self.assertRaisesRegex(ValueError, "Inconsistent contribution totals"):
+            self.contribution_report(rows[:-1] + [("Kvinnor", "5;3;2;1")])
+        with self.assertRaisesRegex(ValueError, "Inconsistent contribution reduction"):
+            self.contribution_report(rows[:-1] + [("Kvinnor", "5;2;2;1")])
+
+    def test_corrected_levy_publishes_only_the_reduction(self):
+        report = self.contribution_report([("Alla", ";;23;")], levyCorrection=True)
+        self.assertEqual(report, {("Payroll levy", "All"): (None, None, 23, None)})
+        with self.assertRaisesRegex(ValueError, "Unexpected payroll levy correction"):
+            self.contribution_report([("Alla", ";;-23;")], levyCorrection=True)
+
+    def test_national_code_requires_the_country_label(self):
+        plan = dict(provider="SCB", nationalCode="SE0")
+        region = {"Region": ["SE0"]}
+        labels = {"Region": {"label": {"SE0": "Sverige"}}}
+        annual.validate_national_region("test", plan, region, labels)
+        labels["Region"]["label"]["SE0"] = "Stockholm"
+        with self.assertRaisesRegex(ValueError, "national total"):
+            annual.validate_national_region("test", plan, region, labels)
+
     def test_survey_export_keeps_scale_and_population_when_a_margin_is_missing(self):
         group = dict(
             field="housingSurvey",

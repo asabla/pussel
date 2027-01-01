@@ -1,0 +1,19 @@
+# Rates per 1,000 estimated insured residents. December is a snapshot.
+query SicknessFrequency {
+  discover(topic: "incomeSupport", search: "pågående sjukfall") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    incomeSupport {
+      sicknessFrequency(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    stockholm: findSeries(selection: {
+      incomeSupport: { ongoingSicknessRate: { month: "December", sex: "Women", age: "16–64", county: "Stockholm" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

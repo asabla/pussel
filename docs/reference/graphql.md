@@ -11,6 +11,21 @@ Use `POST /graphql` for operations, `GET /graphql?sdl` for the effective schema 
 | `coverage` | Counts for the catalogue and annual snapshot |
 | `portal` | Metadata and links to concepts and measures when available |
 
+## Neighbourhoods, work and income
+
+Each example includes a discovery query. See the [coverage reference](coverage.md#neighbourhoods-work-and-income) for reporting periods, attribution and gaps.
+
+| Question | Examples | What to keep fixed |
+| --- | --- | --- |
+| How do local conditions compare? | [Neighbourhood profile](../../examples/NeighbourhoodProfile.graphql) · [National income](../../examples/LivingStandardSummary.graphql) | Geography, income definition and age range |
+| How do county figures differ? | [Moves in both directions](../../examples/CountyExchange.graphql) · [Sickness frequency](../../examples/SicknessFrequency.graphql) | Direction for moves, month and insured population for rates |
+| Who receives tax relief or saves privately? | [Contribution reductions](../../examples/ContributionSavings.graphql) · [Capital tax](../../examples/CapitalIncomeTax.graphql) · [Pension saving](../../examples/PensionSavingParticipation.graphql) | Scheme, currency scale and eligible population |
+| How does pay relate to employment? | [Regional pay](../../examples/RegionalEmployeePay.graphql) · [Staffing](../../examples/RegionStaffingVolume.graphql) · [Hourly pay and margin](../../examples/HourlyPayEstimate.graphql) | Employer, pay basis and hours |
+| What did housing look like historically? | [Two-room rent](../../examples/HistoricTwoRoomRent.graphql) · [New dwelling sizes](../../examples/NewHomeSizeHistory.graphql) | Layout, tenure and building type |
+| How much land was in use? | [Roads](../../examples/RoadFootprint.graphql) · [Farm land](../../examples/FarmLandHistory.graphql) | Year and area definition |
+| How did trade change? | [January imports and exports](../../examples/JanuaryGoodsTrade.graphql) | Month, adjustment and product |
+| Who studied or could vote? | [Higher education entry](../../examples/UniversityProgression.graphql) · [Youth outside work and study](../../examples/YouthOutsideWorkAndStudy.graphql) · [Voter eligibility](../../examples/LocalVoterEligibility.graphql) | Cohort, age and election level |
+
 ## Food, work and tax accounts
 
 Each operation pairs a Swedish discovery term with a year-specific reading. For more detail, request `classifications` on the measure and pass the returned labels to `sweden.findSeries`. The [coverage reference](coverage.md#food-work-and-tax-accounts) lists the sources and licence terms.
@@ -773,7 +788,7 @@ The catalogue is broader than the analytical release. `subjects` displays recogn
 - **portal** searches the [national DCAT export](https://admin.dataportal.se/all.rdf) across Swedish and English titles, keywords, publishers, identifiers, themes, formats and explicit endpoints. The export has 26,479 datasets, 13 dataset series and 593 data services. Its 35,879 distributions include 9,150 marked as service distributions. 8,085 datasets have service links or service distributions. The 8,334 distinct service distribution access URLs and 566 distinct service endpoint URLs can overlap, include documentation or require permission. They are metadata, with no availability guarantee.
 - **portalResource** takes a record URI. The record's services field contains references, some of which have no corresponding service record in this export. The portal includes public metadata about restricted resources. No discovered link is called automatically. Only selected metadata fields are indexed. Publisher rights and licences vary by resource.
 - Use **kind** with DATASET, SERIES or SERVICE. The publisher and licence filters match substrings. Theme accepts a readable subject such as Energy or a code such as ENER. Format accepts a code such as JSON. Access takes a code such as PUBLIC. Use hasDownload, hasService or hasData to narrow the results. Counts apply before pagination. Facets show up to 25 values.
-- **hasData** selects the 10,405 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
+- **hasData** selects the 10,507 portal records directly matched to this annual release. Follow measures directly from each result. Use sweden.findSeries for all mapped inputs, including sources without an exact portal match. The source publisher is the reporting organisation given by the API, which can differ from the portal publisher.
 
 ## Migrating existing clients
 

@@ -1,0 +1,13 @@
+query HourlyPayEstimate {
+  discover(topic: "work", search: "skifttillägg") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      manualHourlyEstimate(year: 2025) {
+        hourly { value unit source { publisher licence } }
+        margin { value unit }
+      }
+    }
+  }
+}

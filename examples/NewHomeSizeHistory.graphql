@@ -1,0 +1,13 @@
+query NewHomeSizeHistory {
+  discover(topic: "housing", search: "bostadsarea rumsenheter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      historicDwellingSize(year: 2006) {
+        apartments { value unit source { publisher licence } }
+        houses { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query HistoricTwoRoomRent {
+  discover(topic: "housing", search: "årshyra bostadsyta") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    housing {
+      historicalRentLevels(year: 2002) {
+        annual { value unit source { publisher licence } }
+        area { value unit }
+      }
+    }
+  }
+}

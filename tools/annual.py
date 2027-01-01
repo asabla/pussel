@@ -410,10 +410,16 @@ def validate_national_region(key, plan, codes, cats):
                 and cats["Region"]["label"].get(national) == "Riket"
             )
         )
-        and national in ("00", "00L", "VR00", "SE", "90", "10"),
+        and national in ("00", "00L", "VR00", "SE", "90", "10", "SE0"),
         key + " requires national coverage",
     )
-    if national == "10":
+    if national == "SE0":
+        require(
+            plan["provider"] == "SCB"
+            and cats["Region"]["label"][national] == "Sverige",
+            key + " national total",
+        )
+    elif national == "10":
         require(
             plan["provider"] == "SCB"
             and cats["Region"]["label"][national].casefold() == "riket",

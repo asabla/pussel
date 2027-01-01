@@ -1,0 +1,40 @@
+# Use the same named area and year, keeping each indicator's own population.
+query NeighbourhoodProfile($area: String! = "Bollstanäs (Upplands Väsby)", $year: Int! = 2023) {
+  discover(topic: "householdEconomy", search: "median RegSO") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    residents: findSeries(selection: {
+      demography: { neighbourhoodPopulation: { neighbourhood: $area } }
+    }) {
+      edges { node { fact(year: $year) { value unit status } } }
+    }
+    income: findSeries(selection: {
+      householdEconomy: { incomeByNeighbourhood: { neighbourhood: $area } }
+    }) {
+      edges { node { fact(year: $year) { value unit status source { publisher licence } } } }
+    }
+    poverty: findSeries(selection: {
+      householdEconomy: { neighbourhoodPoverty: {
+        neighbourhood: $area, population: "Children and young people", duration: "Persistent"
+      } }
+    }) {
+      edges { node { fact(year: $year) { value unit status } } }
+    }
+    crowding: findSeries(selection: {
+      housing: { localCrowding: { neighbourhood: $area, population: "Children and young people" } }
+    }) {
+      edges { node { fact(year: $year) { value unit status } } }
+    }
+    enrolment: findSeries(selection: {
+      childcare: { neighbourhoodPreschool: { neighbourhood: $area } }
+    }) {
+      edges { node { fact(year: $year) { value unit status } } }
+    }
+    eligibility: findSeries(selection: {
+      education: { neighbourhoodSchoolOutcomes: { neighbourhood: $area, outcome: "Eligibility" } }
+    }) {
+      edges { node { fact(year: $year) { value unit status } } }
+    }
+  }
+}

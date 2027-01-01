@@ -4,6 +4,7 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How do I find the same neighbourhood across subjects? | [Compare neighbourhood indicators](#compare-neighbourhood-indicators) |
 | How many new sickness cases involved mental health? | [Calculate the share of starts](#calculate-a-share-of-new-sickness-cases) |
 | How can I reconcile a tax balance? | [Check the signed deficit](#reconcile-the-december-tax-balance) |
 | Did housing allowance keep pace with prices? | [Adjust the annual mean for inflation](#adjust-housing-allowance-for-inflation) |
@@ -169,6 +170,30 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare neighbourhood indicators
+
+Run [NeighbourhoodProfile](../../examples/NeighbourhoodProfile.graphql). It uses the same area and year for demography, household economy, housing, childcare and education. For a selective install, include all five subjects.
+
+The example starts in Bollstanäs in 2023. It returns 5,920 residents and median equivalised disposable income of 427,300 SEK for people aged 25 and over. The income result is in thousands of SEK at 2024 prices. Among children and young people, 7.5% lived in overcrowded housing and 1.4% experienced persistent relative poverty. The two groups may overlap.
+
+To look up another area, run this query with part of its name or the municipality.
+
+```graphql
+query FindNeighbourhood {
+  sweden {
+    householdEconomy {
+      incomeByNeighbourhood {
+        classifications(dimension: "Neighbourhood", search: "Upplands Väsby") {
+          edges { node { value } }
+        }
+      }
+    }
+  }
+}
+```
+
+Copy a returned value into the example’s `area` variable. Keep `year` at 2023 to include population. Check each fact’s `status` before comparing values. For a second neighbourhood, repeat with the same year. Compare like indicators across areas. Multiplying the school eligibility rate by all residents would use the wrong denominator.
 
 ## Calculate a share of new sickness cases
 

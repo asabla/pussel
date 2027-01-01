@@ -247,7 +247,7 @@ def download_sources(cache, plans, fetch):
                     "PRO": 24,
                     "Svk": 140,
                     "Formas": 112,
-                    "FK": 24,
+                    "FK": 32,
                     "Tillvaxtverket": 80,
                     "Skatteverket": 32,
                 }.get(provider, 12),

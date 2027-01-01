@@ -1,0 +1,13 @@
+query LocalVoterEligibility {
+  discover(topic: "elections", search: "röstberättigade medborgarskap") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      municipalElectorate(year: 2022) {
+        swedish { value unit source { publisher licence } }
+        foreign { value unit }
+      }
+    }
+  }
+}

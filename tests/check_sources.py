@@ -574,12 +574,38 @@ def schedule_cells(report, year, encoding):
             )
 
 
+def relief_cells(report, year, part):
+    groups = {"Alla": "All", "Kvinnor": "Women", "Män": "Men"}
+    fields = {
+        "Belopp före nedsättning": "Before",
+        "Belopp efter nedsättning": "After",
+        "Nedsatt belopp": "Reduction",
+        "Antal": "People",
+    }
+    text = report.decode(part["encoding"])
+    for row in csv.DictReader(io.StringIO(text), delimiter=";"):
+        if row["Typ av skattebetalare"] == "Fysiska personer":
+            if row["Avgift"] in part.get("excludedFees", []):
+                continue
+            fee = part["fees"][row["Avgift"]]
+            for label, metric in fields.items():
+                if row[label]:
+                    yield (
+                        (fee, groups[row["Genus"]], metric),
+                        int(year),
+                        int(row[label]),
+                    )
+
+
 def tax_reports_cells(layout, raw, source, cache, key):
     assert source["parts"] == json.loads(raw)
     for part in source["parts"]:
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if layout.get("contributionRelief"):
+            yield from relief_cells(report, year, layout["files"][year])
+            continue
         if layout.get("accountBalances"):
             yield from balance_cells(report, year)
             continue

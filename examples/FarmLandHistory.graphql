@@ -1,0 +1,13 @@
+query FarmLandHistory {
+  discover(topic: "agriculture", search: "ägoslag") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    agriculture {
+      farmLandUse(year: 2007) {
+        arable { value unit source { publisher licence } }
+        pasture { value unit }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+query RegionalEmployeePay {
+  discover(topic: "work", search: "grundlön regioner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      regionalEmployeePay(year: 2025) {
+        monthly { value unit source { publisher licence } }
+        basic { value unit }
+      }
+    }
+  }
+}

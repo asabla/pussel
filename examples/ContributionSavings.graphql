@@ -1,0 +1,22 @@
+# The corrected 2024 total has no published split by sex.
+query ContributionSavings {
+  discover(topic: "taxation", search: "nedsättning egenavgifter") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      earlier: contributionSavings(year: 2024) {
+        regional { status value }
+      }
+      contributionSavings(year: 2025) {
+        general { value unit source { publisher licence } }
+        regional { value unit }
+      }
+    }
+    corrected: findSeries(selection: {
+      taxation: { selfEmploymentRelief: { scheme: "General", contribution: "Payroll levy", sex: "All", statistic: "Reduction" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

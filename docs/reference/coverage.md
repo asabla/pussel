@@ -4,7 +4,7 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,193 | 2,623,971 | 19,210,526 |
+| SCB PxWeb v2 | 3,277 | 2,714,223 | 19,814,076 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -13,19 +13,19 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts and allowances | 15 | 857 | 3,381 |
+| Skatteverket, taxation, forecasts and allowances | 17 | 1,001 | 4,510 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
-| Försäkringskassan, social insurance | 76 | 29,091 | 541,039 |
+| Försäkringskassan, social insurance | 77 | 34,635 | 670,823 |
 | Energimarknadsinspektionen, grid reliability and contract prices | 2 | 394 | 3,968 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 12 | 4,055 | 30,507 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
-| Folkhälsomyndigheten, health surveys and registered outcomes | 1,599 | 501,391 | 2,320,269 |
+| Folkhälsomyndigheten, health surveys and registered outcomes | 1,614 | 551,805 | 2,917,242 |
 | CSN, student finance | 248 | 184,128 | 1,900,778 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
@@ -102,9 +102,28 @@ The snapshot covers 1950–2026. The 31 December 2026 UTC release includes regio
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **10,676** | **3,398,533** | **24,735,219** |
+| **Total** | **10,778** | **3,544,887** | **26,066,655** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,676 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,405 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 10,778 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,507 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Neighbourhoods, work and income
+
+The 1 January 2027 release links 102 additional portal datasets to 85 measures across 22 subjects. These contribute 146,354 series and 1,331,436 numeric observations. The years below span each feed’s additions. Individual series can have gaps.
+
+| Feed | Inputs | Series | Numeric values | Years with values | Licence |
+| --- | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 84 | 90,252 | 603,550 | 1961–2025 | CC0 1.0 |
+| Folkhälsomyndigheten | 15 | 50,414 | 596,973 | 2011–2025 | CC0 1.0 |
+| Försäkringskassan | 1 | 5,544 | 129,784 | 2000–2025 | CC BY 4.0 |
+| Skatteverket | 2 | 144 | 1,129 | 2017–2025 | CC0 1.0 |
+
+**Named neighbourhoods.** [Folkhälsomyndigheten](https://www.folkhalsomyndigheten.se/) distributes register statistics from SCB. The 15 tables cover 3,364 distinct regional statistical areas (RegSO) between them. The 2023 population table covers 3,363. Use the neighbourhood and municipality together. Measures grouped by socioeconomic area type describe a different geography. The income measure is a median for ages 25 and over. Relative poverty uses 60% of the national median as its threshold. An income shortfall means the household cannot cover basic living expenses. Persistent hardship requires the current year and at least two of the previous three.
+
+**National statistics.** [Statistics Sweden](https://www.statistikdatabasen.scb.se/) hosts these tables, including work from Jordbruksverket and Medlingsinstitutet. They cover employment, pay, education, migration, elections, housing, digital equipment, trade, agricultural land and roads. For monthly or quarterly data, select a month or quarter before comparing years. The 2025 household tables include small random adjustments to protect confidentiality. Age groups and single ages can overlap.
+
+**Sickness frequency.** [Försäkringskassan](https://www.forsakringskassan.se/) reports ongoing sickness cases per 1,000 estimated insured residents aged 16–64. Compare counties using the same age, sex and month. Pussel adapts labels under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+**Self-employment contributions.** [Skatteverket](https://www.skatteverket.se/) reports general and regional reductions by contribution and sex. Recipients can appear under several contributions. The general selection lacks 2023. For the 2024 payroll levy the general correction provides only the total reduction. Pussel excludes the regional levy for that year because the breakdown by sex disagrees with the total. Published zeroes for other contributions remain available.
 
 ## Food, work and tax accounts
 

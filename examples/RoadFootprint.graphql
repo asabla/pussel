@@ -1,0 +1,13 @@
+query RoadFootprint {
+  discover(topic: "transport", search: "vägarealer") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    transport {
+      roadFootprint(year: 2020) {
+        corridor { value unit source { publisher licence } }
+        carriageway { value unit }
+      }
+    }
+  }
+}

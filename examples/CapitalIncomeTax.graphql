@@ -1,0 +1,13 @@
+query CapitalIncomeTax {
+  discover(topic: "taxation", search: "kapitalinkomster") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      capitalIncomeTax(year: 2021) {
+        tax { value unit source { publisher licence } }
+        reduction { value unit }
+      }
+    }
+  }
+}

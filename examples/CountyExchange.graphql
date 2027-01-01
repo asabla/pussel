@@ -1,0 +1,13 @@
+query CountyExchange {
+  discover(topic: "demography", search: "inrikes omflyttning") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      countyExchange(year: 2025) {
+        toStockholm { value unit source { publisher licence } }
+        toUppsala { value unit }
+      }
+    }
+  }
+}

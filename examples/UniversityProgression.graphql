@@ -1,0 +1,14 @@
+query UniversityProgression {
+  discover(topic: "higherEducation", search: "högskoleövergångar") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      higherEducationEntry(year: 2022) {
+        leavers { value unit source { publisher licence } }
+        entrants { value unit }
+        rate { value unit }
+      }
+    }
+  }
+}

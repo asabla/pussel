@@ -154,6 +154,8 @@ emissionsAccounts|Air emissions by economic activity|Environmental accounts grou
 peat|Peat combustion|Air pollutants and greenhouse gases from burning peat. Check the unit for each substance.|torv
 wastewater|Wastewater treatment|Percentage of the population connected to at least secondary wastewater treatment.|avloppsrening
 @economy|Economy|Production, purchasing power, prices, trade and household income.
+historicalHoursByIndustry|Historical hours worked by industry|Quarterly hours under 1968 national accounts in units of ten thousand, by 1992 industry and day adjustment.|arbetade timmar dagkorrigerade SNI92
+historicalHoursByBranch|Historical hours worked by branch|Quarterly hours under 1968 national accounts in units of ten thousand, by 1969 industry and calendar adjustment.|arbetade timmar kalenderkorrigerade SNI69
 commodityTrade|Trade by commodity|Goods imports and exports adjusted for nonresponse, in thousands of SEK and tonnes. Reporting thresholds change in 2025.|varuimport varuexport varugrupp vikt utrikeshandel
 earlyProductTrade|Trade by product group|Imports and exports across all partners by 2002 product classification in thousands of SEK. Product groups include subtotals.|produktgrupp handelspartner import export
 historicalQuarterlyOutput|Historical quarterly output by industry|GDP under the 1968 accounts framework at 1991 prices in millions of SEK. Choose one industry classification and calendar adjustment.|BNP kvartal näringsgren dagkorrigerad fasta priser
@@ -529,6 +531,26 @@ illness|Illness and symptoms|Reported asthma, allergies, high blood pressure and
 tobacco|Tobacco and nicotine use|Reported smoking and use of snus and other nicotine products.|tobak nikotin rökning
 sweetenedDrinks|Sweetened drinks|Reported frequency of consuming sweetened beverages.|sötad dryck
 @work|Work|Employment, unemployment, pay and work-related health problems by population group.
+regionalOccupationPay|Regional government pay by occupation|Mean monthly and basic pay in SEK and employees working for Swedish regions by occupation and sex.|regioner månadslön grundlön yrke
+publicStaffingVolume|Public sector employment and staffing|Headcount and full-time equivalents by public sector employer and sex.|offentlig sektor anställda heltidspersoner
+manualPayByAge|Private manual workers’ hourly pay by age|Headcount and three definitions of average hourly pay in SEK across occupations.|timlön arbetare privat sektor ålder
+manualPayBySchedule|Hourly earnings and supplements by schedule|Private manual employees, hours, average age and pay components in SEK by industry and working time. Selected estimates include 95 percent confidence margins.|arbetare privat sektor timlön skifttillägg arbetstidsart
+industryWorkforce|Employed people by industry|Number in employment by industry and sex.|förvärvsarbetande näringsgren
+industryWorkforceChange|Changes in employment by industry|Change in employed people and percentage change between consecutive years, indexed by the later year.|näringsgrensförändring förvärvsarbetande
+employmentBySettlementBackground|Employment by settlement background|Population, employed and non-employed people aged 20–65 by background. The groups overlap.|arbetsmarknadsstatus bakgrundsvariabel grund för bosättning
+labourStatusMonthly|Monthly labour status by birthplace|Preliminary counts and rates by sex, age and country of birth group. Rates have different denominators.|arbetsmarknadsstatus sysselsättningsgrad arbetslöshet födelseregion
+monthlyUnusedLabour|Unused labour by month|Unused labour supply in thousands of people and millions of hours, with margins under earlier survey definitions.|outnyttjat arbetskraftsutbud personer timmar
+monthlyAbsenceDuration|Absence from the main job by month|Absence during the reference week by duration and birthplace. Counts in thousands and shares with margins under earlier survey definitions.|frånvarande huvudsyssla frånvarotid
+youthStatusAnnual|Annual youth participation in work and study|Young people aged 15–34 by work and study status, including those in neither. Earlier survey definitions with margins for shares and counts in thousands.|unga varken arbetar eller studerar NEET
+youthStatusQuarterly|Quarterly youth participation in work and study|Young people aged 15–34 by work and study status, including those in neither. Earlier survey definitions with margins for shares and counts in thousands.|unga varken arbetar eller studerar NEET
+graduateJobAlignment|Job match by education field|Match between work and education for highly educated people by field and sex.|överensstämmelse arbete utbildning högutbildade
+graduateActivityMatch|Main activity and job match|Main activity among highly educated people by degree of match and sex.|huvudsaklig sysselsättning överensstämmelse högutbildade
+qualifiedSectorByAge|Employment sector by age|Employment sector among highly educated people, with shares, survey margins and counts.|arbetsmarknadssektor högutbildade ålder
+qualifiedSectorByField|Employment sector by subject|Employment sector among highly educated people, with shares, survey margins and counts.|arbetsmarknadssektor högutbildade ämne
+qualifiedSectorByContinent|Employment sector by continent of birth|Employment sector among foreign-born highly educated people, with shares, survey margins and counts.|arbetsmarknadssektor högutbildade världsdel
+qualifiedWorkByAge|Working at least one hour by age|Working at least one hour among highly educated people, with shares, survey margins and counts.|arbete minst en timme högutbildade ålder
+qualifiedWorkByField|Working at least one hour by subject|Working at least one hour among highly educated people, with shares, survey margins and counts.|arbete minst en timme högutbildade ämne
+qualifiedWorkByContinent|Working at least one hour by continent of birth|Working at least one hour among foreign-born highly educated people, with shares, survey margins and counts.|arbete minst en timme högutbildade världsdel
 privatePayByGroup|Private pay by occupation group|Employee counts and mean pay in SEK by occupation group and sex. Manual pay is hourly and non-manual pay is monthly.|timlön månadslön privat sektor arbetare tjänstemän yrke
 privatePayByOccupation|Private pay by occupation|Employee counts and mean pay in SEK by occupation and sex. Manual pay is hourly and non-manual pay is monthly.|timlön månadslön privat sektor arbetare tjänstemän yrke
 statePayByOccupation|Central government pay by occupation|Monthly salary in SEK and employee counts by occupation and sex in central government.|statlig sektor månadslön anställda yrke
@@ -1044,6 +1066,7 @@ harmonisedUnemployment|Harmonised unemployment rate|Swedish unemployment as a pe
 employment|Employment rate|Employed people as a share of the population aged 20–64.|sysselsättningsgrad
 employmentGap|Gender employment gap|Difference between male and female employment rates for people aged 20–64, in percentage points.|sysselsättning kön
 @transport|Transport|Vehicle fleets, charging points, roads, cycleways, public transport and road safety.
+roadSurfaceArea|Road area by road class|Road area in hectares by surface category and road class. Surface totals exclude tunnels.|vägarealer arealtyp vägbana tunnel
 specialTransportUsers|Special transport permits and users|People with local permits and users of national special transport by age and sex in Sweden.|färdtjänsttillstånd riksfärdtjänst personer
 specialTransportTrips|Special transport journeys|One-way journeys under the local and national special transport schemes in Sweden.|enkelresor färdtjänst riksfärdtjänst
 localVehiclesByFuel|Vehicles in traffic by fuel|Vehicles in traffic by vehicle class and fuel in the reporting area.|fordon i trafik drivmedel personbil elbil Umeå
@@ -1099,6 +1122,19 @@ vehiclesInUse|Vehicles in use|Vehicles in use in Sweden by type. Counts describe
 carOwnership|Passenger car ownership|Passenger cars by owner category. Two published measures use cars per thousand residents.|bilägande personbilar
 roadSafety|Road traffic deaths|Fatalities by road type, expressed as deaths or deaths per 100,000 people.|trafikdöd dödade vägtrafik
 @education|Education and research|School units, enrolment, school results, educational attainment and research funding.
+neighbourhoodSchoolOutcomes|Upper secondary outcomes by neighbourhood|Published percentages for eligibility and graduation. Compare areas within an outcome and year.|gymnasiebehörighet gymnasieexamen RegSO bostadsområde
+studyByFamilyBackground|Study participation by family background|People by sex, age, type of study, parental education and national background.|studiedeltagande föräldrarnas utbildningsnivå nationell bakgrund
+schoolEntryActivity|Upper secondary entrants by main activity|The 2000 entry cohort by main activity, completion status, sex and background.|nybörjare gymnasieskolan fullföljt etablering
+schoolEntryStudy|Upper secondary entrants by post-secondary study|The 2000 entry cohort by post-secondary study, completion status, sex and background.|nybörjare gymnasieskolan fullföljt eftergymnasiala studier
+teachingContractsBySchool|Teacher contracts by school type|Current or most recent contracts of active and former teachers in autumn 2004, by sex, age and school type.|yrkesverksamma lärare anställningsform skolform
+teachingContractsByTraining|Teacher contracts by training field|Current or most recent contracts of active and former teachers in autumn 2004, by sex, age and training field.|yrkesverksamma lärare anställningsform utbildningens inriktning
+preschoolTrainingUseByAge|Usefulness of preschool training by age|Former preschool teachers’ responses by age and sex, with shares, margins and counts.|nytta förskollärarutbildning förskollärare
+preschoolTrainingUse|Usefulness of preschool training|Former preschool teachers’ responses by sex, with shares, margins and counts.|nytta förskollärarutbildning förskollärare
+preschoolPositiveAspectsByAge|Positive aspects of preschool teaching by age|Former preschool teachers’ responses by age and sex, with shares, margins and counts.|positivt i yrket förskollärare
+preschoolPositiveAspects|Positive aspects of preschool teaching|Former preschool teachers’ responses by sex, with shares, margins and counts.|positivt i yrket förskollärare
+preschoolLeavingReasonsByAge|Reasons for leaving preschool teaching by age|Former preschool teachers’ responses by age and sex, with shares, margins and counts.|skäl lämnad anställning förskollärare
+preschoolLeavingReasons|Reasons for leaving preschool teaching|Former preschool teachers’ responses by sex, with shares, margins and counts.|skäl lämnad anställning förskollärare
+preschoolReturn|Interest in returning to preschool teaching|Willingness to apply for a preschool teaching job by sex among those outside the profession.|vilja söka anställning förskollärare
 independentEnglishBeginners|First English lessons in independent schools|Pupils starting English in independent compulsory schools by school profile, grade and sex.|nybörjare engelska fristående grundskolor
 preschoolReturnIntent|Interest in preschool work|Willingness of preschool teachers outside the profession to apply for preschool jobs, with survey margins.|förskollärare söka anställning förskolan
 furtherStudyDestinations|Further study after upper secondary school|Graduates starting each form of education within one, three or five years. Select the ending year of the graduating cohort. Destinations can overlap.|gymnasieexaminerade yrkeshögskola folkhögskola konst kulturutbildning behörighet
@@ -1275,6 +1311,7 @@ researchBudgets|Research budget allocations|Government funding allocations by mi
 attainment|Tertiary education|People aged 25–34 who completed tertiary education, as a percentage of this age group.|högre utbildning universitet
 researchSpending|Research and development spending|Research expenditure as a percentage of GDP by performing sector.|FoU forskning R&D
 @agriculture|Agriculture|Crop yields, harvests and organic farming.
+agriculturalLandArea|Land area by agricultural use|National area in hectares by recorded land use.|ägoslag ägoslagsareal jordbruksmark åker
 farmLabourHistory|Farm workers by employment type|People working in agriculture by sex and role. Definitions of holdings and labour change over the historical series.|jordbruk sysselsättning lejd arbetskraft familjemedlemmar
 landPerFarm|Average land area per farm|Hectares per holding and confidence margins by farm type and land use. Total area overlaps crop categories.|genomsnittlig areal hektar företag typologi åkerareal
 drainedArableArea|Subsurface drainage of arable land|Hectares of drained arable land by material. Coverage from 1973 is limited to farms with over two hectares of arable land.|täckdikad åkerareal dränering tegelrör
@@ -1545,6 +1582,17 @@ studentAid|Student grants and loans in Sweden|Domestic student aid by type of su
 aidByGrantLevel|Student aid by grant level|Student aid recipients and payments in Sweden by study pace and grant level.|studiemedel bidragsnivå
 aidByStudyPace|Student aid by study pace|Student aid recipients and payments in Sweden by education level and study pace.|studiemedel studietakt
 @housing|Housing|Homes, construction, rents, property prices, affordability and overcrowding.
+localCrowding|Overcrowding by neighbourhood|Share living in overcrowded housing by statistical area, for the reference group or for children and young people.|trångboddhet barn unga RegSO bostadsområde
+householdSizeDistribution|Households and residents by household size|Counts and shares of households and their residents by household size. The 2025 edition introduces small random adjustments for confidentiality.|antal andel hushåll hushållsstorlek personer
+residentsByHousehold|Residents by household type and children|People by household type, age, number of children and sex. Age bands overlap individual ages.|personer hushållstyp ålder barn
+residentsByRole|Household roles by age|People by position in the household, age and sex. Age bands overlap individual ages.|hushållsställning ålder kön
+adultTenure|Adult housing tenure by household|Adults aged 18 and over by household type, sex, age and tenure. Counts in thousands and shares include survey margins.|vuxna boendeform hushållstyp
+housingSurveyByBackground|Housing conditions by background|Housing indicators by background and sex, with survey margins for proportions and counts in thousands.|boende utländsk svensk bakgrund levnadsförhållanden
+historicalRent|Annual rent and dwelling size|Rental units, average floor area, annual rent and published uncertainty by construction or valuation year and layout.|hyreslägenheter årshyra bostadsyta
+rentByOwnership|Annual rent by ownership|Average rent per dwelling and per square metre by owner, building age and layout.|hyror hyreslägenheter ägarkategori
+januaryRent|January rent and rent change|Monthly rent per dwelling, annualised rent per square metre and percentage changes with margins.|januarihyror hyresförändring lägenhetstyp
+newHousingLayout|New dwelling layouts|Number of dwellings, rooms and average floor area by housing category.|nybyggda bostadshus bostadsarea rumsenheter
+newRentalVacancy|Vacancy in newly built rental homes|Dwellings underlying price statistics and the share of newly built rental homes still unlet.|outhyrda lägenheter nybyggda hus hyresrätt
 householdsByAccommodation|Households by type and housing|Households by type across housing forms. Estimates in thousands, shares in percent and associated margins.|boendeform HEK hushållstyp
 householdSizesByHousing|Households by size and housing|Households by size across housing forms. Estimates in thousands, shares in percent and associated margins.|boendeform HEK hushållsstorlek
 residentsByAccommodation|Residents by age and sex and housing|Residents by age and sex across housing forms. Estimates in thousands, shares in percent and associated margins.|boendeform HEK befolkning ålder kön
@@ -1822,6 +1870,7 @@ naturalLosses|Natural tree losses|Mean annual natural losses on forest land by r
 felling|Timber felling and harvest|Mean annual volumes by area, ownership or harvest component. Ownership covers productive forest outside formally protected areas. Other breakdowns cover all land except built-up areas.|avverkning skogsbruk harvest logging
 harvestingMethods|Felling by method|Mean annual volume or area felled on productive forest land. Coverage differs by method.|avverkning gallring röjning harvest
 @digital|Digital economy|Enterprise adoption of AI, cloud services, data analytics and digital security.
+invoiceProcesses|Business invoicing methods|Shares and survey margins by invoice process and business group.|skickade mottagna fakturor e-faktura processtyp
 supplyChainDataSharing|Electronic supply chain data exchange|Share of firms with ten or more employees sharing supply chain data electronically with suppliers or customers, with survey margins.|delar data leverantörer kunder SCM
 invoiceRecipients|Invoicing by recipient|Share of companies sending paper or electronic invoices to each type of customer. A company can invoice several groups.|skickade fakturor mottagare företag
 softwareDevelopmentWork|In-house software development|Full-time equivalents and shares of development work by purpose and reporting group.|mjukvara egen personal årsverken
@@ -1916,6 +1965,7 @@ businessSoftware|Cloud services and business software|Share of enterprises buyin
 businessData|Data analytics and trade|Share of enterprises by performer, data source or trade activity. Survey populations and periods vary by question.|dataanalys datakällor big data
 digitalSecurity|ICT security in enterprises|Survey estimates of protective measures and incident consequences. Years refer to the reported period.|it säkerhet informationssäkerhet cybersecurity
 @incomeSupport|Income support|Unemployment insurance, sickness benefits and disability support.
+ongoingSicknessRate|Monthly sickness cases per 1,000 insured|Ongoing sickness cases per 1,000 estimated insured residents aged 16–64 by month, sex, age and county.|sjukfall pågående per tusen försäkrade län
 ongoingSicknessCases|Ongoing sickness cases|Cases in progress by month, sex, degree of incapacity and county. A case may span several months.|pågående sjukfall omfattning sjukskrivning län
 sicknessByDiagnosis|New sickness cases by diagnosis|Cases starting in each month by diagnosis chapter and sex. One person may start several cases.|startade sjukfall diagnoskapitel psykiska sjukdomar
 housingAllowanceAwards|Housing allowance awards|Households awarded housing allowance by month and applicant group, with mean amounts and children per household.|beviljade bostadsbidrag bostadskostnad sökande hushåll barn
@@ -1992,6 +2042,14 @@ longTermDebt|Long-term debt|People on the enforcement register for at least 20 y
 debtRelief|Debt relief applications|Annual applications by place of residence summed across Sweden. Application counts can include repeat applicants.|skuldsanering ansökningar
 stateClaims|State claims submitted for collection|Amounts in SEK submitted for collection during the year by claim type. Distinct from unpaid balances at year-end.|statliga fordringar skuldtyp
 @elections|Elections|Voter eligibility, turnout, ballots, seats and representation at elections in Sweden.
+eligibleByCitizenship|Eligible municipal voters by citizenship|People eligible to vote in municipal elections across Sweden by citizenship.|kommunfullmäktigval röstberättigade medborgarskap
+eligibleByBirthplace|Eligible municipal voters by birth region|Counts and shares of eligible voters by citizenship, sex and birth region.|kommunfullmäktigval röstberättigade födelseregion
+eligibleByBackground|Eligible municipal voters by background|Counts and shares of eligible voters by citizenship, sex and background.|kommunfullmäktigval röstberättigade utländsk svensk bakgrund
+eligibleByEducation|Eligible voters by education|Eligible voters and shares by council, citizenship, sex and education.|kommunfullmäktigval regionfullmäktigval röstberättigade utbildningsnivå
+regionalElectorateByAge|Eligible regional voters by age|Eligible voters and shares by citizenship, sex and overlapping age groups including first-time voters.|regionfullmäktigval röstberättigade förstagångsväljare
+eligibleByCountry|Eligible municipal voters by country|Eligible voters and shares by sex and country of citizenship.|kommunfullmäktigval röstberättigade medborgarskapsland
+parliamentaryPreferences|Personal votes in parliamentary elections|Personal votes by party and sex, and their share of valid votes.|riksdagsval personröster parti
+regionalTurnoutByIncome|Regional election turnout by income|Turnout and eligibility estimates with margins and sample size by citizenship, income percentile group, sex and age.|valdeltagande landstingsfullmäktigval inkomstintervall
 regionalVotingByAge|Regional election turnout by age|Turnout and eligibility estimates with uncertainty and sample counts by sex and age in regional elections.|valdeltagande regionfullmäktigval ålder röstberättigade
 regionalVotingByCitizenship|Regional election turnout by citizenship|Turnout and eligibility estimates with margins and sample size by citizenship and sex in regional elections.|valdeltagande landstingsval medborgarskap
 regionalCandidatesBySex|Regional council candidates|Nominated and elected candidates by sex and background, including differences from eligible voters in percentage points.|nominerade valda regionfullmäktige könsfördelning
@@ -2095,6 +2153,7 @@ seats|Seats won|Seats awarded by assembly and political party. Council counts co
 representatives|Elected representatives|Candidates elected by sex and party at Swedish national, regional and municipal elections.|valda kandidater ledamöter kvinnor
 europeanCandidates|European Parliament candidates|Nominated, elected and unelected candidates by sex and background in Swedish elections to the European Parliament. Breakdowns overlap.|europaparlamentet nominerade valda kandidater EU
 @commerce|Commerce|Online shopping by individuals, domestic retail sales and international trade in goods and services.
+commoditySectionTrade|Monthly trade by commodity section|Imports and exports in tonnes and thousands of SEK across all trading partners, without adjustment for nonresponse.|varuimport varuexport varugrupp handelspartner
 commodityTradeVolumes|Imports and exports by commodity|Monthly values in thousands of SEK and masses in tonnes by selected Combined Nomenclature chapter (01–50), adjusted for nonresponse.|varuimport varuexport utrikeshandel KN varugrupp ton
 productTradeValues|Trade values by product|Monthly import and export values in thousands of SEK by product group, adjusted for nonresponse.|varuimport varuexport produkt SPIN 2007
 crossBorderSalesBarriers|Barriers to sales within the EU|Shares reporting problems selling to other EU countries and margins of error by business group. A reported zero represents a positive value below 0.5.|problem försäljning EU handel moms
@@ -2136,6 +2195,8 @@ tradeVolumes|Goods trade volume indices|Import and export volume indices with 20
 servicesTrade|Trade in services|Exports, imports and net services by service item in millions of SEK. Use the reported total across all services.|tjänstehandel tjänster tjänstebalans
 foodSales|Retail food sales|Sales including VAT in millions of SEK by food or drink category and price basis. Organic sales cover food and non-alcoholic drinks only. Subgroups overlap.|livsmedel ekologiskt försäljning drycker
 @demography|Demography|Population size, births, deaths, families and migration. Small statistical adjustments apply to many figures from 2025.
+neighbourhoodPopulation|Neighbourhood population|Residents by named statistical area and municipality. Coverage varies by year.|folkmängd befolkning RegSO bostadsområde
+movesBetweenCounties|Domestic moves by origin and destination|People moving within Sweden by destination county, previous county and sex. Totals include multiple routes.|inrikes omflyttning inflyttningslän utflyttningslän
 extendedAgeGroups|Population in overlapping age groups|Residents by sex in single years of age and wider age ranges. Select one range at a time.|folkmängd utökade åldersgrupper kön
 householdRolesByAge|Household position by age|People by role in the household, age and sex. Counts refer to individuals.|hushållsställning ensamstående ensamboende barn
 localityAgeStructure|Residents by locality and age|Population of selected urban localities by sex and age group.|tätortsbefolkning åldersgrupp kön
@@ -2571,6 +2632,8 @@ assistanceCircumstances|Circumstances of adult recipients|Reported barriers to s
 assistancePayments|Social assistance payments|Financial assistance paid to households, in thousands of SEK or percent of all payments. The mean per household is in SEK.|utbetalt ekonomiskt bistånd hushåll försörjningsstöd
 assistanceCosts|Social assistance finances|Cost, revenue and net cost per resident. Total costs include administration.|kostnad ekonomiskt bistånd
 @business|Business|Enterprise structure, production, balance sheets and business performance by industry and size.
+serviceTurnoverIndex|Monthly service turnover|Current and constant price indices by industry. Select the 2021 base or the corresponding month a year earlier.|omsättningsutveckling tjänster fasta priser
+operatingLeadersByIndustry|Business leaders by industry|Operational business leaders in Sweden by sex and industry.|operativa verksamhetsledare näringsgren
 enterpriseSizeByIndustry|Enterprise size and employment|Registered enterprises and employees by industry and workforce size. Select the industry classification in use for each period.|företag anställda storleksklass FDB näringsgren
 historicalEnterpriseSize|Historical enterprise sizes|Registered enterprises and employees across all industries by workforce size.|företag anställda FDB storleksklass
 ownersWithEmployment|Business owners with other employment|Business owners aged 16 or older by industry, age, sex and whether they also hold employment.|egna företagare kombinatör dagbefolkning
@@ -2686,6 +2749,8 @@ civilAccounts|Civil society accounts|Income, spending and saving by purpose or s
 nonprofitResults|Non-profit financial results|Income statement items for non-profit organisations and the Church of Sweden, shown separately.|ideella organisationer svenska kyrkan resultat
 nonprofitFinance|Income and costs in financial activities|Income and costs for non-profit financial organisations and benevolent societies, excluding occupational pension funds.|finansiella företag civilsamhälle
 @taxation|Taxation|Assessed incomes, deductions, taxable benefits and tax reporting in Sweden.
+selfEmploymentRelief|Reductions in self-employment contributions|Amounts before and after relief, reductions and recipient counts by scheme, fee and sex. Counts overlap across fees. Some years have partial coverage.|nedsättning egenavgifter regionalt företagsstöd enskild näringsidkare
+capitalIncomeAssessment|Personal capital income and taxation|Capital surpluses and deficits, tax and tax reductions in thousands of SEK, and people reporting each balance.|kapitalinkomster statlig inkomstskatt överskott underskott
 assessedEarnings|Taxable earned income by age|People, mean, median and total taxable earned income by age and sex. Means for earners and all residents have different denominators.|beskattningsbar förvärvsinkomst medelvärde median
 payrollAndPreliminaryTax|Wages and preliminary tax|Wage sums and preliminary tax in billions of SEK and number of income statements by sector and sex.|lönesumma preliminär A-skatt kontrolluppgifter
 taxAccountBalances|December tax balances|Balances after December reconciliation in SEK. Individuals include employees and business owners. Net equals surplus plus the signed deficit.|skattekonto saldoställning överskott underskott netto
@@ -2780,6 +2845,11 @@ heartAttackCare|Heart attack care|Shares receiving interventions or reaching fol
 hospitalUnitCosts|Case mix adjusted hospital costs|Specialist somatic care across hospital types. Cost per diagnosis-related group point in kronor. Points adjust for resource intensity and are distinct from admission counts.|DRG-poäng kostnad regionsjukhus länssjukhus
 costByCondition|Hospital costs by diagnosis|Resource-adjusted specialist care costs by diagnostic family and hospital type. Cost per diagnosis-related group point in kronor. Points adjust for resource intensity and are distinct from admission counts.|DRG diagnos kostnad per poäng hjärta rörelseorgan
 @householdEconomy|Household economy|Household income, material living standards and consumption across Sweden.
+incomeByNeighbourhood|Median income by neighbourhood|Median equivalised disposable household income including capital income for people aged 25 and over, in thousands of SEK at 2024 prices.|ekonomisk standard disponibel inkomst median RegSO bostadsområde
+neighbourhoodPoverty|Relative poverty by neighbourhood|Share below 60 percent of national median equivalised disposable income. Persistent means this year and at least two of the previous three.|låg ekonomisk standard relativ fattigdom varaktigt barn unga RegSO
+neighbourhoodShortfall|Income below basic expenses by neighbourhood|Share with income insufficient for essential living expenses. Persistent means this year and at least two of the previous three.|låg inkomststandard absolut fattigdom varaktigt barn unga RegSO
+fourQuarterSaving|Household saving ratio over four quarters|Saving ratio for households and non-profit institutions serving households under historical ESA 95 accounts.|hushållens sparkvot ENS95
+incomeBySettlementBackground|Disposable income by age and background|Mean and median income per consumption unit in thousands of SEK, population and shares below 60 or above 200 percent of the median.|ekonomisk standard bakgrundsvariabel disponibel inkomst
 countyIncomeFlows|Household income accounts by county|Income transactions at current prices, in millions of SEK or thousands per resident. Select one accounting standard.|hushåll disponibla inkomster län transfereringar lön
 singleAdultSpending|Spending for single adults without children|Survey expenditure in SEK per household for single adults without children, with margins of error, population estimates and consumption units.|hushållsutgifter HBS utgiftsslag ensamstående utan barn
 coupleSpendingByAge|Spending for couples without children|Survey expenditure in SEK per household for couples without children, with margins of error, population estimates and consumption units.|hushållsutgifter HBS utgiftsslag sammanboende utan barn
@@ -2982,6 +3052,7 @@ childIncomeByBackground|Children by income standard and background and parental 
 childResourcesByBackground|Resources relative to basic costs by background and parental education|Median household income standard for children and young people living at home and size of each group. A ratio of one means resources cover basic costs.|barn median inkomststandard bakgrund föräldrars utbildning
 childAssistanceByBackground|Children in assisted households by background and parental education|Children and young people whose families received economic assistance and total children in the group.|barn ekonomiskt bistånd försörjningsstöd bakgrund föräldrars utbildning
 @pensions|Pensions and life insurance|Pension entitlements, contributions, life insurance and occupational pension finances.
+privatePensionSaving|Private pension saving by income|Income earners and the share saving privately, mean amount among savers and total saving by sex, age and income class.|privat pensionssparande inkomstklass
 newInsurancePremiums|New life and occupational pension premiums|Premiums for new policies in million SEK by type of insurance. Select the same calendar quarter across years.|nyteckning premier tjänstepension livförsäkring kvartal
 pensionCharge|General pension contributions|Average contribution in SEK across all residents aged 20 to 64 including those who paid none.|allmän pensionsavgift
 pensionAccounts|Pension entitlements and changes|Opening and closing stocks, contributions and other changes by scheme. Keep reported estimates separate from alternative discount rate scenarios.|pensionssystem pensionsrätter pensionsskuld diskonteringsränta pensionsrätt pensionsbehållning pension rights
@@ -3094,6 +3165,7 @@ broadbandSpeeds|Broadband availability by speed|Percentage of households or work
 networkAccess|Broadband technology|Share of households or workplaces with each network technology. Technologies can overlap.|bredband täckning mobilnät coverage connectivity
 mobileCoverage|Mobile network coverage|Percentage of Swedish area covered across all operators in November 2025. Compare the same signal loss assumption. Area excludes the Baltic Sea and three large lakes.|mobiltäckning yttäckning mobilnät mobiltelefoni 5g signal
 @digitalInclusion|Digital inclusion|Internet access and use, digital skills, privacy, connected devices and support with digital services.
+unusedDevices|What people do with unused devices|People and shares by handling of disused technical equipment, sex and survey group, with margins.|hantering teknisk utrustning återvinning mobiltelefoner
 onlineGovernmentActivities|Use of government websites and apps|Survey covering the preceding twelve months. Age groups and responses overlap. Each margin uses the same group as its estimate.|myndigheter webbplats appar e-tjänster användningsområde blanketter e-deklaration
 submissionBarriers|Reasons for not submitting information online|Survey covering the preceding twelve months. Age groups and responses overlap. Each margin uses the same group as its estimate.|myndigheter webbplats appar e-tjänster anledning hinder lämna uppgifter
 publicServiceBarriers|Problems using digital public services|Reported problems using public authority websites or apps. Estimated counts, shares and margins by sex and overlapping groups.|problem myndigheters webbsidor appar e-legitimation
@@ -3354,6 +3426,7 @@ employmentConcerns|Job insecurity|Concern about losing work within twelve months
 financialStrain|Financial strain|Experience of a financial crisis or inability to meet unexpected costs. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate.|ekonomisk kris oväntad utgift kontantmarginal privatekonomi
 socialSupport|Safety and social relationships|Social support, trust, participation and experiences of threats or violence. Choose the same age range and breakdown. Estimates and confidence limits are percentages. Response counts are separate.|sociala relationer trygghet våld tillit
 @migration|Migration|Cross-border moves, residence and citizenship, and enrolment in the asylum reception system.
+migrantEducation|Migrants by education and country|Migrants aged 16–74 by sex, birthplace and education. Country means prior residence on arrival and destination on departure.|invandrare utvandrare utbildningsnivå in- och utflyttningsland
 yearsSinceImmigration|Time since last immigration|Foreign-born residents by birthplace, years since most recent immigration, age and sex.|utrikes födda födelseland år sedan senaste invandring
 nonNordicArrivals|Arrivals by grounds for residence|Immigration of non-Nordic citizens by grouped grounds for settlement, citizenship, age and sex.|invandringar grund för bosättning utom Norden
 residenceAndOrigin|Residence background and time in Sweden|Residents by sex, age, time in Sweden and background. Age ranges overlap.|befolkning vistelsetid grund för bosättning bakgrund
@@ -3572,6 +3645,10 @@ committeeChairs|Parliamentary committee chairs|Numbers and sex distribution of c
 governmentOffices|Ministers and senior government officials|Sex distribution in percent by role. Ministers include the prime minister. Check source notes for reference dates.|statsråd regering regeringskansliet statssekreterare chefstjänstemän cabinet ministers leadership
 europeanParliament|Swedish members of the European Parliament|Swedish seats by sex in the published reference years. Changes in treaty rules can alter the number of seats between elections.|europaparlamentet EU parlamentariker ledamöter MEP members European elections
 @higherEducation|Higher education|Research degrees, doctoral funding and academic staff.
+doctoralJobRequirements|Qualifications for doctoral graduates’ jobs|Degree required at recruitment and degree considered sufficient, by sex, discipline and graduation cohort.|doktorsexaminerade examen krävdes tillräcklig arbete
+universityProgression|Progression to higher education|Upper secondary leavers, entrants to higher education within three years and the transition rate, by sex and academic year.|högskoleövergångar avgångna gymnasieskolan
+graduateSectorAfterThreeYears|Graduates by employment sector|Graduates by degree type, field, sex and employment sector three years after leaving higher education.|högskoleexaminerade examenstyp arbetsmarknadssektor
+graduateHoursAfterThreeYears|Graduates by usual weekly hours|Graduates by degree type, field, sex and usual weekly hours three years after leaving higher education.|högskoleexaminerade examenstyp veckoarbetstid
 graduateJobSatisfaction|Graduate job satisfaction|Job satisfaction three years after graduation by field of education and sex.|högskoleexaminerade nöjdhet arbete
 travelBeforeStudy|Time abroad before university|Autumn 2009 entrants by reason for stays abroad longer than three consecutive months between school and higher education.|utlandsvistelse nybörjare gymnasieskolan
 studyGapExperience|Experience before university|How autumn 2009 entrants assessed the effect of time between school and higher education on their studies.|studieuppehåll studievana kunskap högskola
@@ -3646,6 +3723,10 @@ researchGraduates|Research degrees awarded|Doctoral and licentiate degrees by fi
 doctoralFunding|Doctoral student funding|Doctoral students by source of support and sex. Students can have several funding types. Reporting delays can affect recent years.|doktorander försörjning stipendium doktorandtjänst PhD scholarships funding
 academicStaff|Research and teaching staff|Counts of people by employment category and sex. People with multiple roles count once in the published overall total.|universitet högskola professorer lektorer undervisande personal researchers professors academic staff
 @adultEducation|Adult education|Adult learning, language courses, vocational programmes and non-formal education.
+adultLearningParticipation|Adult learning in the last twelve months|Participation by study type, sex, age, prior education and birthplace. Headcounts and shares include survey margins.|vuxnas deltagande utbildning födelseland
+learningMethods|How adults improve their skills|Learning frequency by method for ages 20–74, with shares, margins and counts in thousands.|inlärningsmetod kunskaper färdigheter
+courseAttendanceHalfYear|Course participants by half-year|Participants in thousands by course duration and organiser. June and December identify the end of each half-year.|kursdeltagare kursanordnare halvår
+courseAttendanceAnnual|Annual course participants|Participants in thousands by course duration and organiser.|kursdeltagare kursanordnare år
 adultLearningByAge|Adult participation by age|Participation in forms of education at ages 20–74. Estimates in thousands of people, percentages and margins.|utbildningsdeltagande formell utbildning ålder
 nonFormalLearning|Non-formal education participation|People aged 25–64 by education or birthplace, sex distribution and participation over twelve months with uncertainty margins.|icke-formell utbildning födelseland könsfördelning
 vocationalPlacesByCounty|Applicants per place by county|Applications, applicants and admissions by study or home county in different periods. Places and ratios are available only by study county.|yrkeshögskola sökande per plats utbildningslän boenderegion
@@ -3815,6 +3896,8 @@ vocationalGraduates|Higher vocational graduates|Graduates by field and sex. Smal
 folkCourses|Folk high school courses|Autumn participation by subject, length and course type at folk high schools.|folkhögskolor deltagare hösttermin kurstyp folk high school
 adultEducationCosts|Folk high school and study association costs|Expenditure by institution and cost item in million SEK. Keep current and constant price series separate.|folkbildning folkhögskola studieförbund kostnader expenditure spending
 @publicOpinion|Public opinion|Party preferences, trust, perceived safety and residents’ views of local services.
+partyByBackground|Party preference by background|Party distribution among respondents expressing a preference in each survey month, with margins.|partisympati bakgrund parti
+preferenceByBackground|Preference response by background|Shares and margins among the net survey sample by preference status and survey month.|nettourval partisympatistatus bakgrund
 urbanPartySupport|Party support by degree of urbanisation|Preference shares among respondents with a party preference and margins of error by survey month.|partisympati tätortsgrad felmarginal
 urbanPreferenceResponse|Party survey response by degree of urbanisation|Shares of the net sample by preference status with margins of error.|partisympatistatus nettourval tätortsgrad bortfall
 regionalPartySympathy|Party preference by area|Survey estimates and margins for party sympathies by area and survey month. Areas include large cities and regional groupings.|partisympati partisympatiundersökning region felmarginal
@@ -4043,6 +4126,7 @@ plannedDentalCare|Reimbursement for planned dental treatment abroad|People reimb
 dentalReimbursements|Planned dental care abroad|Recipients and payments in thousands of SEK for planned dental care abroad by sex and destination. Use the published total across destinations.|planerad tandvård utomlands vårdland ersättning cross border treatment reimbursement
 medicalReimbursements|Planned medical care abroad|Recipients and payments in thousands of SEK for planned medical care abroad by sex and destination. Use the published total across destinations.|planerad vård utomlands vårdland ersättning cross border treatment reimbursement
 @governmentAccounts|Government accounts|General government revenue, expenditure, investment and contingent liabilities.
+localOperatingAccounts|Local government operating accounts|Municipal operating costs and income in thousands of SEK by service and accounting item across Sweden.|driftredovisning verksamhetsområde kommuner
 localFinancialAccounts|Local and regional financial accounts|Financial account items for the municipal and regional sectors in thousands of SEK by quarter.|kommuner regioner finansiella tillgångar skulder kontopost
 municipalServicePurchaseShares|Services purchased from other providers|National share of municipal service costs spent on purchasing the service. Denominators vary by activity.|köp av verksamhet individ familjeomsorg förskola riktade insatser
 educationOverheadShare|Overheads allocated to education|Shared costs as a percentage of the municipal commitment to education nationally.|gemensamma kostnader pedagogisk verksamhet
@@ -4687,6 +4771,7 @@ retainedTeeth|Teeth retained at older ages|Median number of remaining teeth by a
 dentalExtractions|Dental extractions by cause|Patient share with one or more extractions for each disease, percent.|tandutdragning utdragna tänder karies parodontit tandlossning
 dentalTreatment|Dental disease treatment|Share receiving disease treatment by condition, percent.|sjukdomsbehandling karies parodontit tandlossning
 @childcare|Childcare|Preschool, after-school care and other educational care for children.
+neighbourhoodPreschool|Preschool enrolment by neighbourhood|Share enrolled in preschool by named statistical area.|inskriven i förskola RegSO bostadsområde
 childcareHistory|Historical childcare provision|Institutions and children by form of childcare. Historical groupings span changes in provision.|barnomsorg daghem förskola fritidshem familjedaghem
 childcareCostBasis|Childcare spending by cost basis|Childcare costs in SEK. Compare like denominators and distinguish cost from net cost.|förskola fritidshem pedagogisk omsorg nettokostnad inskrivet barn
 pedagogicalCarePupils|Pupils in pedagogical care|Pupils registered in pedagogical care by municipality of residence, national total.|elever pedagogisk omsorg hemkommun

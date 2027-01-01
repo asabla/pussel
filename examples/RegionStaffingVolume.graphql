@@ -1,0 +1,13 @@
+query RegionStaffingVolume {
+  discover(topic: "work", search: "heltidspersoner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      publicStaffing(year: 2025) {
+        employees { value unit source { publisher licence } }
+        equivalents { value unit }
+      }
+    }
+  }
+}

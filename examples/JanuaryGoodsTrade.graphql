@@ -1,0 +1,13 @@
+query JanuaryGoodsTrade {
+  discover(topic: "commerce", search: "varuimport varuexport") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    commerce {
+      monthlyGoods(year: 2025) {
+        imports { value unit source { publisher licence } }
+        exports { value unit }
+      }
+    }
+  }
+}

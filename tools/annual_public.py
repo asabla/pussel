@@ -429,7 +429,65 @@ def december_reports(cache, key, files):
         yield from account_balances(dict(sheet(raw, 1)), year)
 
 
+def contribution_rows(raw, part, year):
+    """Check individual contribution relief against both the charge and the sex totals."""
+    groups = {"Alla": "All", "Kvinnor": "Women", "Män": "Men"}
+    results = {}
+    for taxpayer, sex, fee, before, after, relief, count, *_ in table(raw, part):
+        if taxpayer != "Fysiska personer":
+            continue
+        # The 2024 regional payroll levy breakdown disagrees with its total.
+        if fee in part.get("excludedFees", []):
+            continue
+        key = (part["fees"][fee], groups[sex])
+        if key in results:
+            raise ValueError("Duplicate contribution row")
+        # A late correction published only the national levy reduction for 2024.
+        if part.get("levyCorrection") and key == ("Payroll levy", "All"):
+            if year != "2024" or before or after or count or int(relief) < 0:
+                raise ValueError("Unexpected payroll levy correction")
+            results[key] = (None, None, int(relief), None)
+            continue
+        values = tuple(map(int, (before, after, relief, count)))
+        if min(values) < 0 or values[0] - values[1] != values[2]:
+            raise ValueError("Inconsistent contribution reduction")
+        results[key] = values
+    for fee in part["fees"].values():
+        if fee == "Payroll levy" and part.get("levyCorrection"):
+            if [sex for name, sex in results if name == fee] != ["All"]:
+                raise ValueError("Missing or unexpected levy breakdown")
+            continue
+        if any((fee, sex) not in results for sex in groups.values()):
+            raise ValueError("Missing contribution breakdown")
+        for total, women, men in zip(
+            results[fee, "All"], results[fee, "Women"], results[fee, "Men"], strict=True
+        ):
+            if women + men != total:
+                raise ValueError("Inconsistent contribution totals")
+    return results
+
+
+def contribution_relief(cache, key, files):
+    for year, part in files.items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        rows = contribution_rows(raw, part, year)
+        for (fee, sex), values in rows.items():
+            for metric, value in zip(
+                ("Before", "After", "Reduction", "People"), values, strict=True
+            ):
+                if value is not None:
+                    unit = "persons" if metric == "People" else "SEK"
+                    yield cell(
+                        dict(Contribution=fee, Sex=sex, Statistic=metric),
+                        year,
+                        unit,
+                        value,
+                    )
+
+
 def tax_reports(cache, key, spec):
+    if spec.get("contributionRelief"):
+        return contribution_relief(cache, key, spec["files"])
     if spec.get("accountBalances"):
         return december_reports(cache, key, spec["files"])
     if spec.get("schedules"):
