@@ -1,0 +1,20 @@
+# Use the published total across countries for the academic year ending in 2025.
+query SchoolAidDestinations {
+  discover(topic: "studentFinance", search: "studiehjälp läsår") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentFinance {
+      schoolAidAbroadBySex(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+        total { value unit }
+      }
+    }
+    denmark: findSeries(selection: {
+      studentFinance: { schoolAidDestinationsByYear: { destination: "Denmark", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

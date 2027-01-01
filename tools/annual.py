@@ -88,6 +88,10 @@ def published_unit(dimensions, cats):
 
 
 def debt_unit(dimensions, categories):
+    if "Ingående skuld" in dimensions:
+        label = categories["Ingående skuld"]["label"][dimensions["Ingående skuld"]]
+        require(label == "Belopp (MSEK)", "Unexpected opening debt unit")
+        return "SEK million"
     metric = next(axis for axis in dimensions if axis.startswith("Antal personer"))
     label = categories[metric]["label"][dimensions[metric]]
     return {"Antal personer": "persons", "Belopp (MSEK)": "SEK million"}[label]
@@ -859,6 +863,9 @@ def published_points(values, flags, start, stride, columns, through_year):
 # These tables retain their history as new months and quarters arrive.
 # Pin both ends so a changed back series also requires review.
 CALENDAR_SERIES = {
+    "TAB2953": ("quarterly", "2005K1", "2026K3"),
+    "TAB2954": ("monthly", "2005M01", "2026M11"),
+    "TAB6748": ("quarterly", "1993K1", "2026K3"),
     "TAB6809": ("monthly", "2025M01", "2026M09"),
     "TAB6811": ("monthly", "2025M01", "2026M09"),
     "TAB6387": ("monthly", "2001M01", "2026M11"),

@@ -1,0 +1,24 @@
+# Use the reporting count for each indicator as its denominator.
+query GridResponses {
+  discover(topic: "energy", search: "dynamisk ledningskapacitet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    energy {
+      smartNetworks(year: 2024) {
+        reporting { value unit source { publisher licence } }
+        positive { value unit }
+      }
+    }
+    tariffResponses: findSeries(selection: {
+      energy: { regionalGridTechnology: { indicator: "Time-based tariffs", status: "Reporting" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+    positiveTariffs: findSeries(selection: {
+      energy: { regionalGridTechnology: { indicator: "Time-based tariffs", status: "Positive" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

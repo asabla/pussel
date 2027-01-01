@@ -173,7 +173,7 @@ class Architecture(unittest.TestCase):
                 else:
                     self.assertNotIn(record["uri"], linked)
                 linked.add(record["uri"])
-        self.assertEqual(len(linked), 10696)
+        self.assertEqual(len(linked), 10813)
         named = set(metadata["bindings"]["named"].values())
         self.assertTrue(
             all(h["id"] in named for t in metadata["topics"] for h in t["headlines"])

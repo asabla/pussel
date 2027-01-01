@@ -1,0 +1,21 @@
+# Compare four projections for year-end 2025 with the recorded population for that year.
+query PopulationBacktest {
+  discover(topic: "demography", search: "framskrivning nettomigration") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      population(year: 2025) { residents { value unit } }
+      archivedOutlook(year: 2025) {
+        edition2015 { value unit source { publisher licence } }
+        edition2020 { value unit }
+        edition2024 { value unit }
+      }
+    }
+    earlier: findSeries(selection: {
+      demography: { archivedPopulationBalance: { edition: "2009", component: "Population" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

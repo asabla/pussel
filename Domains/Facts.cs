@@ -1039,6 +1039,22 @@ public sealed partial class Discovery
         BindSectorEmployment();
         BindIndustryHours();
         BindLabourByBirth();
+        BindFarmLandBenchmarks();
+        BindStandardPlots();
+        BindIndustrialLand();
+        BindForestValuationStock();
+        BindSmartNetworks();
+        BindSchoolAidAbroadBySex();
+        BindOverseasDebt();
+        BindUniversityStaffing();
+        BindClinicalDegrees();
+        BindMainJobAbsence();
+        BindHistoricalParticipation();
+        BindLocalTaxHistory();
+        BindGovernmentFlows();
+        BindGdpReleases();
+        BindCouncilPartyProfile();
+        BindArchivedOutlook();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -7353,6 +7369,112 @@ public sealed partial class Discovery
     {
         Map("LabourByBirthFacts.domestic", "work.domesticBirthEmploymentRate", "%");
         Map("LabourByBirthFacts.abroad", "work.foreignBirthEmploymentRate", "%");
+    }
+
+    private void BindFarmLandBenchmarks()
+    {
+        Map("FarmLandBenchmarkFacts.median", "propertyMarket.medianFarmLandLevel", "valuation level");
+        Map("FarmLandBenchmarkFacts.areas", "propertyMarket.farmLandValuationAreas", "areas");
+    }
+
+    private void BindStandardPlots()
+    {
+        Map("StandardPlotFacts.detached", "propertyMarket.detachedStandardPlot", "square metres");
+        Map("StandardPlotFacts.linked", "propertyMarket.linkedStandardPlot", "square metres");
+        Map("StandardPlotFacts.terraced", "propertyMarket.terracedStandardPlot", "square metres");
+    }
+
+    private void BindIndustrialLand()
+    {
+        Map("IndustrialLandFacts.minimum", "propertyMarket.minimumIndustrialLandLevel", "SEK per square metre");
+        Map("IndustrialLandFacts.median", "propertyMarket.medianIndustrialLandLevel", "SEK per square metre");
+        Map("IndustrialLandFacts.maximum", "propertyMarket.maximumIndustrialLandLevel", "SEK per square metre");
+    }
+
+    private void BindForestValuationStock()
+    {
+        Map("ForestValuationStockFacts.conifers", "forestry.medianConiferStock", "forest cubic metres per hectare");
+        Map("ForestValuationStockFacts.broadleaves", "forestry.medianBroadleafStock", "forest cubic metres per hectare");
+    }
+
+    private void BindSmartNetworks()
+    {
+        Map("SmartNetworkFacts.reporting", "energy.lineRatingRespondents", "reporting units");
+        Map("SmartNetworkFacts.positive", "energy.positiveLineRatings", "reporting units");
+    }
+
+    private void BindSchoolAidAbroadBySex()
+    {
+        Map("SchoolAidAbroadBySexFacts.women", "studentFinance.schoolAidAbroadWomen", "persons");
+        Map("SchoolAidAbroadBySexFacts.men", "studentFinance.schoolAidAbroadMen", "persons");
+        Map("SchoolAidAbroadBySexFacts.total", "studentFinance.schoolAidAbroadTotal", "persons");
+    }
+
+    private void BindOverseasDebt()
+    {
+        Map("OverseasDebtFacts.women", "studentDebt.overseasDebtWomen", "SEK million");
+        Map("OverseasDebtFacts.men", "studentDebt.overseasDebtMen", "SEK million");
+        Map("OverseasDebtFacts.total", "studentDebt.overseasDebtTotal", "SEK million");
+    }
+
+    private void BindUniversityStaffing()
+    {
+        Map("UniversityStaffingFacts.women", "higherEducation.uppsalaProfessorsWomen", "full-time equivalents");
+        Map("UniversityStaffingFacts.men", "higherEducation.uppsalaProfessorsMen", "full-time equivalents");
+    }
+
+    private void BindClinicalDegrees()
+    {
+        Map("ClinicalDegreeFacts.women", "higherEducation.karolinskaMedicalDegreesWomen", "degrees");
+        Map("ClinicalDegreeFacts.men", "higherEducation.karolinskaMedicalDegreesMen", "degrees");
+    }
+
+    private void BindMainJobAbsence()
+    {
+        Map("NovemberAbsenceFacts.wholeWeek", "work.wholeWeekAbsenceNovember", "thousand persons");
+        Map("NovemberAbsenceFacts.partWeek", "work.partWeekAbsenceNovember", "thousand persons");
+    }
+
+    private void BindHistoricalParticipation()
+    {
+        Map("HistoricalParticipationFacts.employed", "work.legacyEmployed", "thousand persons");
+        Map("HistoricalParticipationFacts.unemployed", "work.legacyUnemployed", "thousand persons");
+        Map("HistoricalParticipationFacts.labourForce", "work.legacyLabourForce", "thousand persons");
+    }
+
+    private void BindLocalTaxHistory()
+    {
+        Map("LocalTaxHistoryFacts.total", "taxation.totalLocalTaxRate", "%");
+        Map("LocalTaxHistoryFacts.municipality", "taxation.municipalLocalTaxRate", "%");
+        Map("LocalTaxHistoryFacts.region", "taxation.regionalLocalTaxRate", "%");
+    }
+
+    private void BindGovernmentFlows()
+    {
+        Map("GovernmentFlowFacts.income", "governmentAccounts.localGovernmentIncome", "million SEK");
+        Map("GovernmentFlowFacts.expenditure", "governmentAccounts.localGovernmentExpenditure", "million SEK");
+        Map("GovernmentFlowFacts.balance", "governmentAccounts.localGovernmentBalance", "million SEK");
+    }
+
+    private void BindGdpReleases()
+    {
+        Map("GdpReleaseFacts.may2025", "economy.firstQuarterOutputMay2025", "million SEK");
+        Map("GdpReleaseFacts.november2025", "economy.firstQuarterOutputNovember2025", "million SEK");
+        Map("GdpReleaseFacts.november2026", "economy.firstQuarterOutputNovember2026", "million SEK");
+    }
+
+    private void BindCouncilPartyProfile()
+    {
+        Map("CouncilPartyProfileFacts.women", "elections.municipalOfficeholdersWomen", "persons");
+        Map("CouncilPartyProfileFacts.men", "elections.municipalOfficeholdersMen", "persons");
+        Map("CouncilPartyProfileFacts.total", "elections.municipalOfficeholdersTotal", "persons");
+    }
+
+    private void BindArchivedOutlook()
+    {
+        Map("ArchivedOutlookFacts.edition2015", "demography.populationOutlook2015", "persons");
+        Map("ArchivedOutlookFacts.edition2020", "demography.populationOutlook2020", "persons");
+        Map("ArchivedOutlookFacts.edition2024", "demography.populationOutlook2024", "persons");
     }
 
     private void BindEcosystems()

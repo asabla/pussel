@@ -1,0 +1,20 @@
+# The parish component was included before 2000. Published components are rounded independently.
+query TaxRateComponents {
+  discover(topic: "taxation", search: "skattekrona församling") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    taxation {
+      localTaxHistory(year: 2025) {
+        total { value unit source { publisher licence } }
+        municipality { value unit }
+        region { value unit }
+      }
+    }
+    parish: findSeries(selection: {
+      taxation: { historicalLocalTaxRates: { tier: "Parish" } }
+    }) {
+      edges { node { fact(year: 1999) { value unit } } }
+    }
+  }
+}

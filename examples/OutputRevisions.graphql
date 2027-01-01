@@ -1,0 +1,20 @@
+# Hold Q1 2025 and current prices fixed while changing publication dates.
+query OutputRevisions {
+  discover(topic: "economy", search: "revideringar BNP") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    economy {
+      gdpReleases(year: 2025) {
+        may2025 { value unit source { publisher licence } }
+        november2025 { value unit }
+        november2026 { value unit }
+      }
+    }
+    august: findSeries(selection: {
+      economy: { quarterlyAccountsEditions: { component: "GDP", release: "August 2025 (base 2024)", prices: "Current", quarter: "Q1" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

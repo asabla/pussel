@@ -22,6 +22,68 @@ import portal
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_grid_denominators_exclude_blanks_but_include_zero(self):
+        header = "REL_ID;Variable;Year;Value"
+        spec = {
+            "header": header.split(";"),
+            "urls": {"2024": "annual"},
+            "indicators": {"Sh_tdtariffs": "Time-based tariffs"},
+        }
+
+        def counts(extra):
+            report = [
+                header,
+                "REL01;Sh_tdtariffs;2024;1",
+                "RER01;Sh_tdtariffs;2024;0",
+                "RER02;Sh_tdtariffs;2024;0,25",
+                extra,
+            ]
+            raw = json.dumps(["\n".join(report)])
+            return list(annual_services.electricity_market(raw, spec))
+
+        rows = counts("RER03;Sh_tdtariffs;2024;")
+        self.assertEqual(
+            {axes[1][1]: value for axes, _, _, value, _ in rows},
+            {"Reporting": 2, "Positive": 1},
+        )
+        for extra in [
+            "RER02;Sh_tdtariffs;2024;",
+            "RER03;Sh_tdtariffs;2024;1,1",
+            "RER03;Sh_tdtariffs;2023;0",
+            "RER03;Sh_tdtariffs;2024;NaN",
+        ]:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                counts(extra)
+        with self.assertRaises(ValueError):
+            annual_services.regional_response("No_DLR", "0.5")
+
+    def test_valuation_medians_weight_each_distinct_area_once(self):
+        part = {
+            "encoding": "utf-8",
+            "delimiter": ";",
+            "header": ["Zone", "Start", "Value", "Unused"],
+            "start": 1,
+            "columns": {"Land": 2},
+            "areas": 2,
+            "optionalTail": True,
+        }
+        spec = {"files": {"2025": part}, "valuation": {"Land": "SEK"}}
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+
+            def read(last):
+                text = "Zone;Start;Value;Unused\n1 234;2025;1 000,5;\n" + last
+                (cache / "land-2025").write_text(text)
+                return list(annual_public.tax_reports(cache, "land", spec))
+
+            rows = read("1235;2025;2 000,5")
+            results = {axes[1][1]: (unit, value) for axes, unit, _, value, _ in rows}
+            self.assertEqual(results["Median"], ("SEK", 1500.5))
+            self.assertEqual(results["Areas"], ("areas", 2))
+            for last in ["", "1234;2025;5", "1235;2024;5", "1235;2025", "1235;2025;-1"]:
+                with self.subTest(last=last), self.assertRaises(ValueError):
+                    read(last)
+
     def test_network_counts_reject_duplicate_units_and_incomplete_totals(self):
         header = "Year;REL_ID;Customer_cat;Num_all"
         spec = {

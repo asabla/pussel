@@ -1,0 +1,20 @@
+# Year selects the end of the term. Each person can hold multiple assignments.
+query OfficeByParty {
+  discover(topic: "elections", search: "förtroendevalda parti") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    elections {
+      councilPartyProfile(year: 2026) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+        total { value unit }
+      }
+    }
+    centre: findSeries(selection: {
+      elections: { localOfficeByParty: { party: "Centerpartiet", sex: "All", group: "All ages", statistic: "Officeholders" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

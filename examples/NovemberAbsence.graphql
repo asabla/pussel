@@ -1,0 +1,19 @@
+# Compare November estimates for employees aged 15–74 in thousands of people.
+query NovemberAbsence {
+  discover(topic: "work", search: "frånvarande hela veckan") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      mainJobAbsence(year: 2026) {
+        wholeWeek { value unit source { publisher licence } }
+        partWeek { value unit }
+      }
+    }
+    prior: findSeries(selection: {
+      work: { monthlyAbsenceByWeekPortion: { edition: "Current ages 15–74", duration: "Whole week", sex: "All", age: "15–74", statistic: "Employees absent", month: "November" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

@@ -2,13 +2,13 @@
 
 The snapshot spans 1950–2026. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
-The [latest additions](#electricity-income-and-work) include monthly labour estimates through November 2026, quarterly figures through the third quarter and disposable income through September. Check the reporting period before comparing years.
+The [latest additions](#projections-revisions-and-assessments) include historical projections through target year 2025, quarterly national accounts releases through November 2026 and property assessment rounds from 2013 to 2025. Check the reporting period before comparing years.
 
 Other 2026 data include regional political assignments, business register counts, business technology statistics, research appropriations, food composition and national health survey results. The 2026 register snapshots cover Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Many annual tables, including opening loan balances, end in 2025 or earlier.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,505 | 3,160,635 | 23,195,981 |
+| SCB PxWeb v2 | 3,611 | 3,243,081 | 24,327,106 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -17,20 +17,20 @@ Other 2026 data include regional political assignments, business register counts
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
 | Kolada, national indicators | 4,582 | 8,443 | 102,794 |
-| Skatteverket, taxation, forecasts and allowances | 19 | 1,163 | 5,662 |
+| Skatteverket, taxation, forecasts, allowances and valuation areas | 26 | 1,219 | 5,850 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
 | Havs- och vattenmyndigheten, aquatic monitoring | 9 | 965 | 19,594 |
 | Livsmedelsverket, food composition | 1 | 1,053 | 1,053 |
 | Försäkringskassan, social insurance | 87 | 98,844 | 1,683,385 |
-| Energimarknadsinspektionen, grid reliability, connections and contract prices | 5 | 408 | 4,190 |
+| Energimarknadsinspektionen, grid reliability, technology, connections and contract prices | 6 | 412 | 4,198 |
 | IAF, unemployment insurance | 31 | 1,828 | 41,480 |
 | Kronofogden, debt enforcement | 14 | 4,151 | 31,449 |
 | Transportstyrelsen, transport | 13 | 647 | 11,188 |
 | Domstolsverket, Swedish courts | 68 | 15,198 | 281,364 |
 | SLU, National Forest Inventory | 92 | 3,932 | 99,399 |
 | Folkhälsomyndigheten, health surveys and registered outcomes | 1,640 | 573,938 | 3,064,181 |
-| CSN, student finance | 248 | 184,128 | 1,900,778 |
+| CSN, student finance | 251 | 185,601 | 1,914,036 |
 | Eurostat, Sweden | 16 | 45 | 1,152 |
 | SMHI, temperature, precipitation, snow depth and sunshine | 172 | 1,031 | 60,468 |
 | Sveriges Riksbank, SWEA | 4 | 4 | 123 |
@@ -106,9 +106,29 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **11,049** | **4,077,913** | **30,610,377** |
+| **Total** | **11,166** | **4,161,892** | **31,754,956** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,049 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,791 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,166 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,924 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Projections, revisions and assessments
+
+Revision 6 on 1 January 2027 links **133 additional portal datasets** from five publishers through four existing feeds. There are 53 new measures and 42 direct series fields across 12 subjects. The new data adds 83,979 series and 1,144,579 numeric values. Year ranges span populated years across each feed’s additions.
+
+| Feed | Inputs | Portal records | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 106 | 106 | 82,446 | 1,131,125 | 1950–2026 | CC0 1.0 |
+| Centrala studiestödsnämnden (CSN) | 3 | 3 | 1,473 | 13,258 | 2008–2025 | CC0 1.0 |
+| Skatteverket | 7 | 23 | 56 | 188 | 2013–2025 | CC0 1.0 |
+| Energimarknadsinspektionen | 1 | 1 | 4 | 8 | 2023–2024 | CC0 1.0 |
+
+- The SCB feed contains 103 tables published by SCB and three by Universitetskanslersämbetet. The latter cover staff at ten selected institutions and selected clinical degrees at six institutions. The scope varies by measure.
+- Historical population projections account for 62 tables and 201,978 values. Each projection has an edition and a target year. The 2003 age series also carries its 2002 base year. For observed population, use `demography.population`.
+- GDP releases cover 15 publication dates from May 2023 to November 2026. A release only has values for quarters available at publication. The labour surveys keep older definitions and age ranges separate.
+- CSN reports school aid by academic year and calendar half. Recipients can study in several countries. Opening debt uses country of residence on 1 January.
+- Skatteverket’s assessment files contribute one value per area to each schedule statistic. Medians give all areas equal weight. They describe reference levels, plot sizes or assessment assumptions. Gaps between rounds remain empty.
+- Regional grid indicators count reporting units. A blank is excluded from both counts. A zero contributes only to the reporting count.
+
+See the [GraphQL examples](graphql.md#projections-revisions-and-assessments) for selections and units.
 
 ## Electricity, income and work
 

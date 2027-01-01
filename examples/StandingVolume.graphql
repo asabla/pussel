@@ -1,0 +1,19 @@
+# The two medians can represent different areas. Do not sum them.
+query StandingVolume {
+  discover(topic: "forestry", search: "virkesförråd värdeområde") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    forestry {
+      forestValuationStock(year: 2023) {
+        conifers { value unit source { publisher licence } }
+        broadleaves { value unit }
+      }
+    }
+    areas: findSeries(selection: {
+      forestry: { valuationTimberStock: { trees: "Conifers", statistic: "Areas" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

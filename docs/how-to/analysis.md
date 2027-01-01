@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How close were earlier projections to the 2025 population? | [Check a population forecast](#check-a-population-forecast) |
+| How much did the estimate for one quarter change? | [Measure a GDP revision](#measure-a-gdp-revision) |
 | What share of customers had a long power outage? | [Calculate the share of customers with long outages](#calculate-the-share-of-customers-with-long-outages) |
 | How did disposable income change after inflation? | [Compare September income](#compare-september-income) |
 | How much did a basic dental examination cost? | [Compare dental exam prices](#compare-dental-exam-prices) |
@@ -178,6 +180,25 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Check a population forecast
+
+Run [PopulationBacktest](../../examples/PopulationBacktest.graphql) with the demography subject installed. Keep the target year fixed at 2025. The field `population.residents` gives the recorded year-end count. The fields under `archivedOutlook` identify when each forecast was made.
+
+Subtract the recorded 10,605,529 residents from each projection. A positive difference means the projection was high.
+
+| Projection edition | Projected residents | Difference in people |
+| --- | ---: | ---: |
+| 2009 | 10,073,351 | −532,178 |
+| 2015 | 11,001,255 | +395,726 |
+| 2020 | 10,785,917 | +180,388 |
+| 2024 | 10,602,310 | −3,219 |
+
+To check a different edition, change `edition: "2009"` in the `earlier` selection. To compare several target years, repeat the query for years covered by every edition you select. A later edition has a shorter forecast horizon for the same target year, so one comparison cannot establish which forecasting method is more accurate.
+
+## Measure a GDP revision
+
+Run [OutputRevisions](../../examples/OutputRevisions.graphql) with the economy subject installed. Keep the reference period at Q1 2025 and prices at `Current`. Subtract the May 2025 release from the November 2026 release. The difference is 1,563,360 − 1,552,810 = **10,550 million SEK**. Both values describe the same quarter. To measure economic growth, compare different quarters within one release at a consistent price basis.
 
 ## Calculate the share of customers with long outages
 

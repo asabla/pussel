@@ -1,0 +1,19 @@
+# Each valuation area has the same weight. The level is a reference for assessments.
+query FarmLandLevels {
+  discover(topic: "propertyMarket", search: "lantbruk åker") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      farmLandBenchmarks(year: 2023) {
+        median { value unit source { publisher licence } }
+        areas { value unit }
+      }
+    }
+    prior: findSeries(selection: {
+      propertyMarket: { farmValuationLevels: { schedule: "Agricultural land", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2017) { value unit } } }
+    }
+  }
+}

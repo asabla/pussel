@@ -1,0 +1,20 @@
+# Vacancy uses a percentage. Land reference values use SEK per square metre.
+query IndustrialLandLevels {
+  discover(topic: "propertyMarket", search: "tomtmark industri") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      industrialLand(year: 2025) {
+        minimum { value unit source { publisher licence } }
+        median { value unit }
+        maximum { value unit }
+      }
+    }
+    vacancy: findSeries(selection: {
+      propertyMarket: { industrialAssessment: { measure: "Vacancy", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

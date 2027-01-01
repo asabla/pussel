@@ -1,0 +1,19 @@
+# These degrees were awarded to 26-year-olds in the academic year ending in 2025.
+query MedicalGraduates {
+  discover(topic: "higherEducation", search: "läkarexamen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      clinicalDegrees(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    uppsala: findSeries(selection: {
+      higherEducation: { clinicalDegreeAwards: { institution: "Uppsala universitet", degree: "Medicine", length: "5 years or more", sex: "Women", age: "26" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

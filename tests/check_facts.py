@@ -20,6 +20,22 @@ def run(query):
 
 
 cases = {
+    "propertyMarket.farmLandBenchmarks": "median areas",
+    "propertyMarket.standardPlots": "detached linked terraced",
+    "propertyMarket.industrialLand": "minimum median maximum",
+    "forestry.forestValuationStock": "conifers broadleaves",
+    "energy.smartNetworks": "reporting positive",
+    "studentFinance.schoolAidAbroadBySex": "women men total",
+    "studentDebt.overseasDebt": "women men total",
+    "higherEducation.universityStaffing": "women men",
+    "higherEducation.clinicalDegrees": "women men",
+    "work.mainJobAbsence": "wholeWeek partWeek",
+    "work.historicalParticipation": "employed unemployed labourForce",
+    "taxation.localTaxHistory": "total municipality region",
+    "governmentAccounts.governmentFlows": "income expenditure balance",
+    "economy.gdpReleases": "may2025 november2025 november2026",
+    "elections.councilPartyProfile": "women men total",
+    "demography.archivedOutlook": "edition2015 edition2020 edition2024",
     "energy.localSupply": "customers uninterrupted longOutage",
     "debtEnforcement.publicFilings": "cases claimed principal",
     "debtEnforcement.auctionResults": "sales paid",

@@ -138,7 +138,52 @@ def network_counts(raw, spec):
             yield annual_public.cell(axes, year, spec["unit"], total)
 
 
+def regional_response(code, token):
+    if not token:
+        return None
+    value = Decimal(token)
+    if not value.is_finite() or value < 0:
+        raise ValueError("Invalid grid indicator")
+    if code == "No_DLR" and value != value.to_integral_value():
+        raise ValueError("Expected a whole number of lines")
+    if code == "Sh_tdtariffs" and value > 1:
+        raise ValueError("Expected a tariff share between zero and one")
+    return value
+
+
+def regional_grid_reports(raw, spec):
+    # Blank cells mean the unit did not report this indicator. Keep an
+    # explicit reporting denominator alongside the positive responses.
+    for year, report in zip(spec["urls"], json.loads(raw), strict=True):
+        reader = csv.DictReader(report.splitlines(), delimiter=";")
+        if reader.fieldnames != spec["header"]:
+            raise ValueError("Unexpected grid indicator columns")
+        responses = defaultdict(dict)
+        for row in reader:
+            if row["Year"] != year or None in row:
+                raise ValueError("Unexpected grid reporting year or row width")
+            code, unit = row["Variable"], row["REL_ID"]
+            if code not in spec["indicators"] or not unit.startswith("RER"):
+                continue
+            if unit in responses[code]:
+                raise ValueError("Duplicate grid indicator")
+            token = row["Value"].strip().replace(",", ".")
+            responses[code][unit] = regional_response(code, token)
+        for code, label in spec["indicators"].items():
+            values = [v for v in responses[code].values() if v is not None]
+            if not values:
+                raise ValueError("Invalid grid indicator coverage")
+            for status, count in [
+                ("Reporting", len(values)),
+                ("Positive", sum(v > 0 for v in values)),
+            ]:
+                axes = dict(Indicator=label, Status=status)
+                yield annual_public.cell(axes, year, "reporting units", count)
+
+
 def electricity_market(raw, spec):
+    if "indicators" in spec:
+        return regional_grid_reports(raw, spec)
     if "counts" in spec:
         return network_counts(raw, spec)
     if "contracts" in spec:

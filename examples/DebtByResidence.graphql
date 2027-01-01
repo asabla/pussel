@@ -1,0 +1,20 @@
+# Norway is a subset of the balance owed on 1 January by borrowers living abroad.
+query DebtByResidence {
+  discover(topic: "studentDebt", search: "bosättningsland ingående") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    studentDebt {
+      overseasDebt(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+        total { value unit }
+      }
+    }
+    norway: findSeries(selection: {
+      studentDebt: { openingDebtAbroad: { residence: "Norway", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

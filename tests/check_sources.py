@@ -643,12 +643,34 @@ def tax_base_cells(report, year, layout):
                 )
 
 
+def valuation_cells(report, year, part):
+    rows = csv.reader(
+        io.StringIO(report.decode(part["encoding"])), delimiter=part["delimiter"]
+    )
+    assert next(rows) == part["header"]
+    records = list(rows)
+    assert len(records) == part["areas"]
+    for name, index in part["columns"].items():
+        values = sorted(
+            Decimal(row[index].replace(" ", "").replace(",", ".")) for row in records
+        )
+        n = len(values)
+        middle = (values[(n - 1) // 2] + values[n // 2]) / 2
+        yield (name, "Areas"), int(year), n
+        yield (name, "Median"), int(year), float(middle)
+        yield (name, "Minimum"), int(year), float(values[0])
+        yield (name, "Maximum"), int(year), float(values[-1])
+
+
 def tax_reports_cells(layout, raw, source, cache, key):
     assert source["parts"] == json.loads(raw)
     for part in source["parts"]:
         year = part["year"]
         report = (cache / (key + "-" + year)).read_bytes()
         assert hashlib.sha256(report).hexdigest() == part["sha256"]
+        if "valuation" in layout:
+            yield from valuation_cells(report, year, layout["files"][year])
+            continue
         if lines := layout.get("taxLines"):
             yield from national_tax_cells(report, year, layout["files"][year], lines)
             continue
@@ -1671,7 +1693,30 @@ def service_cells(plan, raw, source, cache, overrides):
         yield from electricity_market_cells(layout, raw)
 
 
+def regional_grid_cells(layout, raw):
+    for report in json.loads(raw):
+        counts = Counter()
+        for unit, _, _, code, year, value in list(
+            csv.reader(io.StringIO(report), delimiter=";")
+        )[1:]:
+            if (
+                code in layout["indicators"]
+                and unit.startswith("RER")
+                and value.strip()
+            ):
+                name = layout["indicators"][code]
+                counts[(name, "Reporting"), int(year)] += 1
+                counts[(name, "Positive"), int(year)] += int(
+                    float(value.replace(",", ".")) > 0
+                )
+        for (labels, year), count in counts.items():
+            yield labels, year, count
+
+
 def electricity_market_cells(layout, raw):
+    if "indicators" in layout:
+        yield from regional_grid_cells(layout, raw)
+        return
     if "counts" in layout:
         for report in json.loads(raw):
             columns, *rows = csv.reader(io.StringIO(report), delimiter=";")

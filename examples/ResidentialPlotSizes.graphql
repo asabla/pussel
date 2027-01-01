@@ -1,0 +1,20 @@
+# Assessment rounds for residential and farm properties begin in different years.
+query ResidentialPlotSizes {
+  discover(topic: "propertyMarket", search: "normaltomt") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    propertyMarket {
+      standardPlots(year: 2024) {
+        detached { value unit source { publisher licence } }
+        linked { value unit }
+        terraced { value unit }
+      }
+    }
+    farm: findSeries(selection: {
+      propertyMarket: { referencePlotArea: { schedule: "Farm", house: "Detached", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

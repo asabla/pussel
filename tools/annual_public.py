@@ -7,6 +7,7 @@ import io
 import json
 import re
 from decimal import Decimal
+from statistics import median
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -527,7 +528,61 @@ def national_tax_reports(cache, key, spec):
         yield from national_tax_lines(raw, year, part, spec["taxLines"])
 
 
+def valuation_areas(raw, year, part):
+    # Reference plots and level factors describe areas, not home sales.
+    # Count each area once, even where an urban area has many more properties.
+    reader = csv.reader(
+        io.StringIO(raw.decode(part["encoding"])),
+        delimiter=part["delimiter"],
+        strict=True,
+    )
+    header = part["header"]
+    if next(reader) != header:
+        raise ValueError("Unexpected valuation columns")
+    seen = set()
+    values = {name: [] for name in part["columns"]}
+    for row in reader:
+        # The 2025 building-rights file omits a trailing unused empty field
+        # on its last line. All selected columns precede that field.
+        if len(row) != len(header) and not (
+            part.get("optionalTail") and len(row) == len(header) - 1
+        ):
+            raise ValueError("Truncated valuation row")
+        area = row[0].replace(" ", "")
+        if not area.isdecimal() or area in seen or row[part["start"]] != year:
+            raise ValueError("Invalid area or valuation year")
+        seen.add(area)
+        for name, column in part["columns"].items():
+            value = Decimal(row[column].replace(" ", "").replace(",", "."))
+            if not value.is_finite() or value < 0:
+                raise ValueError("Invalid valuation figure")
+            values[name].append(value)
+    if len(seen) != part["areas"]:
+        raise ValueError("Incomplete valuation area coverage")
+    return values
+
+
+def valuation_reports(cache, key, spec):
+    for year, part in spec["files"].items():
+        raw = (cache / (key + "-" + year)).read_bytes()
+        for name, values in valuation_areas(raw, year, part).items():
+            for statistic, aggregate in [
+                ("Minimum", min),
+                ("Median", median),
+                ("Maximum", max),
+            ]:
+                axes = dict(Measure=name, Statistic=statistic)
+                yield cell(
+                    axes, year, spec["valuation"][name], float(aggregate(values))
+                )
+            yield cell(
+                dict(Measure=name, Statistic="Areas"), year, "areas", len(values)
+            )
+
+
 def tax_reports(cache, key, spec):
+    if "valuation" in spec:
+        return valuation_reports(cache, key, spec)
     if spec.get("taxLines"):
         return national_tax_reports(cache, key, spec)
     if spec.get("contributionRelief"):

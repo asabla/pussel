@@ -1,0 +1,20 @@
+# The employment estimate and its margin use the same earlier survey definition.
+query EarlierWorkforce {
+  discover(topic: "work", search: "tidigare definitioner arbetskraftstillhörighet") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      historicalParticipation(year: 2020) {
+        employed { value unit source { publisher licence } }
+        unemployed { value unit }
+        labourForce { value unit }
+      }
+    }
+    margin: findSeries(selection: {
+      work: { annualLegacyLabourSurvey: { sex: "All", age: "15–74", status: "Employed", statistic: "Count margin" } }
+    }) {
+      edges { node { fact(year: 2020) { value unit } } }
+    }
+  }
+}
