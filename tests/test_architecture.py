@@ -92,14 +92,27 @@ class Architecture(unittest.TestCase):
             if field.endswith("BySettlement")
         }
         self.assertIn("weeklyDiscomfortBySettlement", surveys)
+        # Housing surveys publish a separate settlement axis for each
+        # classification. Keep its edition distinct from observation year.
+        housing_editions = {"TAB2457": "2005", "TAB2458": "2011", "TAB2108": "2017"}
+        housing = surveys["housingConditionsBySettlement"]
+        self.assertCountEqual(housing["sources"], housing_editions)
         for field, group in surveys.items():
             with self.subTest(field=field):
                 dimensions = group["dimensions"]
                 self.assertIn("Settlement", dimensions)
                 self.assertNotIn("Age", dimensions)
-                for axes in group["sources"].values():
-                    self.assertEqual(axes[dimensions.index("Settlement")], "Region")
+                for source, axes in group["sources"].items():
+                    settlement = axes[dimensions.index("Settlement")]
                     self.assertNotIn("=Age", axes)
+                    if field == "housingConditionsBySettlement":
+                        edition = housing_editions[source]
+                        self.assertEqual(settlement, "Kommungr" + edition)
+                        self.assertEqual(
+                            axes[dimensions.index("Classification")], "=" + edition
+                        )
+                    else:
+                        self.assertEqual(settlement, "Region")
 
     def assert_survey_pairs(self, groups, concepts):
         measures = {group["field"]: group for group in groups}
