@@ -1,0 +1,20 @@
+# Both rates use the same adjusted population. The gap is in percentage points.
+query EducationAndJobMatch {
+  discover(topic: "work", search: "matchad förvärvsgrad") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      matchedEmployment(year: 2024) {
+        employed { value unit source { publisher licence } }
+        matched { value unit }
+        gap { value unit }
+      }
+    }
+    younger: findSeries(selection: {
+      work: { occupationAndEducation: { population: "20–69", education: "All education groups", group: "25–29", statistic: "Matched employment rate" } }
+    }) {
+      edges { node { fact(year: 2024) { value unit } } }
+    }
+  }
+}

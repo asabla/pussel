@@ -3080,6 +3080,70 @@ type SwedishHealth {
 }
 
 type SwedishWork {
+  """Median overall employee engagement index in preschool and the number of reporting municipalities."""
+  preschoolEngagement(year: Int!): PreschoolEngagementFacts
+  """Mean unemployment duration in weeks at ages 15–74 by educational attainment."""
+  jobSearchByEducation(year: Int!): JobSearchEducationFacts
+  """Mean total monthly pay for private non-manual staff across all occupations and ages."""
+  salariedPay(year: Int!): SalariedPayFacts
+  """Adjusted employment and employment fully matching education among residents aged 20–69, in percent."""
+  matchedEmployment(year: Int!): MatchedEmploymentFacts
+  """Municipalities reporting preschool employee engagement."""
+  preschoolEngagementRespondents: StatisticalSeries!
+  """Median municipal preschool employee engagement index."""
+  medianPreschoolEngagement: StatisticalSeries!
+  """Mean unemployment duration with post-secondary education."""
+  furtherEducationSearchWeeks: StatisticalSeries!
+  """Mean unemployment duration with upper secondary education."""
+  secondaryEducationSearchWeeks: StatisticalSeries!
+  """Mean unemployment duration with pre-secondary education."""
+  basicEducationSearchWeeks: StatisticalSeries!
+  """Mean total monthly pay for private salaried staff."""
+  privateSalariedAll: StatisticalSeries!
+  """Mean total monthly pay for male private salaried staff."""
+  privateSalariedMen: StatisticalSeries!
+  """Mean total monthly pay for female private salaried staff."""
+  privateSalariedWomen: StatisticalSeries!
+  """Gap between adjusted and matched employment rates in percentage points at ages 20–69."""
+  employmentMatchGap: StatisticalSeries!
+  """Fully matched employment rate at ages 20–69."""
+  matchedEmploymentShare: StatisticalSeries!
+  """Adjusted employment rate at ages 20–69."""
+  adjustedEmploymentShare: StatisticalSeries!
+  """Median of local employee engagement indices and number of reporting municipalities. Each municipality has equal weight regardless of staff size. Service coverage varies."""
+  staffEngagement: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  monthlyJoblessWeeksByOriginHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  monthlyJoblessWeeksHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  quarterlyJoblessWeeksByOriginHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  quarterlyJoblessWeeksHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  annualJoblessWeeksByOriginHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  annualJoblessWeeksHistory: Measure!
+  """Mean duration in weeks and unemployed people in thousands with survey margins under revised definitions through November 2026."""
+  monthlyJoblessWeeks: Measure!
+  """Mean duration in weeks and unemployed people in thousands with a margin for the mean at ages 15–74 under revised definitions."""
+  joblessWeeksByEducation: Measure!
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  monthlyAbsenceHistory: Measure!
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  quarterlyAbsenceHistory: Measure!
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  annualAbsenceHistory: Measure!
+  """Self-employed people aged 16 and over by workplace, occupation, place of birth and sex. The register method changed in 2019."""
+  selfEmploymentHistory: Measure!
+  """Employees and average monthly pay for private non-manual staff by age, sex and selected occupational group. Pay measures overlap. The total covers all occupations."""
+  salariedPayByGroup: Measure!
+  """Employees and average monthly pay for private non-manual staff by age, sex and selected occupation. Pay measures overlap. The total covers all occupations."""
+  salariedPayByOccupation: Measure!
+  """Private non-manual employees by working time and selected occupational groups. Includes employee counts, mean monthly pay components, 95% margins and mean age."""
+  salariedPayByIndustry: Measure!
+  """How closely employment matches education. The adjusted employment rate includes full, partial and unmatched jobs. The matched rate counts only full matches against the same adjusted population. The 20–69 edition applies disclosure protection. Population categories overlap."""
+  occupationAndEducation: Measure!
   """First-quarter absence in thousands of hours per reference week at ages 15–74 under earlier definitions."""
   absenceHours(year: Int!): AbsenceHourFacts
   """Actual weekly hours at ages 16–64 with children aged 0–18 at home, 2005–2007."""
@@ -8239,6 +8303,28 @@ type SwedishHealthYear {
 }
 
 type SwedishWorkYear {
+  """Municipalities reporting preschool employee engagement."""
+  preschoolEngagementRespondents: Reading!
+  """Median municipal preschool employee engagement index."""
+  medianPreschoolEngagement: Reading!
+  """Mean unemployment duration with post-secondary education."""
+  furtherEducationSearchWeeks: Reading!
+  """Mean unemployment duration with upper secondary education."""
+  secondaryEducationSearchWeeks: Reading!
+  """Mean unemployment duration with pre-secondary education."""
+  basicEducationSearchWeeks: Reading!
+  """Mean total monthly pay for private salaried staff."""
+  privateSalariedAll: Reading!
+  """Mean total monthly pay for male private salaried staff."""
+  privateSalariedMen: Reading!
+  """Mean total monthly pay for female private salaried staff."""
+  privateSalariedWomen: Reading!
+  """Gap between adjusted and matched employment rates in percentage points at ages 20–69."""
+  employmentMatchGap: Reading!
+  """Fully matched employment rate at ages 20–69."""
+  matchedEmploymentShare: Reading!
+  """Adjusted employment rate at ages 20–69."""
+  adjustedEmploymentShare: Reading!
   """First-quarter hours absent for all reasons."""
   firstQuarterAbsentHours: Reading!
   """First-quarter hours absent for holidays."""
@@ -9641,6 +9727,50 @@ input SeriesSelection {
 
 """Common measures and their units."""
 enum NamedSeries {
+  """Women with foreign citizenship through 2024."""
+  FOREIGN_CITIZEN_WOMEN
+  """Men with foreign citizenship through 2024."""
+  FOREIGN_CITIZEN_MEN
+  """Nursing degrees for women aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  NURSING_AWARDS_WOMEN_AT_TWENTY_THREE
+  """Nursing degrees for men aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  NURSING_AWARDS_MEN_AT_TWENTY_THREE
+  """Adjusted employment rate at ages 20–69."""
+  ADJUSTED_EMPLOYMENT_SHARE
+  """Fully matched employment rate at ages 20–69."""
+  MATCHED_EMPLOYMENT_SHARE
+  """Gap between adjusted and matched employment rates in percentage points at ages 20–69."""
+  EMPLOYMENT_MATCH_GAP
+  """Mean total monthly pay for female private salaried staff."""
+  PRIVATE_SALARIED_WOMEN
+  """Mean total monthly pay for male private salaried staff."""
+  PRIVATE_SALARIED_MEN
+  """Mean total monthly pay for private salaried staff."""
+  PRIVATE_SALARIED_ALL
+  """Mean unemployment duration with pre-secondary education."""
+  BASIC_EDUCATION_SEARCH_WEEKS
+  """Mean unemployment duration with upper secondary education."""
+  SECONDARY_EDUCATION_SEARCH_WEEKS
+  """Mean unemployment duration with post-secondary education."""
+  FURTHER_EDUCATION_SEARCH_WEEKS
+  """Five-year income mobility at ages 20 and over including capital gains."""
+  MOBILITY_WITH_GAINS
+  """Five-year income mobility at ages 20 and over excluding capital gains."""
+  MOBILITY_WITHOUT_GAINS
+  """Football pitches summed across reporting municipalities."""
+  REPORTED_FOOTBALL_PITCHES
+  """Median football pitch count among reporting municipalities."""
+  MEDIAN_FOOTBALL_PITCHES
+  """Municipalities reporting football pitch counts."""
+  FOOTBALL_PITCH_RESPONDENTS
+  """Municipalities offering arts school dance."""
+  DANCE_CLASS_PROVIDERS
+  """Municipalities reporting on arts school dance."""
+  DANCE_CLASS_RESPONDENTS
+  """Median municipal preschool employee engagement index."""
+  MEDIAN_PRESCHOOL_ENGAGEMENT
+  """Municipalities reporting preschool employee engagement."""
+  PRESCHOOL_ENGAGEMENT_RESPONDENTS
   """Median residential reference rent for value year 1929."""
   RESIDENTIAL_REFERENCE_RENT
   """Median shop reference rent for value year 1929."""
@@ -20224,6 +20354,40 @@ input EmploymentGapFilter {
 }
 
 input SwedishWorkSelection {
+  """Median of local employee engagement indices and number of reporting municipalities. Each municipality has equal weight regardless of staff size. Service coverage varies."""
+  staffEngagement: StaffEngagementChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  monthlyJoblessWeeksByOriginHistory: MonthlyJoblessWeeksByOriginHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  monthlyJoblessWeeksHistory: MonthlyJoblessWeeksHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  quarterlyJoblessWeeksByOriginHistory: QuarterlyJoblessWeeksByOriginHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  quarterlyJoblessWeeksHistory: QuarterlyJoblessWeeksHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  annualJoblessWeeksByOriginHistory: AnnualJoblessWeeksByOriginHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins. The short 16–64 series overlaps the earlier 15–74 survey definitions through 2020. Select one edition."""
+  annualJoblessWeeksHistory: AnnualJoblessWeeksHistoryChoices
+  """Mean duration in weeks and unemployed people in thousands with survey margins under revised definitions through November 2026."""
+  monthlyJoblessWeeks: MonthlyJoblessWeeksChoices
+  """Mean duration in weeks and unemployed people in thousands with a margin for the mean at ages 15–74 under revised definitions."""
+  joblessWeeksByEducation: JoblessWeeksByEducationChoices
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  monthlyAbsenceHistory: MonthlyAbsenceHistoryChoices
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  quarterlyAbsenceHistory: QuarterlyAbsenceHistoryChoices
+  """Employed people absent during the reference week in hundreds. Women with young children are a subset of women. Annual observations end in 2004."""
+  annualAbsenceHistory: AnnualAbsenceHistoryChoices
+  """Self-employed people aged 16 and over by workplace, occupation, place of birth and sex. The register method changed in 2019."""
+  selfEmploymentHistory: SelfEmploymentHistoryChoices
+  """Employees and average monthly pay for private non-manual staff by age, sex and selected occupational group. Pay measures overlap. The total covers all occupations."""
+  salariedPayByGroup: SalariedPayByGroupChoices
+  """Employees and average monthly pay for private non-manual staff by age, sex and selected occupation. Pay measures overlap. The total covers all occupations."""
+  salariedPayByOccupation: SalariedPayByOccupationChoices
+  """Private non-manual employees by working time and selected occupational groups. Includes employee counts, mean monthly pay components, 95% margins and mean age."""
+  salariedPayByIndustry: SalariedPayByIndustryChoices
+  """How closely employment matches education. The adjusted employment rate includes full, partial and unmatched jobs. The matched rate counts only full matches against the same adjusted population. The 20–69 edition applies disclosure protection. Population categories overlap."""
+  occupationAndEducation: OccupationAndEducationChoices
   """Counts, rates and margins at ages 16–64 by labour status, birthplace, education and sex, 2005–2007."""
   earlyParticipationByEducationAndBirth: EarlyParticipationByEducationAndBirthChoices
   """Counts, rates and margins by labour status, birthplace, sex and age at ages 16–64."""
@@ -28751,6 +28915,16 @@ input SwedishCommerceSelection {
 }
 
 type SwedishDemography {
+  """Residents with foreign citizenship by sex, all ages and all countries through 2024."""
+  foreignResidents(year: Int!): ForeignResidentFacts
+  """Men with foreign citizenship through 2024."""
+  foreignCitizenMen: StatisticalSeries!
+  """Women with foreign citizenship through 2024."""
+  foreignCitizenWomen: StatisticalSeries!
+  """Residents with foreign citizenship by sex and age, for 23 selected countries and the total across all foreign citizenships through 2024. Citizenship can differ from birthplace."""
+  foreignCitizensByCountry: Measure!
+  """Resident foreign citizens by sex. Age bands changed in 2025. The published all-age and combined-sex totals begin in 2025."""
+  foreignCitizenAgeBands: Measure!
   """Year-end population projected by three historical editions. Year selects the target year."""
   archivedOutlook(year: Int!): ArchivedOutlookFacts
   """Year-end population projected in 2024."""
@@ -29224,6 +29398,10 @@ type SwedishDemography {
 }
 
 type SwedishDemographyYear {
+  """Men with foreign citizenship through 2024."""
+  foreignCitizenMen: Reading!
+  """Women with foreign citizenship through 2024."""
+  foreignCitizenWomen: Reading!
   """Year-end population projected in 2024."""
   populationOutlook2024: Reading!
   """Year-end population projected in 2020."""
@@ -29367,6 +29545,10 @@ type SwedishDemographyYear {
 }
 
 input SwedishDemographySelection {
+  """Residents with foreign citizenship by sex and age, for 23 selected countries and the total across all foreign citizenships through 2024. Citizenship can differ from birthplace."""
+  foreignCitizensByCountry: ForeignCitizensByCountryChoices
+  """Resident foreign citizens by sex. Age bands changed in 2025. The published all-age and combined-sex totals begin in 2025."""
+  foreignCitizenAgeBands: ForeignCitizenAgeBandsChoices
   """Projected deaths per person by age and sex. The 2021 and later editions also distinguish birthplace."""
   projectedMortalityRates: ProjectedMortalityRatesChoices
   """Projected births per woman across all maternal ages and origins in three historical editions."""
@@ -34856,6 +35038,14 @@ input SwedishHospitalCareSelection {
 }
 
 type SwedishHouseholdEconomy {
+  """Five-year Shorrocks index in percent for disposable income per consumption unit at ages 20 and over, by ending year."""
+  fiveYearMobility(year: Int!): FiveYearMobilityFacts
+  """Five-year income mobility at ages 20 and over excluding capital gains."""
+  mobilityWithoutGains: StatisticalSeries!
+  """Five-year income mobility at ages 20 and over including capital gains."""
+  mobilityWithGains: StatisticalSeries!
+  """Shorrocks mobility index in percent for equivalised disposable income. Higher values mean a greater reduction in inequality when incomes are averaged over five years. Year selects the last year of each overlapping window."""
+  incomeSmoothing: Measure!
   """Median personal income before tax for full-year residents at three ages. Each year covers different birth cohorts."""
   incomeAtAge(year: Int!): IncomeAtAgeFacts
   """Median personal income before tax for people aged 20–64 by residence period. The populations overlap."""
@@ -35415,6 +35605,10 @@ type SwedishHouseholdEconomy {
 }
 
 type SwedishHouseholdEconomyYear {
+  """Five-year income mobility at ages 20 and over excluding capital gains."""
+  mobilityWithoutGains: Reading!
+  """Five-year income mobility at ages 20 and over including capital gains."""
+  mobilityWithGains: Reading!
   """Median income at age 65."""
   medianPersonalIncomeAt65: Reading!
   """Median income at age 45."""
@@ -35584,6 +35778,8 @@ type SwedishHouseholdEconomyYear {
 }
 
 input SwedishHouseholdEconomySelection {
+  """Shorrocks mobility index in percent for equivalised disposable income. Higher values mean a greater reduction in inequality when incomes are averaged over five years. Year selects the last year of each overlapping window."""
+  incomeSmoothing: IncomeSmoothingChoices
   """Income for full-year residents by sex, birthplace, residence duration and selected age groups from 20 years."""
   personalIncomeByBirth: PersonalIncomeByBirthChoices
   """Income for full-year residents aged 16–75 across all income bands, by education, sex and age."""
@@ -42060,6 +42256,16 @@ input SwedishLeadershipSelection {
 }
 
 type SwedishHigherEducation {
+  """Nursing degrees for 23-year-olds at Karolinska institutet on programmes of 3 to 3.5 years by academic ending year."""
+  karolinskaNursingAtTwentyThree(year: Int!): ProfessionalAwardFacts
+  """Nursing degrees for men aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  nursingAwardsMenAtTwentyThree: StatisticalSeries!
+  """Nursing degrees for women aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  nursingAwardsWomenAtTwentyThree: StatisticalSeries!
+  """Awards for six professions at seven institutions. Select the academic year ending in 1994–2009. Degree categories include historical equivalents."""
+  professionalDegreeAwards: Measure!
+  """Bachelor and magister awards for ten selected subjects at six universities. Select the academic year ending in 1994–2009."""
+  generalDegreeAwards: Measure!
   """Medical degrees at Karolinska Institutet awarded to 26-year-olds after at least five years of study. Year marks academic year end."""
   clinicalDegrees(year: Int!): ClinicalDegreeFacts
   """Professors aged 50–54 at Uppsala University in full-time equivalents, 2001–2011."""
@@ -42311,6 +42517,10 @@ type SwedishHigherEducation {
 }
 
 type SwedishHigherEducationYear {
+  """Nursing degrees for men aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  nursingAwardsMenAtTwentyThree: Reading!
+  """Nursing degrees for women aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  nursingAwardsWomenAtTwentyThree: Reading!
   """Medical degrees awarded to men aged 26 at Karolinska Institutet."""
   karolinskaMedicalDegreesMen: Reading!
   """Medical degrees awarded to women aged 26 at Karolinska Institutet."""
@@ -42374,6 +42584,10 @@ type SwedishHigherEducationYear {
 }
 
 input SwedishHigherEducationSelection {
+  """Awards for six professions at seven institutions. Select the academic year ending in 1994–2009. Degree categories include historical equivalents."""
+  professionalDegreeAwards: ProfessionalDegreeAwardsChoices
+  """Bachelor and magister awards for ten selected subjects at six universities. Select the academic year ending in 1994–2009."""
+  generalDegreeAwards: GeneralDegreeAwardsChoices
   """Selected degrees at six institutions for graduates aged 23 and over in programmes lasting 3–3.5 or at least 5 years. Year refers to academic year end."""
   clinicalDegreeAwards: ClinicalDegreeAwardsChoices
   """Full-time equivalents for two academic roles at ten selected institutions, 2001–2011."""
@@ -57245,6 +57459,14 @@ input SwedishChildcareSelection {
 }
 
 type SwedishArtsEducation {
+  """Municipalities offering dance in arts schools and those answering the question."""
+  danceClasses(year: Int!): DanceClassFacts
+  """Municipalities reporting on arts school dance."""
+  danceClassRespondents: StatisticalSeries!
+  """Municipalities offering arts school dance."""
+  danceClassProviders: StatisticalSeries!
+  """Municipalities offering each subject or activity and municipalities reporting yes or no. Compare within the same year and activity."""
+  artsSchoolActivities: Measure!
   """Arts and culture education across programme lengths and forms of support."""
   artsCourseOutcomes(year: Int!): ArtsCourseOutcomeFacts
   """Students completing arts and culture programmes."""
@@ -57286,6 +57508,10 @@ type SwedishArtsEducation {
 }
 
 type SwedishArtsEducationYear {
+  """Municipalities reporting on arts school dance."""
+  danceClassRespondents: Reading!
+  """Municipalities offering arts school dance."""
+  danceClassProviders: Reading!
   """Students completing arts and culture programmes."""
   artsProgrammeCompletions: Reading!
   """Admitted students who started arts and culture studies."""
@@ -57301,6 +57527,8 @@ type SwedishArtsEducationYear {
 }
 
 input SwedishArtsEducationSelection {
+  """Municipalities offering each subject or activity and municipalities reporting yes or no. Compare within the same year and activity."""
+  artsSchoolActivities: ArtsSchoolActivitiesChoices
   """Entrants, students, completions and completion rates by purpose, programme duration and form of support."""
   artsStudyBySupport: ArtsStudyBySupportChoices
   """Percentage of arts school participants aged 6–19 who are girls."""
@@ -62821,6 +63049,18 @@ type StaffTechnologyFacts {
 }
 
 type SwedishSport {
+  """Football pitches among reporting municipalities. Coverage can change from year to year."""
+  footballPitches(year: Int!): FootballPitchFacts
+  """Municipalities reporting football pitch counts."""
+  footballPitchRespondents: StatisticalSeries!
+  """Median football pitch count among reporting municipalities."""
+  medianFootballPitches: StatisticalSeries!
+  """Football pitches summed across reporting municipalities."""
+  reportedFootballPitches: StatisticalSeries!
+  """Median of published local rates per 10,000 residents and number of reporting municipalities. Each respondent has equal weight."""
+  facilityDensity: Measure!
+  """Sum, median and number of reporting municipalities by facility type. The sum covers respondents only. Types can overlap. Explicit zeros count as reports."""
+  facilityCounts: Measure!
   """Sports club attendance occasions per resident aged 13 to 20."""
   youthSportsActivity: Measure!
   """Attendance occasions under local activity support and distribution by sex. A participant can attend repeatedly."""
@@ -62858,6 +63098,12 @@ type SwedishSport {
 }
 
 type SwedishSportYear {
+  """Municipalities reporting football pitch counts."""
+  footballPitchRespondents: Reading!
+  """Median football pitch count among reporting municipalities."""
+  medianFootballPitches: Reading!
+  """Football pitches summed across reporting municipalities."""
+  reportedFootballPitches: Reading!
   """Grant funding per resident. Public support for local sports activities."""
   clubGrantsFunding: Reading!
   """Supported clubs per 10,000 residents. Public support for local sports activities."""
@@ -62877,6 +63123,10 @@ type SwedishSportYear {
 }
 
 input SwedishSportSelection {
+  """Median of published local rates per 10,000 residents and number of reporting municipalities. Each respondent has equal weight."""
+  facilityDensity: FacilityDensityChoices
+  """Sum, median and number of reporting municipalities by facility type. The sum covers respondents only. Types can overlap. Explicit zeros count as reports."""
+  facilityCounts: FacilityCountsChoices
   """Sports club attendance occasions per resident aged 13 to 20."""
   youthSportsActivity: YouthSportsActivityChoices
   """Attendance occasions under local activity support and distribution by sex. A participant can attend repeatedly."""
@@ -93106,4 +93356,271 @@ type AbsenceHourFacts {
   holiday: AnnualFact!
   """First-quarter hours absent for all reasons."""
   total: AnnualFact!
+}
+
+"""Choose exact labels from foreignCitizenAgeBands.classifications. Omit a choice to browse."""
+input ForeignCitizenAgeBandsChoices {
+  edition: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from foreignCitizensByCountry.classifications. Omit a choice to browse."""
+input ForeignCitizensByCountryChoices {
+  citizenship: String
+  age: String
+  sex: String
+}
+
+"""Choose exact labels from generalDegreeAwards.classifications. Omit a choice to browse."""
+input GeneralDegreeAwardsChoices {
+  institution: String
+  degree: String
+  subject: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from professionalDegreeAwards.classifications. Omit a choice to browse."""
+input ProfessionalDegreeAwardsChoices {
+  institution: String
+  degree: String
+  yearsOfStudy: String
+  sex: String
+  age: String
+}
+
+"""Choose exact labels from occupationAndEducation.classifications. Omit a choice to browse."""
+input OccupationAndEducationChoices {
+  population: String
+  education: String
+  group: String
+  statistic: String
+}
+
+"""Choose exact labels from salariedPayByIndustry.classifications. Omit a choice to browse."""
+input SalariedPayByIndustryChoices {
+  industry: String
+  workingTime: String
+  occupation: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from salariedPayByOccupation.classifications. Omit a choice to browse."""
+input SalariedPayByOccupationChoices {
+  occupation: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from salariedPayByGroup.classifications. Omit a choice to browse."""
+input SalariedPayByGroupChoices {
+  group: String
+  age: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from selfEmploymentHistory.classifications. Omit a choice to browse."""
+input SelfEmploymentHistoryChoices {
+  period: String
+  occupation: String
+  birthplace: String
+  sex: String
+}
+
+"""Choose exact labels from annualAbsenceHistory.classifications. Omit a choice to browse."""
+input AnnualAbsenceHistoryChoices {
+  sex: String
+  reason: String
+}
+
+"""Choose exact labels from quarterlyAbsenceHistory.classifications. Omit a choice to browse."""
+input QuarterlyAbsenceHistoryChoices {
+  sex: String
+  reason: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyAbsenceHistory.classifications. Omit a choice to browse."""
+input MonthlyAbsenceHistoryChoices {
+  sex: String
+  reason: String
+  month: String
+}
+
+"""Choose exact labels from joblessWeeksByEducation.classifications. Omit a choice to browse."""
+input JoblessWeeksByEducationChoices {
+  education: String
+  sex: String
+  statistic: String
+}
+
+"""Choose exact labels from monthlyJoblessWeeks.classifications. Omit a choice to browse."""
+input MonthlyJoblessWeeksChoices {
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from annualJoblessWeeksHistory.classifications. Omit a choice to browse."""
+input AnnualJoblessWeeksHistoryChoices {
+  edition: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from annualJoblessWeeksByOriginHistory.classifications. Omit a choice to browse."""
+input AnnualJoblessWeeksByOriginHistoryChoices {
+  edition: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+}
+
+"""Choose exact labels from quarterlyJoblessWeeksHistory.classifications. Omit a choice to browse."""
+input QuarterlyJoblessWeeksHistoryChoices {
+  edition: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from quarterlyJoblessWeeksByOriginHistory.classifications. Omit a choice to browse."""
+input QuarterlyJoblessWeeksByOriginHistoryChoices {
+  edition: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  quarter: String
+}
+
+"""Choose exact labels from monthlyJoblessWeeksHistory.classifications. Omit a choice to browse."""
+input MonthlyJoblessWeeksHistoryChoices {
+  edition: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from monthlyJoblessWeeksByOriginHistory.classifications. Omit a choice to browse."""
+input MonthlyJoblessWeeksByOriginHistoryChoices {
+  edition: String
+  birthplace: String
+  sex: String
+  age: String
+  statistic: String
+  month: String
+}
+
+"""Choose exact labels from staffEngagement.classifications. Omit a choice to browse."""
+input StaffEngagementChoices {
+  service: String
+  index: String
+  statistic: String
+}
+
+"""Choose exact labels from incomeSmoothing.classifications. Omit a choice to browse."""
+input IncomeSmoothingChoices {
+  capitalGains: String
+  birthplace: String
+  household: String
+  age: String
+}
+
+"""Choose exact labels from facilityCounts.classifications. Omit a choice to browse."""
+input FacilityCountsChoices {
+  facility: String
+  statistic: String
+}
+
+"""Choose exact labels from facilityDensity.classifications. Omit a choice to browse."""
+input FacilityDensityChoices {
+  facility: String
+  statistic: String
+}
+
+"""Choose exact labels from artsSchoolActivities.classifications. Omit a choice to browse."""
+input ArtsSchoolActivitiesChoices {
+  activity: String
+  statistic: String
+}
+
+type ForeignResidentFacts {
+  """Women with foreign citizenship through 2024."""
+  women: AnnualFact!
+  """Men with foreign citizenship through 2024."""
+  men: AnnualFact!
+}
+
+type ProfessionalAwardFacts {
+  """Nursing degrees for women aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  women: AnnualFact!
+  """Nursing degrees for men aged 23 at Karolinska on 3 to 3.5 year programmes."""
+  men: AnnualFact!
+}
+
+type MatchedEmploymentFacts {
+  """Adjusted employment rate at ages 20–69."""
+  employed: AnnualFact!
+  """Fully matched employment rate at ages 20–69."""
+  matched: AnnualFact!
+  """Gap between adjusted and matched employment rates in percentage points at ages 20–69."""
+  gap: AnnualFact!
+}
+
+type SalariedPayFacts {
+  """Mean total monthly pay for female private salaried staff."""
+  women: AnnualFact!
+  """Mean total monthly pay for male private salaried staff."""
+  men: AnnualFact!
+  """Mean total monthly pay for private salaried staff."""
+  all: AnnualFact!
+}
+
+type JobSearchEducationFacts {
+  """Mean unemployment duration with pre-secondary education."""
+  basic: AnnualFact!
+  """Mean unemployment duration with upper secondary education."""
+  secondary: AnnualFact!
+  """Mean unemployment duration with post-secondary education."""
+  further: AnnualFact!
+}
+
+type FiveYearMobilityFacts {
+  """Five-year income mobility at ages 20 and over including capital gains."""
+  includingGains: AnnualFact!
+  """Five-year income mobility at ages 20 and over excluding capital gains."""
+  excludingGains: AnnualFact!
+}
+
+type FootballPitchFacts {
+  """Football pitches summed across reporting municipalities."""
+  reported: AnnualFact!
+  """Median football pitch count among reporting municipalities."""
+  median: AnnualFact!
+  """Municipalities reporting football pitch counts."""
+  reporting: AnnualFact!
+}
+
+type DanceClassFacts {
+  """Municipalities offering arts school dance."""
+  offering: AnnualFact!
+  """Municipalities reporting on arts school dance."""
+  reporting: AnnualFact!
+}
+
+type PreschoolEngagementFacts {
+  """Median municipal preschool employee engagement index."""
+  median: AnnualFact!
+  """Municipalities reporting preschool employee engagement."""
+  reporting: AnnualFact!
 }

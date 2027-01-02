@@ -4,6 +4,8 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 
 | Question | Examples |
 | --- | --- |
+| How common were dance classes in municipal arts schools? | [Compare arts school provision](#compare-arts-school-provision) |
+| How often does a job match a person’s education? | [Compare employment rates](#compare-employment-rates) |
 | How wide was the spread of monthly pay? | [Compare pay deciles](#compare-pay-deciles) |
 | How did median income change from 2023 to 2024? | [Compare income for full-year residents](#compare-income-for-full-year-residents) |
 | How close were earlier projections to the 2025 population? | [Check a population forecast](#check-a-population-forecast) |
@@ -182,6 +184,25 @@ Run the operations below in [Nitro](http://127.0.0.1:3000/graphql/) or send them
 | How do conditions vary between groups? | [Vaccination](#compare-vaccination-coverage-by-household-income) · [Health and income](#comparing-health-and-income) · [Broadband](#broadband-coverage-and-online-participation) · [Schools](#comparing-school-results-and-household-conditions) |
 | What changed over time? | [Tourism and inflation](#hotel-demand-and-inflation) · [Public services](#comparing-services-across-sweden) · [Debt](#population-income-support-and-debt) |
 | How do I interpret the numbers? | [Publications and coverage](#publications-and-coverage) · [Related measures](#discover-related-measures) · [More questions](#more-questions-to-try) |
+
+## Compare arts school provision
+
+Run [ArtsSchoolDance](../../examples/ArtsSchoolDance.graphql). Divide the number of municipalities offering dance by the number answering the question for that year.
+
+| Year | Offering dance | Reporting | Share of respondents |
+| --- | ---: | ---: | ---: |
+| 2023 | 180 | 234 | 76.9% |
+| 2024 | 182 | 234 | 77.8% |
+
+The share rose by about 0.9 percentage points. The same number responded in both years, but the respondents may have changed. These figures cannot tell you how many municipalities introduced dance classes.
+
+To compare another subject, change `activity` in both selections. Use `sweden.artsEducation.artsSchoolActivities.classifications` to find available labels. Always pair `Offering` and `Reporting` for the same activity and year.
+
+## Compare employment rates
+
+Run [EducationAndJobMatch](../../examples/EducationAndJobMatch.graphql). For residents aged 20–69 in 2024, the adjusted employment rate was **75.7%**. The rate counting only jobs fully matching the employee’s education was **49.2%**. Subtract the second rate from the first to get a gap of **26.5 percentage points**.
+
+The two rates use the same adjusted population. The 49.2% figure therefore measures a share of that population. To examine only classified employees, select `Fully matched`, `Partly matched` and `Unmatched` for the same population, education, group and year. Divide the first count by the sum of all three. Check `Insufficient information` separately.
 
 ## Compare pay deciles
 

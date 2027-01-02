@@ -27,6 +27,7 @@ import annual_services
 import annual_weather
 import catalogue_counts
 import monitoring
+import municipal_comparisons
 import public_inventories
 import registers
 import species
@@ -863,6 +864,7 @@ def published_points(values, flags, start, stride, columns, through_year):
 # These tables retain their history as new months and quarters arrive.
 # Pin both ends so a changed back series also requires review.
 CALENDAR_SERIES = {
+    "TAB2907": ("monthly", "2005M01", "2026M11"),
     "TAB2953": ("quarterly", "2005K1", "2026K3"),
     "TAB2954": ("monthly", "2005M01", "2026M11"),
     "TAB6748": ("quarterly", "1993K1", "2026K3"),
@@ -1171,6 +1173,20 @@ def verify_attribution(key, plan, source, record):
         source["publisher"] = "SwedishPolls (MansMeg/SwedishPolls)"
 
 
+def verify_indicator(key, layout, source):
+    kpi = layout["indicator"]
+    require(source["portalUri"].endswith("/kpi/" + kpi), key + " indicator")
+    if "comparison" in layout:
+        first, _ = next(municipal_comparisons.requests(layout))
+        require(source["url"] == first, key + " comparison indicator")
+    else:
+        require(
+            kpi in source["url"].split("/")[-3].split(",")
+            and source["url"].endswith("/municipality/0000"),
+            key + " national indicator",
+        )
+
+
 def verify_layout(key, plan, source, records):
     record = records[source["portalUri"]]
     verify_attribution(key, plan, source, record)
@@ -1190,13 +1206,7 @@ def verify_layout(key, plan, source, records):
         )
 
     if plan["provider"] == "Kolada":
-        kpi = plan["layout"]["indicator"]
-        require(
-            source["portalUri"].endswith("/kpi/" + kpi)
-            and kpi in source["url"].split("/")[-3].split(",")
-            and source["url"].endswith("/municipality/0000"),
-            key + " national indicator",
-        )
+        verify_indicator(key, plan["layout"], source)
     else:
         urls = plan["layout"].get("urls", {"single": source["url"]})
         linked = {

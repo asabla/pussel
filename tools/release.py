@@ -14,6 +14,7 @@ import annual
 import annual_medicines
 import annual_public
 import food
+import municipal_comparisons
 import portal
 import registers
 
@@ -235,7 +236,13 @@ def download_sources(cache, plans, fetch):
         elif provider == "Kolada":
             # Each evidence record keeps the checksum of its original multi-indicator response.
             if url not in batches:
-                batches[url] = fetch(key, url, 12, provider)
+                if "comparison" in plan["layout"]:
+                    batches[url] = municipal_comparisons.collect(
+                        plan["layout"],
+                        lambda endpoint: fetch(key, endpoint, 12, provider),
+                    )
+                else:
+                    batches[url] = fetch(key, url, 12, provider)
             data = batches[url]
         else:
             data = fetch(

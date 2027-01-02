@@ -1070,6 +1070,15 @@ public sealed partial class Discovery
         BindAgreedWeek();
         BindParentalHours();
         BindAbsenceHours();
+        BindForeignResidents();
+        BindKarolinskaNursingAtTwentyThree();
+        BindMatchedEmployment();
+        BindSalariedPay();
+        BindJobSearchByEducation();
+        BindFiveYearMobility();
+        BindFootballPitches();
+        BindDanceClasses();
+        BindPreschoolEngagement();
         BindEcosystems();
         BindEnvironmentalAccounts();
         BindConnectivity();
@@ -7591,6 +7600,64 @@ public sealed partial class Discovery
         Map("AbsenceHourFacts.illness", "work.firstQuarterSickHours", "thousand hours");
         Map("AbsenceHourFacts.holiday", "work.firstQuarterHolidayHours", "thousand hours");
         Map("AbsenceHourFacts.total", "work.firstQuarterAbsentHours", "thousand hours");
+    }
+
+    private void BindForeignResidents()
+    {
+        Map("ForeignResidentFacts.women", "demography.foreignCitizenWomen", "persons");
+        Map("ForeignResidentFacts.men", "demography.foreignCitizenMen", "persons");
+    }
+
+    private void BindKarolinskaNursingAtTwentyThree()
+    {
+        Map("ProfessionalAwardFacts.women", "higherEducation.nursingAwardsWomenAtTwentyThree", "degrees");
+        Map("ProfessionalAwardFacts.men", "higherEducation.nursingAwardsMenAtTwentyThree", "degrees");
+    }
+
+    private void BindMatchedEmployment()
+    {
+        Map("MatchedEmploymentFacts.employed", "work.adjustedEmploymentShare", "%");
+        Map("MatchedEmploymentFacts.matched", "work.matchedEmploymentShare", "%");
+        Map("MatchedEmploymentFacts.gap", "work.employmentMatchGap", "percentage points");
+    }
+
+    private void BindSalariedPay()
+    {
+        Map("SalariedPayFacts.women", "work.privateSalariedWomen", "SEK/month");
+        Map("SalariedPayFacts.men", "work.privateSalariedMen", "SEK/month");
+        Map("SalariedPayFacts.all", "work.privateSalariedAll", "SEK/month");
+    }
+
+    private void BindJobSearchByEducation()
+    {
+        Map("JobSearchEducationFacts.basic", "work.basicEducationSearchWeeks", "weeks");
+        Map("JobSearchEducationFacts.secondary", "work.secondaryEducationSearchWeeks", "weeks");
+        Map("JobSearchEducationFacts.further", "work.furtherEducationSearchWeeks", "weeks");
+    }
+
+    private void BindFiveYearMobility()
+    {
+        Map("FiveYearMobilityFacts.includingGains", "householdEconomy.mobilityWithGains", "%");
+        Map("FiveYearMobilityFacts.excludingGains", "householdEconomy.mobilityWithoutGains", "%");
+    }
+
+    private void BindFootballPitches()
+    {
+        Map("FootballPitchFacts.reported", "sport.reportedFootballPitches", "facilities");
+        Map("FootballPitchFacts.median", "sport.medianFootballPitches", "facilities");
+        Map("FootballPitchFacts.reporting", "sport.footballPitchRespondents", "municipalities");
+    }
+
+    private void BindDanceClasses()
+    {
+        Map("DanceClassFacts.offering", "artsEducation.danceClassProviders", "municipalities");
+        Map("DanceClassFacts.reporting", "artsEducation.danceClassRespondents", "municipalities");
+    }
+
+    private void BindPreschoolEngagement()
+    {
+        Map("PreschoolEngagementFacts.median", "work.medianPreschoolEngagement", "index");
+        Map("PreschoolEngagementFacts.reporting", "work.preschoolEngagementRespondents", "municipalities");
     }
 
     private void BindEcosystems()

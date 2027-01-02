@@ -376,7 +376,7 @@ public sealed partial class Pilot : IDisposable
         await using var app = Graph.Build([], store, b => b.UseTestServer());
         await app.StartAsync();
 
-        var expected = ReadContract("schema.graphql", "a951881a156375b02e0d240cf7eb2aa19ad01f7a540e9cade6ec2fc949b2635f");
+        var expected = ReadContract("schema.graphql", "e77d2817e81c49a7128b63c07fa8920603e051be6f6de594a45b55efc2c8776b");
         (string Filename, string Hash)[] previous =
         [
             ("approved-v3.graphql", "7d6733363f2edd5ee8833878a7875ffd02c87c5009b5aff884b456993d1a6990"),
@@ -395,6 +395,7 @@ public sealed partial class Pilot : IDisposable
             ("approved-iris.graphql", "c6adcd575e003be75c38b4a525b72d99984360bfb89850cfd4652f64a2d39b77"),
             ("approved-juniper.graphql", "0578bae0e222a34808f679174063afc5fbd0adc147a115d43bfbb96bc2523c9e"),
             ("approved-kite.graphql", "86db2684a0385236bf140021555cb9eb0dc2dc2ef9285427202b6143e3c2c434"),
+            ("approved-pay-income.graphql", "a951881a156375b02e0d240cf7eb2aa19ad01f7a540e9cade6ec2fc949b2635f"),
             ("approved-projections.graphql", "99f558f14141e15fa3e3e6fe729340346a4cfe7b8b6f273e4b84e8822d354407"),
             ("approved-grid-income.graphql", "e51f83c090dba18539b5e7a1728a8e52072e4c3981295add7903ca93e7dec56e"),
             ("approved-tax-trading.graphql", "6ba08cdd854688666bcfc9f55b7a6ef82a19a19f7c887de20b9f95cbfa590278"),

@@ -27,11 +27,15 @@ import balancing
 import groundwater
 import infection_reports
 import lake_fish
+import municipal_comparisons
 import species
 import wildlife
 
 
 def kolada(raw, spec):
+    if "comparison" in spec:
+        yield from municipal_comparisons.comparisons(raw, spec)
+        return
     data = json.loads(raw)
     if data["next_url"] or data["previous_url"] or len(data["values"]) != data["count"]:
         raise ValueError("Incomplete Kolada page")

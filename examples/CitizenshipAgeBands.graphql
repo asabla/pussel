@@ -1,0 +1,19 @@
+# Add the 2024 counts for women and men before comparing them with the combined 2025 count.
+query CitizenshipAgeBands {
+  discover(topic: "demography", search: "utländska medborgare") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    demography {
+      foreignResidents(year: 2024) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    nextYear: findSeries(selection: {
+      demography: { foreignCitizenAgeBands: { edition: "2025", age: "All", sex: "All" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

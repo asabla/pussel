@@ -1,0 +1,19 @@
+# Each reporting municipality contributes once regardless of workforce size.
+query PreschoolStaffSurvey {
+  discover(topic: "work", search: "medarbetarengagemang förskola") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      preschoolEngagement(year: 2025) {
+        median { value unit source { publisher licence } }
+        reporting { value unit }
+      }
+    }
+    leadership: findSeries(selection: {
+      work: { staffEngagement: { service: "Preschool", index: "Leadership", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

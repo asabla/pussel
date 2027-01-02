@@ -74,7 +74,41 @@ def numeric(v):
     return float(Decimal(v.replace(",", ".")))
 
 
+def comparison_cells(layout, raw):
+    pages = json.loads(raw)
+    assert len(pages) == 12
+    by_year = defaultdict(dict)
+    for page in pages:
+        assert page["count"] == len(page["values"])
+        assert not page["next_url"] and not page["previous_url"]
+        for row in page["values"]:
+            if row["kpi"] != layout["indicator"]:
+                continue
+            for point in row["values"]:
+                if point["gender"] != "T" or point["status"] or point["isdeleted"]:
+                    continue
+                if point["value"] is None:
+                    continue
+                reports = by_year[row["period"]]
+                assert row["municipality"] not in reports
+                reports[row["municipality"]] = point["value"]
+
+    for year, reports in by_year.items():
+        values = sorted(reports.values())
+        size = len(values)
+        yield ("reports",), year, size
+        if layout["comparison"] == "availability":
+            yield ("yes",), year, values.count(1)
+        else:
+            yield ("median",), year, (values[(size - 1) // 2] + values[size // 2]) / 2
+            if layout["comparison"] == "facilities":
+                yield ("total",), year, sum(values)
+
+
 def kolada_cells(layout, raw):
+    if "comparison" in layout:
+        yield from comparison_cells(layout, raw)
+        return
     for row in json.loads(raw)["values"]:
         assert row["municipality"] == "0000"
         if row["kpi"] != layout["indicator"]:

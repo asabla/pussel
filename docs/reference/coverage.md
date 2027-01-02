@@ -2,13 +2,13 @@
 
 The snapshot spans 1950–2026. Each series has its own first and last observation. Use `coverage` for release totals and the [GraphQL reference](graphql.md) for filters.
 
-The [latest additions](#pay-income-and-living-conditions) include monthly pay by occupation through 2025, personal income through 2024 and four rounds of rent assessments. Check the reporting period before comparing years.
+The [latest additions](#work-education-and-local-services) include unemployment duration through November 2026, education and job matching, five-year income mobility, sports facilities and arts school provision.
 
 Other 2026 data include regional political assignments, business register counts, business technology statistics, research appropriations, food composition and national health survey results. The 2026 register snapshots cover Gothenburg food and serving registers, heritage collections, care specifications, accreditations, framework agreements, qualifications, school units, environmental monitoring sites, recycling stations, ridesharing, nicotine products, aircraft registrations, mapped transit services, local facilities, medicine safety letters and labour market classifications. Many annual tables, including opening loan balances, end in 2025 or earlier.
 
 | API | Inputs | Series | Numeric values |
 | --- | ---: | ---: | ---: |
-| SCB PxWeb v2 | 3,653 | 3,309,255 | 24,943,134 |
+| SCB PxWeb v2 | 3,683 | 3,363,575 | 25,543,175 |
 | Göteborgs stad, food activities and alcohol service | 2 | 51 | 51 |
 | Civic Tech Sweden, committee directive index | 1 | 2 | 47 |
 | Environmental monitoring archives, Naturvårdsverket, HaV and SLU | 5 | 5 | 5 |
@@ -16,7 +16,7 @@ Other 2026 data include regional political assignments, business register counts
 | Västra Götalandsregionen, art and service directories | 6 | 21 | 21 |
 | Turistrådet Västsverige, tourism directory | 1 | 1 | 1 |
 | Anslutna, construction cohorts | 1 | 5 | 5 |
-| Kolada, national indicators | 4,582 | 8,443 | 102,794 |
+| Kolada, national indicators and municipal comparisons | 4,666 | 8,626 | 104,875 |
 | Skatteverket, taxation, forecasts, allowances and valuation areas | 29 | 1,411 | 6,330 |
 | Tillväxtverket, accommodation | 4 | 1,397 | 19,890 |
 | Boverket, building design, climate and public housing | 4 | 10,202 | 10,868 |
@@ -106,9 +106,26 @@ Other 2026 data include regional political assignments, business register counts
 | Töreboda kommun, bathing sites | 1 | 1 | 1 |
 | Ulricehamns kommun, bathing sites | 1 | 1 | 1 |
 | Vara kommun, bathing sites | 1 | 1 | 1 |
-| **Total** | **11,212** | **4,228,288** | **32,371,587** |
+| **Total** | **11,326** | **4,282,791** | **32,973,709** |
 
-The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,212 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 10,979 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+The 89 subjects include public safety, elder care, social assistance, taxation, business and civil society. The 11,326 inputs count reviewed source tables, indicators, stations and rates. A single input may combine annual files. Multiple inputs can share one download. Of 27,085 catalogue records, 11,093 datasets have a direct link to queryable observations. Series count under their initial publication. Numeric observations count under the publication that supplied that year.
+
+## Work, education and local services
+
+The 2 January 2027 release links **114 additional portal datasets** from four publishers through two existing feeds. It adds 25 measures and 22 direct series fields across six subjects, with 54,503 series and 602,122 numeric observations.
+
+| Feed | Inputs | Portal records | Series | Numeric values | Years | Licence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| SCB PxWeb v2 | 30 | 30 | 54,320 | 600,041 | 1973–2026 | CC0 1.0 |
+| Kolada | 84 | 84 | 183 | 2,081 | 2010–2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**Work and income.** SCB publishes 25 tables covering unemployment duration, historical work absence, self-employment, education and job matching, citizenship and five-year income mobility. Age bands, survey definitions and disclosure protection vary between editions. Medlingsinstitutet publishes three tables on private non-manual staff. Selected occupations and industries appear alongside the published totals.
+
+**Higher education.** Universitetskanslersämbetet publishes the two historical degree tables. The selection covers ten subjects at six universities and six professional qualifications at seven institutions. Academic years end in 1994–2009. A person can earn multiple degrees.
+
+**Sports, arts and staff surveys.** Pussel summarises indicators from [Rådet för främjande av kommunala analyser](https://www.kolada.se/). These comparisons cover 30 facility indicators, 14 arts school questions and 40 employee engagement indices. The importer requests all 290 municipalities in twelve batches. Source links open the first batch. Each valid total contributes once, including zero. Missing, flagged and deleted responses are excluded. Compare each result with its own reporting count. Medians give each respondent equal weight. Facility sums cover only respondents, and facility types can overlap.
+
+See the [GraphQL examples](graphql.md#work-education-and-local-services) and [worked comparisons](../how-to/analysis.md#compare-arts-school-provision).
 
 ## Pay, income and living conditions
 

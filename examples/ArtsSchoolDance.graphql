@@ -1,0 +1,24 @@
+# Divide offering by reporting within each year. Missing answers do not count as no.
+query ArtsSchoolDance {
+  discover(topic: "artsEducation", search: "kulturskolan dans") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    artsEducation {
+      danceClasses(year: 2024) {
+        offering { value unit source { publisher licence } }
+        reporting { value unit }
+      }
+    }
+    previousOffering: findSeries(selection: {
+      artsEducation: { artsSchoolActivities: { activity: "Dance", statistic: "Offering" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+    previousReporting: findSeries(selection: {
+      artsEducation: { artsSchoolActivities: { activity: "Dance", statistic: "Reporting" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

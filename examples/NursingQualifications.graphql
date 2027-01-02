@@ -1,0 +1,19 @@
+# The year 2009 means academic year 2008/09. Counts refer to awards.
+query NursingQualifications {
+  discover(topic: "higherEducation", search: "yrkesexamina sjuksköterskeexamen") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    higherEducation {
+      karolinskaNursingAtTwentyThree(year: 2009) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+      }
+    }
+    age24: findSeries(selection: {
+      higherEducation: { professionalDegreeAwards: { institution: "Karolinska institutet", degree: "Nursing", yearsOfStudy: "3–3.5", sex: "Women", age: "24" } }
+    }) {
+      edges { node { fact(year: 2009) { value unit } } }
+    }
+  }
+}

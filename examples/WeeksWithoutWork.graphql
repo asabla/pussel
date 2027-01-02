@@ -1,0 +1,20 @@
+# Annual estimates by education and a separate monthly estimate covering all education levels.
+query WeeksWithoutWork {
+  discover(topic: "work", search: "arbetslöshetstid utbildningsnivå") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      jobSearchByEducation(year: 2025) {
+        basic { value unit source { publisher licence } }
+        secondary { value unit }
+        further { value unit }
+      }
+    }
+    november: findSeries(selection: {
+      work: { monthlyJoblessWeeks: { sex: "All", age: "15–74", statistic: "Mean weeks", month: "November" } }
+    }) {
+      edges { node { fact(year: 2026) { value unit } } }
+    }
+  }
+}

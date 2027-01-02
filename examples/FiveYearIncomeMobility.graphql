@@ -1,0 +1,19 @@
+# The periods 2019–2023 and 2020–2024 share four years.
+query FiveYearIncomeMobility {
+  discover(topic: "householdEconomy", search: "shorrocks") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    householdEconomy {
+      fiveYearMobility(year: 2024) {
+        includingGains { value unit source { publisher licence } }
+        excludingGains { value unit }
+      }
+    }
+    previous: findSeries(selection: {
+      householdEconomy: { incomeSmoothing: { capitalGains: "Included", birthplace: "All", household: "All", age: "20+" } }
+    }) {
+      edges { node { fact(year: 2023) { value unit } } }
+    }
+  }
+}

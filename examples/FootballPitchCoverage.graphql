@@ -1,0 +1,25 @@
+# The sum covers reporting municipalities. Density is the median of local rates per 10,000 residents.
+query FootballPitchCoverage {
+  discover(topic: "sport", search: "fotbollsplaner") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    sport {
+      footballPitches(year: 2025) {
+        reported { value unit source { publisher licence } }
+        median { value unit }
+        reporting { value unit }
+      }
+    }
+    density: findSeries(selection: {
+      sport: { facilityDensity: { facility: "Football pitches", statistic: "Median" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+    densityReports: findSeries(selection: {
+      sport: { facilityDensity: { facility: "Football pitches", statistic: "Reporting" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}

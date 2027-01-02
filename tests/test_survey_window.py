@@ -157,6 +157,18 @@ class SurveyWindow(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "publication window"):
                         survey_rows(changed, [1] * len(changed), **options)
 
+    def test_job_search_duration_ends_in_november_without_gaps(self):
+        months = [
+            f"{year}M{month:02}" for year in range(2005, 2027) for month in range(1, 13)
+        ]
+        options = dict(key="TAB2907", period="monthly", throughYear=2026)
+        reviewed = months[:-1]
+        rows = survey_rows(reviewed, [1] * len(reviewed), **options)
+        self.assertEqual(len(rows), 12)
+        for changed in [months, reviewed[1:], reviewed[:12] + reviewed[13:]]:
+            with self.assertRaisesRegex(ValueError, "publication window"):
+                survey_rows(changed, [1] * len(changed), **options)
+
     def test_hours_require_the_reviewed_frequency_and_quarters(self):
         quarters = [
             f"{year}K{quarter}" for year in range(2001, 2027) for quarter in range(1, 5)

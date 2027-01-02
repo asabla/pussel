@@ -20,6 +20,15 @@ def run(query):
 
 
 cases = {
+    "demography.foreignResidents": "women men",
+    "higherEducation.karolinskaNursingAtTwentyThree": "women men",
+    "work.matchedEmployment": "employed matched gap",
+    "work.salariedPay": "women men all",
+    "work.jobSearchByEducation": "basic secondary further",
+    "householdEconomy.fiveYearMobility": "includingGains excludingGains",
+    "sport.footballPitches": "reported median reporting",
+    "artsEducation.danceClasses": "offering reporting",
+    "work.preschoolEngagement": "median reporting",
     "propertyMarket.referenceRents": "residential shop premises",
     "health.bloodCultureResults": "positive negative total",
     "elections.turnoutByBallot": "parliament region municipality",

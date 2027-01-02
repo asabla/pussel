@@ -1,0 +1,20 @@
+# Mean total monthly pay includes time and performance pay.
+query PrivateSalaries {
+  discover(topic: "work", search: "tjänstemän totallön") {
+    edges { node { path description concept { key } } }
+  }
+  sweden {
+    work {
+      salariedPay(year: 2025) {
+        women { value unit source { publisher licence } }
+        men { value unit }
+        all { value unit }
+      }
+    }
+    developers: findSeries(selection: {
+      work: { salariedPayByOccupation: { occupation: "Software and systems developers", age: "All", sex: "All", statistic: "Total pay" } }
+    }) {
+      edges { node { fact(year: 2025) { value unit } } }
+    }
+  }
+}
